@@ -13,12 +13,13 @@ import { clampSize, FREE_CAP, FREE_MIN } from '../components/roundSize.ts'
 import { DICTATION_ROUND, type DictationCheck, type DictationItem } from '../dictation/dictation.ts'
 import { dictationOpen, dictationsFor, hardestRound, packBest, saveStageBoss, stageTrained, studiedPool, studiedTopics } from '../dictation/store.ts'
 import { dictationPacks, dictationPackSlug, masteredCount, packRound } from '../dictation/packs.ts'
-import { BOSS_AFTER, BOSS_PASS, BOSS_ROUND, bossAccuracy, FREE_MODES, freeModeOpen, STAGES, stageBeaten, stageOnTime, stageOpen, stageRound, TRAIN_ROUND, type DictationStage, type FreeMode } from '../dictation/trail.ts'
+import { BOSS_AFTER, BOSS_PASS, BOSS_ROUND, bossAccuracy, FREE_MODES, freeModeOpen, STAGES, stageBeaten, stageOnTime, stageOpen, stageLessonId, stageRound, TRAIN_ROUND, type DictationStage, type FreeMode } from '../dictation/trail.ts'
 import { milestoneText } from '../game/features.ts'
 import { TOPIC_PT } from '../game/preview.ts'
 import { ownsPack } from '../game/shop.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { markExerciseDone } from '../study/practice.ts'
+import { trailBossStatus } from '../game/testStats.ts'
 
 // 🎧 Ditado: a trail of eight stages with mini bosses that follows the trip (like the IPA trail),
 // free practice that grows with it (mixed, by topic, the hardest ones) and the themed dictation
@@ -83,7 +84,7 @@ function Trail() {
               <span className="ipa-stage-icon" aria-hidden="true">{open ? s.icon : '🔒'}</span>
               <span>
                 <strong>Desafio {i + 1} · {s.name}</strong>
-                <span className="muted"> · {won ? '🥇 mini chefão vencido' : open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} frases treinadas` : 'fechado'}</span>
+                <span className="muted"> · {trailBossStatus(lessons.find((l) => l.id === stageLessonId(s.id))) ?? (open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} frases treinadas` : 'fechado')}</span>
               </span>
             </summary>
             <p>{s.about}</p>

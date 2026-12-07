@@ -81,6 +81,9 @@ dá +10% disso em ⛽. A prova só aceita a palavra exata do card, e avisa isso 
 
 - 🏆 só para os chefões do mapa principal.
 - 🥇 para mini chefões vencidos (trilhas, pacotes, Oficina/rival).
+- Nas trilhas (números, direções, gramática, IPA, ditado), cada desafio já tentado mostra a
+  medalha e a melhor nota ao lado do nome, como o 🏆 do mapa: `🥇 mini chefão vencido · melhor
+  nota: 80%` ou, se ainda não venceu, `🥈 melhor nota: 55%` (mesma régua do Dashboard).
 - Dashboard → Provas: medalha da **melhor nota** — 🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%; chefões do mapa
   vencidos mostram 🏆. A métrica é sempre **percentual**, nunca nota escolar.
 - Mural de conquistas (fim do mapa): recompensas pessoais, 🔢 Selo dos números (chefão final dos

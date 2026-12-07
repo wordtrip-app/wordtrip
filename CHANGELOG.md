@@ -6,6 +6,7 @@ quando. PRs só de documentação não sobem a versão.
 
 | Versão | Data | PR | O que mudou |
 |---|---|---|---|
+| 1.49 | 07/12 | #133 | Trilhas: medalha e melhor nota do mini chefão ao lado de cada desafio (🥇 vencido · melhor nota: 80%, ou 🥈/🥉 com a melhor nota) |
 | 1.48 | 07/12 | #132 | Conteúdo dividido em um arquivo por nível (A1, A2, B1, B2), separado do código: nenhum arquivo chega perto do limite de 5 MB do modo offline |
 | 1.47 | 07/12 | #131 | Cidades 59 a 62: Monte Rushmore, Denver, Chicago e Detroit (B2) |
 | 1.45 | 07/12 | #131 | Cidades 55 a 58: Banff, Lago Louise, Calgary e Yellowstone (B2) |
