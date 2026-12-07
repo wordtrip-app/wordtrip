@@ -35,8 +35,15 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (aberta desde o início para intermediário/avançado: todo o A1), `ahead`.
 - Palavras novas só vêm de cidades desbloqueadas: todas até a atual (mais o A1 inteiro para
   intermediário/avançado). A próxima abre quando o chefão da anterior é vencido.
-- O **chefão aparece** quando **80%** das 50 palavras da cidade estão 🟡/🟢. Frases do A2 não
-  contam; no B1 só as 50 palavras contam para liberar.
+- O **chefão abre** quando **80%** das 50 palavras da cidade estão 🟡/🟢 (40) **e** pelo menos
+  **30%** estão 🟢 (15), arredondando para cima (`bossGoals` em `src/game/progress.ts`). A meta do
+  verde garante revisões antes da prova, que é sem dica e sem alternativa. Frases do A2 não contam;
+  no B1 só as 50 palavras contam para liberar.
+- **Aberto uma vez, não fecha mais:** a cidade entra em `settings.openedBosses` assim que bate as
+  duas metas (Início, mapa ou tela do chefão), e um chefão já tentado também conta como aberto.
+  Depois disso valem só as regras de tentativas e espera.
+- No mapa e na tela do chefão, enquanto ele não abre, aparecem as **duas metas** com barras
+  próprias (`BossGoals`): 🟢 aprendidas e 🟡 + 🟢 no total.
 - **Prova do chefão (A1 e A2):** 20 perguntas escritas (fronteira: **50**, com palavras do trecho
   inteiro), só com palavras já estudadas, cada uma com uma frase sorteada, sem tradução e sem dica.
 - **Chefão do B1 em diante:** uma **conversa** com o personagem, sorteada entre 2 ou mais

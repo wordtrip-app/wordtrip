@@ -10,11 +10,12 @@ import MonthGroups from '../components/MonthGroups.tsx'
 import Postcard from '../components/Postcard.tsx'
 import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
-import { db, type BossAttempt, type Reward } from '../db/db.ts'
+import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
+import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { bestPct } from '../game/testStats.ts'
 import { nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
-import { BOSS_READY_SHARE, routeProgress, type CityProgress } from '../game/progress.ts'
+import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, routeProgress, type CityProgress } from '../game/progress.ts'
 import { LIGHTS } from '../study/lights.ts'
 import { timeUntil } from '../study/when.ts'
 import { characterIcon, petIcon } from '../game/traveler.ts'
@@ -25,6 +26,7 @@ import { useDevMode } from '../dev.ts'
 import { LEGS } from '../content/legs.ts'
 import { countryOf } from '../content/countries.ts'
 import Flag from '../components/Flag.tsx'
+import BossGoals from '../components/BossGoals.tsx'
 import { STORIES } from '../content/en/stories.ts'
 
 // The journey map: a trail (not geographic) from the traveler's home city to New York, in four legs.
@@ -32,13 +34,14 @@ import { STORIES } from '../content/en/stories.ts'
 // Each city has its own icon: shown once reached (the current one pulses), locked cities show a padlock.
 
 const useMapData = () => useLiveQuery(async () => {
-    const [cards, bosses, profile, rewards, lessons] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.rewards.toArray(), db.schoolLessons.toArray()])
+    const [cards, bosses, profile, rewards, lessons, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.rewards.toArray(), db.schoolLessons.toArray(), getSettings()])
     const route = routeCities(profile?.homeCity)
-    return { route, progress: routeProgress(route, phases, cards, bosses, profile?.level), bosses, profile, rewards, badges: [...trailBadges(lessons), ...rivalBadges(lessons)], now: new Date() }
+    return { route, progress: routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses), bosses, profile, rewards, badges: [...trailBadges(lessons), ...rivalBadges(lessons)], now: new Date() }
   })
 
 export default function JourneyMap() {
   const data = useMapData()
+  useRememberOpenedBosses(data?.progress)
 
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   return <MapBody data={data} />
@@ -76,7 +79,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       {claimed.length + badges.length > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
-      <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. Quando {Math.round(BOSS_READY_SHARE * 100)}% das palavras de uma cidade estiverem amarelas ou verdes, o chefão da cidade aparece. Vencendo, a próxima cidade abre.</p>
+      <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando {Math.round(BOSS_READY_SHARE * 100)}% das palavras estiverem amarelas ou verdes, sendo pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% verdes. Depois de aberto, ele não fecha mais. Vencendo, a próxima cidade abre.</p>
       {locked && (
         <div className="card school-gate">
           <h2>🚧 Estrada fechada para quem ainda não tem CNH</h2>
@@ -220,6 +223,7 @@ function CityStop({ p, bosses, now, reward, traveler, motorhome }: { p: CityProg
               <span className="state-learned">{LIGHTS.learned.icon} {p.learned}</span>
               <span className="muted">de {p.total} · {pct}%</span>
             </p>
+            {reached && !p.bossReady && <BossGoals progress={p} />}
           </>
         )}
         {status === 'current' && city.available && <RewardField phaseId={city.phaseId} reward={reward} />}

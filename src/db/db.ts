@@ -58,6 +58,8 @@ export interface Settings {
   numbersTrail?: number
   /** When the last backup file was saved (or restored). */
   lastBackupAt?: Date
+  /** Cities whose boss already opened once (phase ids): a boss never closes again after opening. */
+  openedBosses?: string[]
   /** Motivational pop-ups already shown (ids like `streak:7`), so each one appears once. */
   cheersShown?: string[]
   /** Modo iniciante: the definition's translation comes open on every card, with no penalty. */
@@ -423,6 +425,17 @@ export const POMODORO_GOAL_MINUTES = 30
 /** The first pomodoro shipped on by default with 15/4 minutes; it is now the classic 25/5, off for short goals. */
 const isFirstPomodoroDefault = (p: Settings['pomodoro']) =>
   p.enabled !== false && p.studyMinutes === 15 && p.breakMinutes === 4 && p.longBreakMinutes === 10 && p.cyclesBeforeLongBreak === 4
+
+/** Remembers bosses that just opened, so a word slipping back later does not close them. */
+export async function rememberOpenedBosses(phaseIds: string[]): Promise<void> {
+  if (!phaseIds.length) return
+  await db.transaction('rw', db.settings, async () => {
+    const settings = await getSettings()
+    const known = new Set(settings.openedBosses ?? [])
+    if (phaseIds.every((id) => known.has(id))) return
+    await db.settings.put({ ...settings, openedBosses: [...new Set([...known, ...phaseIds])] })
+  })
+}
 
 export async function getSettings(): Promise<Settings> {
   // Spread over the defaults so settings saved by older versions get the newer fields.

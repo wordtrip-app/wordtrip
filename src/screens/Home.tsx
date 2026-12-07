@@ -11,6 +11,7 @@ import { FEATURES, featureStatus, featuresOpenedBy, milestoneText, nextFeature, 
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
 import { phases } from '../content/index.ts'
 import { db, getSettings, type BossAttempt, type EnglishLevel } from '../db/db.ts'
+import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { nextTryAt } from '../game/boss.ts'
 import { routeCities } from '../game/route.ts'
 import { currentPlacementLeg, PLACEMENT_BONUS, PLACEMENT_TRIES, placementId, placementState } from '../game/placement.ts'
@@ -45,7 +46,7 @@ export default function Home() {
     const [days, cards, bosses, profile, settings, purchases, lessons] = await Promise.all([db.days.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings(), db.purchases.toArray(), db.schoolLessons.toArray()])
     const bonus = bonusKm(bosses)
     const km = totalKm(days, bonus)
-    const current = routeProgress(routeCities(profile?.homeCity), phases, cards, bosses).find((p) => p.status === 'current')
+    const current = routeProgress(routeCities(profile?.homeCity), phases, cards, bosses, undefined, settings.openedBosses).find((p) => p.status === 'current')
     const now = new Date()
     const tryAt = current?.bossReady ? nextTryAt(current.city.phaseId, bosses, now) : null
     return { km, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), spares: sparesLeft(purchases), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
@@ -54,6 +55,7 @@ export default function Home() {
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
       panel: tripState(bosses, profile?.level) }
   })
+  useRememberOpenedBosses(trip?.current ? [trip.current] : undefined)
 
   return (
     <section className="screen">

@@ -266,6 +266,14 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sti
 .trail-bar .learned { background: var(--green); }
 .trail-bar .learning { background: var(--yellow); }
 .trail-counts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.9rem; }
+.boss-goals { margin: 8px 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.boss-goals p { margin: 0; }
+.boss-goal { display: grid; grid-template-columns: 8.5em 1fr auto; align-items: center; gap: 8px; }
+.boss-goal-bar { height: 8px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+.boss-goal-bar > span { display: block; height: 100%; }
+.boss-goal-bar.learned > span { background: var(--green); }
+.boss-goal-bar.ready > span { background: linear-gradient(90deg, var(--green), var(--yellow)); }
+.boss-goal-done { font-weight: 600; }
 .trail-boss { font-weight: 600; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 50%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
 @media (prefers-reduced-motion: reduce) { .trail-stop.current .trail-icon { animation: none; } }
