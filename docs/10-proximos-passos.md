@@ -65,6 +65,8 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
   ~2 semanas de uso e ajustar se a prática livre estiver mudando muito o ritmo.
 - ✅ **Interface em inglês**, sugerida ao chegar no B1 (o campo `uiLanguage` já existe no perfil,
   sem tela ainda).
+- ✅ **Emojis repetidos** (regra "um emoji, uma função", docs/09): revisar os que já têm dois
+  sentidos, como 🎯 (Treino livre, Acertos, Treinar favoritos e Priorizar os mais fracos).
 - 💭 Se as ilustrações das cidades não ficarem boas, o Claude escreve os prompts e o Ronaldo testa
   gerar as imagens no Gemini.
 

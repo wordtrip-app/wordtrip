@@ -33,6 +33,12 @@ describe('Revisões: custom review rounds', () => {
     expect(matchesFilters(yellowA1, { ...NO_FILTERS, topics: [yellowA1.sense.topics[0]] })).toBe(true)
   })
 
+  it('can keep only the words repaired in the Oficina', () => {
+    const [yellowA1, redA2] = routeCandidates([answered(a1[0].id, true), answered(a2[0].id, false)], new Set([a2[0].id]))
+    expect(matchesFilters(yellowA1, { ...NO_FILTERS, repaired: true })).toBe(false)
+    expect(matchesFilters(redA2, { ...NO_FILTERS, repaired: true })).toBe(true)
+  })
+
   it('picks at random, a different order each time', () => {
     const pool = routeCandidates(a1.slice(0, 30).map((s) => answered(s.id, true)))
     const first = pickRound(pool, 20, false, now).map((c) => c.sense.id)
@@ -52,10 +58,10 @@ describe('Revisões: custom review rounds', () => {
   })
 
   it('carries the choices through the URL', () => {
-    const query = roundQuery({ levels: ['A1', 'A2'], lights: ['learned'], topics: ['food'] }, 30, true)
+    const query = roundQuery({ levels: ['A1', 'A2'], lights: ['learned'], topics: ['food'], repaired: true }, 30, true)
     expect(parseRoundQuery(new URLSearchParams(query))).toEqual({
-      filters: { levels: ['A1', 'A2'], lights: ['learned'], topics: ['food'] }, size: 30, weakestFirst: true,
+      filters: { levels: ['A1', 'A2'], lights: ['learned'], topics: ['food'], repaired: true }, size: 30, weakestFirst: true,
     })
-    expect(parseRoundQuery(new URLSearchParams('tipo=custom'))).toEqual({ filters: NO_FILTERS, size: 20, weakestFirst: false })
+    expect(parseRoundQuery(new URLSearchParams('tipo=custom'))).toEqual({ filters: { ...NO_FILTERS, repaired: false }, size: 20, weakestFirst: false })
   })
 })

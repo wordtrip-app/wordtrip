@@ -1,9 +1,8 @@
-import type { ReviewEntry, SchoolLesson, StudyCard, WorkshopSession } from '../db/db.ts'
-import { pickWeakWords } from './workshop.ts'
+import type { SchoolLesson, WorkshopSession } from '../db/db.ts'
 
-// The Oficina rival 🧰: when ten hard words pile up, Zé Ferrugem, a rival traveler, mocks them and
-// challenges the learner to a ten-word mini boss. His bank is every word that ever went through the
-// Oficina (or is in it now), even after it was fixed and left: it was hard once, so it counts. Winning gives ⛽ and a badge on the Mural; he
+// The Oficina rival 🧰: the Oficina repairs, Zé Ferrugem tests. When ten repaired words pile up, he
+// mocks them and challenges the learner to a ten-word mini boss. His bank is every word that went
+// through the Oficina. Winning gives ⛽ and a badge on the Mural; he
 // comes back with the next ten. The words stay in the normal reviews either way.
 // Each challenge is a schoolLessons row (rival:1, rival:2…) holding its words and record.
 
@@ -24,20 +23,17 @@ export interface RivalChallenge { round: number; senseIds: string[]; started: bo
 
 /**
  * The challenge waiting for the learner: one started and not won yet (same words until won), or a
- * new one when ten words of the bank not beaten before have piled up: the words that went through
- * the Oficina (oldest first), then the weak words in it now. `usable` leaves out what can't be
- * asked (dialogue lines).
+ * new one when ten repaired words not beaten before have piled up (oldest repair first). `usable`
+ * leaves out what can't be asked (dialogue lines).
  */
 export function rivalChallenge(
-  cards: StudyCard[], reviews: ReviewEntry[], lessons: SchoolLesson[], now: Date, usable: (senseId: string) => boolean = () => true,
-  workshops: Pick<WorkshopSession, 'at' | 'senseIds'>[] = [],
+  lessons: SchoolLesson[], workshops: Pick<WorkshopSession, 'at' | 'senseIds'>[], usable: (senseId: string) => boolean = () => true,
 ): RivalChallenge | null {
   const rounds = rivalRounds(lessons)
   const open = rounds.find((r) => !r.passedAt && r.senseIds?.length)
   if (open) return { round: roundOf(open), senseIds: open.senseIds!, started: true }
   const beaten = new Set(rounds.flatMap((r) => r.senseIds ?? []))
-  const passed = [...workshops].sort((a, b) => a.at.getTime() - b.at.getTime()).flatMap((w) => w.senseIds)
-  const bank = [...new Set([...passed, ...pickWeakWords(cards, reviews, now, Infinity)])]
+  const bank = [...new Set([...workshops].sort((a, b) => a.at.getTime() - b.at.getTime()).flatMap((w) => w.senseIds))]
   const fresh = bank.filter((id) => !beaten.has(id) && usable(id))
   if (fresh.length < RIVAL_WORDS) return null
   return { round: rounds.length + 1, senseIds: fresh.slice(0, RIVAL_WORDS), started: false }

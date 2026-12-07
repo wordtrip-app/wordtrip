@@ -2,7 +2,7 @@ import { Rating, State } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import type { StudyCard } from '../db/db.ts'
 import { checkAnswer, checkBest, hintFor, wrongWords } from './answer.ts'
-import { applyKnownShortcut, applyReview, lightOf, newStudyCard } from './scheduler.ts'
+import { applyKnownShortcut, applyReview, effectiveRating, lightOf, newStudyCard } from './scheduler.ts'
 import { finalScore, toRating } from './scoring.ts'
 
 const base = { selfScore: 10, correct: true, typo: false, usedTranslation: false, usedHint: false }
@@ -82,6 +82,25 @@ describe('scheduling', () => {
     const wrong = applyReview(fresh, Rating.Again, 2, false, now)
     expect(lightOf(wrong.fsrs)).toBe('discovering')
     expect(lightOf(applyReview(wrong, Rating.Good, 8, true, now).fsrs)).toBe('learning')
+  })
+
+  it('never turns a card green through same-day repeats', () => {
+    let card = applyReview(newStudyCard('en:go:v:1', 'route', now), Rating.Good, 8, true, now)
+    card = applyReview(card, Rating.Good, 8, true, card.fsrs.due)
+    const later = new Date(card.fsrs.due.getTime() + 60 * 60 * 1000)
+    expect(effectiveRating(card.fsrs, later, Rating.Easy)).toBe(Rating.Easy)
+    card = applyReview(card, Rating.Easy, 10, true, later)
+    const firstInterval = card.fsrs.scheduled_days
+    for (let i = 1; i <= 5; i++) card = applyReview(card, Rating.Easy, 10, true, new Date(later.getTime() + i * 60 * 60 * 1000))
+    expect(card.fsrs.scheduled_days).toBe(firstInterval)
+    const wrong = applyReview(card, Rating.Again, 0, false, new Date(later.getTime() + 7 * 60 * 60 * 1000))
+    expect(lightOf(wrong.fsrs)).toBe('discovering')
+  })
+
+  it('lets a card in its first steps go on today, with Easy counted as Good', () => {
+    const card = applyReview(newStudyCard('en:go:v:1', 'route', now), Rating.Again, 0, false, now)
+    expect(effectiveRating(card.fsrs, new Date(now.getTime() + 60_000), Rating.Easy)).toBe(Rating.Good)
+    expect(effectiveRating(card.fsrs, new Date(now.getTime() + 60_000), Rating.Good)).toBe(Rating.Good)
   })
 
   it('sends a "Já sei" card out of the red state', () => {

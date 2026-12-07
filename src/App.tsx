@@ -28,6 +28,7 @@ import Grammar from './screens/Grammar.tsx'
 import Directions from './screens/Directions.tsx'
 import Workshop from './screens/Workshop.tsx'
 import Rival from './screens/Rival.tsx'
+import Anchors from './screens/Anchors.tsx'
 import Hotel from './screens/Hotel.tsx'
 import { mayLeave } from './game/examGuard.ts'
 import { forgiveHungTests } from './game/attempts.ts'
@@ -114,6 +115,7 @@ export default function App() {
           <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
           <Route path="/oficina" element={<FeatureGate id="workshop"><Workshop /></FeatureGate>} />
           <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
+          <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />
           <Route path="/ditado" element={<Dictation />} />
           <Route path="/favoritos" element={<Favorites />} />
           <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />

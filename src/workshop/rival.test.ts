@@ -1,32 +1,28 @@
 import 'fake-indexeddb/auto'
-import { createEmptyCard } from 'ts-fsrs'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { db, type SchoolLesson, type StudyCard } from '../db/db.ts'
+import { db, type SchoolLesson } from '../db/db.ts'
 import { RIVAL_FUEL, rivalBadges, rivalChallenge, rivalFuel, taunt } from './rival.ts'
 import { saveRival, startRival } from './rivalStore.ts'
 
 const now = new Date('2026-12-01T12:00:00Z')
-const card = (senseId: string, lapses: number): StudyCard => ({
-  id: `${senseId}#meaning`, senseId, kind: 'meaning', mode: 'choice', choiceStreak: 0, typingFailStreak: 0,
-  source: 'route', fsrs: { ...createEmptyCard(now), lapses, stability: 1 }, createdAt: now,
-})
-const weak = (n: number, from = 0) => Array.from({ length: n }, (_, i) => card(`w${from + i}`, 20 - i))
+const ids = (n: number, from = 0) => Array.from({ length: n }, (_, i) => `w${from + i}`)
+/** One Oficina session that repaired these words, `daysAgo` days ago. */
+const repaired = (senseIds: string[], daysAgo = 1) => ({ at: new Date(now.getTime() - daysAgo * 86400000), senseIds })
 
 describe('rivalChallenge', () => {
-  it('waits for ten weak words', () => {
-    expect(rivalChallenge(weak(9), [], [], now)).toBeNull()
-    const c = rivalChallenge(weak(12), [], [], now)!
+  it('waits for ten words repaired in the Oficina, oldest repair first', () => {
+    expect(rivalChallenge([], [repaired(ids(9))])).toBeNull()
+    const c = rivalChallenge([], [repaired(ids(2, 50), 1), repaired(ids(10), 5)])!
     expect(c).toMatchObject({ round: 1, started: false })
-    expect(c.senseIds).toHaveLength(10)
-    expect(c.senseIds[0]).toBe('w0')
+    expect(c.senseIds).toEqual(ids(10))
   })
 
   it('keeps the words of a started challenge until it is won, then needs ten new ones', () => {
-    const started: SchoolLesson = { id: 'rival:1', best: 5, total: 10, senseIds: weak(10).map((c) => c.senseId) }
-    expect(rivalChallenge(weak(10, 50), [], [started], now)).toMatchObject({ round: 1, started: true, senseIds: started.senseIds })
+    const started: SchoolLesson = { id: 'rival:1', best: 5, total: 10, senseIds: ids(10) }
+    expect(rivalChallenge([started], [repaired(ids(10, 50))])).toMatchObject({ round: 1, started: true, senseIds: started.senseIds })
     const won = { ...started, passedAt: now }
-    expect(rivalChallenge([...weak(10), ...weak(9, 50)], [], [won], now)).toBeNull()
-    expect(rivalChallenge([...weak(10), ...weak(10, 50)], [], [won], now)).toMatchObject({ round: 2, started: false })
+    expect(rivalChallenge([won], [repaired([...ids(10), ...ids(9, 50)])])).toBeNull()
+    expect(rivalChallenge([won], [repaired([...ids(10), ...ids(10, 50)])])).toMatchObject({ round: 2, started: false })
     expect(rivalFuel([won])).toBe(RIVAL_FUEL)
     expect(rivalBadges([won])[0].text).toContain('Zé Ferrugem')
   })

@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { InfoIcon } from '../components/Info.tsx'
 import RoundSize from '../components/RoundSize.tsx'
 import { clampSize } from '../components/roundSize.ts'
@@ -11,12 +11,16 @@ import { TOPIC_PT } from '../game/preview.ts'
 import { matchesFilters, ROUND_DEFAULT, ROUND_MAX, roundQuery, routeCandidates, type RoundCandidate, type RoundFilters } from '../study/customRound.ts'
 import { LIGHTS } from '../study/lights.ts'
 import type { Light } from '../study/scheduler.ts'
+import { lastRepairs } from '../workshop/workshop.ts'
 
 // 🔁 Revisões (Autoescola): the traveler builds a round from the route cards already answered,
-// with three filters (level, traffic light, theme), the size and "weakest first". The cards are
+// with three filters (level, traffic light, theme), "only Oficina words", the size and "weakest first". The cards are
 // drawn when the round starts, so the same filters never bring the same order twice.
 
 const LIGHT_ORDER: Light[] = ['discovering', 'learning', 'learned']
+
+/** The three list filters (the Oficina one is a plain switch). */
+type ListFilter = 'levels' | 'lights' | 'topics'
 
 /** A filter card: folds open on its title, with an on/off switch beside it. */
 function FilterFold({ title, on, summary, onToggle, children }: { title: string; on: boolean; summary: string; onToggle: (on: boolean) => void; children: ReactNode }) {
@@ -49,8 +53,13 @@ function toggled<T>(list: T[], item: T): T[] {
 
 export default function Reviews() {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const cards = useLiveQuery(() => db.cards.toArray())
-  const candidates = useMemo<RoundCandidate[]>(() => (cards ? routeCandidates(cards) : []), [cards])
+  const workshops = useLiveQuery(() => db.workshops.toArray())
+  const candidates = useMemo<RoundCandidate[]>(
+    () => (cards && workshops ? routeCandidates(cards, new Set(lastRepairs(workshops).keys())) : []), [cards, workshops])
+  // The Oficina links here with ?oficina=1 to train the words it repaired.
+  const [repaired, setRepaired] = useState(params.get('oficina') === '1')
   const [on, setOn] = useState({ levels: false, lights: false, topics: false })
   const [picked, setPicked] = useState<RoundFilters>({ levels: [], lights: [], topics: [] })
   const [size, setSize] = useState(ROUND_DEFAULT)
@@ -61,18 +70,19 @@ export default function Reviews() {
     levels: on.levels ? picked.levels : [],
     lights: on.lights ? picked.lights : [],
     topics: on.topics ? picked.topics : [],
+    repaired,
   }
   const count = (f: RoundFilters) => candidates.filter((c) => matchesFilters(c, f)).length
   const available = count(filters)
   const max = Math.min(available, ROUND_MAX)
 
-  if (!cards) return <section className="screen"><p className="muted">Carregando…</p></section>
+  if (!cards || !workshops) return <section className="screen"><p className="muted">Carregando…</p></section>
 
   const levels = LEGS.filter((l) => candidates.some((c) => c.cefr === l.cefr))
   const topics = TOPICS.filter((t) => candidates.some((c) => c.sense.topics.includes(t))).sort((a, b) => TOPIC_PT[a].localeCompare(TOPIC_PT[b]))
-  const summary = (key: keyof RoundFilters, labels: string[]) => (!on[key] ? 'todos' : labels.length ? labels.join(', ') : 'escolha abaixo')
+  const summary = (key: ListFilter, labels: string[]) => (!on[key] ? 'todos' : labels.length ? labels.join(', ') : 'escolha abaixo')
 
-  const chip = (key: keyof RoundFilters, value: Cefr | Light | Topic, label: string) => (
+  const chip = (key: ListFilter, value: Cefr | Light | Topic, label: string) => (
     <button key={value} className="chip" disabled={!on[key]} aria-pressed={on[key] && (picked[key] as string[]).includes(value)}
       onClick={() => setPicked((p) => ({ ...p, [key]: toggled(p[key] as string[], value) }))}>
       {label} <small className="muted">{count({ ...filters, [key]: [value] })}</small>
@@ -99,6 +109,15 @@ export default function Reviews() {
         summary={summary('topics', picked.topics.map((t) => TOPIC_PT[t]))}>
         <div className="chips">{topics.map((t) => chip('topics', t, TOPIC_PT[t]))}</div>
       </FilterFold>
+
+      {candidates.some((c) => c.repaired) && (
+        <div className="card">
+          <label className="toggle">
+            <input type="checkbox" checked={repaired} onChange={(e) => setRepaired(e.target.checked)} />
+            🔧 Só palavras consertadas na Oficina <small className="muted">{count({ ...filters, repaired: true })}</small>
+          </label>
+        </div>
+      )}
 
       <div className="card settings-group">
         <p><strong>{available}</strong> {available === 1 ? 'card' : 'cards'} com esses filtros.</p>

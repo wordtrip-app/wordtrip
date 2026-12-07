@@ -5,7 +5,7 @@ import type { StudyCard } from '../db/db.ts'
 import { lightOf, retrievability, type Light } from './scheduler.ts'
 
 // "Revisões" in the Autoescola: a round the traveler builds with filters (level, traffic light,
-// theme) over the route cards already answered. Picked at random every time, or the weakest
+// theme, and "only words repaired in the Oficina") over the route cards already answered. Picked at random every time, or the weakest
 // first; answers count like any review.
 
 /** Each filter lists what it keeps; an empty list means the filter is off (everything passes). */
@@ -13,6 +13,8 @@ export interface RoundFilters {
   levels: Cefr[]
   lights: Light[]
   topics: Topic[]
+  /** Only words that went through the Oficina. */
+  repaired?: boolean
 }
 
 export const NO_FILTERS: RoundFilters = { levels: [], lights: [], topics: [] }
@@ -23,13 +25,15 @@ export interface RoundCandidate {
   sense: Sense
   cefr: Cefr
   light: Light
+  /** Went through the Oficina. */
+  repaired: boolean
 }
 
 export const ROUND_DEFAULT = 20
 export const ROUND_MAX = 50
 
 /** Route cards already answered (they have a traffic-light color); packs and the Explorer stay out. */
-export function routeCandidates(cards: StudyCard[]): RoundCandidate[] {
+export function routeCandidates(cards: StudyCard[], repaired: Set<string> = new Set()): RoundCandidate[] {
   const out: RoundCandidate[] = []
   for (const card of cards) {
     if (card.fsrs.state === State.New) continue
@@ -37,7 +41,7 @@ export function routeCandidates(cards: StudyCard[]): RoundCandidate[] {
     const phase = getPhaseOfSense(card.senseId)
     const sense = getSense(card.senseId)
     if (!light || !phase || !sense) continue
-    out.push({ card, sense, cefr: phase.cefr, light })
+    out.push({ card, sense, cefr: phase.cefr, light, repaired: repaired.has(card.senseId) })
   }
   return out
 }
@@ -46,6 +50,7 @@ export function matchesFilters(c: RoundCandidate, f: RoundFilters): boolean {
   if (f.levels.length && !f.levels.includes(c.cefr)) return false
   if (f.lights.length && !f.lights.includes(c.light)) return false
   if (f.topics.length && !c.sense.topics.some((t) => f.topics.includes(t))) return false
+  if (f.repaired && !c.repaired) return false
   return true
 }
 
@@ -79,6 +84,7 @@ export function roundQuery(f: RoundFilters, size: number, weakestFirst: boolean)
   if (f.levels.length) p.set('nivel', f.levels.join(','))
   if (f.lights.length) p.set('cor', f.lights.join(','))
   if (f.topics.length) p.set('tema', f.topics.join(','))
+  if (f.repaired) p.set('oficina', '1')
   if (weakestFirst) p.set('fracos', '1')
   return p.toString()
 }
@@ -93,7 +99,7 @@ export function parseRoundQuery(p: URLSearchParams): RoundRequest {
   const list = <T extends string>(key: string) => (p.get(key)?.split(',').filter(Boolean) ?? []) as T[]
   const size = Number(p.get('n'))
   return {
-    filters: { levels: list<Cefr>('nivel'), lights: list<Light>('cor'), topics: list<Topic>('tema') },
+    filters: { levels: list<Cefr>('nivel'), lights: list<Light>('cor'), topics: list<Topic>('tema'), repaired: p.get('oficina') === '1' },
     size: Number.isFinite(size) && size > 0 ? Math.min(size, ROUND_MAX) : ROUND_DEFAULT,
     weakestFirst: p.get('fracos') === '1',
   }
