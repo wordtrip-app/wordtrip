@@ -13,9 +13,32 @@ export type Light = 'discovering' | 'learning' | 'learned'
 /** The stored FSRS card, plus whether its last answer was wrong. */
 export type TrackedCard = StoredCard
 
+/** Same calendar day (the learner's local time). */
+const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString()
+
+/** Whether the card was already answered earlier on this calendar day. */
+export const answeredToday = (card: FsrsCard, now: Date) => !!card.last_review && sameDay(new Date(card.last_review), now)
+
+/**
+ * Same-day repeats (Revisões, Revisitar a cidade, Treinar…) can't fake learning: green needs the
+ * passing of time. Measured with ts-fsrs, repeated Easy answers in one afternoon stretch an 11-day
+ * interval to 25+, and even repeated Good answers near 21 days can cross it through the fuzz.
+ * So, for a card answered earlier today:
+ * - already in review (graduated): a right answer leaves its schedule as it is; a wrong one counts;
+ * - still in its first steps (or relearning): Easy counts as Good, so the steps go on normally.
+ * Returns null when the answer must not move the schedule. Invisible to the learner.
+ */
+export function effectiveRating(card: FsrsCard, now: Date, rating: Grade): Grade | null {
+  if (!answeredToday(card, now)) return rating
+  if (card.state === State.Review) return rating === Rating.Again ? rating : null
+  return rating === Rating.Easy ? Rating.Good : rating
+}
+
 /** One FSRS step that also remembers whether the answer was wrong. */
 function step(card: FsrsCard, now: Date, rating: Grade): TrackedCard {
-  return { ...scheduler.next(card, now, rating).card, missed: rating === Rating.Again }
+  const effective = effectiveRating(card, now, rating)
+  if (effective === null) return { ...card, missed: false }
+  return { ...scheduler.next(card, now, effective).card, missed: effective === Rating.Again }
 }
 
 export function newStudyCard(senseId: string, source: CardSource, now: Date, mode: AnswerMode = 'choice'): StudyCard {

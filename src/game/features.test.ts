@@ -11,10 +11,10 @@ describe('panel that grows with the trip', () => {
     expect(tripState([], 'beginner').license).toBe(true)
   })
 
-  it('opens Revisões at the end of A1 (the Foz do Iguaçu boss)', () => {
+  it('opens Revisões at the Manaus boss (city 8)', () => {
     const licensed = tripState([won('school:cnh')], 'zero')
     expect(featureStatus('reviews', licensed)).toBe('locked')
-    expect(featureStatus('reviews', tripState([won('en:a1:12')], 'zero'))).toBe('open')
+    expect(featureStatus('reviews', tripState([won('en:a1:08')], 'zero'))).toBe('open')
   })
 
   it('shows features locked before opening them, like a shop window', () => {
