@@ -42,8 +42,10 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **Aberto uma vez, não fecha mais:** a cidade entra em `settings.openedBosses` assim que bate as
   duas metas (Início, mapa ou tela do chefão), e um chefão já tentado também conta como aberto.
   Depois disso valem só as regras de tentativas e espera.
-- No mapa e na tela do chefão, enquanto ele não abre, aparecem as **duas metas** com barras
-  próprias (`BossGoals`): 🟢 aprendidas e 🟡 + 🟢 no total.
+- No mapa, logo abaixo do semáforo da cidade, e na tela do chefão, enquanto ele não abre, aparece
+  **uma linha de texto** com as duas metas calculadas para a cidade (`BossGoals`): `⚔️ Para abrir o
+  chefão: pelo menos 15 palavras 🟢 e 40 em 🟡 ou 🟢.` A tela do chefão acrescenta a contagem atual
+  (no mapa o semáforo já mostra). A linha some quando o chefão abre.
 - **Prova do chefão (A1 e A2):** 20 perguntas escritas (fronteira: **50**, com palavras do trecho
   inteiro), só com palavras já estudadas, cada uma com uma frase sorteada, sem tradução e sem dica.
 - **Chefão do B1 em diante:** uma **conversa** com o personagem, sorteada entre 2 ou mais

@@ -23,7 +23,7 @@ import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_PASS_SHARE, bossPool, hasPassed, isBorder, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, questionCount, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
-import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, routeProgress } from '../game/progress.ts'
+import { routeProgress } from '../game/progress.ts'
 import BossGoals from '../components/BossGoals.tsx'
 import { checkAnswer, checkBest, type AnswerCheck } from '../study/answer.ts'
 import { timeUntil } from '../study/when.ts'
@@ -221,10 +221,7 @@ export default function Boss() {
             <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
           </>
         ) : !progress?.bossReady ? (
-          <>
-            <p className="muted">O chefão abre quando {Math.round(BOSS_READY_SHARE * 100)}% das palavras da cidade estiverem amarelas ou verdes, sendo pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% verdes: assim você chega à prova depois de algumas revisões, e não só da primeira rodada. Depois de aberto, ele não fecha mais.</p>
-            {progress && <BossGoals progress={progress} />}
-          </>
+          progress && <BossGoals progress={progress} showNow />
         ) : tryAt > now ? (
           <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}. Enquanto isso, revise as palavras que escaparam.</p>
         ) : (
