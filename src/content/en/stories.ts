@@ -390,4 +390,32 @@ export const STORIES: Record<string, CityStory> = {
       en: "In 1896, gold was found in a creek near the Klondike River, and tens of thousands of people headed north. Dawson grew to about 30,000 people and then shrank to a few hundred when the gold ran out. Today the whole Yukon has about 45,000 people, most of them in Whitehorse, and the northern lights fill the sky from late August to April.",
     },
   },
+  'en:b2:05': {
+    boss: { name: "Doug, o guarda-parque rigoroso", icon: "🐻", about: "Ele patrulha as estradas do parque há vinte anos e não deixa passar nenhuma regra, mas também é vereador e quer empregos para a cidade. Só deixa seguir viagem quem conversa com ele em inglês sobre multas, ursos e o futuro de Banff, com bons argumentos." },
+    curiosity: {
+      pt: "Banff é o parque nacional mais antigo do Canadá, criado em 1885 depois que trabalhadores da ferrovia encontraram fontes termais numa caverna. Na rodovia que corta o parque, dezenas de passagens para animais, por cima e por baixo da pista, reduziram os atropelamentos de animais grandes em mais de 80%. E só pode morar na cidade quem trabalha ou estuda dentro do parque.",
+      en: "Banff is Canada’s oldest national park, created in 1885 after railway workers found hot springs in a cave. On the highway through the park, dozens of wildlife crossings, over and under the road, have cut collisions with large animals by more than 80%. And only people who work or study inside the park can live in the town.",
+    },
+  },
+  'en:b2:06': {
+    boss: { name: "Brenda, a gerente do hotel-castelo", icon: "🏰", about: "Ela comanda o hotel mais famoso da beira do lago e acha que hóspede que paga caro merece tudo, até carro na porta do outro lago. Só deixa seguir viagem quem reclama com educação em inglês e defende um parque aberto para todos." },
+    curiosity: {
+      pt: "A cor azul-turquesa do Lago Louise vem de um pó finíssimo de rocha que as geleiras moem e a água derretida traz até o lago; esse pó reflete a luz do sol. A estrada para o vizinho Lago Moraine fechou para carros particulares em 2023: hoje se chega lá de ônibus, de bicicleta ou a pé. E a casa de chá do Lago Agnes, no alto de uma trilha, funciona há mais de cem anos.",
+      en: "Lake Louise gets its turquoise color from very fine rock powder that glaciers grind and meltwater carries into the lake; the powder reflects sunlight. The road to nearby Moraine Lake closed to private cars in 2023: today you get there by bus, by bike or on foot. And the Lake Agnes teahouse, at the top of a trail, has been open for more than a hundred years.",
+    },
+  },
+  'en:b2:07': {
+    boss: { name: "Wade, o organizador do rodeio", icon: "🤠", about: "Ele organiza o rodeio há trinta anos e ainda tem uma loja de botas no centro. Defende a tradição com unhas e dentes. Só deixa seguir viagem quem debate com ele em inglês sobre o bem-estar dos animais e não aceita bota com defeito calado." },
+    curiosity: {
+      pt: "O Calgary Stampede começou em 1912 e se chama de “o maior espetáculo ao ar livre do mundo”: são dez dias em julho, com mais de um milhão de visitantes, rodeio, corridas de carroça e café da manhã de panquecas grátis pela cidade. No inverno, o vento chinook desce das Montanhas Rochosas e pode subir a temperatura em mais de 20 graus em poucas horas. E o centro tem uma das maiores redes de passarelas suspensas do mundo.",
+      en: "The Calgary Stampede started in 1912 and calls itself “the greatest outdoor show on earth”: ten days in July, with more than a million visitors, rodeo, chuckwagon races and free pancake breakfasts all over town. In winter, the chinook wind comes down from the Rocky Mountains and can raise the temperature by more than 20 degrees in a few hours. And downtown has one of the largest skywalk networks in the world.",
+    },
+  },
+  'en:b2:08': {
+    boss: { name: "Earl, o fazendeiro de Montana", icon: "🦬", about: "Ele cria gado na divisa do parque há cinquenta anos, não gosta nada dos lobos e ainda é dono do camping da entrada. Só deixa seguir viagem quem debate com ele em inglês sobre a natureza e defende a vaga reservada sem perder a calma." },
+    curiosity: {
+      pt: "Yellowstone foi o primeiro parque nacional do mundo, criado em 1872. Ele fica em cima de um supervulcão e guarda cerca de metade dos gêiseres do planeta; o Old Faithful entra em erupção mais ou menos a cada hora e meia. Os lobos sumiram do parque nos anos 1920 e foram trazidos de volta em 1995: com eles, os alces mudaram de comportamento, e salgueiros e castores voltaram às margens dos rios.",
+      en: "Yellowstone was the world’s first national park, created in 1872. It sits on a supervolcano and has about half of the planet’s geysers; Old Faithful erupts roughly every hour and a half. Wolves disappeared from the park in the 1920s and were brought back in 1995: with them, the elk changed their behavior, and willows and beavers returned to the riverbanks.",
+    },
+  },
 }

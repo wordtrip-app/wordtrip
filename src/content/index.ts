@@ -53,11 +53,15 @@ import { phase51 } from './en/phases/51-anchorage.ts'
 import { phase52 } from './en/phases/52-denali.ts'
 import { phase53 } from './en/phases/53-juneau.ts'
 import { phase54 } from './en/phases/54-yukon.ts'
+import { phase55 } from './en/phases/55-banff.ts'
+import { phase56 } from './en/phases/56-lake-louise.ts'
+import { phase57 } from './en/phases/57-calgary.ts'
+import { phase58 } from './en/phases/58-yellowstone.ts'
 import { packs } from './en/packs/index.ts'
 import { EXTRA_EXAMPLES } from './en/examples/index.ts'
 import type { City, Pack, Phase, Sense } from './types.ts'
 
-export const phases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54]
+export const phases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58]
 export const cities = allCities
 export { packs }
 
