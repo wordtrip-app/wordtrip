@@ -6,7 +6,7 @@ quando. PRs só de documentação não sobem a versão.
 
 | Versão | Data | PR | O que mudou |
 |---|---|---|---|
-| 1.46 | 07/12 | #TBD | Conteúdo dividido em um arquivo por nível (A1, A2, B1, B2), separado do código: nenhum arquivo chega perto do limite de 5 MB do modo offline |
+| 1.46 | 07/12 | #132 | Conteúdo dividido em um arquivo por nível (A1, A2, B1, B2), separado do código: nenhum arquivo chega perto do limite de 5 MB do modo offline |
 | 1.44 | 06/12 | #130 | Cidades 51 a 54: Anchorage, Denali, Juneau e Yukon: início do B2 (expressões idiomáticas, diálogo longo e chefões de argumentação) |
 | 1.43 | 06/12 | #129 | 📘 Manual reorganizado: 7 grupos retráteis com tópicos curtos em bullets, tudo fechado ao entrar, e busca no topo |
 | 1.42 | 06/12 | #128 | 🔁 Revisões na Autoescola (filtros de nível, semáforo e tema; sorteio ou mais fracos); aviso quando a cidade de partida já é um destino da rota |
