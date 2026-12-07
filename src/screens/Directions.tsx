@@ -7,6 +7,7 @@ import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { useExamGuard } from '../game/examGuard.ts'
+import { trailBossStatus } from '../game/testStats.ts'
 import {
   BOSS_PASS, BOSS_ROUTES, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
   TOWN, TRAIN_ROUND, wordRound, type DirectionsChallenge, type DirectionsQuestion, type Route,
@@ -43,7 +44,7 @@ function Trail() {
           <details key={c.id} className={`card ipa-stage ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={open && !won}>
             <summary>
               <span className="ipa-stage-icon" aria-hidden="true">{open ? c.icon : soon ? '🚧' : '🔒'}</span>
-              <span><strong>Desafio {i + 1} · {c.name}</strong><span className="muted"> · {won ? '🥇 mini chefão vencido' : open ? 'aberto' : soon ? 'em breve' : 'fechado'}</span></span>
+              <span><strong>Desafio {i + 1} · {c.name}</strong><span className="muted"> · {trailBossStatus(lessons.find((l) => l.id === directionsLessonId(c.id))) ?? (open ? 'aberto' : soon ? 'em breve' : 'fechado')}</span></span>
             </summary>
             <p>{c.about}</p>
             {!open && !soon && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}

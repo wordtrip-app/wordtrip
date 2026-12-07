@@ -18,7 +18,7 @@ import { CATEGORIES, LEVELS, makeSession, maskTime, type Category, type Exercise
 import { answerNumberCard, previewNumberCard, saveNumberBoss, type NumberRating } from '../numbers/store.ts'
 import {
   BOSS_PASS, BOSS_READY_SHARE, numberCardId, BOSS_ROUND, bossReady, bossRound, CORE_STAGES, DECK_SIZE, deckLights, FINAL_BOSS, finalOpen, finalQuestions,
-  ADVANCED_CHALLENGE, NUMBER_CHALLENGES, NUMBER_STAGES, NUMBERS_BADGE, stageTitle, numberBeaten, numberStageOpen, gateOpen, opensAfter, stageById, trainingRound, type NumberStage, type TrailTrip,
+  ADVANCED_CHALLENGE, NUMBER_CHALLENGES, NUMBER_STAGES, NUMBERS_BADGE, stageTitle, numberBeaten, numberLessonId, numberStageOpen, gateOpen, opensAfter, stageById, trainingRound, type NumberStage, type TrailTrip,
 } from '../numbers/trail.ts'
 import { cities } from '../content/index.ts'
 import { totalKm } from '../game/progress.ts'
@@ -29,6 +29,7 @@ import LightBadge from '../components/LightBadge.tsx'
 import { lightOf } from '../study/scheduler.ts'
 import { timeUntil } from '../study/when.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
+import { trailBossStatus } from '../game/testStats.ts'
 
 // 🔢 Números: a trail of ten stages (numbers, times, dates, years, prices, measures and three of
 // spoken math), each a deck of 30 cards with traffic lights and closed by a mini boss, then a final
@@ -139,12 +140,13 @@ function Level({ stage: s, single, open, early, focus, lessons, cards, dev }: {
   stage: NumberStage; single: boolean; open: boolean; early: boolean; focus: boolean; lessons: SchoolLesson[]; cards: NumberCard[]; dev: boolean
 }) {
   const won = numberBeaten(s.id, lessons)
+  const status = trailBossStatus(lessons.find((l) => l.id === numberLessonId(s.id)))
   const lights = deckLights(s, cards)
   const ready = won || dev || bossReady(s, cards)
   const before = s.after ? stageById(s.after) : undefined
   const body = (
     <>
-      {single && won && <p className="muted">🥇 mini chefão vencido</p>}
+      {single && status && <p className="muted">{status}</p>}
       <p>{s.about}</p>
       {!open && (
         <p className="muted">🔒 Abre quando você vencer o mini chefão de {before?.name.split(':')[0]}.</p>
@@ -172,7 +174,7 @@ function Level({ stage: s, single, open, early, focus, lessons, cards, dev }: {
     <details className={classes} open={focus}>
       <summary>
         <span className="level-icon" aria-hidden="true">{open ? s.icon : '🔒'}</span>
-        <span>{s.name} <span className="muted">· {won ? '🥇 mini chefão vencido' : open ? 'aberto' : 'fechado'}</span></span>
+        <span>{s.name} <span className="muted">· {status ?? (open ? 'aberto' : 'fechado')}</span></span>
       </summary>
       {body}
     </details>

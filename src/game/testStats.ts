@@ -67,3 +67,14 @@ export function bestPct(testId: string, attempts: BossAttempt[]): number | undef
 export function medalFor(pct: number): string {
   return pct >= 70 ? '🥇' : pct >= 40 ? '🥈' : '🥉'
 }
+
+/**
+ * Status of a side-trail mini boss, from its saved row (best right answers out of total), like the
+ * map shows the city boss: "🥇 mini chefão vencido · melhor nota: 80%" once beaten, or the medal of
+ * the best score so far ("🥈 melhor nota: 55%"). Undefined while it was never taken.
+ */
+export function trailBossStatus(row: { best: number; total: number; passedAt?: Date } | undefined, boss = 'mini chefão'): string | undefined {
+  if (!row?.total) return undefined
+  const pct = Math.floor((row.best / row.total) * 100)
+  return row.passedAt ? `🥇 ${boss} vencido · melhor nota: ${pct}%` : `${medalFor(Math.min(pct, 69))} melhor nota: ${pct}%`
+}

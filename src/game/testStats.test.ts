@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { realTries, testStats } from './testStats.ts'
+import { realTries, testStats, trailBossStatus } from './testStats.ts'
 
 const day = (n: number) => new Date(2026, 10, n, 12)
 
@@ -23,5 +23,20 @@ describe('test stats', () => {
       { phaseId: 'en:a1:02', at: day(6), correct: 40, total: 50, passed: true, skipped: true },
     ]
     expect(realTries(attempts).map((a) => a.phaseId)).toEqual(['placement:A1'])
+  })
+})
+
+describe('trailBossStatus', () => {
+  it('is empty while the mini boss was never taken', () => {
+    expect(trailBossStatus(undefined)).toBeUndefined()
+    expect(trailBossStatus({ best: 0, total: 0 })).toBeUndefined()
+  })
+  it('shows the gold medal and the best score once beaten', () => {
+    expect(trailBossStatus({ best: 8, total: 10, passedAt: day(3) })).toBe('🥇 mini chefão vencido · melhor nota: 80%')
+    expect(trailBossStatus({ best: 16, total: 20, passedAt: day(3) }, 'chefão')).toBe('🥇 chefão vencido · melhor nota: 80%')
+  })
+  it('shows the medal of the best score while not beaten', () => {
+    expect(trailBossStatus({ best: 11, total: 20 })).toBe('🥈 melhor nota: 55%')
+    expect(trailBossStatus({ best: 3, total: 10 })).toBe('🥉 melhor nota: 30%')
   })
 })
