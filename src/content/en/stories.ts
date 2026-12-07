@@ -418,4 +418,32 @@ export const STORIES: Record<string, CityStory> = {
       en: "Yellowstone was the world’s first national park, created in 1872. It sits on a supervolcano and has about half of the planet’s geysers; Old Faithful erupts roughly every hour and a half. Wolves disappeared from the park in the 1920s and were brought back in 1995: with them, the elk changed their behavior, and willows and beavers returned to the riverbanks.",
     },
   },
+  'en:b2:09': {
+    boss: { name: "Gus, o dono da locadora de motos", icon: "🏍️", about: "Ele aluga motos para o grande encontro de motoqueiros de agosto e é patriota até a alma. Só deixa seguir viagem quem debate com ele em inglês sobre a história do monumento e defende o próprio depósito com provas na mão." },
+    curiosity: {
+      pt: "Os quatro rostos do Monte Rushmore (Washington, Jefferson, Theodore Roosevelt e Lincoln) foram esculpidos entre 1927 e 1941 por cerca de 400 trabalhadores, e a maior parte da rocha saiu com dinamite. As Black Hills são sagradas para o povo lakota: um tratado de 1868 garantia essas terras a eles, mas o governo as tomou depois que encontraram ouro. Em 1980, a Suprema Corte mandou pagar uma indenização, e os lakotas recusaram o dinheiro: querem a terra.",
+      en: "The four faces of Mount Rushmore (Washington, Jefferson, Theodore Roosevelt and Lincoln) were carved between 1927 and 1941 by about 400 workers, and most of the rock was removed with dynamite. The Black Hills are sacred to the Lakota people: an 1868 treaty promised the land to them, but the government took it after gold was found. In 1980, the Supreme Court ordered compensation, and the Lakota refused the money: they want the land.",
+    },
+  },
+  'en:b2:10': {
+    boss: { name: "Chad, o incorporador imobiliário", icon: "🏗️", about: "Ele quer encher Denver de torres de luxo e acha que barulho de obra é sinal de progresso. Só deixa seguir viagem quem debate com ele em inglês sobre aluguéis e despejos e consegue um desconto quando a obra não deixa ninguém dormir." },
+    curiosity: {
+      pt: "Denver é a “cidade a uma milha de altitude”: um degrau da escadaria do Capitólio estadual fica exatamente a 1.609 metros acima do nível do mar. O Colorado tem mais de cinquenta montanhas com mais de 14 mil pés (uns 4.270 metros), e quem sobe todas coleciona as “fourteeners”. Perto da cidade, um anfiteatro de shows foi construído entre duas pedras vermelhas gigantes, com um som famoso no mundo todo.",
+      en: "Denver is the “Mile High City”: one step of the state capitol’s staircase is exactly 1,609 meters above sea level. Colorado has more than fifty mountains over 14,000 feet (about 4,270 meters), and people who climb them all collect the “fourteeners”. Near the city, a concert amphitheater was built between two giant red rocks, and its sound is famous all over the world.",
+    },
+  },
+  'en:b2:11': {
+    boss: { name: "Sal, o pizzaiolo e candidato a vereador", icon: "🍕", about: "Ele faz a pizza de massa alta mais famosa do bairro e agora quer ser vereador. Defende as duas coisas com paixão. Só deixa seguir viagem quem debate com ele em inglês, de pizza a transporte público, sem perder o bom humor." },
+    curiosity: {
+      pt: "Em 1871, um grande incêndio destruiu boa parte de Chicago, e a cidade se reconstruiu com aço: em 1885, ergueu o que muitos consideram o primeiro arranha-céu do mundo, com dez andares. Em 1900, engenheiros inverteram o curso do rio para ele correr para longe do lago, e desde 1962 o rio é tingido de verde no Dia de São Patrício. A pizza de massa alta nasceu aqui nos anos 1940.",
+      en: "In 1871, a great fire destroyed much of Chicago, and the city rebuilt itself with steel: in 1885, it put up what many people consider the world’s first skyscraper, ten floors tall. In 1900, engineers reversed the river so it flows away from the lake, and since 1962 the river has been dyed green on St. Patrick’s Day. Deep-dish pizza was born here in the 1940s.",
+    },
+  },
+  'en:b2:12': {
+    boss: { name: "Hank, o vendedor de carros usados", icon: "🚗", about: "Trabalhou vinte anos na linha de montagem e hoje vende carros usados. Tem opinião sobre tudo, de robôs a sindicatos. Só deixa seguir viagem quem discute com ele em inglês, sobre empregos e sobre a van que ele vendeu, sem perder a calma." },
+    curiosity: {
+      pt: "Em 1913, Henry Ford criou perto de Detroit a linha de montagem móvel, e a cidade virou a capital mundial do automóvel. Em 1959, nasceu aqui a gravadora Motown, que lançou estrelas da música soul. Depois, a população caiu de quase 1,9 milhão para cerca de 640 mil e, em 2013, a cidade pediu a maior falência municipal da história dos Estados Unidos. Hoje dá a volta por cima, com hortas em terrenos vazios e um centro cheio de vida. Curiosidade: do outro lado do rio, a cidade canadense de Windsor fica ao sul de Detroit.",
+      en: "In 1913, Henry Ford created the moving assembly line near Detroit, and the city became the car capital of the world. In 1959, the Motown record label was born here and made soul music stars famous. Later, the population fell from almost 1.9 million to about 640,000, and in 2013 the city filed for the largest city bankruptcy in American history. Today it is bouncing back, with gardens on empty lots and a lively downtown. Fun fact: across the river, the Canadian city of Windsor is south of Detroit.",
+    },
+  },
 }

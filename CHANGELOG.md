@@ -6,6 +6,7 @@ quando. PRs só de documentação não sobem a versão.
 
 | Versão | Data | PR | O que mudou |
 |---|---|---|---|
+| 1.47 | 07/12 | #131 | Cidades 59 a 62: Monte Rushmore, Denver, Chicago e Detroit (B2) |
 | 1.45 | 07/12 | #131 | Cidades 55 a 58: Banff, Lago Louise, Calgary e Yellowstone (B2) |
 | 1.44 | 06/12 | #130 | Cidades 51 a 54: Anchorage, Denali, Juneau e Yukon: início do B2 (expressões idiomáticas, diálogo longo e chefões de argumentação) |
 | 1.43 | 06/12 | #129 | 📘 Manual reorganizado: 7 grupos retráteis com tópicos curtos em bullets, tudo fechado ao entrar, e busca no topo |
