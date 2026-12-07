@@ -5,8 +5,35 @@ import { VitePWA } from 'vite-plugin-pwa'
 // The app is served from https://wordtrip-app.github.io/wordtrip/ on GitHub Pages.
 const base = process.env.BASE_PATH ?? '/wordtrip/'
 
+// Last city of each leg (A1, A2, B1); every city after the B1 border belongs to B2.
+const LEG_ENDS: [number, string][] = [[12, 'a1'], [24, 'a2'], [50, 'b1']]
+
+/**
+ * Course content is split into one chunk per level (plus the shared word data), so no single file
+ * gets near the 5 MB precache limit. The imports stay static: every chunk is still downloaded and
+ * precached up front, and the app works offline as before. Levels come from the file names:
+ * `phases/NN-*.ts` (city number), `examples/a1-*.ts`, `phrases/b2-*.ts`, `anchorsA1.ts`.
+ */
+function contentChunk(id: string): string | null {
+  const path = id.replace(/\\/g, '/')
+  if (!path.includes('/src/content/en/')) return null
+  const city = path.match(/\/phases\/(\d+)-/)
+  if (city) {
+    const n = Number(city[1])
+    return `content-${LEG_ENDS.find(([end]) => n <= end)?.[1] ?? 'b2'}`
+  }
+  const level = path.match(/\/(?:examples|phrases)\/(a1|a2|b1|b2)\b/) ?? path.match(/anchors(A1)/)
+  if (level) return `content-${level[1].toLowerCase()}`
+  return 'content-shared'
+}
+
 export default defineConfig({
   base,
+  build: {
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: contentChunk }] } },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -33,8 +60,8 @@ export default defineConfig({
         // The dictionary (~16 MB) is downloaded on demand and cached by the app itself.
         globIgnores: ['data/**', '**/pdf*'],
         navigateFallback: 'index.html',
-        // All course content ships inside the main bundle so it works offline; it passed Workbox's
-        // 2 MB default with the B1 cities, so the limit is raised to keep it precached.
+        // Every content chunk is precached so the course works offline. A level chunk can pass
+        // Workbox's 2 MB default, so the limit per file is raised.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

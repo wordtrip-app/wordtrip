@@ -56,9 +56,15 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
 
 - `npm run build` = `tsc -b` + `vite build` (dicionário gerado antes).
 - `vite-plugin-pwa` com `registerType: 'autoUpdate'`: o app se atualiza sozinho na próxima
-  abertura. Todo o conteúdo vai no bundle principal e é precacheado; o limite de precache foi
-  elevado para **5 MB por arquivo**. O dicionário (`data/**`) e o pdf.js ficam fora do precache.
-  Quando entrar um segundo idioma, separar o conteúdo num chunk por idioma.
+  abertura. O conteúdo de `src/content/en/` sai em **um arquivo por nível** (`content-a1`,
+  `content-a2`, `content-b1`, `content-b2`) mais `content-shared` (pacotes, IPA, formas verbais
+  etc.), separado do código do app (`contentChunk` em `vite.config.ts`). O nível vem do nome do
+  arquivo: número da cidade em `phases/NN-*.ts` (até 12 A1, até 24 A2, até 50 B1, depois B2) e
+  prefixo em `examples/` e `phrases/` (`b2-*.ts`). Cidade nova segue essas regras e cai no arquivo
+  certo sozinha. Os imports continuam estáticos: tudo é baixado e precacheado na instalação e
+  funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, B1, tem ~1,5 MB).
+  O dicionário (`data/**`) e o pdf.js ficam fora do precache. Quando entrar um segundo idioma,
+  separar também por idioma.
 - Manifesto em português, `start_url` e `scope` iguais ao `base` (`/wordtrip/`, ou a variável
   `BASE_PATH`). Ícones em `public/icons/`.
 - Links compartilhados usam a própria origem do app (`APP_URL` em `share/cards.ts`), então seguem o
