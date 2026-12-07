@@ -71,7 +71,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Cada cidade tem um chefão, um personagem local: o feirante do pastel em São Paulo, o Boto-cor-de-rosa em Manaus, o dançarino de tango em Buenos Aires…',
           `Ele abre quando ${ready} das palavras da cidade estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
-          'O mapa e a tela do chefão mostram as duas metas, cada uma com sua barra. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
+          'Abaixo do semáforo da cidade, uma linha mostra as duas metas, por exemplo: pelo menos 15 palavras 🟢 e 40 em 🟡 ou 🟢. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e a próxima cidade abre. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
