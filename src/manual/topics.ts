@@ -258,6 +258,7 @@ export const MANUAL: ManualGroup[] = [
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',
+          'Ao lado de cada desafio aparecem a medalha e a melhor nota do mini chefão: 🥇 vencido (70% ou mais), 🥈 de 40% a 69%, 🥉 abaixo de 40%.',
           '**Treino livre:** você escolhe a quantidade, de 10 a 50 (ou o que houver disponível).',
           'Os treinos das trilhas não mexem nas revisões da viagem, mas dão km e contam para a sequência.',
         ],
