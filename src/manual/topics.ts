@@ -2,7 +2,7 @@ import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { BORDER_BOSS_QUESTIONS, BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
 import { CITY_KM, KM_SCALE } from '../game/km.ts'
 import { PERFECT_BONUS_SHARE, PLACEMENT_BONUS } from '../game/placement.ts'
-import { BOSS_READY_SHARE } from '../game/progress.ts'
+import { BOSS_GREEN_SHARE, BOSS_READY_SHARE } from '../game/progress.ts'
 import { fmt, SHELVES, SPARE_TIRE } from '../game/shop.ts'
 import { HOTEL } from '../game/vacation.ts'
 import { DICTATION_PACK_PRICE } from '../dictation/packs.ts'
@@ -36,6 +36,7 @@ export type ManualGroup = { id: string; title: string; topics: ManualTopic[] }
 const pct = (share: number) => `${Math.round(share * 100)}%`
 const pass = pct(BOSS_PASS_SHARE)
 const ready = pct(BOSS_READY_SHARE)
+const green = pct(BOSS_GREEN_SHARE)
 
 export const MANUAL: ManualGroup[] = [
   {
@@ -69,7 +70,8 @@ export const MANUAL: ManualGroup[] = [
         title: '⚔️ Chefões das cidades',
         bullets: [
           'Cada cidade tem um chefão, um personagem local: o feirante do pastel em São Paulo, o Boto-cor-de-rosa em Manaus, o dançarino de tango em Buenos Aires…',
-          `Ele aparece quando ${ready} das palavras da cidade estão 🟡 ou 🟢.`,
+          `Ele abre quando ${ready} das palavras da cidade estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
+          'O mapa e a tela do chefão mostram as duas metas, cada uma com sua barra. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e a próxima cidade abre. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
@@ -137,7 +139,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Palavra que você ainda não viu fica sem cor.',
           'Acertou na primeira vez: vai para o 🟡. Errou: vai para o 🔴 e fica lá até o próximo acerto.',
-          'Para liberar chefões e mini chefões, conta toda palavra em 🟡 ou 🟢, exatamente o que a tela mostra.',
+          'Para liberar mini chefões, conta toda palavra em 🟡 ou 🟢, exatamente o que a tela mostra. O chefão da cidade pede também uma parte em 🟢.',
         ],
       },
       {

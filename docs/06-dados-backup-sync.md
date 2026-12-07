@@ -17,7 +17,7 @@
 | Tabela | Chave | Conteúdo |
 |---|---|---|
 | `profile` | `'me'` | nome, personagem, pet, motorhome, cidade de partida, nível declarado |
-| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, recuperação, sons, lembrete do seguro, último backup, recados já mostrados, versões de migração (`kmScale`, `numbersTrail`) |
+| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
 | `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`) |
 | `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas, km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |

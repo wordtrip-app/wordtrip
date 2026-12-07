@@ -6,6 +6,7 @@ quando. PRs só de documentação não sobem a versão.
 
 | Versão | Data | PR | O que mudou |
 |---|---|---|---|
+| 1.50 | 07/12 | #134 | Chefão da cidade abre com 80% em 🟡/🟢 e pelo menos 30% em 🟢; aberto uma vez, não fecha mais; mapa e tela do chefão mostram as duas metas |
 | 1.48 | 07/12 | #132 | Conteúdo dividido em um arquivo por nível (A1, A2, B1, B2), separado do código: nenhum arquivo chega perto do limite de 5 MB do modo offline |
 | 1.47 | 07/12 | #131 | Cidades 59 a 62: Monte Rushmore, Denver, Chicago e Detroit (B2) |
 | 1.45 | 07/12 | #131 | Cidades 55 a 58: Banff, Lago Louise, Calgary e Yellowstone (B2) |

@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { createEmptyCard } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
-import { db, getSettings, WordTripDB, DEFAULT_SETTINGS } from './db.ts'
+import { db, getSettings, rememberOpenedBosses, WordTripDB, DEFAULT_SETTINGS } from './db.ts'
 
 describe('database', () => {
   it('stores a card and finds it by due date', async () => {
@@ -35,6 +35,16 @@ describe('database', () => {
     // Times the learner picked are kept.
     await db.settings.put({ ...DEFAULT_SETTINGS, pomodoro: { enabled: true, studyMinutes: 20, breakMinutes: 4, longBreakMinutes: 10, cyclesBeforeLongBreak: 4 } })
     expect((await getSettings()).pomodoro.studyMinutes).toBe(20)
+    await db.settings.clear()
+  })
+
+  it('remembers opened bosses once each, keeping the other settings', async () => {
+    await db.settings.put({ ...DEFAULT_SETTINGS, cardsPerDay: 30 })
+    await rememberOpenedBosses(['en:a1:01'])
+    await rememberOpenedBosses(['en:a1:01', 'en:a1:02'])
+    const settings = await getSettings()
+    expect(settings.openedBosses).toEqual(['en:a1:01', 'en:a1:02'])
+    expect(settings.cardsPerDay).toBe(30)
     await db.settings.clear()
   })
 })

@@ -15,6 +15,7 @@ import { legOf, phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
 import { LEGS } from '../content/legs.ts'
 import { db, getSettings, type StudyCard } from '../db/db.ts'
+import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { errorKind, mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import ErrorPatterns from '../components/ErrorPatterns.tsx'
@@ -22,7 +23,8 @@ import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_PASS_SHARE, bossPool, hasPassed, isBorder, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, questionCount, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
-import { routeProgress } from '../game/progress.ts'
+import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, routeProgress } from '../game/progress.ts'
+import BossGoals from '../components/BossGoals.tsx'
 import { checkAnswer, checkBest, type AnswerCheck } from '../study/answer.ts'
 import { timeUntil } from '../study/when.ts'
 import { useDevMode } from '../dev.ts'
@@ -75,9 +77,10 @@ export default function Boss() {
   const dev = useDevMode()
 
   const data = useLiveQuery(async () => {
-    const [cards, attempts, reward] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), phaseId ? db.rewards.get(phaseId) : undefined])
-    return { cards, attempts, reward, progress: routeProgress(cities, phases, cards, attempts), now: new Date() }
+    const [cards, attempts, reward, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), phaseId ? db.rewards.get(phaseId) : undefined, getSettings()])
+    return { cards, attempts, reward, progress: routeProgress(cities, phases, cards, attempts, undefined, settings.openedBosses), now: new Date() }
   }, [phaseId])
+  useRememberOpenedBosses(data?.progress)
 
   const phase = phases.find((p) => p.id === phaseId)
   // The conversation of this try (picked when it starts); before that, any of them describes the boss.
@@ -218,7 +221,10 @@ export default function Boss() {
             <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
           </>
         ) : !progress?.bossReady ? (
-          <p className="muted">O chefão aparece quando 80% das palavras da cidade estiverem amarelas ou verdes. Agora: {Math.round((progress?.share ?? 0) * 100)}%.</p>
+          <>
+            <p className="muted">O chefão abre quando {Math.round(BOSS_READY_SHARE * 100)}% das palavras da cidade estiverem amarelas ou verdes, sendo pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% verdes: assim você chega à prova depois de algumas revisões, e não só da primeira rodada. Depois de aberto, ele não fecha mais.</p>
+            {progress && <BossGoals progress={progress} />}
+          </>
         ) : tryAt > now ? (
           <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}. Enquanto isso, revise as palavras que escaparam.</p>
         ) : (

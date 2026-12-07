@@ -49,6 +49,7 @@ export function addLight(counts: Record<Light, number>, card: TrackedCard) {
 
 /**
  * Whether a card counts toward a boss: yellow or green, exactly what the screens say ("80% em 🟡/🟢").
+ * City bosses also need a share of green cards (see bossGoals).
  * Until 1.37 it also needed the card past its first steps, so a yellow card could be left out.
  */
 export const countsForBoss = (card: FsrsCard) => {
