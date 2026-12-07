@@ -53,11 +53,16 @@ Semáforo: **🔴 Descobrindo**, **🟡 Aprendendo**, **🟢 Aprendido**. Palavr
 
 ## Emojis com significado fixo
 
+**Regra geral: um emoji, uma função.** O emoji dá cara à função; o mesmo emoji com dois
+significados confunde. Antes de usar um emoji novo, confira se ele já representa outra coisa no
+app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *behind* nas Direções).
+
 - 🔴🟡🟢 semáforo, sempre com o emoji, em todo o app.
 - 🏆 só chefões do mapa; 🥇 mini chefões; 🥉🥈🥇 medalhas pela melhor nota (< 40%, 40–69%, ≥ 70%).
 - 🏁 só no calendário (dia estudado); 🛞 estepe; 🏨 hotel; 🚩 dia sem estudo.
 - ⛽ combustível; 🛣️ km; 📈 nível do viajante; ⭐/☆ favoritos; 🎓 trecho atual; 🔒 peça fechada.
 - 🔊 ouvir; 🐢 devagar / 🐆 rápido (segunda velocidade); 🎙️ gravar.
+- 🔁 Revisões; 🔙 palavra que voltou para a Oficina; ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
 - Cada trilha: 🔢 números, 🧭 direções, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
   ⭐ favoritos, 🎛️ Garagem, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
 

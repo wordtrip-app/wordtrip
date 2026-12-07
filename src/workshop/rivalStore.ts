@@ -26,6 +26,6 @@ const askable = (id: string) => { const s = getSense(id); return !!s && s.kind !
 
 /** The waiting challenge, or null; for the Home and the Oficina. */
 export async function loadRivalChallenge(): Promise<RivalChallenge | null> {
-  const [cards, reviews, lessons, workshops] = await Promise.all([db.cards.toArray(), db.reviews.toArray(), db.schoolLessons.toArray(), db.workshops.toArray()])
-  return rivalChallenge(cards, reviews, lessons, new Date(), askable, workshops)
+  const [lessons, workshops] = await Promise.all([db.schoolLessons.toArray(), db.workshops.toArray()])
+  return rivalChallenge(lessons, workshops, askable)
 }

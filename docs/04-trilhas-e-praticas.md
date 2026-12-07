@@ -122,32 +122,41 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
 
 ## 🔧 Oficina e o rival (`src/workshop/`)
 
-- Junta as **10 palavras mais fracas**: peso = esquecimentos × 3 + erros nos últimos 60 dias
-  (erros de prova incluídos). Precisa de pelo menos 3. Convite no Início na 1ª vez, a cada 30 dias
-  ou depois de vencer um chefão de cidade.
+Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões treinam**.
+
+- Fila (`workshopQueue`): até **10 palavras mais fracas**; peso = esquecimentos × 3 + erros nos
+  últimos 60 dias (erros de prova incluídos). Precisa de pelo menos 3 para o convite no Início (1ª
+  vez, a cada 30 dias ou depois de vencer um chefão de cidade).
 - Quatro estações por palavra: **⚓ âncora** (associação escrita pelo aluno, uma por palavra,
   mostrada no card nas revisões; as 600 palavras do A1 têm sugestão com "✏️ Usar esta âncora"),
   **✍️ produção** (português → inglês), **🎧 ditado** e **💬 frase própria** (precisa usar a palavra
   em alguma forma).
-- Palavra **sai da Oficina** com 2 acertos seguidos nas revisões depois de passar por ela.
-  **🎯 Treinar estas palavras** = sessão de cards que vale como revisão.
-- **🧰 Zé Ferrugem:** o banco dele é toda palavra que já passou pela Oficina + as fracas atuais.
-  Com 10 palavras ainda não desafiadas, ele provoca e desafia: ler a frase em português e digitar a
+- **Conserto único:** terminou as 4 estações, a palavra sai da fila na hora (`workshops` guarda a
+  data). Só volta se for **errada de novo depois do conserto**; aí aparece com **🔙 voltou** e a
+  estação da âncora mostra a antiga para manter ou trocar.
+- **⚓ Minhas âncoras** (`/oficina/ancoras`, botão dentro da Oficina): todas as âncoras, em ordem
+  alfabética, com o semáforo da palavra, busca (palavra, tradução ou texto) e ✏️ editar / 🗑️ apagar.
+- No fim do conserto, botão **🔁 Treinar nas Revisões** (abre as Revisões com o filtro da Oficina).
+- **🧰 Zé Ferrugem:** o banco dele é só o que já foi **consertado** (mais antigos primeiro). Com 10
+  palavras ainda não desafiadas, ele provoca e desafia: ler a frase em português e digitar a
   palavra; 70% → **75 ⛽** e conquista no Mural. Mesmas palavras até vencer; depois volta com outras
   10 (`schoolLessons` `rival:N`).
 
 ## 🔁 Revisões (`/revisoes`, `study/customRound.ts`)
 
-- Treino sob medida na Autoescola; abre no chefão de Foz do Iguaçu (fim do A1). Só **cards da rota
+- Treino sob medida na Autoescola; abre no chefão de Manaus (cidade 8). Só **cards da rota
   já respondidos** (com cor); pacotes da lojinha, Diário de bordo e trilhas ficam de fora (as
   trilhas já têm treino livre próprio).
 - 3 filtros retráteis, cada um com chave liga/desliga (desligado ou sem escolha = vale tudo;
   fechado, mostra o resumo ao lado do título): **nível** (trechos com cards vistos), **semáforo**
   (🔴🟡🟢) e **tema** (`TOPIC_PT`). Cada opção mostra quantos cards passam com os outros filtros.
+- Chave **🔧 Só palavras consertadas na Oficina** (aparece quando há alguma; `?oficina=1` na URL,
+  que a Oficina usa no botão de treino).
 - Quantidade de 10 a 50 (padrão 20, `RoundSize`). Os cards são **sorteados ao começar** e vêm
   embaralhados: os mesmos filtros nunca repetem a ordem. **🎯 Priorizar os mais fracos** (desligado
   por padrão) pega os de menor retrievability do FSRS entre os filtrados e também embaralha.
-- Vale como revisão (FSRS, semáforo, km), como o Revisitar a cidade.
+- Vale como revisão (FSRS, semáforo, km), como o Revisitar a cidade. Repetir o mesmo card no
+  mesmo dia não pinta 🟢 (regra do mesmo dia, docs/02).
 
 ## ⭐ Favoritos (`src/favorites/`)
 

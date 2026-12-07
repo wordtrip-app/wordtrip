@@ -75,6 +75,11 @@ que faltaram destacadas, `letterDiff`). Se for outra palavra, não mostra dica.
   Frases do dia a dia mostram sempre a situação em português, sem desconto.
 - Faixas → rating do FSRS: 0–3 Again, 4–6 Hard, 7–8 Good, 9–10 Easy. ts-fsrs com `enable_fuzz`.
 - Card que volta em menos de 15 minutos (passos de aprendizado) é repetido no fim da mesma sessão.
+- **Repetição no mesmo dia** (`effectiveRating`): se o card já foi respondido hoje (dia do
+  calendário), um card já em Review que acerta **não mexe na agenda**; errar conta normalmente. Nos
+  passos de aprendizado (ou reaprendizado), Fácil vira Good. Assim Revisões e Revisitar repetidos
+  não pintam 🟢 sem a passagem do tempo (medido: 3 Fáceis numa tarde levavam 11 → 25+ dias). Nada
+  muda na tela; o `ReviewEntry`, os km e o dia contam igual.
 - Cada resposta grava um `ReviewEntry` (nota dada, nota final, certo, typo, tradução, dica, Já sei,
   duração) e soma no dia (`days`): cards, novas e km.
 
@@ -112,7 +117,6 @@ que a tela mostra.
 | `pack` · pacote da lojinha | revisões do pacote + até 10 novas dentro do limite do dia; a **1ª sessão** do pacote sempre traz uma **degustação de 10** mesmo com o limite estourado |
 | `revisit` · Revisitar a cidade | até 20 palavras já estudadas da cidade, as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
-| `workshop` · Treinar as palavras da Oficina | as palavras que estão na Oficina, valendo como revisão |
 | `detour` · Desvio | revisões do desvio + até 10 novas, fora do limite diário |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
 

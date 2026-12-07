@@ -2,7 +2,8 @@ import type { BossAttempt, ReviewEntry, StudyCard, WorkshopSession } from '../db
 
 // "Oficina" 🔧: a reinforcement session for the words the learner forgets the most, using other
 // memory techniques (a memory hook, producing the word from Portuguese, dictation and writing
-// an own sentence). It is suggested every month and after each city is completed.
+// an own sentence). Each word is repaired once; then Zé Ferrugem tests it (rival.ts) and the
+// Revisões can train it. It is suggested every month and after each city is completed.
 
 export const WORKSHOP_SIZE = 10
 /** Fewer weak words than this and there is nothing worth fixing yet. */
@@ -21,40 +22,43 @@ export function weakness(card: StudyCard, reviews: ReviewEntry[], now: Date): nu
   return card.fsrs.lapses * 3 + wrong
 }
 
-/** Right answers in a row, after going through the Oficina, that take a word out of it. */
-export const FIXED_AFTER = 2
+type Repair = Pick<WorkshopSession, 'at' | 'senseIds'>
 
-/**
- * Words already fixed: they went through the Oficina and the last FIXED_AFTER reviews since then
- * were right. They leave the Oficina list (and stay in Zé Ferrugem's bank, see rival.ts).
- */
-export function fixedWords(cards: StudyCard[], reviews: ReviewEntry[], workshops: Pick<WorkshopSession, 'at' | 'senseIds'>[]): Set<string> {
-  const lastWorkshop = new Map<string, number>()
-  for (const w of workshops) for (const id of w.senseIds) lastWorkshop.set(id, Math.max(lastWorkshop.get(id) ?? 0, w.at.getTime()))
-  const fixed = new Set<string>()
-  for (const card of cards) {
-    const since = lastWorkshop.get(card.senseId)
-    if (since === undefined) continue
-    const after = reviews.filter((r) => r.cardId === card.id && r.at.getTime() > since).sort((a, b) => a.at.getTime() - b.at.getTime())
-    if (after.length >= FIXED_AFTER && after.slice(-FIXED_AFTER).every((r) => r.correct)) fixed.add(card.senseId)
-  }
-  return fixed
+/** When each word last went through the Oficina (finished its four stations). */
+export function lastRepairs(workshops: Repair[]): Map<string, number> {
+  const last = new Map<string, number>()
+  for (const w of workshops) for (const id of w.senseIds) last.set(id, Math.max(last.get(id) ?? 0, w.at.getTime()))
+  return last
 }
 
+/** A word waiting in the Oficina; `returned` = it was repaired before and missed again (🔙). */
+export interface WorkshopWord { senseId: string; returned: boolean }
+
 /**
- * The weakest words, worst first; ties go to the card least likely to be remembered (lowest
- * stability). Words fixed after the Oficina (see fixedWords) are left out.
+ * The Oficina's queue, worst first; ties go to the card least likely to be remembered (lowest
+ * stability). A word is repaired once: after its four stations it leaves at once and only comes
+ * back (🔙) if it is answered wrong again after that repair. It stays in Zé Ferrugem's bank.
  */
-export function pickWeakWords(cards: StudyCard[], reviews: ReviewEntry[], now: Date, size = WORKSHOP_SIZE, workshops: Pick<WorkshopSession, 'at' | 'senseIds'>[] = []): string[] {
-  const fixed = fixedWords(cards, reviews, workshops)
+export function workshopQueue(cards: StudyCard[], reviews: ReviewEntry[], now: Date, size = WORKSHOP_SIZE, workshops: Repair[] = []): WorkshopWord[] {
+  const repaired = lastRepairs(workshops)
+  const missedSince = new Map<string, number>()
+  for (const r of reviews) if (!r.correct) missedSince.set(r.cardId, Math.max(missedSince.get(r.cardId) ?? 0, r.at.getTime()))
   return cards
-    .filter((card) => !fixed.has(card.senseId))
-    .map((card) => ({ card, score: weakness(card, reviews, now) }))
+    .map((card) => {
+      const repairedAt = repaired.get(card.senseId)
+      const returned = repairedAt !== undefined
+      const waiting = !returned || (missedSince.get(card.id) ?? 0) > repairedAt
+      return { card, returned, score: waiting ? weakness(card, reviews, now) : 0 }
+    })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.card.fsrs.stability - b.card.fsrs.stability)
     .slice(0, size)
-    .map((x) => x.card.senseId)
+    .map((x) => ({ senseId: x.card.senseId, returned: x.returned }))
 }
+
+/** Just the ids of the Oficina's queue (see workshopQueue). */
+export const pickWeakWords = (cards: StudyCard[], reviews: ReviewEntry[], now: Date, size = WORKSHOP_SIZE, workshops: Repair[] = []): string[] =>
+  workshopQueue(cards, reviews, now, size, workshops).map((w) => w.senseId)
 
 export type WorkshopReason = 'first' | 'monthly' | 'city'
 

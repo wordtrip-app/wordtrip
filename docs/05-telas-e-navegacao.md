@@ -23,9 +23,9 @@ confirmação (`mayLeave`).
 | `/caravana`, `/duelo`, `/duelo/novo` | Caravan, Duel | |
 | `/dicionario`, `/dicionario/:word` | Dictionary | |
 | `/numeros`, `/direcoes`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado` | trilhas | |
-| `/oficina`, `/oficina/rival` | Workshop, Rival | peça `workshop` |
+| `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
-| `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Foz) |
+| `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Manaus) |
 | `/hotel`, `/radio` | Hotel, Radio | peças |
 | `/autoescola`, `/nivelamento` | School, Placement | |
 | `/manual`, `/dicas` | Manual, Tips | manual do app e "Como estudar melhor" |

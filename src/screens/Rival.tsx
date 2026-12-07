@@ -62,7 +62,7 @@ export default function Rival() {
       <section className="screen">
         <h1>{RIVAL.icon} {RIVAL.name}</h1>
         <div className="card">
-          <p>O {RIVAL.name} está sumido. Ele volta quando juntar {RIVAL_WORDS} palavras que você vive errando, e aí te desafia na Oficina.</p>
+          <p>O {RIVAL.name} está sumido. Ele volta quando você consertar {RIVAL_WORDS} palavras na Oficina, e aí te desafia.</p>
           <Link className="button primary" to="/oficina">Ir para a Oficina</Link>
         </div>
       </section>
