@@ -72,7 +72,7 @@ function usToUk(us, spelling) {
 /** Words the CMU dictionary lacks or gets wrong for our use. */
 const OVERRIDES = {
   dove: ['doʊv', 'dəʊv'], was: ['wʌz', 'wɒz'], sunblock: ['ˈsʌnblɑːk', 'ˈsʌnblɒk'], caiman: ['ˈkeɪmən', 'ˈkeɪmən'],
-  chairlift: ['ˈtʃerlɪft', 'ˈtʃeəlɪft'],
+  chairlift: ['ˈtʃerlɪft', 'ˈtʃeəlɪft'], upsold: ['ˈʌpsoʊld', 'ˈʌpsəʊld'],
 }
 
 function fromCmu(word) {

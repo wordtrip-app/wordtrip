@@ -390,4 +390,60 @@ export const STORIES: Record<string, CityStory> = {
       en: "In 1896, gold was found in a creek near the Klondike River, and tens of thousands of people headed north. Dawson grew to about 30,000 people and then shrank to a few hundred when the gold ran out. Today the whole Yukon has about 45,000 people, most of them in Whitehorse, and the northern lights fill the sky from late August to April.",
     },
   },
+  'en:b2:05': {
+    boss: { name: "Doug, o guarda-parque rigoroso", icon: "🐻", about: "Ele patrulha as estradas do parque há vinte anos e não deixa passar nenhuma regra, mas também é vereador e quer empregos para a cidade. Só deixa seguir viagem quem conversa com ele em inglês sobre multas, ursos e o futuro de Banff, com bons argumentos." },
+    curiosity: {
+      pt: "Banff é o parque nacional mais antigo do Canadá, criado em 1885 depois que trabalhadores da ferrovia encontraram fontes termais numa caverna. Na rodovia que corta o parque, dezenas de passagens para animais, por cima e por baixo da pista, reduziram os atropelamentos de animais grandes em mais de 80%. E só pode morar na cidade quem trabalha ou estuda dentro do parque.",
+      en: "Banff is Canada’s oldest national park, created in 1885 after railway workers found hot springs in a cave. On the highway through the park, dozens of wildlife crossings, over and under the road, have cut collisions with large animals by more than 80%. And only people who work or study inside the park can live in the town.",
+    },
+  },
+  'en:b2:06': {
+    boss: { name: "Brenda, a gerente do hotel-castelo", icon: "🏰", about: "Ela comanda o hotel mais famoso da beira do lago e acha que hóspede que paga caro merece tudo, até carro na porta do outro lago. Só deixa seguir viagem quem reclama com educação em inglês e defende um parque aberto para todos." },
+    curiosity: {
+      pt: "A cor azul-turquesa do Lago Louise vem de um pó finíssimo de rocha que as geleiras moem e a água derretida traz até o lago; esse pó reflete a luz do sol. A estrada para o vizinho Lago Moraine fechou para carros particulares em 2023: hoje se chega lá de ônibus, de bicicleta ou a pé. E a casa de chá do Lago Agnes, no alto de uma trilha, funciona há mais de cem anos.",
+      en: "Lake Louise gets its turquoise color from very fine rock powder that glaciers grind and meltwater carries into the lake; the powder reflects sunlight. The road to nearby Moraine Lake closed to private cars in 2023: today you get there by bus, by bike or on foot. And the Lake Agnes teahouse, at the top of a trail, has been open for more than a hundred years.",
+    },
+  },
+  'en:b2:07': {
+    boss: { name: "Wade, o organizador do rodeio", icon: "🤠", about: "Ele organiza o rodeio há trinta anos e ainda tem uma loja de botas no centro. Defende a tradição com unhas e dentes. Só deixa seguir viagem quem debate com ele em inglês sobre o bem-estar dos animais e não aceita bota com defeito calado." },
+    curiosity: {
+      pt: "O Calgary Stampede começou em 1912 e se chama de “o maior espetáculo ao ar livre do mundo”: são dez dias em julho, com mais de um milhão de visitantes, rodeio, corridas de carroça e café da manhã de panquecas grátis pela cidade. No inverno, o vento chinook desce das Montanhas Rochosas e pode subir a temperatura em mais de 20 graus em poucas horas. E o centro tem uma das maiores redes de passarelas suspensas do mundo.",
+      en: "The Calgary Stampede started in 1912 and calls itself “the greatest outdoor show on earth”: ten days in July, with more than a million visitors, rodeo, chuckwagon races and free pancake breakfasts all over town. In winter, the chinook wind comes down from the Rocky Mountains and can raise the temperature by more than 20 degrees in a few hours. And downtown has one of the largest skywalk networks in the world.",
+    },
+  },
+  'en:b2:08': {
+    boss: { name: "Earl, o fazendeiro de Montana", icon: "🦬", about: "Ele cria gado na divisa do parque há cinquenta anos, não gosta nada dos lobos e ainda é dono do camping da entrada. Só deixa seguir viagem quem debate com ele em inglês sobre a natureza e defende a vaga reservada sem perder a calma." },
+    curiosity: {
+      pt: "Yellowstone foi o primeiro parque nacional do mundo, criado em 1872. Ele fica em cima de um supervulcão e guarda cerca de metade dos gêiseres do planeta; o Old Faithful entra em erupção mais ou menos a cada hora e meia. Os lobos sumiram do parque nos anos 1920 e foram trazidos de volta em 1995: com eles, os alces mudaram de comportamento, e salgueiros e castores voltaram às margens dos rios.",
+      en: "Yellowstone was the world’s first national park, created in 1872. It sits on a supervolcano and has about half of the planet’s geysers; Old Faithful erupts roughly every hour and a half. Wolves disappeared from the park in the 1920s and were brought back in 1995: with them, the elk changed their behavior, and willows and beavers returned to the riverbanks.",
+    },
+  },
+  'en:b2:09': {
+    boss: { name: "Gus, o dono da locadora de motos", icon: "🏍️", about: "Ele aluga motos para o grande encontro de motoqueiros de agosto e é patriota até a alma. Só deixa seguir viagem quem debate com ele em inglês sobre a história do monumento e defende o próprio depósito com provas na mão." },
+    curiosity: {
+      pt: "Os quatro rostos do Monte Rushmore (Washington, Jefferson, Theodore Roosevelt e Lincoln) foram esculpidos entre 1927 e 1941 por cerca de 400 trabalhadores, e a maior parte da rocha saiu com dinamite. As Black Hills são sagradas para o povo lakota: um tratado de 1868 garantia essas terras a eles, mas o governo as tomou depois que encontraram ouro. Em 1980, a Suprema Corte mandou pagar uma indenização, e os lakotas recusaram o dinheiro: querem a terra.",
+      en: "The four faces of Mount Rushmore (Washington, Jefferson, Theodore Roosevelt and Lincoln) were carved between 1927 and 1941 by about 400 workers, and most of the rock was removed with dynamite. The Black Hills are sacred to the Lakota people: an 1868 treaty promised the land to them, but the government took it after gold was found. In 1980, the Supreme Court ordered compensation, and the Lakota refused the money: they want the land.",
+    },
+  },
+  'en:b2:10': {
+    boss: { name: "Chad, o incorporador imobiliário", icon: "🏗️", about: "Ele quer encher Denver de torres de luxo e acha que barulho de obra é sinal de progresso. Só deixa seguir viagem quem debate com ele em inglês sobre aluguéis e despejos e consegue um desconto quando a obra não deixa ninguém dormir." },
+    curiosity: {
+      pt: "Denver é a “cidade a uma milha de altitude”: um degrau da escadaria do Capitólio estadual fica exatamente a 1.609 metros acima do nível do mar. O Colorado tem mais de cinquenta montanhas com mais de 14 mil pés (uns 4.270 metros), e quem sobe todas coleciona as “fourteeners”. Perto da cidade, um anfiteatro de shows foi construído entre duas pedras vermelhas gigantes, com um som famoso no mundo todo.",
+      en: "Denver is the “Mile High City”: one step of the state capitol’s staircase is exactly 1,609 meters above sea level. Colorado has more than fifty mountains over 14,000 feet (about 4,270 meters), and people who climb them all collect the “fourteeners”. Near the city, a concert amphitheater was built between two giant red rocks, and its sound is famous all over the world.",
+    },
+  },
+  'en:b2:11': {
+    boss: { name: "Sal, o pizzaiolo e candidato a vereador", icon: "🍕", about: "Ele faz a pizza de massa alta mais famosa do bairro e agora quer ser vereador. Defende as duas coisas com paixão. Só deixa seguir viagem quem debate com ele em inglês, de pizza a transporte público, sem perder o bom humor." },
+    curiosity: {
+      pt: "Em 1871, um grande incêndio destruiu boa parte de Chicago, e a cidade se reconstruiu com aço: em 1885, ergueu o que muitos consideram o primeiro arranha-céu do mundo, com dez andares. Em 1900, engenheiros inverteram o curso do rio para ele correr para longe do lago, e desde 1962 o rio é tingido de verde no Dia de São Patrício. A pizza de massa alta nasceu aqui nos anos 1940.",
+      en: "In 1871, a great fire destroyed much of Chicago, and the city rebuilt itself with steel: in 1885, it put up what many people consider the world’s first skyscraper, ten floors tall. In 1900, engineers reversed the river so it flows away from the lake, and since 1962 the river has been dyed green on St. Patrick’s Day. Deep-dish pizza was born here in the 1940s.",
+    },
+  },
+  'en:b2:12': {
+    boss: { name: "Hank, o vendedor de carros usados", icon: "🚗", about: "Trabalhou vinte anos na linha de montagem e hoje vende carros usados. Tem opinião sobre tudo, de robôs a sindicatos. Só deixa seguir viagem quem discute com ele em inglês, sobre empregos e sobre a van que ele vendeu, sem perder a calma." },
+    curiosity: {
+      pt: "Em 1913, Henry Ford criou perto de Detroit a linha de montagem móvel, e a cidade virou a capital mundial do automóvel. Em 1959, nasceu aqui a gravadora Motown, que lançou estrelas da música soul. Depois, a população caiu de quase 1,9 milhão para cerca de 640 mil e, em 2013, a cidade pediu a maior falência municipal da história dos Estados Unidos. Hoje dá a volta por cima, com hortas em terrenos vazios e um centro cheio de vida. Curiosidade: do outro lado do rio, a cidade canadense de Windsor fica ao sul de Detroit.",
+      en: "In 1913, Henry Ford created the moving assembly line near Detroit, and the city became the car capital of the world. In 1959, the Motown record label was born here and made soul music stars famous. Later, the population fell from almost 1.9 million to about 640,000, and in 2013 the city filed for the largest city bankruptcy in American history. Today it is bouncing back, with gardens on empty lots and a lively downtown. Fun fact: across the river, the Canadian city of Windsor is south of Detroit.",
+    },
+  },
 }
