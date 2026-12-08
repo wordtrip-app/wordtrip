@@ -7,7 +7,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import ShareButton from '../components/ShareButton.tsx'
 import { achievementCard } from '../share/cards.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
-import LightBadge from '../components/LightBadge.tsx'
+import { LIGHTS } from '../study/lights.ts'
 import { db, getSettings, type Accent, type IpaCard, type SchoolLesson } from '../db/db.ts'
 import {
   BOSS_PASS, BOSS_READY, bossReady, lessonId, openSoundIds, openStages, passed, RANGER, RANGER_QUESTIONS,
@@ -201,13 +201,15 @@ function SoundItem({ sound, accent, card }: { sound: Sound; accent: Accent; card
   const symbol = accent === 'US' ? sound.us : sound.uk
   const other = accent === 'US' ? sound.uk : sound.us
   const pairs = MINIMAL_PAIRS.filter((p) => p.sounds.includes(sound.id))
+  const light = card && lightOf(card.fsrs)
   return (
     <details className="ipa-sound">
       <summary>
+        {/* The light always takes its slot (empty while never answered), so the symbols line up. */}
+        <span className="ipa-light" title={light && LIGHTS[light].label} aria-label={light && LIGHTS[light].label}>{light && LIGHTS[light].icon}</span>
         <span className="ipa-symbol">/{symbol}/</span>
         <span>{sound.examples[0].word}</span>
         <span className="ipa-match" title={PT_MATCH[sound.match].label}>{PT_MATCH[sound.match].icon}</span>
-        {card && <LightBadge light={lightOf(card.fsrs)} />}
       </summary>
       <p className="ipa-big ipa-card-symbol">/{symbol}/</p>
       <p>{sound.pt}</p>

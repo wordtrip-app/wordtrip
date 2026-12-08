@@ -27,16 +27,17 @@ describe('Km and fuel', () => {
 })
 
 describe('routeProgress', () => {
-  it('counts colors per city and opens the boss at 80% yellow or green with 30% green', () => {
+  it('counts colors per city and opens the boss with every word seen, 80% yellow or green and 30% green', () => {
     const senses = phases[0].senses
     const cards = senses.slice(0, 40).map((s, i) => card(s.id, i < 15 ? 30 : 5))
-    cards.push(card(senses[45].id, 0, State.Learning))
+    for (const s of senses.slice(40)) cards.push(card(s.id, 0, State.Learning))
     const [first, second] = routeProgress(cities, phases, cards, [])
     expect(first.learned).toBe(15)
     expect(first.learning).toBe(25)
-    expect(first.discovering).toBe(1)
-    expect(first.share).toBeCloseTo(0.8)
-    expect(first.goals).toEqual({ ready: 40, green: 15 })
+    expect(first.discovering).toBe(senses.length - 40)
+    expect(first.seen).toBe(senses.length)
+    expect(first.share).toBeCloseTo(40 / senses.length)
+    expect(first.goals).toEqual(bossGoals(senses.length))
     expect(first.goalsMet).toBe(true)
     expect(first.bossReady).toBe(true)
     expect(first.status).toBe('current')
@@ -49,6 +50,11 @@ describe('routeProgress', () => {
     const fewGreen = senses.slice(0, 45).map((s, i) => card(s.id, i < 14 ? 30 : 5))
     expect(routeProgress(cities, phases, fewGreen, [])[0].bossReady).toBe(false)
   })
+  it('needs every word seen: one word never answered keeps the boss closed', () => {
+    const senses = phases[0].senses
+    const allButOne = senses.slice(1).map((s, i) => card(s.id, i < 20 ? 30 : 5))
+    expect(routeProgress(cities, phases, allButOne, [])[0]).toMatchObject({ seen: senses.length - 1, goalsMet: false, bossReady: false })
+  })
   it('a boss that opened once stays open, remembered or already faced', () => {
     const fewGreen = phases[0].senses.slice(0, 40).map((s) => card(s.id, 5))
     const id = cities[0].phaseId
@@ -57,9 +63,10 @@ describe('routeProgress', () => {
     expect(routeProgress(cities, phases, fewGreen, [lost])[0].bossReady).toBe(true)
   })
   it('rounds the goals up', () => {
-    expect(bossGoals(50)).toEqual({ ready: 40, green: 15 })
-    expect(bossGoals(49)).toEqual({ ready: 40, green: 15 })
-    expect(bossGoals(0)).toEqual({ ready: 0, green: 0 })
+    expect(bossGoals(50)).toEqual({ seen: 50, ready: 40, green: 15 })
+    expect(bossGoals(49)).toEqual({ seen: 49, ready: 40, green: 15 })
+    expect(bossGoals(30)).toEqual({ seen: 30, ready: 24, green: 9 })
+    expect(bossGoals(0)).toEqual({ seen: 0, ready: 0, green: 0 })
   })
   it('a beaten boss completes the city and moves the motorhome on', () => {
     const [first, second] = routeProgress(cities, phases, [], [{ phaseId: cities[0].phaseId, at: now, correct: 18, total: 20, passed: true }])

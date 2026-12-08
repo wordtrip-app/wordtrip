@@ -4,7 +4,7 @@ import { legStartKm } from './km.ts'
 import { type Purchase, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
 import { addLight, countsForBoss } from '../study/scheduler.ts'
-import { fuel, totalKm, BOSS_READY_SHARE } from './progress.ts'
+import { bossGoals, fuel, meetsBossGoals, totalKm, type BossGoalCounts } from './progress.ts'
 import { HOTEL, hotelFuel, hotelLedger } from './vacation.ts'
 import { bonusKm, testFuel } from './bossBonus.ts'
 import type { BossAttempt, SchoolLesson } from '../db/db.ts'
@@ -118,12 +118,19 @@ export interface PackProgress {
   total: number
   studied: number
   counts: { discovering: number; learning: number; learned: number }
+  /** Words answered at least once. */
+  seen: number
   /** Words at least yellow, from 0 to 1. */
   share: number
+  /** Words needed to open the mini-boss, the same goals as a city boss (see bossGoals). */
+  goals: BossGoalCounts
+  /** All goals are met right now. */
+  goalsMet: boolean
+  /** The mini-boss is open: goals met now, or already faced once (it never closes again). */
   bossReady: boolean
 }
 
-export function packProgress(pack: Pack, cards: StudyCard[]): PackProgress {
+export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttempt[] = []): PackProgress {
   const bySense = new Map(cards.map((c) => [c.senseId, c]))
   const counts = { discovering: 0, learning: 0, learned: 0 }
   let studied = 0
@@ -137,7 +144,10 @@ export function packProgress(pack: Pack, cards: StudyCard[]): PackProgress {
   }
   const total = pack.senses.length
   const share = total ? ready / total : 0
-  return { total, studied, counts, share, bossReady: share >= BOSS_READY_SHARE }
+  const seen = counts.discovering + counts.learning + counts.learned
+  const goalsMet = meetsBossGoals(total, { seen, ready, green: counts.learned })
+  const faced = attempts.some((a) => a.phaseId === packBossId(pack.id))
+  return { total, studied, counts, seen, share, goals: bossGoals(total), goalsMet, bossReady: goalsMet || faced }
 }
 
 /** The boss attempt id of a pack's mini-boss, kept with the city bosses. */

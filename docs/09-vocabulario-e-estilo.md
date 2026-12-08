@@ -26,6 +26,7 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Parada no posto** / lojinha do posto | a loja | — |
 | **Prateleira** | grupo de pacotes da lojinha | — |
 | **Pacote** | 30 palavras temáticas da lojinha | — |
+| **Bagageiro** 🗃️ | onde ficam os pacotes já comprados (dentro da lojinha) | — |
 | **Ímã de geladeira** | souvenir do mini chefão de pacote | — |
 | **Cartão-postal** | prêmio de cada chefão do mapa | — |
 | **Mural de conquistas** | recompensas, selos e vitórias, no fim do mapa | — |
@@ -61,6 +62,7 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - 🏆 só chefões do mapa; 🥇 mini chefões; 🥉🥈🥇 medalhas pela melhor nota (< 40%, 40–69%, ≥ 70%).
 - 🏁 só no calendário (dia estudado); 🛞 estepe; 🏨 hotel; 🚩 dia sem estudo.
 - ⛽ combustível; 🛣️ km; 📈 nível do viajante; ⭐/☆ favoritos; 🎓 trecho atual; 🔒 peça fechada.
+- 🗃️ Bagageiro (pacotes comprados); ⏲️ lembretes na agenda; 🧳 o viajante (falas, upgrade "Bagageiro no teto").
 - 🔊 ouvir; 🐢 devagar / 🐆 rápido (segunda velocidade); 🎙️ gravar.
 - 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
 - Cada trilha: 🔢 números, 🧭 direções, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,

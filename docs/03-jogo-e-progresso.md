@@ -35,12 +35,14 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (aberta desde o início para intermediário/avançado: todo o A1), `ahead`.
 - Palavras novas só vêm de cidades desbloqueadas: todas até a atual (mais o A1 inteiro para
   intermediário/avançado). A próxima abre quando o chefão da anterior é vencido.
-- O **chefão abre** quando **80%** das 50 palavras da cidade estão 🟡/🟢 (40) **e** pelo menos
-  **30%** estão 🟢 (15), arredondando para cima (`bossGoals` em `src/game/progress.ts`). A meta do
+- O **chefão abre** com três metas (`bossGoals`/`meetsBossGoals` em `src/game/progress.ts`):
+  **todas** as palavras da cidade já respondidas pelo menos uma vez (com cor), **80%** em 🟡/🟢
+  (40 de 50) **e** pelo menos **30%** em 🟢 (15), arredondando para cima. As mesmas metas valem
+  para o mini chefão dos pacotes da lojinha (30 vistas, 24 e 9). A meta do
   verde garante revisões antes da prova, que é sem dica e sem alternativa. Frases do A2 não contam;
   no B1 só as 50 palavras contam para liberar.
 - **Aberto uma vez, não fecha mais:** a cidade entra em `settings.openedBosses` assim que bate as
-  duas metas (Início, mapa ou tela do chefão), e um chefão já tentado também conta como aberto.
+  três metas (Início, mapa ou tela do chefão), e um chefão já tentado também conta como aberto.
   Depois disso valem só as regras de tentativas e espera.
 - No mapa, logo abaixo do semáforo da cidade, e na tela do chefão, enquanto ele não abre, aparece
   **uma linha de texto** com as duas metas calculadas para a cidade (`BossGoals`): `⚔️ Para abrir o
@@ -78,7 +80,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 |---|---|---|
 | CNH (Autoescola) | `school:cnh` | 30 perguntas de todas as aulas; revanche igual à do chefão |
 | Nivelamento A1 / A2 | `placement:A1`, `placement:A2` | 50 perguntas do trecho; 5 tentativas (2ª na hora, depois 24 h, 1 semana, 1 mês) |
-| Mini chefão de pacote | `pack:<packId>` | 20 perguntas escritas quando 80% do pacote está 🟡/🟢; erros contam como nas cidades |
+| Mini chefão de pacote | `pack:<packId>` | 20 perguntas escritas; abre com as metas do chefão da cidade (todas vistas, 80% 🟡/🟢, 30% 🟢) e, depois de enfrentado uma vez, não fecha mais; erros contam como nas cidades |
 | Mini chefões das trilhas | linhas em `schoolLessons` | sem limite de tentativas; sair só recomeça do zero (aviso mais leve) |
 
 **Nivelamento** (só intermediário e avançado, em degraus A1 → A2): passar marca todas as cidades do
@@ -142,6 +144,10 @@ os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`
   Pacotes em ordem alfabética dentro da prateleira; prateleiras sem pacote mostram os temas "em
   breve" (`COMING_SOON`). Novos pacotes só depois da trilha principal chegar ao B2 (Família e
   Namoro foram exceção por serem essenciais).
+- Pacote comprado sai da prateleira e vai para o **🗃️ Bagageiro** (`/bagageiro`, botão no topo da
+  lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado); os
+  ditados temáticos comprados também. Lá o botão "Abrir o pacote" é azul (`.button.primary.owned`),
+  para o verde ficar só para comprar.
 - Pacote comprado: palavras entram na repetição espaçada com selo 🏪 (km de "demais"); mini chefão
   dá um **ímã de geladeira** (souvenir) colado no motorhome. Palavras novas de pacote têm **cota própria**, liberada
   depois da Sessão do dia (metade das novas da meta, mínimo 5; ver docs/02).

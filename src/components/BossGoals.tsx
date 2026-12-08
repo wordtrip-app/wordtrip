@@ -1,11 +1,21 @@
-import type { CityProgress } from '../game/progress.ts'
+import type { BossGoalCounts } from '../game/progress.ts'
 
-/** One line with the two goals that open a city boss; `showNow` adds the current counts (screens without the traffic light). */
-export default function BossGoals({ progress: p, showNow = false }: { progress: CityProgress; showNow?: boolean }) {
+export interface BossGoalsProgress {
+  goals: BossGoalCounts
+  seen: number
+  learning: number
+  learned: number
+}
+
+/**
+ * One line with the three goals that open a boss (city or shop pack); `showNow` adds the current
+ * counts (screens without the traffic light). `who` names the boss ("o chefão", "o mini-chefão").
+ */
+export default function BossGoals({ progress: p, showNow = false, who = 'o chefão' }: { progress: BossGoalsProgress; showNow?: boolean; who?: string }) {
   return (
     <p className="muted boss-goals">
-      ⚔️ Para abrir o chefão: pelo menos <strong>{p.goals.green} palavras 🟢</strong> e <strong>{p.goals.ready} em 🟡 ou 🟢</strong>.
-      {showNow && <> Agora: {p.learned} 🟢 e {p.learning + p.learned} em 🟡 ou 🟢.</>}
+      ⚔️ Para abrir {who}: ver <strong>todas as {p.goals.seen} palavras</strong> pelo menos uma vez, <strong>{p.goals.ready} em 🟡 ou 🟢</strong> e <strong>{p.goals.green} em 🟢</strong>.
+      {showNow && <> Agora: {p.seen} vistas, {p.learning + p.learned} em 🟡 ou 🟢 e {p.learned} 🟢.</>}
     </p>
   )
 }

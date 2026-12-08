@@ -1,8 +1,8 @@
+import type { ReactNode } from 'react'
 import { studyTime } from '../game/duration.ts'
 import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
-import LightBadge from '../components/LightBadge.tsx'
 import ShareButton from '../components/ShareButton.tsx'
 import Fold from '../components/Fold.tsx'
 import PeriodReports, { TotalReport } from '../components/PeriodReports.tsx'
@@ -139,20 +139,21 @@ export default function Dashboard() {
                 <p className="muted">As {hard.length} palavras com mais erros (fora erros de forma, como -s ou -ed), por tema.</p>
                 {groupByTopic(hard, (h) => h.sense, TOPIC_PT).map((group) => (
                   <details key={group.key} className="more-word hard-group">
-                    <summary>{capitalize(group.name)} · {group.items.length} <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></summary>
+                    <summary><span className="summary-line"><span>{capitalize(group.name)} · {group.items.length}</span> <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></span></summary>
                     <ol className="hard-words">
-                      {group.items.map(({ sense, card, mistakes }) => (
-                        <li key={card.id}>
-                          <span>
-                            <Link to={`/dicionario/${encodeURIComponent(sense.lemma)}`}><strong>{sense.lemma}</strong></Link>
-                            {sense.translationPt && <span className="muted"> · {sense.translationPt}</span>}
-                          </span>
-                          <span className="hard-meta">
-                            <span className="muted">{mistakes} {mistakes === 1 ? 'erro' : 'erros'}</span>
-                            <LightBadge light={lightOf(card.fsrs)} compact />
-                          </span>
-                        </li>
-                      ))}
+                      {group.items.map(({ sense, card, mistakes }, i) => {
+                        const light = lightOf(card.fsrs)
+                        return (
+                          <li key={card.id}>
+                            <span className="hard-word">
+                              {light && <span className="hard-light" title={LIGHTS[light].label} aria-label={LIGHTS[light].label}>{LIGHTS[light].icon}</span>}
+                              {i + 1}. <Link to={`/dicionario/${encodeURIComponent(sense.lemma)}`}><strong>{sense.lemma}</strong></Link>
+                              {sense.translationPt && <span className="muted"> · {sense.translationPt}</span>}
+                            </span>
+                            <span className="muted hard-count">{mistakes} {mistakes === 1 ? 'erro' : 'erros'}</span>
+                          </li>
+                        )
+                      })}
                     </ol>
                   </details>
                 ))}
@@ -205,6 +206,27 @@ function testName(id: string, route: City[]): string {
   return isBorder(city, leg) ? `🛂 Chefão da fronteira · ${city.name}` : `⚔️ Chefão de ${city.name}`
 }
 
+/**
+ * One test, always in the same shape so it reads well on a narrow phone: the medal (or 🏆) in its
+ * own column; the title in bold with the rest of the name in grey on the same line ("**Tempos
+ * verbais** · Desafio 1 · Presente simples"); the numbers below, smaller and grey; then the tries.
+ */
+function TestRow({ medal, name, detail, children }: { medal: string; name: string; detail: string; children?: ReactNode }) {
+  const cut = name.indexOf(' · ')
+  const title = cut < 0 ? name : name.slice(0, cut)
+  const rest = cut < 0 ? '' : name.slice(cut)
+  return (
+    <li className="test-row">
+      <span className="test-medal" aria-hidden="true">{medal}</span>
+      <div className="test-body">
+        <p className="test-title"><strong>{title}</strong>{rest && <span className="muted">{rest}</span>}</p>
+        <p className="test-detail">{detail}</p>
+        {children}
+      </div>
+    </li>
+  )
+}
+
 /** One line of tries, oldest first: ✔ passed, ✘ failed, 🚪 left in the middle. */
 function TryRow({ label, tries }: { label: string; tries: TestStats['tries'] }) {
   return (
@@ -237,10 +259,8 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
             <summary>{TRAIL_ICON[trail]} Trilha {trail === 'IPA' ? 'de IPA' : trail === 'Ditado' ? 'do ditado' : trail === 'Direções' ? 'de Direções' : trail === 'Gramática' ? 'de Gramática' : 'dos números'} <span className="muted">({list.length})</span></summary>
             <ul className="test-stats">
               {list.map((t) => (
-                <li key={t.id}>
-                  <strong>{t.name}</strong> {medalFor(scorePct(t.best, t.total))}
-                  <span className="muted"> · melhor {scorePct(t.best, t.total)}%{t.passedAt ? ` · vencido em ${t.passedAt.toLocaleDateString('pt-BR')}` : ' · ainda não vencido'}</span>
-                </li>
+                <TestRow key={t.id} medal={medalFor(scorePct(t.best, t.total))} name={t.name}
+                  detail={`melhor ${scorePct(t.best, t.total)}%${t.passedAt ? ` · vencido em ${t.passedAt.toLocaleDateString('pt-BR')}` : ' · ainda não vencido'}`} />
               ))}
             </ul>
           </details>
@@ -258,12 +278,11 @@ function TestGroup({ title, tests, route, open = false }: { title: string; tests
       <summary>{title} <span className="muted">({tests.length})</span></summary>
       <ul className="test-stats">
         {tests.map((t) => (
-          <li key={t.id}>
-            <strong>{testName(t.id, route)}</strong> {t.passed && t.id.startsWith('en:') ? '🏆' : medalFor(t.best)}
-            <span className="muted"> · {t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor {t.best}% · média {t.average}%</span>
+          <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : medalFor(t.best)} name={testName(t.id, route)}
+            detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}% · média ${t.average}%`}>
             <TryRow label={t.passed ? `Até passar (${t.tries.length})` : 'Tentativas'} tries={t.tries} />
             {t.retakes.length > 0 && <TryRow label={`Refeitas depois de aprovado (${t.retakes.length})`} tries={t.retakes} />}
-          </li>
+          </TestRow>
         ))}
       </ul>
     </details>
