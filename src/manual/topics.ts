@@ -125,7 +125,7 @@ export const MANUAL: ManualGroup[] = [
         title: '🃏 O card',
         bullets: [
           'Cada card é um sentido da palavra: a definição em inglês e uma frase com lacuna.',
-          'No começo você escolhe entre opções. Depois de 2 acertos seguidos com nota 7 ou mais, passa a digitar. Errando a escrita 2 vezes seguidas, volta às opções.',
+          'No começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, os botões de nota e quando a palavra volta.',
           '**➕ Mais sobre a palavra** guarda o resto: nota de uso, o outro sotaque, conjugação, sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
@@ -141,6 +141,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Palavra que você ainda não viu fica sem cor.',
           'Acertou na primeira vez: vai para o 🟡. Errou: vai para o 🔴 e fica lá até o próximo acerto.',
+          'O 🟢 vem quando a palavra volta em 21 dias ou mais, e só depois de pelo menos um acerto digitando. Sem isso, ela volta em no máximo 20 dias, já pedindo a resposta digitada.',
           'Para liberar mini chefões, conta toda palavra em 🟡 ou 🟢, exatamente o que a tela mostra. O chefão da cidade pede também uma parte em 🟢.',
         ],
       },
@@ -186,7 +187,7 @@ export const MANUAL: ManualGroup[] = [
           '**🎧 Ditado:** a partir de Medellín, a sessão traz um ditado a cada 6 cards (até 3). Ouça a frase e escreva inteira.',
           '**💬 Frases do dia a dia:** do fim do A2 em diante, expressões prontas como I’m running late ou No worries. No B1, cerca de 10 por cidade; no B2, cerca de 15 expressões idiomáticas, como Drive a hard bargain.',
           '**🎭 Mini-diálogos:** do B1 em diante, três cenas curtas por cidade (no B2, uma cena mais longa). Você é o viajante e completa as suas falas. Cada cena é um card só.',
-          '**🏪 Pacotes:** as palavras dos pacotes da lojinha entram na mesma sessão, com a etiqueta 🏪.',
+          '**🏪 Pacotes:** as revisões das palavras dos pacotes da lojinha entram na mesma sessão, com a etiqueta 🏪. As palavras novas dos pacotes ficam no botão Estudar o pacote.',
         ],
       },
       {
@@ -405,7 +406,8 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Fica na Prática livre e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
           `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Por enquanto só os Básicos têm pacotes.`,
-          'As palavras do pacote entram na sessão do dia, com 🏪. A primeira sessão traz 10 palavras de degustação.',
+          'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
+          'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
           'Com 80% do pacote em 🟡 ou 🟢, aparece o mini chefão (20 perguntas). Vencendo, você ganha um ímã de geladeira.',
           `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
           `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,

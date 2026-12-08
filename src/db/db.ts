@@ -97,6 +97,8 @@ export interface StudyCard {
   choiceStreak: number
   /** Consecutive typing failures (2 sends the card back to multiple choice). */
   typingFailStreak: number
+  /** Answered right by typing at least once ("Já sei" included); green needs it (see applyReview). */
+  typedRight?: boolean
   source: CardSource
   fsrs: FsrsCard
   createdAt: Date
@@ -172,7 +174,10 @@ export interface StudyDay {
   date: string
   activeSeconds: number
   cardsReviewed: number
+  /** Every new word of the day, shop packs included. */
   newCards: number
+  /** New shop-pack words of the day (their own quota, apart from the route's; see packDailyLimit). */
+  packNewCards?: number
   xp: number
   /** Answers in practice outside the review schedule (Autoescola, IPA, grammar, numbers, Oficina). */
   practiceAnswers?: number

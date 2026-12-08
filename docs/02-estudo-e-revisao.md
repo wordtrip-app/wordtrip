@@ -38,10 +38,15 @@ todas foram vistas, começa outra rodada sem repetir a última. O chefão també
 - Todo card começa em **múltipla escolha** (4 opções). As 3 erradas vêm da mesma classe
   gramatical e **na mesma forma da resposta** (se a resposta é *wants*, as erradas também têm
   -s; `formSlot`/`inSlot`). Frases do dia a dia trazem suas próprias opções erradas (`wrong`).
-- **2 acertos seguidos com nota ≥ 7** → passa a **escrita**. **2 erros seguidos na escrita** →
-  volta à múltipla escolha.
+- Card **nunca digitado certo**: **1 acerto com nota ≥ 7** (Bom ou Fácil) → passa à **escrita**.
+  É a contraprova: quem marcou Fácil na 1ª vez digita na próxima (~10 dias), e não só depois do 🟢.
+- **🟢 exige digitar certo** (`typedRight`, `capUntyped`): sem nenhum acerto digitado, o intervalo
+  é cortado em **20 dias** (`UNTYPED_MAX_DAYS`, ainda 🟡) e o card passa à escrita. Erro de forma
+  (-s/-ed) na escrita conta como Difícil, erro real como Errei.
+- **2 erros seguidos na escrita** → volta à múltipla escolha; um card que já foi digitado certo
+  precisa de **2 acertos seguidos com nota ≥ 7** para voltar à escrita.
 - **Já sei** (só card novo): troca para escrita; se acertar exato sem tradução e sem dica, aplica
-  FSRS "Easy" e o card já fica em escrita, com revisão bem mais distante.
+  FSRS "Easy" e o card já fica em escrita (conta como digitado certo), com revisão bem mais distante.
 
 ## Respostas aceitas (`src/study/answer.ts`)
 
@@ -106,7 +111,7 @@ Oficina.
 | sem cor | card nunca respondido (FSRS `New`) |
 | 🔴 Descobrindo | última resposta errada (`missed`), até o próximo acerto |
 | 🟡 Aprendendo | acertou; intervalo < 21 dias (1º acerto já é 🟡) |
-| 🟢 Aprendido | estado Review com intervalo ≥ 21 dias (`LEARNED_DAYS`) |
+| 🟢 Aprendido | estado Review com intervalo ≥ 21 dias (`LEARNED_DAYS`); só depois de um acerto digitado |
 
 Cartões antigos sem o campo `missed` usam a regra antiga (não-Review = 🔴) até a próxima
 resposta. **Para chefões e mini chefões conta todo card 🟡 ou 🟢** (`countsForBoss`), exatamente o
@@ -130,15 +135,21 @@ que a tela mostra.
 | `mixed` · Sessão do dia | revisões do dia + novas, espalhadas (`interleave`); a partir de Medellín, 1 ditado a cada 6 cards (até 3) |
 | `reviews` · Só revisão | todas as revisões vencidas, sem limite |
 | `new` · Só novas | novas dentro da meta (desligado no modo recuperação) |
-| `pack` · pacote da lojinha | revisões do pacote + até 10 novas dentro do limite do dia; a **1ª sessão** do pacote sempre traz uma **degustação de 10** mesmo com o limite estourado |
+| `pack` · pacote da lojinha | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
 | `revisit` · Revisitar a cidade | até 20 palavras já estudadas da cidade, as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
 | `detour` · Desvio | revisões do desvio + até 10 novas, fora do limite diário |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
 
 Terminar a Sessão do dia marca `sessionDone`; terminar qualquer sessão com cards marca
-`exerciseDone` (ver sequência em docs/03). Sessão vazia mostra "Tudo em dia!" (no pacote, com dica
-para aumentar os cards por dia sem exagerar).
+`exerciseDone` (ver sequência em docs/03). Sessão vazia mostra "Tudo em dia!" (no pacote, com o
+motivo: falta a Sessão do dia, cota usada ou modo recuperação).
+
+**Cota dos pacotes** (`packDailyLimit`, `packNewRoom`): os pacotes são estudo extra e têm cota
+própria de novas, separada da trilha: **metade das novas da meta, arredondada para cima, mínimo 5**
+(15 cards → 5; 50 → 8; 100 → 15). Só libera **depois da Sessão do dia** (`sessionDone`, ou nada
+sobrando nela) e pausa no modo recuperação. A degustação conta na cota. O dia guarda
+`packNewCards`; as novas da trilha são `newCards − packNewCards`.
 
 ## Frases do dia a dia e mini-diálogos
 

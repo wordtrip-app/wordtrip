@@ -20,7 +20,7 @@
 | `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
 | `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) |
-| `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas, km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |
+| `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas (`newCards`, com as de pacote; `packNewCards` só as de pacote), km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes` |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |
 | `explorer` | auto | palavras do Diário (caixa de entrada ou prontas, sentido da rota ou próprio, desvio) |

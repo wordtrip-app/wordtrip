@@ -90,9 +90,25 @@ export interface ReviewResult {
   card: StudyCard
 }
 
+/** The longest interval (days) of a card never typed right: one day short of green. */
+export const UNTYPED_MAX_DAYS = LEARNED_DAYS - 1
+
 /**
- * Applies an answer to a card: FSRS scheduling plus the multiple-choice → typing rule
- * (2 correct choices in a row with score ≥ 7 → typing; 2 typing failures in a row → back to choice).
+ * Green needs proof: a card only reaches 21 days after a right typed answer. Without one, a longer
+ * interval is cut to 20 days (still yellow), and the card's next appearance asks for typing.
+ */
+function capUntyped(card: FsrsCard, now: Date): FsrsCard {
+  if (card.state !== State.Review || card.scheduled_days <= UNTYPED_MAX_DAYS) return card
+  return { ...card, scheduled_days: UNTYPED_MAX_DAYS, due: new Date(now.getTime() + UNTYPED_MAX_DAYS * 86_400_000) }
+}
+
+/**
+ * Applies an answer to a card: FSRS scheduling plus the multiple-choice → typing rule.
+ * - A card never typed right goes to typing after 1 right choice with score ≥ 7 ("Bom"/"Fácil"),
+ *   so an easy first answer is checked again, typed, at the next review (about 10 days later);
+ *   until then its interval stays under green (capUntyped), and reaching that cap also asks for typing.
+ * - A card that was typed right before and fell back to choice needs 2 right choices in a row (≥ 7).
+ * - 2 typing failures in a row → back to choice.
  */
 export function applyReview(
   card: StudyCard,
@@ -101,12 +117,14 @@ export function applyReview(
   correct: boolean,
   now: Date,
 ): StudyCard {
-  const next = step(card.fsrs, now, rating)
+  let next = step(card.fsrs, now, rating)
   let { mode, choiceStreak, typingFailStreak } = card
+  const typedRight = card.typedRight || (mode === 'typing' && correct)
 
   if (mode === 'choice') {
     choiceStreak = correct && score >= 7 ? choiceStreak + 1 : 0
-    if (choiceStreak >= 2) {
+    const capped = !typedRight && next.state === State.Review && next.scheduled_days > UNTYPED_MAX_DAYS
+    if (choiceStreak >= (typedRight ? 2 : 1) || capped) {
       mode = 'typing'
       choiceStreak = 0
       typingFailStreak = 0
@@ -119,8 +137,9 @@ export function applyReview(
       choiceStreak = 0
     }
   }
+  if (!typedRight) next = { ...capUntyped(next, now), missed: next.missed }
 
-  return { ...card, fsrs: next, mode, choiceStreak, typingFailStreak }
+  return { ...card, fsrs: next, mode, choiceStreak, typingFailStreak, ...(typedRight ? { typedRight } : {}) }
 }
 
 /** Plain FSRS step, for cards outside the word route (e.g. IPA sounds). */
@@ -131,5 +150,5 @@ export function scheduleFsrs(card: FsrsCard, now: Date, rating: Grade): TrackedC
 /** "Já sei": the learner answered a new card right on the first try, without help. */
 export function applyKnownShortcut(card: StudyCard, now: Date): StudyCard {
   const once = step(card.fsrs, now, Rating.Easy)
-  return { ...card, fsrs: once, mode: 'typing', choiceStreak: 0, typingFailStreak: 0 }
+  return { ...card, fsrs: once, mode: 'typing', choiceStreak: 0, typingFailStreak: 0, typedRight: true }
 }

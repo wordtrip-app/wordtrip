@@ -128,8 +128,9 @@ export async function dayPlan(now: Date): Promise<DayPlan> {
   const reviews = await dueReviews(now)
   const recovery = await updateRecovery(reviews.length)
   const today = await db.days.get(localDate(now))
-  const newToday = today?.newCards ?? 0
-  const reviewsDone = Math.max(0, (today?.cardsReviewed ?? 0) - newToday)
+  // New pack words have their own quota (packDailyLimit): they don't use the route's.
+  const newToday = (today?.newCards ?? 0) - (today?.packNewCards ?? 0)
+  const reviewsDone = Math.max(0, (today?.cardsReviewed ?? 0) - (today?.newCards ?? 0))
   const { reviewsPlanned, newRoom } = planToday(settings.cardsPerDay, reviews.length, reviewsDone, newToday, recovery)
   const unseen = (await unseenSenses()).length
   const newRemaining = Math.min(newRoom, unseen)
@@ -140,15 +141,58 @@ export async function dayPlan(now: Date): Promise<DayPlan> {
 
 export type SessionKind = 'mixed' | 'reviews' | 'new' | 'detour' | 'city' | 'pack' | 'revisit' | 'custom'
 
-/** New words a shop-pack session brings at most (they also count toward the daily limit). */
+/** New words a shop-pack session brings at most. */
 export const PACK_NEW_PER_SESSION = 10
 
-/** A pack's first session always brings this many new words, even past the daily limit (a taste of what was bought). */
+/** A pack's first session always brings this many new words, even before the daily session (a taste of what was bought). */
 export const PACK_TASTING = 10
 
-/** How many new words a pack session brings: what is left of the daily limit, or the tasting the first time. */
-export function packNewRoom(room: number, started: boolean): number {
-  return Math.min(PACK_NEW_PER_SESSION, started ? room : Math.max(room, PACK_TASTING))
+/** The fewest new pack words a day allows, whatever the goal. */
+export const PACK_MIN_PER_DAY = 5
+
+/**
+ * Shop packs are extra study, with their own daily quota of new words, apart from the route's:
+ * half of the route's new words (rounded up), at least PACK_MIN_PER_DAY. 15 cards → 5, 50 → 8.
+ * It follows the goal set in Ajustes.
+ */
+export const packDailyLimit = (goal: number) => Math.max(PACK_MIN_PER_DAY, Math.ceil(dailySplit(goal).fresh / 2))
+
+/** Why a pack session brings no new words: recovery mode, daily session not finished, or quota used. */
+export type PackBlock = 'recovery' | 'session' | 'quota'
+
+export interface PackNewInput {
+  goal: number
+  /** New pack words already studied today. */
+  packNewToday: number
+  /** The daily session is finished (or has nothing left for today). */
+  sessionFinished: boolean
+  recovery: boolean
+  /** The learner already studied a word of this pack. */
+  started: boolean
+}
+
+/**
+ * How many new words a pack session brings: the tasting the first time; otherwise, only after
+ * the daily session, what is left of the pack quota (never in recovery mode).
+ */
+export function packNewRoom(input: PackNewInput): { room: number; block?: PackBlock } {
+  const left = Math.max(0, packDailyLimit(input.goal) - input.packNewToday)
+  if (!input.started) return { room: Math.min(PACK_NEW_PER_SESSION, Math.max(PACK_TASTING, left)) }
+  if (input.recovery) return { room: 0, block: 'recovery' }
+  if (!input.sessionFinished) return { room: 0, block: 'session' }
+  if (left === 0) return { room: 0, block: 'quota' }
+  return { room: Math.min(PACK_NEW_PER_SESSION, left) }
+}
+
+/** Today's pack quota for one pack: how many new words it may bring now, and why not when none. */
+export async function packPlan(pack: { senses: Sense[] }, now: Date): Promise<{ room: number; block?: PackBlock; limit: number; doneToday: number }> {
+  const [settings, plan, today, seen] = await Promise.all([getSettings(), dayPlan(now), db.days.get(localDate(now)), db.cards.toCollection().primaryKeys()])
+  const seenIds = new Set(seen)
+  const started = pack.senses.some((s) => seenIds.has(`${s.id}#meaning`))
+  const doneToday = today?.packNewCards ?? 0
+  const sessionFinished = !!today?.sessionDone || (plan.reviewsPlanned === 0 && plan.newRemaining === 0)
+  const result = packNewRoom({ goal: settings.cardsPerDay, packNewToday: doneToday, sessionFinished, recovery: plan.recovery, started })
+  return { ...result, limit: packDailyLimit(settings.cardsPerDay), doneToday }
 }
 
 /** Developer mode: how many new words a "study this city" session brings. */
@@ -219,8 +263,8 @@ async function buildCustomQueue(request: RoundRequest | undefined, now: Date): P
 }
 
 /**
- * A shop pack's session: its due reviews, then up to PACK_NEW_PER_SESSION new words. New pack
- * words share the daily limit with the route (and pause in recovery mode, like the route's).
+ * A shop pack's session: its due reviews, then up to PACK_NEW_PER_SESSION new words from the
+ * pack's own daily quota (see packNewRoom), apart from the route's.
  */
 async function buildPackQueue(packId: string | undefined, now: Date): Promise<QueueItem[]> {
   const pack = packs.find((p) => p.id === packId)
@@ -230,12 +274,11 @@ async function buildPackQueue(packId: string | undefined, now: Date): Promise<Qu
   const reviews: QueueItem[] = (await dueReviews(now))
     .filter((c) => ids.has(c.senseId))
     .map((card) => ({ card, sense: byId.get(card.senseId) as Sense, isNew: false }))
-  const [{ newRoom: room }, seen] = await Promise.all([dayPlan(now), db.cards.toCollection().primaryKeys()])
+  const [{ room }, seen] = await Promise.all([packPlan(pack, now), db.cards.toCollection().primaryKeys()])
   const seenIds = new Set(seen)
-  const started = pack.senses.some((s) => seenIds.has(`${s.id}#meaning`))
   const fresh: QueueItem[] = pack.senses
     .filter((s) => !seenIds.has(`${s.id}#meaning`))
-    .slice(0, packNewRoom(room, started))
+    .slice(0, room)
     .map((sense) => ({ card: newStudyCard(sense.id, 'pack', now), sense, isNew: true }))
   return [...reviews, ...fresh]
 }
@@ -310,6 +353,7 @@ export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'
       ...day,
       cardsReviewed: day.cardsReviewed + 1,
       newCards: day.newCards + (isNew ? 1 : 0),
+      packNewCards: (day.packNewCards ?? 0) + (isNew && card.source === 'pack' ? 1 : 0),
       xp: day.xp + xp,
     })
   })
