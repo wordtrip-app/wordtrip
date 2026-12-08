@@ -4,12 +4,16 @@ import { Link } from 'react-router-dom'
 import Flag from '../components/Flag.tsx'
 import { getSense } from '../content/index.ts'
 import { db } from '../db/db.ts'
-import { LIGHTS } from '../study/lights.ts'
-import { lightOf } from '../study/scheduler.ts'
+import Fold from '../components/Fold.tsx'
+import { TOPIC_PT } from '../game/preview.ts'
+import { groupByTopic } from '../game/stats.ts'
+import { LIGHTS, lightSummary } from '../study/lights.ts'
+import { lightOf, type Light } from '../study/scheduler.ts'
 import { anchorRows, filterAnchors, type AnchorRow } from '../workshop/anchors.ts'
 
 // ⚓ Minhas âncoras (inside the Oficina): every anchor written so far, with the word's traffic
-// light, a search, and editing or deleting in place.
+// light, a search, and editing or deleting in place. They come in folds by theme, all closed, each
+// with a summary ("5 · 🔴2 🟡3"); a search shows its results open, without the folds.
 
 export default function Anchors() {
   const anchors = useLiveQuery(() => db.mnemonics.toArray())
@@ -36,16 +40,22 @@ export default function Anchors() {
         </div>
       )}
       {rows.length === 0 && <div className="card"><p>Nenhuma âncora ainda. Elas nascem na primeira estação da Oficina.</p></div>}
-      {shown.map((row) => {
-        const light = lights.get(row.sense.id)
-        return <AnchorCard key={row.sense.id} row={row} light={light ? `${LIGHTS[light].icon} ` : ''} />
-      })}
+      {query.trim()
+        ? shown.map((row) => <AnchorCard key={row.sense.id} row={row} light={lightIcon(lights.get(row.sense.id))} />)
+        : groupByTopic(rows, (r) => r.sense, TOPIC_PT).map((group) => (
+          <Fold key={group.key} title={<>{capitalize(group.name)} <span className="muted">· {group.items.length} {lightSummary(group.items.map((r) => lights.get(r.sense.id)))}</span></>}>
+            {group.items.map((row) => <AnchorCard key={row.sense.id} row={row} light={lightIcon(lights.get(row.sense.id))} nested />)}
+          </Fold>
+        ))}
       <Link className="button" to="/oficina">Voltar à Oficina</Link>
     </section>
   )
 }
 
-function AnchorCard({ row, light }: { row: AnchorRow; light: string }) {
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+const lightIcon = (light: Light | undefined) => (light ? `${LIGHTS[light].icon} ` : '')
+
+function AnchorCard({ row, light, nested = false }: { row: AnchorRow; light: string; nested?: boolean }) {
   const { sense, anchor } = row
   const [editing, setEditing] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
@@ -57,7 +67,7 @@ function AnchorCard({ row, light }: { row: AnchorRow; light: string }) {
   }
 
   return (
-    <div className="card">
+    <div className={nested ? 'anchor-item' : 'card'}>
       <h2>{light}{sense.lemma}</h2>
       <p className="translation"><Flag country="BR" /> {sense.translationPt}</p>
       {editing === null ? (

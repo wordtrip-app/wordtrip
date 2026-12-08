@@ -110,7 +110,7 @@ export default function Boss() {
       if (attemptId !== null) await finishAttempt(attemptId, correct, total, passed, mistakes)
       else await db.bossAttempts.add({ phaseId: city.phaseId, at: now, correct, total, passed, mistakes })
       if (passed && !retake) await db.rewards.update(city.phaseId, { claimedAt: now })
-      await markExamMisses(missedIds, now)
+      await markExamMisses(missedIds, now, mistakes)
     })
     setResult({ passed, correct, total, missed, mistakes })
   }

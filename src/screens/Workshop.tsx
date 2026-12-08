@@ -14,8 +14,10 @@ import { checkAnswer } from '../study/answer.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { usesWord, workshopQueue, WORKSHOP_SIZE, type WorkshopWord } from '../workshop/workshop.ts'
 import { RivalBanner } from './Rival.tsx'
+import GrammarBoosts from '../components/GrammarBoosts.tsx'
+import { clearStruggles } from '../workshop/struggles.ts'
 
-// "Oficina" 🔧: reinforcement for the words the learner forgets the most. Each word goes through
+// "Oficina" 🔧: reinforcement for the words the learner really struggles with (workshop.ts). Each word goes through
 // four stations, each a different memory technique:
 //   1. Âncora: write a memory hook linking the sound to something in Portuguese (keyword method).
 //   2. Produção: see the Portuguese and write the English word (active recall, the hard direction).
@@ -36,6 +38,7 @@ export default function Workshop() {
   const [soundEffects, setSoundEffects] = useState(true)
   const [words, setWords] = useState<Sense[] | null>(null)
   const [returned, setReturned] = useState<Set<string>>(new Set())
+  const [marked, setMarked] = useState<Set<string>>(new Set())
   const [index, setIndex] = useState(0)
   const [station, setStation] = useState(0)
   const [produced, setProduced] = useState<string[]>([])
@@ -47,9 +50,10 @@ export default function Workshop() {
       setSoundEffects(s.soundEffects)
     })
     void (async () => {
-      const [cards, reviews, workshops] = await Promise.all([db.cards.toArray(), db.reviews.toArray(), db.workshops.toArray()])
-      const queue: WorkshopWord[] = workshopQueue(cards, reviews, new Date(), WORKSHOP_SIZE, workshops)
+      const [cards, reviews, workshops, marks] = await Promise.all([db.cards.toArray(), db.reviews.toArray(), db.workshops.toArray(), db.struggles.toArray()])
+      const queue: WorkshopWord[] = workshopQueue(cards, reviews, new Date(), WORKSHOP_SIZE, workshops, marks)
       setReturned(new Set(queue.filter((w) => w.returned).map((w) => w.senseId)))
+      setMarked(new Set(queue.filter((w) => w.marked).map((w) => w.senseId)))
       setWords(queue.map((w) => getSense(w.senseId)).filter((s): s is Sense => !!s && s.kind !== 'dialogue'))
     })()
   }, [])
@@ -73,6 +77,8 @@ export default function Workshop() {
         void (sessionId.current === undefined
           ? db.workshops.add(done).then((id) => { sessionId.current = id })
           : db.workshops.update(sessionId.current, done))
+        // A repaired word loses its 🚨.
+        void clearStruggles([words[index].id])
         if (index === words.length - 1) void markExerciseDone()
       }
       setStation(0)
@@ -87,9 +93,10 @@ export default function Workshop() {
       <section className="screen">
         <h1>🔧 Oficina</h1>
       <RivalBanner />
+        <GrammarBoosts />
         <div className="card">
           <h2>Nada para consertar 🎉</h2>
-          <p>A Oficina conserta as palavras que você mais esquece. Por enquanto nenhuma está esperando. Volte quando errar alguma!</p>
+          <p>A Oficina conserta as palavras que travam de verdade: as que você erra em 3 dias diferentes (em 30 dias), as que esquece 2 vezes depois de saber (em 60 dias) e as que você marca com 🚨 no card. Um erro solto não traz a palavra: as revisões já cuidam dela.</p>
           <AnchorsLink />
           <Link className="button primary" to="/">Voltar</Link>
         </div>
@@ -102,10 +109,11 @@ export default function Workshop() {
       <section className="screen">
         <h1>🔧 Oficina</h1>
       <RivalBanner />
+        <GrammarBoosts />
         <div className="card">
           <h2>Conserto completo! 🚐✨</h2>
           <p>Você consertou <strong>{words.length}</strong> {words.length === 1 ? 'palavra' : 'palavras'} e lembrou de <strong>{produced.length}</strong> só pelo português.</p>
-          <p className="muted">Elas saíram da Oficina e seguem nas revisões normais, com a sua âncora no card. Só voltam para cá (🔙) se você errar de novo. Agora o 🧰 Zé Ferrugem pode cobrar essas palavras.</p>
+          <p className="muted">Elas saíram da Oficina e seguem nas revisões normais, com a sua âncora no card. Só voltam para cá (🔙) se travarem de novo (a mesma regra de entrada, contando os erros depois do conserto). Agora o 🧰 Zé Ferrugem pode cobrar essas palavras.</p>
           <AnchorsLink />
           <Link className="button" to="/revisoes?oficina=1">🔁 Treinar nas Revisões</Link>
           <Link className="button primary" to="/">Voltar ao início</Link>
@@ -118,7 +126,8 @@ export default function Workshop() {
     <section className="screen">
       <h1>🔧 Oficina</h1>
       <RivalBanner />
-      <p className="muted">Palavra {index + 1} de {words.length}{returned.has(word.id) ? ' · 🔙 voltou' : ''}</p>
+      {index === 0 && station === 0 && <GrammarBoosts />}
+      <p className="muted">Palavra {index + 1} de {words.length}{returned.has(word.id) ? ' · 🔙 voltou' : ''}{marked.has(word.id) ? ' · 🚨 você marcou' : ''}</p>
       <ol className="stations" aria-label="Estações">
         {STATIONS.map((s, i) => (
           <li key={s.title} className={i === station ? 'current' : i < station ? 'done' : ''}>{s.icon} {s.title}</li>
@@ -179,7 +188,7 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
     <div className="card study">
       <h2>{saved ? '⚓ Revise sua âncora' : '⚓ Crie uma âncora'}</h2>
       <WordHeader sense={sense} accent={accent} />
-      {returned && <p className="tip">🔙 Esta palavra já passou pela Oficina e voltou porque você errou de novo. Se a âncora não ajudou, troque por outra.</p>}
+      {returned && <p className="tip">🔙 Esta palavra já passou pela Oficina e voltou porque travou de novo. Se a âncora não ajudou, troque por outra.</p>}
       <p className="muted">{sense.definition}</p>
       <p>
         Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor.

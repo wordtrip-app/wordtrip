@@ -80,6 +80,12 @@ Topo: **🧭 Acumulado histórico** (aberto). Depois, blocos retráteis (só o p
 estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dias) · 🔍 Padrões de erro nas
 provas · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
+- Barras do semáforo (🚦 Suas palavras e 🏷️ Por tema, `StackedBar`): tocar (ou passar o mouse) mostra
+  embaixo "🟢 45% · 🟡 30% · 🔴 25%" (e "sem cor" se houver card nunca respondido); tocar de novo
+  esconde.
+- 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
+  por tema (primeiro tema da palavra, "Outras" no fim), todos fechados, com o resumo "N · 🔴2 🟡3";
+  ao lado de cada palavra só o emoji do semáforo.
 
 ## Ajustes (blocos retráteis)
 

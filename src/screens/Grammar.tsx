@@ -16,6 +16,7 @@ import {
 } from '../grammar/trail.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
+import { BOOST_CLEAR, boostLessonId } from '../workshop/grammarBoost.ts'
 import { trailBossStatus } from '../game/testStats.ts'
 
 // 📝 Gramática: the trail page (four groups, each a chain of challenges with a mini boss), the
@@ -120,7 +121,11 @@ function Run({ topic, boss }: { topic: Topic; boss: boolean }) {
     setRight(total)
     if (index + 1 < questions.length) return setIndex(index + 1)
     await markExerciseDone()
-    if (!boss) return setEnd({})
+    if (!boss) {
+      // A good training round clears the Oficina's "Reforço sob medida" for this topic.
+      if (total / questions.length >= BOOST_CLEAR) await db.schoolLessons.put({ id: boostLessonId(topic), best: total, total: questions.length, passedAt: new Date() })
+      return setEnd({})
+    }
     const won = total / questions.length >= BOSS_PASS
     const id = grammarLessonId(topic)
     const previous = await db.schoolLessons.get(id)

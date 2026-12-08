@@ -124,18 +124,35 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
 
 Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões treinam**.
 
-- Fila (`workshopQueue`): até **10 palavras mais fracas**; peso = esquecimentos × 3 + erros nos
-  últimos 60 dias (erros de prova incluídos). Precisa de pelo menos 3 para o convite no Início (1ª
-  vez, a cada 30 dias ou depois de vencer um chefão de cidade).
+- **Quem entra** (`workshopQueue`, `struggling`): só palavras que travam de verdade. Um erro solto
+  (distração, toque errado, palavra nova) não basta: o FSRS já traz a palavra antes.
+  - **🚨 marcada pelo aluno** (card depois de responder, card aberto do ⭐ Favoritos, cards do
+    Dicionário; tabela `struggles`): entra sempre, na frente da fila, com "🚨 você marcou"; a marca
+    sai sozinha no conserto.
+  - **Teimosa:** erro em **3 dias diferentes nos últimos 30**.
+  - **Esquecida:** sabia (acerto num dia anterior) e errou, em **2 dias nos últimos 60**.
+  - Só conta erro de palavra: digitação é acerto e **erro de forma** (-s, -ed…, docs/02) fica de
+    fora; vários erros no mesmo dia contam como 1. Erros de prova contam igual.
+- Fila de até **10**: 🚨 primeiro (marca mais antiga primeiro), depois as que travam, piores primeiro
+  (dias esquecidos × 2 + dias com erro). Precisa de pelo menos 3 para o convite no Início (1ª vez, a
+  cada 30 dias ou depois de vencer um chefão de cidade).
 - Quatro estações por palavra: **⚓ âncora** (associação escrita pelo aluno, uma por palavra,
   mostrada no card nas revisões; as 600 palavras do A1 têm sugestão com "✏️ Usar esta âncora"),
   **✍️ produção** (português → inglês), **🎧 ditado** e **💬 frase própria** (precisa usar a palavra
   em alguma forma).
 - **Conserto único:** terminou as 4 estações, a palavra sai da fila na hora (`workshops` guarda a
-  data). Só volta se for **errada de novo depois do conserto**; aí aparece com **🔙 voltou** e a
+  data). Só volta se **cumprir a regra de novo só com erros depois do conserto**; aí aparece com
+  **🔙 voltou** e a
   estação da âncora mostra a antiga para manter ou trocar.
-- **⚓ Minhas âncoras** (`/oficina/ancoras`, botão dentro da Oficina): todas as âncoras, em ordem
-  alfabética, com o semáforo da palavra, busca (palavra, tradução ou texto) e ✏️ editar / 🗑️ apagar.
+- **⚓ Minhas âncoras** (`/oficina/ancoras`, botão dentro da Oficina): retráteis por tema (primeiro
+  tema da palavra, "Outras" no fim), todos fechados, com o resumo "N · 🔴2 🟡3"; dentro, ordem
+  alfabética com o semáforo da palavra e ✏️ editar / 🗑️ apagar. A busca (palavra, tradução ou texto)
+  mostra os resultados abertos, sem os grupos.
+- **🩺 Reforço sob medida** (`grammarBoost.ts`, no topo da Oficina): quando o mesmo erro de forma
+  aparece **5+ vezes em 30 dias, em 2+ dias** (lições e provas), mostra o tipo, a regra e
+  "📝 Treinar 10 frases" (treino do assunto na Gramática, `/gramatica?tema=…&modo=treino`, frases
+  geradas com os verbos da rota). Uma rodada de treino do assunto com **80%+** zera a contagem
+  (`schoolLessons` `boost:<assunto>`). Sem links externos.
 - No fim do conserto, botão **🔁 Treinar nas Revisões** (abre as Revisões com o filtro da Oficina).
 - **🧰 Zé Ferrugem:** o banco dele é só o que já foi **consertado** (mais antigos primeiro). Com 10
   palavras ainda não desafiadas, ele provoca e desafia: ler a frase em português e digitar a

@@ -2,6 +2,7 @@ import type { Sense, Topic } from '../content/types.ts'
 import { type ReviewEntry, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { addLight, type Light } from '../study/scheduler.ts'
 import { localDate } from '../study/session.ts'
+import { wordMiss } from '../workshop/workshop.ts'
 
 // Numbers for the Painel (stats screen). Pure functions over the local data, so they are easy to test.
 
@@ -87,15 +88,37 @@ export interface HardWord {
   mistakes: number
 }
 
-/** The words the learner gets wrong most often: forgotten (lapses) plus wrong answers. */
-export function hardestWords(cards: StudyCard[], reviews: ReviewEntry[], senses: Map<string, Sense>, limit = 10): HardWord[] {
+/** How many words "Palavras mais difíceis" lists. */
+export const HARDEST_LIMIT = 30
+
+/**
+ * The words the learner gets wrong most often: forgotten (lapses) plus wrong answers. Form mistakes
+ * (-s, -ed… on the right word) are left out: the word was known, the rule was missed.
+ */
+export function hardestWords(cards: StudyCard[], reviews: ReviewEntry[], senses: Map<string, Sense>, limit = HARDEST_LIMIT): HardWord[] {
   const wrong = new Map<string, number>()
-  for (const r of reviews) if (!r.correct) wrong.set(r.cardId, (wrong.get(r.cardId) ?? 0) + 1)
+  for (const r of reviews) if (wordMiss(r)) wrong.set(r.cardId, (wrong.get(r.cardId) ?? 0) + 1)
   return cards
     .map((card) => ({ card, sense: senses.get(card.senseId), mistakes: (wrong.get(card.id) ?? 0) + card.fsrs.lapses }))
     .filter((w): w is HardWord => !!w.sense && w.mistakes > 0)
     .sort((a, b) => b.mistakes - a.mistakes || a.card.fsrs.stability - b.card.fsrs.stability)
     .slice(0, limit)
+}
+
+/**
+ * Items grouped by the first theme of their word, themes in alphabetical order of their names and
+ * the words without a theme last ("Outras"); inside a group the order is kept.
+ */
+export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>): { key: string; name: string; items: T[] }[] {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const key = senseOf(item).topics?.[0] ?? 'other'
+    groups.set(key, [...(groups.get(key) ?? []), item])
+  }
+  const nameOf = (key: string) => (key === 'other' ? 'Outras' : names[key as Topic])
+  return [...groups.entries()]
+    .map(([key, list]) => ({ key, name: nameOf(key), items: list }))
+    .sort((a, b) => Number(a.key === 'other') - Number(b.key === 'other') || a.name.localeCompare(b.name, 'pt'))
 }
 
 export interface TopicStats {
