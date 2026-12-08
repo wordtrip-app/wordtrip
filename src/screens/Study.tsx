@@ -20,7 +20,8 @@ import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.
 import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
-import { buildQueue, distractors, saveAnswer, type QueueItem, type SessionKind } from '../study/session.ts'
+import { buildQueue, distractors, packPlan, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
+import { packs } from '../content/index.ts'
 import { canSpeak, speak, speakAll, secondIcon, secondLabel } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
@@ -50,6 +51,15 @@ const POS_PT: Record<Sense['pos'], string> = {
   expression: 'expressão',
 }
 
+/** Why a shop pack has no new words right now (its own quota opens after the daily session). */
+function packEmptyText(block: PackBlock | undefined, limit = 0): string {
+  const none = 'Este pacote não tem revisões para agora'
+  if (block === 'session') return `${none}. As palavras novas dos pacotes são um estudo extra: liberam ${limit} por dia depois que você termina a Sessão do dia.`
+  if (block === 'recovery') return `${none}, e as palavras novas estão pausadas no modo recuperação. Coloque as revisões em dia e elas voltam.`
+  if (block === 'quota') return `${none}, e você já estudou as ${limit} palavras novas de pacotes de hoje. Amanhã chegam mais.`
+  return `${none}, e todas as palavras dele já foram estudadas.`
+}
+
 export default function Study() {
   const [params] = useSearchParams()
   const kind = (params.get('tipo') as SessionKind) ?? 'mixed'
@@ -70,6 +80,8 @@ export default function Study() {
   const [accent, setAccent] = useState<Accent>('US')
   const [soundEffects, setSoundEffects] = useState(true)
   const [beginnerMode, setBeginnerMode] = useState(false)
+  // Why a pack session has no new words (shown when it comes out empty).
+  const [packBlock, setPackBlock] = useState<{ block?: PackBlock; limit: number } | null>(null)
 
   useEffect(() => {
     // From the last cities of A2 on, the daily session also brings a few dictations.
@@ -77,6 +89,8 @@ export default function Study() {
     void buildQueue(kind, new Date(), detourId, phaseId, packId, round)
       .then((q) => (kind === 'mixed' ? insertDictations(q) : q))
       .then(setQueue)
+    const pack = packs.find((p) => p.id === packId)
+    if (pack) void packPlan(pack, new Date()).then(setPackBlock)
     void getSettings().then((s) => {
       setAccent(s.accent)
       setSoundEffects(s.soundEffects)
@@ -104,15 +118,8 @@ export default function Study() {
       <section className="screen">
         <h1>Tudo em dia! 🎉</h1>
         <div className="card">
-          <p>{packId
-            ? 'Este pacote não tem revisões para agora, e as palavras novas de hoje já acabaram (o limite diário vale também para os pacotes). Amanhã chegam mais.'
-            : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
-          {packId && (
-            <div className="grammar-tip" role="note">
-              <p><strong>💡 Não quer esperar até amanhã?</strong> Você pode aumentar as palavras novas do dia em <Link to="/ajustes">Ajustes → Estudo → Cards por dia</Link>.</p>
-              <p>⚠️ Só não exagere: cada palavra nova volta nas revisões dos próximos dias, e muitas de uma vez enchem a sua agenda. O segredo é a constância. Depois de estudar o pacote, volte para o número que fica confortável para você.</p>
-            </div>
-          )}
+          <p>{packId ? packEmptyText(packBlock?.block, packBlock?.limit) : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
+          {packId && packBlock?.block === 'session' && <Link className="button" to="/estudar">Fazer a Sessão do dia</Link>}
           <Link className="button primary" to={back.to}>{back.label}</Link>
         </div>
       </section>

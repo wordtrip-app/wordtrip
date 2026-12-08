@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { db, DEFAULT_SETTINGS } from '../db/db.ts'
 import { applyReview, newStudyCard } from './scheduler.ts'
-import { buildQueue, dailySplit, dayPlan, distractors, interleave, nextRecovery, packNewRoom, planToday } from './session.ts'
+import { buildQueue, dailySplit, dayPlan, distractors, interleave, localDate, nextRecovery, packDailyLimit, packNewRoom, planToday } from './session.ts'
 
 const now = new Date('2026-11-27T10:00:00')
 
@@ -17,6 +17,11 @@ describe('day plan', () => {
   it('gives the empty review slots to new words on the first day, up to half the goal', async () => {
     const plan = await dayPlan(now)
     expect(plan).toMatchObject({ reviewsDue: 0, reviewsPlanned: 0, newRemaining: 7, recovery: false })
+  })
+
+  it('leaves the route\'s new words alone when shop-pack words were studied', async () => {
+    await db.days.put({ date: localDate(now), activeSeconds: 0, cardsReviewed: 10, newCards: 10, packNewCards: 10, xp: 0 })
+    expect((await dayPlan(now)).newRemaining).toBe(7)
   })
 
   it('splits the daily goal 70/30, reviews rounded down', () => {
@@ -90,14 +95,27 @@ describe('multiple choice', () => {
   })
 })
 
-describe('pack tasting', () => {
-  it('gives 10 new words the first time, even past the daily limit', () => {
-    expect(packNewRoom(0, false)).toBe(10)
-    expect(packNewRoom(4, false)).toBe(10)
+describe('pack quota', () => {
+  const base = { goal: 15, packNewToday: 0, sessionFinished: true, recovery: false, started: true }
+  it('is half of the route new words, rounded up, at least 5', () => {
+    expect(packDailyLimit(15)).toBe(5)
+    expect(packDailyLimit(50)).toBe(8)
+    expect(packDailyLimit(100)).toBe(15)
   })
-  it('follows the daily limit once the pack was started', () => {
-    expect(packNewRoom(0, true)).toBe(0)
-    expect(packNewRoom(4, true)).toBe(4)
-    expect(packNewRoom(30, true)).toBe(10)
+  it('gives 10 new words the first time, even before the daily session or in recovery', () => {
+    expect(packNewRoom({ ...base, started: false, sessionFinished: false })).toEqual({ room: 10 })
+    expect(packNewRoom({ ...base, started: false, recovery: true, packNewToday: 5 })).toEqual({ room: 10 })
+  })
+  it('opens only after the daily session', () => {
+    expect(packNewRoom({ ...base, sessionFinished: false })).toEqual({ room: 0, block: 'session' })
+    expect(packNewRoom(base)).toEqual({ room: 5 })
+  })
+  it('stops when the quota is used, and in recovery mode', () => {
+    expect(packNewRoom({ ...base, goal: 50, packNewToday: 6 })).toEqual({ room: 2 })
+    expect(packNewRoom({ ...base, packNewToday: 5 })).toEqual({ room: 0, block: 'quota' })
+    expect(packNewRoom({ ...base, recovery: true })).toEqual({ room: 0, block: 'recovery' })
+  })
+  it('brings at most 10 per session', () => {
+    expect(packNewRoom({ ...base, goal: 100 })).toEqual({ room: 10 })
   })
 })

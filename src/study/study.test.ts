@@ -63,8 +63,35 @@ describe('typed answers', () => {
 describe('scheduling', () => {
   const now = new Date('2026-11-27T10:00:00Z')
 
-  it('moves to typing after 2 good multiple-choice answers', () => {
+  it('moves a card never typed right to typing after 1 good multiple-choice answer', () => {
     let card = newStudyCard('en:go:v:1', 'route', now)
+    card = applyReview(card, Rating.Hard, 5, true, now)
+    expect(card.mode).toBe('choice')
+    card = applyReview(card, Rating.Good, 8, true, card.fsrs.due)
+    expect(card.mode).toBe('typing')
+  })
+
+  it('asks for typing again after an Easy first answer, before green', () => {
+    let card = applyReview(newStudyCard('en:go:v:1', 'route', now), Rating.Easy, 10, true, now)
+    expect(card.mode).toBe('typing')
+    expect(lightOf(card.fsrs)).toBe('learning')
+    expect(card.typedRight).toBeUndefined()
+    card = applyReview(card, Rating.Easy, 10, true, card.fsrs.due)
+    expect(card.typedRight).toBe(true)
+    expect(lightOf(card.fsrs)).toBe('learned')
+  })
+
+  it('keeps a card never typed right out of green', () => {
+    // Forced to stay in choice (e.g. an old card): a long interval is cut to 20 days and asks for typing.
+    let card = applyReview(newStudyCard('en:go:v:1', 'route', now), Rating.Easy, 10, true, now)
+    card = applyReview({ ...card, mode: 'choice' }, Rating.Easy, 10, true, card.fsrs.due)
+    expect(card.fsrs.scheduled_days).toBe(20)
+    expect(lightOf(card.fsrs)).toBe('learning')
+    expect(card.mode).toBe('typing')
+  })
+
+  it('needs 2 good choices in a row for a card that was typed right before', () => {
+    let card: StudyCard = { ...newStudyCard('en:go:v:1', 'route', now), typedRight: true }
     card = applyReview(card, Rating.Good, 8, true, now)
     expect(card.mode).toBe('choice')
     card = applyReview(card, Rating.Good, 8, true, card.fsrs.due)

@@ -6,7 +6,8 @@ import LightBadge from '../components/LightBadge.tsx'
 import StackedBar from '../components/StackedBar.tsx'
 import { packs } from '../content/index.ts'
 import type { Pack } from '../content/types.ts'
-import { db, type StudyCard } from '../db/db.ts'
+import { db, getSettings, type StudyCard } from '../db/db.ts'
+import { packDailyLimit } from '../study/session.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { useDevMode } from '../dev.ts'
 import { hasPassed, makeBossQuestions, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
@@ -39,8 +40,8 @@ export default function PackScreen() {
   const [message, setMessage] = useState<string | null>(null)
 
   const data = useLiveQuery(async () => {
-    const [days, purchases, cards, attempts, lessons] = await Promise.all([db.days.toArray(), db.purchases.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.schoolLessons.toArray()])
-    return { fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, attempts, lessons)), owned: !!pack && ownsPack(pack.id, purchases), cards, attempts, now: new Date() }
+    const [days, purchases, cards, attempts, lessons, settings] = await Promise.all([db.days.toArray(), db.purchases.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.schoolLessons.toArray(), getSettings()])
+    return { goal: settings.cardsPerDay, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, attempts, lessons)), owned: !!pack && ownsPack(pack.id, purchases), cards, attempts, now: new Date() }
   }, [slug])
 
   if (!pack) return <section className="screen"><p>Pacote não encontrado.</p><Link to="/loja">Voltar à lojinha</Link></section>
@@ -87,7 +88,7 @@ export default function PackScreen() {
     )
   }
 
-  const { owned, cards, attempts, now, fuel } = data
+  const { owned, cards, attempts, now, fuel, goal } = data
   const progress = packProgress(pack, cards)
   const bySense = new Map(cards.map((c) => [c.senseId, c]))
   const beaten = attempts.find((a) => a.phaseId === bossId && a.passed)
@@ -132,7 +133,7 @@ export default function PackScreen() {
               ))}
             </div>
             <StackedBar counts={progress.counts} total={progress.total} />
-            <p className="muted">{progress.studied} de {progress.total} palavras estudadas. As novas do pacote contam nas palavras novas da meta do dia, e as revisões entram também na Sessão do dia.</p>
+            <p className="muted">{progress.studied} de {progress.total} palavras estudadas. Os pacotes são um estudo extra: depois da Sessão do dia, liberam até {packDailyLimit(goal)} palavras novas por dia (metade das novas da sua meta, no mínimo 5), sem tirar vagas da trilha. As revisões entram também na Sessão do dia.</p>
             <Link className="button primary" to={`/estudar?tipo=pack&pacote=${packSlug(pack)}`}>Estudar o pacote</Link>
           </div>
 
