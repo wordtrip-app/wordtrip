@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import FavoriteStar from '../components/FavoriteStar.tsx'
+import StruggleFlag from '../components/StruggleFlag.tsx'
 import Flag from '../components/Flag.tsx'
 import LightBadge from '../components/LightBadge.tsx'
 import TappableText from '../components/TappableText.tsx'
@@ -60,6 +61,7 @@ export default function CardView() {
             {ipa(accent) && <span className="ipa">/{ipa(accent)}/</span>}
             {audio(sense.lemma, accent, 'Ouvir a palavra', ipa(accent))}
             <FavoriteStar senseId={sense.id} />
+            {card && <StruggleFlag senseId={sense.id} />}
           </div>
           <p className="word-hero-pt">{sense.translationPt}</p>
         </div>

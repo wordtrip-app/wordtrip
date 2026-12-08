@@ -1,6 +1,7 @@
-import type { BossAttempt, ReviewEntry, StudyCard, WorkshopSession } from '../db/db.ts'
+import type { BossAttempt, ReviewEntry, Struggle, StudyCard, WorkshopSession } from '../db/db.ts'
+import { isFormError } from '../study/errorKind.ts'
 
-// "Oficina" 🔧: a reinforcement session for the words the learner forgets the most, using other
+// "Oficina" 🔧: a reinforcement session for the words the learner really struggles with, using other
 // memory techniques (a memory hook, producing the word from Portuguese, dictation and writing
 // an own sentence). Each word is repaired once; then Zé Ferrugem tests it (rival.ts) and the
 // Revisões can train it. It is suggested every month and after each city is completed.
@@ -9,17 +10,62 @@ export const WORKSHOP_SIZE = 10
 /** Fewer weak words than this and there is nothing worth fixing yet. */
 export const MIN_WEAK_WORDS = 3
 export const DAYS_BETWEEN_WORKSHOPS = 30
-const RECENT_DAYS = 60
 const DAY = 24 * 60 * 60 * 1000
 
 /**
- * How badly a word is going: each lapse (forgot after learning) weighs 3, each wrong answer in
- * the last 60 days weighs 1. Words never answered wrong score 0 and are left out.
+ * Who goes to the Oficina. One slip (distraction, a wrong tap, a new word) is not a struggle:
+ * FSRS already brings the word back sooner. A word only goes when it keeps going wrong:
+ * - stubborn: missed on 3 different days in the last 30 days, or
+ * - forgotten: known (right answer on an earlier day) and then missed, on 2 days in the last 60.
+ * Only word mistakes count: a typo is a right answer, and a form mistake (-s, -ed…) means the word
+ * was known (isFormError). Many misses on the same day count once. Words marked with 🚨 always go.
  */
-export function weakness(card: StudyCard, reviews: ReviewEntry[], now: Date): number {
-  const since = now.getTime() - RECENT_DAYS * DAY
-  const wrong = reviews.filter((r) => r.cardId === card.id && !r.correct && r.at.getTime() >= since).length
-  return card.fsrs.lapses * 3 + wrong
+export const STUBBORN_DAYS = 3
+export const STUBBORN_WINDOW = 30
+export const FORGOTTEN_DAYS = 2
+export const FORGOTTEN_WINDOW = 60
+
+type Answer = Pick<ReviewEntry, 'cardId' | 'at' | 'correct' | 'errorKind'>
+
+/** A miss that says the word itself is hard (not a form mistake). */
+export const wordMiss = (r: Pick<ReviewEntry, 'correct' | 'errorKind'>): boolean => !r.correct && !isFormError(r.errorKind)
+
+const localDay = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
+
+export interface Struggling {
+  /** Different days with a word miss in the last 30 days. */
+  missDays: number
+  /** Different days the word was forgotten in the last 60 days. */
+  forgotDays: number
+  /** Meets the rule above. */
+  struggling: boolean
+}
+
+/**
+ * How one card is doing, from its answers (any order). Only answers after `since` count (the last
+ * repair in the Oficina), but an earlier right answer still shows that the word was known.
+ */
+export function struggling(answers: Answer[], now: Date, since = 0): Struggling {
+  const sorted = [...answers].sort((a, b) => a.at.getTime() - b.at.getTime())
+  const missDays = new Set<string>()
+  const forgotDays = new Set<string>()
+  let lastRight: Date | undefined
+  let previous: Answer | undefined
+  for (const r of sorted) {
+    const t = r.at.getTime()
+    if (t > since && wordMiss(r)) {
+      if (t >= now.getTime() - STUBBORN_WINDOW * DAY) missDays.add(localDay(r.at))
+      const knewIt = previous?.correct && lastRight && localDay(lastRight) !== localDay(r.at)
+      if (knewIt && t >= now.getTime() - FORGOTTEN_WINDOW * DAY) forgotDays.add(localDay(r.at))
+    }
+    if (r.correct) lastRight = r.at
+    previous = r
+  }
+  return {
+    missDays: missDays.size,
+    forgotDays: forgotDays.size,
+    struggling: missDays.size >= STUBBORN_DAYS || forgotDays.size >= FORGOTTEN_DAYS,
+  }
 }
 
 type Repair = Pick<WorkshopSession, 'at' | 'senseIds'>
@@ -31,34 +77,42 @@ export function lastRepairs(workshops: Repair[]): Map<string, number> {
   return last
 }
 
-/** A word waiting in the Oficina; `returned` = it was repaired before and missed again (🔙). */
-export interface WorkshopWord { senseId: string; returned: boolean }
+/**
+ * A word waiting in the Oficina; `returned` = it was repaired before and is struggling again (🔙);
+ * `marked` = the traveler marked it with 🚨.
+ */
+export interface WorkshopWord { senseId: string; returned: boolean; marked: boolean }
 
 /**
- * The Oficina's queue, worst first; ties go to the card least likely to be remembered (lowest
- * stability). A word is repaired once: after its four stations it leaves at once and only comes
- * back (🔙) if it is answered wrong again after that repair. It stays in Zé Ferrugem's bank.
+ * The Oficina's queue: the 🚨 words first (oldest mark first), then the struggling words, worst
+ * first (forgotten days weigh 2, miss days 1); ties go to the card least likely to be remembered.
+ * A word is repaired once: after its four stations it leaves at once and only comes back (🔙) if it
+ * meets the rule again with answers given after that repair. It stays in Zé Ferrugem's bank.
  */
-export function workshopQueue(cards: StudyCard[], reviews: ReviewEntry[], now: Date, size = WORKSHOP_SIZE, workshops: Repair[] = []): WorkshopWord[] {
+export function workshopQueue(
+  cards: StudyCard[], reviews: Answer[], now: Date, size = WORKSHOP_SIZE, workshops: Repair[] = [], marks: Pick<Struggle, 'senseId' | 'at'>[] = [],
+): WorkshopWord[] {
   const repaired = lastRepairs(workshops)
-  const missedSince = new Map<string, number>()
-  for (const r of reviews) if (!r.correct) missedSince.set(r.cardId, Math.max(missedSince.get(r.cardId) ?? 0, r.at.getTime()))
+  const byCard = new Map<string, Answer[]>()
+  for (const r of reviews) byCard.set(r.cardId, [...(byCard.get(r.cardId) ?? []), r])
+  const markedAt = new Map(marks.map((m) => [m.senseId, m.at.getTime()]))
   return cards
     .map((card) => {
       const repairedAt = repaired.get(card.senseId)
-      const returned = repairedAt !== undefined
-      const waiting = !returned || (missedSince.get(card.id) ?? 0) > repairedAt
-      return { card, returned, score: waiting ? weakness(card, reviews, now) : 0 }
+      const s = struggling(byCard.get(card.id) ?? [], now, repairedAt ?? 0)
+      const mark = markedAt.get(card.senseId)
+      return { card, returned: repairedAt !== undefined, mark, s, score: s.forgotDays * 2 + s.missDays }
     })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.card.fsrs.stability - b.card.fsrs.stability)
+    .filter((x) => x.mark !== undefined || x.s.struggling)
+    .sort((a, b) =>
+      (a.mark ?? Infinity) - (b.mark ?? Infinity) || b.score - a.score || a.card.fsrs.stability - b.card.fsrs.stability)
     .slice(0, size)
-    .map((x) => ({ senseId: x.card.senseId, returned: x.returned }))
+    .map((x) => ({ senseId: x.card.senseId, returned: x.returned, marked: x.mark !== undefined }))
 }
 
 /** Just the ids of the Oficina's queue (see workshopQueue). */
-export const pickWeakWords = (cards: StudyCard[], reviews: ReviewEntry[], now: Date, size = WORKSHOP_SIZE, workshops: Repair[] = []): string[] =>
-  workshopQueue(cards, reviews, now, size, workshops).map((w) => w.senseId)
+export const pickWeakWords = (...args: Parameters<typeof workshopQueue>): string[] =>
+  workshopQueue(...args).map((w) => w.senseId)
 
 export type WorkshopReason = 'first' | 'monthly' | 'city'
 

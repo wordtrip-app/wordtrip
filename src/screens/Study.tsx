@@ -11,10 +11,12 @@ import { PomodoroChip, RestStop } from '../components/Pomodoro.tsx'
 import { usePomodoro } from '../study/usePomodoro.ts'
 import { markExerciseDone, markSessionDone } from '../study/practice.ts'
 import FavoriteStar from '../components/FavoriteStar.tsx'
+import StruggleFlag from '../components/StruggleFlag.tsx'
+import { errorKind, isFormError } from '../study/errorKind.ts'
 import CheerPopup from '../components/CheerPopup.tsx'
 import { applyKnownShortcut, applyReview, lightOf } from '../study/scheduler.ts'
 import { timeUntil } from '../study/when.ts'
-import { BANDS, finalScore, toRating } from '../study/scoring.ts'
+import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.ts'
 import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
@@ -228,7 +230,10 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
   const isPhrase = sense.kind === 'phrase'
   const correct = check === 'correct' || check === 'typo'
   const shortcutConfirmed = knownAttempt && check === 'correct' && !usedTranslation && !usedHint
-  const score = finalScore({ selfScore, correct, typo: check === 'typo', usedTranslation, usedHint })
+  // What kind of mistake a wrong answer was; the right word in the wrong form counts as "Difícil".
+  const kind = check === 'wrong' && typed.trim() ? errorKind(sense.lemma, typed, example.answer) : undefined
+  const formError = isFormError(kind)
+  const score = finalScore({ selfScore, correct, typo: check === 'typo', usedTranslation, usedHint, formError })
   // The card as it will be saved, recomputed while the slider moves, so the learner sees
   // the new traffic-light color and when the word comes back before pressing "Continuar".
   const updated = useMemo(() => {
@@ -246,8 +251,9 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
     const result: AnswerCheck = mode === 'choice' ? (answer === example.answer ? 'correct' : 'wrong') : checkBest(answer, [example.answer, ...(example.accepted ?? [])])
     setCheck(result)
     setAnsweredAt(new Date())
-    // A wrong answer is capped at 3 anyway, so start the slider in the "Errei" band.
-    if (result === 'wrong') setSelfScore(2)
+    // A wrong answer is capped at 3 anyway, so start the slider in the "Errei" band; a form
+    // mistake (right word, wrong -s/-ed…) starts in "Difícil".
+    if (result === 'wrong') setSelfScore(answer.trim() && isFormError(errorKind(sense.lemma, answer, example.answer)) ? FORM_ERROR_START : 2)
     if (soundEffects) {
       if (result === 'wrong') playWrong()
       else playCorrect()
@@ -276,6 +282,7 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
         usedHint,
         knownShortcut: shortcutConfirmed,
         durationMs: Date.now() - startedAt,
+        ...(kind ? { errorKind: kind } : {}),
       },
       isNew,
     )
@@ -372,6 +379,7 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
               {tip.note && <p className="muted">{tip.note}</p>}
             </div>
           )}
+          {formError && <p className="muted">Você sabia a palavra e errou só a forma: conta como Difícil e não vai para a Oficina.</p>}
           {mnemonic && <p className="mnemonic">⚓ Sua âncora: {mnemonic.text}</p>}
 
           <div className="word-hero">
@@ -387,6 +395,7 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
                 </span>
               )}
               <FavoriteStar senseId={sense.id} />
+              <StruggleFlag senseId={sense.id} />
             </div>
             <p className="word-hero-pt">{sense.translationPt ?? <span className="muted">sem tradução ainda (dá para adicionar no Diário)</span>}</p>
           </div>

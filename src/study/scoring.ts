@@ -11,6 +11,11 @@ export const PENALTY = {
 /** A wrong answer caps the final score at this value. */
 export const WRONG_ANSWER_CAP = 3
 
+/** A form mistake (right word, wrong -s/-ed…) is capped at "Difícil" instead: the word was known. */
+export const FORM_ERROR_CAP = 6
+/** Where the slider starts after a form mistake (in the "Difícil" band). */
+export const FORM_ERROR_START = 5
+
 export interface AnswerOutcome {
   /** 0–10 from the slider (10 = very easy, 0 = didn't remember). */
   selfScore: number
@@ -18,6 +23,8 @@ export interface AnswerOutcome {
   typo: boolean
   usedTranslation: boolean
   usedHint: boolean
+  /** A wrong answer that was the right word in the wrong form (see isFormError). */
+  formError?: boolean
 }
 
 export function finalScore(o: AnswerOutcome): number {
@@ -25,7 +32,7 @@ export function finalScore(o: AnswerOutcome): number {
   if (o.typo) score -= PENALTY.typo
   if (o.usedTranslation) score -= PENALTY.translation
   if (o.usedHint) score -= PENALTY.hint
-  if (!o.correct) score = Math.min(score, WRONG_ANSWER_CAP)
+  if (!o.correct) score = Math.min(score, o.formError ? FORM_ERROR_CAP : WRONG_ANSWER_CAP)
   return clamp(score, 0, 10)
 }
 

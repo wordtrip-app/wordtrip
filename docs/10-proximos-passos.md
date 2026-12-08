@@ -67,6 +67,9 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
   sem tela ainda).
 - ✅ **Emojis repetidos** (regra "um emoji, uma função", docs/09): revisar os que já têm dois
   sentidos, como 🎯 (Treino livre, Acertos, Treinar favoritos e Priorizar os mais fracos).
+- ⏸️ **Links externos por assunto de gramática** (vídeos e sites grátis dentro do 🩺 Reforço sob
+  medida): adiado em 08/12. Precisam de internet, quebram com o tempo e pedem curadoria; o gerador
+  de frases da Gramática já cobre o reforço. Se voltar, só fontes estáveis (British Council, BBC).
 - 💭 Se as ilustrações das cidades não ficarem boas, o Claude escreve os prompts e o Ronaldo testa
   gerar as imagens no Gemini.
 

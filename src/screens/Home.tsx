@@ -35,11 +35,11 @@ export default function Home() {
   })
   const today = useLiveQuery(() => db.days.get(localDate(new Date())))
   const workshop = useLiveQuery(async () => {
-    const [cards, reviews, workshops, bosses] = await Promise.all([
-      db.cards.toArray(), db.reviews.toArray(), db.workshops.orderBy('at').toArray(), db.bossAttempts.toArray(),
+    const [cards, reviews, workshops, bosses, marks] = await Promise.all([
+      db.cards.toArray(), db.reviews.toArray(), db.workshops.orderBy('at').toArray(), db.bossAttempts.toArray(), db.struggles.toArray(),
     ])
     const now = new Date()
-    return workshopReason(pickWeakWords(cards, reviews, now, undefined, workshops).length, workshops.at(-1), bosses, now)
+    return workshopReason(pickWeakWords(cards, reviews, now, undefined, workshops, marks).length, workshops.at(-1), bosses, now)
   })
 
   const trip = useLiveQuery(async () => {
@@ -225,14 +225,14 @@ export default function Home() {
 
 const INVITE: Record<WorkshopReason, string> = {
   first: 'Algumas palavras estão escapando da memória. Que tal levar o motorhome para a Oficina e reforçar essas peças?',
-  monthly: 'Já faz um mês desde a última revisão na Oficina. Hora de reforçar as palavras que você mais esquece!',
+  monthly: 'Já faz um mês desde a última revisão na Oficina. Hora de reforçar as palavras que mais travam!',
   city: 'Cidade concluída! Antes de seguir viagem, passe na Oficina para reforçar as palavras que mais deram trabalho.',
 }
 
 function WorkshopInvite({ reason }: { reason: WorkshopReason }) {
   return (
     <div className="card workshop-invite">
-      <h2>🔧 Parada na Oficina <InfoIcon>A Oficina junta as palavras que você mais erra e faz um treino rápido só com elas, sem mexer no calendário de revisões.</InfoIcon></h2>
+      <h2>🔧 Parada na Oficina <InfoIcon>A Oficina junta as palavras que travam de verdade (erradas em 3 dias diferentes em 30 dias, esquecidas 2 vezes em 60 dias ou marcadas com 🚨) e faz um treino rápido só com elas, sem mexer no calendário de revisões.</InfoIcon></h2>
       <p>{INVITE[reason]}</p>
       <Link className="button primary" to="/oficina">Ir para a Oficina</Link>
     </div>

@@ -1,7 +1,7 @@
 import { createEmptyCard } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import type { BossAttempt, ReviewEntry, StudyCard } from '../db/db.ts'
-import { pickWeakWords, usesWord, workshopReason } from './workshop.ts'
+import { pickWeakWords, struggling, usesWord, workshopQueue, workshopReason } from './workshop.ts'
 
 const now = new Date('2026-11-27T12:00:00Z')
 
@@ -20,11 +20,43 @@ function wrong(senseId: string, daysAgo: number): ReviewEntry {
   }
 }
 
+const right = (senseId: string, daysAgo: number): ReviewEntry => ({ ...wrong(senseId, daysAgo), correct: true })
+
 describe('pickWeakWords', () => {
-  it('puts lapses and recent mistakes first, ignores words never missed', () => {
-    const cards = [card('a', 0), card('b', 2), card('c', 0), card('d', 0, 5)]
-    const reviews = [wrong('c', 3), wrong('c', 10), wrong('a', 90), wrong('d', 1)]
-    expect(pickWeakWords(cards, reviews, now)).toEqual(['b', 'c', 'd'])
+  it('takes only words that keep going wrong, worst first', () => {
+    const cards = [card('one', 0), card('stubborn', 0), card('forgot', 0), card('sameDay', 0), card('form', 0)]
+    const reviews = [
+      wrong('one', 1),
+      wrong('stubborn', 2), wrong('stubborn', 9), wrong('stubborn', 20),
+      right('forgot', 50), wrong('forgot', 40), right('forgot', 30), wrong('forgot', 5),
+      wrong('sameDay', 1), wrong('sameDay', 1), wrong('sameDay', 1),
+      { ...wrong('form', 1), errorKind: 'third-person' }, { ...wrong('form', 3), errorKind: 'extra-s' }, { ...wrong('form', 5), errorKind: 'past' },
+    ] as ReviewEntry[]
+    // One slip, three misses on one day and form mistakes (-s, -ed) are not struggles.
+    expect(pickWeakWords(cards, reviews, now)).toEqual(['forgot', 'stubborn'])
+  })
+
+  it('misses older than 30 days do not make a word stubborn', () => {
+    expect(pickWeakWords([card('old', 0)], [wrong('old', 2), wrong('old', 10), wrong('old', 35)], now)).toEqual([])
+  })
+
+  it('puts the words marked with 🚨 first, even without mistakes', () => {
+    const cards = [card('stubborn', 0), card('marked', 0)]
+    const reviews = [wrong('stubborn', 2), wrong('stubborn', 9), wrong('stubborn', 20)]
+    expect(workshopQueue(cards, reviews, now, 10, [], [{ senseId: 'marked', at: now }])).toEqual([
+      { senseId: 'marked', returned: false, marked: true },
+      { senseId: 'stubborn', returned: false, marked: false },
+    ])
+  })
+})
+
+describe('struggling', () => {
+  it('counts a forgotten word only when a right answer came on an earlier day', () => {
+    const cardId = 'x#meaning'
+    const at = (d: number) => new Date(now.getTime() - d * 86400000)
+    const sameDay = [{ cardId, at: at(3), correct: true }, { cardId, at: new Date(at(3).getTime() + 60000), correct: false }]
+    expect(struggling(sameDay, now).forgotDays).toBe(0)
+    expect(struggling([{ cardId, at: at(4), correct: true }, { cardId, at: at(3), correct: false }], now).forgotDays).toBe(1)
   })
 })
 

@@ -1,4 +1,4 @@
-import type { ExamMistake } from '../study/errorKind.ts'
+import type { ErrorKind, ExamMistake } from '../study/errorKind.ts'
 import Dexie, { type EntityTable } from 'dexie'
 import type { Card } from 'ts-fsrs'
 
@@ -123,6 +123,8 @@ export interface ReviewEntry {
   durationMs: number
   /** A word a boss or mini-boss caught: counts as a mistake, but gives no km and stays out of the accuracy reports. */
   exam?: boolean
+  /** The kind of a wrong answer (from v1.53 on). A form mistake (-s, -ed…) means the word was known. */
+  errorKind?: ErrorKind
 }
 
 /** A word the learner wrote themselves (Explorer mode, kept in the "Diário de bordo"). */
@@ -234,6 +236,12 @@ export type PracticeSource = 'school' | 'ipa' | 'grammar' | 'numbers' | 'dictati
 
 /** A word sense the traveler starred (⭐ Favoritos). */
 export interface Favorite {
+  senseId: string
+  at: Date
+}
+
+/** A word the traveler marked with 🚨 ("tenho dificuldade"): it goes to the Oficina, first in line. */
+export interface Struggle {
   senseId: string
   at: Date
 }
@@ -365,6 +373,7 @@ export class WordTripDB extends Dexie {
   numberCards!: EntityTable<NumberCard, 'id'>
   practiceLog!: EntityTable<PracticeAnswer, 'id'>
   favorites!: EntityTable<Favorite, 'senseId'>
+  struggles!: EntityTable<Struggle, 'senseId'>
 
   constructor(name = 'wordtrip') {
     super(name)
@@ -413,6 +422,9 @@ export class WordTripDB extends Dexie {
     })
     this.version(12).stores({
       favorites: 'senseId, at',
+    })
+    this.version(13).stores({
+      struggles: 'senseId, at',
     })
   }
 }

@@ -7,6 +7,7 @@ quando. PRs só de documentação não sobem a versão.
 | Versão | Data | PR | O que mudou |
 |---|---|---|---|
 | 1.54 | 08/12 | #138 | Cidades 63 a 66: Toronto, Cataratas do Niágara, Ottawa e Montreal (B2) |
+| 1.53 | 08/12 | #137 | Oficina só com palavras que travam (3 dias em 30, 2 esquecimentos em 60, ou 🚨 marcada); erro de forma (-s, -ed) = Difícil e fora da Oficina; 🩺 Reforço sob medida; âncoras e palavras difíceis por tema; % ao tocar nas barras |
 | 1.52 | 07/12 | #136 | Oficina conserta uma vez (🔙 se errar de novo), ⚓ Minhas âncoras, Zé só com consertadas, filtro 🔧 nas Revisões; Revisões abrem em Manaus; repetir card no mesmo dia não pinta 🟢 |
 | 1.51 | 07/12 | #135 | Metas do chefão viram uma linha de texto abaixo do semáforo, no lugar das duas barras |
 | 1.50 | 07/12 | #134 | Chefão da cidade abre com 80% em 🟡/🟢 e pelo menos 30% em 🟢; aberto uma vez, não fecha mais; mapa e tela do chefão mostram as duas metas |

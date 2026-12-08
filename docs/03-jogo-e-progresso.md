@@ -59,7 +59,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   navegador. Trocar de app e voltar não cancela.
 - **Cada palavra que a prova pegou conta como erro, mesmo vencendo** (`markExamMisses`): FSRS Again
   (🔴, revisão em minutos) e um `ReviewEntry` com `exam: true` (não dá km e fica fora do % de
-  acertos dos relatórios, mas entra nas Palavras mais difíceis e na Oficina). Na conversa, os
+  acertos dos relatórios, mas entra nas Palavras mais difíceis e nas regras da Oficina, exceto erro
+  de forma; o tipo do erro vai junto em `errorKind`). Na conversa, os
   mini-diálogos da cidade também voltam para revisão quando há erro.
 - Cada erro é salvo na tentativa com seu **tipo** (`errorKind.ts`): 3ª pessoa sem -s, -s onde não
   vai, passado -ed, passado irregular, particípio, -ing, plural, singular, forma base, ortografia,

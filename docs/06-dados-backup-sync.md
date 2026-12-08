@@ -19,7 +19,7 @@
 | `profile` | `'me'` | nome, personagem, pet, motorhome, cidade de partida, nível declarado |
 | `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
-| `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`) |
+| `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) |
 | `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas, km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes` |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |
@@ -27,7 +27,7 @@
 | `detours` | auto | desvios (texto importado) |
 | `ipaCards` / `ipaReviews` | som / auto | FSRS de cada som e respostas do treino de IPA |
 | `numberCards` | `num:<nível>:<item>` | FSRS dos cards da trilha dos números |
-| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `rival:N`, aulas da Autoescola |
+| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), aulas da Autoescola |
 | `practiceLog` | auto | cada resposta de prática: data, trilha (`school`, `ipa`, `grammar`, `numbers`, `dictation`, `workshop`, `rival`, `directions`, `favorites`), detalhe, km |
 | `mnemonics` | senseId | âncora da Oficina |
 | `workshops` | auto | sessões da Oficina (palavras e as produzidas certo) |
@@ -35,6 +35,7 @@
 | `duels` | auto | duelos enviados e respondidos |
 | `dictations` | auto | ditados feitos (precisão, trilha) |
 | `favorites` | senseId | sentidos marcados com ⭐ |
+| `struggles` | senseId | palavras marcadas com 🚨 (vão para a Oficina; a marca sai no conserto) |
 | `recordings` | `senseId#first/#latest` | áudios do aluno (**só no aparelho**) |
 
 Mudança de esquema: sempre uma nova `this.version(n).stores({...})` com só as tabelas/índices novos.
