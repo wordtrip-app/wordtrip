@@ -62,7 +62,7 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - 🏁 só no calendário (dia estudado); 🛞 estepe; 🏨 hotel; 🚩 dia sem estudo.
 - ⛽ combustível; 🛣️ km; 📈 nível do viajante; ⭐/☆ favoritos; 🎓 trecho atual; 🔒 peça fechada.
 - 🔊 ouvir; 🐢 devagar / 🐆 rápido (segunda velocidade); 🎙️ gravar.
-- 🔁 Revisões; 🔙 palavra que voltou para a Oficina; ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
+- 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
 - Cada trilha: 🔢 números, 🧭 direções, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
   ⭐ favoritos, 🎛️ Garagem, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
 

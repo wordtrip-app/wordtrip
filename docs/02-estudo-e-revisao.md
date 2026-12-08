@@ -17,8 +17,8 @@ de cada palavra: `w____`) e, em card novo de múltipla escolha, **Já sei**. Cad
 da definição pode ser tocada para abrir o Dicionário num popup.
 
 **Depois de responder (tudo na mesma tela):** tarja de certo/quase/errado; 💡 dica gramatical se
-errou; âncora da Oficina (se houver); a palavra em destaque com IPA do sotaque, 🔊, 🐢/🐆 e ☆
-favorito; tradução; a frase completa com tradução; o significado; o bloco retrátil **➕ Mais sobre
+errou; âncora da Oficina (se houver); a palavra em destaque com IPA do sotaque, 🔊, 🐢/🐆, ☆
+favorito e 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04); tradução; a frase completa com tradução; o significado; o bloco retrátil **➕ Mais sobre
 a palavra** (IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação, sinônimos e
 antônimo com tradução e IPA, 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
 com "Volta em…", a nova cor do semáforo e **Continuar**. O app lembra se o aluno prefere o ➕ aberto
@@ -64,12 +64,28 @@ Só nas lições (nunca nas provas). Compara o que foi digitado com a forma pedi
 irregular), "aqui fica sem -s", "aqui vai a forma base", ou "atenção à ortografia" (com as letras
 que faltaram destacadas, `letterDiff`). Se for outra palavra, não mostra dica.
 
+## Erro de forma (`errorKind.ts`, `isFormError`)
+
+Toda resposta errada (lições e provas) grava o **tipo do erro** no `ReviewEntry` (`errorKind`):
+3ª pessoa sem -s, -s onde não vai, -ed, irregular, particípio, -ing, plural, singular, forma base,
+ortografia ou palavra trocada. Os tipos de gramática (os que têm assunto na Gramática) são **erro
+de forma**: a palavra certa na forma errada. Nas lições, erro de forma:
+- continua aparecendo como errado (tarja vermelha, dica), com a frase "Você sabia a palavra e errou
+  só a forma: conta como Difícil e não vai para a Oficina";
+- começa em **Difícil** e a nota fica no máximo **6** (Difícil → FSRS Hard, sem 🔴); o aluno ainda
+  pode escolher Errei;
+- não conta para a Oficina nem para as Palavras mais difíceis; alimenta o 🩺 Reforço sob medida
+  (docs/04).
+Nas provas o erro de forma continua valendo como erro (nota, FSRS Again), mas também fica fora da
+Oficina.
+
 ## Nota e FSRS (`scoring.ts`, `scheduler.ts`)
 
 - Quatro botões: **Errei (2) · Difícil (5) · Bom (8) · Fácil (10)**. Sem números visíveis.
-- O botão do **último acerto** já vem marcado (memória da visita); erro começa em Errei.
+- O botão do **último acerto** já vem marcado (memória da visita); erro começa em Errei (erro de
+  forma, em Difícil).
 - Nota final = nota escolhida − **typo 2** − **tradução 3** − **dica 2**, limitada a 0–10; resposta
-  errada fica no máximo **3**. Se o desconto muda a faixa, aparece um aviso discreto embaixo dos
+  errada fica no máximo **3** (erro de forma: **6**). Se o desconto muda a faixa, aparece um aviso discreto embaixo dos
   botões. Os botões Traduzir e Dica não mostram desconto.
 - **Modo iniciante** (`beginnerMode`): a tradução da definição já vem aberta e não desconta.
   Frases do dia a dia mostram sempre a situação em português, sem desconto.

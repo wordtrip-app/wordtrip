@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, forecast, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { accuracy, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
 const DAY = 86_400_000
@@ -57,6 +58,18 @@ describe('stats', () => {
     const hard = hardestWords([card('a'), card('b', { lapses: 1 })], [review('a', false), review('a', false), review('b', true)], senses)
     expect(hard.map((h) => h.sense.lemma)).toEqual(['apple', 'bus'])
     expect(hard[0].mistakes).toBe(2)
+  })
+
+  it('leaves form mistakes (-s, -ed) out of the hardest words', () => {
+    const hard = hardestWords([card('a')], [{ ...review('a', false), errorKind: 'third-person' }], senses)
+    expect(hard).toEqual([])
+  })
+
+  it('groups items by the first theme of their word, words without a theme last', () => {
+    const items = [...senses.values()]
+    const groups = groupByTopic([...items, { ...items[0], id: 'x', topics: [] }], (s) => s, TOPIC_PT)
+    expect(groups.at(-1)?.name).toBe('Outras')
+    expect(groups.flatMap((g) => g.items)).toHaveLength(items.length + 1)
   })
 
   it('groups cards and answers by topic', () => {

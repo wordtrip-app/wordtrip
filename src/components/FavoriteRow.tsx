@@ -4,10 +4,12 @@ import type { Accent } from '../db/db.ts'
 import type { Light } from '../study/scheduler.ts'
 import { LIGHTS } from '../study/lights.ts'
 import FavoriteStar from './FavoriteStar.tsx'
+import StruggleFlag from './StruggleFlag.tsx'
 
-// One line of a word list: "grill /ɡrɪl/ grelhar ☆". The word opens its card.
+// One line of a word list: "grill /ɡrɪl/ grelhar ☆". The word opens its card. With `struggle`,
+// the 🚨 of the Oficina comes after the ☆ (the Dictionary's own cards).
 
-export default function FavoriteRow({ sense, accent, light, link = true }: { sense: Sense; accent: Accent; light?: Light; link?: boolean }) {
+export default function FavoriteRow({ sense, accent, light, link = true, struggle = false }: { sense: Sense; accent: Accent; light?: Light; link?: boolean; struggle?: boolean }) {
   const ipa = accent === 'US' ? sense.ipaUS : sense.ipaUK
   return (
     <li className="favorite-row">
@@ -20,6 +22,7 @@ export default function FavoriteRow({ sense, accent, light, link = true }: { sen
         {sense.translationPt && <span className="favorite-pt"> {sense.translationPt}</span>}
       </span>
       <FavoriteStar senseId={sense.id} />
+      {struggle && <StruggleFlag senseId={sense.id} />}
     </li>
   )
 }

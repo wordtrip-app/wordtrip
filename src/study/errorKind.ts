@@ -42,6 +42,13 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
   choice: { icon: '💬', label: 'Fala escolhida errada', advice: 'Na conversa, a fala menos natural: vale rever as frases da cidade.' },
 }
 
+/**
+ * A form mistake: the right word in the wrong form (-s, -ed, -ing, plural…). The learner knew the
+ * word and missed the rule, so in lessons it counts as "Difícil" and it never sends the word to the
+ * Oficina; the Oficina suggests a Gramática round for the rule instead (grammarBoost.ts).
+ */
+export const isFormError = (kind: ErrorKind | undefined): boolean => !!kind && !!ERROR_KINDS[kind].topic
+
 /** The kind of a wrong typed answer, compared with the lemma of the card. */
 export function errorKind(lemma: string, typedRaw: string, expectedRaw: string): ErrorKind {
   const typed = canonical(typedRaw)

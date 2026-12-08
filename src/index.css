@@ -412,6 +412,11 @@ details.leg[open] > summary { margin-bottom: 12px; }
 .stat-tile.state-learning .stat-number { color: var(--yellow); }
 .stat-tile.state-learned .stat-number { color: var(--green); }
 .trail-bar.stacked .discovering { background: var(--red); }
+button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
+.bar-legend { margin: 2px 0 6px; font-size: 0.9rem; }
+.hard-group { margin: 8px 0; }
+.anchor-item { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+.anchor-item h2 { font-size: 1.05rem; }
 .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; margin-top: 12px; }
 .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.8rem; }
 .bar-track { height: 110px; width: 100%; max-width: 28px; display: flex; align-items: flex-end; background: var(--bg); border-radius: 6px; overflow: hidden; }
@@ -759,6 +764,8 @@ details.shelf > summary h2 { display: inline; }
 /* ⭐ Favoritos */
 .favorite-star { font-size: 1.25rem; line-height: 1; color: var(--muted); }
 .favorite-star.on { color: inherit; }
+.struggle-flag { font-size: 1.1rem; line-height: 1; filter: grayscale(1); opacity: 0.35; }
+.struggle-flag.on { filter: none; opacity: 1; }
 .favorite-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
 .favorite-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
 .favorite-text { flex: 1; min-width: 0; }

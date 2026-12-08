@@ -6,3 +6,23 @@ export const LIGHTS: Record<Light, { icon: string; label: string; hint: string }
   learning: { icon: '🟡', label: 'Aprendendo', hint: 'Você acertou e já lembra, mas o intervalo ainda é de até 20 dias.' },
   learned: { icon: '🟢', label: 'Aprendido', hint: 'O app confia que você lembra por 21 dias ou mais.' },
 }
+
+/** "🔴2 🟡3": how many words of a group are in each color (colors with none are left out). */
+export function lightSummary(lights: (Light | undefined)[]): string {
+  return (['discovering', 'learning', 'learned'] as Light[])
+    .map((l) => [l, lights.filter((x) => x === l).length] as const)
+    .filter(([, n]) => n > 0)
+    .map(([l, n]) => `${LIGHTS[l].icon}${n}`)
+    .join(' ')
+}
+
+const pct = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
+
+/** "🟢 45% · 🟡 30% · 🔴 25%" for a stacked bar, plus the cards never answered when there are any. */
+export function barLegend(counts: Record<Light, number>, total: number): string {
+  const order: Light[] = ['learned', 'learning', 'discovering']
+  const parts = order.map((l) => `${LIGHTS[l].icon} ${pct(counts[l], total)}%`)
+  const blank = total - order.reduce((sum, l) => sum + counts[l], 0)
+  if (blank > 0) parts.push(`sem cor ${pct(blank, total)}%`)
+  return parts.join(' · ')
+}

@@ -104,9 +104,9 @@ function YourCards({ lemma }: { lemma: string }) {
   return (
     <div className="card">
       <h2>Seus cards desta palavra</h2>
-      <p className="muted">Toque na ☆ para guardar um sentido nos ⭐ Favoritos.</p>
+      <p className="muted">Toque na ☆ para guardar um sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.</p>
       <ul className="favorite-list">
-        {mine.map(({ sense, card }) => <FavoriteRow key={sense.id} sense={sense} accent={accent} light={card && lightOf(card.fsrs)} link={false} />)}
+        {mine.map(({ sense, card }) => <FavoriteRow key={sense.id} sense={sense} accent={accent} light={card && lightOf(card.fsrs)} link={false} struggle={!!card} />)}
       </ul>
     </div>
   )

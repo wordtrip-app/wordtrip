@@ -65,7 +65,7 @@ export default function PackScreen() {
         if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed, mistakes)
         else await db.bossAttempts.add({ phaseId: bossId, at: now, correct, total: all.length, passed, mistakes })
         // The words the mini-boss caught count as wrong answers (🔴, review right away).
-        await markExamMisses(all.filter((a) => a.check === 'wrong').map((a) => a.question.sense.id), now)
+        await markExamMisses(all.filter((a) => a.check === 'wrong').map((a) => a.question.sense.id), now, mistakes)
       })
       setResult({ passed, correct })
     }

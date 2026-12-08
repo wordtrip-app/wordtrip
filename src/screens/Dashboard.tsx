@@ -19,8 +19,8 @@ import { levelOf, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
 import { coveredDates, sparesLeft, sparesUsed } from '../game/shop.ts'
-import { accuracy, forecast, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
-import { LIGHTS } from '../study/lights.ts'
+import { accuracy, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
+import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
 // Dashboard: how the learner is doing — words by traffic light, streak, study time, upcoming
@@ -136,20 +136,26 @@ export default function Dashboard() {
               <p className="muted">Nenhuma palavra difícil por enquanto. Quando você errar ou esquecer alguma, ela aparece aqui.</p>
             ) : (
               <>
-                <ol className="hard-words">
-                  {hard.map(({ sense, card, mistakes }) => (
-                    <li key={card.id}>
-                      <span>
-                        <Link to={`/dicionario/${encodeURIComponent(sense.lemma)}`}><strong>{sense.lemma}</strong></Link>
-                        {sense.translationPt && <span className="muted"> · {sense.translationPt}</span>}
-                      </span>
-                      <span className="hard-meta">
-                        <span className="muted">{mistakes} {mistakes === 1 ? 'erro' : 'erros'}</span>
-                        <LightBadge light={lightOf(card.fsrs)} />
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                <p className="muted">As {hard.length} palavras com mais erros (fora erros de forma, como -s ou -ed), por tema.</p>
+                {groupByTopic(hard, (h) => h.sense, TOPIC_PT).map((group) => (
+                  <details key={group.key} className="more-word hard-group">
+                    <summary>{capitalize(group.name)} · {group.items.length} <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></summary>
+                    <ol className="hard-words">
+                      {group.items.map(({ sense, card, mistakes }) => (
+                        <li key={card.id}>
+                          <span>
+                            <Link to={`/dicionario/${encodeURIComponent(sense.lemma)}`}><strong>{sense.lemma}</strong></Link>
+                            {sense.translationPt && <span className="muted"> · {sense.translationPt}</span>}
+                          </span>
+                          <span className="hard-meta">
+                            <span className="muted">{mistakes} {mistakes === 1 ? 'erro' : 'erros'}</span>
+                            <LightBadge light={lightOf(card.fsrs)} compact />
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                ))}
                 <Link className="button" to="/oficina">🔧 Reforçar na Oficina</Link>
               </>
             )}
@@ -278,3 +284,6 @@ function Bars({ bars, unit }: { bars: DayBar[]; unit: string }) {
     </div>
   )
 }
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+

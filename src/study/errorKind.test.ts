@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { errorKind, errorPatterns, type ExamMistake } from './errorKind.ts'
+import { errorKind, errorPatterns, isFormError, type ExamMistake } from './errorKind.ts'
 
 describe('error kinds', () => {
   it('names the grammar slip behind a wrong form', () => {
@@ -23,5 +23,15 @@ describe('error patterns', () => {
     const patterns = errorPatterns([m('third-person', 'works'), m('third-person', 'goes'), m('third-person', 'works'), m('irregular-past', 'went')])
     expect(patterns[0]).toMatchObject({ kind: 'third-person', count: 3, share: 75, words: ['works', 'goes'] })
     expect(patterns[1]).toMatchObject({ kind: 'irregular-past', count: 1, share: 25 })
+  })
+})
+
+describe('isFormError', () => {
+  it('is a rule mistake on the right word, not another word or a typo', () => {
+    expect(isFormError(errorKind('work', 'work', 'works'))).toBe(true)
+    expect(isFormError(errorKind('work', 'works', 'work'))).toBe(true)
+    expect(isFormError(errorKind('work', 'wrok', 'work'))).toBe(false)
+    expect(isFormError(errorKind('work', 'play', 'work'))).toBe(false)
+    expect(isFormError(undefined)).toBe(false)
   })
 })
