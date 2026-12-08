@@ -446,4 +446,32 @@ export const STORIES: Record<string, CityStory> = {
       en: "In 1913, Henry Ford created the moving assembly line near Detroit, and the city became the car capital of the world. In 1959, the Motown record label was born here and made soul music stars famous. Later, the population fell from almost 1.9 million to about 640,000, and in 2013 the city filed for the largest city bankruptcy in American history. Today it is bouncing back, with gardens on empty lots and a lively downtown. Fun fact: across the river, the Canadian city of Windsor is south of Detroit.",
     },
   },
+  'en:b2:13': {
+    boss: { name: "Mike, o fã de hóquei e dono do apartamento", icon: "🏒", about: "Torce pelo time de hóquei da cidade há quarenta anos e aluga um quarto do apartamento dele para viajantes. Só deixa seguir viagem quem debate hóquei com ele em inglês e reclama do quarto com educação, sem perder a calma." },
+    curiosity: {
+      pt: "Concluída em 1976, a CN Tower tem 553 metros e foi por décadas a estrutura mais alta do mundo. No EdgeWalk, os visitantes andam do lado de fora, a 356 metros do chão, presos por cordas. Quase metade dos moradores de Toronto nasceu em outro país, e no inverno dá para andar quilômetros por passagens subterrâneas cheias de lojas. O time de hóquei da cidade não ganha a taça desde 1967.",
+      en: "Finished in 1976, the CN Tower is 553 meters tall and was the tallest structure in the world for decades. On the EdgeWalk, visitors walk outside, 356 meters above the ground, tied to ropes. Almost half of Toronto’s people were born in another country, and in winter you can walk for kilometers through underground walkways full of shops. The city’s hockey team hasn’t won the cup since 1967.",
+    },
+  },
+  'en:b2:14': {
+    boss: { name: "Blaze, o dublê radical", icon: "🛢️", about: "Ex-dublê de cinema, comanda um passeio de lancha radical no rio e sonha em descer as cataratas num barril. Só deixa seguir viagem quem debate com ele em inglês sobre coragem e loucura e reclama do passeio sem perder a calma." },
+    curiosity: {
+      pt: "As Cataratas do Niágara ficam na fronteira entre o Canadá e os Estados Unidos, e a maior queda tem o formato de uma ferradura. Em 1859, um equilibrista atravessou o desfiladeiro numa corda bamba e, em 1901, uma professora de 63 anos foi a primeira pessoa a descer as cataratas num barril e sobreviver. Hoje, as acrobacias são proibidas, e parte da água é desviada para usinas que geram eletricidade. Perto dali, as uvas congelam no pé para virar vinho do gelo.",
+      en: "Niagara Falls is on the border between Canada and the United States, and the biggest waterfall has the shape of a horseshoe. In 1859, a tightrope walker crossed the gorge and, in 1901, a 63-year-old teacher became the first person to go over the falls in a barrel and survive. Today, stunts are against the law, and part of the water goes to power plants that make electricity. Nearby, grapes freeze on the vine to become icewine.",
+    },
+  },
+  'en:b2:15': {
+    boss: { name: "Gérard, o servidor público bilíngue", icon: "🏛️", about: "Trabalha há trinta anos numa repartição federal e segue cada regra ao pé da letra, em inglês e em francês. Só deixa seguir viagem quem debate com ele em inglês sobre línguas obrigatórias e resolve a papelada sem perder a paciência." },
+    curiosity: {
+      pt: "Ottawa é a capital do Canadá, e no alto de um morro sobre o rio ficam os prédios do Parlamento. Desde 1969, o inglês e o francês são as línguas oficiais do governo, e tudo aqui aparece nas duas. No inverno, o Canal Rideau congela e vira uma pista de patinação de quase oito quilômetros. Em 1945, a Holanda mandou cem mil bulbos de tulipa para agradecer aos soldados canadenses que ajudaram a libertar o país, e o presente se repete todo ano.",
+      en: "Ottawa is the capital of Canada, and the Parliament buildings stand on a hill over the river. Since 1969, English and French have been the official languages of the government, and everything here appears in both. In winter, the Rideau Canal freezes and becomes a skating rink almost eight kilometers long. In 1945, the Netherlands sent a hundred thousand tulip bulbs to thank the Canadian soldiers who helped free the country, and the gift arrives again every year.",
+    },
+  },
+  'en:b2:16': {
+    boss: { name: "Sylvie, a dona do clube de comédia", icon: "🎤", about: "Comediante há vinte anos e dona de um pequeno clube de comédia, acha que dá para fazer piada com tudo. Só deixa seguir viagem quem debate com ela em inglês sobre os limites do humor e reclama do show sem perder o bom humor." },
+    curiosity: {
+      pt: "Montreal é a maior cidade de Quebec, a província de língua francesa do Canadá. Os bagels daqui são cozidos em água com mel e assados em forno a lenha, e a poutine, de batata frita, queijo coalho e molho de carne, nasceu na província nos anos 1950. A cidade recebe um dos maiores festivais de comédia do mundo desde 1983, e um circo sem animais criado em Quebec conquistou o planeta. Em 1995, a província votou se viraria um país, e o “não” venceu por cerca de um por cento.",
+      en: "Montreal is the largest city in Quebec, Canada’s French-speaking province. Its bagels are boiled in honey water and baked in wood ovens, and poutine, made with fries, cheese curds and gravy, was born in the province in the 1950s. The city has hosted one of the world’s biggest comedy festivals since 1983, and a circus without animals created in Quebec has conquered the planet. In 1995, the province voted on becoming a country, and “no” won by about one percent.",
+    },
+  },
 }
