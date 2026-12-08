@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { packs } from '../content/index.ts'
 import type { Purchase, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { coveredDates, daysToCover, fuelLeft, ownsPack, packPrice, packProgress, packRefund, packSlug, shelfOnTime, SPARE_TIRE, sparesLeft, spentFuel } from './shop.ts'
+import { coveredDates, daysToCover, fuelLeft, ownsPack, packBossId, packPrice, packProgress, packRefund, packSlug, shelfOnTime, SPARE_TIRE, sparesLeft, spentFuel } from './shop.ts'
+import { bossGoals } from './progress.ts'
 import { streak } from './stats.ts'
 
 const DAY = 86_400_000
@@ -76,15 +77,22 @@ describe('spare tires', () => {
 })
 
 describe('pack progress', () => {
-  it('counts the words by light and opens the mini-boss at 80%', () => {
+  it('opens the mini-boss with the city goals: all seen, 80% yellow or green, 30% green', () => {
     const pack = packs[0]
-    const learning = (senseId: string) => ({ senseId, fsrs: { state: 2, scheduled_days: 5, stability: 5 } }) as unknown as StudyCard
+    const at = (senseId: string, days: number, missed = false) => ({ senseId, fsrs: { state: 2, scheduled_days: days, stability: days, missed } }) as unknown as StudyCard
     expect(packProgress(pack, []).studied).toBe(0)
-    const most = pack.senses.slice(0, 24).map((s) => learning(s.id))
-    const p = packProgress(pack, most)
-    expect(p.studied).toBe(24)
+    const { ready, green } = bossGoals(pack.senses.length)
+    const cards = pack.senses.map((s, i) => at(s.id, i < green ? 30 : 5, i >= ready))
+    const p = packProgress(pack, cards)
+    expect(p.seen).toBe(pack.senses.length)
     expect(p.bossReady).toBe(true)
-    expect(packProgress(pack, most.slice(0, 23)).bossReady).toBe(false)
+    // All yellow, no green: closed (the case that opened too early before).
+    expect(packProgress(pack, pack.senses.map((s) => at(s.id, 5))).bossReady).toBe(false)
+    // One word never seen: closed.
+    expect(packProgress(pack, cards.slice(1)).bossReady).toBe(false)
+    // Already faced once: stays open.
+    const lost = { phaseId: packBossId(pack.id), at: new Date(), correct: 3, total: 20, passed: false }
+    expect(packProgress(pack, cards.slice(1), [lost])).toMatchObject({ goalsMet: false, bossReady: true })
   })
 })
 

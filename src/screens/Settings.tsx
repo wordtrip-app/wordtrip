@@ -12,6 +12,7 @@ import { backedUpTables, backupFileName, createBackup, decodeBackup, encodeBacku
 import { buildSqlExport, csvFileName, sqlFileName, toCsv, wordRows } from '../db/dataExport.ts'
 import { getSense } from '../content/index.ts'
 import SyncCard from '../components/SyncCard.tsx'
+import CalendarReminders from '../components/CalendarReminders.tsx'
 import { setDevMode, useDevMode } from '../dev.ts'
 import { getTheme, setTheme, type ThemeChoice } from '../theme.ts'
 import { FEATURES, featureStatus, milestoneText } from '../game/features.ts'
@@ -113,6 +114,10 @@ export default function Settings() {
           </div>
         </Block>
       )}
+
+      <Block title="⏲️ Lembretes na agenda">
+        <CalendarReminders />
+      </Block>
 
       <Block title="🎨 Aparência, sotaque e sons">
         <div className="settings-group">

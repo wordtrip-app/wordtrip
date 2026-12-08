@@ -9,6 +9,8 @@
   --red: #dc2626;
   --yellow: #ca8a04;
   --green: #16a34a;
+  --owned: #1d4ed8;
+  --owned-text: #ffffff;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
@@ -24,6 +26,8 @@
     --primary: #2dd4bf;
     --primary-text: #042f2e;
     --border: #1e293b;
+    --owned: #60a5fa;
+    --owned-text: #0b1a33;
     color-scheme: dark;
   }
 }
@@ -35,6 +39,8 @@
     --primary: #2dd4bf;
     --primary-text: #042f2e;
     --border: #1e293b;
+    --owned: #60a5fa;
+    --owned-text: #0b1a33;
     color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -217,8 +223,9 @@ button.primary.inline { margin-top: 0; }
 /* Trilha de IPA */
 .ipa-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .ipa-sound { border-top: 1px solid var(--border); padding: 6px 0; }
-.ipa-sound summary { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
-.ipa-symbol { font-size: 1.4rem; font-weight: 700; min-width: 4.5em; font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; }
+.ipa-sound summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.ipa-light { flex: 0 0 1.4em; text-align: center; }
+.ipa-symbol { font-size: 1.4rem; font-weight: 700; min-width: 3.5em; font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; }
 .ipa-match { margin-left: auto; }
 .ipa-examples { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ipa-pairs { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
@@ -422,10 +429,13 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bar-track { height: 110px; width: 100%; max-width: 28px; display: flex; align-items: flex-end; background: var(--bg); border-radius: 6px; overflow: hidden; }
 .bar-fill { width: 100%; background: var(--primary); border-radius: 6px 6px 0 0; min-height: 0; }
 .bar-label { color: var(--muted); }
-.hard-words { padding-left: 22px; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 8px; }
-.hard-words li { text-align: left; }
-.hard-words li > span:first-child { margin-right: 6px; }
-.hard-meta { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.hard-words { list-style: none; padding: 0; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.hard-words li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; text-align: left; }
+.hard-word { flex: 1; min-width: 0; }
+.hard-light { margin-right: 4px; }
+.hard-count { white-space: nowrap; }
+/* A fold title with something pushed to the right (the traffic-light summary). */
+.summary-line { display: inline-flex; justify-content: space-between; gap: 8px; width: calc(100% - 1.2em); vertical-align: top; }
 .topic-stats { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 12px; }
 .topic-line { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0; text-align: left; }
 .stat-icon { font-size: 1rem; vertical-align: middle; }
@@ -613,7 +623,13 @@ button.recording { border-color: var(--red); color: var(--red); }
 .streak-today.ok { color: var(--green); }
 
 /* Dashboard: tests taken */
-.test-stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.test-stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.test-row { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 0; border-top: 1px solid var(--border); }
+.test-row:first-child { border-top: 0; padding-top: 4px; }
+.test-medal { flex: 0 0 1.6em; text-align: center; font-size: 1.15rem; line-height: 1.3; }
+.test-body { flex: 1; min-width: 0; }
+.test-title { margin: 0; }
+.test-detail { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
 .test-tries { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .test-try { font-size: 0.85rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
 .test-try.ok { border-color: var(--green); }
@@ -777,6 +793,8 @@ details.shelf > summary h2 { display: inline; }
 .section-title { margin: 16px 0 4px; }
 .card-view-example + .card-view-example { margin-top: 10px; }
 .on-primary-muted { color: inherit; opacity: 0.85; font-weight: 500; }
+/* Packs already bought (Bagageiro): blue, so green stays for buying. */
+.button.primary.owned { background: var(--owned); color: var(--owned-text); }
 .grammar-challenge { border-top: 1px solid var(--border); padding: 6px 0; }
 .grammar-challenge > p { margin: 6px 0; }
 .chip:disabled { opacity: 0.55; }
@@ -795,3 +813,8 @@ details.shelf > summary h2 { display: inline; }
 .filter-switch input:checked { background: var(--primary); }
 .filter-switch input:checked::after { transform: translateX(18px); }
 .filter-off .chips { opacity: 0.6; }
+
+/* Ajustes → Lembretes na agenda */
+.reminder-times { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.reminder-times label { display: flex; flex-direction: column; gap: 4px; }
+.settings-group > .button + .button { margin-top: 8px; }

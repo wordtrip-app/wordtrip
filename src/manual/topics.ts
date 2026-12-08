@@ -70,8 +70,8 @@ export const MANUAL: ManualGroup[] = [
         title: '⚔️ Chefões das cidades',
         bullets: [
           'Cada cidade tem um chefão, um personagem local: o feirante do pastel em São Paulo, o Boto-cor-de-rosa em Manaus, o dançarino de tango em Buenos Aires…',
-          `Ele abre quando ${ready} das palavras da cidade estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
-          'Abaixo do semáforo da cidade, uma linha mostra as duas metas, por exemplo: pelo menos 15 palavras 🟢 e 40 em 🟡 ou 🟢. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
+          `Ele abre quando você já viu **todas** as palavras da cidade pelo menos uma vez, ${ready} delas estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
+          'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 em 🟡 ou 🟢 e 15 em 🟢. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e a próxima cidade abre. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
@@ -142,7 +142,7 @@ export const MANUAL: ManualGroup[] = [
           'Palavra que você ainda não viu fica sem cor.',
           'Acertou na primeira vez: vai para o 🟡. Errou: vai para o 🔴 e fica lá até o próximo acerto.',
           'O 🟢 vem quando a palavra volta em 21 dias ou mais, e só depois de pelo menos um acerto digitando. Sem isso, ela volta em no máximo 20 dias, já pedindo a resposta digitada.',
-          'Para liberar mini chefões, conta toda palavra em 🟡 ou 🟢, exatamente o que a tela mostra. O chefão da cidade pede também uma parte em 🟢.',
+          'Para liberar mini chefões, conta toda palavra em 🟡 ou 🟢, exatamente o que a tela mostra. Os chefões das cidades e os mini chefões dos pacotes da lojinha pedem também todas as palavras vistas e uma parte em 🟢.',
         ],
       },
       {
@@ -406,9 +406,10 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Fica na Prática livre e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
           `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Por enquanto só os Básicos têm pacotes.`,
+          'Pacote comprado sai da prateleira e vai para o **🗃️ Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir é azul; o verde fica para comprar.',
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
-          'Com 80% do pacote em 🟡 ou 🟢, aparece o mini chefão (20 perguntas). Vencendo, você ganha um ímã de geladeira.',
+          `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira.`,
           `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
           `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,
         ],
@@ -491,6 +492,16 @@ export const MANUAL: ManualGroup[] = [
           '**Cards por dia:** de 10 a 100 (padrão 15). A divisão está em Os cards → A sessão do dia.',
           '**🌱 Modo iniciante:** a tradução da definição já vem aberta e não desconta. Vem ligado nos três primeiros níveis.',
           '**🅿️ Pomodoro:** 25 min de estudo e 5 de pausa (15 a cada 4 trechos). Vem ligado para metas acima de 30 min, e o cronômetro só conta o estudo de verdade.',
+        ],
+      },
+      {
+        id: 'lembretes',
+        title: '⏲️ Lembretes na agenda',
+        bullets: [
+          'O app funciona sem servidor e sem internet, por isso não consegue tocar o celular sozinho. Os lembretes vão para a agenda do próprio celular.',
+          'Escolha o horário da manhã e da noite (padrão 6h e 23h). No Android, toque nos dois botões do Google Agenda e salve cada evento. No iPhone, baixe o arquivo .ics e toque em Adicionar tudo.',
+          'A agenda não sabe se você já estudou: o aviso da noite toca todo dia. Se a sequência de hoje já estiver garantida, é só ignorar.',
+          'Para mudar ou tirar, edite ou apague os eventos "WordTrip" na agenda.',
         ],
       },
       {

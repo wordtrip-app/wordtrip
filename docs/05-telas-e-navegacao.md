@@ -19,7 +19,7 @@ confirmação (`mayLeave`).
 | `/diario`, `/diario/completar/:id`, `/diario/desvio/novo`, `/diario/desvio/:id` | Journal, ExplorerForm, DetourNew, DetourView | |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
-| `/loja`, `/loja/:slug` | Shop, PackScreen | peça `shop` |
+| `/loja`, `/loja/:slug`, `/bagageiro` | Shop, PackScreen, Luggage | peça `shop` |
 | `/caravana`, `/duelo`, `/duelo/novo` | Caravan, Duel | |
 | `/dicionario`, `/dicionario/:word` | Dictionary | |
 | `/numeros`, `/direcoes`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado` | trilhas | |
@@ -80,16 +80,23 @@ Topo: **🧭 Acumulado histórico** (aberto). Depois, blocos retráteis (só o p
 estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dias) · 🔍 Padrões de erro nas
 provas · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
+- 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
+  título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
+  **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/
+  média ou a data em que venceu; nos chefões e provas, a linha "Até passar (N): ✘ 50% ✔ 80%".
+  Uma linha fina separa as provas.
 - Barras do semáforo (🚦 Suas palavras e 🏷️ Por tema, `StackedBar`): tocar (ou passar o mouse) mostra
   embaixo "🟢 45% · 🟡 30% · 🔴 25%" (e "sem cor" se houver card nunca respondido); tocar de novo
   esconde.
 - 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
-  por tema (primeiro tema da palavra, "Outras" no fim), todos fechados, com o resumo "N · 🔴2 🟡3";
-  ao lado de cada palavra só o emoji do semáforo.
+  por tema (primeiro tema da palavra, "Outras" no fim), todos fechados, com o título "Tema · N" e o
+  resumo do semáforo à direita; cada palavra no padrão dos favoritos: `🟡 1. look · olhar` e os
+  erros alinhados à direita.
 
 ## Ajustes (blocos retráteis)
 
 🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, pomodoro) ·
+⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
 lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações ·
@@ -127,6 +134,9 @@ graça.
 - Botão principal da tela com `primary`; ação de continuar fixa no rodapé (`sticky-action`). No
   celular, no máximo 2–3 botões por linha (`.row`); grades de 2 colunas para menus.
 - Itens vencidos ficam esmaecidos só no ícone e no botão de repetir (semáforo e 🏆 seguem normais).
+- **Listas de palavras** no padrão dos favoritos (`FavoriteRow`): `🟡 try /traɪ/ tentar`, com o
+  semáforo antes da palavra (favoritos, dicionário, "Ver as 30 palavras" dos pacotes). Na IPA:
+  `🔴 /ɪ/ sit 🆕`, com o espaço do semáforo reservado para os símbolos ficarem alinhados.
 - Contagens de semáforo no formato `🔴 N 🟡 N 🟢 N` + "X de 30 vistos" em cinza claro.
 - Bandeiras BR/US/UK em SVG (`Flag.tsx`), porque emoji de bandeira vira letras no Windows.
 - Sons de acerto e erro sintetizados com Web Audio (sem arquivos), desligáveis.

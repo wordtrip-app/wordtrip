@@ -79,7 +79,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       {claimed.length + badges.length > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
-      <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando {Math.round(BOSS_READY_SHARE * 100)}% das palavras estiverem amarelas ou verdes, sendo pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% verdes. Depois de aberto, ele não fecha mais. Vencendo, a próxima cidade abre.</p>
+      <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. Vencendo, a próxima cidade abre.</p>
       {locked && (
         <div className="card school-gate">
           <h2>🚧 Estrada fechada para quem ainda não tem CNH</h2>

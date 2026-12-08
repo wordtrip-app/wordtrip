@@ -2,7 +2,8 @@ import SaveNudge from '../components/SaveNudge.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import LightBadge from '../components/LightBadge.tsx'
+import FavoriteRow from '../components/FavoriteRow.tsx'
+import { useAccent } from '../favorites/useAccent.ts'
 import StackedBar from '../components/StackedBar.tsx'
 import { packs } from '../content/index.ts'
 import type { Pack } from '../content/types.ts'
@@ -20,6 +21,7 @@ import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
 import { mistakeOf } from '../study/errorKind.ts'
 import { BuyButton } from './Shop.tsx'
 import ExamGate from '../components/ExamGate.tsx'
+import BossGoals from '../components/BossGoals.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 
@@ -32,6 +34,7 @@ export default function PackScreen() {
   const { slug } = useParams()
   const pack = packs.find((p) => packSlug(p) === slug)
   const dev = useDevMode()
+  const accent = useAccent()
   const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
   const [attemptId, setAttemptId] = useState<number | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
@@ -89,7 +92,7 @@ export default function PackScreen() {
   }
 
   const { owned, cards, attempts, now, fuel, goal } = data
-  const progress = packProgress(pack, cards)
+  const progress = packProgress(pack, cards, attempts)
   const bySense = new Map(cards.map((c) => [c.senseId, c]))
   const beaten = attempts.find((a) => a.phaseId === bossId && a.passed)
   const tryAt = nextTryAt(bossId, attempts, now)
@@ -156,7 +159,7 @@ export default function PackScreen() {
                 {dev ? (
                   <button className="primary" onClick={() => void start()}>🛠️ Enfrentar (modo desenvolvedor)</button>
                 ) : !progress.bossReady ? (
-                  <p className="muted">O mini-chefão aparece quando 80% das palavras do pacote estiverem amarelas ou verdes. Agora: {Math.round(progress.share * 100)}%.</p>
+                  <BossGoals who="o mini-chefão" showNow progress={{ goals: progress.goals, seen: progress.seen, learning: progress.counts.learning, learned: progress.counts.learned }} />
                 ) : tryAt && tryAt > now ? (
                   <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}.</p>
                 ) : (
@@ -170,20 +173,16 @@ export default function PackScreen() {
 
       <details className="card pack-words">
         <summary><strong>Ver as {pack.senses.length} palavras</strong></summary>
-        <ul>
+        <ul className="favorite-list">
           {pack.senses.map((s) => {
             const card: StudyCard | undefined = bySense.get(s.id)
-            return (
-              <li key={s.id}>
-                <span><strong>{s.lemma}</strong> <span className="muted">· {s.translationPt}</span></span>
-                {card && <LightBadge light={lightOf(card.fsrs)} />}
-              </li>
-            )
+            // Words not studied yet have no card to open.
+            return <FavoriteRow key={s.id} sense={s} accent={accent} light={card && lightOf(card.fsrs)} link={!!card} />
           })}
         </ul>
       </details>
 
-      <Link className="button" to="/loja">Voltar à lojinha</Link>
+      {owned ? <Link className="button" to="/bagageiro">Voltar ao 🗃️ Bagageiro</Link> : <Link className="button" to="/loja">Voltar à lojinha</Link>}
     </section>
   )
 }

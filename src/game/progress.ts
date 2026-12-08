@@ -5,16 +5,31 @@ import { addLight, countsForBoss } from '../study/scheduler.ts'
 // The road trip: how far the learner has driven (Km), the fuel they have (⛽) and where each
 // city of the route stands. Kept free of the database so it is easy to test.
 
-/** Share of a city's words that must be at least yellow for its boss to show up (also the packs' mini boss). */
+/** Share of a city's (or pack's) words that must be at least yellow for its boss to show up. */
 export const BOSS_READY_SHARE = 0.8
-/** Share of a city's words that must be green (learned) too, so the reviews were done before the test. */
+/** Share of a city's (or pack's) words that must be green (learned) too, so the reviews were done before the test. */
 export const BOSS_GREEN_SHARE = 0.3
 
-/** Words needed to open a city boss: yellow or green in all, and green alone (rounded up). */
-export function bossGoals(total: number): { ready: number; green: number } {
+export interface BossGoalCounts {
+  /** Words answered at least once (all of them must be). */
+  seen: number
+  /** Words yellow or green. */
+  ready: number
+  /** Words green alone. */
+  green: number
+}
+
+/** Words needed to open a boss (city or shop pack): all seen, yellow or green in all, and green alone (rounded up). */
+export function bossGoals(total: number): BossGoalCounts {
   // Rounded to 3 places first: 0.3 × 50 is 15.000000000000002 in floating point.
   const need = (share: number) => Math.ceil(Math.round(total * share * 1000) / 1000)
-  return { ready: need(BOSS_READY_SHARE), green: need(BOSS_GREEN_SHARE) }
+  return { seen: total, ready: need(BOSS_READY_SHARE), green: need(BOSS_GREEN_SHARE) }
+}
+
+/** Whether the counts right now meet all three goals. */
+export const meetsBossGoals = (total: number, now: BossGoalCounts) => {
+  const goals = bossGoals(total)
+  return total > 0 && now.seen >= goals.seen && now.ready >= goals.ready && now.green >= goals.green
 }
 
 /**
@@ -51,8 +66,10 @@ export interface CityProgress {
   learned: number
   /** Words at least yellow (learning or learned), from 0 to 1. */
   share: number
+  /** Words answered at least once. */
+  seen: number
   /** Words needed to open the boss (see bossGoals). */
-  goals: { ready: number; green: number }
+  goals: BossGoalCounts
   /** Both goals are met right now. */
   goalsMet: boolean
   /** The boss is open: goals met now, or met once before (remembered or already faced). It never closes again. */
@@ -79,6 +96,7 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
       if (card) addLight(counts, card.fsrs)
       if (card && countsForBoss(card.fsrs)) ready++
     }
+    const seen = counts.discovering + counts.learning + counts.learned
     const total = senses.length
     const share = total ? ready / total : 0
     let status: CityStatus = 'ahead'
@@ -88,8 +106,8 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
       currentFound = true
     } else if (openFromStart.has(city.phaseId)) status = 'open'
     const goals = bossGoals(total)
-    const goalsMet = total > 0 && ready >= goals.ready && counts.learned >= goals.green
-    return { city, total, ...counts, share, goals, goalsMet, bossReady: goalsMet || openedBefore.has(city.phaseId), status }
+    const goalsMet = meetsBossGoals(total, { seen, ready, green: counts.learned })
+    return { city, total, ...counts, seen, share, goals, goalsMet, bossReady: goalsMet || openedBefore.has(city.phaseId), status }
   })
 }
 

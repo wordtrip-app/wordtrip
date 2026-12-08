@@ -42,6 +42,7 @@ import FeatureGate from './components/FeatureGate.tsx'
 import Settings from './screens/Settings.tsx'
 import Study from './screens/Study.tsx'
 import Shop from './screens/Shop.tsx'
+import Luggage from './screens/Luggage.tsx'
 import Caravan from './screens/Caravan.tsx'
 import DuelScreen from './screens/Duel.tsx'
 import { rememberPendingDuel } from './duel/pending.ts'
@@ -102,6 +103,7 @@ export default function App() {
           <Route path="/painel" element={<Dashboard />} />
           <Route path="/garagem" element={<Garage />} />
           <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
+          <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
           <Route path="/caravana" element={<FeatureGate id="caravan"><Caravan /></FeatureGate>} />
           <Route path="/duelo" element={<DuelScreen />} />
           <Route path="/duelo/novo" element={<DuelScreen />} />

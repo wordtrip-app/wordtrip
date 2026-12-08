@@ -96,5 +96,8 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
 - **Dicionário offline (WordNet):** não traz tradução em português nem expressões idiomáticas; a
   tradução das palavras próprias é manual.
 - **Palavras próprias** (Explorador e Desvios) não têm IPA, só áudio.
+- **Lembretes:** sem servidor, o app não toca o celular sozinho nem sabe à noite se a sequência do
+  dia já está garantida. Por isso os lembretes vão para a agenda do celular (Ajustes → ⏲️) e o da
+  noite toca todo dia. Aviso só quando falta estudar exigiria push com servidor.
 - **Voz masculina:** depende das vozes instaladas no aparelho; em alguns celulares não existe, e o
   app avisa em Ajustes.
