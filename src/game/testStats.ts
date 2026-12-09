@@ -71,14 +71,17 @@ export function medalFor(pct: number): string {
 }
 
 /**
- * Status of a side-trail mini boss, from its saved row (best right answers out of total), like the
- * map shows the city boss: "🥇 mini chefão vencido · melhor nota: 80%" once beaten, or the medal of
- * the best score so far ("🥈 melhor nota: 55%"). Undefined while it was never taken.
+ * A side-trail mini boss, from its saved row (best right answers out of total), split for the
+ * challenge rows of the trails: the medal goes in the left column, beside the subject, and the
+ * detail in the small grey line ("vencido · melhor nota 80%", or "melhor nota 55% · ainda não
+ * vencido"). Undefined while it was never taken.
  */
-export function trailBossStatus(row: { best: number; total: number; passedAt?: Date } | undefined, boss = 'mini chefão'): string | undefined {
+export function trailBossSummary(row: { best: number; total: number; passedAt?: Date } | undefined): { medal: string; detail: string; pct: number } | undefined {
   if (!row?.total) return undefined
   const pct = Math.floor((row.best / row.total) * 100)
-  return row.passedAt ? `🥇 ${boss} vencido · melhor nota: ${pct}%` : `${medalFor(Math.min(pct, 69))} melhor nota: ${pct}%`
+  return row.passedAt
+    ? { medal: '🥇', detail: `vencido · melhor nota ${pct}%`, pct }
+    : { medal: medalFor(Math.min(pct, 69)), detail: `melhor nota ${pct}% · ainda não vencido`, pct }
 }
 
 /** One level of the route in "Chefões das cidades": its city bosses, newest first. */

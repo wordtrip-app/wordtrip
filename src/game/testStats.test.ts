@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cityTestsByLeg, realTries, testStats, trailBossStatus } from './testStats.ts'
+import { cityTestsByLeg, realTries, testStats, trailBossSummary } from './testStats.ts'
 
 const day = (n: number) => new Date(2026, 10, n, 12)
 
@@ -26,18 +26,18 @@ describe('test stats', () => {
   })
 })
 
-describe('trailBossStatus', () => {
+describe('trailBossSummary', () => {
   it('is empty while the mini boss was never taken', () => {
-    expect(trailBossStatus(undefined)).toBeUndefined()
-    expect(trailBossStatus({ best: 0, total: 0 })).toBeUndefined()
+    expect(trailBossSummary(undefined)).toBeUndefined()
+    expect(trailBossSummary({ best: 0, total: 0 })).toBeUndefined()
   })
-  it('shows the gold medal and the best score once beaten', () => {
-    expect(trailBossStatus({ best: 8, total: 10, passedAt: day(3) })).toBe('🥇 mini chefão vencido · melhor nota: 80%')
-    expect(trailBossStatus({ best: 16, total: 20, passedAt: day(3) }, 'chefão')).toBe('🥇 chefão vencido · melhor nota: 80%')
+  it('gives the gold medal and the best score once beaten', () => {
+    expect(trailBossSummary({ best: 8, total: 10, passedAt: day(3) })).toMatchObject({ medal: '🥇', detail: 'vencido · melhor nota 80%' })
   })
-  it('shows the medal of the best score while not beaten', () => {
-    expect(trailBossStatus({ best: 11, total: 20 })).toBe('🥈 melhor nota: 55%')
-    expect(trailBossStatus({ best: 3, total: 10 })).toBe('🥉 melhor nota: 30%')
+  it('gives the medal of the best score while not beaten (never gold)', () => {
+    expect(trailBossSummary({ best: 11, total: 20 })).toMatchObject({ medal: '🥈', detail: 'melhor nota 55% · ainda não vencido' })
+    expect(trailBossSummary({ best: 3, total: 10 })).toMatchObject({ medal: '🥉', detail: 'melhor nota 30% · ainda não vencido' })
+    expect(trailBossSummary({ best: 8, total: 10 })?.medal).toBe('🥈')
   })
 })
 

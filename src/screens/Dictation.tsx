@@ -19,7 +19,8 @@ import { TOPIC_PT } from '../game/preview.ts'
 import { ownsPack } from '../game/shop.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { markExerciseDone } from '../study/practice.ts'
-import { trailBossStatus } from '../game/testStats.ts'
+import { trailBossSummary } from '../game/testStats.ts'
+import ChallengeHead from '../components/ChallengeHead.tsx'
 
 // 🎧 Ditado: a trail of eight stages with mini bosses that follows the trip (like the IPA trail),
 // free practice that grows with it (mixed, by topic, the hardest ones) and the themed dictation
@@ -81,11 +82,11 @@ function Trail() {
         return (
           <details key={s.id} className={`card ipa-stage ${open ? '' : 'locked'}`} open={open && !won}>
             <summary>
-              <span className="ipa-stage-icon" aria-hidden="true">{open ? s.icon : '🔒'}</span>
-              <span>
-                <strong>Desafio {i + 1} · {s.name}</strong>
-                <span className="muted"> · {trailBossStatus(lessons.find((l) => l.id === stageLessonId(s.id))) ?? (open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} frases treinadas` : 'fechado')}</span>
-              </span>
+              {(() => {
+                const boss = trailBossSummary(lessons.find((l) => l.id === stageLessonId(s.id)))
+                return <ChallengeHead icon={s.icon} label={`Desafio ${i + 1}`} medal={open ? boss?.medal : '🔒'} title={s.name}
+                  detail={boss?.detail ?? (open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} frases treinadas` : `abre ao vencer o Desafio ${i}`)} />
+              })()}
             </summary>
             <p>{s.about}</p>
             {!open && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}

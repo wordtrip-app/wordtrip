@@ -7,7 +7,8 @@ import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { useExamGuard } from '../game/examGuard.ts'
-import { trailBossStatus } from '../game/testStats.ts'
+import { trailBossSummary } from '../game/testStats.ts'
+import ChallengeHead from '../components/ChallengeHead.tsx'
 import {
   BOSS_PASS, BOSS_ROUTES, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
   TOWN, TRAIN_ROUND, wordRound, type DirectionsChallenge, type DirectionsQuestion, type Route,
@@ -43,8 +44,11 @@ function Trail() {
         return (
           <details key={c.id} className={`card ipa-stage ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={open && !won}>
             <summary>
-              <span className="ipa-stage-icon" aria-hidden="true">{open ? c.icon : soon ? '🚧' : '🔒'}</span>
-              <span><strong>Desafio {i + 1} · {c.name}</strong><span className="muted"> · {trailBossStatus(lessons.find((l) => l.id === directionsLessonId(c.id))) ?? (open ? 'aberto' : soon ? 'em breve' : 'fechado')}</span></span>
+              {(() => {
+                const boss = trailBossSummary(lessons.find((l) => l.id === directionsLessonId(c.id)))
+                return <ChallengeHead icon={c.icon} label={`Desafio ${i + 1}`} medal={open ? boss?.medal : soon ? '🚧' : '🔒'} title={c.name}
+                  detail={boss?.detail ?? (open ? 'aberto' : soon ? 'em breve' : `abre ao vencer o Desafio ${i}`)} />
+              })()}
             </summary>
             <p>{c.about}</p>
             {!open && !soon && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}

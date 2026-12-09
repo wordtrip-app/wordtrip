@@ -17,7 +17,8 @@ import {
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { BOOST_CLEAR, boostLessonId } from '../workshop/grammarBoost.ts'
-import { trailBossStatus } from '../game/testStats.ts'
+import { trailBossSummary } from '../game/testStats.ts'
+import ChallengeHead from '../components/ChallengeHead.tsx'
 
 // 📝 Gramática: the trail page (four groups, each a chain of challenges with a mini boss), the
 // training and mini boss rounds, and the way to the free practice page (/gramatica/livre).
@@ -69,8 +70,11 @@ function Trail() {
               return (
                 <details key={ch.topic} className={`ipa-stage grammar-challenge ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={ch.topic === nextTopic}>
                   <summary>
-                    <span className="ipa-stage-icon" aria-hidden="true">{open ? info.icon : '🔒'}</span>
-                    <span><strong>Desafio {i + 1} · {info.label}</strong><span className="muted"> · {trailBossStatus(lessons.find((l) => l.id === grammarLessonId(ch.topic))) ?? (open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} frases treinadas` : 'fechado')}</span></span>
+                    {(() => {
+                      const boss = trailBossSummary(lessons.find((l) => l.id === grammarLessonId(ch.topic)))
+                      return <ChallengeHead icon={info.icon} label={`Desafio ${i + 1}`} medal={open ? boss?.medal : '🔒'} title={info.label}
+                        detail={boss?.detail ?? (open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} frases treinadas` : `abre ao vencer o Desafio ${i}`)} />
+                    })()}
                   </summary>
                   <p>{info.rule}</p>
                   {!open && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}

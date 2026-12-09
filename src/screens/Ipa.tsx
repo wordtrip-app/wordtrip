@@ -20,7 +20,8 @@ import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { useDevMode } from '../dev.ts'
 import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
-import { trailBossStatus } from '../game/testStats.ts'
+import { trailBossSummary } from '../game/testStats.ts'
+import ChallengeHead from '../components/ChallengeHead.tsx'
 
 // Trilha de IPA no camping: five stages of sounds compared with Portuguese, each closed by a
 // boss, and the forest ranger at the end. Every sound is a spaced-repetition card.
@@ -139,11 +140,12 @@ function Trail({ accent, cards, lessons, trailAllows, trailNeeds, early, onBoss,
         return (
           <details key={stage.id} className={`card ipa-stage ${isOpen ? '' : 'locked'}`} open={isOpen && !beaten}>
             <summary>
-              <span className="ipa-stage-icon" aria-hidden="true">{isOpen ? stage.icon : '🔒'}</span>
-              <span>
-                <strong>Desafio {i + 1} · {stage.name}</strong>
-                <span className="muted"> · {beaten ? trailBossStatus(lessons.find((l) => l.id === lessonId(stage.id)), 'chefão') : [trailBossStatus(lessons.find((l) => l.id === lessonId(stage.id)), 'chefão'), `${ready} de ${total} sons em 🟡/🟢`].filter(Boolean).join(' · ')}</span>
-              </span>
+              {(() => {
+                const boss = trailBossSummary(lessons.find((l) => l.id === lessonId(stage.id)))
+                const sounds = `${ready} de ${total} sons prontos`
+                return <ChallengeHead icon={stage.icon} label={`Desafio ${i + 1}`} medal={isOpen ? boss?.medal : '🔒'} title={stage.name}
+                  detail={beaten ? boss?.detail : [boss && `melhor nota ${boss.pct}%`, sounds].filter(Boolean).join(' · ')} />
+              })()}
             </summary>
             <p>{stage.about}</p>
             {!isOpen && (i > 0 && passed(STAGES[i - 1].id, lessons) && !trailAllows(i)
