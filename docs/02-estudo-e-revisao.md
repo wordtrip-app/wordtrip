@@ -79,6 +79,11 @@ Desligada, vale o resto desta página (botões, Já sei, escolha → escrita).
 - Valem como iguais: **contrações** por extenso (*I'm* = *I am*, *can't* = *cannot*), **grafia
   britânica** (*colour*, *favourite*, *centre*…), e as alternativas cadastradas no exemplo
   (`accepted`).
+- **Plural só quando a frase obriga** (`src/study/number.ts`): se a resposta é o plural de um
+  substantivo e nada na frase impede o singular (*I play soccer with my ____*), o singular também
+  vale, aplicado a todo o conteúdo ao carregar. A frase obriga o plural com número, *these/those*,
+  *many/some/all*, verbo concordando (*are*, *live*, *they*), ou substantivo sem artigo (*We visit
+  new ____*). Palavras de comida podem ser massa (*onion*), então sem artigo não contam.
 - **Resposta de uma palavra precisa ser exata.** Letra trocada é erro (o card vai para 🔴).
 - **Resposta de várias palavras:** perdoa uma letra trocada (distância 1) numa palavra de 5+
   letras, marcando como **typo** ("Quase!"), mas **nunca** quando: a palavra é verbo (qualquer

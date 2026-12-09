@@ -30,7 +30,7 @@ export const a1_10: ExtraExamples = {
   'en:camera:n:1': [x('My ____ takes great photos.', 'camera', 'Minha câmera tira ótimas fotos.', 'p'), x('There are security ____ in the store.', 'cameras', 'Há câmeras de segurança na loja.', 'p')],
   'en:backpack:n:1': [x('My ____ has a lot of pockets.', 'backpack', 'Minha mochila tem muitos bolsos.', 'p'), x('The students carry heavy ____.', 'backpacks', 'Os alunos carregam mochilas pesadas.', 'p')],
   'en:shirt:n:1': [x('He wears a white ____ to work.', 'shirt', 'Ele usa uma camisa branca para trabalhar.', 'p'), x('I packed five ____ for the trip.', 'shirts', 'Coloquei cinco camisas na mala para a viagem.', 's')],
-  'en:shoe:n:1': [x('Take off your ____, please.', 'shoes', 'Tire os sapatos, por favor.', 'i'), x('I lost a ____ in the river!', 'shoe', 'Perdi um sapato no rio!', 's')],
+  'en:shoe:n:1': [x('Take off your ____, please. They are dirty.', 'shoes', 'Tire os sapatos, por favor. Eles estão sujos.', 'i'), x('I lost a ____ in the river!', 'shoe', 'Perdi um sapato no rio!', 's')],
   'en:jacket:n:1': [x('Your ____ is on the chair.', 'jacket', 'Sua jaqueta está na cadeira.', 'p'), x('This shop sells leather ____.', 'jackets', 'Esta loja vende jaquetas de couro.', 'p')],
   'en:towel:n:1': [x('Don\'t forget your ____!', 'towel', 'Não esqueça sua toalha!', 'i'), x('The hotel gives clean ____ every day.', 'towels', 'O hotel troca as toalhas todo dia.', 'p')],
   'en:reservation:n:1': [x('We made a ____ at the hotel for three nights.', 'reservation', 'Fizemos uma reserva no hotel para três noites.', 's'), x('The restaurant doesn\'t take ____.', 'reservations', 'O restaurante não aceita reservas.', 'p')],

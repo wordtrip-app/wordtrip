@@ -20,7 +20,7 @@ export const a1_08: ExtraExamples = {
   'en:forest:n:1': [x('We walked in the ____ for three hours.', 'forest', 'Caminhamos na floresta por três horas.', 's'), x('Many animals live in tropical ____.', 'forests', 'Muitos animais vivem nas florestas tropicais.', 'p')],
   'en:tree:n:1': [x('There is a big ____ in front of my house.', 'tree', 'Tem uma árvore grande na frente da minha casa.', 'p'), x('Some ____ here are fifty meters tall.', 'trees', 'Algumas árvores aqui têm cinquenta metros de altura.', 'p')],
   'en:river:n:1': [x('The ____ is very wide here.', 'river', 'O rio é muito largo aqui.', 'p'), x('Two ____ meet near Manaus.', 'rivers', 'Dois rios se encontram perto de Manaus.', 'p')],
-  'en:flower:n:1': [x('He gives his wife ____ every Friday.', 'flowers', 'Ele dá flores para a esposa toda sexta.', 'p'), x('The rose is my favorite ____.', 'flower', 'A rosa é a minha flor favorita.', 'p')],
+  'en:flower:n:1': [x('He gives his wife some ____ every Friday.', 'flowers', 'Ele dá umas flores para a esposa toda sexta.', 'p'), x('The rose is my favorite ____.', 'flower', 'A rosa é a minha flor favorita.', 'p')],
   'en:leaf:n:1': [x('The ____ turn yellow in autumn.', 'leaves', 'As folhas ficam amarelas no outono.', 'p'), x('A ____ is falling from the tree.', 'leaf', 'Uma folha está caindo da árvore.', 'c')],
   'en:wood:n:1': [x('This ____ comes from old trees.', 'wood', 'Esta madeira vem de árvores antigas.', 'p'), x('We need more ____ for the fire.', 'wood', 'Precisamos de mais lenha para a fogueira.', 'p')],
   'en:theater:n:1': [x('We go to the ____ once a month.', 'theater', 'Vamos ao teatro uma vez por mês.', 'p'), x('New York has many famous ____.', 'theaters', 'Nova York tem muitos teatros famosos.', 'p')],

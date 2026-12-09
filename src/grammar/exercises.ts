@@ -152,7 +152,8 @@ function formsFor(topic: GrammarTopic, verb: Verb, subject: Subject): { right: s
   const doFull = subject.third ? 'does not' : 'do not'
   switch (topic) {
     case 'present-simple':
-      return { right: [present], wrong: [subject.third ? verb.base : third, pasts[0], `${subject.be} ${ings[0]}`] }
+      // No past or -ing among the wrong options: "I worked every day" would also be right.
+      return { right: [present], wrong: [subject.third ? verb.base : third, `${subject.be} ${verb.base}`, `${subject.be} ${third}`] }
     case 'present-negative':
       return {
         right: [`${doAux} ${verb.base}`, `${doFull} ${verb.base}`],
@@ -163,10 +164,12 @@ function formsFor(topic: GrammarTopic, verb: Verb, subject: Subject): { right: s
     case 'present-continuous':
       return {
         right: ings.map((g) => `${subject.be} ${g}`),
-        wrong: [present, `${subject.be} ${verb.base}`, ings[0]],
+        // Not the plain present: "I work now" can also be right.
+        wrong: [`${subject.be === 'is' ? 'are' : 'is'} ${ings[0]}`, `${subject.be} ${verb.base}`, ings[0]],
       }
     case 'future-will':
-      return { right: [`will ${verb.base}`], wrong: [`will ${third}`, `will ${pasts[0]}`, present] }
+      // Not the plain present: "I leave tomorrow" is also right.
+      return { right: [`will ${verb.base}`], wrong: [`will ${third}`, `will ${pasts[0]}`, `will to ${verb.base}`] }
     case 'going-to':
       return {
         right: [`${subject.be} going to ${verb.base}`],
@@ -176,7 +179,8 @@ function formsFor(topic: GrammarTopic, verb: Verb, subject: Subject): { right: s
       const other = subject.have === 'have' ? 'has' : 'have'
       return {
         right: participles.map((p) => `${subject.have} ${p}`),
-        wrong: [`${other} ${participles[0]}`, `${subject.have} ${verb.base}`, pasts[0]],
+        // Not the plain past: "I worked before" is also right.
+        wrong: [`${other} ${participles[0]}`, `${subject.have} ${verb.base}`, `${subject.have} ${ings[0]}`],
       }
     }
   }
