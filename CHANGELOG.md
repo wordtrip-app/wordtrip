@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.60 | 09/12 | #PR | Conteúdo | Cidades 67 a 70: Quebec, Boston, Salem e Cape Cod (B2) |
+| 1.60 | 09/12 | #145 | Conteúdo | Cidades 67 a 70: Quebec, Boston, Salem e Cape Cod (B2) |
 | 1.58 | 09/12 | #143 | Correção | Trilha de IPA: explicações se sustentam sozinhas (o /ð/ não fala mais em "anterior") e citam o símbolo quando comparam com outro som |
 | — | 09/12 | #142 | Melhoria | Coluna Tipo no histórico (Novidade, Melhoria, Correção, Conteúdo), com todas as versões classificadas |
 | 1.57 | 09/12 | #141 | Melhoria | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |
