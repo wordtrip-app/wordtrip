@@ -72,7 +72,7 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
 | Grupo | Desafios, em ordem |
 |---|---|
 | ⏳ Tempos verbais | present simple, negativa no presente, present continuous, past simple, future will, going to, present perfect |
-| 📐 Regrinhas | a/an, singular e plural, in/on/at (tempo), in/on/at (lugar), much/many, the com países, for/since, make/do, say/tell |
+| 📐 Regrinhas | a/an, singular e plural, in/on/at (tempo), in/on/at (lugar), posse 1 (my/his/their, ’s e s’), much/many, comparativos (bigger than, more famous than, as … as), the com países, posse 2 (mine/yours, whose, a friend of mine), superlativos (the biggest, the most famous), for/since, make/do, say/tell |
 | 🔗 Conectivos | 1 and/but/or/because/so · 2 first/then/after that/finally/also · 3 however/although/even though/instead · 4 besides/by the way/anyway/actually/therefore · 5 nevertheless/furthermore/moreover/whereas |
 | 🪤 Armadilhas | pronúncias que constrangem (beach × bitch), falsos cognatos, frases que soam grosseiras (I want → Could I have…) |
 
@@ -82,7 +82,7 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
 - Cada desafio: treino de 10 frases; **mini chefão** (10 perguntas, 70%) aparece depois de **10
   respostas treinadas** naquele assunto (contadas no `practiceLog`). Vencer abre o próximo desafio
   do grupo e libera o assunto no **🎯 Treino livre** (`/gramatica/livre`), que só tem assuntos
-  vencidos.
+  vencidos. Desafio já vencido fica aberto mesmo que um desafio novo entre antes dele na cadeia.
 - Marcos recomendados em `GRAMMAR_TOPIC_OPENS` (`game/features.ts`), na ordem em que o assunto
   aparece nas frases da viagem. Ao entrar, só o próximo desafio a vencer vem aberto.
 - `/gramatica?tema=<id>` abre direto um assunto (link dos padrões de erro das provas).

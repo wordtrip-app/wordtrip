@@ -33,6 +33,15 @@ describe('grammar trail', () => {
     expect([...freeTopics(won)]).toEqual(['present-simple'])
   })
 
+  it('keeps a beaten challenge open when a new one is added before it', () => {
+    const rules = GROUPS.find((g) => g.id === 'rules')!
+    const at = rules.challenges.findIndex((c) => c.topic === 'much-many')
+    const won: SchoolLesson[] = [{ id: grammarLessonId('much-many'), best: 8, total: 10, passedAt: new Date() }]
+    expect(rules.challenges[at - 1].topic).toBe('possessive')
+    expect(grammarChallengeOpen(rules, at, [])).toBe(false)
+    expect(grammarChallengeOpen(rules, at, won)).toBe(true)
+  })
+
   it('counts the answers trained per topic', () => {
     const at = new Date()
     const log: PracticeAnswer[] = [

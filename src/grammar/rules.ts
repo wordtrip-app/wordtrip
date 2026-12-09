@@ -3,6 +3,7 @@
 // Hand-written sentences with translations, answered by choosing.
 
 export type RuleTopic = 'prep-time' | 'prep-place' | 'a-an' | 'plural' | 'the-places' | 'much-many' | 'for-since' | 'make-do' | 'say-tell'
+  | 'possessive' | 'possessive-2' | 'comparative' | 'superlative'
   | 'pronunciation' | 'false-friends' | 'polite'
   | 'link-basic' | 'link-sequence' | 'link-contrast' | 'link-talk' | 'link-formal'
 
@@ -54,6 +55,22 @@ export const RULE_TOPICS: RuleInfo[] = [
   {
     id: 'say-tell', label: 'say / tell', icon: '💬', options: ['say', 'tell'],
     rule: 'tell pede a pessoa logo depois (tell me, tell her the truth); say não (say hello, say something to her).',
+  },
+  {
+    id: 'possessive', label: 'Posse 1: my, his, their e o ’s', icon: '👜', options: [],
+    rule: 'Em inglês, o dono vem ANTES da coisa. Com pronome: my, your, his, her, its, our, their + coisa (her parents = os pais dela). Com nome: dono + ’s + coisa (my son’s dog = o cachorro do meu filho). Dono no plural com -s leva só o apóstrofo (the boys’ dog); plural irregular leva ’s (the children’s room).',
+  },
+  {
+    id: 'possessive-2', label: 'Posse 2: mine, whose e a friend of mine', icon: '🫵', options: [],
+    rule: 'Sem a coisa depois, use mine, yours, his, hers, ours, theirs (This bag is mine = esta mala é minha). whose pergunta de quem é (Whose phone is this?). a friend of mine = um amigo meu. Possessivos nunca têm apóstrofo: yours, hers, its, ours, theirs.',
+  },
+  {
+    id: 'comparative', label: 'Comparativos: bigger than, more famous than', icon: '🆚', options: [],
+    rule: 'Adjetivo curto + -er + than (cheaper than; big → bigger, easy → easier). Adjetivo longo: more + adjetivo + than (more expensive than). Irregulares: good → better, bad → worse, far → farther. Para igualdade: as … as (as tall as).',
+  },
+  {
+    id: 'superlative', label: 'Superlativos: the biggest, the most famous', icon: '👑', options: [],
+    rule: 'O mais de todos: the + adjetivo curto + -est (the biggest, the cheapest) ou the most + adjetivo longo (the most famous). Irregulares: good → the best, bad → the worst, far → the farthest. Muito usado com in (the biggest city in Brazil) e com ever (the best trip I have ever had).',
   },
   {
     id: 'pronunciation', label: 'Pronúncias que constrangem', icon: '😳', options: [],
@@ -122,6 +139,10 @@ const number = (text: string, right: string, wrong: string, pt: string, note?: s
   ({ text, answer: right, pt, options: [right, wrong], note })
 
 const link = (text: string, answer: string, wrong: [string, string], pt: string, note?: string): RuleSentence =>
+  ({ text, answer, pt, options: [answer, ...wrong], note })
+
+/** A sentence with its own choices: the right one and others that don't fit the grammar. */
+const choose = (text: string, answer: string, wrong: string[], pt: string, note?: string): RuleSentence =>
   ({ text, answer, pt, options: [answer, ...wrong], note })
 
 export const RULE_SENTENCES: Record<RuleTopic, RuleSentence[]> = {
@@ -384,6 +405,66 @@ export const RULE_SENTENCES: Record<RuleTopic, RuleSentence[]> = {
     number('The ____ were very kind to us.', 'women', 'womans', 'As mulheres foram muito gentis com a gente.', 'woman → women é irregular.'),
     number('I saw some ____ in the river.', 'fish', 'fishes', 'Eu vi alguns peixes no rio.', 'fish quase sempre fica igual no plural.'),
     number('He goes to the gym three ____ a week.', 'days', 'daies', 'Ele vai à academia três dias por semana.', 'Vogal + y: só + s.'),
+  ],
+  possessive: [
+    choose('Paulo and I love ____ new motorhome.', 'our', ['us', 'we'], 'O Paulo e eu adoramos o nosso motorhome novo.'),
+    choose('Ana is visiting ____ in Recife.', 'her parents', ['parents of her', 'she parents'], 'A Ana está visitando os pais dela em Recife.', '“Os pais dela” = her parents: o dono vem antes. “parents of her” não existe.'),
+    choose('This is ____.', 'my son’s dog', ['my son dog', 'my dog’s son'], 'Este é o cachorro do meu filho.', 'Dono + ’s + coisa: my son’s dog.'),
+    choose('The two ____ bedroom is upstairs.', 'boys’', ['boy’s', 'boys’s'], 'O quarto dos dois meninos fica lá em cima.', 'Dono no plural com -s: só o apóstrofo (boys’).'),
+    choose('My ____ names are Leo and Bia.', 'children’s', ['childrens’', 'children'], 'Os nomes dos meus filhos são Leo e Bia.', 'Plural irregular (children, people, men) leva ’s normal.'),
+    choose('The dog is wagging ____ tail.', 'its', ['it’s', 'it'], 'O cachorro está abanando o rabo.', 'its = dele/dela (de coisa ou bicho). it’s = it is.'),
+    choose('Lucas forgot ____ passport at the hotel.', 'his', ['he', 'him'], 'O Lucas esqueceu o passaporte dele no hotel.'),
+    choose('Excuse me, is this ____ bag?', 'your', ['you’re', 'you'], 'Com licença, esta mala é sua?', 'you’re = you are.'),
+    choose('____ car is the red one.', 'My sister’s', ['My sister', 'My sister of'], 'O carro da minha irmã é o vermelho.'),
+    choose('The kids can’t find ____ shoes.', 'their', ['they’re', 'there'], 'As crianças não acham os sapatos delas.', 'their = deles/delas; they’re = they are; there = lá.'),
+    choose('We stayed at ____ house in Ouro Preto.', 'Carla’s', ['Carla', 'Carlas’'], 'Ficamos na casa da Carla em Ouro Preto.'),
+    choose('I love ____ cooking.', 'my grandmother’s', ['my grandmother', 'grandmother’s my'], 'Eu adoro a comida da minha avó.'),
+    choose('Where is ____ book?', 'the teacher’s', ['the teacher', 'of the teacher'], 'Onde está o livro da professora?'),
+    choose('My ____ wedding was in Salvador.', 'parents’', ['parents’s', 'parents'], 'O casamento dos meus pais foi em Salvador.', 'parents termina em -s: só o apóstrofo.'),
+  ],
+  'possessive-2': [
+    choose('This bag isn’t ____. Yours is blue.', 'mine', ['my', 'me'], 'Esta mala não é minha. A sua é azul.', 'Sem a coisa depois: mine, yours, his, hers, ours, theirs.'),
+    choose('“____ phone is this?” “It’s Pedro’s.”', 'Whose', ['Who', 'Who’s'], '“De quem é este celular?” “É do Pedro.”', 'whose = de quem; who’s = who is.'),
+    choose('Carlos is a friend of ____.', 'mine', ['me', 'my'], 'O Carlos é um amigo meu.', 'a friend of mine = um amigo meu.'),
+    choose('That isn’t our car. ____ is the white one.', 'Ours', ['Our', 'Us'], 'Aquele não é o nosso carro. O nosso é o branco.'),
+    choose('The blue towels are ____. The green ones are ours.', 'theirs', ['their', 'them'], 'As toalhas azuis são deles. As verdes são nossas.'),
+    choose('Is this pen ____ or mine?', 'yours', ['your', 'you'], 'Esta caneta é sua ou minha?'),
+    choose('“Is that Julia’s jacket?” “Yes, it’s ____.”', 'hers', ['her', 'she'], '“Aquela é a jaqueta da Júlia?” “Sim, é dela.”'),
+    choose('A cousin of ____ lives in Boston.', 'his', ['him', 'he'], 'Um primo dele mora em Boston.', 'a cousin of his = um primo dele.'),
+    choose('____ turn is it to drive?', 'Whose', ['Who’s', 'Who'], 'De quem é a vez de dirigir?'),
+    choose('Your room has a view. ____ doesn’t.', 'Mine', ['My', 'Me'], 'O seu quarto tem vista. O meu não tem.'),
+    choose('Tonight we’re having dinner with ____.', 'my friend’s parents', ['my friend parents', 'the parents of my friend’s'], 'Hoje à noite vamos jantar com os pais do meu amigo.'),
+    choose('Whose keys are these? Are they ____?', 'yours', ['your’s', 'your'], 'De quem são estas chaves? São suas?', 'Possessivo não tem apóstrofo: yours, hers, ours, theirs.'),
+    choose('We stayed in the center ____.', 'of the city', ['the city', 'of city'], 'Ficamos no centro da cidade.', 'Para partes de lugares e coisas, of: the center of the city, the end of the movie.'),
+  ],
+  comparative: [
+    choose('São Paulo is ____ than Curitiba.', 'bigger', ['more big', 'biggest'], 'São Paulo é maior que Curitiba.', 'Curto com vogal + consoante dobra a consoante: big → bigger.'),
+    choose('The plane is ____ than the bus.', 'more expensive', ['expensiver', 'most expensive'], 'O avião é mais caro que o ônibus.', 'Adjetivo longo: more + adjetivo + than.'),
+    choose('This hotel is ____ than the other one.', 'better', ['gooder', 'more good'], 'Este hotel é melhor que o outro.', 'good → better é irregular.'),
+    choose('The weather today is ____ than yesterday.', 'worse', ['badder', 'more bad'], 'O tempo hoje está pior que ontem.', 'bad → worse é irregular.'),
+    choose('Spanish is ____ than Japanese for Brazilians.', 'easier', ['more easy', 'easyer'], 'Espanhol é mais fácil que japonês para brasileiros.', 'Consoante + y vira -ier: easy → easier.'),
+    choose('My brother is as tall ____ my father.', 'as', ['than', 'that'], 'Meu irmão é tão alto quanto meu pai.', 'Igualdade: as … as.'),
+    choose('Manaus is ____ than Curitiba.', 'hotter', ['more hot', 'hoter'], 'Manaus é mais quente que Curitiba.'),
+    choose('The museum is more interesting ____ the mall.', 'than', ['that', 'as'], 'O museu é mais interessante que o shopping.', 'Comparação usa than (e não that).'),
+    choose('This road is ____ than the highway.', 'more dangerous', ['dangerouser', 'dangerous'], 'Esta estrada é mais perigosa que a rodovia.'),
+    choose('Foz do Iguaçu is ____ from São Paulo than Curitiba.', 'farther', ['farer', 'more far'], 'Foz do Iguaçu fica mais longe de São Paulo que Curitiba.', 'far → farther (further também vale).'),
+    choose('My new phone is ____ than my old one.', 'faster', ['more fast', 'fastest'], 'Meu celular novo é mais rápido que o antigo.'),
+    choose('The beach is not as crowded ____ yesterday.', 'as', ['than', 'like'], 'A praia não está tão cheia quanto ontem.'),
+    choose('The bus is ____ than the taxi.', 'cheaper', ['more cheap', 'cheapper'], 'O ônibus é mais barato que o táxi.'),
+  ],
+  superlative: [
+    choose('São Paulo is ____ city in Brazil.', 'the biggest', ['the most big', 'bigger'], 'São Paulo é a maior cidade do Brasil.', 'the + curto + -est; big dobra o g.'),
+    choose('Christ the Redeemer is ____ monument in Rio.', 'the most famous', ['the famousest', 'more famous'], 'O Cristo Redentor é o monumento mais famoso do Rio.', 'Adjetivo longo: the most + adjetivo.'),
+    choose('This is ____ pizza I have ever eaten!', 'the best', ['the goodest', 'better'], 'Esta é a melhor pizza que eu já comi!', 'good → the best é irregular.'),
+    choose('It was ____ day of the trip: it rained all day.', 'the worst', ['the baddest', 'worse'], 'Foi o pior dia da viagem: choveu o dia todo.', 'bad → the worst é irregular.'),
+    choose('The Amazon is ____ rainforest in the world.', 'the largest', ['the most large', 'larger'], 'A Amazônia é a maior floresta tropical do mundo.'),
+    choose('July is ____ month in Bariloche.', 'the coldest', ['the most cold', 'colder'], 'Julho é o mês mais frio em Bariloche.'),
+    choose('That was ____ movie I have ever seen.', 'the most boring', ['the boringest', 'more boring'], 'Aquele foi o filme mais chato que eu já vi.'),
+    choose('Bia is ____ person in our family.', 'the youngest', ['the most young', 'younger'], 'A Bia é a pessoa mais nova da nossa família.'),
+    choose('Uyuni is the ____ place I have ever visited.', 'most beautiful', ['beautifulest', 'more beautiful'], 'Uyuni é o lugar mais bonito que eu já visitei.'),
+    choose('This is the ____ hotel in town. It costs only $20 a night.', 'cheapest', ['most cheap', 'cheaper'], 'Este é o hotel mais barato da cidade. Custa só 20 dólares a noite.'),
+    choose('Which is ____ beach in Florianópolis?', 'the most popular', ['the popularest', 'popularer'], 'Qual é a praia mais popular de Florianópolis?'),
+    choose('Ushuaia is ____ city of our trip.', 'the farthest', ['the farest', 'the most far'], 'Ushuaia é a cidade mais distante da nossa viagem.', 'far → the farthest (the furthest também vale).'),
   ],
   'link-formal': [
     link('The trip was difficult. ____, we enjoyed every moment.', 'Nevertheless', ['Furthermore', 'Whereas'], 'A viagem foi difícil. Contudo, aproveitamos cada momento.'),
