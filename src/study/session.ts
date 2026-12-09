@@ -5,7 +5,7 @@ import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
 import { explorerSenses } from '../explorer/explorer.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
-import { newStudyCard, retrievability } from './scheduler.ts'
+import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
 import { formSlot, inSlot } from './examples.ts'
 import { cardKmKind } from '../game/km.ts'
 import { lastRepairs } from '../workshop/workshop.ts'
@@ -41,6 +41,21 @@ export function localDate(d: Date): string {
   return `${y}-${m}-${day}`
 }
 
+/** The last moment of the learner's local day: a review is due on a day, not at an hour. */
+export function endOfDay(d: Date): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999)
+}
+
+/**
+ * Whether an answer uses one of the day's review slots: the card was already studied, was due
+ * today and had not been answered yet today. Free training of cards that were not due (Revisitar,
+ * Revisões) and the repeats of a mistake in the same session don't use the daily goal.
+ */
+export function usesReviewSlot(before: StudyCard | undefined, at: Date): boolean {
+  if (!before || before.fsrs.state === State.New) return false
+  return before.fsrs.due <= endOfDay(at) && !answeredToday(before.fsrs, at)
+}
+
 export interface QueueItem {
   card: StudyCard
   sense: Sense
@@ -62,9 +77,12 @@ export interface DayPlan {
   estimatedMinutes: number
 }
 
-/** Reviews whose due date has passed, most at risk of being forgotten first. */
+/**
+ * Reviews due today (until the end of the local day, so the whole day's reviews are there from the
+ * morning, overdue ones included), most at risk of being forgotten first.
+ */
 export async function dueReviews(now: Date): Promise<StudyCard[]> {
-  const due = await db.cards.where('fsrs.due').belowOrEqual(now).toArray()
+  const due = await db.cards.where('fsrs.due').belowOrEqual(endOfDay(now)).toArray()
   return due
     .filter((c) => c.fsrs.state !== State.New)
     .sort((a, b) => retrievability(a.fsrs, now) - retrievability(b.fsrs, now))
@@ -130,7 +148,8 @@ export async function dayPlan(now: Date): Promise<DayPlan> {
   const today = await db.days.get(localDate(now))
   // New pack words have their own quota (packDailyLimit): they don't use the route's.
   const newToday = (today?.newCards ?? 0) - (today?.packNewCards ?? 0)
-  const reviewsDone = Math.max(0, (today?.cardsReviewed ?? 0) - (today?.newCards ?? 0))
+  // Days saved before 1.61 don't know which answers used a review slot: every review counted then.
+  const reviewsDone = today?.dueReviewsDone ?? Math.max(0, (today?.cardsReviewed ?? 0) - (today?.newCards ?? 0))
   const { reviewsPlanned, newRoom } = planToday(settings.cardsPerDay, reviews.length, reviewsDone, newToday, recovery)
   const unseen = (await unseenSenses()).length
   const newRemaining = Math.min(newRoom, unseen)
@@ -346,6 +365,7 @@ export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'
   const xp = await kmNow(cardKmKind(card.source, isNew))
   const date = localDate(review.at)
   await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
+    const usedSlot = !isNew && usesReviewSlot(await db.cards.get(card.id), review.at)
     await db.cards.put(card)
     await db.reviews.add(review)
     const day = (await db.days.get(date)) ?? { date, activeSeconds: 0, cardsReviewed: 0, newCards: 0, xp: 0 }
@@ -354,6 +374,7 @@ export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'
       cardsReviewed: day.cardsReviewed + 1,
       newCards: day.newCards + (isNew ? 1 : 0),
       packNewCards: (day.packNewCards ?? 0) + (isNew && card.source === 'pack' ? 1 : 0),
+      dueReviewsDone: (day.dueReviewsDone ?? Math.max(0, day.cardsReviewed - day.newCards)) + (usedSlot ? 1 : 0),
       xp: day.xp + xp,
     })
   })

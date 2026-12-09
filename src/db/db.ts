@@ -185,6 +185,8 @@ export interface StudyDay {
   newCards: number
   /** New shop-pack words of the day (their own quota, apart from the route's; see packDailyLimit). */
   packNewCards?: number
+  /** Answers that used one of the day's review slots (a due card, its first answer of the day; see usesReviewSlot). */
+  dueReviewsDone?: number
   xp: number
   /** Answers in practice outside the review schedule (Autoescola, IPA, grammar, numbers, Oficina). */
   practiceAnswers?: number

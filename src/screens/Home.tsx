@@ -124,7 +124,7 @@ export default function Home() {
 
 
       {!trip?.needsLicense && <div className="card">
-        <h2>Plano de hoje <InfoIcon>As <strong>revisões</strong> são palavras que já viu e que o app calculou que está na hora de relembrar, antes de esquecer. As <strong>novas</strong> são as próximas palavras da cidade atual. A meta de cards por dia (Ajustes) se divide em 70% de revisões e 30% de novas; as revisões que não couberem ficam para amanhã, as de maior risco primeiro.</InfoIcon></h2>
+        <h2>Plano de hoje <InfoIcon><strong>Revisões</strong> são as palavras que vencem hoje, e todas já aparecem de manhã. <strong>Novas</strong> são as próximas da cidade atual. A meta do dia se divide entre as duas, e o que não couber fica para amanhã. Mais detalhes no <Link to="/manual?topico=cards-sessao">manual</Link>.</InfoIcon></h2>
         {plan ? (
           <>
             <p>

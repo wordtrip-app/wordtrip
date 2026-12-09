@@ -18,11 +18,19 @@ export function lightSummary(lights: (Light | undefined)[]): string {
 
 const pct = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
 
-/** "🟢 45% · 🟡 30% · 🔴 25%" for a stacked bar, plus the cards never answered when there are any. */
+/** "🔴 25% · 🟡 30% · 🟢 45%" for a stacked bar, plus the cards never answered when there are any. */
 export function barLegend(counts: Record<Light, number>, total: number): string {
-  const order: Light[] = ['learned', 'learning', 'discovering']
+  const order: Light[] = ['discovering', 'learning', 'learned']
   const parts = order.map((l) => `${LIGHTS[l].icon} ${pct(counts[l], total)}%`)
   const blank = total - order.reduce((sum, l) => sum + counts[l], 0)
   if (blank > 0) parts.push(`sem cor ${pct(blank, total)}%`)
   return parts.join(' · ')
+}
+
+/** Yellow words that come back in this many days or more are firm; sooner, fragile. */
+export const FIRM_DAYS = 8
+
+/** "Amarelas: 35% frágeis · 53% firmes", the second line of the Dashboard bar (shares of all words). */
+export function yellowLegend(fragile: number, firm: number, total: number): string {
+  return `Amarelas: ${pct(fragile, total)}% frágeis · ${pct(firm, total)}% firmes`
 }

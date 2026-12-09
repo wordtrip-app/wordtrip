@@ -1,6 +1,7 @@
 import type { Sense, Topic } from '../content/types.ts'
 import { type ReviewEntry, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
-import { addLight, type Light } from '../study/scheduler.ts'
+import { addLight, lightOf, type Light } from '../study/scheduler.ts'
+import { FIRM_DAYS } from '../study/lights.ts'
 import { localDate } from '../study/session.ts'
 import { wordMiss } from '../workshop/workshop.ts'
 
@@ -12,6 +13,11 @@ export function lightCounts(cards: StudyCard[]): Record<Light, number> {
   const counts: Record<Light, number> = { discovering: 0, learning: 0, learned: 0 }
   for (const c of cards) addLight(counts, c.fsrs)
   return counts
+}
+
+/** Yellow words that come back in FIRM_DAYS days or more ("firmes"); the other yellow ones are fragile. */
+export function firmCount(cards: StudyCard[]): number {
+  return cards.filter((c) => lightOf(c.fsrs) === 'learning' && c.fsrs.scheduled_days >= FIRM_DAYS).length
 }
 
 /**
@@ -37,6 +43,8 @@ export interface DayBar {
   /** Short label, e.g. "sáb". */
   label: string
   value: number
+  /** Part of `value` drawn in a lighter tone: reviews moving from today to tomorrow. */
+  carried?: number
 }
 
 const WEEKDAY = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']
@@ -51,9 +59,13 @@ export function minutesPerDay(days: StudyDay[], now: Date, count = 7): DayBar[] 
   })
 }
 
-/** Reviews due on each of the next `count` days (today includes the overdue ones). */
-export function forecast(cards: StudyCard[], now: Date, count = 7): DayBar[] {
-  const bars = Array.from({ length: count }, (_, i) => {
+/**
+ * Reviews due on each of the next `count` days (today includes the overdue ones). With the reviews
+ * today's plan brings (`plannedToday`), the ones that don't fit move on: they are the light part
+ * of today's bar and are added, also light, to tomorrow's.
+ */
+export function forecast(cards: StudyCard[], now: Date, plannedToday?: number, count = 7): DayBar[] {
+  const bars: DayBar[] = Array.from({ length: count }, (_, i) => {
     const day = new Date(+now + i * DAY)
     return { date: localDate(day), label: i === 0 ? 'hoje' : WEEKDAY[day.getDay()], value: 0 }
   })
@@ -61,6 +73,11 @@ export function forecast(cards: StudyCard[], now: Date, count = 7): DayBar[] {
   for (const c of cards) {
     const due = c.fsrs.due <= now ? 0 : index.get(localDate(c.fsrs.due))
     if (due !== undefined) bars[due].value++
+  }
+  const left = plannedToday === undefined ? 0 : Math.max(0, bars[0].value - plannedToday)
+  if (left > 0) {
+    bars[0].carried = left
+    if (bars[1]) bars[1] = { ...bars[1], value: bars[1].value + left, carried: left }
   }
   return bars
 }

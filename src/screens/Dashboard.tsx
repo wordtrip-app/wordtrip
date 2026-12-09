@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { studyTime } from '../game/duration.ts'
 import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -19,7 +19,8 @@ import { levelOf, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
 import { coveredDates, sparesLeft, sparesUsed } from '../game/shop.ts'
-import { accuracy, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
+import { dayPlan } from '../study/session.ts'
+import { accuracy, firmCount, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -33,16 +34,18 @@ const duration = (seconds: number) => studyTime(seconds / 60)
 
 export default function Dashboard() {
   const data = useLiveQuery(async () => {
+    const now = new Date()
+    const plan = await dayPlan(now)
     const [cards, reviews, days, ipaCards, bosses, profile, purchases, lessons] = await Promise.all([
       db.cards.toArray(), db.reviews.toArray(), db.days.toArray(), db.ipaCards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.purchases.toArray(), db.schoolLessons.toArray(),
     ])
     const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const route = routeCities(profile?.homeCity)
     const city = route.find((c) => !beaten.has(c.phaseId)) ?? route[route.length - 1]
-    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), mistakes: bosses.flatMap((b) => b.mistakes ?? []), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), now: new Date() }
+    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), mistakes: bosses.flatMap((b) => b.mistakes ?? []), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
   })
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, usedSpares, spares, now } = data
+  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, usedSpares, spares, plannedToday, now } = data
   const inARow = streak(days, now, covered)
   const senses = new Map(allSenses().map((s) => [s.id, s]))
   const counts = lightCounts(cards)
@@ -69,7 +72,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-          <Fold title="🚦 Suas palavras" open>
+          <Fold title="🚦 Suas palavras" open info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. O amarelo tem dois tons: <strong>frágil</strong> (claro, volta em até 7 dias) e <strong>firme</strong> (escuro, volta em 8 a 20 dias). Toque na barra para ver os percentuais.</>}>
             <div className="stat-tiles">
               {ORDER.map((light) => (
                 <div key={light} className={`stat-tile state-${light}`}>
@@ -78,11 +81,11 @@ export default function Dashboard() {
                 </div>
               ))}
             </div>
-            <StackedBar counts={counts} total={cards.length} />
+            <StackedBar counts={counts} total={cards.length} firm={firmCount(cards)} />
             <p className="muted">{cards.length} palavras estudadas até agora.</p>
           </Fold>
 
-          <Fold title="🔥 Constância">
+          <Fold title="🔥 Constância" info="Quantos dias seguidos você estudou, quantos dias de estudo já somou e o tempo total. Um estepe cobre um dia parado sem quebrar a sequência. Embaixo, os km rodados e o seu nível.">
             <div className="stat-tiles">
               <div className="stat-tile"><span className="stat-number">{inARow}</span><span>dias seguidos</span></div>
               <div className="stat-tile"><span className="stat-number">{studiedDays}</span><span>dias de estudo</span></div>
@@ -95,17 +98,15 @@ export default function Dashboard() {
             />
           </Fold>
 
-          <Fold title="⏱️ Tempo de estudo">
-            <p className="muted">Minutos estudados nos últimos 7 dias.</p>
+          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias.">
             <Bars bars={minutesPerDay(days, now)} unit="min" />
           </Fold>
 
-          <Fold title="📅 Revisões dos próximos dias">
-            <p className="muted">Quantas palavras voltam em cada dia. Hoje inclui as atrasadas.</p>
-            <Bars bars={forecast(cards, now)} unit="revisões" />
+          <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque no gráfico para ver os números.</>}>
+            <Bars bars={forecast(cards, now, plannedToday)} unit="revisões" legend={forecastLegend} />
           </Fold>
 
-          <Fold title="🎯 Acertos">
+          <Fold title="🎯 Acertos" info="Respostas dos últimos 30 dias: quantas você acertou e em quantas abriu a tradução. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo.">
             {acc.answers === 0 ? (
               <p className="muted">Nenhuma resposta nos últimos 30 dias.</p>
             ) : (
@@ -115,12 +116,11 @@ export default function Dashboard() {
                   <div className="stat-tile"><span className="stat-number">{acc.answers}</span><span>respostas</span></div>
                   <div className="stat-tile"><span className="stat-number">{pct(acc.withTranslation, acc.answers)}%</span><span>com tradução</span></div>
                 </div>
-                <p className="muted">Nos últimos 30 dias. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo.</p>
               </>
             )}
           </Fold>
 
-          <Fold title="🔍 Padrões de erro nas provas">
+          <Fold title="🔍 Padrões de erro nas provas" info="Os erros de todas as provas (chefões e mini chefões de pacote) agrupados por tipo, como o -s da 3ª pessoa ou os verbos irregulares, com o atalho para treinar cada um.">
             {data.mistakes.length === 0 ? (
               <p className="muted">Depois da próxima prova (chefão ou mini chefão de pacote), aparece aqui que tipo de erro você mais comete, como o -s da 3ª pessoa ou os verbos irregulares, com o atalho para treinar.</p>
             ) : (
@@ -131,7 +131,7 @@ export default function Dashboard() {
             )}
           </Fold>
 
-          <Fold title="🧗 Palavras mais difíceis">
+          <Fold title="🧗 Palavras mais difíceis" info="As palavras com mais erros, separadas por tema. Erros de forma (como -s ou -ed) ficam de fora. Toque numa palavra para abrir no dicionário.">
             {hard.length === 0 ? (
               <p className="muted">Nenhuma palavra difícil por enquanto. Quando você errar ou esquecer alguma, ela aparece aqui.</p>
             ) : (
@@ -162,7 +162,7 @@ export default function Dashboard() {
             )}
           </Fold>
 
-          <Fold title="🏷️ Por tema">
+          <Fold title="🏷️ Por tema" info="Suas palavras separadas por tema, com o percentual de acertos de cada um. Toque na barra para ver o percentual de cada cor.">
             <ul className="topic-stats">
               {topics.map((t) => (
                 <li key={t.topic}>
@@ -176,7 +176,7 @@ export default function Dashboard() {
             </ul>
           </Fold>
 
-          <Fold title="🏕️ Trilha de IPA">
+          <Fold title="🏕️ Trilha de IPA" info="Os sons da Trilha de IPA no mesmo semáforo das palavras. Som que você ainda não treinou fica sem cor.">
             <div className="stat-tiles">
               {ORDER.map((light) => (
                 <div key={light} className={`stat-tile state-${light}`}>
@@ -247,8 +247,7 @@ const scorePct = (right: number, total: number) => (total > 0 ? Math.floor((righ
 
 function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: ReturnType<typeof trailBossRecords>; route: City[] }) {
   return (
-    <Fold title="📝 Provas">
-      <p className="muted">Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · ✔ aprovado · ✘ não passou · 🚪 saiu no meio.</p>
+    <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · ✔ aprovado · ✘ não passou · 🚪 saiu no meio.">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
       <TestGroup title="⚔️ Chefões das cidades" tests={tests.filter((t) => t.id.startsWith('en:'))} route={route} open />
       <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !t.id.startsWith('en:'))} route={route} />
@@ -289,18 +288,45 @@ function TestGroup({ title, tests, route, open = false }: { title: string; tests
   )
 }
 
-function Bars({ bars, unit }: { bars: DayBar[]; unit: string }) {
-  const max = Math.max(1, ...bars.map((b) => b.value))
+/** "35 no plano de hoje · 13 ficam para amanhã", shown when the forecast is tapped. */
+function forecastLegend(bars: DayBar[]): ReactNode {
+  const [today, tomorrow] = bars
+  const carried = today.carried ?? 0
+  if (!carried) return <>Todas as {today.value} revisões de hoje estão no Plano de hoje.</>
   return (
-    <div className="bars" role="img" aria-label={bars.map((b) => `${b.label}: ${b.value} ${unit}`).join(', ')}>
-      {bars.map((b) => (
-        <div key={b.date} className="bar-col">
-          <span className="bar-value">{b.value}</span>
-          <div className="bar-track"><div className="bar-fill" style={{ height: `${(b.value / max) * 100}%` }} /></div>
-          <span className="bar-label">{b.label}</span>
+    <>
+      <span className="bar-swatch" /> {today.value - carried} no plano de hoje · <span className="bar-swatch carried" /> {carried} {carried === 1 ? 'fica' : 'ficam'} para amanhã
+      {tomorrow && <> (amanhã: {tomorrow.value - carried} previstas + {carried})</>}
+    </>
+  )
+}
+
+/**
+ * Columns, one per day. A column's `carried` part is drawn in a lighter tone on top. With a
+ * `legend`, tapping the chart shows it below (and tapping again hides it), like the stacked bars.
+ */
+function Bars({ bars, unit, legend }: { bars: DayBar[]; unit: string; legend?: (bars: DayBar[]) => ReactNode }) {
+  const [pinned, setPinned] = useState(false)
+  const max = Math.max(1, ...bars.map((b) => b.value))
+  const label = bars.map((b) => `${b.label}: ${b.value} ${unit}${b.carried ? ` (${b.carried} de hoje para amanhã)` : ''}`).join(', ')
+  const columns = bars.map((b) => (
+    <div key={b.date} className="bar-col">
+      <span className="bar-value">{b.value}</span>
+      <div className="bar-track">
+        <div className="bar-stack" style={{ height: `${(b.value / max) * 100}%` }}>
+          {!!b.carried && <div className="bar-fill carried" style={{ flex: b.carried }} />}
+          {b.value - (b.carried ?? 0) > 0 && <div className="bar-fill" style={{ flex: b.value - (b.carried ?? 0) }} />}
         </div>
-      ))}
+      </div>
+      <span className="bar-label">{b.label}</span>
     </div>
+  ))
+  if (!legend) return <div className="bars" role="img" aria-label={label}>{columns}</div>
+  return (
+    <>
+      <button type="button" className="bars bars-button" aria-label={label} aria-expanded={pinned} onClick={() => setPinned((p) => !p)}>{columns}</button>
+      {pinned && <p className="bar-legend muted">{legend(bars)}</p>}
+    </>
   )
 }
 

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { db, DEFAULT_SETTINGS } from '../db/db.ts'
 import { applyReview, newStudyCard } from './scheduler.ts'
-import { buildQueue, dailySplit, dayPlan, distractors, interleave, localDate, nextRecovery, packDailyLimit, packNewRoom, planToday } from './session.ts'
+import { buildQueue, dailySplit, dayPlan, distractors, endOfDay, saveAnswer, usesReviewSlot, interleave, localDate, nextRecovery, packDailyLimit, packNewRoom, planToday } from './session.ts'
 
 const now = new Date('2026-11-27T10:00:00')
 
@@ -54,6 +54,39 @@ describe('day plan', () => {
     expect(plan.reviewsDue).toBe(50)
     expect(plan.recovery).toBe(true)
     expect(plan.newRemaining).toBe(0)
+  })
+})
+
+describe('reviews due on a day', () => {
+  const studied = (id: string, due: Date, lastReview = new Date('2026-11-20T10:00:00')) => {
+    const card = applyReview(newStudyCard(id, 'route', lastReview), Rating.Good, 8, true, lastReview)
+    return { ...card, fsrs: { ...card.fsrs, due, last_review: lastReview } }
+  }
+
+  it('brings tonight\'s reviews into the morning plan', async () => {
+    const [a, b] = phases[0].senses
+    await db.cards.bulkPut([studied(a.id, new Date('2026-11-27T21:00:00')), studied(b.id, new Date('2026-11-28T08:00:00'))])
+    expect((await dayPlan(now)).reviewsDue).toBe(1)
+    expect(endOfDay(now).getDate()).toBe(27)
+  })
+
+  it('uses a review slot only for the first answer of a card due today', () => {
+    const id = phases[0].senses[0].id
+    expect(usesReviewSlot(studied(id, new Date('2026-11-27T21:00:00')), now)).toBe(true)
+    expect(usesReviewSlot(studied(id, new Date('2026-12-05T10:00:00')), now)).toBe(false)
+    expect(usesReviewSlot(studied(id, new Date('2026-11-27T10:10:00'), new Date('2026-11-27T09:00:00')), now)).toBe(false)
+    expect(usesReviewSlot(undefined, now)).toBe(false)
+  })
+
+  it('keeps the daily goal for due reviews when training cards that were not due', async () => {
+    const [a, b] = phases[0].senses
+    await db.cards.bulkPut([studied(a.id, new Date('2026-11-27T21:00:00')), studied(b.id, new Date('2026-12-05T10:00:00'))])
+    const notDue = (await db.cards.get(`${b.id}#meaning`))!
+    const review = { cardId: notDue.id, senseId: b.id, at: now, mode: 'choice' as const, selfScore: 8, finalScore: 8, correct: true, typo: false, usedTranslation: false, usedHint: false, knownShortcut: false, durationMs: 1000 }
+    await saveAnswer(applyReview(notDue, Rating.Good, 8, true, now), review, false)
+    const day = await db.days.get(localDate(now))
+    expect(day).toMatchObject({ cardsReviewed: 1, dueReviewsDone: 0 })
+    expect((await dayPlan(now)).reviewsPlanned).toBe(1)
   })
 })
 

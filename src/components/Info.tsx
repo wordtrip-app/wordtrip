@@ -18,7 +18,9 @@ export default function Info({ label, children, className = '' }: { label: React
   }, [open])
 
   return (
-    <span className={`info ${className}`} ref={ref}>
+    // Inside a fold's title (<summary>), a tap on the ⓘ or its text must not open or close the fold;
+    // a link in the text still works.
+    <span className={`info ${className}`} ref={ref} onClick={(e) => { if (!(e.target as Element).closest('a')) e.preventDefault() }}>
       <button type="button" className="info-trigger" aria-expanded={open} onClick={() => setOpen(!open)}>
         {label}
       </button>
