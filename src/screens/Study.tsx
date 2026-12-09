@@ -374,7 +374,13 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
           </div>
           {knownAttempt && <p className="muted">Digite a palavra sem ajuda. Se acertar, ela vai direto para uma revisão bem mais distante.</p>}
 
-          {auto && !openedOptions && <p className="muted">Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.</p>}
+          {auto && !openedOptions && (
+            <p className="muted">
+              {isNew
+                ? 'Palavra nova: se não souber, use as ajudas. O app avalia sozinho quando ela volta para revisão.'
+                : 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.'}
+            </p>
+          )}
 
           {answerMode === 'choice' ? (
             <div className="choices">

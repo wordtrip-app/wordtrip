@@ -55,7 +55,9 @@ ligado). Se aprovada, vira o único modo e os botões saem. Ligada:
 
 - **Card:** campo de digitar sempre visível; **Traduzir**, **Dica** e **Ver alternativas**. Abrir as
   alternativas troca o campo pelas 4 opções e não fecha mais. Não existe **Já sei** (digitar é o
-  "já sei") nem a troca escolha → escrita: o modo de cada resposta é o que o aluno usou.
+  "já sei") nem a troca escolha → escrita: o modo de cada resposta é o que o aluno usou. Texto
+  abaixo das ajudas: no card novo, "se não souber, use as ajudas" (não incentivar chute: acertar
+  chutando adia demais a volta); na revisão, "tente lembrar; abrir as alternativas vale no máximo Bom".
 - **Nota:** começa em **Fácil** se digitou, **Bom** se abriu as alternativas; cada ajuda
   (Traduzir, Dica, typo "Quase!") desce um degrau, até **Difícil**. Errou = **Errei**; erro de forma
   = **Difícil**. Notas gravadas: Super Fácil 10, Fácil 9, Bom 8, Difícil 5, Errei 2.
@@ -156,7 +158,7 @@ que a tela mostra.
 - **Só a revisão de um card vencido hoje gasta vaga** (`usesReviewSlot`, contada em
   `days.dueReviewsDone`): card já estudado, vencido até o fim do dia e ainda não respondido hoje.
   Treinar cards não vencidos (Revisitar, 🔁 Revisões) e repetir um erro na mesma sessão não tiram
-  vaga. Dias salvos antes da 1.61 não têm o campo: vale a conta antiga (cards − novas).
+  vaga. Dias salvos antes da 1.62 não têm o campo: vale a conta antiga (cards − novas).
 - Vaga de revisão sobrando vira palavra nova, até no máximo **metade da meta** (`newCap`).
 - **Modo recuperação:** liga quando as revisões vencidas passam da meta inteira; aí as novas pausam
   e a meta toda vai para revisões. Desliga quando as vencidas cabem nas vagas de revisão do dia.

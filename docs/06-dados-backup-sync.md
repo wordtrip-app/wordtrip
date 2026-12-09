@@ -71,7 +71,8 @@ baixar do Drive.
   (impressão digital FNV-1a dos dados, ignorando a data do backup, e `modifiedTime` do arquivo):
   sem arquivo → envia (se há dados); primeira vez no aparelho → instalação vazia baixa, senão
   conflito; só o Drive mudou → baixa; só o aparelho mudou → envia; os dois → **conflito** (o aluno
-  escolhe qual viagem fica; a outra é substituída).
+  escolhe qual viagem fica; a outra é substituída). Cada opção pede confirmação ("Sim, substituir" /
+  "Voltar") dizendo o que será apagado e que só um seguro salvo desfaz.
 - Automática ao abrir o app e quando ele vai para o segundo plano, só com token válido e sem
   conflito pendente. Token expirado: cartão no Início pede um toque. Cada envio conta como backup.
 - No cadastro, "Já viajo em outro aparelho" traz a viagem do Drive.

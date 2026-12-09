@@ -9,12 +9,19 @@ import { useSyncState } from '../sync/useSync.ts'
 
 const STALE_MS = 30 * 60_000
 
+const CONFIRM_TEXT = {
+  device: 'Ficar com a viagem deste aparelho? A viagem que está no Drive será apagada e substituída por esta.',
+  drive: 'Ficar com a viagem do Drive? Tudo o que está neste aparelho agora, inclusive o que você fez desde a última sincronização, será apagado e substituído pela viagem do Drive.',
+}
+
 const when = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 
 export default function SyncCard({ compact = false }: { compact?: boolean }) {
   const sync = useSyncState()
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
+  // Picking a side in a conflict replaces the other one for good, so it asks once more first.
+  const [confirming, setConfirming] = useState<'device' | 'drive' | null>(null)
   // Taken once per render: Home asks for a tap when the last sync is old and Google's login expired.
   const [now] = useState(() => Date.now())
 
@@ -25,6 +32,7 @@ export default function SyncCard({ compact = false }: { compact?: boolean }) {
   const run = async (keep?: 'device' | 'drive') => {
     setBusy(true)
     setMessage(null)
+    setConfirming(null)
     try {
       setMessage(syncResultText(await syncNow({ interactive: true, keep })))
     } catch (e) {
@@ -43,10 +51,20 @@ export default function SyncCard({ compact = false }: { compact?: boolean }) {
       {sync.conflict ? (
         <div className="warning">
           <p>Este aparelho e o Drive mudaram desde a última sincronização. Qual viagem fica? A outra é substituída.</p>
-          <div className="row">
-            <button className="button" disabled={busy} onClick={() => void run('device')}>📱 A deste aparelho</button>
-            <button className="button" disabled={busy} onClick={() => void run('drive')}>☁️ A do Drive</button>
-          </div>
+          {confirming ? (
+            <>
+              <p><strong>{CONFIRM_TEXT[confirming]}</strong> Isso não dá para desfazer, a menos que você tenha um seguro salvo.</p>
+              <div className="row">
+                <button className="button danger" disabled={busy} onClick={() => void run(confirming)}>Sim, substituir</button>
+                <button className="button" disabled={busy} onClick={() => setConfirming(null)}>Voltar</button>
+              </div>
+            </>
+          ) : (
+            <div className="row">
+              <button className="button" disabled={busy} onClick={() => setConfirming('device')}>📱 A deste aparelho</button>
+              <button className="button" disabled={busy} onClick={() => setConfirming('drive')}>☁️ A do Drive</button>
+            </div>
+          )}
         </div>
       ) : (
         <button className="button primary" disabled={busy} onClick={() => void run()}>
