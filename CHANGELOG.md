@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.58 | 09/12 | #143 | Melhoria | Desafios das trilhas com o título no molde das Provas: ícone e "Desafio N", medalha ao lado do assunto em negrito e a nota ou o progresso em cinza |
+| 1.67 | 09/12 | #152 | Melhoria | Desafios das trilhas com o título no molde das Provas: ícone e "Desafio N", medalha ao lado do assunto em negrito e a nota ou o progresso em cinza |
 | 1.66 | 09/12 | #151 | Melhoria | 📊 Dashboard todo fechado ao entrar; 📝 Provas com chefões das cidades por nível e "Próximo" no topo; 🔍 Padrões de erros compara provas × dia a dia em barras, com 🎯 o que treinar antes da prova e um retrátil por tipo |
 | 1.65 | 09/12 | #150 | Novidade | ➕ Mais sobre a palavra: plural dos substantivos que fogem da regra (life → lives, sheep, incontáveis, só no plural) e comparação de todo adjetivo (bigger than, the biggest; good → better → best), com IPA e 🔊 |
 | 1.64 | 09/12 | #149 | Novidade | Gramática: 4 desafios novos nas 📐 Regrinhas: posse 1 (her parents, my son’s dog, the boys’ dog), comparativos, posse 2 (mine, whose, a friend of mine) e superlativos; desafio já vencido segue aberto |
@@ -20,7 +20,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 | 1.61 | 09/12 | #146 | Melhoria | Card novo convida a usar as ajudas (sem chute); escolher a viagem na sincronização pede confirmação |
 | 1.60 | 09/12 | #145 | Conteúdo | Cidades 67 a 70: Quebec, Boston, Salem e Cape Cod (B2) |
 | 1.59 | 09/12 | #144 | Novidade | 🧪 Avaliação automática (teste, ligada por padrão em Ajustes): sem botões de nota; digitar de memória vale Fácil, alternativas escondidas valem Bom, cada ajuda desce um degrau; ⭐ Super Fácil leva a palavra nova direto ao 🟢; opção errada de outra palavra deixa de contar como erro de forma |
-| 1.58 | 09/12 | #143 | Correção | Trilha de IPA: explicações se sustentam sozinhas (o /ð/ não fala mais em "anterior") e citam o símbolo quando comparam com outro som |
+| 1.67 | 09/12 | #152 | Correção | Trilha de IPA: explicações se sustentam sozinhas (o /ð/ não fala mais em "anterior") e citam o símbolo quando comparam com outro som |
 | — | 09/12 | #142 | Melhoria | Coluna Tipo no histórico (Novidade, Melhoria, Correção, Conteúdo), com todas as versões classificadas |
 | 1.57 | 09/12 | #141 | Melhoria | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |
 | 1.56 | 08/12 | #140 | Novidade | Chefões de cidade e mini chefões de pacote pedem todas as palavras vistas + 80% 🟡/🟢 + 30% 🟢; 🗃️ Bagageiro com os pacotes comprados (botão azul); ⏲️ Lembretes na agenda; listas no padrão dos favoritos (pacotes, IPA, palavras mais difíceis); 📝 Provas do Dashboard reorganizadas |
