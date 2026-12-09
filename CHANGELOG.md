@@ -4,61 +4,67 @@ Uma linha por versão, a mais recente primeiro. A versão aparece no fim de Ajus
 (`src/version.ts`). O estado atual de cada regra está em `docs/`; aqui fica só o que mudou e
 quando. PRs só de documentação não sobem a versão.
 
-| Versão | Data | PR | O que mudou |
-|---|---|---|---|
-| 1.57 | 09/12 | #141 | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |
-| 1.56 | 08/12 | #140 | Chefões de cidade e mini chefões de pacote pedem todas as palavras vistas + 80% 🟡/🟢 + 30% 🟢; 🗃️ Bagageiro com os pacotes comprados (botão azul); ⏲️ Lembretes na agenda; listas no padrão dos favoritos (pacotes, IPA, palavras mais difíceis); 📝 Provas do Dashboard reorganizadas |
-| 1.55 | 08/12 | #139 | 🟢 só depois de um acerto digitado (Bom/Fácil com opções já pede digitação na próxima vez); pacotes com cota própria de novas (metade das novas da meta, mínimo 5) depois da Sessão do dia |
-| 1.54 | 08/12 | #138 | Cidades 63 a 66: Toronto, Cataratas do Niágara, Ottawa e Montreal (B2) |
-| 1.53 | 08/12 | #137 | Oficina só com palavras que travam (3 dias em 30, 2 esquecimentos em 60, ou 🚨 marcada); erro de forma (-s, -ed) = Difícil e fora da Oficina; 🩺 Reforço sob medida; âncoras e palavras difíceis por tema; % ao tocar nas barras |
-| 1.52 | 07/12 | #136 | Oficina conserta uma vez (🔙 se errar de novo), ⚓ Minhas âncoras, Zé só com consertadas, filtro 🔧 nas Revisões; Revisões abrem em Manaus; repetir card no mesmo dia não pinta 🟢 |
-| 1.51 | 07/12 | #135 | Metas do chefão viram uma linha de texto abaixo do semáforo, no lugar das duas barras |
-| 1.50 | 07/12 | #134 | Chefão da cidade abre com 80% em 🟡/🟢 e pelo menos 30% em 🟢; aberto uma vez, não fecha mais; mapa e tela do chefão mostram as duas metas |
-| 1.49 | 07/12 | #133 | Trilhas: medalha e melhor nota do mini chefão ao lado de cada desafio (🥇 vencido · melhor nota: 80%, ou 🥈/🥉 com a melhor nota) |
-| 1.48 | 07/12 | #132 | Conteúdo dividido em um arquivo por nível (A1, A2, B1, B2), separado do código: nenhum arquivo chega perto do limite de 5 MB do modo offline |
-| 1.47 | 07/12 | #131 | Cidades 59 a 62: Monte Rushmore, Denver, Chicago e Detroit (B2) |
-| 1.45 | 07/12 | #131 | Cidades 55 a 58: Banff, Lago Louise, Calgary e Yellowstone (B2) |
-| 1.44 | 06/12 | #130 | Cidades 51 a 54: Anchorage, Denali, Juneau e Yukon: início do B2 (expressões idiomáticas, diálogo longo e chefões de argumentação) |
-| 1.43 | 06/12 | #129 | 📘 Manual reorganizado: 7 grupos retráteis com tópicos curtos em bullets, tudo fechado ao entrar, e busca no topo |
-| 1.42 | 06/12 | #128 | 🔁 Revisões na Autoescola (filtros de nível, semáforo e tema; sorteio ou mais fracos); aviso quando a cidade de partida já é um destino da rota |
-| 1.41 | 06/12 | #127 | Cidades 47 a 50: Yosemite, Portland, Seattle e Vancouver (fronteira): B1 completo |
-| 1.40 | 06/12 | #126 | Cidades 44 a 46: Los Angeles, Big Sur e San Francisco (50 palavras, frases do dia a dia, 3 diálogos e chefão cada) |
-| 1.39 | 06/12 | #125 | Cidade 43: San Diego (50 palavras, frases do dia a dia, 3 diálogos e o chefão Sargento Bill) |
-| 1.38 | 05/12 | #124 | Repositório muda para a organização `wordtrip-app`: endereço novo `wordtrip-app.github.io/wordtrip/` |
-| — | 05/12 | #123 | Histórico de versões (este arquivo) e próximos passos (`docs/10`) |
-| — | 05/12 | #122 | Manual técnico: `CLAUDE.md` enxuto e `docs/01–09` por área |
-| 1.37 | 05/12 | #121 | Todo card 🟡/🟢 conta para o chefão (corrige a contagem da IPA); só o próximo desafio da Gramática aberto; grupos e prateleiras retráteis; tabelas de conversão com truques nas Medidas; Medidas 2: conversões |
-| 1.36 | 04/12 | #120 | Gramática vira trilha (4 grupos, incluindo 🪤 Armadilhas, desafios na ordem da viagem com mini chefões, treino livre dos assuntos vencidos); medalhas 🥉🥈🥇 pela melhor nota |
-| 1.35 | 04/12 | #119 | Degustação de 10 palavras na 1ª sessão de pacote com dica de Ajustes; progresso do pacote legível; provas das trilhas em % no Dashboard; melhor nota do chefão no mapa e no Revisitar; treinar os sons de um desafio de IPA vencido |
-| 1.34 | 04/12 | #118 | Favoritos abrem o card; palavras das trilhas na busca dos favoritos; deslizante da velocidade da fala (🐢/🐆); pacotes Família e Namoro; pacotes em ordem alfabética |
-| 1.33 | 04/12 | #117 | ⭐ Favoritos (estrela no card e no Dicionário, busca nas palavras vistas, treino livre, lista por tema); ícone 📈 do nível; botão da lojinha sem o ⛽ |
-| 1.32 | 04/12 | #116 | Áudio 🐢 mais lento (0,5); a.m./p.m. sem pausa; 🏅 nos chefões das trilhas; cidades do mapa retráteis com rolagem até a atual; IPA nas pronúncias que constrangem; Gramática sem tema por padrão; lojinha dentro da Autoescola com prateleiras retráteis; ditados temáticos a 400 ⛽ (com reembolso) |
-| 1.31 | 04/12 | #115 | Trilha 🧭 Direções: desafio 1 (30 palavras, Siga o caminho num mapinha, mini chefão) |
-| 1.30 | 04/12 | #114 | Lojinha aberta desde o início, todas as prateleiras, pacotes a 100/200/300/400 ⛽ (diferença reembolsada) |
-| 1.29 | 04/12 | #113 | Trilhas da Autoescola (números, IPA, ditado, gramática) soltas do mapa: só a cadeia de mini chefões abre um nível, com avisos "Recomendado ao…" |
-| 1.28 | 03/12 | #112 | Aviso ao sair dos mini chefões das trilhas (números, IPA, ditado); lista das trilhas retrátil nos relatórios |
-| 1.27 | 03/12 | #111 | Padrões de erro das provas (tipo de cada erro, parcela por tipo, link para Gramática ou Oficina); tema Singular e plural |
-| 1.26 | 03/12 | #110 | Códigos de voz do Android para o gênero da voz; voz em uso mostrada em Ajustes |
-| 1.25 | 03/12 | #109 | Erros nos chefões contam como erro (🔴, palavras mais difíceis, Oficina); formato de horas nos relatórios |
-| 1.24 | 03/12 | #108 | Palavra nunca respondida fica sem cor (🔴 = errou ou esqueceu); contagem de vistas mais leve |
-| 1.23 | 03/12 | #107 | Níveis dos números retráteis com o atual aberto; 🔴🟡🟢 em todo o app; só o ícone e o botão do nível vencido esmaecidos; "N de 30 vistas" no lugar de ⚪ |
-| 1.22 | 03/12 | #106 | B1: Santa Fe, Grand Canyon, Monument Valley e Las Vegas |
-| 1.21 | 03/12 | #105 | Gênero da voz por sotaque; 🏁 da sequência não se perde mais no fim da sessão; horas nos relatórios; níveis vencidos esmaecidos; cards de número não vistos; correções de sentido nas frases extras |
-| 1.20 | 02/12 | #104 | Card dos números igual ao do mapa (semáforo, tradução, dois sotaques, nota lembrada, pausa no "or"); botões de nota sem números; só texto longo justificado |
-| 1.19 | 02/12 | #103 | Três frases por card no A2 e no B1 até Memphis |
-| 1.18 | 02/12 | #102 | Palavra sai da Oficina após 2 acertos seguidos; banco do Zé Ferrugem; treinar as palavras da Oficina; box Desafio avançado nos números |
-| 1.17 | 02/12 | #101 | Trilha dos números em 6 desafios; tamanho do treino livre; "Etapa" vira "Desafio" |
-| 1.16 | 02/12 | #100 | Âncoras sugeridas para as 600 palavras do A1; cada resposta de prática registrada por trilha |
-| 1.15 | 02/12 | #99 | Trilha dos números em 10 baralhos de 30 cards com semáforo |
-| 1.14 | 02/12 | #98 | Tradução nos sinônimos; Revisitar a cidade; relatórios por período; lembrete de salvar; provas sem pergunta repetida |
-| 1.13 | 02/12 | #97 | Card novo (palavra em destaque, 4 botões de nota); resposta de uma palavra exata; dicas gramaticais nas lições |
-| 1.12 | 02/12 | #96 | Exportar gravações; IPA nos números; noon/midnight; áudio da definição |
-| 1.11 | 01/12 | #95 (+#94) | Meta diária em cards (70% revisões); km fixo por trecho; chefões só dão ⛽; preços novos da lojinha |
-| 1.10 | 01/12 | #94 | Áudio dos heterônimos (live, read); refazer o chefão pelo mapa; postais e relatórios retráteis por mês; centenas e milhões nos números; mini chefão de pacote com 20 perguntas |
-| 1.9 | 01/12 | #93 | Rival da Oficina, Zé Ferrugem (10 palavras difíceis num mini chefão) |
-| 1.8 | 01/12 | #92 | Trilha dos números: 7 etapas com mini chefões, chefão final e selo no Mural |
-| 1.7 | 01/12 | #91 | Frases rotativas: 3 por card no A1, sorteadas sem repetir |
-| 1.6 | 01/12 | #90 | Chefão vencido pode ser refeito; versão do app em Ajustes; estatísticas das trilhas |
+**Tipo** de cada linha (uma só, a que mais pesa na versão), para filtrar a linha do tempo:
+**Novidade** (tela, trilha ou recurso que não existia) · **Melhoria** (muda algo que já existia:
+regra, visual, texto, organização, documentação) · **Correção** (conserta um erro) ·
+**Conteúdo** (cidades, pacotes, frases e palavras novas). O resumo antes da 1.6 não tem tipo.
+
+| Versão | Data | PR | Tipo | O que mudou |
+|---|---|---|---|---|
+| — | 09/12 | #142 | Melhoria | Coluna Tipo no histórico (Novidade, Melhoria, Correção, Conteúdo), com todas as versões classificadas |
+| 1.57 | 09/12 | #141 | Melhoria | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |
+| 1.56 | 08/12 | #140 | Novidade | Chefões de cidade e mini chefões de pacote pedem todas as palavras vistas + 80% 🟡/🟢 + 30% 🟢; 🗃️ Bagageiro com os pacotes comprados (botão azul); ⏲️ Lembretes na agenda; listas no padrão dos favoritos (pacotes, IPA, palavras mais difíceis); 📝 Provas do Dashboard reorganizadas |
+| 1.55 | 08/12 | #139 | Melhoria | 🟢 só depois de um acerto digitado (Bom/Fácil com opções já pede digitação na próxima vez); pacotes com cota própria de novas (metade das novas da meta, mínimo 5) depois da Sessão do dia |
+| 1.54 | 08/12 | #138 | Conteúdo | Cidades 63 a 66: Toronto, Cataratas do Niágara, Ottawa e Montreal (B2) |
+| 1.53 | 08/12 | #137 | Melhoria | Oficina só com palavras que travam (3 dias em 30, 2 esquecimentos em 60, ou 🚨 marcada); erro de forma (-s, -ed) = Difícil e fora da Oficina; 🩺 Reforço sob medida; âncoras e palavras difíceis por tema; % ao tocar nas barras |
+| 1.52 | 07/12 | #136 | Melhoria | Oficina conserta uma vez (🔙 se errar de novo), ⚓ Minhas âncoras, Zé só com consertadas, filtro 🔧 nas Revisões; Revisões abrem em Manaus; repetir card no mesmo dia não pinta 🟢 |
+| 1.51 | 07/12 | #135 | Melhoria | Metas do chefão viram uma linha de texto abaixo do semáforo, no lugar das duas barras |
+| 1.50 | 07/12 | #134 | Melhoria | Chefão da cidade abre com 80% em 🟡/🟢 e pelo menos 30% em 🟢; aberto uma vez, não fecha mais; mapa e tela do chefão mostram as duas metas |
+| 1.49 | 07/12 | #133 | Melhoria | Trilhas: medalha e melhor nota do mini chefão ao lado de cada desafio (🥇 vencido · melhor nota: 80%, ou 🥈/🥉 com a melhor nota) |
+| 1.48 | 07/12 | #132 | Melhoria | Conteúdo dividido em um arquivo por nível (A1, A2, B1, B2), separado do código: nenhum arquivo chega perto do limite de 5 MB do modo offline |
+| 1.47 | 07/12 | #131 | Conteúdo | Cidades 59 a 62: Monte Rushmore, Denver, Chicago e Detroit (B2) |
+| 1.45 | 07/12 | #131 | Conteúdo | Cidades 55 a 58: Banff, Lago Louise, Calgary e Yellowstone (B2) |
+| 1.44 | 06/12 | #130 | Conteúdo | Cidades 51 a 54: Anchorage, Denali, Juneau e Yukon: início do B2 (expressões idiomáticas, diálogo longo e chefões de argumentação) |
+| 1.43 | 06/12 | #129 | Melhoria | 📘 Manual reorganizado: 7 grupos retráteis com tópicos curtos em bullets, tudo fechado ao entrar, e busca no topo |
+| 1.42 | 06/12 | #128 | Novidade | 🔁 Revisões na Autoescola (filtros de nível, semáforo e tema; sorteio ou mais fracos); aviso quando a cidade de partida já é um destino da rota |
+| 1.41 | 06/12 | #127 | Conteúdo | Cidades 47 a 50: Yosemite, Portland, Seattle e Vancouver (fronteira): B1 completo |
+| 1.40 | 06/12 | #126 | Conteúdo | Cidades 44 a 46: Los Angeles, Big Sur e San Francisco (50 palavras, frases do dia a dia, 3 diálogos e chefão cada) |
+| 1.39 | 06/12 | #125 | Conteúdo | Cidade 43: San Diego (50 palavras, frases do dia a dia, 3 diálogos e o chefão Sargento Bill) |
+| 1.38 | 05/12 | #124 | Melhoria | Repositório muda para a organização `wordtrip-app`: endereço novo `wordtrip-app.github.io/wordtrip/` |
+| — | 05/12 | #123 | Melhoria | Histórico de versões (este arquivo) e próximos passos (`docs/10`) |
+| — | 05/12 | #122 | Melhoria | Manual técnico: `CLAUDE.md` enxuto e `docs/01–09` por área |
+| 1.37 | 05/12 | #121 | Correção | Todo card 🟡/🟢 conta para o chefão (corrige a contagem da IPA); só o próximo desafio da Gramática aberto; grupos e prateleiras retráteis; tabelas de conversão com truques nas Medidas; Medidas 2: conversões |
+| 1.36 | 04/12 | #120 | Novidade | Gramática vira trilha (4 grupos, incluindo 🪤 Armadilhas, desafios na ordem da viagem com mini chefões, treino livre dos assuntos vencidos); medalhas 🥉🥈🥇 pela melhor nota |
+| 1.35 | 04/12 | #119 | Melhoria | Degustação de 10 palavras na 1ª sessão de pacote com dica de Ajustes; progresso do pacote legível; provas das trilhas em % no Dashboard; melhor nota do chefão no mapa e no Revisitar; treinar os sons de um desafio de IPA vencido |
+| 1.34 | 04/12 | #118 | Melhoria | Favoritos abrem o card; palavras das trilhas na busca dos favoritos; deslizante da velocidade da fala (🐢/🐆); pacotes Família e Namoro; pacotes em ordem alfabética |
+| 1.33 | 04/12 | #117 | Novidade | ⭐ Favoritos (estrela no card e no Dicionário, busca nas palavras vistas, treino livre, lista por tema); ícone 📈 do nível; botão da lojinha sem o ⛽ |
+| 1.32 | 04/12 | #116 | Melhoria | Áudio 🐢 mais lento (0,5); a.m./p.m. sem pausa; 🏅 nos chefões das trilhas; cidades do mapa retráteis com rolagem até a atual; IPA nas pronúncias que constrangem; Gramática sem tema por padrão; lojinha dentro da Autoescola com prateleiras retráteis; ditados temáticos a 400 ⛽ (com reembolso) |
+| 1.31 | 04/12 | #115 | Novidade | Trilha 🧭 Direções: desafio 1 (30 palavras, Siga o caminho num mapinha, mini chefão) |
+| 1.30 | 04/12 | #114 | Melhoria | Lojinha aberta desde o início, todas as prateleiras, pacotes a 100/200/300/400 ⛽ (diferença reembolsada) |
+| 1.29 | 04/12 | #113 | Melhoria | Trilhas da Autoescola (números, IPA, ditado, gramática) soltas do mapa: só a cadeia de mini chefões abre um nível, com avisos "Recomendado ao…" |
+| 1.28 | 03/12 | #112 | Melhoria | Aviso ao sair dos mini chefões das trilhas (números, IPA, ditado); lista das trilhas retrátil nos relatórios |
+| 1.27 | 03/12 | #111 | Novidade | Padrões de erro das provas (tipo de cada erro, parcela por tipo, link para Gramática ou Oficina); tema Singular e plural |
+| 1.26 | 03/12 | #110 | Correção | Códigos de voz do Android para o gênero da voz; voz em uso mostrada em Ajustes |
+| 1.25 | 03/12 | #109 | Correção | Erros nos chefões contam como erro (🔴, palavras mais difíceis, Oficina); formato de horas nos relatórios |
+| 1.24 | 03/12 | #108 | Melhoria | Palavra nunca respondida fica sem cor (🔴 = errou ou esqueceu); contagem de vistas mais leve |
+| 1.23 | 03/12 | #107 | Melhoria | Níveis dos números retráteis com o atual aberto; 🔴🟡🟢 em todo o app; só o ícone e o botão do nível vencido esmaecidos; "N de 30 vistas" no lugar de ⚪ |
+| 1.22 | 03/12 | #106 | Conteúdo | B1: Santa Fe, Grand Canyon, Monument Valley e Las Vegas |
+| 1.21 | 03/12 | #105 | Correção | Gênero da voz por sotaque; 🏁 da sequência não se perde mais no fim da sessão; horas nos relatórios; níveis vencidos esmaecidos; cards de número não vistos; correções de sentido nas frases extras |
+| 1.20 | 02/12 | #104 | Melhoria | Card dos números igual ao do mapa (semáforo, tradução, dois sotaques, nota lembrada, pausa no "or"); botões de nota sem números; só texto longo justificado |
+| 1.19 | 02/12 | #103 | Conteúdo | Três frases por card no A2 e no B1 até Memphis |
+| 1.18 | 02/12 | #102 | Melhoria | Palavra sai da Oficina após 2 acertos seguidos; banco do Zé Ferrugem; treinar as palavras da Oficina; box Desafio avançado nos números |
+| 1.17 | 02/12 | #101 | Melhoria | Trilha dos números em 6 desafios; tamanho do treino livre; "Etapa" vira "Desafio" |
+| 1.16 | 02/12 | #100 | Conteúdo | Âncoras sugeridas para as 600 palavras do A1; cada resposta de prática registrada por trilha |
+| 1.15 | 02/12 | #99 | Melhoria | Trilha dos números em 10 baralhos de 30 cards com semáforo |
+| 1.14 | 02/12 | #98 | Novidade | Tradução nos sinônimos; Revisitar a cidade; relatórios por período; lembrete de salvar; provas sem pergunta repetida |
+| 1.13 | 02/12 | #97 | Melhoria | Card novo (palavra em destaque, 4 botões de nota); resposta de uma palavra exata; dicas gramaticais nas lições |
+| 1.12 | 02/12 | #96 | Novidade | Exportar gravações; IPA nos números; noon/midnight; áudio da definição |
+| 1.11 | 01/12 | #95 (+#94) | Melhoria | Meta diária em cards (70% revisões); km fixo por trecho; chefões só dão ⛽; preços novos da lojinha |
+| 1.10 | 01/12 | #94 | Melhoria | Áudio dos heterônimos (live, read); refazer o chefão pelo mapa; postais e relatórios retráteis por mês; centenas e milhões nos números; mini chefão de pacote com 20 perguntas |
+| 1.9 | 01/12 | #93 | Novidade | Rival da Oficina, Zé Ferrugem (10 palavras difíceis num mini chefão) |
+| 1.8 | 01/12 | #92 | Novidade | Trilha dos números: 7 etapas com mini chefões, chefão final e selo no Mural |
+| 1.7 | 01/12 | #91 | Conteúdo | Frases rotativas: 3 por card no A1, sorteadas sem repetir |
+| 1.6 | 01/12 | #90 | Novidade | Chefão vencido pode ser refeito; versão do app em Ajustes; estatísticas das trilhas |
 
 ## Antes da versão 1.6 (27/11 a 01/12)
 
