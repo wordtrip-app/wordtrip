@@ -19,6 +19,7 @@ import { markExerciseDone } from '../study/practice.ts'
 import { BOOST_CLEAR, boostLessonId } from '../workshop/grammarBoost.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // 📝 Gramática: the trail page (four groups, each a chain of challenges with a mini boss), the
 // training and mini boss rounds, and the way to the free practice page (/gramatica/livre).
@@ -29,6 +30,7 @@ const ALL_TOPICS = [...TOPICS, ...RULE_TOPICS]
 const topicInfo = (t: string) => ALL_TOPICS.find((x) => x.id === t)
 
 export default function Grammar() {
+  useScrollToNextChallenge()
   useActiveTime(true)
   const [params] = useSearchParams()
   const topic = topicInfo(params.get('tema') ?? '')?.id
@@ -68,7 +70,7 @@ function Trail() {
               const won = grammarBeaten(ch.topic, lessons)
               const done = trained.get(ch.topic) ?? 0
               return (
-                <details key={ch.topic} className={`ipa-stage grammar-challenge ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={ch.topic === nextTopic}>
+                <details key={ch.topic} className={`ipa-stage grammar-challenge ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={ch.topic === nextTopic} data-next-challenge={ch.topic === nextTopic || undefined}>
                   <summary>
                     {(() => {
                       const boss = trailBossSummary(lessons.find((l) => l.id === grammarLessonId(ch.topic)))

@@ -52,7 +52,7 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   comuns, truque; `guides.ts`).
 - Mini chefão quando 24 de 30 (80%) estão 🟡/🟢: 20 perguntas sem repetir card. Vencer os 6
   desafios (não o avançado) abre o **🏆 Chefão dos números** (20 perguntas) → 🔢 Selo dos números.
-- Só o nível da vez começa aberto; nível vencido fica com ícone e botão esmaecidos.
+- Só o nível da vez começa aberto; nível vencido troca o ícone pela 🥇 e fica com o botão esmaecido.
 - **Treino livre** abaixo da trilha: categorias (cores incluídas), nível e quantidade; não mexe na
   trilha.
 

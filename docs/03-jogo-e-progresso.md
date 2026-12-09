@@ -93,11 +93,17 @@ dá +10% disso em ⛽. A prova só aceita a palavra exata do card, e avisa isso 
 
 - 🏆 só para os chefões do mapa principal.
 - 🥇 para mini chefões vencidos (trilhas, pacotes, Oficina/rival).
-- Nas trilhas (números, direções, gramática, IPA, ditado), todo desafio tem o mesmo título em três
+- Nas trilhas (direções, gramática, IPA, ditado), todo desafio tem o mesmo título em três
   linhas (`ChallengeHead`, dados de `trailBossSummary`): ícone do desafio + "Desafio N" em cinza;
   medalha (ou 🔒 fechado, 🚧 em breve) na mesma coluna + assunto em negrito; e, menor e em cinza,
   `vencido · melhor nota 80%`, `melhor nota 55% · ainda não vencido` ou o progresso (mesma régua
   do Dashboard; 🥇 só depois de vencer).
+- Na trilha dos números, que tem níveis dentro dos desafios: o desafio fica numa linha só
+  (`🔢 Desafio 1 · Números · vencido`, com 🥇 à direita quando todos os níveis foram vencidos), e
+  cada nível mostra `Números 1 · até 100 e as centenas`, com a 🥇 no lugar do ícone depois de
+  vencido e, embaixo, a nota ou "aberto"/"fechado".
+- Ao entrar numa página de trilha, a tela rola até o primeiro desafio ainda não vencido
+  (`useScrollToNextChallenge`, que procura `data-next-challenge`).
 - Dashboard → Provas: medalha da **melhor nota** — 🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%; chefões do mapa
   vencidos mostram 🏆. A métrica é sempre **percentual**, nunca nota escolar.
 - Mural de conquistas (fim do mapa): recompensas pessoais, 🔢 Selo dos números (chefão final dos

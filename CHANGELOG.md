@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.68 | 09/12 | #153 | Melhoria | Trilhas abrem já no primeiro desafio não vencido; números com o desafio numa linha (🥇 à direita) e a 🥇 no lugar do ícone do nível vencido |
 | 1.67 | 09/12 | #152 | Melhoria | Desafios das trilhas com o título no molde das Provas: ícone e "Desafio N", medalha ao lado do assunto em negrito e a nota ou o progresso em cinza |
 | 1.66 | 09/12 | #151 | Melhoria | 📊 Dashboard todo fechado ao entrar; 📝 Provas com chefões das cidades por nível e "Próximo" no topo; 🔍 Padrões de erros compara provas × dia a dia em barras, com 🎯 o que treinar antes da prova e um retrátil por tipo |
 | 1.65 | 09/12 | #150 | Novidade | ➕ Mais sobre a palavra: plural dos substantivos que fogem da regra (life → lives, sheep, incontáveis, só no plural) e comparação de todo adjetivo (bigger than, the biggest; good → better → best), com IPA e 🔊 |
