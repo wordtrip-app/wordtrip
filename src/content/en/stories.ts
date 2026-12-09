@@ -474,4 +474,32 @@ export const STORIES: Record<string, CityStory> = {
       en: "Montreal is the largest city in Quebec, Canada’s French-speaking province. Its bagels are boiled in honey water and baked in wood ovens, and poutine, made with fries, cheese curds and gravy, was born in the province in the 1950s. The city has hosted one of the world’s biggest comedy festivals since 1983, and a circus without animals created in Quebec has conquered the planet. In 1995, the province voted on becoming a country, and “no” won by about one percent.",
     },
   },
+  'en:b2:17': {
+    boss: { name: "Marcel, o guia vestido de soldado", icon: "💂", about: "Guia passeios pelas muralhas vestido de soldado francês de 1759 e acha que a cidade velha virou um parque de turistas. Só deixa seguir viagem quem debate com ele em inglês sobre o turismo e reclama da noite no hotel de gelo sem perder a calma." },
+    curiosity: {
+      pt: "Fundada em 1608 por exploradores franceses, Quebec é a única cidade ao norte do México que ainda tem as muralhas inteiras. Em 1759, na Planície de Abraão, os britânicos venceram os franceses numa batalha de cerca de quinze minutos, e os dois generais morreram. O lema da província, \"Je me souviens\" (\"Eu me lembro\"), aparece nas placas dos carros. No inverno, a cidade faz um dos maiores carnavais de neve do mundo, e perto dali um hotel inteiro é construído de gelo a cada ano.",
+      en: "Founded in 1608 by French explorers, Quebec is the only city north of Mexico that still has all its walls. In 1759, on the Plains of Abraham, the British beat the French in a battle of about fifteen minutes, and both generals died. The province’s motto, \"Je me souviens\" (\"I remember\"), appears on car plates. In winter, the city holds one of the biggest snow carnivals in the world, and nearby a whole hotel is built of ice every year.",
+    },
+  },
+  'en:b2:18': {
+    boss: { name: "Professor Bradford, o professor aposentado", icon: "🧑‍🏫", about: "Deu aula de história numa universidade famosa por quarenta anos e acha que todo mundo precisa estudar numa faculdade de ponta. Só deixa seguir viagem quem debate com ele em inglês se a universidade vale o que custa e reclama do quarto alugado sem levar sermão." },
+    curiosity: {
+      pt: "Boston tem a universidade mais antiga dos Estados Unidos, fundada em 1636, e mais de 30 faculdades na região, com centenas de milhares de estudantes. Em 1773, colonos disfarçados jogaram 342 caixas de chá no porto em protesto contra os impostos britânicos, a famosa Festa do Chá. Uma linha vermelha de quatro quilômetros no chão, a Trilha da Liberdade, liga 16 lugares históricos. A maratona da cidade, disputada desde 1897, é a maratona anual mais antiga do mundo.",
+      en: "Boston has the oldest university in the United States, founded in 1636, and more than 30 colleges in the area, with hundreds of thousands of students. In 1773, colonists in disguise threw 342 chests of tea into the harbor to protest British taxes: the famous Tea Party. A four-kilometer red line on the ground, the Freedom Trail, connects 16 historic places. The city’s marathon, run since 1897, is the oldest annual marathon in the world.",
+    },
+  },
+  'en:b2:19': {
+    boss: { name: "Madame Zora, a cartomante", icon: "🔮", about: "Lê cartas de tarô numa lojinha cheia de velas e jura que os astros decidem tudo. Só deixa seguir viagem quem debate com ela em inglês sobre ciência e superstição e reclama do passeio de fantasmas sem perder a cabeça." },
+    curiosity: {
+      pt: "Em 1692, na vila de Salem, algumas meninas começaram a ter ataques estranhos, e logo os moradores acharam que era bruxaria. Mais de 150 pessoas foram acusadas, e 20 foram executadas, quase todas sem nenhuma prova além de sonhos e visões. Anos depois, o próprio governo pediu desculpas e indenizou as famílias. Hoje Salem abraça a fama: em outubro, o Halloween dura o mês inteiro, e as ruas se enchem de lojas de tarô, poções e passeios de fantasmas.",
+      en: "In 1692, in the village of Salem, some girls began to have strange fits, and soon the people thought it was witchcraft. More than 150 people were accused, and 20 were executed, almost all without any proof except dreams and visions. Years later, the government itself apologized and paid the families. Today Salem embraces its fame: in October, Halloween lasts the whole month, and the streets fill with tarot shops, potions and ghost tours.",
+    },
+  },
+  'en:b2:20': {
+    boss: { name: "Capitão Ed, o pescador de lagosta", icon: "⚓", about: "Pesca lagosta há quarenta anos e acha que as focas que voltaram às praias estão acabando com o peixe. Só deixa seguir viagem quem debate com ele em inglês sobre pesca e proteção dos animais e reclama do passeio de baleias sem afundar a conversa." },
+    curiosity: {
+      pt: "Cape Cod é um braço de areia em forma de anzol que entra uns cem quilômetros no Atlântico. Em 1620, os peregrinos do navio Mayflower desembarcaram primeiro na ponta do cabo, antes de seguir para Plymouth. O mar come as falésias sem parar, e um dos faróis teve de ser arrastado para trás para não cair. As focas, quase extintas na região, voltaram aos milhares depois de serem protegidas em 1972, e com elas vieram os tubarões-brancos.",
+      en: "Cape Cod is a hook-shaped arm of sand that reaches about a hundred kilometers into the Atlantic. In 1620, the Pilgrims on the Mayflower landed first at the tip of the cape, before going on to Plymouth. The sea eats the cliffs without stopping, and one of the lighthouses had to be moved back so it wouldn’t fall. Seals, almost gone from the region, came back in the thousands after they were protected in 1972, and great white sharks came with them.",
+    },
+  },
 }
