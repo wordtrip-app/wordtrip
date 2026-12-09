@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.58 | 09/12 | #PRNUM | Correção | Trilha de IPA: explicações se sustentam sozinhas (o /ð/ não fala mais em "anterior") e citam o símbolo quando comparam com outro som |
 | — | 09/12 | #142 | Melhoria | Coluna Tipo no histórico (Novidade, Melhoria, Correção, Conteúdo), com todas as versões classificadas |
 | 1.57 | 09/12 | #141 | Melhoria | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |
 | 1.56 | 08/12 | #140 | Novidade | Chefões de cidade e mini chefões de pacote pedem todas as palavras vistas + 80% 🟡/🟢 + 30% 🟢; 🗃️ Bagageiro com os pacotes comprados (botão azul); ⏲️ Lembretes na agenda; listas no padrão dos favoritos (pacotes, IPA, palavras mais difíceis); 📝 Provas do Dashboard reorganizadas |
