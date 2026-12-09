@@ -71,7 +71,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Cada cidade tem um chefão, um personagem local: o feirante do pastel em São Paulo, o Boto-cor-de-rosa em Manaus, o dançarino de tango em Buenos Aires…',
           `Ele abre quando você já viu **todas** as palavras da cidade pelo menos uma vez, ${ready} delas estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
-          'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 em 🟡 ou 🟢 e 15 em 🟢. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
+          'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 amarelas ou verdes e 15 verdes. Na tela do chefão aparece também o que ainda falta. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e a próxima cidade abre. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
@@ -406,7 +406,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Fica na Prática livre e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
           `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Por enquanto só os Básicos têm pacotes.`,
-          'Pacote comprado sai da prateleira e vai para o **🗃️ Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir é azul; o verde fica para comprar.',
+          'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
           `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira.`,

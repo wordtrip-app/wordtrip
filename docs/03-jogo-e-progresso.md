@@ -144,10 +144,13 @@ os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`
   Pacotes em ordem alfabética dentro da prateleira; prateleiras sem pacote mostram os temas "em
   breve" (`COMING_SOON`). Novos pacotes só depois da trilha principal chegar ao B2 (Família e
   Namoro foram exceção por serem essenciais).
-- Pacote comprado sai da prateleira e vai para o **🗃️ Bagageiro** (`/bagageiro`, botão no topo da
+- Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro** (`/bagageiro`, botão no topo da
   lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado); os
-  ditados temáticos comprados também. Lá o botão "Abrir o pacote" é azul (`.button.primary.owned`),
-  para o verde ficar só para comprar.
+  ditados temáticos comprados também. Lá o botão "Abrir o pacote" é o de compra invertido
+  (`.button.primary.owned`: verde-água claro com texto escuro; no tema escuro, fundo escuro com
+  texto claro), para a cor forte ficar só para comprar. A frase das metas do chefão (`BossGoals`)
+  fala em "amarelas ou verdes" sem repetir os emojis do semáforo e, na tela do chefão, diz o que
+  falta (`missingGoals`).
 - Pacote comprado: palavras entram na repetição espaçada com selo 🏪 (km de "demais"); mini chefão
   dá um **ímã de geladeira** (souvenir) colado no motorhome. Palavras novas de pacote têm **cota própria**, liberada
   depois da Sessão do dia (metade das novas da meta, mínimo 5; ver docs/02).

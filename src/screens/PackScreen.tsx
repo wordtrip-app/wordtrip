@@ -182,7 +182,7 @@ export default function PackScreen() {
         </ul>
       </details>
 
-      {owned ? <Link className="button" to="/bagageiro">Voltar ao 🗃️ Bagageiro</Link> : <Link className="button" to="/loja">Voltar à lojinha</Link>}
+      {owned ? <Link className="button" to="/bagageiro">Voltar ao 🧳 Bagageiro</Link> : <Link className="button" to="/loja">Voltar à lojinha</Link>}
     </section>
   )
 }

@@ -6,6 +6,7 @@ quando. PRs só de documentação não sobem a versão.
 
 | Versão | Data | PR | O que mudou |
 |---|---|---|---|
+| 1.57 | 09/12 | #141 | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |
 | 1.56 | 08/12 | #140 | Chefões de cidade e mini chefões de pacote pedem todas as palavras vistas + 80% 🟡/🟢 + 30% 🟢; 🗃️ Bagageiro com os pacotes comprados (botão azul); ⏲️ Lembretes na agenda; listas no padrão dos favoritos (pacotes, IPA, palavras mais difíceis); 📝 Provas do Dashboard reorganizadas |
 | 1.55 | 08/12 | #139 | 🟢 só depois de um acerto digitado (Bom/Fácil com opções já pede digitação na próxima vez); pacotes com cota própria de novas (metade das novas da meta, mínimo 5) depois da Sessão do dia |
 | 1.54 | 08/12 | #138 | Cidades 63 a 66: Toronto, Cataratas do Niágara, Ottawa e Montreal (B2) |
