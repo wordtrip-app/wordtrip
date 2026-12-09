@@ -8,8 +8,8 @@ detalhe), mas não mexe no FSRS das palavras. As trilhas guardam o recorde dos m
 **Padrão das trilhas da Autoescola:** desafios em cadeia; o primeiro está aberto e cada mini chefão
 vencido abre o seguinte, **sem esperar o mapa**. O que está adiante da viagem mostra
 `💡 Recomendado ao …`. Mini chefões vencem com **70%**, não têm limite de tentativas e, se o aluno
-sair no meio, recomeçam do zero (aviso leve). Cada desafio já tentado mostra ao lado do nome a medalha e a melhor nota
-(`🥇 mini chefão vencido · melhor nota: 80%`, ou `🥈`/`🥉 melhor nota: X%`; ver docs/03). Treinos livres têm quantidade escolhida: mínimo 10
+sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título de três linhas, o ícone e
+"Desafio N", a medalha da melhor nota ao lado do assunto e uma linha cinza com a nota ou o progresso (ver docs/03). Treinos livres têm quantidade escolhida: mínimo 10
 (ou tudo, se houver menos), máximo o disponível, até 50 (`roundSize.ts`).
 
 ## 🚗 Autoescola e CNH (`src/school/`)
