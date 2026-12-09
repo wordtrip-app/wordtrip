@@ -61,7 +61,7 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
 
 ## Estudo e jogo
 
-- ⏸️ **🧪 Avaliação automática, decisão final** (teste desde a 1.58): se aprovada, vira o único modo
+- ⏸️ **🧪 Avaliação automática, decisão final** (teste desde a 1.59): se aprovada, vira o único modo
   e saem os botões de nota, o Já sei, a troca escolha → escrita e a chave em Ajustes (docs/02).
 - ✅ **Recalibrar o km estimado por cidade** (≈ 16/12): olhar o `practiceLog` do Ronaldo depois de
   ~2 semanas de uso e ajustar se a prática livre estiver mudando muito o ritmo.
