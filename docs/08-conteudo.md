@@ -16,6 +16,7 @@ histórias), e fica em `src/content/` sob CC BY-NC 4.0. Nada é copiado de dicio
 | `stories.ts` | chefão (nome, ícone, descrição em PT) e curiosidade (PT e EN) de cada cidade, por phaseId |
 | `packs/<tema>.ts`, `packs/index.ts` | pacotes da lojinha (30 palavras cada) |
 | `verbForms.ts` | formas de cada verbo (3ª pessoa, passado, particípio, -ing, irregular); o helper preenche `forms` sozinho |
+| `wordForms.ts` | plurais que fogem da regra (irregular, -ves, igual, -oes, incontável, só no plural) com IPA, e a comparação dos adjetivos (regras de -er/-est, dobra, -ier, more/most, irregulares e a lista dos que não se comparam) |
 | `wordIpa.ts` | IPA das formas verbais e de sinônimos/antônimos (gerado por `scripts/build-word-ipa.mjs`, não editar à mão) |
 | `synonymPt.ts` | tradução dos sinônimos/antônimos que não são lemas do conteúdo |
 | `anchorsA1.ts` | âncora sugerida (Oficina) das 600 palavras do A1, sempre "`<word>` soa como "…": …" |
@@ -82,7 +83,7 @@ ambiguidade.
 3. Importe a fase em `content/index.ts` e acrescente-a ao array `phases` na ordem.
 4. Aumente `SHIPPED` do trecho em `journey.ts`.
 5. Acrescente o chefão e a curiosidade em `stories.ts`.
-6. Verbos novos: forma em `verbForms.ts`. Sinônimos/antônimos que não são lemas: tradução em
+6. Verbos novos: forma em `verbForms.ts`. Substantivo com plural especial: entrada em `NOUN_PLURALS`; adjetivo que não se compara (extinct, vegan): `NOT_COMPARED` (`wordForms.ts`). Sinônimos/antônimos que não são lemas: tradução em
    `synonymPt.ts`. Depois rode `build-word-ipa.mjs` para o IPA deles (precisa do arquivo do CMU;
    instruções no topo do script).
 7. Rode `npm test` (o `content.test.ts` confere quase tudo) e confira as cidades por extenso de

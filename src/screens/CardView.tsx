@@ -7,6 +7,7 @@ import Flag from '../components/Flag.tsx'
 import LightBadge from '../components/LightBadge.tsx'
 import TappableText from '../components/TappableText.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
+import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordChips from '../components/WordChips.tsx'
 import WordPopup from '../components/WordPopup.tsx'
 import type { Accent } from '../db/db.ts'
@@ -101,6 +102,7 @@ export default function CardView() {
         )}
         {sense.note && <p className="muted">💬 {sense.note}</p>}
         {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}
+        <WordFormsTable sense={sense} accent={accent} />
         {(sense.synonyms.length > 0 || sense.antonym) && (
           <div className="word-related">
             {sense.synonyms.length > 0 && <p><span className="muted">Sinônimos:</span> <WordChips words={sense.synonyms} accent={accent} pos={sense.pos} /></p>}

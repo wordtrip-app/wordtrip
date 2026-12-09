@@ -32,6 +32,7 @@ import { insertDictations } from '../dictation/store.ts'
 import Flag from '../components/Flag.tsx'
 import LightBadge from '../components/LightBadge.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
+import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordChips from '../components/WordChips.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import TappableText from '../components/TappableText.tsx'
@@ -469,6 +470,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
             {sense.note && <p className="muted">💬 {sense.note}</p>}
             {check === 'correct' && example.accepted?.length ? <p className="muted">Também valem: {[example.answer, ...example.accepted].filter((a) => a !== typed.trim()).join(', ')}.</p> : null}
             {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}
+            <WordFormsTable sense={sense} accent={accent} />
             {(sense.synonyms.length > 0 || sense.antonym) && (
               <div className="word-related">
                 {sense.synonyms.length > 0 && <p><span className="muted">Sinônimos:</span> <WordChips words={sense.synonyms} accent={accent} pos={sense.pos} /></p>}

@@ -129,7 +129,7 @@ export const MANUAL: ManualGroup[] = [
           'Com ela desligada: no começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, a nota (automática ou nos botões) e quando a palavra volta.',
-          '**➕ Mais sobre a palavra** guarda o resto: nota de uso, o outro sotaque, conjugação, sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
+          '**➕ Mais sobre a palavra** guarda o resto: nota de uso, o outro sotaque, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
           'Toque na ☆ ao lado da palavra para guardá-la nos ⭐ Favoritos.',
           'Toque na 🚨 quando tiver dificuldade com a palavra: ela acende e a palavra vai para a 🔧 Oficina, na frente da fila.',
           '**Erro de forma:** se você escreveu a palavra certa na forma errada (work no lugar de works), a resposta conta como Difícil, não pinta 🔴 e não vai para a Oficina.',
