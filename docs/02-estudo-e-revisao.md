@@ -48,6 +48,29 @@ todas foram vistas, começa outra rodada sem repetir a última. O chefão també
 - **Já sei** (só card novo): troca para escrita; se acertar exato sem tradução e sem dica, aplica
   FSRS "Easy" e o card já fica em escrita (conta como digitado certo), com revisão bem mais distante.
 
+## 🧪 Avaliação automática (`autoGrade.ts`)
+
+Teste em andamento: chave em Ajustes, **ligada por padrão** (`settings.autoGrade`, indefinido =
+ligado). Se aprovada, vira o único modo e os botões saem. Ligada:
+
+- **Card:** campo de digitar sempre visível; **Traduzir**, **Dica** e **Ver alternativas**. Abrir as
+  alternativas troca o campo pelas 4 opções e não fecha mais. Não existe **Já sei** (digitar é o
+  "já sei") nem a troca escolha → escrita: o modo de cada resposta é o que o aluno usou.
+- **Nota:** começa em **Fácil** se digitou, **Bom** se abriu as alternativas; cada ajuda
+  (Traduzir, Dica, typo "Quase!") desce um degrau, até **Difícil**. Errou = **Errei**; erro de forma
+  = **Difícil**. Notas gravadas: Super Fácil 10, Fácil 9, Bom 8, Difícil 5, Errei 2.
+- **⭐ Super Fácil:** só card novo, digitado exato sem nenhuma ajuda, e nunca no modo iniciante nem
+  em frase do dia a dia (o português já aparece). `applySuperEasy`: estado Review com intervalo
+  sorteado de **21 a 30 dias** (🟢) e estabilidade igual ao intervalo; conta como digitado certo.
+- **Mini-diálogo:** começa em Fácil se as lacunas eram digitadas, Bom se eram de escolher; ajudas e
+  typo descem; qualquer fala errada = Errei. Sem Super Fácil.
+- Depois de responder aparece "Nota automática: X · motivo" no lugar dos botões.
+- O `ReviewEntry` grava `autoGraded` e `openedOptions`; `knownShortcut` marca o Super Fácil.
+- Tudo o mais segue igual: 🟢 só com acerto digitado (`capUntyped`), regra do mesmo dia, Oficina,
+  chefões e provas (que já não usam botões).
+
+Desligada, vale o resto desta página (botões, Já sei, escolha → escrita).
+
 ## Respostas aceitas (`src/study/answer.ts`)
 
 - Normaliza caixa, espaços, apóstrofo curvo e pontuação final.
@@ -74,7 +97,9 @@ que faltaram destacadas, `letterDiff`). Se for outra palavra, não mostra dica.
 Toda resposta errada (lições e provas) grava o **tipo do erro** no `ReviewEntry` (`errorKind`):
 3ª pessoa sem -s, -s onde não vai, -ed, irregular, particípio, -ing, plural, singular, forma base,
 ortografia ou palavra trocada. Os tipos de gramática (os que têm assunto na Gramática) são **erro
-de forma**: a palavra certa na forma errada. Nas lições, erro de forma:
+de forma**: a palavra certa na forma errada. Só conta quando o que foi escrito é a mesma palavra
+(outra forma dela, ou regularizada: *goed*); outra palavra, como uma opção errada (*snowboards* no
+lugar de *does*), é erro real. Nas lições, erro de forma:
 - continua aparecendo como errado (tarja vermelha, dica), com a frase "Você sabia a palavra e errou
   só a forma: conta como Difícil e não vai para a Oficina";
 - começa em **Difícil** e a nota fica no máximo **6** (Difícil → FSRS Hard, sem 🔴); o aluno ainda

@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.59 | 09/12 | #144 | Novidade | 🧪 Avaliação automática (teste, ligada por padrão em Ajustes): sem botões de nota; digitar de memória vale Fácil, alternativas escondidas valem Bom, cada ajuda desce um degrau; ⭐ Super Fácil leva a palavra nova direto ao 🟢; opção errada de outra palavra deixa de contar como erro de forma |
 | 1.58 | 09/12 | #143 | Correção | Trilha de IPA: explicações se sustentam sozinhas (o /ð/ não fala mais em "anterior") e citam o símbolo quando comparam com outro som |
 | — | 09/12 | #142 | Melhoria | Coluna Tipo no histórico (Novidade, Melhoria, Correção, Conteúdo), com todas as versões classificadas |
 | 1.57 | 09/12 | #141 | Melhoria | Bagageiro com 🧳 e botão de cores invertidas (verde-água claro); upgrade do motorhome vira ⛺ Barraca no teto e o viajante fala com o próprio personagem nos diálogos; metas do chefão em texto simples, com o que falta |

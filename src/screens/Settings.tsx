@@ -104,7 +104,20 @@ export default function Settings() {
               />
               Tradução da definição já aberta em todo card
             </label>
-            <p className="muted">Ligado, a tradução aparece desde o início e não desconta na nota. Desligado, o botão Traduzir volta a descontar (−3), o que deixa o agendamento das revisões mais preciso. Desligue quando já entender a maioria das definições em inglês.</p>
+            <p className="muted">Ligado, a tradução aparece desde o início e não desconta na nota. Desligado, o botão Traduzir volta a descontar, o que deixa o agendamento das revisões mais preciso. Desligue quando já entender a maioria das definições em inglês.</p>
+          </div>
+
+          <div className="settings-group">
+            <h3>🧪 Avaliação automática (teste)</h3>
+            <label className="toggle">
+              <input
+                type="checkbox"
+                checked={settings.autoGrade !== false}
+                onChange={(e) => update({ autoGrade: e.target.checked })}
+              />
+              O app avalia cada resposta sozinho
+            </label>
+            <p className="muted">Ligado, os botões Errei/Difícil/Bom/Fácil somem: você digita de memória ou abre as alternativas, e a nota vem do que você fez. Digitar sem ajuda vale Fácil (⭐ Super Fácil na primeira vez, direto para 🟢); alternativas valem Bom; cada ajuda (Traduzir, Dica, erro de letra) desce um degrau até Difícil; errar é Errei. Desligado, volta o jeito antigo.</p>
           </div>
 
           <div className="settings-group">

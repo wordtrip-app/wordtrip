@@ -14,6 +14,9 @@ describe('error kinds', () => {
   it('tells a spelling slip from another word', () => {
     expect(errorKind('beach', 'beech', 'beach')).toBe('spelling')
     expect(errorKind('beach', 'river', 'beach')).toBe('word')
+    // A wrong option in the same form is another word, not a form mistake.
+    expect(errorKind('do', 'snowboards', 'does')).toBe('word')
+    expect(errorKind('walk', 'jumped', 'walked')).toBe('word')
   })
 })
 
