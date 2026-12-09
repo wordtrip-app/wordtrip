@@ -51,12 +51,12 @@ async function loadReports() {
   }
 }
 
-/** "Acumulado histórico": everything since the first day, open when the Dashboard opens. */
+/** "Acumulado histórico": everything since the first day. */
 export function TotalReport() {
   const data = useLiveQuery(loadReports)
   if (!data?.total) return null
   return (
-    <Fold title="🧭 Acumulado histórico" info="Tudo o que você fez desde o primeiro dia de viagem." className="manual" open>
+    <Fold title="🧭 Acumulado histórico" info="Tudo o que você fez desde o primeiro dia de viagem." className="manual">
       <Report r={data.total} label="da viagem" />
     </Fold>
   )
