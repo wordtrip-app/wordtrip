@@ -34,7 +34,7 @@ export const a1_07: ExtraExamples = {
   'en:nose:n:1': [x('My ____ is red because I have a cold.', 'nose', 'Meu nariz está vermelho porque estou resfriado.', 'p'), x('Breathe through your ____.', 'nose', 'Respire pelo nariz.', 'i')],
   'en:mouth:n:1': [x('Don\'t talk with your ____ full!', 'mouth', 'Não fale de boca cheia!', 'i'), x('Open your ____, please.', 'mouth', 'Abra a boca, por favor.', 'i')],
   'en:ear:n:1': [x('My ____ hurts after the dive.', 'ear', 'Meu ouvido dói depois do mergulho.', 'p'), x('Rabbits have long ____.', 'ears', 'Os coelhos têm orelhas compridas.', 'p')],
-  'en:tooth:n:1': [x('Brush your ____ before bed.', 'teeth', 'Escove os dentes antes de dormir.', 'i'), x('My son is losing his first ____.', 'tooth', 'Meu filho está perdendo o primeiro dente.', 'c')],
+  'en:tooth:n:1': [x('Brush all your ____ before bed.', 'teeth', 'Escove todos os dentes antes de dormir.', 'i'), x('My son is losing his first ____.', 'tooth', 'Meu filho está perdendo o primeiro dente.', 'c')],
   'en:fever:n:1': [x('The baby has a ____. Call the doctor.', 'fever', 'O bebê está com febre. Chame o médico.', 'p'), x('Drink a lot of water when you have a ____.', 'fever', 'Beba muita água quando estiver com febre.', 'i')],
   'en:sunscreen:n:1': [x('This ____ is good for children.', 'sunscreen', 'Este protetor solar é bom para crianças.', 'p'), x('She is putting ____ on the kids.', 'sunscreen', 'Ela está passando protetor solar nas crianças.', 'c')],
   'en:sick:adj:1': [x('I can\'t go to work. I\'m ____.', 'sick', 'Não posso ir trabalhar. Estou doente.', 'm'), x('My son feels ____ on boats.', 'sick', 'Meu filho fica enjoado em barcos.', 'p')],

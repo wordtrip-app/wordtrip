@@ -227,7 +227,7 @@ export const phase02: Phase = {
       definition: 'the part of your body at the end of your arm, with fingers',
       definitionPt: 'a parte do corpo no fim do braço, com os dedos',
       translationPt: 'mão',
-      examples: [{ tense: 'imperative', text: 'Wash your ____ before you eat.', answer: 'hands', pt: 'Lave as mãos antes de comer.' }],
+      examples: [{ tense: 'imperative', text: 'Wash both ____ before you eat.', answer: 'hands', pt: 'Lave as duas mãos antes de comer.' }],
       synonyms: [],
       topics: ['people'],
     }),

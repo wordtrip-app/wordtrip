@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.63 | 09/12 | #148 | Correção | Plural só é exigido quando a frase obriga: frases ambíguas (*with my ____*) aceitam o singular, 14 frases do A1 reescritas para forçar o plural; Treino de gramática sem opção "errada" que também cabe na frase |
 | 1.62 | 09/12 | #147 | Melhoria | Revisão vence no dia: o Plano de hoje já traz de manhã tudo que vence hoje e só as revisões vencidas gastam a meta; Dashboard com barras na ordem 🔴🟡🟢, amarelo em frágil/firme, revisões que sobram somadas em tom claro no dia seguinte e ⓘ em todos os blocos |
 | 1.61 | 09/12 | #146 | Melhoria | Card novo convida a usar as ajudas (sem chute); escolher a viagem na sincronização pede confirmação |
 | 1.60 | 09/12 | #145 | Conteúdo | Cidades 67 a 70: Quebec, Boston, Salem e Cape Cod (B2) |

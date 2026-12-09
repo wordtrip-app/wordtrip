@@ -34,7 +34,7 @@ export const a1_05: ExtraExamples = {
   'en:chair:n:1': [x('This ____ is very comfortable.', 'chair', 'Esta cadeira é muito confortável.', 'p'), x('We need two more ____ for the party.', 'chairs', 'Precisamos de mais duas cadeiras para a festa.', 'p')],
   'en:shop:n:1': [x('The ____ close at ten on Saturdays.', 'shops', 'As lojas fecham às dez aos sábados.', 'p'), x('There is a nice gift ____ near the hotel.', 'shop', 'Há uma loja de presentes legal perto do hotel.', 'p')],
   'en:price:n:1': [x('The ____ are high in the tourist areas.', 'prices', 'Os preços são altos nas áreas turísticas.', 'p'), x('What\'s the ____ of this hat?', 'price', 'Qual é o preço deste chapéu?', 'p')],
-  'en:gift:n:1': [x('Thank you for the beautiful ____!', 'gift', 'Obrigado pelo presente lindo!'), x('The kids open their ____ on Christmas Eve.', 'gifts', 'As crianças abrem os presentes na véspera de Natal.', 'p')],
+  'en:gift:n:1': [x('Thank you for the beautiful ____!', 'gift', 'Obrigado pelo presente lindo!'), x('The kids open all their ____ on Christmas Eve.', 'gifts', 'As crianças abrem todos os presentes na véspera de Natal.', 'p')],
   'en:holiday:n:1': [x('Monday is a ____. The banks are closed.', 'holiday', 'Segunda é feriado. Os bancos estão fechados.', 'p'), x('Brazil has many ____.', 'holidays', 'O Brasil tem muitos feriados.', 'p')],
   'en:weekend:n:1': [x('What do you do on ____?', 'weekends', 'O que você faz nos fins de semana?', 'p'), x('Have a nice ____!', 'weekend', 'Bom fim de semana!', 'i')],
   'en:delicious:adj:1': [x('Your mother\'s cake is ____!', 'delicious', 'O bolo da sua mãe é delicioso!', 'p'), x('This restaurant has ____ fish.', 'delicious', 'Este restaurante tem um peixe delicioso.', 'p')],

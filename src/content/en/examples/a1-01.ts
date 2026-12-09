@@ -28,7 +28,7 @@ export const a1_01: ExtraExamples = {
   'en:man:n:1': [x('The ____ at the door is the mailman.', 'man', 'O homem na porta é o carteiro.', 'p'), x('Two ____ work at the gas station.', 'men', 'Dois homens trabalham no posto de gasolina.', 'p')],
   'en:woman:n:1': [x('That ____ sells fresh fruit at the market.', 'woman', 'Aquela mulher vende frutas frescas na feira.', 'p'), x('Three ____ work in this shop.', 'women', 'Três mulheres trabalham nesta loja.', 'p')],
   'en:child:n:1': [x("The ____ are playing in the park.", "children", "As crianças estão brincando no parque.", 'c'), x('Our ____ goes to bed at eight.', 'child', 'Nossa criança vai para a cama às oito.', 'p')],
-  'en:friend:n:1': [x('I play soccer with my ____ on Fridays.', 'friends', 'Eu jogo futebol com meus amigos às sextas.', 'p'), x('He is a ____ from work.', 'friend', 'Ele é um amigo do trabalho.', 'p')],
+  'en:friend:n:1': [x('I play soccer with all my ____ on Fridays.', 'friends', 'Eu jogo futebol com todos os meus amigos às sextas.', 'p'), x('He is a ____ from work.', 'friend', 'Ele é um amigo do trabalho.', 'p')],
   'en:house:n:1': [x('All the ____ on this street are white.', 'houses', 'Todas as casas desta rua são brancas.', 'p'), x('Our ____ has a small garden.', 'house', 'Nossa casa tem um jardim pequeno.', 'p')],
   'en:home:n:1': [x('She goes ____ at five o\'clock.', 'home', 'Ela vai para casa às cinco horas.', 'p'), x('Welcome ____! How was your trip?', 'home', 'Bem-vindo de volta! Como foi a viagem?')],
   'en:family:n:1': [x('My ____ eats dinner together every night.', 'family', 'Minha família janta junta toda noite.', 'p'), x('Many ____ visit the park on Sundays.', 'families', 'Muitas famílias visitam o parque aos domingos.', 'p')],

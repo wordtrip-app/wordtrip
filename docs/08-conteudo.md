@@ -42,6 +42,10 @@ Criado com `sense(lemma, pos, ipaUS, ipaUK, {...})` ou, numa fase, `senseAt('A2'
   `answer` = a palavra inteira (lema ou uma forma dele: *wants*, *went*, *children*; nunca
   `____s`), `pt` (tradução da frase completa), `tense` (tag do tempo verbal; omitir se não há
   verbo) e `accepted` (outras respostas que cabem: grafia britânica, sinônimo exato).
+- **Resposta no plural só com frase que obriga o plural** (*my two ____*, *these ____ are*,
+  *____ live here*). Frase ambígua aceita o singular sozinha (docs/02), mas o plural deixa de ser
+  treinado: prefira reescrever. No 🎓 Treino de gramática, nenhuma opção "errada" pode caber na
+  frase (sem *worked* em *I ____ every day*).
 - **Todas as frases usam só o sentido do card.** Outro sentido da mesma palavra vira outro card
   (palavras-coringa voltam em cidades seguintes com sentidos novos).
 - Formas gramaticais crescem com a viagem: presente, 3ª pessoa e plurais desde o início; contínuo
