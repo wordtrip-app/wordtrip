@@ -61,6 +61,8 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
 
 ## Estudo e jogo
 
+- ⏸️ **🧪 Avaliação automática, decisão final** (teste desde a 1.58): se aprovada, vira o único modo
+  e saem os botões de nota, o Já sei, a troca escolha → escrita e a chave em Ajustes (docs/02).
 - ✅ **Recalibrar o km estimado por cidade** (≈ 16/12): olhar o `practiceLog` do Ronaldo depois de
   ~2 semanas de uso e ajustar se a prática livre estiver mudando muito o ritmo.
 - ✅ **Interface em inglês**, sugerida ao chegar no B1 (o campo `uiLanguage` já existe no perfil,
@@ -87,6 +89,7 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
 ## Pendências do Ronaldo (testes no uso real)
 
 - Testar a sincronização também no computador.
+- Usar a 🧪 Avaliação automática por alguns dias e decidir se fica como único modo.
 - Lembrar qual era a outra "regrinha chata" que faltou na Gramática, se não estiver lá.
 
 ## Limitações conhecidas

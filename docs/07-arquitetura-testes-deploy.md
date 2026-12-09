@@ -20,8 +20,9 @@
 | `components/` | peças reutilizáveis (Fold, Info, FeatureGate, Recommend, LightBadge, TrafficLight, DialoguePlayer, DictationCard, StreakCalendar…) |
 | `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, versão |
 
-`scripts/`: `build-dictionary.mjs` (gera o WordNet, roda no `predev`/`prebuild`) e
-`build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
+`scripts/`: `build-dictionary.mjs` (gera o WordNet, roda no `predev`/`prebuild`),
+`simulate-grading.ts` (compara os botões de nota com a 🧪 avaliação automática num aluno simulado;
+`node scripts/simulate-grading.ts`) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
 rodar à mão quando entrarem verbos ou sinônimos novos).
 
 ## Padrões de código

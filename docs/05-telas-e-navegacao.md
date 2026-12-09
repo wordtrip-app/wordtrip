@@ -95,7 +95,7 @@ provas · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por te
 
 ## Ajustes (blocos retráteis)
 
-🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, pomodoro) ·
+🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
