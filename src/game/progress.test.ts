@@ -2,7 +2,7 @@ import { createEmptyCard, State } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import { cities, phases } from '../content/index.ts'
 import type { StudyCard } from '../db/db.ts'
-import { bossGoals, fuel, levelOf, routeProgress, totalKm, unlockedPhaseIds } from './progress.ts'
+import { bossGoals, fuel, missingGoals, levelOf, routeProgress, totalKm, unlockedPhaseIds } from './progress.ts'
 
 const now = new Date('2026-11-28T12:00:00Z')
 
@@ -61,6 +61,12 @@ describe('routeProgress', () => {
     expect(routeProgress(cities, phases, fewGreen, [], undefined, [id])[0]).toMatchObject({ goalsMet: false, bossReady: true })
     const lost = { phaseId: id, at: now, correct: 5, total: 20, passed: false }
     expect(routeProgress(cities, phases, fewGreen, [lost])[0].bossReady).toBe(true)
+  })
+  it('says what is still missing, leaving out the goals already met', () => {
+    const goals = bossGoals(30)
+    expect(missingGoals({ goals, seen: 28, learning: 28, learned: 0 })).toEqual(['ver 2 palavras pela primeira vez', 'mais 9 verdes'])
+    expect(missingGoals({ goals, seen: 30, learning: 22, learned: 1 })).toEqual(['mais 1 amarela ou verde', 'mais 8 verdes'])
+    expect(missingGoals({ goals, seen: 30, learning: 15, learned: 9 })).toEqual([])
   })
   it('rounds the goals up', () => {
     expect(bossGoals(50)).toEqual({ seen: 50, ready: 40, green: 15 })

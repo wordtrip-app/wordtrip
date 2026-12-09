@@ -9,8 +9,8 @@
   --red: #dc2626;
   --yellow: #ca8a04;
   --green: #16a34a;
-  --owned: #1d4ed8;
-  --owned-text: #ffffff;
+  --owned: #ccfbf1;
+  --owned-text: #115e59;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
@@ -26,8 +26,8 @@
     --primary: #2dd4bf;
     --primary-text: #042f2e;
     --border: #1e293b;
-    --owned: #60a5fa;
-    --owned-text: #0b1a33;
+    --owned: #134e4a;
+    --owned-text: #99f6e4;
     color-scheme: dark;
   }
 }
@@ -39,8 +39,8 @@
     --primary: #2dd4bf;
     --primary-text: #042f2e;
     --border: #1e293b;
-    --owned: #60a5fa;
-    --owned-text: #0b1a33;
+    --owned: #134e4a;
+    --owned-text: #99f6e4;
     color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -793,8 +793,8 @@ details.shelf > summary h2 { display: inline; }
 .section-title { margin: 16px 0 4px; }
 .card-view-example + .card-view-example { margin-top: 10px; }
 .on-primary-muted { color: inherit; opacity: 0.85; font-weight: 500; }
-/* Packs already bought (Bagageiro): blue, so green stays for buying. */
-.button.primary.owned { background: var(--owned); color: var(--owned-text); }
+/* Packs already bought (Bagageiro): the buy button inverted (light background, dark text), so the strong color stays for buying. */
+.button.primary.owned { background: var(--owned); color: var(--owned-text); border: 1px solid var(--owned-text); }
 .grammar-challenge { border-top: 1px solid var(--border); padding: 6px 0; }
 .grammar-challenge > p { margin: 6px 0; }
 .chip:disabled { opacity: 0.55; }

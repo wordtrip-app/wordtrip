@@ -1,21 +1,18 @@
-import type { BossGoalCounts } from '../game/progress.ts'
-
-export interface BossGoalsProgress {
-  goals: BossGoalCounts
-  seen: number
-  learning: number
-  learned: number
-}
+import { missingGoals, type BossGoalsProgress } from '../game/progress.ts'
 
 /**
- * One line with the three goals that open a boss (city or shop pack); `showNow` adds the current
- * counts (screens without the traffic light). `who` names the boss ("o chefão", "o mini-chefão").
+ * The goals that open a boss (city or shop pack), in plain words: the traffic-light emojis are kept
+ * for the counts on screen, not repeated in the sentence. `showNow` adds what is still missing
+ * (screens without the traffic light). `who` names the boss ("o chefão", "o mini-chefão").
  */
 export default function BossGoals({ progress: p, showNow = false, who = 'o chefão' }: { progress: BossGoalsProgress; showNow?: boolean; who?: string }) {
+  const missing = missingGoals(p)
   return (
     <p className="muted boss-goals">
-      ⚔️ Para abrir {who}: ver <strong>todas as {p.goals.seen} palavras</strong> pelo menos uma vez, <strong>{p.goals.ready} em 🟡 ou 🟢</strong> e <strong>{p.goals.green} em 🟢</strong>.
-      {showNow && <> Agora: {p.seen} vistas, {p.learning + p.learned} em 🟡 ou 🟢 e {p.learned} 🟢.</>}
+      ⚔️ {capitalize(who)} abre quando você já viu as <strong>{p.goals.seen} palavras</strong>, pelo menos <strong>{p.goals.ready}</strong> estão amarelas ou verdes e <strong>{p.goals.green}</strong> estão verdes.
+      {showNow && missing.length > 0 && <> Falta: {missing.join(', ')}.</>}
     </p>
   )
 }
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)

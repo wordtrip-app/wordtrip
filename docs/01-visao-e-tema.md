@@ -49,7 +49,7 @@ O aluno é um viajante que dirige um motorhome da sua cidade até Nova York.
   uma **curiosidade** sobre o lugar em português e inglês (`src/content/en/stories.ts`).
 - Vencer o chefão dá o **cartão-postal** da cidade, a **recompensa pessoal** que o aluno definiu
   (opcional, do mundo real) e abre a próxima cidade. Cruzar uma fronteira dá um **upgrade
-  visual** ao motorhome (bagageiro, suporte de bicicletas, placas solares, pintura nova).
+  visual** ao motorhome (barraca no teto, suporte de bicicletas, placas solares, pintura nova).
 - **Km** medem o estudo; cada km vira 1 **⛽ combustível**, gasto na lojinha do posto.
 - O painel do motorhome **cresce com a viagem**: recursos aparecem trancados (🔒, como numa
   vitrine) e abrem em marcos (CNH ou chefões). A lista fica na **Garagem**.

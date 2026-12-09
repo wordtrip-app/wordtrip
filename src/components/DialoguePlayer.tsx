@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import type { Dialogue, DialogueTurn } from '../content/types.ts'
-import type { Accent } from '../db/db.ts'
 import { hintFor } from '../study/answer.ts'
 import { checkTurn, filled, hasGap, isTyped, turnOptions, type TurnResult } from '../study/dialogue.ts'
 import { canSpeak, speak } from '../study/speech.ts'
 import Flag from './Flag.tsx'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db, type Accent } from '../db/db.ts'
+import { characterIcon } from '../game/traveler.ts'
 
 // Plays a conversation line by line: the other person's lines are shown (with audio) and the
 // traveler answers each of their own lines, choosing or typing. Used by the mini-dialogue card and
@@ -23,6 +25,8 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
   onHelp?: (help: 'hint' | 'translation') => void
   onFinish: (results: TurnResult[]) => void
 }) {
+  // The traveler's own character speaks for "you" (the one picked in Ajustes).
+  const youIcon = characterIcon(useLiveQuery(() => db.profile.get('me'))?.character ?? 'male')
   const [results, setResults] = useState<TurnResult[]>([])
   const [translated, setTranslated] = useState(false)
   const [hinted, setHinted] = useState<number | null>(null)
@@ -59,7 +63,7 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
       <p className="translation"><Flag country="BR" /> {dialogue.scenePt}</p>
       <div className="bubbles">
         {dialogue.turns.slice(0, shownUpTo + 1).map((t, i) => (
-          <Bubble key={i} turn={t} partnerIcon={dialogue.partner.icon} result={answered.get(i)} active={i === current}
+          <Bubble key={i} turn={t} partnerIcon={dialogue.partner.icon} youIcon={youIcon} result={answered.get(i)} active={i === current}
             hint={i === hinted && t.answer ? hintFor(t.answer) : undefined} showPt={translated || finished} accent={accent} />
         ))}
       </div>
@@ -91,8 +95,8 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
   )
 }
 
-function Bubble({ turn, partnerIcon, result, active, hint, showPt, accent }: {
-  turn: DialogueTurn; partnerIcon: string; result?: TurnResult; active: boolean; hint?: string; showPt: boolean; accent: Accent
+function Bubble({ turn, partnerIcon, youIcon, result, active, hint, showPt, accent }: {
+  turn: DialogueTurn; partnerIcon: string; youIcon: string; result?: TurnResult; active: boolean; hint?: string; showPt: boolean; accent: Accent
 }) {
   const mine = turn.speaker === 'you'
   const state = result ? (result.check === 'wrong' ? 'bubble-wrong' : 'bubble-ok') : ''
@@ -103,7 +107,7 @@ function Bubble({ turn, partnerIcon, result, active, hint, showPt, accent }: {
   else body = <span className="muted">…</span>
   return (
     <div className={`bubble-row ${mine ? 'mine' : ''}`}>
-      <span className="bubble-who" aria-hidden="true">{mine ? '🧳' : partnerIcon}</span>
+      <span className="bubble-who" aria-hidden="true">{mine ? youIcon : partnerIcon}</span>
       <div className={`bubble ${mine ? 'bubble-you' : 'bubble-them'} ${state} ${active ? 'bubble-active' : ''}`}>
         {body}
         {result && result.check === 'wrong' && <p className="bubble-note">✘ Você respondeu “{result.given || '…'}”</p>}

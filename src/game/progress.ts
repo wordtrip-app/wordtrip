@@ -32,6 +32,26 @@ export const meetsBossGoals = (total: number, now: BossGoalCounts) => {
   return total > 0 && now.seen >= goals.seen && now.ready >= goals.ready && now.green >= goals.green
 }
 
+/** Where a boss stands against its goals (a city or a shop pack). */
+export interface BossGoalsProgress {
+  goals: BossGoalCounts
+  seen: number
+  learning: number
+  learned: number
+}
+
+/** What is still missing for each goal, in words, leaving out the goals already met. */
+export function missingGoals(p: BossGoalsProgress): string[] {
+  const missing: string[] = []
+  const unseen = p.goals.seen - p.seen
+  const notReady = p.goals.ready - (p.learning + p.learned)
+  const notGreen = p.goals.green - p.learned
+  if (unseen > 0) missing.push(`ver ${unseen} ${unseen === 1 ? 'palavra' : 'palavras'} pela primeira vez`)
+  if (notReady > 0) missing.push(`mais ${notReady} ${notReady === 1 ? 'amarela ou verde' : 'amarelas ou verdes'}`)
+  if (notGreen > 0) missing.push(`mais ${notGreen} ${notGreen === 1 ? 'verde' : 'verdes'}`)
+  return missing
+}
+
 /**
  * Km driven: every answer moves the motorhome (the same points the study screen gives, stored
  * as `xp` on each day). Km never goes down and sets the traveler's level.

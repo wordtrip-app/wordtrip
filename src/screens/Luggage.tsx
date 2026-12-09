@@ -24,7 +24,7 @@ export default function Luggage() {
   return (
     <section className="screen">
       <p className="eyebrow">🏪 Lojinha do posto</p>
-      <h1>🗃️ Bagageiro</h1>
+      <h1>🧳 Bagageiro</h1>
       <p>Os pacotes que você já comprou ficam guardados aqui, no bagageiro do motorhome, separados pelas mesmas prateleiras da lojinha.</p>
 
       {groups.length === 0 && dictations.length === 0 && (

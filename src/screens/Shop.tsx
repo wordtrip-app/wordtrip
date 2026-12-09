@@ -49,7 +49,7 @@ export default function Shop() {
       </div>
 
       {ownedCount > 0 && (
-        <Link className="button primary owned" to="/bagageiro">🗃️ Bagageiro <span className="on-primary-muted">· {ownedCount} {ownedCount === 1 ? 'pacote comprado' : 'pacotes comprados'}</span></Link>
+        <Link className="button primary owned" to="/bagageiro">🧳 Bagageiro <span className="on-primary-muted">· {ownedCount} {ownedCount === 1 ? 'pacote comprado' : 'pacotes comprados'}</span></Link>
       )}
 
       {message && <p className="shop-message" role="status">{message}</p>}
@@ -96,7 +96,7 @@ export default function Shop() {
                 ))}
               </ul>
             )}
-            {all.length > 0 && onShelf.length === 0 && <p className="muted">Você já tem todos os pacotes desta prateleira. Eles estão no 🗃️ Bagageiro.</p>}
+            {all.length > 0 && onShelf.length === 0 && <p className="muted">Você já tem todos os pacotes desta prateleira. Eles estão no 🧳 Bagageiro.</p>}
             {COMING_SOON[shelf.shelf].length > 0 && <p className="muted">Em breve: {[...COMING_SOON[shelf.shelf]].sort((a, b) => a.localeCompare(b, 'pt')).join(', ')}.</p>}
           </details>
         )
@@ -105,7 +105,7 @@ export default function Shop() {
       <details className="card shelf">
         <summary><h2>🎧 Ditados temáticos <span className="muted">· {fmt(DICTATION_PACK_PRICE)} ⛽ cada</span></h2></summary>
         <p>Vinte frases de uma situação da viagem, lidas em voz alta para você escrever. Cada rodada traz 10 frases, começando pelas que você ainda não domina.</p>
-        {dictationsLeft === 0 && <p className="muted">Você já tem todos os ditados. Eles estão no 🗃️ Bagageiro.</p>}
+        {dictationsLeft === 0 && <p className="muted">Você já tem todos os ditados. Eles estão no 🧳 Bagageiro.</p>}
         {dictationsLeft > 0 && (
           <ul className="packs">
             {dictationPacks.filter((p) => !ownsPack(p.id, purchases)).sort((a, b) => a.name.localeCompare(b.name, 'pt')).map((pack) => {
