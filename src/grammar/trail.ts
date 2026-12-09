@@ -42,14 +42,18 @@ export const GROUPS: GrammarGroup[] = [
   },
   {
     id: 'rules', icon: '📐', name: 'Regrinhas',
-    about: 'As escolhas pequenas que mais confundem brasileiros: artigos, plural e preposições.',
+    about: 'As escolhas pequenas que mais confundem brasileiros: artigos, plural, posse, comparações e preposições.',
     challenges: [
       c('a-an', 'Vale o SOM: an antes de som de vogal (an hour), a antes de consoante (a university).'),
       c('plural', 'Plural com -s, -es ou -ies; irregulares como children, people e men.'),
       c('prep-time', 'at para horas, on para dias e datas, in para meses, anos e partes do dia.'),
       c('prep-place', 'in dentro de algo e cidades, on superfícies e ruas, at pontos e endereços.'),
+      c('possessive', 'O dono vem antes: her parents, my son’s dog, the boys’ dog.'),
       c('much-many', 'many com contáveis no plural (many friends), much com incontáveis (much water).'),
+      c('comparative', 'Curto + -er + than (bigger than), longo com more (more famous than); good → better.'),
       c('the-places', 'Países sem the (Brazil), exceto republic, kingdom, states e plurais (the US).'),
+      c('possessive-2', 'Sem a coisa depois: mine, yours, hers; whose = de quem; a friend of mine.'),
+      c('superlative', 'the + curto + -est (the biggest) ou the most + longo (the most famous); good → the best.'),
       c('for-since', 'for + período (for two years); since + ponto de início (since 2020).'),
       c('make-do', 'make para criar ou produzir (make a cake); do para tarefas (do homework).'),
       c('say-tell', 'tell pede a pessoa logo depois (tell me); say não (say hello).'),
@@ -97,7 +101,8 @@ export function grammarBeaten(topic: Topic, lessons: SchoolLesson[]): boolean {
 
 /** The first challenge of each group is open; the next ones open with the mini boss before them. */
 export function grammarChallengeOpen(group: GrammarGroup, index: number, lessons: SchoolLesson[]): boolean {
-  return index === 0 || grammarBeaten(group.challenges[index - 1].topic, lessons)
+  // A challenge already beaten stays open even if a new one was later added before it.
+  return index === 0 || grammarBeaten(group.challenges[index].topic, lessons) || grammarBeaten(group.challenges[index - 1].topic, lessons)
 }
 
 /** Answers trained per topic (each practice answer is logged with its topic). */

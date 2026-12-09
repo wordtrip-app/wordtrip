@@ -110,8 +110,8 @@ export const GRAMMAR_TOPIC_OPENS: Record<string, Milestone> = {
   'present-simple': 'start', 'present-negative': 'start', 'present-continuous': 'en:a1:05', 'past-simple': 'en:a1:08',
   'future-will': 'en:a1:12', 'going-to': 'en:a2:06', 'present-perfect': 'en:a2:12',
   // Regrinhas
-  'a-an': 'start', 'plural': 'start', 'prep-time': 'en:a1:03', 'prep-place': 'en:a1:03', 'much-many': 'en:a1:12',
-  'the-places': 'en:a2:01', 'for-since': 'en:a2:07', 'make-do': 'en:a2:12', 'say-tell': 'en:a2:12',
+  'a-an': 'start', 'plural': 'start', 'prep-time': 'en:a1:03', 'prep-place': 'en:a1:03', 'possessive': 'en:a1:04',
+  'much-many': 'en:a1:12', 'comparative': 'en:a1:12', 'the-places': 'en:a2:01', 'possessive-2': 'en:a2:03', 'superlative': 'en:a2:05', 'for-since': 'en:a2:07', 'make-do': 'en:a2:12', 'say-tell': 'en:a2:12',
   // Conectivos
   'link-basic': 'start', 'link-sequence': 'en:a1:12', 'link-contrast': 'en:a2:07', 'link-talk': 'en:a2:12', 'link-formal': 'en:b1:12',
   // Armadilhas: useful from day one

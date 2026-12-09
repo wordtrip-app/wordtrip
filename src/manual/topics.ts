@@ -299,6 +299,7 @@ export const MANUAL: ManualGroup[] = [
         title: '📝 Gramática',
         bullets: [
           'Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas.',
+          '📐 Regrinhas: a/an, plural, preposições, posse (my son’s dog, a friend of mine), comparativos e superlativos (bigger than, the biggest), much/many e outras escolhas pequenas.',
           '🪤 Armadilhas: pronúncias que constrangem (beach × bitch), falsos cognatos (actually × atualmente) e frases que soam grosseiras (I want… × Could I have…).',
           'Cada desafio tem treino de 10 frases e um mini chefão de 10 perguntas, que aparece depois de 10 frases treinadas.',
           'Ao entrar, só o próximo desafio a vencer fica aberto.',
