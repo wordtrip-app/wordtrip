@@ -10,6 +10,15 @@ describe('IPA sounds', () => {
     }
   })
 
+  it('every explanation stands alone, without pointing to a neighboring sound', () => {
+    // Cards come in random order, so "the previous one" means nothing to the learner.
+    const implicit = /anterior|\bo de cima|\bacima|seguinte|pr[óo]ximo|como o outro|a mesma posi|o mesmo som/i
+    for (const s of SOUNDS) {
+      expect(s.pt, s.id).not.toMatch(implicit)
+      if (s.tip) expect(s.tip, s.id).not.toMatch(implicit)
+    }
+  })
+
   it('minimal pairs point to existing sounds and differ', () => {
     for (const p of MINIMAL_PAIRS) {
       expect(p.a).not.toBe(p.b)

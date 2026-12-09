@@ -24,6 +24,10 @@ Conteúdo das trilhas fica nas pastas delas: `school/lessons.ts`, `numbers/deck.
 `ipa/sounds.ts`, `directions/trail.ts`, `grammar/rules.ts`, `dictation/packs.ts`. Os níveis
 (`LEGS`) com as cidades por extenso ficam em `content/legs.ts` (usado no manual).
 
+Na IPA, cada explicação (`pt` e `tip`) precisa se sustentar sozinha, porque os cards vêm em
+ordem aleatória: nada de "o anterior" ou "o de cima". Ao comparar com outro som, cite o símbolo
+e uma palavra de exemplo (ex.: "a versão com voz do /θ/ de *think*"). Um teste confere.
+
 ## Formato de um sentido (`types.ts` → `Sense`)
 
 Criado com `sense(lemma, pos, ipaUS, ipaUK, {...})` ou, numa fase, `senseAt('A2')` / `senseAt('B1')`:
