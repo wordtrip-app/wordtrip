@@ -64,6 +64,9 @@ export interface Settings {
   cheersShown?: string[]
   /** Modo iniciante: the definition's translation comes open on every card, with no penalty. */
   beginnerMode: boolean
+  /** 🧪 Automatic grading (test): the app grades each answer from what the learner did, without the
+   * four buttons (see src/study/autoGrade.ts). Undefined = on. */
+  autoGrade?: boolean
   /** Version of the km scale the saved km were computed with (see src/game/kmMigration.ts). */
   kmScale?: number
 }
@@ -127,6 +130,10 @@ export interface ReviewEntry {
   exam?: boolean
   /** The kind of a wrong answer (from v1.53 on). A form mistake (-s, -ed…) means the word was known. */
   errorKind?: ErrorKind
+  /** Automatic grading: the grade came from the app, not from the buttons (from v1.59 on). */
+  autoGraded?: boolean
+  /** Automatic grading: the options were opened before answering. */
+  openedOptions?: boolean
 }
 
 /** A word the learner wrote themselves (Explorer mode, kept in the "Diário de bordo"). */

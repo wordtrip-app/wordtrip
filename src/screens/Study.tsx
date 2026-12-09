@@ -14,7 +14,8 @@ import FavoriteStar from '../components/FavoriteStar.tsx'
 import StruggleFlag from '../components/StruggleFlag.tsx'
 import { errorKind, isFormError } from '../study/errorKind.ts'
 import CheerPopup from '../components/CheerPopup.tsx'
-import { applyKnownShortcut, applyReview, lightOf } from '../study/scheduler.ts'
+import { applyKnownShortcut, applyReview, applySuperEasy, lightOf } from '../study/scheduler.ts'
+import { AUTO_LABEL, AUTO_SCORE, autoGrade, autoRating, autoReason, type AutoGrade, type AutoGradeInput } from '../study/autoGrade.ts'
 import { timeUntil } from '../study/when.ts'
 import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.ts'
 import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
@@ -80,6 +81,8 @@ export default function Study() {
   const [accent, setAccent] = useState<Accent>('US')
   const [soundEffects, setSoundEffects] = useState(true)
   const [beginnerMode, setBeginnerMode] = useState(false)
+  // 🧪 Automatic grading (Ajustes): on unless turned off.
+  const [auto, setAuto] = useState(true)
   // Why a pack session has no new words (shown when it comes out empty).
   const [packBlock, setPackBlock] = useState<{ block?: PackBlock; limit: number } | null>(null)
 
@@ -95,6 +98,7 @@ export default function Study() {
       setAccent(s.accent)
       setSoundEffects(s.soundEffects)
       setBeginnerMode(s.beginnerMode)
+      setAuto(s.autoGrade !== false)
     })
   }, [kind, detourId, phaseId, packId, roundKey])
 
@@ -170,6 +174,7 @@ export default function Study() {
           key={item.card.id + index}
           item={item}
           accent={accent}
+          auto={auto}
           soundEffects={soundEffects}
           onDone={(gained, updated) => {
             setXp((x) => x + gained)
@@ -184,6 +189,7 @@ export default function Study() {
         item={item}
         accent={accent}
         beginnerMode={beginnerMode}
+        auto={auto}
         soundEffects={soundEffects}
         onDone={(gained, updated) => {
           setXp((x) => x + gained)
@@ -198,11 +204,13 @@ export default function Study() {
   )
 }
 
-function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
+function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   item: QueueItem
   accent: Accent
   /** Modo iniciante: the definition's translation is open from the start and costs nothing. */
   beginnerMode: boolean
+  /** 🧪 Automatic grading: type from memory or open the options; no rating buttons. */
+  auto: boolean
   soundEffects: boolean
   onDone: (xp: number, updated: StudyCard) => void
 }) {
@@ -217,6 +225,10 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
   const [knownAttempt, setKnownAttempt] = useState(false)
   const [usedTranslation, setUsedTranslation] = useState(false)
   const [usedHint, setUsedHint] = useState(false)
+  // Automatic grading: the options stay hidden until the learner opens them (then they count).
+  const [openedOptions, setOpenedOptions] = useState(false)
+  // Drawn once, so the Super Fácil interval (21–30 days) doesn't change while the card is on screen.
+  const [superEasyRoll] = useState(Math.random)
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<AnswerCheck | null>(null)
   const [selfScore, setSelfScore] = useState(() => lastSelfScore)
@@ -240,22 +252,34 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
   // What kind of mistake a wrong answer was; the right word in the wrong form counts as "Difícil".
   const kind = check === 'wrong' && typed.trim() ? errorKind(sense.lemma, typed, example.answer) : undefined
   const formError = isFormError(kind)
-  const score = finalScore({ selfScore, correct, typo: check === 'typo', usedTranslation, usedHint, formError })
+  // How the card is answered: with automatic grading, typing unless the options were opened.
+  const answerMode = auto ? (openedOptions ? 'choice' : 'typing') : mode
+  const autoInput = {
+    correct, typed: !openedOptions, typo: check === 'typo', usedTranslation, usedHint, formError, isNew,
+    // With the Portuguese shown from the start, typing the word is a translation, not a recall.
+    superEasyAllowed: !beginnerMode && !isPhrase,
+  }
+  const grade: AutoGrade | null = auto && answered ? autoGrade(autoInput) : null
+  const score = grade ? AUTO_SCORE[grade] : finalScore({ selfScore, correct, typo: check === 'typo', usedTranslation, usedHint, formError })
   // The card as it will be saved, recomputed while the slider moves, so the learner sees
   // the new traffic-light color and when the word comes back before pressing "Continuar".
   const updated = useMemo(() => {
     if (!answeredAt) return null
-    const reviewed = shortcutConfirmed
-      ? applyKnownShortcut(card, answeredAt)
-      : applyReview({ ...card, mode }, toRating(score), score, correct, answeredAt)
+    const reviewed = grade === 'superEasy'
+      ? applySuperEasy(card, answeredAt, () => superEasyRoll)
+      : grade
+        ? applyReview({ ...card, mode: answerMode }, autoRating(grade), score, correct, answeredAt)
+        : shortcutConfirmed
+          ? applyKnownShortcut(card, answeredAt)
+          : applyReview({ ...card, mode }, toRating(score), score, correct, answeredAt)
     return { ...reviewed, seenExamples: nextSeen(sense.examples.length, card.seenExamples, exampleIndex) }
-  }, [answeredAt, shortcutConfirmed, card, mode, score, correct, sense.examples.length, exampleIndex])
+  }, [answeredAt, grade, superEasyRoll, answerMode, shortcutConfirmed, card, mode, score, correct, sense.examples.length, exampleIndex])
 
   function submit(answer: string) {
     setTyped(answer)
     // The best match among the answer and the other words that fit the blank.
     // Choosing has no typos: a near-miss option ("vacations") is simply wrong.
-    const result: AnswerCheck = mode === 'choice' ? (answer === example.answer ? 'correct' : 'wrong') : checkBest(answer, [example.answer, ...(example.accepted ?? [])])
+    const result: AnswerCheck = answerMode === 'choice' ? (answer === example.answer ? 'correct' : 'wrong') : checkBest(answer, [example.answer, ...(example.accepted ?? [])])
     setCheck(result)
     setAnsweredAt(new Date())
     // A wrong answer is capped at 3 anyway, so start the slider in the "Errei" band; a form
@@ -273,23 +297,24 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
     if (!updated || !answeredAt) return
     const now = answeredAt
     const finalValue = shortcutConfirmed ? 10 : score
-    if (correct && !shortcutConfirmed) lastSelfScore = selfScore
+    if (correct && !shortcutConfirmed && !grade) lastSelfScore = selfScore
     const gained = await saveAnswer(
       updated,
       {
         cardId: card.id,
         senseId: sense.id,
         at: now,
-        mode,
-        selfScore: shortcutConfirmed ? 10 : selfScore,
+        mode: answerMode,
+        selfScore: grade ? score : shortcutConfirmed ? 10 : selfScore,
         finalScore: finalValue,
         correct,
         typo: check === 'typo',
         usedTranslation,
         usedHint,
-        knownShortcut: shortcutConfirmed,
+        knownShortcut: grade ? grade === 'superEasy' : shortcutConfirmed,
         durationMs: Date.now() - startedAt,
         ...(kind ? { errorKind: kind } : {}),
+        ...(grade ? { autoGraded: true, openedOptions } : {}),
       },
       isNew,
     )
@@ -342,13 +367,16 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
           <div className="tools">
             {sense.definitionPt && !beginnerMode && !isPhrase && <button onClick={() => setUsedTranslation(true)} disabled={usedTranslation}>Traduzir</button>}
             <button onClick={() => setUsedHint(true)} disabled={usedHint}>Dica</button>
-            {isNew && mode === 'choice' && !knownAttempt && (
+            {auto && !openedOptions && <button onClick={() => setOpenedOptions(true)}>Ver alternativas</button>}
+            {!auto && isNew && mode === 'choice' && !knownAttempt && (
               <button onClick={() => { setKnownAttempt(true); setMode('typing') }}>Já sei</button>
             )}
           </div>
           {knownAttempt && <p className="muted">Digite a palavra sem ajuda. Se acertar, ela vai direto para uma revisão bem mais distante.</p>}
 
-          {mode === 'choice' ? (
+          {auto && !openedOptions && <p className="muted">Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.</p>}
+
+          {answerMode === 'choice' ? (
             <div className="choices">
               {options.map((o) => (
                 <button key={o} className="choice" onClick={() => submit(o)}>{o}</button>
@@ -447,7 +475,9 @@ function CardView({ item, accent, beginnerMode, soundEffects, onDone }: {
             </details>
           </details>
 
-          {shortcutConfirmed ? (
+          {grade ? (
+            <AutoGradeNote grade={grade} input={autoInput} />
+          ) : shortcutConfirmed ? (
             <p className="muted">Confirmado! Essa palavra já está na sua bagagem e só volta daqui a alguns dias.</p>
           ) : (
             <ScoreSlider selfScore={selfScore} onChange={setSelfScore} score={score} />
@@ -525,6 +555,17 @@ function ScoreSlider({ selfScore, onChange, score }: { selfScore: number; onChan
   )
 }
 
+/** Automatic grading: the grade the app gave, and why. */
+function AutoGradeNote({ grade, input }: { grade: AutoGrade; input: AutoGradeInput }) {
+  const reason = autoReason(input)
+  return (
+    <div className="rating" role="note">
+      <p><span className="muted">Nota automática:</span> <strong>{AUTO_LABEL[grade]}</strong> <span className="muted">· {reason}</span></p>
+      {grade === 'superEasy' && <p className="muted">Primeira vez, digitada sem nenhuma ajuda: vai direto para 🟢 e só volta daqui a 3 ou 4 semanas.</p>}
+    </div>
+  )
+}
+
 /** When the card comes back, with the dot of the color it will have. */
 function LightChange({ after, at }: { after: StudyCard; at: Date }) {
   const back = timeUntil(after.fsrs.due, at)
@@ -540,9 +581,11 @@ function LightChange({ after, at }: { after: StudyCard; at: Date }) {
  * A mini-dialogue: the whole scene is one card. It starts with choices and moves to typing like
  * the words; it counts as right only when every line is right (typos allowed).
  */
-function DialogueCard({ item, accent, soundEffects, onDone }: {
+function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
   item: QueueItem
   accent: Accent
+  /** 🧪 Automatic grading: typed lines start at Fácil, chosen ones at Bom; no rating buttons. */
+  auto: boolean
   soundEffects: boolean
   onDone: (xp: number, updated: StudyCard) => void
 }) {
@@ -559,18 +602,21 @@ function DialogueCard({ item, accent, soundEffects, onDone }: {
   const right = results ? rightCount(results) : 0
   const correct = results !== null && right === total
   const typo = results?.some((r) => r.check === 'typo') ?? false
-  const score = finalScore({ selfScore, correct, typo, usedTranslation, usedHint })
+  const autoInput = { correct, typed: card.mode === 'typing', typo, usedTranslation, usedHint, isNew, superEasyAllowed: false }
+  const grade: AutoGrade | null = auto && results ? autoGrade(autoInput) : null
+  const score = grade ? AUTO_SCORE[grade] : finalScore({ selfScore, correct, typo, usedTranslation, usedHint })
   const updated = useMemo(
-    () => (answeredAt ? applyReview(card, toRating(score), score, correct, answeredAt) : null),
-    [answeredAt, card, score, correct],
+    () => (answeredAt ? applyReview(card, grade ? autoRating(grade) : toRating(score), score, correct, answeredAt) : null),
+    [answeredAt, card, grade, score, correct],
   )
 
   async function next() {
     if (!updated || !answeredAt) return
-    if (correct) lastSelfScore = selfScore
+    if (correct && !grade) lastSelfScore = selfScore
     const gained = await saveAnswer(updated, {
-      cardId: card.id, senseId: sense.id, at: answeredAt, mode: card.mode, selfScore, finalScore: score, correct, typo,
+      cardId: card.id, senseId: sense.id, at: answeredAt, mode: card.mode, selfScore: grade ? score : selfScore, finalScore: score, correct, typo,
       usedTranslation, usedHint, knownShortcut: false, durationMs: Date.now() - startedAt,
+      ...(grade ? { autoGraded: true } : {}),
     }, isNew)
     onDone(gained, updated)
   }
@@ -602,7 +648,7 @@ function DialogueCard({ item, accent, soundEffects, onDone }: {
             </div>
           )}
           <p className="muted">{correct ? 'A cena volta de tempos em tempos para você refazer.' : 'Revise as falas marcadas: a cena volta logo para você tentar de novo.'}{card.mode === 'choice' ? ' Depois de alguns acertos, as lacunas passam a ser digitadas.' : ''}</p>
-          <ScoreSlider selfScore={selfScore} onChange={setSelfScore} score={score} />
+          {grade ? <AutoGradeNote grade={grade} input={autoInput} /> : <ScoreSlider selfScore={selfScore} onChange={setSelfScore} score={score} />}
           <div className="sticky-action">
             {updated && answeredAt && <LightChange after={updated} at={answeredAt} />}
             <button className="primary" onClick={next}>Continuar</button>

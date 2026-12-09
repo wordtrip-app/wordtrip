@@ -17,9 +17,9 @@
 | Tabela | Chave | Conteúdo |
 |---|---|---|
 | `profile` | `'me'` | nome, personagem, pet, motorhome, cidade de partida, nível declarado |
-| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), versões de migração (`kmScale`, `numbersTrail`) |
+| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, 🧪 avaliação automática (`autoGrade`), recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
-| `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) |
+| `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53); com a avaliação automática, `autoGraded` e `openedOptions` (desde 1.59) |
 | `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas (`newCards`, com as de pacote; `packNewCards` só as de pacote), km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes` |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |

@@ -57,7 +57,10 @@ export function errorKind(lemma: string, typedRaw: string, expectedRaw: string):
   if (!base.includes(' ')) {
     const want = formSlot(base, expected)
     const got = typed === base ? 'base' : formSlot(base, typed)
-    if (got !== null || want !== null) {
+    // Only the same word in another form (or made regular: "goed") is a form mistake; another
+    // word ("snowboards" for "does", a wrong option) is not.
+    const sameWord = got !== null || typed.startsWith(base.slice(0, Math.max(2, base.length - 1)))
+    if (sameWord && (got !== null || want !== null)) {
       switch (want) {
         case 'thirdPerson': return 'third-person'
         case 'past': return VERB_FORMS[base]?.irregular ? 'irregular-past' : 'past'

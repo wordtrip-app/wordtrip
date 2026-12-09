@@ -152,3 +152,24 @@ export function applyKnownShortcut(card: StudyCard, now: Date): StudyCard {
   const once = step(card.fsrs, now, Rating.Easy)
   return { ...card, fsrs: once, mode: 'typing', choiceStreak: 0, typingFailStreak: 0, typedRight: true }
 }
+
+/** Super Fácil (automatic grading): the first green interval, in days. */
+export const SUPER_EASY_DAYS = { min: 21, max: 30 } as const
+
+/**
+ * "⭐ Super Fácil" (automatic grading): a new card typed exactly from the English definition, with no
+ * help at all, goes straight to green, back in 21–30 days. The stability is raised to match, so the
+ * first review is due when FSRS expects about 90% recall; a miss there sends it to red as usual.
+ */
+export function applySuperEasy(card: StudyCard, now: Date, random = Math.random): StudyCard {
+  const once = step(card.fsrs, now, Rating.Easy)
+  const days = SUPER_EASY_DAYS.min + Math.floor(random() * (SUPER_EASY_DAYS.max - SUPER_EASY_DAYS.min + 1))
+  const fsrs = {
+    ...once,
+    state: State.Review,
+    stability: Math.max(once.stability, days),
+    scheduled_days: days,
+    due: new Date(now.getTime() + days * 86_400_000),
+  }
+  return { ...card, fsrs, mode: 'typing', choiceStreak: 0, typingFailStreak: 0, typedRight: true }
+}
