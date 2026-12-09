@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { studyTime } from '../game/duration.ts'
-import ErrorPatterns from '../components/ErrorPatterns.tsx'
+import ErrorCompare from '../components/ErrorCompare.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import ShareButton from '../components/ShareButton.tsx'
@@ -10,8 +10,10 @@ import StackedBar from '../components/StackedBar.tsx'
 import { routeCities } from '../game/route.ts'
 import { weeklyCard } from '../share/cards.ts'
 import { allSenses, packs } from '../content/index.ts'
-import { medalFor, testStats, type TestStats } from '../game/testStats.ts'
-import { isBorder } from '../game/boss.ts'
+import { cityTestsByLeg, medalFor, testStats, type TestStats } from '../game/testStats.ts'
+import { grammarMisses } from '../game/errorCompare.ts'
+import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
+import { BOSS_PASS_SHARE, isBorder } from '../game/boss.ts'
 import type { City } from '../content/types.ts'
 import { db, isStudyDay } from '../db/db.ts'
 import { TOPIC_PT } from '../game/preview.ts'
@@ -42,7 +44,7 @@ export default function Dashboard() {
     const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const route = routeCities(profile?.homeCity)
     const city = route.find((c) => !beaten.has(c.phaseId)) ?? route[route.length - 1]
-    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), mistakes: bosses.flatMap((b) => b.mistakes ?? []), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
+    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
   })
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, usedSpares, spares, plannedToday, now } = data
@@ -72,7 +74,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-          <Fold title="🚦 Suas palavras" open info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. O amarelo tem dois tons: <strong>frágil</strong> (claro, volta em até 7 dias) e <strong>firme</strong> (escuro, volta em 8 a 20 dias). Toque na barra para ver os percentuais.</>}>
+          <Fold title="🚦 Suas palavras" info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. O amarelo tem dois tons: <strong>frágil</strong> (claro, volta em até 7 dias) e <strong>firme</strong> (escuro, volta em 8 a 20 dias). Toque na barra para ver os percentuais.</>}>
             <div className="stat-tiles">
               {ORDER.map((light) => (
                 <div key={light} className={`stat-tile state-${light}`}>
@@ -120,14 +122,11 @@ export default function Dashboard() {
             )}
           </Fold>
 
-          <Fold title="🔍 Padrões de erro nas provas" info="Os erros de todas as provas (chefões e mini chefões de pacote) agrupados por tipo, como o -s da 3ª pessoa ou os verbos irregulares, com o atalho para treinar cada um.">
-            {data.mistakes.length === 0 ? (
-              <p className="muted">Depois da próxima prova (chefão ou mini chefão de pacote), aparece aqui que tipo de erro você mais comete, como o -s da 3ª pessoa ou os verbos irregulares, com o atalho para treinar.</p>
+          <Fold title="🔍 Padrões de erros" info="Os erros de gramática (como o -s da 3ª pessoa, o plural ou o passado) e de ortografia, nas provas e no dia a dia. As barras mostram, de cada 100 erros de cada lado, quantos são de cada tipo: assim dá para comparar mesmo com muito mais respostas no dia a dia e ver o que treinar antes da próxima prova. Esquecer a palavra fica de fora: está em Palavras mais difíceis.">
+            {data.misses.length === 0 ? (
+              <p className="muted">Quando você errar a forma de uma palavra (como o -s da 3ª pessoa ou o passado), nas provas ou no estudo, aparece aqui com o atalho para treinar.</p>
             ) : (
-              <>
-                <p className="muted">Os erros de todas as provas desde a versão 1.27, agrupados por tipo ({data.mistakes.length} no total).</p>
-                <ErrorPatterns mistakes={data.mistakes} limit={6} />
-              </>
+              <ErrorCompare misses={data.misses} now={now} testName={(id) => testName(id, route)} boosted={new Map(data.boosts.map((b) => [b.kind, b.count]))} />
             )}
           </Fold>
 
@@ -249,7 +248,7 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
   return (
     <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · ✔ aprovado · ✘ não passou · 🚪 saiu no meio.">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
-      <TestGroup title="⚔️ Chefões das cidades" tests={tests.filter((t) => t.id.startsWith('en:'))} route={route} open />
+      <CityTests tests={tests.filter((t) => t.id.startsWith('en:'))} route={route} />
       <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !t.id.startsWith('en:'))} route={route} />
       {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções'] as const).map((trail) => {
         const list = trails.filter((t) => t.trail === trail)
@@ -269,21 +268,52 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
   )
 }
 
+/** The rows of a list of tests, newest first. */
+function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
+  return (
+    <ul className="test-stats">
+      {tests.map((t) => (
+        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : medalFor(t.best)} name={testName(t.id, route)}
+          detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}% · média ${t.average}%`}>
+          <TryRow label={t.passed ? `Até passar (${t.tries.length})` : 'Tentativas'} tries={t.tries} />
+          {t.retakes.length > 0 && <TryRow label={`Refeitas depois de aprovado (${t.retakes.length})`} tries={t.retakes} />}
+        </TestRow>
+      ))}
+    </ul>
+  )
+}
+
 /** One kind of test, folded, newest first. */
-function TestGroup({ title, tests, route, open = false }: { title: string; tests: TestStats[]; route: City[]; open?: boolean }) {
+function TestGroup({ title, tests, route }: { title: string; tests: TestStats[]; route: City[] }) {
   if (tests.length === 0) return null
   return (
-    <details className="month-group" open={open}>
+    <details className="month-group">
       <summary>{title} <span className="muted">({tests.length})</span></summary>
-      <ul className="test-stats">
-        {tests.map((t) => (
-          <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : medalFor(t.best)} name={testName(t.id, route)}
-            detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}% · média ${t.average}%`}>
-            <TryRow label={t.passed ? `Até passar (${t.tries.length})` : 'Tentativas'} tries={t.tries} />
-            {t.retakes.length > 0 && <TryRow label={`Refeitas depois de aprovado (${t.retakes.length})`} tries={t.retakes} />}
-          </TestRow>
-        ))}
-      </ul>
+      <TestRows tests={tests} route={route} />
+    </details>
+  )
+}
+
+/**
+ * City bosses: one fold per level ("A1 · Brasil 🏆 12 de 12"), shown once its first boss is
+ * beaten, and the boss being tried now on top.
+ */
+function CityTests({ tests, route }: { tests: TestStats[]; route: City[] }) {
+  if (tests.length === 0) return null
+  const { next, legs } = cityTestsByLeg(tests, route)
+  return (
+    <details className="month-group">
+      <summary>⚔️ Chefões das cidades <span className="muted">({tests.length})</span></summary>
+      {next && (
+        <p className="next-boss">⏳ <strong>Próximo: {route.find((c) => c.phaseId === next.id)?.name}</strong><br />
+          <span className="muted">{next.tries.length} {next.tries.length === 1 ? 'tentativa' : 'tentativas'} · melhor {next.best}% (passa com {Math.round(BOSS_PASS_SHARE * 100)}%)</span></p>
+      )}
+      {legs.map((leg) => (
+        <details key={leg.cefr} className="month-group">
+          <summary><span className="summary-line"><span>{leg.cefr} · {leg.name}</span><span className="muted leg-count">🏆 {leg.beaten} de {leg.total}</span></span></summary>
+          <TestRows tests={leg.tests} route={route} />
+        </details>
+      ))}
     </details>
   )
 }

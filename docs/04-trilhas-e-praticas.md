@@ -85,7 +85,7 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
   vencidos. Desafio já vencido fica aberto mesmo que um desafio novo entre antes dele na cadeia.
 - Marcos recomendados em `GRAMMAR_TOPIC_OPENS` (`game/features.ts`), na ordem em que o assunto
   aparece nas frases da viagem. Ao entrar, só o próximo desafio a vencer vem aberto.
-- `/gramatica?tema=<id>` abre direto um assunto (link dos padrões de erro das provas).
+- `/gramatica?tema=<id>` abre direto um assunto (link dos padrões de erros do Dashboard).
 
 ## 🏕️ Trilha de IPA no camping (`src/ipa/`)
 

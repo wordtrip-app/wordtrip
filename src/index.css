@@ -828,3 +828,28 @@ details.shelf > summary h2 { display: inline; }
 .reminder-times { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .reminder-times label { display: flex; flex-direction: column; gap: 4px; }
 .settings-group > .button + .button { margin-top: 8px; }
+
+/* Padrões de erros (Dashboard): tests × everyday study, kind by kind. */
+.compare-period { margin: 4px 0 8px; }
+.compare-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 10px; font-size: 0.85rem; }
+.compare-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; }
+.compare-swatch.exam, .compare-bar.exam { background: var(--primary); }
+.compare-swatch.daily, .compare-bar.daily { background: #f59e0b; }
+.compare-bars { display: grid; gap: 10px; margin-bottom: 12px; }
+.compare-row { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; align-items: center; }
+.compare-label { font-size: 0.85rem; line-height: 1.2; }
+.compare-pair { display: flex; flex-direction: column; gap: 3px; }
+.compare-bar { position: relative; display: block; height: 9px; min-width: 2px; border-radius: 0 5px 5px 0; }
+.compare-bar span { position: absolute; left: calc(100% + 4px); top: -4px; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+.compare-focus { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.compare-focus p { margin: 0.15rem 0; }
+.compare-focus .button { margin-top: 8px; }
+.compare-kind summary { color: var(--text); }
+.compare-counts { font-weight: normal; font-size: 0.85rem; white-space: nowrap; }
+.compare-recent { list-style: none; padding: 0; margin: 6px 0; font-size: 0.9rem; }
+.compare-recent li { padding: 3px 0; border-top: 1px solid var(--border); }
+.compare-recent li:first-child { border-top: 0; }
+.compare-recent s { color: var(--red); }
+.compare-recent strong { color: var(--green); }
+.next-boss { background: color-mix(in srgb, var(--primary) 10%, transparent); border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 0.92rem; }
+.leg-count { font-weight: normal; font-size: 0.9rem; white-space: nowrap; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { realTries, testStats, trailBossStatus } from './testStats.ts'
+import { cityTestsByLeg, realTries, testStats, trailBossStatus } from './testStats.ts'
 
 const day = (n: number) => new Date(2026, 10, n, 12)
 
@@ -38,5 +38,26 @@ describe('trailBossStatus', () => {
   it('shows the medal of the best score while not beaten', () => {
     expect(trailBossStatus({ best: 11, total: 20 })).toBe('🥈 melhor nota: 55%')
     expect(trailBossStatus({ best: 3, total: 10 })).toBe('🥉 melhor nota: 30%')
+  })
+})
+
+describe('city bosses by level', () => {
+  const route = [
+    { phaseId: 'a1', cefr: 'A1' as const }, { phaseId: 'a2', cefr: 'A1' as const },
+    { phaseId: 'b1', cefr: 'A2' as const }, { phaseId: 'b2', cefr: 'A2' as const },
+  ]
+  const at = (n: number) => new Date(2026, 10, n, 12)
+  it('shows a level only after its first boss is beaten, with the boss being tried on top', () => {
+    const tests = testStats([
+      { phaseId: 'a1', at: at(1), correct: 15, total: 20, passed: true },
+      { phaseId: 'a2', at: at(2), correct: 15, total: 20, passed: true },
+      { phaseId: 'b1', at: at(3), correct: 10, total: 20, passed: false },
+    ])
+    const { next, legs } = cityTestsByLeg(tests, route)
+    expect(next?.id).toBe('b1')
+    expect(legs.map((l) => [l.cefr, l.name, l.beaten, l.total])).toEqual([['A1', 'Brasil', 2, 2]])
+    const later = cityTestsByLeg(testStats([...[1, 2].map((n) => ({ phaseId: `a${n}`, at: at(n), correct: 15, total: 20, passed: true })), { phaseId: 'b1', at: at(4), correct: 15, total: 20, passed: true }]), route)
+    expect(later.next).toBeUndefined()
+    expect(later.legs.map((l) => l.cefr)).toEqual(['A1', 'A2'])
   })
 })

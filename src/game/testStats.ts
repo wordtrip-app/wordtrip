@@ -1,4 +1,6 @@
 import type { BossAttempt } from '../db/db.ts'
+import type { City } from '../content/types.ts'
+import { LEGS } from '../content/legs.ts'
 
 // Numbers for the "Provas" card of the Dashboard: every test taken (city and border bosses, pack
 // mini-bosses, the CNH test and the placement tests), with tries, best and average score and the
@@ -77,4 +79,33 @@ export function trailBossStatus(row: { best: number; total: number; passedAt?: D
   if (!row?.total) return undefined
   const pct = Math.floor((row.best / row.total) * 100)
   return row.passedAt ? `🥇 ${boss} vencido · melhor nota: ${pct}%` : `${medalFor(Math.min(pct, 69))} melhor nota: ${pct}%`
+}
+
+/** One level of the route in "Chefões das cidades": its city bosses, newest first. */
+export interface LegTests {
+  cefr: City['cefr']
+  /** The leg's name, as on the map ("Brasil"). */
+  name: string
+  /** City bosses of the leg already beaten. */
+  beaten: number
+  /** City bosses in the leg. */
+  total: number
+  tests: TestStats[]
+}
+
+/**
+ * The city bosses grouped by level, so the list stays short. A level shows up only after its
+ * first boss is beaten. `next` is the boss being tried now (first city not beaten, with tries):
+ * it stays on top, even when it is the first boss of a level that has not shown up yet.
+ */
+export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' | 'cefr'>[]): { next?: TestStats; legs: LegTests[] } {
+  const cefrOf = new Map(route.map((c) => [c.phaseId, c.cefr]))
+  const passed = new Set(tests.filter((t) => t.passed).map((t) => t.id))
+  const current = route.find((c) => !passed.has(c.phaseId))
+  const next = current && tests.find((t) => t.id === current.phaseId)
+  const legs = LEGS.map((leg) => {
+    const list = tests.filter((t) => cefrOf.get(t.id) === leg.cefr)
+    return { cefr: leg.cefr, name: leg.name, beaten: list.filter((t) => t.passed).length, total: route.filter((c) => c.cefr === leg.cefr).length, tests: list }
+  }).filter((leg) => leg.beaten > 0)
+  return { ...(next ? { next } : {}), legs }
 }

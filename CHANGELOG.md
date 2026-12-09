@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.66 | 09/12 | #PR | Melhoria | 📊 Dashboard todo fechado ao entrar; 📝 Provas com chefões das cidades por nível e "Próximo" no topo; 🔍 Padrões de erros compara provas × dia a dia em barras, com 🎯 o que treinar antes da prova e um retrátil por tipo |
 | 1.65 | 09/12 | #150 | Novidade | ➕ Mais sobre a palavra: plural dos substantivos que fogem da regra (life → lives, sheep, incontáveis, só no plural) e comparação de todo adjetivo (bigger than, the biggest; good → better → best), com IPA e 🔊 |
 | 1.64 | 09/12 | #149 | Novidade | Gramática: 4 desafios novos nas 📐 Regrinhas: posse 1 (her parents, my son’s dog, the boys’ dog), comparativos, posse 2 (mine, whose, a friend of mine) e superlativos; desafio já vencido segue aberto |
 | 1.63 | 09/12 | #148 | Correção | Plural só é exigido quando a frase obriga: frases ambíguas (*with my ____*) aceitam o singular, 14 frases do A1 reescritas para forçar o plural; Treino de gramática sem opção "errada" que também cabe na frase |

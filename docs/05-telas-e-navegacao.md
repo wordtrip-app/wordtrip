@@ -75,11 +75,23 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 ## Dashboard
 
-Topo: **🧭 Acumulado histórico** (aberto). Depois, blocos retráteis (só o primeiro aberto):
+Topo: **🧭 Acumulado histórico**. Depois, blocos retráteis. **Todos começam fechados**: o usuário abre o que quer ver.
 🚦 Suas palavras · 🔥 Constância (com botão de compartilhar o resumo da semana) · ⏱️ Tempo de
-estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dias) · 🔍 Padrões de erro nas
-provas · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
+estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dias) · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
+- 🔍 Padrões de erros (`ErrorCompare`, lógica em `game/errorCompare.ts`): erros de gramática
+  (os tipos com tema na Gramática) e de ortografia, das provas e do dia a dia; palavra trocada e
+  fala escolhida errada ficam de fora (já estão em 🧗 Palavras mais difíceis e na Oficina). Chave
+  **Últimos 30 dias | Tudo**; legenda com o total de cada lado; gráfico de barras horizontais, duas
+  por tipo (provas em verde-petróleo, dia a dia em âmbar), cada uma em % dos erros do seu lado
+  (para comparar lados de tamanhos diferentes), sem alerta de diferença. Depois, o quadro
+  **🎯 Antes da próxima prova** com o tipo mais frequente dos últimos 30 dias e o botão "Treinar
+  agora"; e um retrátil por tipo (contagem ■ provas ■ dia a dia ao lado) com a regra curta, os 4
+  últimos erros (~~digitado~~ → certo · onde: nome da prova ou "dia a dia"), o aviso do 🩺 Reforço
+  sob medida quando ativo e o botão 📝 Treinar na Gramática (ortografia: 🔧 Reforçar na Oficina).
+- 📝 Provas → ⚔️ Chefões das cidades (`cityTestsByLeg`): no topo, "⏳ Próximo: cidade" com
+  tentativas e melhor nota quando o chefão atual já foi tentado; depois um retrátil por nível
+  ("A1 · Brasil", "🏆 12 de 12" à direita), que só aparece quando o 1º chefão do nível é vencido.
 - 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
   título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
   **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/

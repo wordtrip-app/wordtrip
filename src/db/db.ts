@@ -130,6 +130,9 @@ export interface ReviewEntry {
   exam?: boolean
   /** The kind of a wrong answer (from v1.53 on). A form mistake (-s, -ed…) means the word was known. */
   errorKind?: ErrorKind
+  /** With an errorKind: the answer that was asked and what was typed (from v1.66 on), for "Padrões de erros". */
+  expected?: string
+  typed?: string
   /** Automatic grading: the grade came from the app, not from the buttons (from v1.59 on). */
   autoGraded?: boolean
   /** Automatic grading: the options were opened before answering. */

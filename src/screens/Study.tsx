@@ -314,7 +314,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         usedHint,
         knownShortcut: grade ? grade === 'superEasy' : shortcutConfirmed,
         durationMs: Date.now() - startedAt,
-        ...(kind ? { errorKind: kind } : {}),
+        ...(kind ? { errorKind: kind, expected: example.answer, typed: typed.trim() } : {}),
         ...(grade ? { autoGraded: true, openedOptions } : {}),
       },
       isNew,
