@@ -63,8 +63,9 @@ nova, basta ler as primeiras linhas da tabela.
 2. Atualize também o **manual do app** (`src/manual/topics.ts`) quando a regra aparece para o
    usuário, e os textos de ajuda (ⓘ) da tela.
 3. Suba a versão em `src/version.ts` (minor +1 por rodada que chega ao celular) e acrescente
-   **uma linha curta** no topo da tabela do `CHANGELOG.md` (versão, data, PR, o que mudou). PR só
-   de documentação ganha linha sem versão.
+   **uma linha curta** no topo da tabela do `CHANGELOG.md` (versão, data, PR, tipo, o que mudou).
+   Tipo: **Novidade**, **Melhoria**, **Correção** ou **Conteúdo** (definições no topo do
+   CHANGELOG; uma só, a que mais pesa). PR só de documentação ganha linha sem versão (Melhoria).
 4. Fez algo que estava em `docs/10-proximos-passos.md`? Tire de lá. Ideia nova aprovada ou
    adiada? Acrescente lá com a marca certa.
 5. Tabela nova no banco: nova `version(n)` no `WordTripDB` (nunca edite uma versão antiga) e
