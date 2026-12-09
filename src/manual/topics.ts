@@ -125,7 +125,7 @@ export const MANUAL: ManualGroup[] = [
         title: '🃏 O card',
         bullets: [
           'Cada card é um sentido da palavra: a definição em inglês e uma frase com lacuna.',
-          'Com a **🧪 Avaliação automática** (ligada em Ajustes), todo card traz o campo para digitar e as alternativas escondidas no botão **Ver alternativas**. Tente lembrar antes de abrir: abrir vale no máximo Bom.',
+          'Com a **🧪 Avaliação automática** (ligada em Ajustes), todo card traz o campo para digitar e as alternativas escondidas no botão **Ver alternativas**. Na revisão, tente lembrar antes de abrir: abrir vale no máximo Bom. Na palavra nova, use as ajudas sem medo: chutar e acertar é pior, porque a palavra demora a voltar.',
           'Com ela desligada: no começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, a nota (automática ou nos botões) e quando a palavra volta.',
@@ -536,7 +536,7 @@ export const MANUAL: ManualGroup[] = [
           'A viagem fica numa pasta escondida do seu Drive. O app não vê os seus outros arquivos.',
           'Sincroniza sozinho ao abrir e ao sair. Quando o login expira (cerca de 1 hora), basta um toque no cartão do Início.',
           'Aparelho novo: toque em "Já viajo em outro aparelho" na primeira tela.',
-          'Estudou nos dois sem sincronizar? O app pergunta qual viagem fica, e a outra é substituída.',
+          'Estudou nos dois sem sincronizar? O app pergunta qual viagem fica, e a outra é substituída. Antes de substituir ele pede confirmação, porque não dá para desfazer sem um seguro salvo.',
         ],
       },
       {

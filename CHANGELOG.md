@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.61 | 09/12 | #146 | Melhoria | Card novo convida a usar as ajudas (sem chute); escolher a viagem na sincronização pede confirmação |
 | 1.60 | 09/12 | #145 | Conteúdo | Cidades 67 a 70: Quebec, Boston, Salem e Cape Cod (B2) |
 | 1.59 | 09/12 | #144 | Novidade | 🧪 Avaliação automática (teste, ligada por padrão em Ajustes): sem botões de nota; digitar de memória vale Fácil, alternativas escondidas valem Bom, cada ajuda desce um degrau; ⭐ Super Fácil leva a palavra nova direto ao 🟢; opção errada de outra palavra deixa de contar como erro de forma |
 | 1.58 | 09/12 | #143 | Correção | Trilha de IPA: explicações se sustentam sozinhas (o /ð/ não fala mais em "anterior") e citam o símbolo quando comparam com outro som |
