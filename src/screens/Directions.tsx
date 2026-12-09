@@ -9,6 +9,7 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 import {
   BOSS_PASS, BOSS_ROUTES, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
   TOWN, TRAIN_ROUND, wordRound, type DirectionsChallenge, type DirectionsQuestion, type Route,
@@ -20,6 +21,7 @@ import {
 type Mode = 'palavras' | 'caminho' | 'chefao'
 
 export default function Directions() {
+  useScrollToNextChallenge()
   useActiveTime(true)
   const [params] = useSearchParams()
   const challenge = CHALLENGES.find((c) => c.id === params.get('desafio'))
@@ -42,7 +44,7 @@ function Trail() {
         const won = beaten(c.id)
         const soon = !c.words.length
         return (
-          <details key={c.id} className={`card ipa-stage ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={open && !won}>
+          <details key={c.id} className={`card ipa-stage ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={open && !won} data-next-challenge={(open && !won && !soon) || undefined}>
             <summary>
               {(() => {
                 const boss = trailBossSummary(lessons.find((l) => l.id === directionsLessonId(c.id)))

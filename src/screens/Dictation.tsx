@@ -21,6 +21,7 @@ import { useTripState } from '../game/useTrip.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // 🎧 Ditado: a trail of eight stages with mini bosses that follows the trip (like the IPA trail),
 // free practice that grows with it (mixed, by topic, the hardest ones) and the themed dictation
@@ -42,6 +43,7 @@ function useAudioSettings() {
 }
 
 export default function Dictation() {
+  useScrollToNextChallenge()
   // Practice time counts for the day's streak (10 minutes make the day).
   useActiveTime(true)
   const [params] = useSearchParams()
@@ -80,7 +82,7 @@ function Trail() {
         const won = beaten(s.id)
         const done = trained.get(s.id) ?? 0
         return (
-          <details key={s.id} className={`card ipa-stage ${open ? '' : 'locked'}`} open={open && !won}>
+          <details key={s.id} className={`card ipa-stage ${open ? '' : 'locked'}`} open={open && !won} data-next-challenge={(open && !won) || undefined}>
             <summary>
               {(() => {
                 const boss = trailBossSummary(lessons.find((l) => l.id === stageLessonId(s.id)))

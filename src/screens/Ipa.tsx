@@ -22,6 +22,7 @@ import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // Trilha de IPA no camping: five stages of sounds compared with Portuguese, each closed by a
 // boss, and the forest ranger at the end. Every sound is a spaced-repetition card.
@@ -33,6 +34,7 @@ interface Boss {
 }
 
 export default function Ipa() {
+  useScrollToNextChallenge()
   // Practice time counts for the day's streak (10 minutes make the day).
   useActiveTime(true)
   const [accent, setAccent] = useState<Accent>('US')
@@ -138,7 +140,7 @@ function Trail({ accent, cards, lessons, trailAllows, trailNeeds, early, onBoss,
         const beaten = passed(stage.id, lessons)
         const { ready, total } = stageProgress(stage, cards)
         return (
-          <details key={stage.id} className={`card ipa-stage ${isOpen ? '' : 'locked'}`} open={isOpen && !beaten}>
+          <details key={stage.id} className={`card ipa-stage ${isOpen ? '' : 'locked'}`} open={isOpen && !beaten} data-next-challenge={(isOpen && !beaten) || undefined}>
             <summary>
               {(() => {
                 const boss = trailBossSummary(lessons.find((l) => l.id === lessonId(stage.id)))

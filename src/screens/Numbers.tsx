@@ -30,7 +30,7 @@ import { lightOf } from '../study/scheduler.ts'
 import { timeUntil } from '../study/when.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
 import { trailBossSummary } from '../game/testStats.ts'
-import ChallengeHead from '../components/ChallengeHead.tsx'
+import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // 🔢 Números: a trail of ten stages (numbers, times, dates, years, prices, measures and three of
 // spoken math), each a deck of 30 cards with traffic lights and closed by a mini boss, then a final
@@ -49,6 +49,7 @@ function useAudioSettings() {
 }
 
 export default function Numbers() {
+  useScrollToNextChallenge()
   // Practice time counts for the day's streak (10 minutes make the day).
   useActiveTime(true)
   const [params] = useSearchParams()
@@ -120,10 +121,15 @@ function ChallengeBlock({ challenge: c, isOpen, early, lessons, cards, dev, intr
   const allWon = wonCount === c.stages.length
   const focus = c.stages.find((s) => isOpen(s) && !numberBeaten(s.id, lessons))
   return (
-    <details className={`card ipa-stage ${open ? '' : 'locked'} ${allWon ? 'won' : ''}`} open={open && !allWon}>
+    <details className={`card ipa-stage ${open ? '' : 'locked'} ${allWon ? 'won' : ''}`} open={open && !allWon} data-next-challenge={(open && !allWon) || undefined}>
       <summary>
-        <ChallengeHead icon={c.icon} label={c.title.split(' · ')[0]} medal={allWon ? '🥇' : open ? undefined : '🔒'} title={c.name}
-          detail={allWon ? 'vencido' : open ? (c.stages.length > 1 ? `${wonCount} de ${c.stages.length} níveis vencidos` : 'aberto') : 'fechado'} />
+        {/* One line, like the challenge cards of the other pages: "🔢 Desafio 1 · Números · vencido   🥇". */}
+        <span className="ipa-stage-icon" aria-hidden="true">{open ? c.icon : '🔒'}</span>
+        <span className="number-challenge-title">
+          <strong>{c.title}</strong>
+          <span className="muted"> · {allWon ? 'vencido' : open ? (c.stages.length > 1 ? `${wonCount} de ${c.stages.length} níveis vencidos` : 'aberto') : 'fechado'}</span>
+        </span>
+        {allWon && <span className="number-challenge-medal" aria-hidden="true">🥇</span>}
       </summary>
       {intro && <p className="muted">{intro}</p>}
       {c.stages.map((s) => <Level key={s.id} stage={s} single={c.stages.length === 1} open={isOpen(s)} early={early(s)} focus={s.id === focus?.id} lessons={lessons} cards={cards} dev={dev} />)}
@@ -140,7 +146,7 @@ function Level({ stage: s, single, open, early, focus, lessons, cards, dev }: {
   const won = numberBeaten(s.id, lessons)
   const boss = trailBossSummary(lessons.find((l) => l.id === numberLessonId(s.id)))
   // "Números 1: até 100 e as centenas": the part before the colon is the label, the rest the subject.
-  const [label, subject] = s.name.includes(': ') ? s.name.split(': ', 2) : ['Nível', s.name]
+  const [label, subject] = s.name.includes(': ') ? s.name.split(': ', 2) : [s.name, '']
   const lights = deckLights(s, cards)
   const ready = won || dev || bossReady(s, cards)
   const before = s.after ? stageById(s.after) : undefined
@@ -173,7 +179,12 @@ function Level({ stage: s, single, open, early, focus, lessons, cards, dev }: {
   return (
     <details className={classes} open={focus}>
       <summary>
-        <ChallengeHead icon={s.icon} label={label} medal={open ? boss?.medal : '🔒'} title={subject} detail={boss?.detail ?? (open ? 'aberto' : 'fechado')} />
+        {/* The medal takes the place of the level's icon once the level is beaten. */}
+        <span className="level-icon" aria-hidden="true">{!open ? '🔒' : won ? '🥇' : s.icon}</span>
+        <span className="level-head">
+          <strong>{label}</strong>{subject && <span> · {subject}</span>}
+          <span className="level-detail">{boss?.detail ?? (open ? 'aberto' : 'fechado')}</span>
+        </span>
       </summary>
       {body}
     </details>
