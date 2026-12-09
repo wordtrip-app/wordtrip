@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { accuracy, firmCount, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -44,10 +44,23 @@ describe('stats', () => {
     expect(bars[0].value).toBe(0)
   })
 
+  it('counts the firm yellow words (back in 8 days or more)', () => {
+    const yellow = (days: number) => card('x', { state: State.Review, scheduled_days: days, missed: false })
+    expect(firmCount([yellow(3), yellow(8), yellow(20), yellow(25)])).toBe(2)
+  })
+
   it('puts overdue reviews in today', () => {
     const bars = forecast([card('a', { due: new Date(+now - 3 * DAY) }), card('b', { due: new Date(+now + 2 * DAY) })], now)
     expect(bars[0].value).toBe(1)
     expect(bars[2].value).toBe(1)
+  })
+
+  it('moves the reviews that do not fit in today\'s plan to tomorrow, in the light tone', () => {
+    const cards = [card('a', { due: new Date(+now - DAY) }), card('b', { due: new Date(+now - DAY) }), card('c', { due: new Date(+now + DAY) })]
+    const bars = forecast(cards, now, 1)
+    expect(bars[0]).toMatchObject({ value: 2, carried: 1 })
+    expect(bars[1]).toMatchObject({ value: 2, carried: 1 })
+    expect(forecast(cards, now, 5)[0].carried).toBeUndefined()
   })
 
   it('measures accuracy over the last 30 days', () => {

@@ -148,8 +148,17 @@ que a tela mostra.
 
 - Meta = **cards por dia** (`cardsPerDay`, padrão 15, ajustável de 10 a 100 no cadastro e em
   Ajustes). **70% revisões** (arredondado para baixo) e o resto **novas**: 15 → 10 + 5.
+- **A revisão vence num dia, não numa hora** (`dueReviews` usa `endOfDay`): tudo que vence até
+  23:59 de hoje, mais as atrasadas, já está no Plano de hoje desde a manhã; Plano e Dashboard
+  contam o mesmo. O plano só cresce durante o dia com uma palavra errada que ficou para minutos
+  depois (o usuário saiu da sessão antes de ela voltar), venha de onde vier (sessão do dia,
+  pacote, Revisitar, 🔁 Revisões).
 - Revisões entram por **maior risco de esquecer** (menor retrievability). As que não cabem ficam
   para o dia seguinte.
+- **Só a revisão de um card vencido hoje gasta vaga** (`usesReviewSlot`, contada em
+  `days.dueReviewsDone`): card já estudado, vencido até o fim do dia e ainda não respondido hoje.
+  Treinar cards não vencidos (Revisitar, 🔁 Revisões) e repetir um erro na mesma sessão não tiram
+  vaga. Dias salvos antes da 1.62 não têm o campo: vale a conta antiga (cards − novas).
 - Vaga de revisão sobrando vira palavra nova, até no máximo **metade da meta** (`newCap`).
 - **Modo recuperação:** liga quando as revisões vencidas passam da meta inteira; aí as novas pausam
   e a meta toda vai para revisões. Desliga quando as vencidas cabem nas vagas de revisão do dia.

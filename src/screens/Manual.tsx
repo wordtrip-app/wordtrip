@@ -1,5 +1,5 @@
-import { Fragment, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import HowItWorks from '../components/HowItWorks.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
 import { LEGS } from '../content/legs.ts'
@@ -9,10 +9,19 @@ import { MIN_QUERY_LENGTH, searchManual } from '../manual/search.ts'
 // The instruction manual: groups of short topics, all closed on arrival, with a search on top
 // that lists every topic holding the typed words and opens the one you tap.
 
+/** A topic's id plus its group's, so opening the topic also opens the group around it. */
+function withGroup(id: string): Set<string> {
+  const group = MANUAL.find((g) => id.startsWith(`${g.id}-`))
+  return new Set([id, ...(group ? [group.id] : [])])
+}
+
 export default function Manual() {
   const entries = useMemo(() => manualEntries(), [])
   const [query, setQuery] = useState('')
-  const [open, setOpen] = useState<Set<string>>(new Set())
+  // A link from another screen opens one topic: /manual?topico=cards-sessao.
+  const [params] = useSearchParams()
+  const linked = params.get('topico')
+  const [open, setOpen] = useState<Set<string>>(() => (linked ? withGroup(linked) : new Set()))
   const hits = searchManual(entries, query)
 
   const toggle = (id: string, isOpen: boolean) => setOpen((prev) => {
@@ -24,11 +33,14 @@ export default function Manual() {
   })
 
   const go = (id: string) => {
-    const group = MANUAL.find((g) => id.startsWith(`${g.id}-`))
-    setOpen((prev) => new Set([...prev, id, ...(group ? [group.id] : [])]))
+    setOpen((prev) => new Set([...prev, ...withGroup(id)]))
     // Scroll once the opened topic is on the screen.
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
+
+  useEffect(() => {
+    if (linked) requestAnimationFrame(() => document.getElementById(linked)?.scrollIntoView({ block: 'start' }))
+  }, [linked])
 
   const section = (id: string, title: string, body: ReactNode, className?: string) => (
     <details key={id} id={id} className={className} open={open.has(id)} onToggle={(e) => toggle(id, e.currentTarget.open)}>

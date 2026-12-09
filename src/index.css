@@ -418,7 +418,9 @@ details.leg[open] > summary { margin-bottom: 12px; }
 .stat-tile.state-discovering .stat-number { color: var(--red); }
 .stat-tile.state-learning .stat-number { color: var(--yellow); }
 .stat-tile.state-learned .stat-number { color: var(--green); }
-.trail-bar.stacked .discovering { background: var(--red); }
+.trail-bar .discovering { background: var(--red); }
+/* Yellow words that come back within a week (Dashboard): a lighter yellow, next to the red. */
+.trail-bar .fragile { background: #facc15; }
 button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bar-legend { margin: 2px 0 6px; font-size: 0.9rem; }
 .hard-group { margin: 8px 0; }
@@ -427,7 +429,13 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; margin-top: 12px; }
 .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.8rem; }
 .bar-track { height: 110px; width: 100%; max-width: 28px; display: flex; align-items: flex-end; background: var(--bg); border-radius: 6px; overflow: hidden; }
-.bar-fill { width: 100%; background: var(--primary); border-radius: 6px 6px 0 0; min-height: 0; }
+.bar-stack { width: 100%; display: flex; flex-direction: column; border-radius: 6px 6px 0 0; overflow: hidden; }
+.bar-fill { width: 100%; background: var(--primary); min-height: 0; }
+/* Reviews that don't fit in today's plan: lighter, on top of today's column and tomorrow's. */
+.bar-fill.carried { opacity: 0.4; }
+.bars-button { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.bar-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--primary); vertical-align: middle; }
+.bar-swatch.carried { opacity: 0.4; }
 .bar-label { color: var(--muted); }
 .hard-words { list-style: none; padding: 0; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 8px; }
 .hard-words li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; text-align: left; }

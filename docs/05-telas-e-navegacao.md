@@ -48,7 +48,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 3. Calendário da sequência (semana; toca para abrir o mês).
 4. Convite do chefão (quando apareceu), com as peças que ele abre.
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
-6. **Plano de hoje** (revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
+6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
 7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas:
    Números | Direções, Gramática | IPA, Hotel | Ditado, Rádio | Garagem, Oficina | Lojinha,
@@ -85,9 +85,18 @@ provas · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por te
   **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/
   média ou a data em que venceu; nos chefões e provas, a linha "Até passar (N): ✘ 50% ✔ 80%".
   Uma linha fina separa as provas.
-- Barras do semáforo (🚦 Suas palavras e 🏷️ Por tema, `StackedBar`): tocar (ou passar o mouse) mostra
-  embaixo "🟢 45% · 🟡 30% · 🔴 25%" (e "sem cor" se houver card nunca respondido); tocar de novo
-  esconde.
+- Todo bloco do Dashboard tem um ⓘ no título (`Fold` com `info`) com a explicação; o texto
+  explicativo não fica solto no bloco.
+- Barras do semáforo (`StackedBar`: Dashboard, Por tema, pacotes, Bagageiro) e a barra de cada
+  cidade no mapa seguem a ordem do semáforo: 🔴 à esquerda, 🟡, 🟢 à direita. Tocar (ou passar o
+  mouse) mostra embaixo "🔴 25% · 🟡 30% · 🟢 45%" (e "sem cor" se houver card nunca respondido);
+  tocar de novo esconde.
+- 🚦 Suas palavras: o amarelo da barra tem dois tons, **frágil** (claro, volta em até 7 dias) ao
+  lado do vermelho e **firme** (escuro, `FIRM_DAYS` = 8 a 20 dias) ao lado do verde; a legenda
+  ganha a linha "Amarelas: 35% frágeis · 53% firmes". Os quadros de contagem seguem com 3 cores.
+- 📅 Revisões dos próximos dias: a coluna de hoje mostra em tom claro as revisões que não cabem na
+  meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
+  no gráfico mostra "35 no plano de hoje · 13 ficam para amanhã (amanhã: 18 previstas + 13)".
 - 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
   por tema (primeiro tema da palavra, "Outras" no fim), todos fechados, com o título "Tema · N" e o
   resumo do semáforo à direita; cada palavra no padrão dos favoritos: `🟡 1. look · olhar` e os
@@ -112,7 +121,8 @@ graça.
   bullets. O grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
 - Explica só como o app funciona hoje: nada de histórico nem "mudou na versão X".
 - Ao entrar, tudo fechado (inclusive 📌 Em resumo), com a frase "Toque num assunto para abrir, ou
-  busque uma palavra".
+  busque uma palavra". Exceção: um link com `?topico=<grupo>-<tópico>` (ex.: `cards-sessao`) já
+  abre esse tópico e o grupo dele.
 - Busca no topo (`src/manual/search.ts`): sem diferenciar acento nem maiúscula, todas as palavras
   digitadas precisam aparecer no tópico. Cada resultado mostra o caminho (Grupo › Tópico) e um
   trecho; o toque abre o grupo e o tópico e rola até ele.

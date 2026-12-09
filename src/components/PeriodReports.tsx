@@ -56,8 +56,7 @@ export function TotalReport() {
   const data = useLiveQuery(loadReports)
   if (!data?.total) return null
   return (
-    <Fold title="🧭 Acumulado histórico" className="manual" open>
-      <p className="muted">Tudo o que você fez desde o primeiro dia de viagem.</p>
+    <Fold title="🧭 Acumulado histórico" info="Tudo o que você fez desde o primeiro dia de viagem." className="manual" open>
       <Report r={data.total} label="da viagem" />
     </Fold>
   )
@@ -71,8 +70,7 @@ export default function PeriodReports() {
   if (!data || data.months.length === 0) return null
   const { months, years } = data
   return (
-    <Fold title="🗓️ Relatório por período" className="manual">
-      <p className="muted">Um resumo de cada mês e de cada ano, comparado com o período anterior (▲ a mais, ▼ a menos).</p>
+    <Fold title="🗓️ Relatório por período" info="Um resumo de cada mês e de cada ano, comparado com o período anterior (▲ a mais, ▼ a menos)." className="manual">
       <details className="month-group">
         <summary>📅 Mensal</summary>
         {years.map((y, yi) => (
