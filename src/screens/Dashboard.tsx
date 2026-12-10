@@ -136,7 +136,7 @@ export default function Dashboard() {
             ) : (
               <>
                 <p className="muted">As {hard.length} palavras com mais erros (fora erros de forma, como -s ou -ed), por tema.</p>
-                {groupByTopic(hard, (h) => h.sense, TOPIC_PT).map((group) => (
+                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, true).map((group) => (
                   <details key={group.key} className="more-word hard-group">
                     <summary><span className="summary-line"><span>{capitalize(group.name)} · {group.items.length}</span> <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></span></summary>
                     <ol className="hard-words">

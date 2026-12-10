@@ -85,6 +85,14 @@ describe('stats', () => {
     expect(groups.flatMap((g) => g.items)).toHaveLength(items.length + 1)
   })
 
+  it('can put the biggest themes first, ties in alphabetical order', () => {
+    const base = [...senses.values()][0]
+    const s = (id: string, topic: Sense['topics'][number]) => ({ ...base, id, topics: [topic] })
+    const list = [s('a', 'food'), s('b', 'home'), s('c', 'home'), s('d', 'work'), s('e', 'work'), s('f', 'work'), s('g', 'animals')]
+    const groups = groupByTopic(list, (x) => x, TOPIC_PT, true)
+    expect(groups.map((g) => g.name)).toEqual(['trabalho', 'casa', 'animais', 'comida'])
+  })
+
   it('groups cards and answers by topic', () => {
     const topics = topicStats([card('a'), card('b')], [review('a', true), review('a', false)], senses)
     expect(topics.find((t) => t.topic === 'food')).toMatchObject({ total: 1, answers: 2, correct: 1 })
