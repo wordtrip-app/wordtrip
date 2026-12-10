@@ -530,4 +530,32 @@ export const STORIES: Record<string, CityStory> = {
       en: "Until 1898, Brooklyn was a separate city, one of the biggest in the United States; then it became one of the five boroughs of New York. The Brooklyn Bridge, opened in 1883, was the longest suspension bridge in the world and the first held by steel cables. When the engineer got sick, his wife, Emily Roebling, carried his orders to the builders, and she was the first to cross the bridge on opening day. If it were a city, Brooklyn would still be one of the largest in the country.",
     },
   },
+  'en:b2:25': {
+    boss: { name: "Inspetor Walsh, o ator de Ellis Island", icon: "📋", about: "Ator que se veste de inspetor de imigração de 1900 e não sai do personagem. Só deixa seguir viagem quem debate com ele em inglês se o imigrante precisa falar inglês perfeito para virar cidadão e resolve o ingresso da coroa que sumiu do sistema." },
+    curiosity: {
+      pt: "A Estátua da Liberdade foi um presente da França para os Estados Unidos, inaugurado em 1886. O escultor foi Frédéric Bartholdi, e a estrutura de ferro por dentro foi projetada por Gustave Eiffel, o mesmo da torre de Paris. Ela chegou de navio em 350 peças, dentro de 214 caixas. No começo era da cor de uma moeda nova de cobre; em uns trinta anos, o cobre oxidou e ficou verde. Ao lado fica Ellis Island, por onde passaram cerca de 12 milhões de imigrantes entre 1892 e 1954.",
+      en: "The Statue of Liberty was a gift from France to the United States, opened in 1886. The sculptor was Frédéric Bartholdi, and the iron frame inside was designed by Gustave Eiffel, the same man who built the tower in Paris. It arrived by ship in 350 pieces, inside 214 boxes. At first it was the color of a new copper penny; in about thirty years, the copper oxidized and turned green. Next to it is Ellis Island, where about 12 million immigrants arrived between 1892 and 1954.",
+    },
+  },
+  'en:b2:26': {
+    boss: { name: "Seamus, o cocheiro das charretes", icon: "🐴", about: "Conduz charrete no Central Park há quarenta anos com o cavalo Murphy e defende a tradição com unhas e dentes. Só deixa seguir viagem quem debate com ele em inglês se cavalos devem trabalhar no trânsito da cidade e negocia depois que o Murphy come o seu piquenique." },
+    curiosity: {
+      pt: "O Central Park parece natural, mas foi todo planejado: os projetistas Frederick Law Olmsted e Calvert Vaux venceram um concurso em 1858, e as obras moveram milhões de carroças de terra e pedra. Todos os lagos são artificiais. O parque tem 341 hectares, maior que o principado de Mônaco, e recebe cerca de 42 milhões de visitas por ano. Nos anos 1970, estava abandonado; desde 1980, uma entidade sem fins lucrativos cuida dele junto com a prefeitura.",
+      en: "Central Park looks natural, but it was all planned: the designers Frederick Law Olmsted and Calvert Vaux won a competition in 1858, and the work moved millions of cartloads of earth and stone. All the lakes are man-made. The park covers 341 hectares, bigger than the country of Monaco, and gets about 42 million visits a year. In the 1970s, it was abandoned; since 1980, a nonprofit group has taken care of it together with the city.",
+    },
+  },
+  'en:b2:27': {
+    boss: { name: "Vivienne, a gerente da bilheteria", icon: "🎟️", about: "Foi atriz da Broadway por trinta anos e hoje cuida da bilheteria, onde acha que cada ingresso vale cada centavo. Só deixa seguir viagem quem debate com ela em inglês sobre o preço do teatro e negocia um lugar melhor numa noite de pilastra na frente e estrela substituída." },
+    curiosity: {
+      pt: "A Broadway é uma avenida que atravessa Manhattan inteira, mas “ir à Broadway” quer dizer ver um dos 41 teatros grandes do Theater District, perto da Times Square, todos com 500 lugares ou mais. A rua ganhou o apelido de Great White Way por ter sido uma das primeiras dos Estados Unidos iluminadas com luz elétrica. O espetáculo há mais tempo em cartaz é O Fantasma da Ópera, com mais de 13 mil apresentações entre 1988 e 2023. Para ver um ensaio de verdade, os teatros vendem ingressos baratos em sorteios no dia.",
+      en: "Broadway is an avenue that crosses all of Manhattan, but “going to Broadway” means seeing a show in one of the 41 big theaters of the Theater District, near Times Square, each with 500 seats or more. The street got the nickname Great White Way because it was one of the first in the United States lit by electric light. The longest-running show is The Phantom of the Opera, with more than 13,000 performances between 1988 and 2023. Many theaters sell cheap tickets in lotteries on the day of the show.",
+    },
+  },
+  'en:b2:28': {
+    boss: { name: "Gordon Price, o corretor da bolsa", icon: "💼", about: "Corretor de terno brilhante que jura ter sempre uma ação que não tem como perder. Só deixa seguir viagem quem debate com ele em inglês sobre arriscar tudo numa ação só e negocia o dinheiro de volta quando a ação “garantida” despenca." },
+    curiosity: {
+      pt: "Wall Street tem esse nome por causa de um muro de madeira que os colonos holandeses ergueram ali nos anos 1600, quando Nova York ainda se chamava Nova Amsterdã. Em 1792, 24 corretores assinaram um acordo debaixo de uma árvore na rua, o começo da Bolsa de Valores de Nova York. O famoso touro de bronze, o Charging Bull, foi deixado ali sem permissão por um artista em 1989, como presente à cidade, e acabou ficando. O touro simboliza o mercado em alta.",
+      en: "Wall Street got its name from a wooden wall that Dutch settlers built there in the 1600s, when New York was still called New Amsterdam. In 1792, 24 brokers signed an agreement under a tree on the street, the beginning of the New York Stock Exchange. The famous bronze bull, the Charging Bull, was left there without permission by an artist in 1989, as a gift to the city, and it stayed. The bull is a symbol of a rising market.",
+    },
+  },
 }
