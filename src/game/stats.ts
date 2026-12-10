@@ -123,10 +123,11 @@ export function hardestWords(cards: StudyCard[], reviews: ReviewEntry[], senses:
 }
 
 /**
- * Items grouped by the first theme of their word, themes in alphabetical order of their names and
- * the words without a theme last ("Outras"); inside a group the order is kept.
+ * Items grouped by the first theme of their word, the words without a theme last ("Outras");
+ * inside a group the order is kept. Themes go in alphabetical order of their names, or, with
+ * `biggestFirst`, the themes with the most items first (ties in alphabetical order).
  */
-export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>): { key: string; name: string; items: T[] }[] {
+export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>, biggestFirst = false): { key: string; name: string; items: T[] }[] {
   const groups = new Map<string, T[]>()
   for (const item of items) {
     const key = senseOf(item).topics?.[0] ?? 'other'
@@ -135,7 +136,10 @@ export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: 
   const nameOf = (key: string) => (key === 'other' ? 'Outras' : names[key as Topic])
   return [...groups.entries()]
     .map(([key, list]) => ({ key, name: nameOf(key), items: list }))
-    .sort((a, b) => Number(a.key === 'other') - Number(b.key === 'other') || a.name.localeCompare(b.name, 'pt'))
+    .sort((a, b) =>
+      Number(a.key === 'other') - Number(b.key === 'other') ||
+      (biggestFirst ? b.items.length - a.items.length : 0) ||
+      a.name.localeCompare(b.name, 'pt'))
 }
 
 export interface TopicStats {

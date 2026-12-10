@@ -446,7 +446,7 @@ export const MANUAL: ManualGroup[] = [
           '**🔍 Padrões de erros:** os erros de gramática e de ortografia nas provas e no dia a dia, lado a lado em barras (em % dos erros de cada lado). Mostra o erro mais frequente para treinar antes da próxima prova e, em cada tipo, os últimos erros e o atalho para treinar.',
           '**📝 Provas:** os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo.',
           'Todos os blocos do Dashboard começam fechados: toque no que quiser ver.',
-          '**🧗 Palavras mais difíceis:** até 30, separadas por tema. Erros de forma ficam de fora.',
+          '**🧗 Palavras mais difíceis:** até 30, separadas por tema (os temas com mais palavras primeiro). Erros de forma ficam de fora.',
           'Toque nas barras de 🚦 Suas palavras e 🏷️ Por tema para ver o percentual de cada cor. As barras seguem a ordem do semáforo: vermelho, amarelo, verde.',
           'Em 🚦 Suas palavras, o amarelo tem dois tons: **frágil** (claro, volta em até 7 dias) e **firme** (escuro, volta em 8 a 20 dias).',
           '**📅 Revisões dos próximos dias:** a coluna de hoje mostra em tom claro as revisões que não cabem na meta. Elas somam, também em tom claro, na coluna de amanhã.',

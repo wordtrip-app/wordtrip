@@ -110,7 +110,8 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
   no gráfico mostra "35 no plano de hoje · 13 ficam para amanhã (amanhã: 18 previstas + 13)".
 - 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
-  por tema (primeiro tema da palavra, "Outras" no fim), todos fechados, com o título "Tema · N" e o
+  por tema (primeiro tema da palavra; temas com mais palavras primeiro, empate em ordem alfabética,
+  "Outras" no fim), todos fechados, com o título "Tema · N" e o
   resumo do semáforo à direita; cada palavra no padrão dos favoritos: `🟡 1. look · olhar` e os
   erros alinhados à direita.
 
