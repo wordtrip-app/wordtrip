@@ -502,4 +502,32 @@ export const STORIES: Record<string, CityStory> = {
       en: "Cape Cod is a hook-shaped arm of sand that reaches about a hundred kilometers into the Atlantic. In 1620, the Pilgrims on the Mayflower landed first at the tip of the cape, before going on to Plymouth. The sea eats the cliffs without stopping, and one of the lighthouses had to be moved back so it wouldn’t fall. Seals, almost gone from the region, came back in the thousands after they were protected in 1972, and great white sharks came with them.",
     },
   },
+  'en:b2:21': {
+    boss: { name: "Frank, o guia vestido de Benjamin Franklin", icon: "🪁", about: "Faz passeios a pé de peruca e oculinhos e nunca sai do personagem. Só deixa seguir viagem quem debate com ele em inglês sobre quem pode votar e negocia o prejuízo depois que o motorhome foi parar no pátio por culpa dele." },
+    curiosity: {
+      pt: "Foi no Independence Hall, na Filadélfia, que as colônias assinaram a Declaração de Independência em 1776 e escreveram a Constituição em 1787, de janelas fechadas em pleno verão. A cidade foi a capital do país de 1790 a 1800. O Sino da Liberdade rachou cedo, e a rachadura aumentou de vez em 1846, quando tocou no aniversário de George Washington; desde então, ninguém mais toca o sino. O nome Filadélfia vem do grego e quer dizer “amor fraterno”.",
+      en: "It was in Independence Hall, in Philadelphia, that the colonies signed the Declaration of Independence in 1776 and wrote the Constitution in 1787, with the windows closed in the middle of summer. The city was the country’s capital from 1790 to 1800. The Liberty Bell cracked early, and the crack got much bigger in 1846, when it rang for George Washington’s birthday; since then, nobody rings it. The name Philadelphia comes from Greek and means “brotherly love.”",
+    },
+  },
+  'en:b2:22': {
+    boss: { name: "Senador Bob Harlan, há 36 anos no cargo", icon: "🎙️", about: "Está no Senado há trinta e seis anos e vai se candidatar de novo. Só deixa seguir viagem quem debate com ele em inglês sobre limite de mandatos e negocia uma compensação depois que a comitiva dele prendeu o motorhome por duas horas." },
+    curiosity: {
+      pt: "Washington foi planejada do zero para ser a capital e não pertence a nenhum estado: é um distrito federal, como Brasília. Por lei, nenhum prédio da cidade pode ser muito mais alto que a largura da rua em frente, por isso o obelisco do Monumento a Washington e a cúpula do Capitólio dominam o horizonte. As cerejeiras em volta do lago foram presente da cidade de Tóquio em 1912. Os museus do Smithsonian, mais de uma dúzia só no National Mall, têm entrada gratuita.",
+      en: "Washington was planned from scratch to be the capital, and it belongs to no state: it is a federal district, like Brasília. By law, no building in the city can be much taller than the width of the street in front of it, so the obelisk of the Washington Monument and the dome of the Capitol rule the skyline. The cherry trees around the water were a gift from the city of Tokyo in 1912. The Smithsonian museums, more than a dozen on the National Mall alone, are free to enter.",
+    },
+  },
+  'en:b2:23': {
+    boss: { name: "Chad Whitmore, o corretor de imóveis de luxo", icon: "🏡", about: "Vende e aluga mansões de praia para milionários e acha que a areia na frente delas devia ser só dos clientes. Só deixa seguir viagem quem debate com ele em inglês sobre quem é dono da praia e pechincha o aluguel de uma casa que não era nada como nas fotos." },
+    curiosity: {
+      pt: "Os Hamptons são um conjunto de vilas na ponta leste de Long Island, a umas duas ou três horas de Nova York. Começaram como vilas de agricultores e pescadores no século 17 e, no fim do século 19, viraram o refúgio de verão das famílias ricas da cidade. Hoje, muitas casas custam dezenas de milhões de dólares e ficam escondidas atrás de cercas vivas de vários metros de altura. No verão, a estrada fica tão cheia que muita gente chega de helicóptero.",
+      en: "The Hamptons are a group of villages at the eastern end of Long Island, about two or three hours from New York. They began as farming and fishing villages in the 1600s, and at the end of the 1800s they became the summer getaway of the city’s rich families. Today, many houses cost tens of millions of dollars and hide behind hedges several meters tall. In summer, the road gets so busy that many people arrive by helicopter.",
+    },
+  },
+  'en:b2:24': {
+    boss: { name: "Marco, o dono da pizzaria há 40 anos", icon: "🍕", about: "Faz pizza na mesma esquina há quarenta anos e não se conforma com o bairro que mudou. Só deixa seguir viagem quem debate com ele em inglês sobre a gentrificação e pechincha o toca-discos que ele vende na feira de domingo." },
+    curiosity: {
+      pt: "Até 1898, o Brooklyn era uma cidade separada, uma das maiores dos Estados Unidos; depois virou um dos cinco distritos de Nova York. A Ponte do Brooklyn, aberta em 1883, foi a maior ponte suspensa do mundo e a primeira presa por cabos de aço. Quando o engenheiro ficou doente, foi a esposa dele, Emily Roebling, quem levou as ordens para a obra, e ela foi a primeira a atravessar a ponte na inauguração. Se fosse uma cidade, o Brooklyn ainda estaria entre as maiores do país.",
+      en: "Until 1898, Brooklyn was a separate city, one of the biggest in the United States; then it became one of the five boroughs of New York. The Brooklyn Bridge, opened in 1883, was the longest suspension bridge in the world and the first held by steel cables. When the engineer got sick, his wife, Emily Roebling, carried his orders to the builders, and she was the first to cross the bridge on opening day. If it were a city, Brooklyn would still be one of the largest in the country.",
+    },
+  },
 }
