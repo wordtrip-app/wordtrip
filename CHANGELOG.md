@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.70 | 10/12 | #PR | Conteúdo | B2: cidades 71 a 74 (Filadélfia, Washington D.C., The Hamptons e Brooklyn), cada uma com 50 palavras, 15 expressões, um diálogo longo e dois chefões de argumentação |
+| 1.70 | 10/12 | #155 | Conteúdo | B2: cidades 71 a 74 (Filadélfia, Washington D.C., The Hamptons e Brooklyn), cada uma com 50 palavras, 15 expressões, um diálogo longo e dois chefões de argumentação |
 | 1.69 | 09/12 | #154 | Correção | A rolagem até o primeiro desafio não vencido passa a funcionar em todas as trilhas (só a IPA rolava) |
 | 1.68 | 09/12 | #153 | Melhoria | Trilhas abrem já no primeiro desafio não vencido; números com o desafio numa linha (🥇 à direita) e a 🥇 no lugar do ícone do nível vencido |
 | 1.67 | 09/12 | #152 | Melhoria | Desafios das trilhas com o título no molde das Provas: ícone e "Desafio N", medalha ao lado do assunto em negrito e a nota ou o progresso em cinza |
