@@ -72,6 +72,7 @@ export const NOUN_PLURALS: Record<string, NounPlural> = {
   research: only('uncountable'), traffic: only('uncountable'), money: only('uncountable'),
   music: only('uncountable'), rice: only('uncountable'), evidence: only('uncountable'),
   weather: only('uncountable'), feedback: only('uncountable'), progress: only('uncountable'),
+  gossip: only('uncountable'), scrutiny: only('uncountable'), kombucha: only('uncountable'),
   scenery: only('uncountable'), wildlife: only('uncountable'), garbage: only('uncountable'),
   trash: only('uncountable'), water: only('uncountable'), bread: only('uncountable'), milk: only('uncountable'),
   // Only plural
@@ -142,7 +143,8 @@ const NOT_COMPARED = new Set(`
   medieval cobbled academic offshore migratory nautical maritime paranormal supernatural divorced engaged striped
   monolingual pre-existing deep-dish long-term bankrupt unemployed vacant chronic smoked stuffed scattered faded
   layered timeless sleepless windowless motionless ancestral fortified jet-lagged irreversible disputed unresolved
-  invasive soundproof coastal glacial alpine caffeinated furnished obstructed
+  invasive soundproof coastal glacial alpine caffeinated furnished obstructed unconstitutional sovereign
+  self-evident inalienable cracked bipartisan presidential classified unprecedented gated family-owned grassroots
 `.trim().split(/\s+/))
 
 /** Two-syllable adjectives that take -er/-est. */
