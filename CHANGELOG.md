@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.72 | 10/12 | #157 | Conteúdo | B2: cidades 75–78 (Estátua da Liberdade, Central Park, Broadway, Wall Street) |
 | 1.71 | 10/12 | #156 | Melhoria | 🧗 Palavras mais difíceis: temas com mais palavras primeiro (empate em ordem alfabética) |
 | 1.70 | 10/12 | #155 | Conteúdo | B2: cidades 71 a 74 (Filadélfia, Washington D.C., The Hamptons e Brooklyn), cada uma com 50 palavras, 15 expressões, um diálogo longo e dois chefões de argumentação |
 | 1.69 | 09/12 | #154 | Correção | A rolagem até o primeiro desafio não vencido passa a funcionar em todas as trilhas (só a IPA rolava) |
