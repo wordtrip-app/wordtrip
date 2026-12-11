@@ -28,9 +28,9 @@ import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 
 /** Why the plan brings fewer new words than the goal allows: the current city is running out of them. */
-function newWordsLeft(left: number, city = 'cidade atual'): string {
-  if (left === 0) return `As palavras novas de ${city} acabaram.`
-  return left === 1 ? `Só resta 1 palavra nova em ${city}.` : `Só restam ${left} palavras novas em ${city}.`
+function newWordsLeft(left: number, city = 'a cidade atual'): string {
+  if (left === 0) return `As novas de ${city} acabaram`
+  return left === 1 ? `Só resta 1 nova em ${city}` : `Só restam ${left} novas em ${city}`
 }
 
 export default function Home() {
@@ -145,7 +145,9 @@ export default function Home() {
 
 
       {!trip?.needsLicense && <div className="card">
-        <h2>Plano de hoje <InfoIcon><strong>Revisões</strong> são as palavras que vencem hoje, e todas já aparecem de manhã. <strong>Novas</strong> são as próximas da cidade atual. A meta do dia se divide entre as duas, e o que não couber fica para amanhã. Mais detalhes no <Link to="/manual?topico=cards-sessao">manual</Link>.</InfoIcon></h2>
+        <h2>Plano de hoje <InfoIcon><strong>Revisões</strong> vencem hoje e já aparecem de manhã. <strong>Novas</strong> são as próximas da cidade atual. A meta se divide entre as duas; o que não couber fica para amanhã.
+          {plan && !plan.recovery && plan.newRemaining < plan.newRoom && <> {newWordsLeft(plan.newRemaining, trip?.current?.city.name)}: a próxima cidade abre depois do chefão.</>}
+          {' '}Mais no <Link to="/manual?topico=cards-sessao">manual</Link>.</InfoIcon></h2>
         {plan ? (
           <>
             <p>
@@ -154,12 +156,6 @@ export default function Home() {
             </p>
             {plan.reviewsDue > plan.reviewsPlanned && !plan.recovery && (
               <p className="muted">Mais {plan.reviewsDue - plan.reviewsPlanned} revisões ficam para amanhã. Quer adiantar? Use "Só revisão".</p>
-            )}
-            {!plan.recovery && plan.newRemaining < plan.newRoom && (
-              <p className="muted">
-                {newWordsLeft(plan.newRemaining, trip?.current?.city.name)}{' '}
-                {trip?.bossNow ? 'Vença o chefão para abrir a próxima cidade.' : <>A próxima cidade abre depois do chefão, que aparece quando você cumpre as metas da cidade (veja no <Link to="/mapa">mapa</Link>).</>}
-              </p>
             )}
             {plan.recovery && (
               <p className="warning">

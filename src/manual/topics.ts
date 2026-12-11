@@ -193,7 +193,7 @@ export const MANUAL: ManualGroup[] = [
           'As revisões vêm na ordem de maior risco de esquecer. As que não cabem ficam para o dia seguinte.',
           'Só as revisões que venciam hoje gastam a meta. Treinar palavras que não venciam (Revisitar a cidade, 🔁 Revisões) não tira vaga do plano, e a repetição de um erro na mesma sessão também não conta.',
           'Sobrou vaga de revisão? Ela vira palavra nova, até metade da meta.',
-          'As novas vêm das cidades já abertas. Quando as da cidade atual acabam, o plano avisa: a próxima cidade abre depois do chefão.',
+          'As novas vêm das cidades já abertas. Quando as da cidade atual acabam, o ⓘ do plano avisa: a próxima cidade abre depois do chefão.',
           'O plano vira à meia-noite, mesmo com o app aberto.',
           '**Modo recuperação:** se as revisões atrasadas passarem da meta inteira, as novas pausam até tudo caber de novo.',
           '**Sessão do dia** mistura novas e revisões. Também há **Só novas** (dentro da meta) e **Só revisão** (todas as vencidas, sem limite).',
