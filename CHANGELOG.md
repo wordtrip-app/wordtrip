@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.75 | 11/12 | — | Novidade | 🛂 Aduana: caixa própria depois da última cidade de cada trecho, com a prova de 50 perguntas do trecho (upgrade e +200 ⛽); a última cidade ganhou chefão normal de 20 (Foz e Panamá com personagem novo) |
+| 1.75 | 11/12 | #160 | Novidade | 🛂 Aduana: caixa própria depois da última cidade de cada trecho, com a prova de 50 perguntas do trecho (upgrade e +200 ⛽); a última cidade ganhou chefão normal de 20 (Foz e Panamá com personagem novo) |
 | 1.74 | 11/12 | #159 | Correção | Trilha dos Números usa a 🧪 avaliação automática (estava com os botões); dicionário ganhou 🔊 para ouvir a palavra (ex.: Palavras mais difíceis) |
 | 1.73 | 11/12 | #158 | Conteúdo | B2 completo: cidades 79 Times Square e 80 Empire State Building (fronteira final, 3 conversas com o chefão) |
 | 1.72 | 10/12 | #157 | Conteúdo | B2: cidades 75–78 (Estátua da Liberdade, Central Park, Broadway, Wall Street) |
