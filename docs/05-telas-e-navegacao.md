@@ -49,7 +49,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 3. Calendário da sequência (semana; toca para abrir o mês).
 4. Convite do chefão (quando apareceu), com as peças que ele abre; ou "🛂 A Aduana do trecho … abriu!".
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
-6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`; revisões + novas, minutos estimados, aviso de recuperação, aviso de novas da cidade acabando, "Hoje: N cards ·
+6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`, que avisa quando as novas da cidade acabam; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
 7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas:
    Números | Direções, Gramática | IPA, Hotel | Ditado, Rádio | Garagem, Oficina | Lojinha,
