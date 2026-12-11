@@ -22,7 +22,8 @@ favorito e 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Of
 a palavra** (IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
 antônimo com tradução e IPA, 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
 com "Volta em…", a nova cor do semáforo e **Continuar**. O app lembra se o aluno prefere o ➕ aberto
-(`localStorage`).
+(`localStorage`). O selo do semáforo no topo do card também passa a mostrar a cor e o tom novos
+(ex.: de "🟡 firme" para "🟢 frágil"), acompanhando a nota escolhida.
 
 O áudio da resposta toca sozinho depois do efeito sonoro. Heterônimos (*live*, *read*, *lead*,
 *tear*, *wind*, *wound*, *bow*) são enviados à voz com grafia alternativa conforme o IPA

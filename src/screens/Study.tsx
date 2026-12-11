@@ -351,7 +351,8 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
     <div className={`card study ${answered ? 'study-answered' : ''}`}>
       {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} context={{ sentence: sentenceWith(lookup, fullSentence, sense.definition), source: `Card de ${sense.lemma}` }} />}
       <div className="study-meta">
-        <ToneBadge fsrs={card.fsrs} />
+        {/* After answering, the light shows the card as it will be saved (same as "Volta em…"). */}
+        <ToneBadge fsrs={(updated ?? card).fsrs} />
         <span className="badge">{sense.kind === 'phrase' ? '💬 frase do dia a dia' : POS_PT[sense.pos]}</span>
         {example.tense && <span className="badge">{example.tense}</span>}
         {isNew && <span className="badge badge-new">nova</span>}
@@ -636,7 +637,7 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
         <span className="badge">🎭 mini-diálogo</span>
         {isNew && <span className="badge badge-new">nova</span>}
         {card.mode === 'typing' && <span className="badge">⌨️ digitando</span>}
-        <span className="study-meta-light"><ToneBadge fsrs={card.fsrs} /></span>
+        <span className="study-meta-light"><ToneBadge fsrs={(updated ?? card).fsrs} /></span>
       </div>
       <p className="definition"><strong>{sense.lemma}</strong> · {dialogue.partner.icon} {dialogue.partner.name}</p>
       <DialoguePlayer dialogue={dialogue} typing={card.mode === 'typing'} helpers accent={accent} soundEffects={soundEffects}
