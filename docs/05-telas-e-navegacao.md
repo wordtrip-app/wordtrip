@@ -15,6 +15,7 @@ confirmação (`mayLeave`).
 |---|---|---|
 | `/estudar?tipo=…` | Study | sessões (ver docs/02); params `cidade`, `pacote`, `desvio` |
 | `/chefao/:phaseId` | Boss | chefão da cidade |
+| `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
 | `/revisitar/:phaseId` | Revisit | treinar palavras da cidade ou refazer a prova |
 | `/diario`, `/diario/completar/:id`, `/diario/desvio/novo`, `/diario/desvio/:id` | Journal, ExplorerForm, DetourNew, DetourView | |
 | `/painel` | Dashboard | |
@@ -42,11 +43,11 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 ## Início (`Home`), de cima para baixo
 
-1. Cabeçalho: "Fase N · Cidade", saudação, chips com ⓘ: 🎓 trecho (ou Autoescola), 🛣️ km, ⛽,
+1. Cabeçalho: "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1"), saudação, chips com ⓘ: 🎓 trecho (ou Autoescola), 🛣️ km, ⛽,
    📈 nível, 🛞 estepes (se houver).
 2. Duelo esperando (se veio de um link antes do cadastro).
 3. Calendário da sequência (semana; toca para abrir o mês).
-4. Convite do chefão (quando apareceu), com as peças que ele abre.
+4. Convite do chefão (quando apareceu), com as peças que ele abre; ou "🛂 A Aduana do trecho … abriu!".
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
 6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
@@ -70,6 +71,10 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   chefão, nome do chefão, ⓘ com a curiosidade (PT/EN), prévia de temas e palavras, campo
   "🎁 Definir uma recompensa" (cidade atual), 🏆 com a melhor nota e "🗺️ Revisitar a cidade"
   (vencidas). Cidades sem conteúdo aparecem "em preparação".
+- Depois da última cidade de cada trecho, a caixa **🛂 Aduana · fim do trecho A1** (`CustomsStop`):
+  🔒 e "Abre quando você vencer o chefão de …" antes; aberta, "🚐 … está na fila da aduana", 50
+  perguntas, prêmio e botão 🛂 Enfrentar a aduana; vencida, "🛂 Passaporte carimbado" com a
+  melhor nota e 🔁 Refazer a prova. Não entra na contagem de cidades do trecho.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês), 🧲 ímãs, botão
   da lojinha e 🏆 Mural de conquistas (retrátil).
 
@@ -89,9 +94,10 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   agora"; e um retrátil por tipo (contagem ■ provas ■ dia a dia ao lado) com a regra curta, os 4
   últimos erros (~~digitado~~ → certo · onde: nome da prova ou "dia a dia"), o aviso do 🩺 Reforço
   sob medida quando ativo e o botão 📝 Treinar na Gramática (ortografia: 🔧 Reforçar na Oficina).
-- 📝 Provas → ⚔️ Chefões das cidades (`cityTestsByLeg`): no topo, "⏳ Próximo: cidade" com
+- 📝 Provas → ⚔️ Chefões das cidades (`cityTestsByLeg`): no topo, "⏳ Próximo: cidade" (ou a Aduana) com
   tentativas e melhor nota quando o chefão atual já foi tentado; depois um retrátil por nível
   ("A1 · Brasil", "🏆 12 de 12" à direita), que só aparece quando o 1º chefão do nível é vencido.
+  A Aduana do nível aparece no mesmo retrátil (🛂 quando vencida), sem entrar na contagem.
 - 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
   título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
   **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/

@@ -1,5 +1,6 @@
 import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
-import { BORDER_BOSS_QUESTIONS, BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
+import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
+import { CUSTOMS_QUESTIONS } from '../game/customs.ts'
 import { CITY_KM, KM_SCALE } from '../game/km.ts'
 import { PERFECT_BONUS_SHARE, PLACEMENT_BONUS } from '../game/placement.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE } from '../game/progress.ts'
@@ -46,7 +47,7 @@ export const MANUAL: ManualGroup[] = [
       {
         id: 'rota',
         title: '🗺️ A rota: do A1 ao B2',
-        intro: 'São 80 cidades, com 50 palavras cada uma, em quatro trechos, um para cada nível do Quadro Europeu (CEFR). Cada trecho termina numa fronteira com um chefão especial.',
+        intro: 'São 80 cidades, com 50 palavras cada uma, em quatro trechos, um para cada nível do Quadro Europeu (CEFR). Cada trecho termina na 🛂 Aduana, a prova do trecho todo.',
         widget: 'legs',
         bullets: [],
         outro: 'Cada trecho abre e fecha ao tocar no título (a setinha ▾ mostra isso), e o trecho atual já começa aberto. Cada cidade tem a bandeira do país e um ícone próprio, que aparece no lugar do cadeado quando você chega nela.',
@@ -76,8 +77,19 @@ export const MANUAL: ManualGroup[] = [
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e a próxima cidade abre. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
           `**Perdendo:** tente de novo na hora, com perguntas novas. Depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, espere ${BOSS_RETRY_HOURS} horas.`,
-          `Na última cidade de cada trecho fica o **chefão da fronteira**: ${BORDER_BOSS_QUESTIONS} perguntas do trecho todo, +${BOSS_FUEL.border} ⛽ e um upgrade no motorhome.`,
+          'A última cidade de cada trecho tem um chefão igual ao das outras. Vencendo, abre a 🛂 Aduana do trecho.',
           'Toque no ⓘ ao lado de uma cidade aberta para ler uma curiosidade sobre o lugar.',
+        ],
+      },
+      {
+        id: 'aduana',
+        title: '🛂 Aduana: a prova do trecho',
+        bullets: [
+          'Depois da última cidade de cada trecho vem a **Aduana**: uma caixa própria no mapa, com 🔒 até você vencer o chefão dessa cidade.',
+          `São ${CUSTOMS_QUESTIONS} perguntas escritas, sorteadas entre as palavras de todas as cidades do trecho que você já estudou. Sem tradução e sem dica; passa com ${Math.round(BOSS_PASS_SHARE * 100)}%.`,
+          `As tentativas e a espera são as mesmas do chefão: revanche na hora e, depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, ${BOSS_RETRY_HOURS} horas.`,
+          `**Passando:** +${BOSS_FUEL.customs} ⛽, um upgrade no motorhome e a estrada para o próximo trecho.`,
+          'A Aduana não é uma cidade: a contagem de cidades do trecho continua, por exemplo, 🏆 12 de 12.',
         ],
       },
       {
@@ -403,7 +415,7 @@ export const MANUAL: ManualGroup[] = [
         title: '⛽ Combustível',
         bullets: [
           'Cada km vira 1 ⛽ para gastar na lojinha. Gastar ⛽ nunca tira km nem nível.',
-          `Extras: chefão de cidade +${BOSS_FUEL.city}, fronteira +${BOSS_FUEL.border}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
+          `Extras: chefão de cidade +${BOSS_FUEL.city}, aduana +${BOSS_FUEL.customs}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
           'A prova de nivelamento dá os km (e o ⛽) do trecho pulado.',
         ],
       },

@@ -14,7 +14,7 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Desafio** | parte de uma trilha da Autoescola (números, IPA, ditado, gramática, direções) | "etapa", "fase" |
 | **Nível** (nas trilhas) | um baralho dentro de um desafio dos números | — |
 | **Trecho** | uma perna da viagem = um nível CEFR (A1, A2, B1, B2) | — |
-| **Fronteira** | última cidade de um trecho, com o chefão maior | — |
+| **Aduana** (🛂) | prova do trecho todo, numa caixa depois da última cidade; não é cidade | "chefão da fronteira" |
 | **Chefão** | prova de uma cidade do mapa (🏆) | — |
 | **Mini chefão** | prova de um desafio de trilha, de um pacote ou do rival (🥇) | "chefão" para esses |
 | **Chefão final** | Chefão dos números, Guarda-florestal (IPA) | — |

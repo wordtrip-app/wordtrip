@@ -3,9 +3,10 @@ import type { City, Phase } from '../content/types.ts'
 import { legKm } from './km.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { applyKnownShortcut, newStudyCard } from '../study/scheduler.ts'
+import { customsId } from './customs.ts'
 
 // Prova de nivelamento: for intermediate and advanced travelers, a test over a whole leg, with two
-// tries in total. Passing finishes every city of the leg at once. It comes in steps, one per leg:
+// tries in total. Passing finishes every city of the leg (and its customs) at once. It comes in steps, one per leg:
 // A1 (opens A2), then A2 (opens B1). B1 joins when its leg is complete.
 
 export type PlacementLeg = 'A1' | 'A2'
@@ -69,12 +70,12 @@ export function waitLabel(hours: number) {
 }
 
 /**
- * The step to take now: the first leg not finished yet (its border boss not beaten), or null when
+ * The step to take now: the first leg not finished yet (its customs not passed), or null when
  * every leg with a placement test is behind. Its tries may already be used up.
  */
-export function currentPlacementLeg(legs: Record<PlacementLeg, City[]>, attempts: BossAttempt[]): PlacementLeg | null {
+export function currentPlacementLeg(attempts: BossAttempt[]): PlacementLeg | null {
   const beaten = new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId))
-  return PLACEMENT_LEGS.find((leg) => !beaten.has(legs[leg][legs[leg].length - 1].phaseId)) ?? null
+  return PLACEMENT_LEGS.find((leg) => !beaten.has(customsId(leg))) ?? null
 }
 
 /**

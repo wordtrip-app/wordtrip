@@ -1,6 +1,8 @@
 // The story of each city: its boss (a fictional local character) and a curiosity about the place,
 // in Portuguese and English. Shown on the boss screen and in the ⓘ of the city on the map.
 
+import type { Cefr } from '../types.ts'
+
 export interface CityStory {
   boss: {
     name: string
@@ -9,6 +11,14 @@ export interface CityStory {
     icon: string
   }
   curiosity: { pt: string; en: string }
+}
+
+/** The officer of the customs (🛂 Aduana) that closes each leg, with the test of the whole leg. */
+export const CUSTOMS_OFFICERS: Record<Cefr, { name: string; about: string }> = {
+  A1: { name: 'Fiscal Bento, da aduana', about: 'Confere o passaporte, a bagagem e todo o inglês que você aprendeu no Brasil antes de liberar a saída.' },
+  A2: { name: 'Fiscal Lucía, da aduana do Panamá', about: 'Na saída da América do Sul, revira a mala e o caderno: quer ver todo o inglês do trecho antes de abrir a cancela para a América Central.' },
+  B1: { name: 'Inspetor Dan, da imigração canadense', about: 'Depois da conversa na cabine, ele aplica a prova escrita: todo o inglês do trecho, da Costa Rica a Vancouver, antes de liberar o Canadá.' },
+  B2: { name: 'Inspetora Grace, do porto de Nova York', about: 'Carimba o último visto da viagem. Antes, confere por escrito todo o inglês do trecho, do Alasca ao topo do Empire State.' },
 }
 
 export const STORIES: Record<string, CityStory> = {
@@ -90,7 +100,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:a1:12': {
-    boss: { name: 'Fiscal Bento, da aduana', icon: '🛂', about: 'O chefão de fronteira: confere o passaporte, a bagagem e todo o inglês que você aprendeu no Brasil antes de liberar a saída.' },
+    boss: { name: 'Capitã Iara, do barco das Cataratas', icon: '🚤', about: 'Pilota o barco que chega pertinho das quedas. Só leva quem responde em inglês no meio do barulho da água, e a última pergunta vem com banho de cachoeira.' },
     curiosity: {
       pt: 'As Cataratas do Iguaçu têm cerca de 275 quedas. A maior é a Garganta do Diabo. Foz do Iguaçu fica na Tríplice Fronteira, onde o Brasil encontra a Argentina e o Paraguai.',
       en: 'Iguazu Falls has about 275 waterfalls. The biggest one is the Devil’s Throat. Foz do Iguaçu is on the Triple Frontier, where Brazil meets Argentina and Paraguay.',
@@ -174,7 +184,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:a2:12': {
-    boss: { name: 'Capitã Marina, piloto do canal', icon: '⚓', about: 'O chefão de fronteira: ela leva o motorhome pelas eclusas, mas só se você provar todo o inglês da América do Sul.' },
+    boss: { name: 'Capitã Marina, piloto do canal', icon: '⚓', about: 'Ela leva o motorhome pelas eclusas do canal, mas só se você responder em inglês enquanto a água sobe e desce.' },
     curiosity: {
       pt: 'No Canal do Panamá, os navios sobem cerca de 26 metros pelas eclusas até o Lago Gatún e depois descem do outro lado. O canal foi inaugurado em 1914 e liga o Atlântico ao Pacífico.',
       en: 'In the Panama Canal, ships go up about 26 meters through the locks to Gatún Lake and then down on the other side. The canal opened in 1914 and connects the Atlantic to the Pacific.',
@@ -356,7 +366,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:26': {
-    boss: { name: "Agente Claire, da fronteira canadense", icon: "🍁", about: "Ela confere passaportes na fronteira há quinze anos, sempre séria e sempre educada. Só deixa entrar no Canadá, e fechar o trecho B1, quem conversa com ela em inglês sobre documentos, a vida canadense e a viagem inteira desde a Costa Rica." },
+    boss: { name: "Agente Claire, da fronteira canadense", icon: "🍁", about: "Ela confere passaportes na fronteira há quinze anos, sempre séria e sempre educada. Só carimba o passaporte de quem conversa com ela em inglês sobre documentos, a vida canadense e a viagem inteira desde a Costa Rica." },
     curiosity: {
       pt: "O Stanley Park é maior que o Central Park de Nova York, e o calçadão em volta dele tem uns 9 quilômetros. Em 2010, Vancouver recebeu as Olimpíadas de Inverno, e o Canadá ganhou o ouro no hóquei masculino e no feminino. E a moeda de um dólar canadense tem um mergulhão (loon, em inglês), por isso o povo a chama de loonie.",
       en: "Stanley Park is bigger than New York’s Central Park, and the seawall around it is about 9 kilometers long. In 2010, Vancouver hosted the Winter Olympics, and Canada won gold in both men’s and women’s hockey. And the Canadian one-dollar coin has a loon on it, so people call it the loonie.",
@@ -566,7 +576,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:30': {
-    boss: { name: "Joe, o ascensorista há 50 anos", icon: "🏙️", about: "Opera um elevador do Empire State Building há cinquenta anos e já ouviu todas as línguas do mundo. É o último chefão da viagem: só deixa você chegar ao topo de Nova York quem debate com ele em inglês se adulto aprende língua nova, negocia o mirante fechado antes da tempestade e conta, ao pôr do sol, a viagem inteira do B2." },
+    boss: { name: "Joe, o ascensorista há 50 anos", icon: "🏙️", about: "Opera um elevador do Empire State Building há cinquenta anos e já ouviu todas as línguas do mundo. Só leva ao topo de Nova York quem debate com ele em inglês se adulto aprende língua nova, negocia o mirante fechado antes da tempestade e conta, ao pôr do sol, a viagem inteira do B2." },
     curiosity: {
       pt: "O Empire State Building foi construído em apenas 410 dias, entre 1930 e 1931, no meio da Grande Depressão, num ritmo de até quatro andares por semana. Com 102 andares e 443 metros contando a antena, foi o prédio mais alto do mundo por quase 40 anos. O mastro do topo foi pensado para dirigíveis atracarem, mas o vento forte nunca deixou. Hoje, os raios atingem o prédio cerca de 20 vezes por ano, e as luzes do topo mudam de cor para marcar datas e comemorações.",
       en: "The Empire State Building was built in only 410 days, between 1930 and 1931, in the middle of the Great Depression, at a speed of up to four floors a week. With 102 floors and 443 meters including the antenna, it was the tallest building in the world for almost 40 years. The mast at the top was planned for airships to dock, but the strong wind never let them. Today, lightning hits the building about 20 times a year, and the lights at the top change color to mark holidays and celebrations.",

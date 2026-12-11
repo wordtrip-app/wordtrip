@@ -14,9 +14,9 @@ import { db, getSettings, type BossAttempt, type EnglishLevel } from '../db/db.t
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { nextTryAt } from '../game/boss.ts'
 import { routeCities } from '../game/route.ts'
+import { customsId, pendingCustoms } from '../game/customs.ts'
 import { currentPlacementLeg, PLACEMENT_BONUS, PLACEMENT_TRIES, placementId, placementState } from '../game/placement.ts'
 import { bonusKm } from '../game/bossBonus.ts'
-import { citiesA1, citiesA2 } from '../content/en/journey.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE, OFFERS_PLACEMENT } from '../school/levels.ts'
 import { backupDue } from '../db/backup.ts'
@@ -46,10 +46,14 @@ export default function Home() {
     const [days, cards, bosses, profile, settings, purchases, lessons] = await Promise.all([db.days.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings(), db.purchases.toArray(), db.schoolLessons.toArray()])
     const bonus = bonusKm(bosses)
     const km = totalKm(days, bonus)
-    const current = routeProgress(routeCities(profile?.homeCity), phases, cards, bosses, undefined, settings.openedBosses).find((p) => p.status === 'current')
+    const route = routeCities(profile?.homeCity)
+    const current = routeProgress(route, phases, cards, bosses, undefined, settings.openedBosses).find((p) => p.status === 'current')
     const now = new Date()
     const tryAt = current?.bossReady ? nextTryAt(current.city.phaseId, bosses, now) : null
-    return { km, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), spares: sparesLeft(purchases), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
+    // No current city: the motorhome waits at the customs (🛂 Aduana) of a leg.
+    const customs = current ? null : pendingCustoms(route, bosses)
+    const customsTryAt = customs ? nextTryAt(customsId(customs), bosses, now) : null
+    return { km, customs, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), spares: sparesLeft(purchases), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
@@ -61,7 +65,7 @@ export default function Home() {
     <section className="screen">
       <header className="hero">
         <p className="eyebrow">
-          {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : 'Fronteira à vista'}
+          {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : 'Fronteira à vista'}
         </p>
         <h1>{trip?.profile ? `Olá, ${trip.profile.name}! 🚐` : 'Bem-vindo ao WordTrip 🚐'}</h1>
         <p>
@@ -70,10 +74,10 @@ export default function Home() {
         </p>
         {trip && (
           <div className="trip-stats">
-            <Info label={<>🎓 {trip.needsLicense ? 'Autoescola' : trip.current?.city.cefr ?? 'B2'}</>}>
+            <Info label={<>🎓 {trip.needsLicense ? 'Autoescola' : trip.current?.city.cefr ?? trip.customs ?? 'B2'}</>}>
               <strong>Em que nível você está.</strong> {trip.needsLicense
                 ? 'Você ainda está na Autoescola: passe na prova da CNH para pegar a estrada no trecho A1.'
-                : `Você está no trecho ${trip.current?.city.cefr ?? 'B2'} da viagem. A1 e A2 são o básico (Brasil e América do Sul), B1 é o intermediário e B2 a meta final, já perto de Nova York.`}
+                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (Brasil e América do Sul), B1 é o intermediário e B2 a meta final, já perto de Nova York.`}
             </Info>
             <Info label={<>🛣️ {trip.km} km</>}>
               <strong>Quilômetros rodados.</strong> Cada resposta faz o motorhome andar: revisões, palavras novas e prática valem km fixos, que aumentam a cada trecho. Os km nunca diminuem e definem o seu nível.
@@ -111,6 +115,14 @@ export default function Home() {
             <p>🎁 Vencendo, o motorhome ganha: {featuresOpenedBy(trip.current.city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}.</p>
           )}
           <Link className="button primary" to={`/chefao/${trip.current.city.phaseId}`}>Enfrentar o chefão</Link>
+        </div>
+      )}
+
+      {trip?.customsNow && trip.customs && (
+        <div className="card boss-invite">
+          <h2>🛂 A Aduana do trecho {trip.customs} abriu! <InfoIcon>No fim de cada trecho, a Aduana faz uma prova com as palavras de todas as cidades dele. Passa com 70% e o placar só aparece no fim. Começou, valeu: sair conta como tentativa.</InfoIcon></h2>
+          <p>Passe na prova do trecho para ganhar o upgrade do motorhome e seguir viagem.</p>
+          <Link className="button primary" to={`/aduana/${trip.customs}`}>🛂 Enfrentar a aduana</Link>
         </div>
       )}
 
@@ -254,6 +266,6 @@ function GarageLine({ panel, homeCity }: { panel: ReturnType<typeof tripState>; 
 /** The placement step to offer on the home screen (intermediate and advanced travelers), if any try is left. */
 function placementOffer(level: EnglishLevel | undefined, bosses: BossAttempt[]) {
   if (!level || !OFFERS_PLACEMENT.includes(level)) return null
-  const leg = currentPlacementLeg({ A1: citiesA1, A2: citiesA2 }, bosses)
+  const leg = currentPlacementLeg(bosses)
   return leg && placementState(bosses, placementId(leg)) === 'open' ? leg : null
 }

@@ -51,12 +51,16 @@ describe('city bosses by level', () => {
     const tests = testStats([
       { phaseId: 'a1', at: at(1), correct: 15, total: 20, passed: true },
       { phaseId: 'a2', at: at(2), correct: 15, total: 20, passed: true },
+      { phaseId: 'customs:A1', at: at(2), correct: 40, total: 50, passed: true },
       { phaseId: 'b1', at: at(3), correct: 10, total: 20, passed: false },
     ])
     const { next, legs } = cityTestsByLeg(tests, route)
     expect(next?.id).toBe('b1')
-    expect(legs.map((l) => [l.cefr, l.name, l.beaten, l.total])).toEqual([['A1', 'Brasil', 2, 2]])
-    const later = cityTestsByLeg(testStats([...[1, 2].map((n) => ({ phaseId: `a${n}`, at: at(n), correct: 15, total: 20, passed: true })), { phaseId: 'b1', at: at(4), correct: 15, total: 20, passed: true }]), route)
+    // The customs is listed with its leg but does not count as a city.
+    expect(legs.map((l) => [l.cefr, l.name, l.beaten, l.total, l.tests.length])).toEqual([['A1', 'Brasil', 2, 2, 3]])
+    const atCustoms = cityTestsByLeg(testStats([...[1, 2].map((n) => ({ phaseId: `a${n}`, at: at(n), correct: 15, total: 20, passed: true })), { phaseId: 'customs:A1', at: at(3), correct: 20, total: 50, passed: false }]), route)
+    expect(atCustoms.next?.id).toBe('customs:A1')
+    const later = cityTestsByLeg(testStats([...[1, 2].map((n) => ({ phaseId: `a${n}`, at: at(n), correct: 15, total: 20, passed: true })), { phaseId: 'customs:A1', at: at(3), correct: 40, total: 50, passed: true }, { phaseId: 'b1', at: at(4), correct: 15, total: 20, passed: true }]), route)
     expect(later.next).toBeUndefined()
     expect(later.legs.map((l) => l.cefr)).toEqual(['A1', 'A2'])
   })

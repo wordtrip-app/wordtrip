@@ -11,7 +11,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 - ✅ **Jogo "Who am I?"** (estilo Perfil, no B2): cartas "I am a place / an object / a job" com até
   10 dicas em inglês, da mais difícil para a mais fácil; menos dicas = mais km e ⛽. Baralhos:
   Lugares dos EUA, Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças. O
-  1º baralho é presente ao vencer a fronteira do B1 (antes disso, cadeado no Início).
+  1º baralho é presente ao passar na Aduana do B1 (antes disso, cadeado no Início).
 - ✅ **Palavras-coringa** (*get*, *take*, *make*, *like*): voltar nas cidades seguintes com os
   outros sentidos principais, um card por sentido. Hoje cada uma tem só o 1º sentido (`:v:1`).
 - 💭 Recompensas grátis por constância (do plano do B1/B2): sequência de 30 dias = um pacote de
@@ -23,7 +23,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   instruções longas (já aparecem como "em breve" em `src/directions/trail.ts`).
 - ✅ **📻 Rádio:** o aluno cola a letra de uma música e o app separa as palavras para treinar
   (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito
-  autoral). Hoje a peça abre na fronteira de Foz com a tela "em construção". O Ronaldo considera
+  autoral). Hoje a peça abre no chefão de Foz com a tela "em construção". O Ronaldo considera
   importante, não firula.
 - ⏸️ **Jogos de palavras:** palavras cruzadas (em espera até familiares testarem o app), forca e
   soletrando.

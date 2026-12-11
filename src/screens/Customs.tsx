@@ -1,0 +1,167 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import ExamGate from '../components/ExamGate.tsx'
+import SaveNudge from '../components/SaveNudge.tsx'
+import ShareButton from '../components/ShareButton.tsx'
+import { phases } from '../content/index.ts'
+import { CUSTOMS_OFFICERS } from '../content/en/stories.ts'
+import { LEGS } from '../content/legs.ts'
+import type { Cefr } from '../content/types.ts'
+import { db } from '../db/db.ts'
+import { useDevMode } from '../dev.ts'
+import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
+import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, hasPassed, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
+import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
+import { CUSTOMS_QUESTIONS, customsId, customsPool, customsStatus } from '../game/customs.ts'
+import { useExamGuard } from '../game/examGuard.ts'
+import { routeCities } from '../game/route.ts'
+import { fmt } from '../game/shop.ts'
+import { achievementCard } from '../share/cards.ts'
+import { useActiveTime } from '../study/activeTime.ts'
+import { mistakeOf, type ExamMistake } from '../study/errorKind.ts'
+import { markExamMisses } from '../study/examMiss.ts'
+import { timeUntil } from '../study/when.ts'
+import { BossCharacter, BossQuestionCard, TestPatterns, type Answer, type Missed } from './Boss.tsx'
+
+// 🛂 Aduana: the written test of a whole leg, after the boss of its last city. Passing it crosses
+// into the next leg, upgrades the motorhome and pays the customs ⛽. Same rules as a city boss:
+// no hint, 70% to win, 2 tries in a row then 24 h, the score hidden until the end.
+
+interface Result { passed: boolean; correct: number; total: number; missed: Missed[]; mistakes: ExamMistake[] }
+
+export default function Customs() {
+  useActiveTime(true)
+  const { cefr } = useParams()
+  const leg = LEGS.find((l) => l.cefr === cefr)
+  const profile = useLiveQuery(() => db.profile.get('me'))
+  const route = routeCities(profile?.homeCity)
+  const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
+  const [answers, setAnswers] = useState<Answer[]>([])
+  const [result, setResult] = useState<Result | null>(null)
+  const [attemptId, setAttemptId] = useState<number | null>(null)
+  const [retake, setRetake] = useState(false)
+  useExamGuard(attemptId !== null && result === null)
+  const dev = useDevMode()
+  const data = useLiveQuery(async () => ({ cards: await db.cards.toArray(), attempts: await db.bossAttempts.toArray(), now: new Date() }))
+
+  if (!leg) return <section className="screen"><p>Aduana não encontrada.</p><Link to="/mapa">Voltar ao mapa</Link></section>
+  if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
+
+  const level = leg.cefr as Cefr
+  const id = customsId(level)
+  const cities = route.filter((c) => c.cefr === level)
+  const last = cities[cities.length - 1]
+  const next = route[route.indexOf(last) + 1]
+  const officer = CUSTOMS_OFFICERS[level]
+  const upgrade = MOTORHOME_UPGRADES[LEGS.indexOf(leg)]
+  const title = `Aduana · fim do trecho ${level}`
+
+  if (result) {
+    const retryAt = nextTryAt(id, data.attempts, data.now)
+    const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
+    const firstTry = data.attempts.filter((a) => a.phaseId === id).length === 1
+    const tryAgain = () => { setQuestions(null); setAnswers([]); setResult(null); setAttemptId(null); setRetake(false) }
+    return (
+      <section className="screen">
+        <h1>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : '💥 Não foi dessa vez'}</h1>
+        <div className="card">
+          {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} pediu para você revisar e voltar.`}</p>}
+          <p><strong>{result.correct}</strong> de {result.total} acertos ({Math.round((result.correct / result.total) * 100)}%). Precisava de {passMark(result.total)} (70%).</p>
+          <TestPatterns mistakes={result.mistakes} />
+          <SaveNudge />
+          {result.passed && !retake && (
+            <>
+              <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(id))} ⛽</strong>{firstTry && result.correct === result.total && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
+              {upgrade && <p>{upgrade.icon} Upgrade no motorhome: <strong>{upgrade.name}</strong>. {upgrade.text}</p>}
+              <div className="row share-row">
+                <ShareButton card={achievementCard('leg', leg.name)} label="🛣️ Compartilhar o trecho" />
+              </div>
+              {next ? <p>🚐 Próxima parada: <strong>{next.icon} {next.name}</strong>. {phases.find((p) => p.id === next.phaseId)?.arrival}</p>
+                : <p>🗽 Você chegou a Nova York! A viagem inteira está completa.</p>}
+            </>
+          )}
+          {result.missed.length > 0 && (
+            <>
+              <p>{retake || result.passed ? 'O que escapou voltou para a sua revisão:' : `${retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : `Foram 2 derrotas seguidas: a aduana espera ${BOSS_RETRY_HOURS} horas pela revanche.`} O que escapou já voltou para a sua revisão:`}</p>
+              <ul className="missed">
+                {result.missed.map((m) => <li key={m.key}><strong>{m.text}</strong>{m.note && <span className="muted"> · {m.note}</span>}</li>)}
+              </ul>
+            </>
+          )}
+          {(retryNow || retake) && <button className="button primary" onClick={tryAgain}>{retake ? '🔁 Refazer de novo' : '🛂 Tentar de novo'}</button>}
+          <Link className={`button ${retryNow || retake ? '' : 'primary'}`} to="/mapa">Voltar ao mapa</Link>
+        </div>
+      </section>
+    )
+  }
+
+  if (questions) {
+    const finish = async (all: Answer[]) => {
+      const missed = all.filter((a) => a.check === 'wrong')
+      const correct = all.length - missed.length
+      const passed = hasPassed(correct, all.length)
+      const mistakes = missed.map(mistakeOf)
+      await db.transaction('rw', [db.bossAttempts, db.cards, db.reviews], async () => {
+        if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed, mistakes)
+        await markExamMisses(missed.map((a) => a.question.sense.id), new Date(), mistakes)
+      })
+      setResult({ passed, correct, total: all.length, mistakes, missed: missed.map((a) => ({ key: a.question.sense.id, text: a.question.answer, note: a.question.sense.translationPt })) })
+    }
+    if (answers.length >= questions.length) return <section className="screen"><p className="muted">Contando os acertos…</p></section>
+    return (
+      <BossQuestionCard key={answers.length} title={title} icon="🛂" question={questions[answers.length]} number={answers.length + 1} total={questions.length} dev={dev}
+        onAnswer={(a) => {
+          const all = [...answers, a]
+          setAnswers(all)
+          if (all.length === questions.length) void finish(all)
+        }} />
+    )
+  }
+
+  const { now } = data
+  const status = customsStatus(cities, data.attempts)
+  const tryAt = nextTryAt(id, data.attempts, now)
+  // Developer mode asks every word of the leg, studied or not.
+  const pool = customsPool(cities, phases, dev ? phases.flatMap((p) => p.senses).map((s) => ({ senseId: s.id })) : data.cards)
+  const count = Math.min(CUSTOMS_QUESTIONS, pool.length)
+  const start = async () => {
+    setRetake(tryAt === null)
+    setAttemptId(await startAttempt(id, count))
+    setQuestions(makeBossQuestions(pool, count))
+  }
+
+  return (
+    <section className="screen">
+      <p className="eyebrow">Trecho {LEGS.indexOf(leg) + 1} · {leg.name}</p>
+      <h1>🛂 {title}</h1>
+      <BossCharacter story={{ boss: { icon: '🛂', ...officer } }} />
+      <div className="card boss-intro">
+        <p>A prova do trecho {leg.name}: {CUSTOMS_QUESTIONS} perguntas escritas com as palavras das {cities.length} cidades do trecho que você já estudou.</p>
+        <ul>
+          <li>Sem tradução e sem dica: só a definição em inglês e a frase.</li>
+          <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para passar.</li>
+          <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, a aduana espera {BOSS_RETRY_HOURS} horas pela revanche.</li>
+          {upgrade && <li>Passando, o motorhome ganha um upgrade: {upgrade.icon} {upgrade.name}{next ? `, e a estrada para ${next.name} abre` : ''}.</li>}
+        </ul>
+        {leftLastTry(id, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
+        {tryAt !== null && <p>⛽ Passando: <strong>+{fmt(bossFuelFor(id))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
+        {dev ? (
+          <ExamGate label="🛠️ Enfrentar (modo desenvolvedor)" minutes={minutesFor(count)} onStart={start} />
+        ) : status === 'done' ? (
+          <>
+            <p>🛂 Você já passou nesta aduana. Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
+            <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
+          </>
+        ) : status === 'ahead' ? (
+          <p className="muted">🔒 Abre quando você vencer o chefão de {last.name}.</p>
+        ) : tryAt && tryAt > now ? (
+          <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}. Enquanto isso, revise as palavras que escaparam.</p>
+        ) : (
+          <ExamGate label="🛂 Enfrentar a aduana" minutes={minutesFor(count)} onStart={start} />
+        )}
+        <Link className="button" to="/mapa">Voltar ao mapa</Link>
+      </div>
+    </section>
+  )
+}

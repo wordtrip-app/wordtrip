@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { citiesA1 as cities } from '../content/en/journey.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
-import { bossPool, hasPassed, isBorder, makeBossQuestions, nextTryAt, passMark, questionCount, upgradesEarned } from './boss.ts'
+import { bossPool, hasPassed, makeBossQuestions, nextTryAt, passMark, upgradesEarned } from './boss.ts'
+import { customsId } from './customs.ts'
 import { unlockedPhaseIds } from './progress.ts'
 
 const now = new Date('2026-11-28T12:00:00Z')
@@ -14,11 +15,6 @@ const card = (senseId: string): StudyCard => ({
 const attempt = (phaseId: string, passed: boolean, at = now): BossAttempt => ({ phaseId, at, correct: passed ? 18 : 10, total: 20, passed })
 
 describe('boss rules', () => {
-  it('the border is the last city of the leg and asks 50 questions', () => {
-    expect(isBorder(cities[11], cities)).toBe(true)
-    expect(questionCount(cities[11], cities)).toBe(50)
-    expect(questionCount(cities[0], cities)).toBe(20)
-  })
   it('needs 70% to win', () => {
     expect(passMark(20)).toBe(14)
     expect(hasPassed(14, 20)).toBe(true)
@@ -27,10 +23,10 @@ describe('boss rules', () => {
     expect(passMark(10)).toBe(7)
     expect(passMark(8)).toBe(6)
   })
-  it('asks only words already studied; the border asks the whole leg', () => {
-    const cards = [phases[0].senses[0], phases[0].senses[1], phases[3].senses[0]].map((s) => card(s.id))
-    expect(bossPool(cities[0], cities, phases, cards).map((s) => s.id)).toEqual([phases[0].senses[0].id, phases[0].senses[1].id])
-    expect(bossPool(cities[11], cities, phases, cards)).toHaveLength(3)
+  it('asks only words of the city already studied, the last city of the leg too', () => {
+    const cards = [phases[0].senses[0], phases[0].senses[1], phases[3].senses[0], phases[11].senses[0]].map((s) => card(s.id))
+    expect(bossPool(cities[0], phases, cards).map((s) => s.id)).toEqual([phases[0].senses[0].id, phases[0].senses[1].id])
+    expect(bossPool(cities[11], phases, cards).map((s) => s.id)).toEqual([phases[11].senses[0].id])
   })
   it('makes different words, each with a sentence that has a blank', () => {
     const qs = makeBossQuestions(phases[0].senses, 20, () => 0.42)
@@ -48,9 +44,10 @@ describe('boss rules', () => {
     expect(nextTryAt('en:a1:01', [attempt('en:a1:01', false, new Date('2026-11-20'))], now)).toEqual(now)
     expect(nextTryAt('en:a1:01', [attempt('en:a1:01', true)], now)).toBeNull()
   })
-  it('gives a motorhome upgrade per border crossed', () => {
+  it('gives a motorhome upgrade per customs passed', () => {
     expect(upgradesEarned([cities], [attempt('en:a1:01', true)])).toHaveLength(0)
-    expect(upgradesEarned([cities], [attempt('en:a1:12', true)])).toHaveLength(1)
+    expect(upgradesEarned([cities], [attempt('en:a1:12', true)])).toHaveLength(0)
+    expect(upgradesEarned([cities], [attempt('en:a1:12', true), attempt(customsId('A1'), true)])).toHaveLength(1)
   })
 })
 

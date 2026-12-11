@@ -13,7 +13,7 @@ import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { bestPct } from '../game/testStats.ts'
-import { nextTryAt, upgradesEarned } from '../game/boss.ts'
+import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, routeProgress, type CityProgress } from '../game/progress.ts'
 import { LIGHTS } from '../study/lights.ts'
@@ -27,7 +27,11 @@ import { LEGS } from '../content/legs.ts'
 import { countryOf } from '../content/countries.ts'
 import Flag from '../components/Flag.tsx'
 import BossGoals from '../components/BossGoals.tsx'
-import { STORIES } from '../content/en/stories.ts'
+import { CUSTOMS_OFFICERS, STORIES } from '../content/en/stories.ts'
+import { CUSTOMS_QUESTIONS, customsId, customsStatus, pendingCustoms } from '../game/customs.ts'
+import { bossFuelFor } from '../game/bossBonus.ts'
+import { fmt } from '../game/shop.ts'
+import type { Cefr, City } from '../content/types.ts'
 
 // The journey map: a trail (not geographic) from the traveler's home city to New York, in four legs.
 // Every leg folds; the current one starts open.
@@ -68,7 +72,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
   const upgrades = upgradesEarned(legs.map((l) => l.stops.map((p) => p.city)), bosses)
   const currentCity = progress.find((p) => p.status === 'current')?.city
-  const currentLeg = LEGS.find((l) => l.cefr === (currentCity?.cefr ?? 'B2')) ?? LEGS[0]
+  const currentLeg = LEGS.find((l) => l.cefr === (currentCity?.cefr ?? pendingCustoms(route, bosses) ?? 'B2')) ?? LEGS[0]
   const showAsLocked = (p: CityProgress) => (locked ? { ...p, status: 'ahead' as const, bossReady: false } : p)
   const claimed = rewards.filter((r) => r.claimedAt)
 
@@ -105,6 +109,10 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
               <CityStop key={p.city.phaseId} p={showAsLocked(p)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
                 traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
             ))}
+            {stops.length > 0 && (
+              <CustomsStop cefr={leg.cefr} cities={stops.map((p) => p.city)} next={route[route.indexOf(stops[stops.length - 1].city) + 1]} bosses={bosses} now={now} locked={locked}
+                traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
+            )}
           </ol>
         )
         const heading = <>Trecho {i + 1} · {leg.name} <span className="muted">· {leg.cefr} · {done} de {stops.length} cidades</span></>
@@ -247,6 +255,47 @@ function CityStop({ p, bosses, now, reward, traveler, motorhome }: { p: CityProg
           </div>
         )}
         </>}
+      </div>
+    </li>
+  )
+}
+
+/**
+ * The 🛂 Aduana after the leg's last city: the test of the whole leg. Not a city, so it stays out
+ * of the city counts; it shows a padlock until the last city's boss is beaten.
+ */
+function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorhome }: {
+  cefr: Cefr; cities: City[]; next?: City; bosses: BossAttempt[]; now: Date; locked: boolean; traveler: string; motorhome?: string
+}) {
+  const id = customsId(cefr)
+  const status = locked ? 'ahead' : customsStatus(cities, bosses)
+  const last = cities[cities.length - 1]
+  const tryAt = status === 'current' ? nextTryAt(id, bosses, now) : null
+  const best = status === 'done' ? bestPct(id, bosses) : undefined
+  const upgrade = MOTORHOME_UPGRADES[LEGS.findIndex((l) => l.cefr === cefr)]
+  return (
+    <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
+      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : '🛂'}</span>
+      <div className="trail-body">
+        <strong>Aduana · fim do trecho {cefr}</strong>
+        <p className="muted trail-landmark">{CUSTOMS_OFFICERS[cefr].name} confere todo o inglês do trecho</p>
+        {status === 'ahead' && <p className="muted">🔒 Abre quando você vencer o chefão de {last.name}.</p>}
+        {status === 'current' && (
+          <>
+            <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está na fila da aduana {traveler}</p>
+            <p>📝 {CUSTOMS_QUESTIONS} perguntas com as palavras das {cities.length} cidades do trecho. Passa com 70%.</p>
+            <p className="muted">Passando: +{fmt(bossFuelFor(id))} ⛽{upgrade && `, ${upgrade.icon} ${upgrade.name}`}{next ? ` e a estrada para ${next.name}` : ''}.</p>
+            {tryAt && tryAt > now
+              ? <p className="trail-boss">⏳ Revanche na aduana {timeUntil(tryAt, now)}.</p>
+              : <Link className="button primary trail-boss-button" to={`/aduana/${cefr}`}>🛂 Enfrentar a aduana</Link>}
+          </>
+        )}
+        {status === 'done' && (
+          <>
+            <p className="muted">🛂 Passaporte carimbado{best !== undefined && <> · melhor nota: <strong>{best}%</strong></>}</p>
+            <Link className="button" to={`/aduana/${cefr}`}>🔁 Refazer a prova</Link>
+          </>
+        )}
       </div>
     </li>
   )
