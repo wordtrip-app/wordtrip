@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.79 | 11/12 | #PR | Novidade | 📓 Guardar no Diário pelo dicionário (palavra fora da rota e da lojinha, com a frase do card); tradução sugerida ao completar; ⓘ no título do Diário |
+| 1.79 | 11/12 | #164 | Novidade | 📓 Guardar no Diário pelo dicionário (palavra fora da rota e da lojinha, com a frase do card); tradução sugerida ao completar; ⓘ no título do Diário |
 | 1.78 | 11/12 | #163 | Melhoria | 🟢 também em frágil (21–59 dias) e firme (60+); legenda da barra com um quadradinho por tom e quando volta; card mostra "🟡 frágil" e o Dicionário "🟡 frágil · volta em 5 dias" |
 | 1.77 | 11/12 | #162 | Melhoria | Aviso de novas da cidade acabando saiu do Plano de hoje e foi para o ⓘ, mais curto |
 | 1.76 | 11/12 | #161 | Correção | Plano de hoje vira à meia-noite mesmo com o app aberto e avisa quando as novas da cidade acabam; Palavras mais difíceis põe primeiro os temas com mais 🔴 |
