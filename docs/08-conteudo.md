@@ -92,8 +92,9 @@ ambiguidade.
 
 **Estado atual:** A1 (12) e A2 (12) completos; B1 completo (26, de Costa Rica a
 Vancouver, a fronteira; o chefão de Vancouver tem conversas mais longas, e a 3ª, com 25 falas,
-relembra o trecho inteiro). B2 com 28 de 30 (Anchorage a Wall Street); a próxima é a
-Times Square. As cidades do A1, do A2 e as 14 primeiras do B1 têm as frases extras
+relembra o trecho inteiro). B2 completo, com as 30 cidades (Anchorage ao
+Empire State Building, a fronteira final; o chefão do Empire State também tem uma 3ª conversa,
+com 25 falas, que relembra o B2 inteiro). As cidades do A1, do A2 e as 14 primeiras do B1 têm as frases extras
 em `examples/`; Santa Fe em diante já nascem com 3 frases no próprio card.
 
 ## Como adicionar um pacote da lojinha

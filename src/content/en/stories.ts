@@ -558,4 +558,18 @@ export const STORIES: Record<string, CityStory> = {
       en: "Wall Street got its name from a wooden wall that Dutch settlers built there in the 1600s, when New York was still called New Amsterdam. In 1792, 24 brokers signed an agreement under a tree on the street, the beginning of the New York Stock Exchange. The famous bronze bull, the Charging Bull, was left there without permission by an artist in 1989, as a gift to the city, and it stayed. The bull is a symbol of a rising market.",
     },
   },
+  'en:b2:29': {
+    boss: { name: "Rico, o artista de rua da Times Square", icon: "🎤", about: "Canta e dança na mesma esquina há vinte anos e acha os telões a coisa mais linda do mundo. Só deixa seguir viagem quem debate com ele em inglês se os anúncios devem ficar acesos a noite toda e pechincha o preço da foto que ele tirou com você." },
+    curiosity: {
+      pt: "Até 1904, a praça se chamava Longacre Square. Ela mudou de nome quando o jornal The New York Times construiu ali a sua sede, e o dono comemorou a mudança com fogos no Réveillon. Em 1907, os fogos foram proibidos, e no lugar deles apareceu a bola que desce do alto do prédio à meia-noite, uma tradição que já passou de cem anos. Hoje, cerca de 330 mil pessoas passam pela praça num dia comum, e os prédios são obrigados por lei a ter telões e letreiros luminosos.",
+      en: "Until 1904, the square was called Longacre Square. It got its new name when The New York Times built its headquarters there, and the owner celebrated with fireworks on New Year’s Eve. In 1907, fireworks were banned, and in their place came the ball that drops from the top of the building at midnight, a tradition that is now more than a hundred years old. Today, about 330,000 people walk through the square on a normal day, and the law says the buildings must have bright screens and signs.",
+    },
+  },
+  'en:b2:30': {
+    boss: { name: "Joe, o ascensorista há 50 anos", icon: "🏙️", about: "Opera um elevador do Empire State Building há cinquenta anos e já ouviu todas as línguas do mundo. É o último chefão da viagem: só deixa você chegar ao topo de Nova York quem debate com ele em inglês se adulto aprende língua nova, negocia o mirante fechado antes da tempestade e conta, ao pôr do sol, a viagem inteira do B2." },
+    curiosity: {
+      pt: "O Empire State Building foi construído em apenas 410 dias, entre 1930 e 1931, no meio da Grande Depressão, num ritmo de até quatro andares por semana. Com 102 andares e 443 metros contando a antena, foi o prédio mais alto do mundo por quase 40 anos. O mastro do topo foi pensado para dirigíveis atracarem, mas o vento forte nunca deixou. Hoje, os raios atingem o prédio cerca de 20 vezes por ano, e as luzes do topo mudam de cor para marcar datas e comemorações.",
+      en: "The Empire State Building was built in only 410 days, between 1930 and 1931, in the middle of the Great Depression, at a speed of up to four floors a week. With 102 floors and 443 meters including the antenna, it was the tallest building in the world for almost 40 years. The mast at the top was planned for airships to dock, but the strong wind never let them. Today, lightning hits the building about 20 times a year, and the lights at the top change color to mark holidays and celebrations.",
+    },
+  },
 }
