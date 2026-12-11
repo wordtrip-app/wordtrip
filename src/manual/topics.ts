@@ -390,6 +390,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Achou uma palavra em inglês por aí? Anote no Diário.',
           'Se ela já está na rota, é estudada antes. Se não está, você cria o card.',
+          'No Dicionário, cada sentido que você já estuda mostra o semáforo com o tom e quando volta, a tradução da definição, quantos erros e acertos você teve e a cidade da palavra. Toque na ☆ para guardar o sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.',
           'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para a caixa de entrada com a frase do card. Depois, em Completar, escolha o sentido (a tradução vem sugerida quando o app já conhece a palavra).',
           'Dá para importar um texto (um "Desvio") e estudar as palavras dele.',
         ],

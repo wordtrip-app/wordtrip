@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { accuracy, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -121,5 +121,16 @@ describe('lastWeek', () => {
     const week = lastWeek([day(0, { xp: 100, activeSeconds: 600 }), day(-6, { xp: 50 }), day(-7, { xp: 999 })], now)
     expect(week.km).toBe(150)
     expect(week.minutes).toBe(20)
+  })
+})
+
+describe('answer tally', () => {
+  it('counts right and wrong answers of a sense and leaves out a zero', () => {
+    const r = (senseId: string, correct: boolean) => ({ senseId, correct }) as ReviewEntry
+    const tally = answerTally([r('a', true), r('a', false), r('a', false), r('b', true)], 'a')
+    expect(tally).toEqual({ right: 1, wrong: 2 })
+    expect(tallyText(tally)).toBe('2 erros · 1 acerto')
+    expect(tallyText({ right: 3, wrong: 0 })).toBe('3 acertos')
+    expect(tallyText({ right: 0, wrong: 0 })).toBe('')
   })
 })

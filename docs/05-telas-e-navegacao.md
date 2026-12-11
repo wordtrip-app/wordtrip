@@ -22,7 +22,7 @@ confirmação (`mayLeave`).
 | `/garagem` | Garage | peças do painel |
 | `/loja`, `/loja/:slug`, `/bagageiro` | Shop, PackScreen, Luggage | peça `shop` |
 | `/caravana`, `/duelo`, `/duelo/novo` | Caravan, Duel | |
-| `/dicionario`, `/dicionario/:word` | Dictionary | palavra com IPA (sotaque de Ajustes) e 🔊 + 2ª velocidade; "Seus cards desta palavra"; sentidos do WordNet. Aberta também pelas 🧗 Palavras mais difíceis |
+| `/dicionario`, `/dicionario/:word` | Dictionary | palavra com IPA (sotaque de Ajustes) e 🔊 + 2ª velocidade na mesma linha; sentidos da rota/lojinha com semáforo, ☆, 🚨, tradução da definição e estatística (docs/04); sentidos do WordNet; ⓘ no título. Aberta também pelas 🧗 Palavras mais difíceis |
 | `/numeros`, `/direcoes`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado` | trilhas | |
 | `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |

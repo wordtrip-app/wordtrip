@@ -207,8 +207,13 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   própria (até 10 novas por sessão, fora do limite diário).
 - **Dicionário** (`src/dictionary/`): WordNet 3.1 offline, baixado sob demanda (~5 MB
   comprimido) e guardado no Cache Storage; lematização própria e lista de palavras gramaticais.
-  Aba própria e popup ao tocar numa palavra; mostra os cards do aluno daquela palavra; link ao
-  Wiktionary (online).
+  Aba própria e popup ao tocar numa palavra; link ao Wiktionary (online). No topo: palavra, IPA
+  (sotaque de Ajustes) e 🔊 + 2ª velocidade na mesma linha. Depois, cada sentido da rota ou da
+  lojinha: já visto mostra "🟡 frágil · volta em 5 dias" com ☆ e 🚨 à direita, a tradução e a
+  definição em inglês, a definição em português (`definitionPt`, itálico menor, quando existe) e
+  a linha "4 erros · 2 acertos · 📍 Salvador" (`answerTally`/`tallyText`: zero não aparece; todas
+  as respostas contam; 🏪 + pacote nos da lojinha); ainda não visto mostra "na rota · cidade",
+  sem ☆ e 🚨. O ⓘ do título explica a página e a ☆/🚨.
 
 ## 🎙️ Gravações, 🚐 Caravana e ⚔️ Duelo
 

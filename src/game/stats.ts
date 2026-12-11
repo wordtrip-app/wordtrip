@@ -25,6 +25,26 @@ export function firmCounts(cards: StudyCard[]): FirmCounts {
   return counts
 }
 
+/** Right and wrong answers of one sense (every answer counts, reviews and training alike). */
+export function answerTally(reviews: ReviewEntry[], senseId: string): { right: number; wrong: number } {
+  let right = 0
+  let wrong = 0
+  for (const r of reviews) {
+    if (r.senseId !== senseId) continue
+    if (r.correct) right++
+    else wrong++
+  }
+  return { right, wrong }
+}
+
+/** "4 erros · 2 acertos", leaving out a count of zero ("3 acertos"); empty when there are none. */
+export function tallyText({ right, wrong }: { right: number; wrong: number }): string {
+  const parts: string[] = []
+  if (wrong) parts.push(`${wrong} ${wrong === 1 ? 'erro' : 'erros'}`)
+  if (right) parts.push(`${right} ${right === 1 ? 'acerto' : 'acertos'}`)
+  return parts.join(' · ')
+}
+
 /**
  * Days in a row with study, counting back from today (or from yesterday, if today has none yet).
  * Days covered by a spare tire ("estepe") keep the streak going but do not add to it.

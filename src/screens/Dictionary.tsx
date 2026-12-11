@@ -2,12 +2,9 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import WordEntry from '../components/WordEntry.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { normalizeWord } from '../dictionary/lemmatize.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
-import FavoriteRow from '../components/FavoriteRow.tsx'
-import { useSeenSenses } from '../favorites/useSeenSenses.ts'
-import { useAccent } from '../favorites/useAccent.ts'
-import { lightOf } from '../study/scheduler.ts'
 
 export default function Dictionary() {
   const { word } = useParams()
@@ -23,7 +20,10 @@ export default function Dictionary() {
   if (!dict)
     return (
       <section className="screen">
-        <h1>Dicionário</h1>
+        <h1>Dicionário <InfoIcon>
+        Digite uma palavra para ver todos os sentidos dela. Durante o estudo, toque em qualquer palavra do card para abrir aqui.<br />
+        Quando a palavra está nos seus cards: toque na ☆ para guardar um sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.
+      </InfoIcon></h1>
         <div className="card">
           <DictionaryDownload status={status} onDownload={download} />
         </div>
@@ -38,7 +38,10 @@ export default function Dictionary() {
 
   return (
     <section className="screen">
-      <h1>Dicionário</h1>
+      <h1>Dicionário <InfoIcon>
+        Digite uma palavra para ver todos os sentidos dela. Durante o estudo, toque em qualquer palavra do card para abrir aqui.<br />
+        Quando a palavra está nos seus cards: toque na ☆ para guardar um sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.
+      </InfoIcon></h1>
       <form
         className="search"
         onSubmit={(e) => {
@@ -73,8 +76,6 @@ export default function Dictionary() {
         </div>
       )}
 
-      {!query && current && <YourCards lemma={current} />}
-
       {!query && current && (
         <div className="card">
           <WordEntry dict={dict} lemma={current} onWord={open} />
@@ -92,22 +93,5 @@ export default function Dictionary() {
 
       <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>
     </section>
-  )
-}
-
-/** The traveler's own cards for this word (one per sense already seen), each with its ⭐. */
-function YourCards({ lemma }: { lemma: string }) {
-  const seen = useSeenSenses()
-  const accent = useAccent()
-  const mine = (seen ?? []).filter(({ sense }) => sense.lemma.toLowerCase() === lemma.toLowerCase())
-  if (!mine.length) return null
-  return (
-    <div className="card">
-      <h2>Seus cards desta palavra</h2>
-      <p className="muted">Toque na ☆ para guardar um sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.</p>
-      <ul className="favorite-list">
-        {mine.map(({ sense, card }) => <FavoriteRow key={sense.id} sense={sense} accent={accent} light={card && lightOf(card.fsrs)} link={false} struggle={!!card} />)}
-      </ul>
-    </div>
   )
 }
