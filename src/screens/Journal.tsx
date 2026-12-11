@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import EntryRow from '../components/EntryRow.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import { captureWord, deleteEntry, explorerSenseId } from '../explorer/explorer.ts'
 import { lightOf } from '../study/scheduler.ts'
@@ -37,7 +38,12 @@ export default function Journal() {
 
   return (
     <section className="screen">
-      <h1>Diário de bordo 📓</h1>
+      <h1>Diário de bordo 📓 <InfoIcon>
+        Anote palavras que encontrar por aí, ou toque numa palavra de um card e use 📓 Guardar no Diário.<br />
+        Na caixa de entrada, toque em Completar: escolha o sentido e dê uma frase (o app cria a lacuna).<br />
+        A palavra completa vira card e entra com prioridade nas novas do dia, dando km.<br />
+        Nos Desvios, cole um texto ou PDF e escolha palavras para treinar à parte.
+      </InfoIcon></h1>
 
       <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
         <h2>Encontrou uma palavra nova?</h2>

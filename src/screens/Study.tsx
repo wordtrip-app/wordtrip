@@ -36,6 +36,7 @@ import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordChips from '../components/WordChips.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import TappableText from '../components/TappableText.tsx'
+import { sentenceWith } from '../explorer/explorer.ts'
 import WordPopup from '../components/WordPopup.tsx'
 
 /** A card scheduled again within this window is repeated at the end of the session. */
@@ -348,7 +349,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
 
   return (
     <div className={`card study ${answered ? 'study-answered' : ''}`}>
-      {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} />}
+      {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} context={{ sentence: sentenceWith(lookup, fullSentence, sense.definition), source: `Card de ${sense.lemma}` }} />}
       <div className="study-meta">
         <ToneBadge fsrs={card.fsrs} />
         <span className="badge">{sense.kind === 'phrase' ? '💬 frase do dia a dia' : POS_PT[sense.pos]}</span>

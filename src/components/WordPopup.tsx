@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { normalizeWord } from '../dictionary/lemmatize.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import DictionaryDownload from './DictionaryDownload.tsx'
-import WordEntry from './WordEntry.tsx'
+import WordEntry, { type JournalContext } from './WordEntry.tsx'
 
-/** Bottom sheet with the dictionary entry of a tapped word. */
-export default function WordPopup({ word, onClose }: { word: string; onClose: () => void }) {
+/** Bottom sheet with the dictionary entry of a tapped word; `context` goes to the Diário with the word. */
+export default function WordPopup({ word, onClose, context }: { word: string; onClose: () => void; context?: JournalContext }) {
   const { dict, status, download } = useDictionary()
   const [lemma, setLemma] = useState<string | null>(null)
 
@@ -33,7 +33,7 @@ export default function WordPopup({ word, onClose }: { word: string; onClose: ()
         {dict && shown && (
           <>
             {normalizeWord(word) !== shown && <p className="muted">{normalizeWord(word)} → {shown}</p>}
-            <WordEntry dict={dict} lemma={shown} compact />
+            <WordEntry dict={dict} lemma={shown} compact context={context} />
           </>
         )}
         {dict && !shown && <p className="muted">"{word}" não está no dicionário offline.</p>}

@@ -84,6 +84,22 @@ export async function captureWord(word: string, sentence?: string, source?: stri
   })) as number
 }
 
+/**
+ * The sentence to save with a word tapped on a card: the card's sentence when the word is in it,
+ * otherwise the definition (where it was tapped).
+ */
+export function sentenceWith(word: string, sentence: string, definition: string): string {
+  const target = word.toLowerCase()
+  const has = (text: string) => (text.toLowerCase().match(/[a-z][a-z'’-]*/g) ?? ([] as string[])).includes(target)
+  return has(sentence) || !has(definition) ? sentence : definition
+}
+
+/** The Diário entry of a word (typed or completed with that lemma), if the learner saved it. */
+export async function journalEntryOf(lemma: string): Promise<ExplorerEntry | undefined> {
+  const target = lemma.toLowerCase()
+  return db.explorer.filter((e) => (e.custom?.lemma ?? e.word).toLowerCase() === target).first()
+}
+
 /** Removes an entry. A word of the learner's own also loses its card; a route word stays on the route. */
 export async function deleteEntry(entry: ExplorerEntry): Promise<void> {
   if (entry.id === undefined) return
