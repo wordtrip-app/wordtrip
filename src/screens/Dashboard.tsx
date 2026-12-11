@@ -23,6 +23,7 @@ import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
 import { coveredDates, sparesLeft, sparesUsed } from '../game/shop.ts'
 import { dayPlan } from '../study/session.ts'
+import { useToday } from './useToday.ts'
 import { accuracy, firmCount, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
@@ -36,6 +37,7 @@ const pct = (part: number, whole: number) => (whole ? Math.round((part / whole) 
 const duration = (seconds: number) => studyTime(seconds / 60)
 
 export default function Dashboard() {
+  const day = useToday()
   const data = useLiveQuery(async () => {
     const now = new Date()
     const plan = await dayPlan(now)
@@ -46,7 +48,7 @@ export default function Dashboard() {
     const route = routeCities(profile?.homeCity)
     const city = route.find((c) => !beaten.has(c.phaseId)) ?? route[route.length - 1]
     return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
-  })
+  }, [day])
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, usedSpares, spares, plannedToday, now } = data
   const inARow = streak(days, now, covered)
@@ -137,7 +139,7 @@ export default function Dashboard() {
             ) : (
               <>
                 <p className="muted">As {hard.length} palavras com mais erros (fora erros de forma, como -s ou -ed), por tema.</p>
-                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, true).map((group) => (
+                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, { biggestFirst: true, urgent: (h) => lightOf(h.card.fsrs) === 'discovering' }).map((group) => (
                   <details key={group.key} className="more-word hard-group">
                     <summary><span className="summary-line"><span>{capitalize(group.name)} · {group.items.length}</span> <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></span></summary>
                     <ol className="hard-words">

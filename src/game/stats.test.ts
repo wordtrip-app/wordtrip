@@ -89,8 +89,17 @@ describe('stats', () => {
     const base = [...senses.values()][0]
     const s = (id: string, topic: Sense['topics'][number]) => ({ ...base, id, topics: [topic] })
     const list = [s('a', 'food'), s('b', 'home'), s('c', 'home'), s('d', 'work'), s('e', 'work'), s('f', 'work'), s('g', 'animals')]
-    const groups = groupByTopic(list, (x) => x, TOPIC_PT, true)
+    const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true })
     expect(groups.map((g) => g.name)).toEqual(['trabalho', 'casa', 'animais', 'comida'])
+  })
+
+  it('puts the themes with the most urgent (red) items first, then the biggest, then by name', () => {
+    const base = [...senses.values()][0]
+    const s = (id: string, topic: Sense['topics'][number] | undefined) => ({ ...base, id, topics: topic ? [topic] : [] })
+    const red = new Set(['b', 'c', 'g', 'h'])
+    const list = [s('a', 'food'), s('b', 'home'), s('c', 'home'), s('d', 'work'), s('e', 'work'), s('f', 'work'), s('g', 'animals'), s('h', undefined), s('i', 'health')]
+    const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true, urgent: (x) => red.has(x.id) })
+    expect(groups.map((g) => g.name)).toEqual(['casa', 'animais', 'Outras', 'trabalho', 'comida', 'saúde'])
   })
 
   it('groups cards and answers by topic', () => {

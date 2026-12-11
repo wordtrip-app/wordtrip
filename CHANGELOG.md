@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.76 | 11/12 | — | Correção | Plano de hoje vira à meia-noite mesmo com o app aberto e avisa quando as novas da cidade acabam; Palavras mais difíceis põe primeiro os temas com mais 🔴 |
 | 1.75 | 11/12 | #160 | Novidade | 🛂 Aduana: caixa própria depois da última cidade de cada trecho, com a prova de 50 perguntas do trecho (upgrade e +200 ⛽); a última cidade ganhou chefão normal de 20 (Foz e Panamá com personagem novo) |
 | 1.74 | 11/12 | #159 | Correção | Trilha dos Números usa a 🧪 avaliação automática (estava com os botões); dicionário ganhou 🔊 para ouvir a palavra (ex.: Palavras mais difíceis) |
 | 1.73 | 11/12 | #158 | Conteúdo | B2 completo: cidades 79 Times Square e 80 Empire State Building (fronteira final, 3 conversas com o chefão) |
