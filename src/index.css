@@ -168,7 +168,15 @@ details.readme li { margin: 4px 0; }
 .word-entry { display: flex; flex-direction: column; gap: 8px; }
 .word-entry .lemma { margin: 0; }
 .route-senses { display: flex; flex-direction: column; gap: 6px; }
-.route-sense { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.route-sense { border-top: 1px solid var(--border); padding-top: 8px; }
+.route-sense:first-child { border-top: 0; padding-top: 0; }
+.route-sense-head { display: flex; align-items: center; gap: 8px; }
+.route-sense-actions { margin-left: auto; display: flex; gap: 4px; }
+.route-sense p { margin: 4px 0 0; }
+.route-sense-pt { font-style: italic; font-size: 0.9em; color: var(--muted); }
+.route-sense-stats { font-size: 0.85rem; }
+.lemma-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.lemma-line .inline-audio { align-self: center; }
 .route-sense .badge { margin: 0; }
 .dict-pos h3 { margin: 8px 0 2px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
 .dict-pos ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
