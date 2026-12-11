@@ -170,7 +170,7 @@ export const MANUAL: ManualGroup[] = [
           'Palavra que você ainda não viu fica sem cor.',
           'Acertou na primeira vez: vai para o 🟡. Errou: vai para o 🔴 e fica lá até o próximo acerto.',
           'O 🟢 vem quando a palavra volta em 21 dias ou mais, e só depois de pelo menos um acerto digitando. Sem isso, ela volta em no máximo 20 dias, já pedindo a resposta digitada.',
-          'Amarelas e verdes têm um tom. **Frágil**: a palavra volta logo (🟡 em até 7 dias, 🟢 em 21 a 59 dias). **Firme**: ela já aguenta mais tempo (🟡 em 8 a 20 dias, 🟢 em 60 dias ou mais). O tom aparece no card ("🟡 frágil") e no Dicionário, junto com quando a palavra volta.',
+          'Amarelas e verdes têm um tom. **Frágil**: a palavra volta logo (🟡 em até 7 dias, 🟢 em 21 a 59 dias). **Firme**: ela já aguenta mais tempo (🟡 em 8 a 20 dias, 🟢 em 60 dias ou mais). O tom aparece no card ("🟡 frágil"; depois de responder, ele já mostra a cor e o tom novos) e no Dicionário, junto com quando a palavra volta.',
           'Para liberar mini chefões, conta toda palavra em 🟡 ou 🟢, exatamente o que a tela mostra. Os chefões das cidades e os mini chefões dos pacotes da lojinha pedem também todas as palavras vistas e uma parte em 🟢.',
         ],
       },
