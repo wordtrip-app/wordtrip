@@ -33,6 +33,8 @@ describe('day plan', () => {
   it('plans the day: overflow reviews wait, done cards count', () => {
     expect(planToday(15, 30, 0, 0, false)).toEqual({ reviewsPlanned: 10, newRoom: 5 })
     expect(planToday(15, 30, 4, 2, false)).toEqual({ reviewsPlanned: 6, newRoom: 3 })
+    // 50 a day: 35 review slots; with 34 due, the free slot goes to new words (15 + 1).
+    expect(planToday(50, 34, 0, 0, false)).toEqual({ reviewsPlanned: 34, newRoom: 16 })
     expect(planToday(15, 8, 0, 0, false)).toEqual({ reviewsPlanned: 8, newRoom: 7 })
     expect(planToday(15, 40, 0, 0, true)).toEqual({ reviewsPlanned: 15, newRoom: 0 })
   })

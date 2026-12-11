@@ -49,7 +49,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 3. Calendário da sequência (semana; toca para abrir o mês).
 4. Convite do chefão (quando apareceu), com as peças que ele abre; ou "🛂 A Aduana do trecho … abriu!".
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
-6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
+6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`; revisões + novas, minutos estimados, aviso de recuperação, aviso de novas da cidade acabando, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
 7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas:
    Números | Direções, Gramática | IPA, Hotel | Ditado, Rádio | Garagem, Oficina | Lojinha,
@@ -116,8 +116,8 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
   no gráfico mostra "35 no plano de hoje · 13 ficam para amanhã (amanhã: 18 previstas + 13)".
 - 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
-  por tema (primeiro tema da palavra; temas com mais palavras primeiro, empate em ordem alfabética,
-  "Outras" no fim), todos fechados, com o título "Tema · N" e o
+  por tema (primeiro tema da palavra; ordem: temas com mais palavras 🔴 primeiro, depois os com mais
+  palavras, depois alfabética; "Outras" perde os empates), todos fechados, com o título "Tema · N" e o
   resumo do semáforo à direita; cada palavra no padrão dos favoritos: `🟡 1. look · olhar` e os
   erros alinhados à direita.
 

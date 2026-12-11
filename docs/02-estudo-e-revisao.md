@@ -169,7 +169,11 @@ que a tela mostra.
 - **Modo recuperação:** liga quando as revisões vencidas passam da meta inteira; aí as novas pausam
   e a meta toda vai para revisões. Desliga quando as vencidas cabem nas vagas de revisão do dia.
 - Novas vêm primeiro das palavras do **Diário de bordo** (Explorador, prioridade), depois da rota
-  na ordem das cidades **desbloqueadas**. A ordem em que as novas aparecem é embaralhada.
+  na ordem das cidades **desbloqueadas**. A ordem em que as novas aparecem é embaralhada. Quando
+  as novas das cidades abertas acabam antes da cota, o Plano de hoje mostra menos novas e explica
+  por quê ("As palavras novas de X acabaram" + chefão ou metas no mapa).
+- O Plano de hoje e o Dashboard se recalculam quando o dia vira (`useToday`: relógio a cada 30 s,
+  ao voltar para o app ou focar a janela), mesmo com o app aberto desde antes da meia-noite.
 - Estimativa no Plano de hoje: ~12 s por revisão, ~30 s por nova.
 
 | Sessão (`/estudar?tipo=`) | O que traz |

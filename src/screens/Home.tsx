@@ -24,16 +24,25 @@ import { levelOf, routeProgress, totalKm } from '../game/progress.ts'
 import { fmt, fuelBonus, fuelLeft, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
 import { pickWeakWords, workshopReason, type WorkshopReason } from '../workshop/workshop.ts'
 import { RivalBanner } from './Rival.tsx'
-import { dayPlan, localDate } from '../study/session.ts'
+import { dayPlan } from '../study/session.ts'
+import { useToday } from './useToday.ts'
+
+/** Why the plan brings fewer new words than the goal allows: the current city is running out of them. */
+function newWordsLeft(left: number, city = 'cidade atual'): string {
+  if (left === 0) return `As palavras novas de ${city} acabaram.`
+  return left === 1 ? `Só resta 1 palavra nova em ${city}.` : `Só restam ${left} palavras novas em ${city}.`
+}
 
 export default function Home() {
   const dev = useDevMode()
+  // A new day starts a new plan, even with the app left open past midnight.
+  const day = useToday()
   // Re-computed whenever cards, days or settings change.
   const plan = useLiveQuery(async () => {
     await Promise.all([db.cards.count(), db.days.count(), db.settings.count()])
     return dayPlan(new Date())
-  })
-  const today = useLiveQuery(() => db.days.get(localDate(new Date())))
+  }, [day])
+  const today = useLiveQuery(() => db.days.get(day), [day])
   const workshop = useLiveQuery(async () => {
     const [cards, reviews, workshops, bosses, marks] = await Promise.all([
       db.cards.toArray(), db.reviews.toArray(), db.workshops.orderBy('at').toArray(), db.bossAttempts.toArray(), db.struggles.toArray(),
@@ -145,6 +154,12 @@ export default function Home() {
             </p>
             {plan.reviewsDue > plan.reviewsPlanned && !plan.recovery && (
               <p className="muted">Mais {plan.reviewsDue - plan.reviewsPlanned} revisões ficam para amanhã. Quer adiantar? Use "Só revisão".</p>
+            )}
+            {!plan.recovery && plan.newRemaining < plan.newRoom && (
+              <p className="muted">
+                {newWordsLeft(plan.newRemaining, trip?.current?.city.name)}{' '}
+                {trip?.bossNow ? 'Vença o chefão para abrir a próxima cidade.' : <>A próxima cidade abre depois do chefão, que aparece quando você cumpre as metas da cidade (veja no <Link to="/mapa">mapa</Link>).</>}
+              </p>
             )}
             {plan.recovery && (
               <p className="warning">

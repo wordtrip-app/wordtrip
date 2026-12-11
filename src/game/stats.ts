@@ -122,24 +122,35 @@ export function hardestWords(cards: StudyCard[], reviews: ReviewEntry[], senses:
     .slice(0, limit)
 }
 
+/** How groupByTopic orders the themes; with neither option, alphabetical order of their names. */
+export interface TopicOrder<T> {
+  /** Themes with the most items first. */
+  biggestFirst?: boolean
+  /** Themes with urgent items come before all others, the most urgent items first. */
+  urgent?: (item: T) => boolean
+}
+
 /**
- * Items grouped by the first theme of their word, the words without a theme last ("Outras");
- * inside a group the order is kept. Themes go in alphabetical order of their names, or, with
- * `biggestFirst`, the themes with the most items first (ties in alphabetical order).
+ * Items grouped by the first theme of their word; inside a group the order is kept. Themes are
+ * sorted by `order` (urgent items, then size), then by name; the words without a theme ("Outras")
+ * lose every tie, so they come last unless they have more urgent items.
  */
-export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>, biggestFirst = false): { key: string; name: string; items: T[] }[] {
+export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>, order: TopicOrder<T> = {}): { key: string; name: string; items: T[] }[] {
   const groups = new Map<string, T[]>()
   for (const item of items) {
     const key = senseOf(item).topics?.[0] ?? 'other'
     groups.set(key, [...(groups.get(key) ?? []), item])
   }
   const nameOf = (key: string) => (key === 'other' ? 'Outras' : names[key as Topic])
+  const urgentCount = (list: T[]) => (order.urgent ? list.filter(order.urgent).length : 0)
   return [...groups.entries()]
-    .map(([key, list]) => ({ key, name: nameOf(key), items: list }))
+    .map(([key, list]) => ({ key, name: nameOf(key), items: list, urgent: urgentCount(list) }))
     .sort((a, b) =>
+      b.urgent - a.urgent ||
+      (order.biggestFirst ? b.items.length - a.items.length : 0) ||
       Number(a.key === 'other') - Number(b.key === 'other') ||
-      (biggestFirst ? b.items.length - a.items.length : 0) ||
       a.name.localeCompare(b.name, 'pt'))
+    .map(({ key, name, items }) => ({ key, name, items }))
 }
 
 export interface TopicStats {
