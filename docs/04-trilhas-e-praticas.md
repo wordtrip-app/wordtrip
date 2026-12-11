@@ -47,7 +47,9 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   confusões clássicas (*thirteen × thirty*) e itens vizinhos.
 - Treino = o baralho inteiro, 🔴 primeiro. Card igual ao da rota (tarja, semáforo, formas por
   extenso separadas por "ou (or)" com pausa no áudio, tradução, IPA dos dois sotaques, "Volta em").
-  Nota: Difícil/Bom/Fácil depois de acertar; erro = Errei. Vírgula decimal é aceita com aviso.
+  Nota com a 🧪 avaliação automática (`numbers/grading.ts`, mesma escada do card): digitou certo =
+  Fácil, escolheu = Bom, typo "Quase!" desce um degrau, erro = Errei; sem Super Fácil. Desligada:
+  botões Difícil/Bom/Fácil depois de acertar; erro = Errei. Vírgula decimal é aceita com aviso.
 - Medidas mostram embaixo da resposta a **📋 tabela** retrátil da medida (fórmula, valores
   comuns, truque; `guides.ts`).
 - Mini chefão quando 24 de 30 (80%) estão 🟡/🟢: 20 perguntas sem repetir card. Vencer os 6

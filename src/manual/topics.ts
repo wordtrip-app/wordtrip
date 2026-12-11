@@ -278,6 +278,7 @@ export const MANUAL: ManualGroup[] = [
           '6 desafios: Números, Preços, Horas, Datas, Medidas e Contas. Cada um abre ao vencer o anterior.',
           'Cada nível é um baralho de 30 cards com semáforo. O treino mistura ouvir e digitar, escolher como se fala e escrever em algarismos.',
           'Com 24 dos 30 cards em 🟡 ou 🟢, aparece o mini chefão do nível (20 perguntas).',
+          'A nota de cada card segue a 🧪 Avaliação automática: digitou certo, **Fácil**; escolheu nas opções, **Bom**; erro de letra desce um degrau; errou, **Errei**. Com ela desligada, você escolhe nos botões.',
           'Os preços seguem o sotaque (dólar ou libra). Em inglês, o ponto e a vírgula do decimal são invertidos.',
           'As medidas trazem a 📋 tabela de conversão, com truques como 30 is hot, 20 is nice, 10 is cold, 0 is ice.',
           'Vencendo os 6 desafios, abre o **Chefão dos números** (20 perguntas) e o 🔢 Selo dos números.',
