@@ -895,3 +895,10 @@ details.shelf > summary h2 { display: inline; }
 .journal-status { margin: 8px 0; }
 .journal-saved { margin: 0; }
 .journal-saved .ok-text { color: var(--green); font-weight: 600; }
+
+/* 🏆 Chefão Final: one box per round, with its medal on the right. */
+.final-rounds { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.final-round { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.final-round p { margin: 4px 0; }
+.final-round-head { display: flex; justify-content: space-between; gap: 8px; }
+.final-round .small { font-size: 0.85rem; }

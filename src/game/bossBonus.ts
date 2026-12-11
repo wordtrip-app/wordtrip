@@ -1,5 +1,6 @@
 import type { BossAttempt } from '../db/db.ts'
 import { isCustomsId } from './customs.ts'
+import { finalFuel } from './finalBoss.ts'
 import { placementBonus, placementPerfectFuel } from './placement.ts'
 
 // What a city boss pays besides its postcard: ⛽ only (km measure study alone) for the first
@@ -36,5 +37,5 @@ export function perfectFuel(attempts: BossAttempt[]): number {
 /** All bonus km of the trip: the legs skipped by placement steps (bosses pay ⛽ only). */
 export const bonusKm = (attempts: BossAttempt[]) => placementBonus(attempts)
 
-/** ⛽ from tests that is not km: bosses beaten and perfect scores. */
-export const testFuel = (attempts: BossAttempt[]) => bossFuel(attempts) + perfectFuel(attempts) + placementPerfectFuel(attempts)
+/** ⛽ from tests that is not km: bosses beaten (the Final Boss's 🏆 too) and perfect scores. */
+export const testFuel = (attempts: BossAttempt[]) => bossFuel(attempts) + perfectFuel(attempts) + placementPerfectFuel(attempts) + finalFuel(attempts)
