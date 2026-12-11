@@ -237,6 +237,12 @@ export interface BossAttempt {
   skipped?: boolean
   /** The wrong answers, with their kind (city bosses and pack mini-bosses, from v1.27 on). */
   mistakes?: ExamMistake[]
+  /** Final Boss: the words of this try, in order (kept out of new tries for 24 h, and used to resume). */
+  senseIds?: string[]
+  /** Final Boss: questions answered so far (a paused try resumes from here). */
+  answered?: number
+  /** Final Boss: paused at the half, can be resumed within 24 h of its start. */
+  paused?: boolean
 }
 
 /** Spaced-repetition card for one IPA sound (Trilha de IPA). */

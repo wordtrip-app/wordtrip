@@ -78,7 +78,7 @@ export default function Customs() {
                 <ShareButton card={achievementCard('leg', leg.name)} label="🛣️ Compartilhar o trecho" />
               </div>
               {next ? <p>🚐 Próxima parada: <strong>{next.icon} {next.name}</strong>. {phases.find((p) => p.id === next.phaseId)?.arrival}</p>
-                : <p>🗽 Você chegou a Nova York! A viagem inteira está completa.</p>}
+                : <p>🗽 Você chegou a Nova York! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o inglês da viagem inteira.</p>}
             </>
           )}
           {result.missed.length > 0 && (

@@ -16,6 +16,7 @@ confirmação (`mayLeave`).
 | `/estudar?tipo=…` | Study | sessões (ver docs/02); params `cidade`, `pacote`, `desvio` |
 | `/chefao/:phaseId` | Boss | chefão da cidade |
 | `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
+| `/chefao-final` | FinalBoss | 🏆 Chefão Final: os 2 rounds, a pausa na metade e o resultado do round |
 | `/revisitar/:phaseId` | Revisit | treinar palavras da cidade ou refazer a prova |
 | `/diario`, `/diario/completar/:id`, `/diario/desvio/novo`, `/diario/desvio/:id` | Journal, ExplorerForm, DetourNew, DetourView | |
 | `/painel` | Dashboard | |
@@ -75,6 +76,10 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   🔒 e "Abre quando você vencer o chefão de …" antes; aberta, "🚐 … está na fila da aduana", 50
   perguntas, prêmio e botão 🛂 Enfrentar a aduana; vencida, "🛂 Passaporte carimbado" com a
   melhor nota e 🔁 Refazer a prova. Não entra na contagem de cidades do trecho.
+- No fim do trecho B2, depois da Aduana, a caixa **🏆 Chefão Final · Estados Unidos** (`FinalStop`):
+  🔒 até a Aduana do B2; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
+  e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
+  🔁 Refazer os rounds.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês), 🧲 ímãs, botão
   da lojinha e 🏆 Mural de conquistas (retrátil).
 
@@ -98,6 +103,7 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   tentativas e melhor nota quando o chefão atual já foi tentado; depois um retrátil por nível
   ("A1 · Brasil", "🏆 12 de 12" à direita), que só aparece quando o 1º chefão do nível é vencido.
   A Aduana do nível aparece no mesmo retrátil (🛂 quando vencida), sem entrar na contagem.
+- 📝 Provas → 🏆 Chefão Final: um retrátil com os 2 rounds (medalha da melhor nota de cada).
 - 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
   título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
   **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/

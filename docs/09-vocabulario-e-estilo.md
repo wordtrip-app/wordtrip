@@ -16,6 +16,8 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Trecho** | uma perna da viagem = um nível CEFR (A1, A2, B1, B2) | — |
 | **Aduana** (🛂) | prova do trecho todo, numa caixa depois da última cidade; não é cidade | "chefão da fronteira" |
 | **Chefão** | prova de uma cidade do mapa (🏆) | — |
+| **Chefão Final** (🏆) | prova da viagem inteira, em 2 rounds, depois da Aduana do B2; personagem Tio Sam; prêmio 🗝️ Chave das Américas | "Chefão de Nova York" |
+| **Round** | cada metade do Chefão Final (Round 1 = A1 + A2, Round 2 = B1 + B2) | "parte", "fase" |
 | **Mini chefão** | prova de um desafio de trilha, de um pacote ou do rival (🥇) | "chefão" para esses |
 | **Chefão final** | Chefão dos números, Guarda-florestal (IPA) | — |
 | **Prova da CNH** | prova da Autoescola que libera o mapa | — |

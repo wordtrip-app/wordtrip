@@ -15,6 +15,7 @@ import { grammarMisses } from '../game/errorCompare.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 import { BOSS_PASS_SHARE } from '../game/boss.ts'
 import { cefrOfCustoms, isCustomsId } from '../game/customs.ts'
+import { isFinalId } from '../game/finalBoss.ts'
 import type { City } from '../content/types.ts'
 import { db, isStudyDay } from '../db/db.ts'
 import { TOPIC_ICON, TOPIC_PT } from '../game/preview.ts'
@@ -203,6 +204,7 @@ function testName(id: string, route: City[]): string {
   if (id.startsWith('placement:')) return `📝 Nivelamento ${id.slice('placement:'.length)}`
   if (id.startsWith('pack:')) return `🏪 Mini-chefão · ${packs.find((p) => p.id === id.slice('pack:'.length))?.name ?? 'pacote'}`
   if (isCustomsId(id)) return `🛂 Aduana · fim do trecho ${cefrOfCustoms(id)}`
+  if (isFinalId(id)) return `🏆 Chefão Final · Round ${id.slice('final:'.length)}`
   const city = route.find((c) => c.phaseId === id)
   return city ? `⚔️ Chefão de ${city.name}` : id
 }
@@ -251,7 +253,8 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
     <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · ✔ aprovado · ✘ não passou · 🚪 saiu no meio.">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
       <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
-      <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !isRouteTest(t.id))} route={route} />
+      <TestGroup title="🏆 Chefão Final" tests={tests.filter((t) => isFinalId(t.id))} route={route} />
+      <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !isRouteTest(t.id) && !isFinalId(t.id))} route={route} />
       {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções'] as const).map((trail) => {
         const list = trails.filter((t) => t.trail === trail)
         return list.length > 0 && (

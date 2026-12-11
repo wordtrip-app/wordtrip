@@ -1,6 +1,7 @@
 import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
 import { CUSTOMS_QUESTIONS } from '../game/customs.ts'
+import { FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_TRIES_PER_DAY } from '../game/finalBoss.ts'
 import { CITY_KM, KM_SCALE } from '../game/km.ts'
 import { PERFECT_BONUS_SHARE, PLACEMENT_BONUS } from '../game/placement.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE } from '../game/progress.ts'
@@ -90,6 +91,20 @@ export const MANUAL: ManualGroup[] = [
           `As tentativas e a espera são as mesmas do chefão: revanche na hora e, depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, ${BOSS_RETRY_HOURS} horas.`,
           `**Passando:** +${BOSS_FUEL.customs} ⛽, um upgrade no motorhome e a estrada para o próximo trecho.`,
           'A Aduana não é uma cidade: a contagem de cidades do trecho continua, por exemplo, 🏆 12 de 12.',
+        ],
+      },
+      {
+        id: 'chefao-final',
+        title: '🏆 Chefão Final: a viagem inteira',
+        bullets: [
+          'Depois da 🛂 Aduana do B2 vem o **Chefão Final**, nos Estados Unidos: o Tio Sam confere todo o inglês da viagem.',
+          `São **2 rounds** de ${FINAL_PER_LEVEL * 2} perguntas escritas, sem tradução e sem dica: o Round 1 tem ${FINAL_PER_LEVEL} palavras do A1 e ${FINAL_PER_LEVEL} do A2, misturadas; o Round 2, ${FINAL_PER_LEVEL} do B1 e ${FINAL_PER_LEVEL} do B2.`,
+          'Cada round abre com as mesmas metas do chefão, contando todas as palavras dos dois níveis: todas vistas, 80% amarelas ou verdes e 30% verdes. Depois de aberto, não fecha mais.',
+          `O Round 2 abre quando você faz ${FINAL_ROUND2_FROM}% ou mais no Round 1.`,
+          `Cada round ganha a sua medalha: 🥉 abaixo de ${FINAL_FREE_FROM}%, 🥈 de ${FINAL_FREE_FROM}% a 69%, 🥇 de 70% para cima. O **🏆** vem com 70% nos dois rounds: +${fmt(FINAL_FUEL)} ⛽ e a 🗝️ Chave das Américas no Mural.`,
+          `São ${FINAL_TRIES_PER_DAY} tentativas por round por dia. Com a 🥈 no round, as tentativas ficam livres para buscar o ouro.`,
+          `Na metade (50 respostas), o app pergunta se você quer pausar. A tentativa pausada pode ser continuada em até ${FINAL_LOCK_HOURS} horas do começo; depois disso conta como deixada no meio.`,
+          `Nas ${FINAL_LOCK_HOURS} horas depois da primeira tentativa de um round, as novas só trazem palavras que ainda não caíram. Assim cada palavra errada volta para a revisão uma vez só.`,
         ],
       },
       {
@@ -420,7 +435,7 @@ export const MANUAL: ManualGroup[] = [
         title: '⛽ Combustível',
         bullets: [
           'Cada km vira 1 ⛽ para gastar na lojinha. Gastar ⛽ nunca tira km nem nível.',
-          `Extras: chefão de cidade +${BOSS_FUEL.city}, aduana +${BOSS_FUEL.customs}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
+          `Extras: chefão de cidade +${BOSS_FUEL.city}, aduana +${BOSS_FUEL.customs}, 🏆 Chefão Final +${fmt(FINAL_FUEL)}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
           'A prova de nivelamento dá os km (e o ⛽) do trecho pulado.',
         ],
       },

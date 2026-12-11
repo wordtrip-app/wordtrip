@@ -21,6 +21,13 @@ export const CUSTOMS_OFFICERS: Record<Cefr, { name: string; about: string }> = {
   B2: { name: 'Inspetora Grace, do porto de Nova York', about: 'Carimba o último visto da viagem. Antes, confere por escrito todo o inglês do trecho, do Alasca ao topo do Empire State.' },
 }
 
+/** 🏆 The Final Boss, after the B2 customs: the written test of the whole trip, in two rounds. */
+export const FINAL_BOSS = {
+  icon: '🏆',
+  name: 'Tio Sam, dos Estados Unidos',
+  about: 'O símbolo dos Estados Unidos aponta para você: "I want YOU!". Antes de entregar a Chave das Américas, ele confere todo o inglês da viagem, do Brasil a Nova York.',
+}
+
 export const STORIES: Record<string, CityStory> = {
   'en:a1:01': {
     boss: { name: 'Dona Neide, a vizinha curiosa', icon: '👵', about: 'Ela só deixa o motorhome sair da rua depois de ouvir tudo sobre a viagem. E quer ouvir em inglês!' },

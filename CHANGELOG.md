@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.82 | 11/12 | #168 | Novidade | 🏆 Chefão Final depois da Aduana do B2: Tio Sam, 2 rounds de 100 (A1 + A2, B1 + B2) com medalha por round, 🏆 com 70% nos dois (+1.000 ⛽ e 🗝️ Chave das Américas), pausa na metade e sem repetir palavra em 24 h |
 | 1.81 | 11/12 | #166 | Melhoria | Dicionário: cada sentido com tom e quando volta, ☆ e 🚨, tradução da definição e "4 erros · 2 acertos · 📍 cidade"; IPA e 🔊 ao lado da palavra; box "Seus cards desta palavra" saiu; ⓘ no título |
 | 1.80 | 11/12 | #165 | Melhoria | Barras de Suas palavras e Por tema mostram 3 cores e ampliam os tons frágil/firme ao tocar; temas com ícone e resumo curto ("23 palavras · 95% ✔️") |
 | 1.79 | 11/12 | #164 | Novidade | 📓 Guardar no Diário pelo dicionário (palavra fora da rota e da lojinha, com a frase do card); tradução sugerida ao completar; ⓘ no título do Diário |

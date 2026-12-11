@@ -23,7 +23,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (`kmMigration.ts`): os km de todos os dias são recalculados do histórico ao abrir o app.
 - **Nível do viajante** (📈): nível 2 com 100 km, depois +200, +300… (`levelOf`).
 - **⛽ Combustível** = km totais + bônus − gastos. Bônus que não são km do estudo:
-  chefão de cidade **+50**, Aduana **+200** (só na 1ª vitória), gabarito na 1ª tentativa **+25**,
+  chefão de cidade **+50**, Aduana **+200** (só na 1ª vitória), 🏆 Chefão Final **+1.000** (só na 1ª vez com ouro nos dois rounds), gabarito na 1ª tentativa **+25**,
   vitória sobre o rival da Oficina **+75**, dia de hotel vencido sem uso **+100**, e os km do
   nivelamento (abaixo). Gastar ⛽ nunca reduz km ou nível.
 - **Km estimado por cidade** (só referência no mapa e para recomendações): A1 500, A2 750,
@@ -91,6 +91,31 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   retrátil do nível com 🛂 quando vencida). O nivelamento que pula um trecho grava também a
   Aduana dele como vencida.
 
+## 🏆 Chefão Final: a prova da viagem inteira (`finalBoss.ts`, tela `FinalBoss`)
+
+- Caixa própria no mapa, no fim do trecho B2, depois da Aduana (`FinalStop`): 🔒 até passar na
+  🛂 Aduana do B2; depois, 🏆 "Chefão Final · Estados Unidos". Personagem: o Tio Sam
+  (`FINAL_BOSS` em `stories.ts`). Rota `/chefao-final`.
+- **2 rounds** de 100 perguntas escritas, sem tradução e sem dica: Round 1 = 50 palavras do A1 +
+  50 do A2; Round 2 = 50 do B1 + 50 do B2, misturadas na ordem. Ids `final:1` e `final:2`.
+- **Medalha por round** pela melhor nota (🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%). O **🏆** vem com 70% nos
+  dois rounds (em qualquer ordem): +1.000 ⛽ uma vez e 🗝️ **Chave das Américas** no Mural.
+- **Abertura:** cada round abre com as metas do chefão (todas as palavras dos dois níveis vistas,
+  80% 🟡/🟢 e 30% 🟢); aberto uma vez (`settings.openedBosses`) ou já tentado, não fecha. O Round 2
+  pede também **50%** no Round 1.
+- **Tentativas:** 2 por round por dia (dia local) enquanto a melhor nota do round está abaixo de
+  40%; da 🥈 em diante, livres. Começou, valeu.
+- **Pausa na metade:** ao chegar a 50 respostas, o app pergunta se quer pausar ou seguir. Pausado,
+  o round guarda as respostas (`answered`, `correct`, `mistakes`, `paused`) e pode ser retomado em
+  até **24 h do começo da tentativa**; depois disso conta como deixado no meio. Retomado, não pausa
+  de novo (sair então conta como perdida).
+- **Sem repetir palavra em 24 h:** a 1ª tentativa de um round abre uma janela de 24 h; as palavras
+  de todas as tentativas dessa janela (`senseIds`) ficam fora das novas. A próxima tentativa
+  depois da janela abre outra, e aí as palavras podem voltar. Assim cada erro conta uma vez por
+  janela (FSRS Again, como nas outras provas, marcado ao pausar e ao terminar).
+- No Dashboard → Provas, os rounds ficam no retrátil próprio "🏆 Chefão Final" (com a medalha do
+  round). Fora da contagem de cidades.
+
 ## Outras provas (mesmo padrão: 70%, placar só no fim, começou valeu)
 
 | Prova | Id da tentativa | Regras |
@@ -123,7 +148,7 @@ dá +10% disso em ⛽. A prova só aceita a palavra exata do card, e avisa isso 
   (`useScrollToNextChallenge`, que procura `data-next-challenge`).
 - Dashboard → Provas: medalha da **melhor nota** — 🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%; chefões do mapa
   vencidos mostram 🏆. A métrica é sempre **percentual**, nunca nota escolar.
-- Mural de conquistas (fim do mapa): recompensas pessoais, 🔢 Selo dos números (chefão final dos
+- Mural de conquistas (fim do mapa): 🗝️ Chave das Américas (🏆 do Chefão Final), recompensas pessoais, 🔢 Selo dos números (chefão final dos
   números) e 🧰 vitórias sobre o Zé Ferrugem. O selo 👂 Ouvido afiado (Guarda-florestal) fica na
   tela da IPA, e a CNH aparece como selo no topo do mapa.
 - 🏁 aparece só no calendário de sequência.

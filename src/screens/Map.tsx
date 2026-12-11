@@ -12,7 +12,8 @@ import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
-import { bestPct } from '../game/testStats.ts'
+import { bestPct, medalFor } from '../game/testStats.ts'
+import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, roundBest } from '../game/finalBoss.ts'
 import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, routeProgress, type CityProgress } from '../game/progress.ts'
@@ -27,7 +28,7 @@ import { LEGS } from '../content/legs.ts'
 import { countryOf } from '../content/countries.ts'
 import Flag from '../components/Flag.tsx'
 import BossGoals from '../components/BossGoals.tsx'
-import { CUSTOMS_OFFICERS, STORIES } from '../content/en/stories.ts'
+import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
 import { CUSTOMS_QUESTIONS, customsId, customsStatus, pendingCustoms } from '../game/customs.ts'
 import { bossFuelFor } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
@@ -75,12 +76,14 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const currentLeg = LEGS.find((l) => l.cefr === (currentCity?.cefr ?? pendingCustoms(route, bosses) ?? 'B2')) ?? LEGS[0]
   const showAsLocked = (p: CityProgress) => (locked ? { ...p, status: 'ahead' as const, bossReady: false } : p)
   const claimed = rewards.filter((r) => r.claimedAt)
+  const trophyAt = finalTrophyAt(bosses)
+  const muralCount = claimed.length + badges.length + (trophyAt ? 1 : 0)
 
   return (
     <section className="screen">
       <p className="eyebrow">Trecho {LEGS.indexOf(currentLeg) + 1} · {currentLeg.cefr} · {currentLeg.name}</p>
       <h1>🗺️ Mapa da jornada</h1>
-      {claimed.length + badges.length > 0 && (
+      {muralCount > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
       <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. Vencendo, a próxima cidade abre.</p>
@@ -113,6 +116,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
               <CustomsStop cefr={leg.cefr} cities={stops.map((p) => p.city)} next={route[route.indexOf(stops[stops.length - 1].city) + 1]} bosses={bosses} now={now} locked={locked}
                 traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
             )}
+            {leg.cefr === 'B2' && stops.length > 0 && <FinalStop bosses={bosses} locked={locked} motorhome={profile?.motorhomeName} />}
           </ol>
         )
         const heading = <>Trecho {i + 1} · {leg.name} <span className="muted">· {leg.cefr} · {done} de {stops.length} cidades</span></>
@@ -152,11 +156,12 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         <Link className="button" to="/loja">⛽ Parada no posto</Link>
       </div>
 
-      {claimed.length + badges.length > 0 && (
+      {muralCount > 0 && (
         <details className="card settings-block" id="mural">
-          <summary><h2>🏆 Mural de conquistas ({claimed.length + badges.length})</h2></summary>
+          <summary><h2>🏆 Mural de conquistas ({muralCount})</h2></summary>
           <MonthGroups
             items={[
+              ...(trophyAt ? [{ id: 'final', at: trophyAt, node: <>🗝️ <strong>Chave das Américas</strong> <span className="muted">· Chefão Final · {trophyAt.toLocaleDateString('pt-BR')}</span></> }] : []),
               ...badges.map((b) => ({ id: b.id, at: b.at, node: <>🥇 <strong>{b.text}</strong> <span className="muted">· {b.at.toLocaleDateString('pt-BR')}</span></> })),
               ...claimed.map((r) => ({ id: r.phaseId, at: r.claimedAt, node: <>🎁 <strong>{r.text}</strong> <span className="muted">· {route.find((c) => c.phaseId === r.phaseId)?.name} · {r.claimedAt?.toLocaleDateString('pt-BR')}</span></> })),
             ]}
@@ -294,6 +299,33 @@ function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorh
           <>
             <p className="muted">🛂 Passaporte carimbado{best !== undefined && <> · melhor nota: <strong>{best}%</strong></>}</p>
             <Link className="button" to={`/aduana/${cefr}`}>🔁 Refazer a prova</Link>
+          </>
+        )}
+      </div>
+    </li>
+  )
+}
+
+/** 🏆 The Final Boss, after the B2 customs: two rounds, a medal for each, the 🏆 with gold in both. */
+function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locked: boolean; motorhome?: string }) {
+  const status = locked || !finalReached(bosses) ? 'ahead' : finalTrophy(bosses) ? 'done' : 'current'
+  return (
+    <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
+      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : '🏆'}</span>
+      <div className="trail-body">
+        <strong>Chefão Final · Estados Unidos</strong>
+        <p className="muted trail-landmark">{FINAL_BOSS.name.split(',')[0]} confere o inglês da viagem inteira</p>
+        {status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2.</p>}
+        {status !== 'ahead' && (
+          <>
+            {status === 'current' && <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está estacionado na Times Square</p>}
+            {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
+            {FINAL_ROUNDS.map((r) => {
+              const best = roundBest(r.n, bosses)
+              return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best !== undefined ? `${medalFor(best)} ${best}%` : 'ainda não feito'}</p>
+            })}
+            {status === 'done' && <p className="muted">🗝️ Chave das Américas no Mural</p>}
+            <Link className={`button ${status === 'current' ? 'primary trail-boss-button' : ''}`} to="/chefao-final">{status === 'current' ? '🏆 Enfrentar o Chefão Final' : '🔁 Refazer os rounds'}</Link>
           </>
         )}
       </div>
