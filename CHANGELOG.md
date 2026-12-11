@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.80 | 11/12 | #PR | Melhoria | Barras de Suas palavras e Por tema mostram 3 cores e ampliam os tons frágil/firme ao tocar; temas com ícone e resumo curto ("23 palavras · 95% ✔️") |
 | 1.79 | 11/12 | #164 | Novidade | 📓 Guardar no Diário pelo dicionário (palavra fora da rota e da lojinha, com a frase do card); tradução sugerida ao completar; ⓘ no título do Diário |
 | 1.78 | 11/12 | #163 | Melhoria | 🟢 também em frágil (21–59 dias) e firme (60+); legenda da barra com um quadradinho por tom e quando volta; card mostra "🟡 frágil" e o Dicionário "🟡 frágil · volta em 5 dias" |
 | 1.77 | 11/12 | #162 | Melhoria | Aviso de novas da cidade acabando saiu do Plano de hoje e foi para o ⓘ, mais curto |
