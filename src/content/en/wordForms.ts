@@ -76,6 +76,8 @@ export const NOUN_PLURALS: Record<string, NounPlural> = {
   copper: only('uncountable'), foliage: only('uncountable'), ivy: only('uncountable'), steerage: only('uncountable'),
   oppression: only('uncountable'), ancestry: only('uncountable'), inflation: only('uncountable'),
   collateral: only('uncountable'), limelight: only('uncountable'), patina: only('uncountable'),
+  confetti: only('uncountable'), revelry: only('uncountable'), glitz: only('uncountable'),
+  perseverance: only('uncountable'), 'art deco': only('uncountable'),
   scenery: only('uncountable'), wildlife: only('uncountable'), garbage: only('uncountable'),
   trash: only('uncountable'), water: only('uncountable'), bread: only('uncountable'), milk: only('uncountable'),
   // Only plural
@@ -149,7 +151,8 @@ const NOT_COMPARED = new Set(`
   invasive soundproof coastal glacial alpine caffeinated furnished obstructed unconstitutional sovereign
   self-evident inalienable cracked bipartisan presidential classified unprecedented gated family-owned grassroots
   foreign-born multilingual penniless huddled stateless undocumented man-made landscaped overgrown sold-out
-  long-running star-studded insolvent fraudulent overvalued high-stakes
+  long-running star-studded insolvent fraudulent overvalued high-stakes larger-than-life neon-lit
+  round-the-clock jam-packed record-breaking hard-earned unobstructed
 `.trim().split(/\s+/))
 
 /** Two-syllable adjectives that take -er/-est. */

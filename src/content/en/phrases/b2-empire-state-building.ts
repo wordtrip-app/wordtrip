@@ -1,0 +1,262 @@
+import { dialogue, phrase } from '../../helpers.ts'
+import type { Dialogue, Sense } from '../../types.ts'
+
+// Empire State Building (B2, the last city and the border of the B2 leg): idioms and expressions, one long dialogue
+// (the ride up with a guide who tells how the building was made) and three boss conversations with an old elevator
+// operator: a debate about adults learning a language, a closed observation deck before a storm, and a last talk at
+// sunset about the whole B2 trip, from Anchorage to New York. Original content written for WordTrip.
+
+const p = (text: string, ipaUS: string, ipaUK: string, f: Omit<Parameters<typeof phrase>[3], 'cefr'>) =>
+  phrase(text, ipaUS, ipaUK, { cefr: 'B2', ...f })
+
+export const empireStatePhrases: Sense[] = [
+  p("On top of the world", "ɑːn tɑːp əv ðə wɝːld", "ɒn tɒp əv ðə wɜːld", {
+    definition: "extremely happy and proud",
+    definitionPt: "Extremamente feliz e orgulhoso.",
+    translationPt: "Nas nuvens, no topo do mundo",
+    example: { text: "We reached the top and felt on top of the ____.", answer: "world", wrong: ["worlds", "word", "whirl"], pt: "A gente chegou ao topo e se sentiu no topo do mundo." },
+    topics: ['feelings'],
+  }),
+  p("Reach for the sky", "riːtʃ fər ðə skaɪ", "riːtʃ fə ðə skaɪ", {
+    definition: "have big dreams and try to achieve them",
+    definitionPt: "Ter grandes sonhos e tentar realizá-los.",
+    translationPt: "Sonhar alto",
+    example: { text: "Dream big and reach for the ____.", answer: "sky", wrong: ["skies", "ski", "sty"], pt: "Sonhe grande e mire alto." },
+    topics: ['feelings'],
+  }),
+  p("Last but not least", "læst bət nɑːt liːst", "lɑːst bət nɒt liːst", {
+    definition: "said before the final person or thing in a list, to show it is also important",
+    definitionPt: "Diz-se antes da última pessoa ou coisa de uma lista, para mostrar que também é importante.",
+    translationPt: "Por último, mas não menos importante",
+    example: { text: "And last but not ____, thank you, Grandma!", answer: "least", wrong: ["less", "last", "lease"], pt: "E por último, mas não menos importante, obrigado, vovó!" },
+    topics: ['communication'],
+  }),
+  p("It's been a long road", "ɪts bɪn ə lɔːŋ roʊd", "ɪts biːn ə lɒŋ rəʊd", {
+    definition: "it took a lot of time and effort to get here",
+    definitionPt: "Foi preciso muito tempo e esforço para chegar até aqui.",
+    translationPt: "Foi uma longa caminhada",
+    example: { text: "It’s been a long ____, but we finally made it.", answer: "road", wrong: ["roads", "rode", "load"], pt: "Foi uma longa caminhada, mas finalmente a gente conseguiu." },
+    topics: ['time'],
+  }),
+  p("We made it", "wiː meɪd ɪt", "wiː meɪd ɪt", {
+    definition: "said with joy when you finally arrive or succeed after a lot of effort",
+    definitionPt: "Diz-se com alegria quando você finalmente chega ou consegue algo depois de muito esforço.",
+    translationPt: "A gente conseguiu",
+    example: { text: "Eighty cities later, we ____ it!", answer: "made", wrong: ["make", "maid", "mad"], pt: "Oitenta cidades depois, a gente conseguiu!" },
+    topics: ['feelings'],
+  }),
+  p("Life is a journey, not a destination", "laɪf ɪz ə ˈdʒɝːni nɑːt ə ˌdestɪˈneɪʃən", "laɪf ɪz ə ˈdʒɜːni nɒt ə ˌdestɪˈneɪʃən", {
+    definition: "what matters most is what you live and learn on the way, not only where you arrive",
+    definitionPt: "O mais importante é o que você vive e aprende no caminho, não só aonde chega.",
+    translationPt: "O que importa é o caminho, não a chegada",
+    example: { text: "Enjoy every city. Life is a journey, not a ____.", answer: "destination", wrong: ["destinations", "designation", "dentition"], pt: "Aproveite cada cidade. O que importa é o caminho, não a chegada." },
+    topics: ['feelings'],
+  }),
+  p("Practice makes perfect", "ˈpræktɪs meɪks ˈpɝːfɪkt", "ˈpræktɪs meɪks ˈpɜːfɪkt", {
+    definition: "if you do something many times, you become very good at it",
+    definitionPt: "Se você faz algo muitas vezes, fica muito bom nisso.",
+    translationPt: "A prática leva à perfeição",
+    example: { text: "Don’t give up. Practice makes ____.", answer: "perfect", wrong: ["perfectly", "prefect", "perfume"], pt: "Não desista. A prática leva à perfeição." },
+    topics: ['actions'],
+  }),
+  p("Time flies", "taɪm flaɪz", "taɪm flaɪz", {
+    definition: "time seems to pass very quickly",
+    definitionPt: "O tempo parece passar muito rápido.",
+    translationPt: "O tempo voa",
+    example: { text: "Eighty cities already? Time ____!", answer: "flies", wrong: ["fly", "flew", "files"], pt: "Oitenta cidades já? O tempo voa!" },
+    topics: ['time'],
+  }),
+  p("Until we meet again", "ənˈtɪl wiː miːt əˈɡen", "ənˈtɪl wiː miːt əˈɡen", {
+    definition: "a warm way to say goodbye to someone you hope to see in the future",
+    definitionPt: "Um jeito carinhoso de se despedir de alguém que você espera rever.",
+    translationPt: "Até o nosso próximo encontro",
+    example: { text: "Goodbye, New York, until we meet ____!", answer: "again", wrong: ["against", "gain", "agent"], pt: "Adeus, Nova York, até o nosso próximo encontro!" },
+    topics: ['greetings'],
+  }),
+  p("Dreams come true", "driːmz kʌm truː", "driːmz kʌm truː", {
+    definition: "the things you wish for can really happen",
+    definitionPt: "As coisas que você deseja podem acontecer de verdade.",
+    translationPt: "Sonhos se realizam",
+    example: { text: "Look at this view. Some dreams come ____.", answer: "true", wrong: ["truth", "trues", "through"], pt: "Olhe esta vista. Alguns sonhos se realizam." },
+    topics: ['feelings'],
+  }),
+  p("Head in the clouds", "hed ɪn ðə klaʊdz", "hed ɪn ðə klaʊdz", {
+    definition: "dreaming and not paying attention to real life",
+    definitionPt: "Sonhando e sem prestar atenção na vida real.",
+    translationPt: "Com a cabeça nas nuvens",
+    example: { text: "He always has his head in the ____.", answer: "clouds", wrong: ["cloud", "crowds", "clowns"], pt: "Ele sempre está com a cabeça nas nuvens." },
+    topics: ['descriptions'],
+  }),
+  p("Hats off to", "hæts ɔːf tuː", "hæts ɒf tuː", {
+    definition: "said to show that you admire someone for what they did",
+    definitionPt: "Diz-se para mostrar que você admira alguém pelo que fez.",
+    translationPt: "Tiro o chapéu para",
+    example: { text: "Hats ____ to you! You did it.", answer: "off", wrong: ["of", "up", "on"], pt: "Tiro o chapéu para você! Você conseguiu." },
+    topics: ['communication'],
+  }),
+  p("Take it all in", "teɪk ɪt ɔːl ɪn", "teɪk ɪt ɔːl ɪn", {
+    definition: "look carefully at everything around you and enjoy it",
+    definitionPt: "Olhar com atenção tudo à sua volta e aproveitar.",
+    translationPt: "Absorver tudo, curtir o momento",
+    example: { text: "Stop taking photos for a minute and take it all ____.", answer: "in", wrong: ["on", "at", "inn"], pt: "Pare de tirar fotos um minuto e curta o momento." },
+    topics: ['actions'],
+  }),
+  p("Words can't describe it", "wɝːdz kænt dɪˈskraɪb ɪt", "wɜːdz kɑːnt dɪˈskraɪb ɪt", {
+    definition: "something is so beautiful or emotional that you can’t explain it",
+    definitionPt: "Algo é tão bonito ou emocionante que não dá para explicar.",
+    translationPt: "Não há palavras para descrever",
+    example: { text: "The view from the top? Words can’t ____ it.", answer: "describe", wrong: ["described", "prescribe", "decide"], pt: "A vista lá de cima? Não há palavras para descrever." },
+    topics: ['feelings'],
+  }),
+  p("Save the best for last", "seɪv ðə best fər læst", "seɪv ðə best fə lɑːst", {
+    definition: "leave the best thing until the end",
+    definitionPt: "Deixar a melhor coisa para o final.",
+    translationPt: "Deixar o melhor para o final",
+    example: { text: "The Empire State Building was our last stop. We saved the best for ____.", answer: "last", wrong: ["least", "lost", "late"], pt: "O Empire State Building foi a nossa última parada. A gente deixou o melhor para o final." },
+    topics: ['time'],
+  }),
+]
+
+const dlg1: Sense = dialogue("empire-state-building-ride-to-the-top", "The ride to the top of the Empire State Building", {
+  cefr: 'B2',
+  summaryPt: "Com uma guia, do saguão ao mirante: o art déco, a construção recorde, os operários nas vigas, os rebites, o mastro dos dirigíveis, o para-raios, a antena, os elevadores, o mirante, o panorama, a altura, os pedidos de casamento e a lista de desejos",
+  topics: ['places', 'work'],
+  dialogue: {
+    scene: "A guide takes your group from the lobby to the top of the Empire State Building and tells the story of how it was built.",
+    scenePt: "Uma guia leva o seu grupo do saguão até o alto do Empire State Building e conta a história de como ele foi construído.",
+    partner: { name: "Maggie, a guide at the Empire State Building", icon: "🏙️" },
+    turns: [
+      { speaker: 'them', text: "Welcome, everyone! Before we go up, look around this lobby. Gold, marble, straight lines…", pt: "Bem-vindos, pessoal! Antes de subir, olhem este saguão. Dourado, mármore, linhas retas…" },
+      { speaker: 'you', text: "It’s gorgeous. The lobby is a beautiful example of ____.", answer: "art deco", wrong: ["art decor", "art deck", "arc deco"], pt: "É lindo. O saguão é um belo exemplo de art déco." },
+      { speaker: 'them', text: "Exactly, 1931 style. And can you believe they built it in only 410 days?", pt: "Exatamente, estilo de 1931. E dá para acreditar que construíram em só 410 dias?" },
+      { speaker: 'you', text: "Incredible. The building went up at a ____ speed: four floors a week.", answer: "record-breaking", wrong: ["record-broken", "record-breaker", "heart-breaking"], pt: "Incrível. O prédio subiu numa velocidade recorde: quatro andares por semana." },
+      { speaker: 'them', text: "Have you seen the famous photo of the workers in the sky?", pt: "Vocês já viram a foto famosa dos operários no céu?" },
+      { speaker: 'you', text: "Yes! The workers sat on a steel ____ to eat lunch, high above the city.", answer: "beam", wrong: ["beams", "bean", "team"], pt: "Sim! Os operários sentaram numa viga de aço para almoçar, bem alto acima da cidade." },
+      { speaker: 'them', text: "Brave men. And no safety equipment!", pt: "Homens corajosos. E sem equipamento de segurança!" },
+      { speaker: 'you', text: "Crazy! I read that ____ walked on narrow beams without ropes.", answer: "steelworkers", wrong: ["steelworker", "stealworkers", "steelwork"], pt: "Loucura! Li que os operários do aço andavam em vigas estreitas sem cordas." },
+      { speaker: 'them', text: "And they worked as a team, very fast, like a dance.", pt: "E eles trabalhavam em equipe, muito rápido, como uma dança." },
+      { speaker: 'you', text: "Right. The workers threw hot ____ to each other.", answer: "rivets", wrong: ["rivet", "rivers", "ravens"], pt: "Isso. Os operários jogavam rebites quentes uns para os outros." },
+      { speaker: 'them', text: "Now, the elevator. Eighty floors in less than a minute!", pt: "Agora, o elevador. Oitenta andares em menos de um minuto!" },
+      { speaker: 'you', text: "So fast! In 1945, a woman survived a fall down an ____, right?", answer: "elevator shaft", wrong: ["elevator shafts", "elevated shaft", "escalator shaft"], pt: "Que rápido! Em 1945, uma mulher sobreviveu a uma queda num poço de elevador, não foi?" },
+      { speaker: 'them', text: "Seventy-five floors, and she lived! Now, look up at the top. What’s that tall part for?", pt: "Setenta e cinco andares, e ela sobreviveu! Agora, olhem lá em cima. Para que serve aquela parte alta?" },
+      { speaker: 'you', text: "I know! The mast was built so ____ could land on the top.", answer: "dirigibles", wrong: ["dirigible", "digestibles", "drivables"], pt: "Eu sei! O mastro foi construído para os dirigíveis pousarem no topo." },
+      { speaker: 'them', text: "That was the plan. It never worked. Too windy!", pt: "Esse era o plano. Nunca deu certo. Vento demais!" },
+      { speaker: 'you', text: "And now the ____ on top sends TV and radio signals.", answer: "antenna", wrong: ["antennas", "anthem", "atrium"], pt: "E agora a antena no topo transmite os sinais de TV e rádio." },
+      { speaker: 'them', text: "Right. And when there’s a storm, it does another job.", pt: "Isso. E quando tem tempestade, ela faz outro trabalho." },
+      { speaker: 'you', text: "Oh, I know. The building is a giant ____; lightning hits it about twenty times a year.", answer: "lightning rod", wrong: ["lightning rods", "lighting rod", "lightning road"], pt: "Ah, eu sei. O prédio é um para-raios gigante; os raios o atingem cerca de vinte vezes por ano." },
+      { speaker: 'them', text: "Here we are! The 86th floor. Step outside!", pt: "Chegamos! O 86º andar. Podem sair!" },
+      { speaker: 'you', text: "Wow! And the ____ on the 86th floor is open until two in the morning?", answer: "observation deck", wrong: ["observation decks", "observatory deck", "observation desk"], pt: "Uau! E o mirante do 86º andar fica aberto até as duas da manhã?" },
+      { speaker: 'them', text: "It is. The night view is magic. So, what do you see?", pt: "Fica. A vista à noite é mágica. E então, o que vocês estão vendo?" },
+      { speaker: 'you', text: "Everything! From the top, you get a ____ of the whole city.", answer: "panorama", wrong: ["panoramas", "pandemic", "pyjama"], pt: "Tudo! Lá de cima, você tem um panorama da cidade inteira." },
+      { speaker: 'them', text: "And if you think this is high, the 102nd floor is sixteen floors more.", pt: "E se vocês acham que isto é alto, o 102º andar fica dezesseis andares acima." },
+      { speaker: 'you', text: "I went up there once. Looking down from the 102nd floor is ____.", answer: "dizzying", wrong: ["dizzy", "dizzily", "dazing"], pt: "Já subi lá uma vez. Olhar para baixo do 102º andar dá tontura." },
+      { speaker: 'them', text: "Ha! And look at that couple over there. He’s on one knee!", pt: "Ha! E olhem aquele casal ali. Ele está ajoelhado!" },
+      { speaker: 'you', text: "How romantic! Hundreds of people ____ to their partners on the observation deck.", answer: "propose", wrong: ["proposes", "purpose", "oppose"], pt: "Que romântico! Centenas de pessoas pedem o parceiro em casamento no mirante." },
+      { speaker: 'them', text: "She said yes! Everybody, clap! So, are you happy you came?", pt: "Ela disse sim! Pessoal, palmas! E então, está feliz de ter vindo?" },
+      { speaker: 'you', text: "Very! Seeing New York from the top is on my ____.", answer: "bucket list", wrong: ["bucket lists", "basket list", "bucket lift"], pt: "Muito! Ver Nova York lá do alto está na minha lista de desejos." },
+      { speaker: 'them', text: "Then check it off! Take your time up here. Enjoy it.", pt: "Então pode riscar da lista! Fique à vontade aqui em cima. Aproveite." },
+      { speaker: 'you', text: "Last time, we ____ at the view for an hour. Today, maybe two!", answer: "marveled", accepted: ["marvelled"], wrong: ["marvel", "married", "marbled"], pt: "Da última vez, a gente ficou admirando a vista por uma hora. Hoje, talvez duas!" },
+    ],
+  },
+})
+
+export const empireStateDialogues: Sense[] = [dlg1]
+
+const joe = { name: "Joe, o ascensorista há 50 anos", icon: "🏙️" }
+
+const boss1: Dialogue = {
+  scene: "The last border of the trip. Joe has run an elevator in the Empire State Building for fifty years and has heard every language in the world. He says adults can never really learn a new language. You disagree.",
+  scenePt: "A última fronteira da viagem. O Joe opera um elevador do Empire State Building há cinquenta anos e já ouviu todas as línguas do mundo. Ele diz que adulto nunca aprende uma língua nova de verdade. Você discorda.",
+  partner: joe,
+  turns: [
+    { speaker: 'them', text: "Your English is good. But let me tell you something: adults never really learn a new language. Only kids do.", pt: "O seu inglês é bom. Mas vou te dizer uma coisa: adulto nunca aprende uma língua nova de verdade. Só criança." },
+    { speaker: 'you', text: "I don’t agree. Adults can learn a language too; it just takes more time.", pt: "Não concordo. Adulto também consegue aprender uma língua; só leva mais tempo.", wrong: ["I don’t agree. Adults can to learn a language too; it just takes more time.", "I not agree. Adults can learn a language too; it just take more time.", "I don’t agree. Adults can learn a language too; it just takes more times."] },
+    { speaker: 'them', text: "More time? I’ve seen people study for years and still sound like tourists.", pt: "Mais tempo? Já vi gente estudar por anos e continuar falando igual a turista." },
+    { speaker: 'you', text: "That’s normal. Learning a language takes ____.", answer: "perseverance", wrong: ["perseverant", "preference", "persecution"], pt: "Isso é normal. Aprender uma língua exige perseverança." },
+    { speaker: 'them', text: "Perseverance? Kids don’t need perseverance. They just play and learn.", pt: "Perseverança? Criança não precisa de perseverança. Ela só brinca e aprende." },
+    { speaker: 'you', text: "Adults learn too. My aunt started at forty. After years of practice, she became ____ in English.", answer: "fluent", wrong: ["fluently", "fluid", "affluent"], pt: "Adulto também aprende. A minha tia começou aos quarenta. Depois de anos de prática, ela ficou fluente em inglês." },
+    { speaker: 'them', text: "One aunt. That’s not science.", pt: "Uma tia. Isso não é ciência." },
+    { speaker: 'you', text: "OK, another example: my grandmother ____ from college at seventy.", answer: "graduated", wrong: ["graduate", "gratified", "granulated"], pt: "Tá, outro exemplo: a minha avó se formou na faculdade aos setenta." },
+    { speaker: 'them', text: "At seventy? Good for her! But college is not a new language.", pt: "Aos setenta? Que bom para ela! Mas faculdade não é língua nova." },
+    { speaker: 'you', text: "The idea is the same. You can ____ anything if you practice every day.", answer: "accomplish", wrong: ["accomplished", "accompany", "astonish"], pt: "A ideia é a mesma. Você consegue realizar qualquer coisa se praticar todo dia." },
+    { speaker: 'them', text: "But your accent! Adults always keep their accent.", pt: "Mas o sotaque! Adulto sempre mantém o sotaque." },
+    { speaker: 'you', text: "So what? I don’t need to sound like a native. You don’t need to be ____ to have a good conversation.", answer: "fluent", wrong: ["fluently", "fluid", "affluent"], pt: "E daí? Não preciso parecer nativo. Você não precisa ser fluente para ter uma boa conversa." },
+    { speaker: 'them', text: "Hmm. We’re having a good conversation right now, I admit.", pt: "Hum. A gente está tendo uma boa conversa agora, admito." },
+    { speaker: 'you', text: "Exactly! Your first conversation in English is a big ____, at any age.", answer: "milestone", wrong: ["millstone", "milestones", "limestone"], pt: "Exatamente! A sua primeira conversa em inglês é um grande marco, em qualquer idade." },
+    { speaker: 'them', text: "And why do you want English so much?", pt: "E por que você quer tanto o inglês?" },
+    { speaker: 'you', text: "I ____ to work abroad one day, and English opens doors.", answer: "aspire", wrong: ["inspire", "aspired", "expire"], pt: "Almejo trabalhar no exterior um dia, e o inglês abre portas." },
+    { speaker: 'them', text: "Big dreams. And when it gets hard?", pt: "Sonhos grandes. E quando ficar difícil?" },
+    { speaker: 'you', text: "I don’t compare myself to kids. Every day, try to ____ yourself: that’s my rule.", answer: "outdo", wrong: ["outdid", "undo", "overdo"], pt: "Não me comparo com criança. Todo dia, tente superar a si mesmo: essa é a minha regra." },
+    { speaker: 'them', text: "Eighty cities, you said? From Brazil to here, all in English?", pt: "Oitenta cidades, você disse? Do Brasil até aqui, tudo em inglês?" },
+    { speaker: 'you', text: "Yes. Finishing a marathon is a great ____. So is finishing this trip.", answer: "accomplishment", wrong: ["accomplishments", "accompaniment", "announcement"], pt: "Sim. Terminar uma maratona é uma grande conquista. Terminar esta viagem também." },
+    { speaker: 'them', text: "OK, OK. Maybe adults can learn, if they work hard every day.", pt: "Tá, tá. Talvez adulto consiga aprender, se trabalhar duro todo dia." },
+    { speaker: 'you', text: "I agree with you ____. And remember: practice makes perfect!", answer: "wholeheartedly", wrong: ["wholehearted", "halfheartedly", "wholesale"], pt: "Concordo plenamente com você. E lembre-se: a prática leva à perfeição!" },
+    { speaker: 'them', text: "Ha! You win, my friend. One more question, and you can go to the top.", pt: "Ha! Você venceu, meu amigo. Mais uma pergunta, e você pode subir até o topo." },
+  ],
+}
+
+const boss2: Dialogue = {
+  scene: "You get to the 86th floor, but Joe stops you at the door: a storm is coming, and the observation deck is closing. This is the last city of your trip, and you fly home tomorrow. Time to negotiate.",
+  scenePt: "Você chega ao 86º andar, mas o Joe te para na porta: uma tempestade está chegando, e o mirante vai fechar. Esta é a última cidade da sua viagem, e você volta para casa amanhã. Hora de negociar.",
+  partner: joe,
+  turns: [
+    { speaker: 'them', text: "Sorry, my friend. The observation deck is closed. A thunderstorm is coming.", pt: "Desculpe, meu amigo. O mirante está fechado. Uma tempestade está chegando." },
+    { speaker: 'you', text: "Closed? No! Seeing New York from the top is on my ____!", answer: "bucket list", wrong: ["bucket lists", "basket list", "bucket lift"], pt: "Fechado? Não! Ver Nova York lá do alto está na minha lista de desejos!" },
+    { speaker: 'them', text: "Lightning is dangerous up there.", pt: "Raio é perigoso lá em cima." },
+    { speaker: 'you', text: "But the building is a giant ____; lightning hits it about twenty times a year, and it’s fine.", answer: "lightning rod", wrong: ["lightning rods", "lighting rod", "lightning road"], pt: "Mas o prédio é um para-raios gigante; os raios o atingem cerca de vinte vezes por ano, e está tudo bem." },
+    { speaker: 'them', text: "The building is safe. The people outside on the deck are not.", pt: "O prédio é seguro. As pessoas do lado de fora, no mirante, não." },
+    { speaker: 'you', text: "I came yesterday too. A thick ____ covered the city, and we couldn’t see anything.", answer: "haze", wrong: ["hazes", "maze", "daze"], pt: "Eu vim ontem também. Uma névoa densa cobriu a cidade, e a gente não via nada." },
+    { speaker: 'them', text: "Bad luck two days in a row! But rules are rules.", pt: "Azar dois dias seguidos! Mas regra é regra." },
+    { speaker: 'you', text: "And it isn’t cheap. Ticket prices are ____ in the summer.", answer: "sky-high", wrong: ["sky-higher", "high-sky", "sky-light"], pt: "E não é barato. Os preços dos ingressos ficam nas alturas no verão." },
+    { speaker: 'them', text: "You can come back tomorrow with the same ticket.", pt: "Você pode voltar amanhã com o mesmo ingresso." },
+    { speaker: 'you', text: "Tomorrow we fly home. This is the last city of our whole trip.", pt: "Amanhã a gente volta para casa. Esta é a última cidade da nossa viagem inteira.", wrong: ["Tomorrow we fly to home. This is the last city of our whole trip.", "Tomorrow we flies home. This is the last city of our all trip.", "Tomorrow we fly home. This is the city last of our whole trip."] },
+    { speaker: 'them', text: "The last city? Where did you start?", pt: "A última cidade? Onde vocês começaram?" },
+    { speaker: 'you', text: "In Brazil, eighty cities ago. New York is the ____ of our trip.", answer: "finish line", wrong: ["finish lines", "fishing line", "finished line"], pt: "No Brasil, oitenta cidades atrás. Nova York é a linha de chegada da nossa viagem." },
+    { speaker: 'them', text: "Eighty cities… OK. The storm should pass in an hour. Maybe the 102nd floor can open after that.", pt: "Oitenta cidades… Tá. A tempestade deve passar em uma hora. Talvez o 102º andar possa abrir depois disso." },
+    { speaker: 'you', text: "Even better! The 102nd floor is the best ____ in the city.", answer: "vantage point", wrong: ["vantage points", "advantage point", "vintage point"], pt: "Melhor ainda! O 102º andar é o melhor ponto de observação da cidade." },
+    { speaker: 'them', text: "It’s small, just glass windows. But after a storm, the air is very clean.", pt: "É pequeno, só janelas de vidro. Mas depois de uma tempestade, o ar fica bem limpo." },
+    { speaker: 'you', text: "Then from the top, you have an ____ view in every direction.", answer: "unobstructed", wrong: ["obstructed", "unobstructive", "unconstructed"], pt: "Então lá de cima você tem uma vista livre em todas as direções." },
+    { speaker: 'them', text: "True. And there’s a young man here with a ring in his pocket. He’s very nervous.", pt: "É verdade. E tem um rapaz aqui com um anel no bolso. Ele está muito nervoso." },
+    { speaker: 'you', text: "He can’t miss it! Hundreds of people ____ to their partners on the observation deck.", answer: "propose", wrong: ["proposes", "purpose", "oppose"], pt: "Ele não pode perder isso! Centenas de pessoas pedem o parceiro em casamento no mirante." },
+    { speaker: 'them', text: "OK, OK. I’ll call my manager… She says yes: the 102nd floor at seven, for you and for him.", pt: "Tá, tá. Vou ligar para a minha gerente… Ela disse que sim: o 102º andar às sete, para você e para ele." },
+    { speaker: 'you', text: "Thank you, Joe! I keep the ticket as a ____ of the trip.", answer: "memento", wrong: ["mementos", "momentum", "moment"], pt: "Obrigado, Joe! Vou guardar o ingresso como lembrança da viagem." },
+    { speaker: 'them', text: "And the young man is smiling again. You saved his day.", pt: "E o rapaz está sorrindo de novo. Você salvou o dia dele." },
+    { speaker: 'you', text: "No, you did. Hats ____ to you, Joe!", answer: "off", wrong: ["of", "up", "on"], pt: "Não, foi você. Tiro o chapéu para você, Joe!" },
+    { speaker: 'them', text: "Ha! See you at seven. Don’t be late!", pt: "Ha! Até as sete. Não se atrase!" },
+  ],
+}
+
+const boss3: Dialogue = {
+  scene: "Seven o’clock, on the 102nd floor. The storm is gone, and the sun is setting over New York. Joe asks you about the whole B2 trip, from Alaska to here.",
+  scenePt: "Sete horas, no 102º andar. A tempestade passou, e o sol está se pondo sobre Nova York. O Joe pergunta sobre a viagem inteira do B2, do Alasca até aqui.",
+  partner: joe,
+  turns: [
+    { speaker: 'them', text: "Look at that sunset. So, tell me about this last part of your trip. Where did it start?", pt: "Olhe esse pôr do sol. Então, me conte desta última parte da viagem. Onde ela começou?" },
+    { speaker: 'you', text: "In Alaska! In Anchorage, we flew in a tiny ____ and landed on a lake.", answer: "floatplane", wrong: ["floatplanes", "flatplane", "floodplain"], pt: "No Alasca! Em Anchorage, a gente voou num hidroavião pequenininho e pousou num lago." },
+    { speaker: 'them', text: "On a lake! And did you see any wild animals?", pt: "Num lago! E vocês viram bichos selvagens?" },
+    { speaker: 'you', text: "In Denali, we saw a ____ bear eating berries, far from the bus.", answer: "grizzly", wrong: ["grisly", "grizzlies", "gristly"], pt: "Em Denali, a gente viu um urso-pardo comendo frutinhas, longe do ônibus." },
+    { speaker: 'them', text: "And in the ocean?", pt: "E no mar?" },
+    { speaker: 'you', text: "In Juneau, a ____ whale jumped out of the water next to our boat.", answer: "humpback", wrong: ["humpbacks", "hunchback", "humdrum"], pt: "Em Juneau, uma baleia-jubarte pulou para fora da água do lado do nosso barco." },
+    { speaker: 'them', text: "Wow. Was it very cold up there?", pt: "Uau. Fazia muito frio lá em cima?" },
+    { speaker: 'you', text: "Freezing! But in the Yukon, the ____ danced green in the sky at night.", answer: "aurora", wrong: ["auroras", "aroma", "aura"], pt: "Um gelo! Mas no Yukon, a aurora dançava verde no céu à noite." },
+    { speaker: 'them', text: "Beautiful. And after Canada, the American parks?", pt: "Lindo. E depois do Canadá, os parques americanos?" },
+    { speaker: 'you', text: "Yes. In Yellowstone, a ____ stopped our motorhome on the road for twenty minutes.", answer: "bison", wrong: ["bisons", "basin", "bonus"], pt: "Isso. Em Yellowstone, um bisão parou o nosso motorhome na estrada por vinte minutos." },
+    { speaker: 'them', text: "Ha! They own the road there. And the famous faces in the mountain?", pt: "Ha! Eles mandam na estrada lá. E os rostos famosos na montanha?" },
+    { speaker: 'you', text: "At Mount Rushmore. A ____ carved four presidents into the rock.", answer: "sculptor", wrong: ["sculptors", "sculpture", "scalper"], pt: "No Monte Rushmore. Um escultor esculpiu quatro presidentes na rocha." },
+    { speaker: 'them', text: "And the big cities? Did you eat well?", pt: "E as cidades grandes? Comeram bem?" },
+    { speaker: 'you', text: "Very well! In Chicago, I ate a ____ pizza as thick as a cake.", answer: "deep-dish", wrong: ["deep-dished", "dish-deep", "deep-fish"], pt: "Muito bem! Em Chicago, comi uma pizza de massa alta tão grossa quanto um bolo." },
+    { speaker: 'them', text: "Ha! Don’t say that to a New Yorker. And the waterfalls?", pt: "Ha! Não fale isso para um nova-iorquino. E as cataratas?" },
+    { speaker: 'you', text: "At Niagara, I learned that a ____ once crossed the falls on a tightrope.", answer: "daredevil", wrong: ["daredevils", "bedevil", "dark devil"], pt: "Em Niágara, aprendi que um aventureiro já atravessou as cataratas numa corda bamba." },
+    { speaker: 'them', text: "Crazy! And in French Canada?", pt: "Loucura! E no Canadá francês?" },
+    { speaker: 'you', text: "In Quebec, we rode a horse ____ in the snow.", answer: "sleigh", wrong: ["sleighs", "slay", "sleight"], pt: "Em Quebec, a gente andou num trenó puxado a cavalo na neve." },
+    { speaker: 'them', text: "And then down the coast to Boston?", pt: "E depois descendo a costa até Boston?" },
+    { speaker: 'you', text: "Yes. In Boston, we watched the world’s oldest ____: people ran 42 kilometers!", answer: "marathon", wrong: ["marathons", "marathoner", "marination"], pt: "Isso. Em Boston, a gente viu a maratona mais antiga do mundo: o pessoal correu 42 quilômetros!" },
+    { speaker: 'them', text: "And the history cities?", pt: "E as cidades históricas?" },
+    { speaker: 'you', text: "In Philadelphia, we saw the room where they signed the ____.", answer: "constitution", wrong: ["constitutions", "institution", "constellation"], pt: "Na Filadélfia, a gente viu a sala onde assinaram a Constituição." },
+    { speaker: 'them', text: "And in Washington, in the spring?", pt: "E em Washington, na primavera?" },
+    { speaker: 'you', text: "In Washington, the ____ trees were all pink. And then, finally, New York!", answer: "cherry blossom", wrong: ["cherry blossoms", "cherry bottom", "berry blossom"], pt: "Em Washington, as cerejeiras estavam todas cor-de-rosa. E aí, finalmente, Nova York!" },
+    { speaker: 'them', text: "What a journey. You crossed a whole continent, and now you talk like a New Yorker. Congratulations, my friend. Welcome to New York!", pt: "Que jornada. Você atravessou um continente inteiro, e agora fala igual a um nova-iorquino. Parabéns, meu amigo. Bem-vindo a Nova York!" },
+  ],
+}
+
+export const empireStateBosses: Dialogue[] = [boss1, boss2, boss3]

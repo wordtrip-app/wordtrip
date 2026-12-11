@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.73 | 11/12 | #? | Conteúdo | B2 completo: cidades 79 Times Square e 80 Empire State Building (fronteira final, 3 conversas com o chefão) |
 | 1.72 | 10/12 | #157 | Conteúdo | B2: cidades 75–78 (Estátua da Liberdade, Central Park, Broadway, Wall Street) |
 | 1.71 | 10/12 | #156 | Melhoria | 🧗 Palavras mais difíceis: temas com mais palavras primeiro (empate em ordem alfabética) |
 | 1.70 | 10/12 | #155 | Conteúdo | B2: cidades 71 a 74 (Filadélfia, Washington D.C., The Hamptons e Brooklyn), cada uma com 50 palavras, 15 expressões, um diálogo longo e dois chefões de argumentação |

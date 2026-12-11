@@ -8,9 +8,6 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ✅ **B2, 30 cidades até Nova York:** em andamento, 28 de 30 feitas (Anchorage a Wall Street); a
-  próxima é a Times Square. Formato: 50 palavras + cerca de 15 expressões idiomáticas + um
-  diálogo longo por cidade, chefões com opinião e argumento. Lotes de 4 cidades, só com ordem.
 - ✅ **Jogo "Who am I?"** (estilo Perfil, no B2): cartas "I am a place / an object / a job" com até
   10 dicas em inglês, da mais difícil para a mais fácil; menos dicas = mais km e ⛽. Baralhos:
   Lugares dos EUA, Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças. O
