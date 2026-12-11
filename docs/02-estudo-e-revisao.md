@@ -10,7 +10,7 @@ respondido pela primeira vez** e guarda o cartão FSRS, o modo de resposta (`cho
 as sequências que trocam o modo, a origem (`route`, `side-trip`, `explorer`, `pack`) e as frases já
 vistas na rodada (`seenExamples`).
 
-**Antes de responder:** selos (semáforo, classe gramatical ou "💬 frase do dia a dia", tempo
+**Antes de responder:** selos (semáforo com o tom, "🟡 frágil" ou "🟢 firme"; o 🔴 fica só com o emoji; classe gramatical ou "💬 frase do dia a dia", tempo
 verbal da frase, "nova", "📓 Diário", "🏪 Lojinha"), a definição em inglês com 🔊, a frase com
 lacuna e os botões **Traduzir** (abre a definição em português), **Dica** (mostra a primeira letra
 de cada palavra: `w____`) e, em card novo de múltipla escolha, **Já sei**. Cada palavra da frase e
@@ -145,6 +145,12 @@ Oficina.
 | 🔴 Descobrindo | última resposta errada (`missed`), até o próximo acerto |
 | 🟡 Aprendendo | acertou; intervalo < 21 dias (1º acerto já é 🟡) |
 | 🟢 Aprendido | estado Review com intervalo ≥ 21 dias (`LEARNED_DAYS`); só depois de um acerto digitado |
+
+**Tons (`toneOf`, em `src/study/lights.ts`):** 🟡 e 🟢 se dividem em **frágil** e **firme** pelo
+intervalo: 🟡 frágil até 7 dias, 🟡 firme de 8 a 20 (`FIRM_DAYS`), 🟢 frágil de 21 a 59, 🟢 firme a
+partir de 60 (`GREEN_FIRM_DAYS`). É só informação: não muda nenhuma regra (chefões, metas).
+Aparece no selo do card de estudo ("🟡 frágil"), no Dicionário e na tela do card
+("🟡 frágil · volta em 5 dias", sem o nome do estado) e na barra 🚦 Suas palavras do Dashboard.
 
 Cartões antigos sem o campo `missed` usam a regra antiga (não-Review = 🔴) até a próxima
 resposta. **Para chefões e mini chefões conta todo card 🟡 ou 🟢** (`countsForBoss`), exatamente o

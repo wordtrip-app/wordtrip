@@ -1,11 +1,24 @@
-import { LIGHTS } from '../study/lights.ts'
-import type { Light } from '../study/scheduler.ts'
+import { useState } from 'react'
+import { LIGHTS, TONE_LABEL, lightDetail, toneOf } from '../study/lights.ts'
+import { lightOf, type Light, type TrackedCard } from '../study/scheduler.ts'
 
-/** Small pill (nothing for a card never answered) with the traffic-light color of a word; `compact` shows only the dot (label on hover and for screen readers). */
-export default function LightBadge({ light, compact = false }: { light?: Light; compact?: boolean }) {
+/**
+ * Small pill (nothing for a card never answered) with the traffic-light color of a word.
+ * `compact` shows only the dot (label on hover and for screen readers); `detail` shows the dot and
+ * that text instead of the label ("🟡 frágil · volta em 5 dias").
+ */
+export default function LightBadge({ light, compact = false, detail }: { light?: Light; compact?: boolean; detail?: string }) {
   // A word never answered has no light yet.
   if (!light) return null
   const { icon, label } = LIGHTS[light]
+  if (detail) {
+    return (
+      <span className={`light-badge light-${light}`} title={label}>
+        <span className="light-dot" role="img" aria-label={label}>{icon}</span>
+        {detail}
+      </span>
+    )
+  }
   if (compact) {
     return (
       <span className={`light-badge light-compact light-${light}`} title={label} role="img" aria-label={label}>
@@ -19,4 +32,16 @@ export default function LightBadge({ light, compact = false }: { light?: Light; 
       {label}
     </span>
   )
+}
+
+/**
+ * The light of a card with its tone: "🟡 frágil" on the study card; with `comesBack`, also when it
+ * comes back ("🟡 frágil · volta em 5 dias"), as in the Dictionary and the card view.
+ */
+export function ToneBadge({ fsrs, comesBack = false }: { fsrs: TrackedCard; comesBack?: boolean }) {
+  const [now] = useState(() => new Date())
+  const light = lightOf(fsrs)
+  if (comesBack) return <LightBadge light={light} detail={lightDetail(light, fsrs.scheduled_days, new Date(fsrs.due), now)} />
+  const tone = toneOf(light, fsrs.scheduled_days)
+  return tone ? <LightBadge light={light} detail={TONE_LABEL[tone]} /> : <LightBadge light={light} compact />
 }

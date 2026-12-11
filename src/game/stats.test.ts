@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, firmCount, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { accuracy, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -44,9 +44,9 @@ describe('stats', () => {
     expect(bars[0].value).toBe(0)
   })
 
-  it('counts the firm yellow words (back in 8 days or more)', () => {
-    const yellow = (days: number) => card('x', { state: State.Review, scheduled_days: days, missed: false })
-    expect(firmCount([yellow(3), yellow(8), yellow(20), yellow(25)])).toBe(2)
+  it('counts the firm yellow (back in 8 to 20 days) and green (60 days or more) words', () => {
+    const review = (days: number) => card('x', { state: State.Review, scheduled_days: days, missed: false })
+    expect(firmCounts([review(3), review(8), review(20), review(25), review(59), review(60), review(120)])).toEqual({ learning: 2, learned: 2 })
   })
 
   it('puts overdue reviews in today', () => {
