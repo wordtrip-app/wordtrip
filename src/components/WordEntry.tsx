@@ -8,6 +8,8 @@ import { POS_LABEL, wiktionaryUrl, type Dictionary } from '../dictionary/diction
 import { captureWord } from '../explorer/explorer.ts'
 import { lightOf } from '../study/scheduler.ts'
 import LightBadge from './LightBadge.tsx'
+import { useAccent } from '../favorites/useAccent.ts'
+import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
 interface Props {
   dict: Dictionary
@@ -28,6 +30,9 @@ export default function WordEntry({ dict, lemma, compact = false, onWord }: Prop
   const senses = dict.lookup(lemma)
   const grammar = functionWord(lemma)
   const navigate = useNavigate()
+  const accent = useAccent()
+  // The pronunciation in the accent chosen in Ajustes (route words only; the dictionary has no IPA).
+  const ipa = routeSenses[0] && (accent === 'UK' ? routeSenses[0].ipaUK : routeSenses[0].ipaUS)
   const [saved, setSaved] = useState(false)
 
   // In the popup (during a session) the word only goes to the inbox; on the dictionary page the
@@ -44,9 +49,15 @@ export default function WordEntry({ dict, lemma, compact = false, onWord }: Prop
   return (
     <article className="word-entry">
       <h2 className="lemma">{lemma}</h2>
-      {routeSenses[0] && (
-        <p className="ipa muted">
-          /{routeSenses[0].ipaUS}/
+      {(ipa || canSpeak()) && (
+        <p className="ipa-row muted">
+          {ipa && <span className="ipa">/{ipa}/</span>}
+          {canSpeak() && (
+            <span className="inline-audio">
+              <button className="icon" onClick={() => speak(lemma, accent, false, ipa)} aria-label="Ouvir a palavra">🔊</button>
+              <button className="icon" onClick={() => speak(lemma, accent, true, ipa)} aria-label={`Ouvir a palavra ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
+            </span>
+          )}
         </p>
       )}
 

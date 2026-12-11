@@ -15,6 +15,8 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import { db, getSettings, type Accent, type NumberCard, type SchoolLesson } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { CATEGORIES, LEVELS, makeSession, maskTime, type Category, type Exercise, type Level } from '../numbers/exercises.ts'
+import { numberAutoRating, numberGradeInput } from '../numbers/grading.ts'
+import { AUTO_LABEL } from '../study/autoGrade.ts'
 import { answerNumberCard, previewNumberCard, saveNumberBoss, type NumberRating } from '../numbers/store.ts'
 import {
   BOSS_PASS, BOSS_READY_SHARE, numberCardId, BOSS_ROUND, bossReady, bossRound, CORE_STAGES, DECK_SIZE, deckLights, FINAL_BOSS, finalOpen, finalQuestions,
@@ -42,10 +44,11 @@ import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge
 function useAudioSettings() {
   const [accent, setAccent] = useState<Accent>('US')
   const [soundEffects, setSoundEffects] = useState(true)
+  const [auto, setAuto] = useState(true)
   useEffect(() => {
-    void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects) })
+    void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects); setAuto(s.autoGrade !== false) })
   }, [])
-  return { accent, soundEffects }
+  return { accent, soundEffects, auto }
 }
 
 export default function Numbers() {
@@ -199,7 +202,7 @@ function Run({ questions, trail, boss, rate, eyebrow, deck, onAnswer, onEnd }: {
   onAnswer?: (exercise: Exercise, rating: NumberRating) => Promise<void> | void
   onEnd: (right: number) => void
 }) {
-  const { accent, soundEffects } = useAudioSettings()
+  const { accent, soundEffects, auto } = useAudioSettings()
   const [index, setIndex] = useState(0)
   const [score, setScore] = useState(0)
   return (
@@ -214,6 +217,7 @@ function Run({ questions, trail, boss, rate, eyebrow, deck, onAnswer, onEnd }: {
         accent={accent}
         soundEffects={soundEffects}
         rate={rate}
+        auto={auto}
         cardId={deck && questions[index].itemId ? numberCardId(deck, questions[index].itemId!) : undefined}
         onNext={(ok, rating) => {
           const right = score + (ok ? 1 : 0)
@@ -364,7 +368,7 @@ const RATINGS: { id: NumberRating; label: string }[] = [
 /** The last rating of a right answer, so a run of easy cards needs only "Continuar". */
 let lastRating: NumberRating = 'good'
 
-function Question({ exercise, trail, accent, soundEffects, rate, cardId, onNext }: {
+function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, onNext }: {
   exercise: Exercise
   /** Which part of the trail, for the practice log: a stage id, `final` or `free`. */
   trail: string
@@ -372,12 +376,15 @@ function Question({ exercise, trail, accent, soundEffects, rate, cardId, onNext 
   soundEffects: boolean
   /** Training rounds: after a right answer, the learner says how easy it was (wrong is always "Errei"). */
   rate?: boolean
+  /** 🧪 Automatic grading (Ajustes): the app rates the answer instead of the buttons. */
+  auto?: boolean
   /** The deck card asked (training rounds), for its light and when it comes back. */
   cardId?: string
   onNext: (correct: boolean, rating: NumberRating) => void
 }) {
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<boolean | null>(null)
+  const [typo, setTypo] = useState(false)
   const [rating, setRating] = useState<NumberRating>(lastRating)
   const card = useLiveQuery(() => (cardId ? db.numberCards.get(cardId) : undefined), [cardId])
   const [answeredAt, setAnsweredAt] = useState<Date | null>(null)
@@ -394,16 +401,19 @@ function Question({ exercise, trail, accent, soundEffects, rate, cardId, onNext 
   const otherIpa = phraseIpa(exercise.words, other)
   const ways = exercise.words.split(', or ')
   const pt = exercise.pt ?? portugueseFor(exercise.reveal ?? exercise.shown) ?? portugueseFor(exercise.answer)
-  const chosen: NumberRating = result ? rating : 'wrong'
+  const autoRated = auto && rate && answered ? numberAutoRating(numberGradeInput(result === true, exercise.mode === 'type', typo)) : null
+  const chosen: NumberRating = autoRated ? autoRated.rating : result ? rating : 'wrong'
   const after = cardId && answeredAt ? previewNumberCard(card?.fsrs, chosen, answeredAt) : undefined
   const note = answered && result && exercise.mode === 'type' ? exercise.note?.(typed) : undefined
 
   function submit(answer: string) {
     setTyped(answer)
+    const check = exercise.mode === 'choice' || exercise.check ? undefined : checkAnswer(answer, exercise.answer)
     const ok = exercise.mode === 'choice'
       ? answer === exercise.answer
-      : (exercise.check?.(answer) ?? checkAnswer(answer, exercise.answer) !== 'wrong')
+      : (exercise.check?.(answer) ?? check !== 'wrong')
     setResult(ok)
+    setTypo(check === 'typo')
     setAnsweredAt(new Date())
     void recordPractice('numbers', trail)
     if (soundEffects) {
@@ -495,7 +505,12 @@ function Question({ exercise, trail, accent, soundEffects, rate, cardId, onNext 
           </div>
           {exercise.tip && <p className="muted">💡 {exercise.tip}</p>}
           {exercise.guide && <ConversionGuide id={exercise.guide} />}
-          {rate && (
+          {autoRated && (
+            <div className="rating" role="note">
+              <p><span className="muted">Nota automática:</span> <strong>{AUTO_LABEL[autoRated.grade]}</strong> <span className="muted">· {autoRated.reason}</span></p>
+            </div>
+          )}
+          {rate && !autoRated && (
             <div className="rating" role="group" aria-label="Quão fácil foi?">
               <span className="block-label">Quão fácil foi?</span>
               <div className="rating-buttons">

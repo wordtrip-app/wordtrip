@@ -67,6 +67,7 @@ ligado). Se aprovada, vira o único modo e os botões saem. Ligada:
 - **Mini-diálogo:** começa em Fácil se as lacunas eram digitadas, Bom se eram de escolher; ajudas e
   typo descem; qualquer fala errada = Errei. Sem Super Fácil.
 - Depois de responder aparece "Nota automática: X · motivo" no lugar dos botões.
+- **Trilha dos 🔢 Números:** a mesma chave vale nos treinos dos desafios (ver docs/04).
 - O `ReviewEntry` grava `autoGraded` e `openedOptions`; `knownShortcut` marca o Super Fácil.
 - Tudo o mais segue igual: 🟢 só com acerto digitado (`capUntyped`), regra do mesmo dia, Oficina,
   chefões e provas (que já não usam botões).

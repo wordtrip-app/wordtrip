@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.74 | 11/12 | #? | Correção | Trilha dos Números usa a 🧪 avaliação automática (estava com os botões); dicionário ganhou 🔊 para ouvir a palavra (ex.: Palavras mais difíceis) |
 | 1.73 | 11/12 | #158 | Conteúdo | B2 completo: cidades 79 Times Square e 80 Empire State Building (fronteira final, 3 conversas com o chefão) |
 | 1.72 | 10/12 | #157 | Conteúdo | B2: cidades 75–78 (Estátua da Liberdade, Central Park, Broadway, Wall Street) |
 | 1.71 | 10/12 | #156 | Melhoria | 🧗 Palavras mais difíceis: temas com mais palavras primeiro (empate em ordem alfabética) |
