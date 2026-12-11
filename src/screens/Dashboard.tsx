@@ -17,7 +17,7 @@ import { BOSS_PASS_SHARE } from '../game/boss.ts'
 import { cefrOfCustoms, isCustomsId } from '../game/customs.ts'
 import type { City } from '../content/types.ts'
 import { db, isStudyDay } from '../db/db.ts'
-import { TOPIC_PT } from '../game/preview.ts'
+import { TOPIC_ICON, TOPIC_PT } from '../game/preview.ts'
 import { levelOf, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
@@ -77,7 +77,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-          <Fold title="🚦 Suas palavras" info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. Amarelo e verde têm dois tons: <strong>frágil</strong> (claro, volta logo) e <strong>firme</strong> (escuro, aguenta mais tempo). Toque na barra para ver os percentuais e quando cada tom volta.</>}>
+          <Fold title="🚦 Suas palavras" info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. Toque na barra para ampliar: amarelo e verde se dividem em dois tons, <strong>frágil</strong> (claro, volta logo) e <strong>firme</strong> (escuro, aguenta mais tempo), com os percentuais e quando cada tom volta. Toque de novo para voltar às três cores.</>}>
             <div className="stat-tiles">
               {ORDER.map((light) => (
                 <div key={light} className={`stat-tile state-${light}`}>
@@ -164,15 +164,15 @@ export default function Dashboard() {
             )}
           </Fold>
 
-          <Fold title="🏷️ Por tema" info="Suas palavras separadas por tema, com o percentual de acertos de cada um. Toque na barra para ver o percentual de cada cor.">
+          <Fold title="🏷️ Por tema" info="Suas palavras separadas por tema, com o percentual de acertos de cada um (✔️). Toque numa barra para ver o percentual de cada cor e os tons frágil e firme do amarelo e do verde.">
             <ul className="topic-stats">
               {topics.map((t) => (
                 <li key={t.topic}>
                   <p className="topic-line">
-                    <strong>{TOPIC_PT[t.topic]}</strong>
-                    <span className="muted">{t.total} {t.total === 1 ? 'palavra' : 'palavras'}{t.answers > 0 && ` · ${pct(t.correct, t.answers)}% de acertos`}</span>
+                    <strong>{TOPIC_ICON[t.topic]} {TOPIC_PT[t.topic]}</strong>
+                    <span className="muted topic-summary">{t.total} {t.total === 1 ? 'palavra' : 'palavras'}{t.answers > 0 && ` · ${pct(t.correct, t.answers)}% ✔️`}</span>
                   </p>
-                  <StackedBar counts={t.counts} total={t.total} />
+                  <StackedBar counts={t.counts} total={t.total} firm={t.firm} />
                 </li>
               ))}
             </ul>

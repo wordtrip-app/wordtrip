@@ -164,6 +164,8 @@ export interface TopicStats {
   counts: Record<Light, number>
   answers: number
   correct: number
+  /** Firm yellow and green words of the topic (the fragile/firm tones of its bar). */
+  firm: FirmCounts
 }
 
 /** Cards and answers per topic, the topics with the most cards first. */
@@ -171,7 +173,7 @@ export function topicStats(cards: StudyCard[], reviews: ReviewEntry[], senses: M
   const stats = new Map<Topic, TopicStats>()
   const get = (topic: Topic) => {
     let s = stats.get(topic)
-    if (!s) stats.set(topic, (s = { topic, total: 0, counts: { discovering: 0, learning: 0, learned: 0 }, answers: 0, correct: 0 }))
+    if (!s) stats.set(topic, (s = { topic, total: 0, counts: { discovering: 0, learning: 0, learned: 0 }, answers: 0, correct: 0, firm: { learning: 0, learned: 0 } }))
     return s
   }
   for (const card of cards) {
@@ -179,6 +181,8 @@ export function topicStats(cards: StudyCard[], reviews: ReviewEntry[], senses: M
       const s = get(topic)
       s.total++
       addLight(s.counts, card.fsrs)
+      const light = lightOf(card.fsrs)
+      if ((light === 'learning' || light === 'learned') && toneOf(light, card.fsrs.scheduled_days) === 'firm') s.firm[light]++
     }
   }
   for (const r of reviews) {

@@ -109,11 +109,14 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   cidade no mapa seguem a ordem do semáforo: 🔴 à esquerda, 🟡, 🟢 à direita. Tocar (ou passar o
   mouse) mostra embaixo "🔴 25% · 🟡 30% · 🟢 45%" (e "sem cor" se houver card nunca respondido);
   tocar de novo esconde.
-- 🚦 Suas palavras: amarelo e verde da barra têm dois tons cada, **frágil** (claro) antes de
-  **firme** (escuro), ver os tons em docs/02. Ao tocar na barra, a legenda mostra a linha
-  "🔴 x% · 🟡 y% · 🟢 z%" e, embaixo, um quadradinho com a cor de cada tom, na ordem da barra
-  (`toneLegend`): "Descobrindo · volta em minutos ou horas", "39% frágeis · volta em até 7 dias"
-  etc. (% dentro da cor). Os quadros de contagem seguem com 3 cores.
+- 🚦 Suas palavras e cada tema de 🏷️ Por tema: a barra fechada mostra só as 3 cores. Tocar
+  **amplia** (zoom): amarelo e verde se dividem em dois tons, **frágil** (claro) antes de
+  **firme** (escuro), ver os tons em docs/02, e a legenda mostra a linha "🔴 x% · 🟡 y% · 🟢 z%"
+  e, embaixo, um quadradinho com a cor de cada tom, na ordem da barra (`toneLegend`):
+  "Descobrindo · volta em minutos ou horas", "39% frágeis · volta em até 7 dias" etc. (% dentro da
+  cor). Tocar de novo volta às 3 cores. Os quadros de contagem seguem com 3 cores.
+- 🏷️ Por tema: cada tema com ícone (`TOPIC_ICON`; exceção aprovada à regra de não repetir emoji)
+  e resumo curto em letra menor, sem quebrar linha: "23 palavras · 95% ✔️".
 - 📅 Revisões dos próximos dias: a coluna de hoje mostra em tom claro as revisões que não cabem na
   meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
   no gráfico mostra "35 no plano de hoje · 13 ficam para amanhã (amanhã: 18 previstas + 13)".

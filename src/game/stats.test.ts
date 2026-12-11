@@ -106,6 +106,13 @@ describe('stats', () => {
     const topics = topicStats([card('a'), card('b')], [review('a', true), review('a', false)], senses)
     expect(topics.find((t) => t.topic === 'food')).toMatchObject({ total: 1, answers: 2, correct: 1 })
   })
+
+  it('counts the firm yellow and green words of each topic', () => {
+    const senses = new Map([['a', { topics: ['food'] }], ['b', { topics: ['food'] }]] as [string, Sense][])
+    const firmGreen = card('a', { state: State.Review, scheduled_days: 70, missed: false })
+    const fragileYellow = card('b', { state: State.Review, scheduled_days: 3, missed: false })
+    expect(topicStats([firmGreen, fragileYellow], [], senses)[0].firm).toEqual({ learning: 0, learned: 1 })
+  })
 })
 
 describe('lastWeek', () => {

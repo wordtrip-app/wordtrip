@@ -27,6 +27,31 @@ export const TOPIC_PT: Record<Topic, string> = {
   clothes: 'roupas',
 }
 
+/** An icon per topic, for the Dashboard's "Por tema" list. */
+export const TOPIC_ICON: Record<Topic, string> = {
+  actions: '🏃',
+  communication: '💬',
+  descriptions: '🎨',
+  family: '👨‍👩‍👧',
+  feelings: '😊',
+  food: '🍽️',
+  greetings: '👋',
+  health: '🩺',
+  home: '🏠',
+  money: '💰',
+  nature: '🌳',
+  people: '🧑',
+  places: '📍',
+  time: '⏰',
+  transport: '🚌',
+  work: '💼',
+  sports: '⚽',
+  hobbies: '🎲',
+  music: '🎵',
+  animals: '🐶',
+  clothes: '👕',
+}
+
 export interface CityPreview {
   /** The phase's most common topics, most common first. */
   topics: string[]
