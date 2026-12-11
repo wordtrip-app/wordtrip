@@ -31,8 +31,8 @@ seguintes com outro sentido, como um card próprio (palavras-coringa como *get*,
 O aluno é um viajante que dirige um motorhome da sua cidade até Nova York.
 
 - **Rota de 80 cidades em 4 trechos**, um por nível CEFR. A ordem é lúdica (turística), não
-  geográfica. Cada cidade é uma **fase** com 50 palavras; a última cidade de cada trecho é a
-  **fronteira**, com um chefão maior.
+  geográfica. Cada cidade é uma **fase** com 50 palavras e um chefão. Depois da última cidade
+  de cada trecho fica a **🛂 Aduana**, a prova do trecho todo, que não conta como cidade.
 
 | Trecho | Nível | Região | Cidades | Palavras acumuladas |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ O aluno é um viajante que dirige um motorhome da sua cidade até Nova York.
 - Cada cidade tem um **chefão**: um personagem local fictício, com nome, ícone e uma descrição, e
   uma **curiosidade** sobre o lugar em português e inglês (`src/content/en/stories.ts`).
 - Vencer o chefão dá o **cartão-postal** da cidade, a **recompensa pessoal** que o aluno definiu
-  (opcional, do mundo real) e abre a próxima cidade. Cruzar uma fronteira dá um **upgrade
+  (opcional, do mundo real) e abre a próxima cidade. Passar na Aduana dá um **upgrade
   visual** ao motorhome (barraca no teto, suporte de bicicletas, placas solares, pintura nova).
 - **Km** medem o estudo; cada km vira 1 **⛽ combustível**, gasto na lojinha do posto.
 - O painel do motorhome **cresce com a viagem**: recursos aparecem trancados (🔒, como numa

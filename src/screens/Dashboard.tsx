@@ -13,7 +13,8 @@ import { allSenses, packs } from '../content/index.ts'
 import { cityTestsByLeg, medalFor, testStats, type TestStats } from '../game/testStats.ts'
 import { grammarMisses } from '../game/errorCompare.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
-import { BOSS_PASS_SHARE, isBorder } from '../game/boss.ts'
+import { BOSS_PASS_SHARE } from '../game/boss.ts'
+import { cefrOfCustoms, isCustomsId } from '../game/customs.ts'
 import type { City } from '../content/types.ts'
 import { db, isStudyDay } from '../db/db.ts'
 import { TOPIC_PT } from '../game/preview.ts'
@@ -194,15 +195,14 @@ export default function Dashboard() {
   )
 }
 
-/** Name of a test from its id: city and border bosses, pack mini-bosses, the CNH and placement tests. */
+/** Name of a test from its id: city bosses, customs, pack mini-bosses, the CNH and placement tests. */
 function testName(id: string, route: City[]): string {
   if (id === 'school:cnh') return '🪪 Prova da CNH'
   if (id.startsWith('placement:')) return `📝 Nivelamento ${id.slice('placement:'.length)}`
   if (id.startsWith('pack:')) return `🏪 Mini-chefão · ${packs.find((p) => p.id === id.slice('pack:'.length))?.name ?? 'pacote'}`
+  if (isCustomsId(id)) return `🛂 Aduana · fim do trecho ${cefrOfCustoms(id)}`
   const city = route.find((c) => c.phaseId === id)
-  if (!city) return id
-  const leg = route.filter((c) => c.cefr === city.cefr)
-  return isBorder(city, leg) ? `🛂 Chefão da fronteira · ${city.name}` : `⚔️ Chefão de ${city.name}`
+  return city ? `⚔️ Chefão de ${city.name}` : id
 }
 
 /**
@@ -248,8 +248,8 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
   return (
     <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · ✔ aprovado · ✘ não passou · 🚪 saiu no meio.">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
-      <CityTests tests={tests.filter((t) => t.id.startsWith('en:'))} route={route} />
-      <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !t.id.startsWith('en:'))} route={route} />
+      <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
+      <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !isRouteTest(t.id))} route={route} />
       {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções'] as const).map((trail) => {
         const list = trails.filter((t) => t.trail === trail)
         return list.length > 0 && (
@@ -268,12 +268,15 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
   )
 }
 
+/** City bosses and customs: the tests of the map, listed by level. */
+const isRouteTest = (id: string) => id.startsWith('en:') || isCustomsId(id)
+
 /** The rows of a list of tests, newest first. */
 function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
   return (
     <ul className="test-stats">
       {tests.map((t) => (
-        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : medalFor(t.best)} name={testName(t.id, route)}
+        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={testName(t.id, route)}
           detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}% · média ${t.average}%`}>
           <TryRow label={t.passed ? `Até passar (${t.tries.length})` : 'Tentativas'} tries={t.tries} />
           {t.retakes.length > 0 && <TryRow label={`Refeitas depois de aprovado (${t.retakes.length})`} tries={t.retakes} />}
@@ -305,7 +308,7 @@ function CityTests({ tests, route }: { tests: TestStats[]; route: City[] }) {
     <details className="month-group">
       <summary>⚔️ Chefões das cidades <span className="muted">({tests.length})</span></summary>
       {next && (
-        <p className="next-boss">⏳ <strong>Próximo: {route.find((c) => c.phaseId === next.id)?.name}</strong><br />
+        <p className="next-boss">⏳ <strong>Próximo: {isCustomsId(next.id) ? `🛂 Aduana do ${cefrOfCustoms(next.id)}` : route.find((c) => c.phaseId === next.id)?.name}</strong><br />
           <span className="muted">{next.tries.length} {next.tries.length === 1 ? 'tentativa' : 'tentativas'} · melhor {next.best}% (passa com {Math.round(BOSS_PASS_SHARE * 100)}%)</span></p>
       )}
       {legs.map((leg) => (

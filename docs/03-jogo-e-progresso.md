@@ -23,7 +23,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (`kmMigration.ts`): os km de todos os dias são recalculados do histórico ao abrir o app.
 - **Nível do viajante** (📈): nível 2 com 100 km, depois +200, +300… (`levelOf`).
 - **⛽ Combustível** = km totais + bônus − gastos. Bônus que não são km do estudo:
-  chefão de cidade **+50**, fronteira **+200** (só na 1ª vitória), gabarito na 1ª tentativa **+25**,
+  chefão de cidade **+50**, Aduana **+200** (só na 1ª vitória), gabarito na 1ª tentativa **+25**,
   vitória sobre o rival da Oficina **+75**, dia de hotel vencido sem uso **+100**, e os km do
   nivelamento (abaixo). Gastar ⛽ nunca reduz km ou nível.
 - **Km estimado por cidade** (só referência no mapa e para recomendações): A1 500, A2 750,
@@ -34,7 +34,9 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - Status de cada cidade: `done` (chefão vencido), `current` (a primeira não vencida), `open`
   (aberta desde o início para intermediário/avançado: todo o A1), `ahead`.
 - Palavras novas só vêm de cidades desbloqueadas: todas até a atual (mais o A1 inteiro para
-  intermediário/avançado). A próxima abre quando o chefão da anterior é vencido.
+  intermediário/avançado). A próxima abre quando o chefão da anterior é vencido; a 1ª cidade de
+  um trecho novo abre só quando a Aduana do trecho anterior é vencida (até lá, nenhuma cidade é
+  `current`: o motorhome espera na fila da aduana).
 - O **chefão abre** com três metas (`bossGoals`/`meetsBossGoals` em `src/game/progress.ts`):
   **todas** as palavras da cidade já respondidas pelo menos uma vez (com cor), **80%** em 🟡/🟢
   (40 de 50) **e** pelo menos **30%** em 🟢 (15), arredondando para cima. As mesmas metas valem
@@ -48,8 +50,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   **uma linha de texto** com as duas metas calculadas para a cidade (`BossGoals`): `⚔️ Para abrir o
   chefão: pelo menos 15 palavras 🟢 e 40 em 🟡 ou 🟢.` A tela do chefão acrescenta a contagem atual
   (no mapa o semáforo já mostra). A linha some quando o chefão abre.
-- **Prova do chefão (A1 e A2):** 20 perguntas escritas (fronteira: **50**, com palavras do trecho
-  inteiro), só com palavras já estudadas, cada uma com uma frase sorteada, sem tradução e sem dica.
+- **Prova do chefão (A1 e A2):** 20 perguntas escritas (a última cidade do trecho também), só com palavras já estudadas, cada uma com uma frase sorteada, sem tradução e sem dica.
 - **Chefão do B1 em diante:** uma **conversa** com o personagem, sorteada entre 2 ou mais
   (`bossTalks`), com 8+ falas do viajante (no B2, 10+ e com opinião e argumento). Falas de escolher e lacunas para digitar; lacuna cuja
   palavra ainda não tem card vira de escolher (`choiceForUnstudied`).
@@ -69,10 +70,26 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   palavra trocada, fala escolhida errada. O fim da prova mostra **🔍 Onde você mais errou** (% por
   tipo), com botão para o assunto da Gramática (`/gramatica?tema=`) ou para a Oficina.
 - **Vitória:** cartão-postal, recompensa pessoal liberada, próxima cidade, ⛽, peças novas do painel
-  (cartão 🆕). Fronteira: upgrade do motorhome.
+  (cartão 🆕). Na última cidade do trecho, a vitória abre a 🛂 Aduana.
 - **Refazer a prova** depois de vencer (Revisitar a cidade): sem prêmio e sem espera; as refeitas
   ficam separadas no Dashboard. A **melhor nota** aparece no mapa ao lado do 🏆 e no Revisitar.
 - Nenhuma prova repete pergunta na mesma rodada (`distinct.ts` para geradores aleatórios).
+
+## 🛂 Aduana: a prova do trecho (`customs.ts`, tela `Customs`)
+
+- Depois da última cidade de cada trecho (A1, A2, B1 e B2) há uma **caixa própria no mapa**, a
+  Aduana, com 🔒 no lugar do ícone até o chefão dessa cidade ser vencido; aberta, mostra 🛂.
+- Id da tentativa: `customs:A1`, `customs:A2`, `customs:B1`, `customs:B2` (`customsId`).
+- **50 perguntas escritas** (`CUSTOMS_QUESTIONS`), sorteadas entre as palavras já estudadas de
+  todas as cidades do trecho, sem tradução e sem dica, nos quatro níveis (no B1 e no B2 o chefão
+  da última cidade continua sendo a conversa; a Aduana é escrita). Personagem: o fiscal do trecho
+  (`CUSTOMS_OFFICERS` em `stories.ts`), sempre com 🛂.
+- Mesmas regras do chefão: 70%, revanche na hora e espera de 24 h depois de 2 derrotas seguidas,
+  começou valeu, erros voltam para revisão, refazer depois de vencer sem prêmio.
+- **Passando:** +200 ⛽, o upgrade do motorhome do trecho e a 1ª cidade do próximo trecho abre.
+- Não é cidade: fica fora de "N de M cidades" no mapa e de "🏆 12 de 12" no Dashboard (aparece no
+  retrátil do nível com 🛂 quando vencida). O nivelamento que pula um trecho grava também a
+  Aduana dele como vencida.
 
 ## Outras provas (mesmo padrão: 70%, placar só no fim, começou valeu)
 
@@ -125,7 +142,7 @@ ela); senão, o chefão da cidade indicada.
 | 🔧 Oficina | chefão da cidade 1 | chefão de São Paulo (cidade 2) |
 | 🏨 Hotel | CNH | chefão dos Lençóis (cidade 6) |
 | 📤 Exportar para Excel e SQL | chefão da cidade 1 | chefão de Noronha (cidade 7) |
-| 📻 Rádio (em construção) | chefão dos Lençóis | chefão de Foz (fronteira A1) |
+| 📻 Rádio (em construção) | chefão dos Lençóis | chefão de Foz (última cidade do A1) |
 | 🔁 Revisões | CNH | chefão de Manaus (cidade 8) |
 
 Telas de peças fechadas mostram um cartão "abre ao …" (`FeatureGate`). A Garagem lista as peças na

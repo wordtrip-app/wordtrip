@@ -1,6 +1,7 @@
+import { customsId } from './customs.ts'
 import { describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
-import { citiesA1 as cities, citiesA2 } from '../content/en/journey.ts'
+import { citiesA1 as cities } from '../content/en/journey.ts'
 import { currentPlacementLeg, PLACEMENT_ID, placementBonus, placementId, placementPerfectFuel, placementNextTry, placementState, skippedCards } from './placement.ts'
 
 const now = new Date('2026-11-28T12:00:00Z')
@@ -45,12 +46,12 @@ describe('placement test', () => {
 })
 
 describe('placement steps', () => {
-  const legs = { A1: cities, A2: citiesA2 }
   const beat = (phaseId: string) => ({ phaseId, at: now, correct: 40, total: 50, passed: true })
-  it('starts with A1 and moves to A2 once the A1 border is behind', () => {
-    expect(currentPlacementLeg(legs, [])).toBe('A1')
-    expect(currentPlacementLeg(legs, [beat(cities[cities.length - 1].phaseId)])).toBe('A2')
-    expect(currentPlacementLeg(legs, [beat(cities[cities.length - 1].phaseId), beat(citiesA2[citiesA2.length - 1].phaseId)])).toBeNull()
+  it('starts with A1 and moves to A2 once the A1 customs is behind', () => {
+    expect(currentPlacementLeg([])).toBe('A1')
+    expect(currentPlacementLeg([beat(cities[cities.length - 1].phaseId)])).toBe('A1')
+    expect(currentPlacementLeg([beat(customsId('A1'))])).toBe('A2')
+    expect(currentPlacementLeg([beat(customsId('A1')), beat(customsId('A2'))])).toBeNull()
   })
   it('keeps the tries of each step apart', () => {
     const a1 = { phaseId: placementId('A1'), at: now, correct: 20, total: 50, passed: false }

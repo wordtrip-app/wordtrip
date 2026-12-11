@@ -1,6 +1,7 @@
 import type { City, Phase } from '../content/types.ts'
 import type { BossAttempt, EnglishLevel, StudyCard, StudyDay } from '../db/db.ts'
 import { addLight, countsForBoss } from '../study/scheduler.ts'
+import { customsId, isLegEnd } from './customs.ts'
 
 // The road trip: how far the learner has driven (Km), the fuel they have (⛽) and where each
 // city of the route stands. Kept free of the database so it is easy to test.
@@ -125,6 +126,8 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
       status = 'current'
       currentFound = true
     } else if (openFromStart.has(city.phaseId)) status = 'open'
+    // The leg's last city beaten but its customs not passed: the motorhome waits at the customs.
+    if (status === 'done' && !currentFound && isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) currentFound = true
     const goals = bossGoals(total)
     const goalsMet = meetsBossGoals(total, { seen, ready, green: counts.learned })
     return { city, total, ...counts, seen, share, goals, goalsMet, bossReady: goalsMet || openedBefore.has(city.phaseId), status }
@@ -133,7 +136,7 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
 
 /**
  * Phases whose new words can be studied: every city up to the current one. The next city opens
- * when its previous city's boss is beaten.
+ * when its previous city's boss is beaten (and, at the end of a leg, its customs is passed).
  */
 export function unlockedPhaseIds(cities: City[], bosses: BossAttempt[], level?: EnglishLevel): Set<string> {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
@@ -141,6 +144,7 @@ export function unlockedPhaseIds(cities: City[], bosses: BossAttempt[], level?: 
   for (const city of cities) {
     open.add(city.phaseId)
     if (!beaten.has(city.phaseId)) break
+    if (isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) break
   }
   return open
 }

@@ -82,8 +82,8 @@ export function achievementCard(kind: Achievement, legName?: string): ShareCard 
   }
   return {
     emoji: '🛣️', eyebrow: 'Conquista', title: `Trecho concluído: ${legName ?? ''}`,
-    lines: ['Venci o chefão da fronteira.', 'Mais um pedaço da viagem até Nova York!'],
-    text: `🛣️ Terminei o trecho ${legName ?? ''} no WordTrip e cruzei a fronteira! ${APP_URL}`,
+    lines: ['Passei na aduana do trecho.', 'Mais um pedaço da viagem até Nova York!'],
+    text: `🛣️ Terminei o trecho ${legName ?? ''} no WordTrip e passei na aduana! ${APP_URL}`,
     file: `wordtrip-trecho-${slug(legName ?? 'trecho')}`,
   }
 }

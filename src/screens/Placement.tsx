@@ -10,6 +10,7 @@ import { useExamGuard } from '../game/examGuard.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import { makeBossQuestions, passMark, hasPassed, type BossQuestion } from '../game/boss.ts'
 import { fmt } from '../game/shop.ts'
+import { customsId } from '../game/customs.ts'
 import { currentPlacementLeg, PLACEMENT_BONUS, placementPerfectFuelFor, placementId, PLACEMENT_QUESTIONS, PLACEMENT_TRIES, PLACEMENT_WAITS_HOURS, placementNextTry, placementState, skippedCards, waitLabel, type PlacementLeg } from '../game/placement.ts'
 import { timeUntil } from '../study/when.ts'
 import { BossQuestionCard, type Answer } from './Boss.tsx'
@@ -23,7 +24,7 @@ export default function Placement() {
   const data = useLiveQuery(async () => ({ attempts: await db.bossAttempts.toArray(), now: new Date() }))
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
 
-  const leg = currentPlacementLeg(LEG_CITIES, data.attempts)
+  const leg = currentPlacementLeg(data.attempts)
   if (!leg) {
     return (
       <section className="screen">
@@ -81,8 +82,9 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
       await db.transaction('rw', db.bossAttempts, db.cards, async () => {
         if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed)
         if (passed) {
-          // Every city of the leg counts as done, and its unseen words become known cards.
-          await db.bossAttempts.bulkAdd(cities.map((c) => ({ phaseId: c.phaseId, at: now, correct, total: all.length, passed: true, skipped: true })))
+          // Every city of the leg and its customs count as done, and its unseen words become known cards.
+          const ids = [...cities.map((c) => c.phaseId), customsId(leg)]
+          await db.bossAttempts.bulkAdd(ids.map((phaseId) => ({ phaseId, at: now, correct, total: all.length, passed: true, skipped: true })))
           await db.cards.bulkPut(skippedCards(cities, phases, await db.cards.toArray(), now))
         }
       })

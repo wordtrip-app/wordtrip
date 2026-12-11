@@ -1,12 +1,12 @@
 import type { City, Dialogue, DialogueTurn, Phase, Sense } from '../content/types.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
+import { customsId } from './customs.ts'
 
 // Boss battles. Each city has a boss: written questions with no translation and no hint.
-// The last city of a leg (the border) has the final boss, which covers the whole leg.
+// The leg's last city has a boss like any other; the test of the whole leg is the customs (customs.ts).
 // Kept free of the database so it is easy to test.
 
 export const CITY_BOSS_QUESTIONS = 20
-export const BORDER_BOSS_QUESTIONS = 50
 /** Share of right answers needed to win. */
 export const BOSS_PASS_SHARE = 0.7
 /** Tries in a row before the boss asks for a break. */
@@ -14,7 +14,7 @@ export const BOSS_TRIES_IN_A_ROW = 2
 /** After using up the tries in a row, the boss can be faced again after this many hours. */
 export const BOSS_RETRY_HOURS = 24
 
-/** Visual motorhome upgrades, one per border crossed (A1, A2, B1, B2). */
+/** Visual motorhome upgrades, one per customs passed (A1, A2, B1, B2). */
 export const MOTORHOME_UPGRADES = [
   { icon: '⛺', name: 'Barraca no teto', text: 'Agora dá para acampar em qualquer canto da América do Sul.' },
   { icon: '🚲', name: 'Suporte de bicicletas', text: 'Para passear pela América Central, o México e os EUA.' },
@@ -33,20 +33,16 @@ export interface BossQuestion {
   pt?: string
 }
 
-export const isBorder = (city: City, leg: City[]) => leg[leg.length - 1]?.phaseId === city.phaseId
-
-export const questionCount = (city: City, leg: City[]) => (isBorder(city, leg) ? BORDER_BOSS_QUESTIONS : CITY_BOSS_QUESTIONS)
 
 // Rounded to a whole share first: 20 × 0.7 is 14.000000000000002 in floating point, not 14.
 export const passMark = (total: number) => Math.ceil(Math.round(total * BOSS_PASS_SHARE * 1000) / 1000)
 
 export const hasPassed = (correct: number, total: number) => total > 0 && correct >= passMark(total)
 
-/** Words the boss asks about: the city's words already studied (the border asks the whole leg). */
-export function bossPool(city: City, leg: City[], phases: Phase[], cards: StudyCard[]): Sense[] {
+/** Words the boss asks about: the city's words already studied. */
+export function bossPool(city: City, phases: Phase[], cards: Pick<StudyCard, 'senseId'>[]): Sense[] {
   const studied = new Set(cards.map((c) => c.senseId))
-  const phaseIds = isBorder(city, leg) ? new Set(leg.map((c) => c.phaseId)) : new Set([city.phaseId])
-  return phases.filter((p) => phaseIds.has(p.id)).flatMap((p) => p.senses).filter((s) => studied.has(s.id))
+  return phases.filter((p) => p.id === city.phaseId).flatMap((p) => p.senses).filter((s) => studied.has(s.id))
 }
 
 function shuffle<T>(items: T[], rng: () => number): T[] {
@@ -82,10 +78,10 @@ export function nextTryAt(phaseId: string, attempts: BossAttempt[], now: Date): 
   return retry > now ? retry : now
 }
 
-/** Borders crossed so far, which is how many motorhome upgrades the traveler has. */
+/** Customs passed so far, which is how many motorhome upgrades the traveler has. */
 export function upgradesEarned(legs: City[][], attempts: BossAttempt[]) {
   const beaten = new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId))
-  const crossed = legs.filter((leg) => leg.length > 0 && beaten.has(leg[leg.length - 1].phaseId)).length
+  const crossed = legs.filter((leg) => leg.length > 0 && beaten.has(customsId(leg[0].cefr))).length
   return MOTORHOME_UPGRADES.slice(0, crossed)
 }
 

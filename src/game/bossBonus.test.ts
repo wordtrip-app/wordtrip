@@ -6,9 +6,9 @@ const t = (phaseId: string, day: number, correct: number, passed: boolean): Boss
   ({ phaseId, at: new Date(2026, 11, day), correct, total: 20, passed })
 
 describe('boss bonus', () => {
-  it('pays ⛽ once per boss beaten, more at the border', () => {
-    const attempts = [t('en:a1:01', 1, 15, true), t('en:a1:01', 2, 20, true), t('en:a1:12', 3, 18, true), t('en:a1:02', 3, 5, false)]
-    expect(bossFuel(attempts)).toBe(BOSS_FUEL.city + BOSS_FUEL.border)
+  it('pays ⛽ once per boss beaten, more at the customs', () => {
+    const attempts = [t('en:a1:01', 1, 15, true), t('en:a1:01', 2, 20, true), t('en:a1:12', 3, 18, true), t('customs:A1', 4, 40, true), t('en:a1:02', 3, 5, false)]
+    expect(bossFuel(attempts)).toBe(2 * BOSS_FUEL.city + BOSS_FUEL.customs)
   })
   it('gives extra fuel only for a perfect first try', () => {
     expect(perfectFuel([t('en:a1:01', 1, 20, true)])).toBe(PERFECT_FIRST_TRY_FUEL)

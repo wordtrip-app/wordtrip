@@ -7,6 +7,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import { db, getSettings } from './db/db.ts'
 import ScrollToTop from './components/ScrollToTop.tsx'
 import Boss from './screens/Boss.tsx'
+import Customs from './screens/Customs.tsx'
 import JourneyMap from './screens/Map.tsx'
 import Manual from './screens/Manual.tsx'
 import Tips from './screens/Tips.tsx'
@@ -95,6 +96,7 @@ export default function App() {
           <Route path="/estudar" element={<Study />} />
           <Route path="/mapa" element={<JourneyMap />} />
           <Route path="/chefao/:phaseId" element={<Boss />} />
+          <Route path="/aduana/:cefr" element={<Customs />} />
           <Route path="/revisitar/:phaseId" element={<Revisit />} />
           <Route path="/diario" element={<Journal />} />
           <Route path="/diario/completar/:id" element={<ExplorerForm />} />

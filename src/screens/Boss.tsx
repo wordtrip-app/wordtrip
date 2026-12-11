@@ -1,6 +1,6 @@
 import ShareButton from '../components/ShareButton.tsx'
 import { useActiveTime } from '../study/activeTime.ts'
-import { achievementCard, postcardCard } from '../share/cards.ts'
+import { postcardCard } from '../share/cards.ts'
 import { STORIES, type CityStory } from '../content/en/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -11,16 +11,16 @@ import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import SaveNudge from '../components/SaveNudge.tsx'
 import Postcard from '../components/Postcard.tsx'
 import NewParts from '../components/NewParts.tsx'
-import { legOf, phases } from '../content/index.ts'
+import { phases } from '../content/index.ts'
+import { isLegEnd } from '../game/customs.ts'
 import { routeCities } from '../game/route.ts'
-import { LEGS } from '../content/legs.ts'
-import { db, getSettings, type StudyCard } from '../db/db.ts'
+import { db, getSettings } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { errorKind, mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
-import { BOSS_PASS_SHARE, bossPool, hasPassed, isBorder, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, questionCount, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
+import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQuestions, nextTryAt, passMark, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
@@ -35,8 +35,9 @@ import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 
-// City boss: written questions with no translation and no hint. Win with 70% to unlock the next
-// city and earn its postcard; the border boss (last city of the leg) also upgrades the motorhome.
+// City boss: written questions (B1 on, a conversation) with no translation and no hint. Win with
+// 70% to unlock the next city and earn its postcard. At the leg's last city, winning opens the
+// customs (Customs.tsx), the test of the whole leg.
 
 export interface Answer { question: BossQuestion; typed: string; check: AnswerCheck }
 
@@ -52,7 +53,7 @@ export function TestPatterns({ mistakes }: { mistakes: ExamMistake[] }) {
 }
 
 /** What the result screen lists: the words (or lines) that escaped. */
-interface Missed { key: string; text: string; note?: string }
+export interface Missed { key: string; text: string; note?: string }
 
 export default function Boss() {
   // Practice time counts for the day's streak (10 minutes make the day).
@@ -89,17 +90,15 @@ export default function Boss() {
   if (!city) return <section className="screen"><p>Cidade não encontrada.</p><Link to="/mapa">Voltar ao mapa</Link></section>
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
 
-  const leg = legOf(city, cities)
-  const legIndex = LEGS.findIndex((l) => l.cefr === city.cefr)
-  const border = isBorder(city, leg)
-  const title = border ? `Chefão da fronteira · ${city.name}` : `Chefão de ${city.name}`
+  const legEnd = isLegEnd(city, cities)
+  const title = `Chefão de ${city.name}`
 
   if (result) {
     const retryAt = nextTryAt(city.phaseId, data.attempts, data.now)
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
     const tryAgain = () => { setQuestions(null); setAnswers([]); setTalk(null); setChosenTalk(null); setResult(null); setAttemptId(null); setRetake(false) }
     const firstTry = data.attempts.filter((a) => a.phaseId === city.phaseId).length === 1
-    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} border={border} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} />
+    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} />
   }
 
   /** Saves the attempt; the words the boss caught count as wrong answers (🔴, review right away). */
@@ -176,8 +175,8 @@ export default function Boss() {
   const { now } = data
   const tryAt = nextTryAt(city.phaseId, data.attempts, now)
   // Developer mode asks every word of the city (or leg), studied or not.
-  const pool = bossPool(city, leg, phases, dev ? allRouteCards(city, leg) : data.cards)
-  const count = bossTalk ? yourTurns(bossTalk).length : Math.min(questionCount(city, leg), pool.length)
+  const pool = bossPool(city, phases, dev ? allCityCards(city) : data.cards)
+  const count = bossTalk ? yourTurns(bossTalk).length : Math.min(CITY_BOSS_QUESTIONS, pool.length)
   const start = async () => {
     setRetake(tryAt === null)
     setAttemptId(await startAttempt(city.phaseId, count))
@@ -196,8 +195,6 @@ export default function Boss() {
       <div className="card boss-intro">
         <p>{bossTalk
           ? `Uma conversa com ${bossTalk.partner.name}, numa das ${phase?.bossTalks?.length ?? 1} situações da cidade (cada tentativa sorteia uma). Você responde cerca de ${count} falas.`
-          : border
-          ? `O último desafio do trecho ${LEGS[legIndex]?.name ?? ''} antes de cruzar a fronteira: ${count} perguntas com palavras de todas as cidades do trecho.`
           : `${count} perguntas escritas com as palavras de ${city.name}.`}</p>
         <ul>
           {bossTalk ? (
@@ -205,7 +202,7 @@ export default function Boss() {
           ) : <li>Sem tradução e sem dica: só a definição em inglês e a frase.</li>}
           <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
           <li>Se perder, {bossTalk ? 'as palavras das falas' : 'as palavras'} que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, o chefão espera 24 horas pela revanche.</li>
-          {border && <li>Vencendo, o motorhome ganha um upgrade: {MOTORHOME_UPGRADES[legIndex]?.icon} {MOTORHOME_UPGRADES[legIndex]?.name}.</li>}
+          {legEnd && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
         </ul>
         {leftLastTry(city.phaseId, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
         {data.reward && !data.reward.claimedAt && <p>🎁 Sua recompensa ao vencer: <strong>{data.reward.text}</strong></p>}
@@ -233,14 +230,13 @@ export default function Boss() {
   )
 }
 
-/** Stand-in cards so the boss pool includes every word of the city (or the whole leg). */
-function allRouteCards(city: City, leg: City[]) {
-  const ids = isBorder(city, leg) ? leg.map((c) => c.phaseId) : [city.phaseId]
-  return phases.filter((p) => ids.includes(p.id)).flatMap((p) => p.senses).map((s) => ({ senseId: s.id }) as StudyCard)
+/** Stand-in cards so the boss pool includes every word of the city. */
+function allCityCards(city: City) {
+  return phases.filter((p) => p.id === city.phaseId).flatMap((p) => p.senses).map((s) => ({ senseId: s.id }))
 }
 
-export function BossQuestionCard({ title, question, number, total, dev, onAnswer }: {
-  title: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
+export function BossQuestionCard({ title, icon = '⚔️', question, number, total, dev, onAnswer }: {
+  title: string; icon?: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
 }) {
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<AnswerCheck | null>(null)
@@ -256,7 +252,7 @@ export function BossQuestionCard({ title, question, number, total, dev, onAnswer
 
   return (
     <section className="screen">
-      <p className="eyebrow">⚔️ {title}</p>
+      <p className="eyebrow">{icon} {title}</p>
       {/* The score stays hidden until the end, so the traveler keeps going without doing the math. */}
       <p className="muted">Pergunta {number} de {total}</p>
       <div className="card study">
@@ -303,13 +299,12 @@ export function BossQuestionCard({ title, question, number, total, dev, onAnswer
   )
 }
 
-function BossResult({ cities, cityIndex, border, total, missed, passed, correct, reward, retryNow, onRetry, retake, perfectFirst, mistakes }: {
+function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, perfectFirst, mistakes }: {
   retryNow: boolean; onRetry: () => void; retake: boolean; perfectFirst: boolean; mistakes: ExamMistake[]
-  cities: City[]; cityIndex: number; border: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
+  cities: City[]; cityIndex: number; legEnd: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
 }) {
   const city = cities[cityIndex]
   const next = cities[cityIndex + 1]
-  const upgrade = MOTORHOME_UPGRADES[LEGS.findIndex((l) => l.cefr === city.cefr)]
   const nextPhase = next && phases.find((p) => p.id === next.phaseId)
   if (retake) {
     return (
@@ -350,13 +345,16 @@ function BossResult({ cities, cityIndex, border, total, missed, passed, correct,
             <Postcard icon={city.icon} name={city.name} landmark={city.landmark} />
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
-            {border && upgrade && <p>{upgrade.icon} Upgrade no motorhome: <strong>{upgrade.name}</strong>. {upgrade.text}</p>}
             <NewParts milestone={city.phaseId} />
             <div className="row share-row">
               <ShareButton card={postcardCard(city, STORIES[city.phaseId]?.boss.name, next?.name)} label="📤 Compartilhar o postal" />
-              {border && <ShareButton card={achievementCard('leg', LEGS.find((l) => l.cefr === city.cefr)?.name)} label="🛣️ Compartilhar o trecho" />}
             </div>
-            {next && nextPhase ? (
+            {legEnd ? (
+              <>
+                <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>
+                <Link className="button" to={`/aduana/${city.cefr}`}>🛂 Ir para a Aduana</Link>
+              </>
+            ) : next && nextPhase ? (
               <p>🚐 Próxima parada: <strong>{next.icon} {next.name}</strong>. {nextPhase.arrival}</p>
             ) : next ? (
               <p>🚧 Próxima parada: <strong>{next.icon} {next.name}</strong>. As palavras dessa cidade chegam numa próxima versão do app.</p>
@@ -379,7 +377,7 @@ function BossResult({ cities, cityIndex, border, total, missed, passed, correct,
   )
 }
 
-function BossCharacter({ story }: { story: CityStory }) {
+export function BossCharacter({ story }: { story: Pick<CityStory, 'boss'> }) {
   return (
     <div className="card boss-character">
       <span className="boss-character-icon" aria-hidden="true">{story.boss.icon}</span>

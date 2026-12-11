@@ -22,7 +22,7 @@ import {
   BOSS_PASS, BOSS_READY_SHARE, numberCardId, BOSS_ROUND, bossReady, bossRound, CORE_STAGES, DECK_SIZE, deckLights, FINAL_BOSS, finalOpen, finalQuestions,
   ADVANCED_CHALLENGE, NUMBER_CHALLENGES, NUMBER_STAGES, NUMBERS_BADGE, stageTitle, numberBeaten, numberLessonId, numberStageOpen, gateOpen, opensAfter, stageById, trainingRound, type NumberStage, type TrailTrip,
 } from '../numbers/trail.ts'
-import { cities } from '../content/index.ts'
+import { customsId } from '../game/customs.ts'
 import { totalKm } from '../game/progress.ts'
 import { LIGHTS } from '../study/lights.ts'
 import { checkAnswer } from '../study/answer.ts'
@@ -66,8 +66,6 @@ export default function Numbers() {
   return <Trail />
 }
 
-/** The last city of a leg, whose boss takes the trip to the next one. */
-const legEnd = (cefr: 'A1' | 'A2') => cities.filter((c) => c.cefr === cefr).at(-1)?.phaseId
 
 /** The trail page: ten stages, the final boss and the way to the free practice. */
 function Trail() {
@@ -76,8 +74,8 @@ function Trail() {
     const [lessons, cards, bosses, days] = await Promise.all([db.schoolLessons.toArray(), db.numberCards.toArray(), db.bossAttempts.toArray(), db.days.toArray()])
     const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const reachedCefr = new Set<'A2' | 'B1'>()
-    if (beaten.has(legEnd('A1') ?? '')) reachedCefr.add('A2')
-    if (beaten.has(legEnd('A2') ?? '')) reachedCefr.add('B1')
+    if (beaten.has(customsId('A1'))) reachedCefr.add('A2')
+    if (beaten.has(customsId('A2'))) reachedCefr.add('B1')
     const trip: TrailTrip = { reachedCefr, km: totalKm(days) }
     return { lessons, cards, trip }
   })
