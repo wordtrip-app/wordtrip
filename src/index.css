@@ -878,3 +878,11 @@ details.shelf > summary h2 { display: inline; }
 .level-head { flex: 1; min-width: 0; text-align: left; }
 .level-detail { display: block; font-size: 0.85rem; color: var(--muted); }
 .level-head > span { font-weight: normal; }
+
+/* Dictionary: a word outside the route and the packs can go to the Diário. */
+.journal-save { margin: 10px 0; }
+.journal-save button { width: 100%; }
+.journal-save p { margin: 6px 0 0; font-size: 0.85rem; }
+.journal-status { margin: 8px 0; }
+.journal-saved { margin: 0; }
+.journal-saved .ok-text { color: var(--green); font-weight: 600; }

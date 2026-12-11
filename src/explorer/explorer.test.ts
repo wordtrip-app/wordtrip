@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { buildQueue } from '../study/session.ts'
-import { explorerSenseId, makeGap } from './explorer.ts'
+import { captureWord, explorerSenseId, journalEntryOf, makeGap, sentenceWith } from './explorer.ts'
 
 describe('makeGap', () => {
   it('blanks the word or one of its forms', () => {
@@ -52,5 +52,27 @@ describe('explorer words in sessions', () => {
     expect(queue[1].sense.id).toBe(routeSense.id)
     expect(queue.filter((q) => q.sense.id === routeSense.id)).toHaveLength(1)
     expect(queue).toHaveLength(7)
+  })
+})
+
+describe('saving a word from the dictionary', () => {
+  beforeEach(async () => {
+    await db.delete()
+    await db.open()
+  })
+
+  it('keeps the card sentence when the word is in it, otherwise the definition', () => {
+    expect(sentenceWith('wobbly', 'The old table was a bit wobbly.', 'not steady')).toBe('The old table was a bit wobbly.')
+    expect(sentenceWith('steady', 'The old table was a bit wobbly.', 'not steady')).toBe('not steady')
+    expect(sentenceWith('nothing', 'A sentence.', 'A definition.')).toBe('A sentence.')
+  })
+
+  it('finds a word already in the Diário, whatever the case', async () => {
+    expect(await journalEntryOf('wobbly')).toBeUndefined()
+    await captureWord('Wobbly', 'The old table was a bit wobbly.', 'Card de table')
+    const entry = await journalEntryOf('wobbly')
+    expect(entry?.status).toBe('inbox')
+    expect(entry?.sentence).toBe('The old table was a bit wobbly.')
+    expect(entry?.source).toBe('Card de table')
   })
 })

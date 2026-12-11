@@ -1,11 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getPackOfSense, getPhaseOfSense, getSensesByLemma } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { functionWord } from '../dictionary/functionWords.ts'
 import { POS_LABEL, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
-import { captureWord } from '../explorer/explorer.ts'
+import { captureWord, explorerSenseId, journalEntryOf } from '../explorer/explorer.ts'
 import { ToneBadge } from './LightBadge.tsx'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
@@ -17,10 +16,15 @@ interface Props {
   compact?: boolean
   /** Called when the learner taps a synonym. */
   onWord?: (word: string) => void
+  /** Where the word was found (a study card): goes to the Diário with it. */
+  context?: JournalContext
 }
 
+/** The sentence where the learner found a word and where it was, saved with it in the Diário. */
+export interface JournalContext { sentence?: string; source?: string }
+
 /** Everything the app knows about a word: route senses (with traffic light) + dictionary senses. */
-export default function WordEntry({ dict, lemma, compact = false, onWord }: Props) {
+export default function WordEntry({ dict, lemma, compact = false, onWord, context }: Props) {
   const routeSenses = getSensesByLemma(lemma)
   const cards = useLiveQuery(
     () => db.cards.where('senseId').anyOf(routeSenses.map((s) => s.id)).toArray(),
@@ -32,14 +36,24 @@ export default function WordEntry({ dict, lemma, compact = false, onWord }: Prop
   const accent = useAccent()
   // The pronunciation in the accent chosen in Ajustes (route words only; the dictionary has no IPA).
   const ipa = routeSenses[0] && (accent === 'UK' ? routeSenses[0].ipaUK : routeSenses[0].ipaUS)
-  const [saved, setSaved] = useState(false)
+  // The word in the learner's Diário, if it is there (in the inbox or already a card).
+  const journal = useLiveQuery(async () => {
+    const entry = await journalEntryOf(lemma)
+    const senseId = entry && entry.status === 'ready' ? (entry.senseId ?? (entry.id !== undefined ? explorerSenseId(entry.id) : undefined)) : undefined
+    const card = senseId ? await db.cards.where('senseId').equals(senseId).first() : undefined
+    return { entry, card }
+  }, [lemma])
+  // A word outside the route and the packs, found in the dictionary: it can go to the Diário.
+  const canSave = routeSenses.length === 0 && senses.length > 0 && journal !== undefined && !journal.entry
 
-  // In the popup (during a session) the word only goes to the inbox; on the dictionary page the
-  // learner goes straight to choosing the meaning.
+  // Goes to the Diário's inbox with the sentence of the card; the learner completes it later.
   async function addToJournal() {
-    const id = await captureWord(lemma)
-    if (compact) setSaved(true)
-    else navigate(`/diario/completar/${id}`)
+    await captureWord(lemma, context?.sentence, context?.source)
+  }
+  // Route words can still go to the Diário (another meaning): there, it is "found on the road".
+  async function addOtherSense() {
+    const id = await captureWord(lemma, context?.sentence, context?.source)
+    if (!compact) navigate(`/diario/completar/${id}`)
   }
   const maxPerPos = compact ? 2 : 8
   // Parts of speech in order of their most frequent sense ("up": adverb before verb).
@@ -71,6 +85,28 @@ export default function WordEntry({ dict, lemma, compact = false, onWord }: Prop
               </div>
             )
           })}
+        </div>
+      )}
+
+      {journal?.entry && (
+        <div className="route-senses journal-status">
+          {journal.card && journal.entry.custom ? (
+            <div className="route-sense">
+              <ToneBadge fsrs={journal.card.fsrs} comesBack />
+              <span>{journal.entry.custom.translationPt && <strong>{journal.entry.custom.translationPt} · </strong>}<span className="muted">📓 Diário</span></span>
+            </div>
+          ) : journal.entry.status === 'inbox' ? (
+            <p className="journal-saved">
+              <span className="ok-text">✓ Na caixa de entrada do Diário</span>
+              {!compact && journal.entry.id !== undefined && <> · <Link to={`/diario/completar/${journal.entry.id}`}>Completar agora →</Link></>}
+            </p>
+          ) : !journal.card ? <p className="muted">📓 No Diário, na fila das novas</p> : null}
+        </div>
+      )}
+      {canSave && (
+        <div className="journal-save">
+          <button className="primary" onClick={() => void addToJournal()}>📓 Guardar no Diário</button>
+          <p className="muted">{context?.sentence ? 'Vai para a caixa de entrada com a frase do card. Depois é só escolher o sentido.' : 'Vai para a caixa de entrada. Depois é só escolher o sentido e dar uma frase.'}</p>
         </div>
       )}
 
@@ -112,7 +148,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord }: Prop
       })}
 
       <p className="dict-links">
-        {saved ? <span className="muted">✓ Guardada na caixa de entrada do Diário</span> : <button className="link" onClick={() => void addToJournal()}>+ Diário de bordo</button>}
+        {routeSenses.length > 0 && journal !== undefined && !journal.entry && <button className="link" onClick={() => void addOtherSense()}>+ Diário de bordo (outro sentido)</button>}
         {compact && <Link to={`/dicionario/${encodeURIComponent(lemma)}`}>Abrir no Dicionário</Link>}
         <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">Wiktionary (online) ↗</a>
       </p>

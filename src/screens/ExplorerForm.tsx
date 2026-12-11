@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import LightBadge from '../components/LightBadge.tsx'
 import { getPhaseOfSense, getRouteSensesByLemma } from '../content/index.ts'
+import { synonymPt } from '../content/wordPt.ts'
 import type { PartOfSpeech } from '../content/types.ts'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import { POS_LABEL } from '../dictionary/dictionary.ts'
@@ -62,6 +63,10 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
     // Suggest the dictionary example when the learner has no sentence yet.
     const example = dictSenses[index]?.example
     if (!sentence.trim() && example && current && makeGap(example, current)) setSentence(example)
+    // Suggest the Portuguese when the app knows the word (a card of the content or the synonyms table).
+    const pos = dictSenses[index]?.pos
+    const pt = current && pos ? synonymPt(current, POS_FROM_DICT[pos]) : undefined
+    if (!translation.trim() && pt) setTranslation(pt)
   }
 
   async function save() {
