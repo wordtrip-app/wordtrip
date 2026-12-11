@@ -109,9 +109,11 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   cidade no mapa seguem a ordem do semáforo: 🔴 à esquerda, 🟡, 🟢 à direita. Tocar (ou passar o
   mouse) mostra embaixo "🔴 25% · 🟡 30% · 🟢 45%" (e "sem cor" se houver card nunca respondido);
   tocar de novo esconde.
-- 🚦 Suas palavras: o amarelo da barra tem dois tons, **frágil** (claro, volta em até 7 dias) ao
-  lado do vermelho e **firme** (escuro, `FIRM_DAYS` = 8 a 20 dias) ao lado do verde; a legenda
-  ganha a linha "Amarelas: 35% frágeis · 53% firmes". Os quadros de contagem seguem com 3 cores.
+- 🚦 Suas palavras: amarelo e verde da barra têm dois tons cada, **frágil** (claro) antes de
+  **firme** (escuro), ver os tons em docs/02. Ao tocar na barra, a legenda mostra a linha
+  "🔴 x% · 🟡 y% · 🟢 z%" e, embaixo, um quadradinho com a cor de cada tom, na ordem da barra
+  (`toneLegend`): "Descobrindo · volta em minutos ou horas", "39% frágeis · volta em até 7 dias"
+  etc. (% dentro da cor). Os quadros de contagem seguem com 3 cores.
 - 📅 Revisões dos próximos dias: a coluna de hoje mostra em tom claro as revisões que não cabem na
   meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
   no gráfico mostra "35 no plano de hoje · 13 ficam para amanhã (amanhã: 18 previstas + 13)".

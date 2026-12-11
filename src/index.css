@@ -422,7 +422,15 @@ details.leg[open] > summary { margin-bottom: 12px; }
 .stat-tile.state-learned .stat-number { color: var(--green); }
 .trail-bar .discovering { background: var(--red); }
 /* Yellow words that come back within a week (Dashboard): a lighter yellow, next to the red. */
-.trail-bar .fragile { background: #facc15; }
+.trail-bar .fragile, .tone-swatch.fragile { background: #facc15; }
+/* Green words that come back within 59 days: a lighter green, next to the yellow. */
+.trail-bar .fragile-learned, .tone-swatch.fragile-learned { background: #86efac; }
+.tone-swatch.discovering { background: var(--red); }
+.tone-swatch.learning { background: var(--yellow); }
+.tone-swatch.learned { background: var(--green); }
+.tone-legend { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.85rem; }
+.tone-legend li { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.tone-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bar-legend { margin: 2px 0 6px; font-size: 0.9rem; }
 .hard-group { margin: 8px 0; }

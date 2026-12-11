@@ -1,7 +1,7 @@
 import type { Sense, Topic } from '../content/types.ts'
 import { type ReviewEntry, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
-import { FIRM_DAYS } from '../study/lights.ts'
+import { toneOf, type FirmCounts } from '../study/lights.ts'
 import { localDate } from '../study/session.ts'
 import { wordMiss } from '../workshop/workshop.ts'
 
@@ -15,9 +15,14 @@ export function lightCounts(cards: StudyCard[]): Record<Light, number> {
   return counts
 }
 
-/** Yellow words that come back in FIRM_DAYS days or more ("firmes"); the other yellow ones are fragile. */
-export function firmCount(cards: StudyCard[]): number {
-  return cards.filter((c) => lightOf(c.fsrs) === 'learning' && c.fsrs.scheduled_days >= FIRM_DAYS).length
+/** Yellow and green words that are firm (see toneOf); the other ones of each color are fragile. */
+export function firmCounts(cards: StudyCard[]): FirmCounts {
+  const counts: FirmCounts = { learning: 0, learned: 0 }
+  for (const c of cards) {
+    const light = lightOf(c.fsrs)
+    if ((light === 'learning' || light === 'learned') && toneOf(light, c.fsrs.scheduled_days) === 'firm') counts[light]++
+  }
+  return counts
 }
 
 /**

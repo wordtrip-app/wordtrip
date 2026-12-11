@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import FavoriteStar from '../components/FavoriteStar.tsx'
 import StruggleFlag from '../components/StruggleFlag.tsx'
 import Flag from '../components/Flag.tsx'
-import LightBadge from '../components/LightBadge.tsx'
+import { ToneBadge } from '../components/LightBadge.tsx'
 import TappableText from '../components/TappableText.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
@@ -14,7 +14,6 @@ import type { Accent } from '../db/db.ts'
 import { db } from '../db/db.ts'
 import { allExtraWords, extraGroup } from '../favorites/extraWords.ts'
 import { useAccent } from '../favorites/useAccent.ts'
-import { lightOf } from '../study/scheduler.ts'
 import { senseMap } from '../study/session.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
@@ -54,7 +53,7 @@ export default function CardView() {
       <div className="card study study-answered">
         <div className="study-meta">
           {trail && <span className="badge">{trail}</span>}
-          {card && <LightBadge light={lightOf(card.fsrs)} compact />}
+          {card && <ToneBadge fsrs={card.fsrs} comesBack />}
         </div>
         <div className="word-hero">
           <div className="word-hero-line">

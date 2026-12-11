@@ -24,7 +24,7 @@ import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
 import { coveredDates, sparesLeft, sparesUsed } from '../game/shop.ts'
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
-import { accuracy, firmCount, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
+import { accuracy, firmCounts, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -77,7 +77,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-          <Fold title="🚦 Suas palavras" info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. O amarelo tem dois tons: <strong>frágil</strong> (claro, volta em até 7 dias) e <strong>firme</strong> (escuro, volta em 8 a 20 dias). Toque na barra para ver os percentuais.</>}>
+          <Fold title="🚦 Suas palavras" info={<>Cada palavra estudada ganha uma cor: vermelha quando você erra ou esquece, amarela enquanto aprende e verde quando ela só volta daqui a 21 dias ou mais. Amarelo e verde têm dois tons: <strong>frágil</strong> (claro, volta logo) e <strong>firme</strong> (escuro, aguenta mais tempo). Toque na barra para ver os percentuais e quando cada tom volta.</>}>
             <div className="stat-tiles">
               {ORDER.map((light) => (
                 <div key={light} className={`stat-tile state-${light}`}>
@@ -86,7 +86,7 @@ export default function Dashboard() {
                 </div>
               ))}
             </div>
-            <StackedBar counts={counts} total={cards.length} firm={firmCount(cards)} />
+            <StackedBar counts={counts} total={cards.length} firm={firmCounts(cards)} />
             <p className="muted">{cards.length} palavras estudadas até agora.</p>
           </Fold>
 

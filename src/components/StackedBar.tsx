@@ -1,19 +1,18 @@
 import { useState } from 'react'
-import { barLegend, yellowLegend } from '../study/lights.ts'
+import { barLegend, toneLegend, type FirmCounts } from '../study/lights.ts'
 import type { Light } from '../study/scheduler.ts'
 
 // A bar split by traffic-light color, in the order of the traffic light: red, then yellow, then
 // green. Tapping it (or hovering with the mouse) shows the share of each color below it; tapping
-// again hides it. With `firm` (yellow words that come back in 8 to 20 days), the yellow part comes
-// in two tones: fragile (light) next to the red, firm (dark) next to the green.
+// again hides it. With `firm` (firm words of each color, see toneOf), yellow and green come in two
+// tones each, fragile (light) before firm (dark), and the legend gets one line per tone.
 
 const pct = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
 
-export default function StackedBar({ counts, total, firm }: { counts: Record<Light, number>; total: number; firm?: number }) {
+export default function StackedBar({ counts, total, firm }: { counts: Record<Light, number>; total: number; firm?: FirmCounts }) {
   const [pinned, setPinned] = useState(false)
   const [hover, setHover] = useState(false)
   const legend = barLegend(counts, total)
-  const split = firm === undefined ? null : { fragile: counts.learning - firm, firm }
   return (
     <>
       <button
@@ -26,19 +25,31 @@ export default function StackedBar({ counts, total, firm }: { counts: Record<Lig
         onMouseLeave={() => setHover(false)}
       >
         <span className="discovering" style={{ width: `${pct(counts.discovering, total)}%` }} />
-        {split ? (
+        {firm ? (
           <>
-            <span className="fragile" style={{ width: `${pct(split.fragile, total)}%` }} />
-            <span className="learning" style={{ width: `${pct(split.firm, total)}%` }} />
+            <span className="fragile" style={{ width: `${pct(counts.learning - firm.learning, total)}%` }} />
+            <span className="learning" style={{ width: `${pct(firm.learning, total)}%` }} />
+            <span className="fragile-learned" style={{ width: `${pct(counts.learned - firm.learned, total)}%` }} />
+            <span className="learned" style={{ width: `${pct(firm.learned, total)}%` }} />
           </>
-        ) : <span className="learning" style={{ width: `${pct(counts.learning, total)}%` }} />}
-        <span className="learned" style={{ width: `${pct(counts.learned, total)}%` }} />
+        ) : (
+          <>
+            <span className="learning" style={{ width: `${pct(counts.learning, total)}%` }} />
+            <span className="learned" style={{ width: `${pct(counts.learned, total)}%` }} />
+          </>
+        )}
       </button>
       {(pinned || hover) && (
-        <p className="bar-legend muted">
+        <div className="bar-legend muted">
           {legend}
-          {split && <><br />{yellowLegend(split.fragile, split.firm, total)}</>}
-        </p>
+          {firm && (
+            <ul className="tone-legend">
+              {toneLegend(counts, firm).map((row) => (
+                <li key={row.tone}><i className={`tone-swatch ${row.tone}`} aria-hidden="true" />{row.text}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
     </>
   )

@@ -6,8 +6,7 @@ import { db } from '../db/db.ts'
 import { functionWord } from '../dictionary/functionWords.ts'
 import { POS_LABEL, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
 import { captureWord } from '../explorer/explorer.ts'
-import { lightOf } from '../study/scheduler.ts'
-import LightBadge from './LightBadge.tsx'
+import { ToneBadge } from './LightBadge.tsx'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
@@ -67,7 +66,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord }: Prop
             const card = cards?.find((c) => c.senseId === s.id)
             return (
               <div key={s.id} className="route-sense">
-                {card ? <LightBadge light={lightOf(card.fsrs)} /> : <span className="badge">{getPhaseOfSense(s.id) ? `na rota · ${getPhaseOfSense(s.id)?.city}` : `🏪 lojinha · ${getPackOfSense(s.id)?.name}`}</span>}
+                {card ? <ToneBadge fsrs={card.fsrs} comesBack /> : <span className="badge">{getPhaseOfSense(s.id) ? `na rota · ${getPhaseOfSense(s.id)?.city}` : `🏪 lojinha · ${getPackOfSense(s.id)?.name}`}</span>}
                 <span><strong>{s.translationPt}</strong> · <span className="muted">{s.definition}</span></span>
               </div>
             )
