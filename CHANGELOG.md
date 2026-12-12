@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.86 | 12/12 | #171 | Melhoria | Trilha de IPA: cada som mostra erros, acertos e quando volta, com ⓘ sobre como chega ao 🟢; no chefão, as 2 perguntas do mesmo som são sempre de tipos diferentes |
 | 1.85 | 12/12 | #170 | Correção | Selos do topo do card (semáforo, classe, "nova", 🏪 Lojinha) não passam mais da margem: a letra diminui até caber numa linha |
 | 1.84 | 12/12 | #169 | Novidade | 💎 Platina e 💯 Zerar o app no Dashboard (com o título 🌟 Lenda da Estrada); caixa do Chefão Final fora do Trecho 4, retrátil, com a bandeira dos EUA |
 | 1.83 | 11/12 | #168 | Novidade | 🏆 Chefão Final depois da Aduana do B2: Tio Sam, 2 rounds de 100 (A1 + A2, B1 + B2) com medalha por round, 🏆 com 70% nos dois (+1.000 ⛽ e 🗝️ Chave das Américas), pausa na metade e sem repetir palavra em 24 h |

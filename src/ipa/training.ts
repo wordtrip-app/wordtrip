@@ -152,10 +152,44 @@ export function makeSession(cards: IpaCard[], accent: Accent, open?: string[], n
   return [...questions, ...extra]
 }
 
-/** A boss test: `count` questions over the given sounds, every sound at least once when it fits. */
+const hasPair = (sound: Sound) => MINIMAL_PAIRS.some((p) => p.sounds.includes(sound.id))
+
+/**
+ * A boss test: `count` questions over the given sounds, every sound at least once when it fits.
+ * A sound that comes back never repeats a question: it gets another kind (hear, symbol, pair) and,
+ * when it has one, another example word, so the test never looks like a repeated question.
+ */
 export function makeBossTest(soundIds: string[], count: number, accent: Accent, rng: Rng = Math.random): IpaQuestion[] {
   const sounds = soundIds.map((id) => soundById(id)).filter((s): s is Sound => !!s)
   const order: Sound[] = []
   while (order.length < count) order.push(...shuffle(rng, sounds))
-  return order.slice(0, count).map((sound, i) => makeQuestion(sound, accent, QUESTION_KINDS[i % QUESTION_KINDS.length], rng))
+  const usedKinds = new Map<string, Set<IpaQuestionKind>>()
+  const usedWords = new Map<string, Set<string>>()
+  return order.slice(0, count).map((sound, i) => {
+    const kinds = usedKinds.get(sound.id) ?? new Set<IpaQuestionKind>()
+    const words = usedWords.get(sound.id) ?? new Set<string>()
+    // Rotate the kinds over the test, skipping the ones this sound already had.
+    const rotation = QUESTION_KINDS.map((_, k) => QUESTION_KINDS[(i + k) % QUESTION_KINDS.length])
+    const available = rotation.filter((kind) => !kinds.has(kind) && (kind !== 'pair' || hasPair(sound)))
+    const kind = available[0] ?? rotation[0]
+    let question = makeQuestion(sound, accent, kind, rng)
+    for (let tries = 0; tries < 12 && words.has(question.word); tries++) question = makeQuestion(sound, accent, kind, rng)
+    kinds.add(question.kind)
+    words.add(question.word)
+    usedKinds.set(sound.id, kinds)
+    usedWords.set(sound.id, words)
+    return question
+  })
+}
+
+/** Right and wrong answers of each sound in ear training (the bosses don't count). */
+export function ipaTallies(reviews: { soundId: string; correct: boolean }[]): Map<string, { right: number; wrong: number }> {
+  const tallies = new Map<string, { right: number; wrong: number }>()
+  for (const r of reviews) {
+    const t = tallies.get(r.soundId) ?? { right: 0, wrong: 0 }
+    if (r.correct) t.right++
+    else t.wrong++
+    tallies.set(r.soundId, t)
+  }
+  return tallies
 }

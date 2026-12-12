@@ -14,7 +14,10 @@ import {
   rangerOpen, STAGES, stageProgress, stageSounds, type Stage,
 } from '../ipa/camping.ts'
 import { MINIMAL_PAIRS, pairIpa, PT_MATCH, type Sound } from '../ipa/sounds.ts'
-import { answerIpaCard, makeBossTest, makeSession, symbolOf, transcriptionOf, type IpaQuestion } from '../ipa/training.ts'
+import { answerIpaCard, ipaTallies, makeBossTest, makeSession, symbolOf, transcriptionOf, type IpaQuestion } from '../ipa/training.ts'
+import { comesBack } from '../study/lights.ts'
+import { tallyText } from '../game/stats.ts'
+import { InfoIcon } from '../components/Info.tsx'
 import { lightOf } from '../study/scheduler.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { useDevMode } from '../dev.ts'
@@ -45,6 +48,7 @@ export default function Ipa() {
   const [boss, setBoss] = useState<Boss | null>(null)
   const cards = useLiveQuery(() => db.ipaCards.toArray())
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
+  const reviews = useLiveQuery(() => db.ipaReviews.toArray())
   const tripInfo = useTripState()
   const dev = useDevMode()
 
@@ -55,7 +59,7 @@ export default function Ipa() {
     })
   }, [])
 
-  if (!cards || !lessons || !tripInfo) return <section className="screen"><p className="muted">Carregando…</p></section>
+  if (!cards || !lessons || !reviews || !tripInfo) return <section className="screen"><p className="muted">Carregando…</p></section>
   // The trail follows the main trip: stage 1 is free, stage 2 needs the CNH, then one boss per stage.
   // The trail no longer waits for the trip: only the previous boss opens a stage. Where the trip
   // hasn't reached the stage's point yet, the stage shows a recommendation instead of a lock.
@@ -106,16 +110,17 @@ export default function Ipa() {
         <button aria-pressed={tab === 'train'} onClick={() => { setFocus(null); setTab('train') }}>👂 Treinar</button>
       </div>
       {tab === 'trail'
-        ? <Trail accent={accent} cards={cards} lessons={lessons} trailAllows={trailAllows} trailNeeds={trailNeeds} early={early} onBoss={startStageBoss} onRanger={startRanger} onTrain={() => { setFocus(null); setTab('train') }} onTrainStage={(stage) => { setFocus(stage); setTab('train') }} />
+        ? <Trail accent={accent} cards={cards} tallies={ipaTallies(reviews)} lessons={lessons} trailAllows={trailAllows} trailNeeds={trailNeeds} early={early} onBoss={startStageBoss} onRanger={startRanger} onTrain={() => { setFocus(null); setTab('train') }} onTrainStage={(stage) => { setFocus(stage); setTab('train') }} />
         : <EarTraining key={focus?.id ?? 'all'} accent={accent} soundEffects={soundEffects} lessons={lessons} trailAllows={trailAllows} focus={focus} onAll={() => setFocus(null)} />}
     </section>
   )
 }
 
-function Trail({ accent, cards, lessons, trailAllows, trailNeeds, early, onBoss, onRanger, onTrain, onTrainStage }: {
+function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early, onBoss, onRanger, onTrain, onTrainStage }: {
   early: (stageIndex: number) => boolean
   accent: Accent
   cards: IpaCard[]
+  tallies: Map<string, { right: number; wrong: number }>
   lessons: SchoolLesson[]
   trailAllows: (stageIndex: number) => boolean
   trailNeeds: (stageIndex: number) => string
@@ -134,6 +139,12 @@ function Trail({ accent, cards, lessons, trailAllows, trailNeeds, early, onBoss,
     <>
       <p className="muted ipa-legend">
         {Object.values(PT_MATCH).map((m) => <span key={m.label}>{m.icon} {m.label}</span>)}
+        <span>Como um som chega ao 🟢 <InfoIcon label="Como um som chega ao 🟢">
+          Cada som é um card com revisão espaçada: acertar = Bom, errar = Errei. Ele fica 🟢 quando a próxima volta passa de
+          21 dias. Só contam dias diferentes: repetir o som no mesmo dia treina o ouvido, mas não mexe na agenda. Sem erros,
+          leva de 4 a 14 dias; um erro volta o som para 🔴 e recomeça a subida. Embaixo de cada som: erros e acertos no treino
+          (os chefões não contam) e quando ele volta.
+        </InfoIcon></span>
       </p>
       {STAGES.map((stage, i) => {
         const isOpen = open.has(stage.id)
@@ -173,7 +184,7 @@ function Trail({ accent, cards, lessons, trailAllows, trailNeeds, early, onBoss,
                 <button className="button" onClick={() => onBoss(stage)}>🔁 Refazer o chefão da {stage.name} (melhor nota: {bestOf(stage)})</button>
               </>
             )}
-            {stageSounds(stage).map((s) => <SoundItem key={s.id} sound={s} accent={accent} card={byId.get(s.id)} />)}
+            {stageSounds(stage).map((s) => <SoundItem key={s.id} sound={s} accent={accent} card={byId.get(s.id)} tally={tallies.get(s.id)} />)}
           </details>
         )
       })}
@@ -201,7 +212,8 @@ function Say({ word, accent, label }: { word: string; accent: Accent; label?: st
   )
 }
 
-function SoundItem({ sound, accent, card }: { sound: Sound; accent: Accent; card?: IpaCard }) {
+function SoundItem({ sound, accent, card, tally }: { sound: Sound; accent: Accent; card?: IpaCard; tally?: { right: number; wrong: number } }) {
+  const [now] = useState(() => new Date())
   const symbol = accent === 'US' ? sound.us : sound.uk
   const other = accent === 'US' ? sound.uk : sound.us
   const pairs = MINIMAL_PAIRS.filter((p) => p.sounds.includes(sound.id))
@@ -212,7 +224,17 @@ function SoundItem({ sound, accent, card }: { sound: Sound; accent: Accent; card
         {/* The light always takes its slot (empty while never answered), so the symbols line up. */}
         <span className="ipa-light" title={light && LIGHTS[light].label} aria-label={light && LIGHTS[light].label}>{light && LIGHTS[light].icon}</span>
         <span className="ipa-symbol">/{symbol}/</span>
-        <span>{sound.examples[0].word}</span>
+        <span className="ipa-word">
+          {sound.examples[0].word}
+          {/* "2 erros · 5 acertos · volta em 3 dias": what the learner did with this sound, and when it comes back. */}
+          {card && (
+            <small className="muted">
+              {/* Each part stays whole, so a narrow screen breaks the line only between parts. */}
+              {[...(tally ? tallyText(tally).split(' · ') : []), comesBack(new Date(card.fsrs.due), now)]
+                .map((part, i) => <span key={part}>{i > 0 && ' · '}<span className="nowrap">{part}</span></span>)}
+            </small>
+          )}
+        </span>
         <span className="ipa-match" title={PT_MATCH[sound.match].label}>{PT_MATCH[sound.match].icon}</span>
       </summary>
       <p className="ipa-big ipa-card-symbol">/{symbol}/</p>
