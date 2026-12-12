@@ -2,7 +2,7 @@ import { createEmptyCard, State } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import { cities, phases } from '../content/index.ts'
 import type { StudyCard } from '../db/db.ts'
-import { bossGoals, fuel, missingGoals, levelOf, routeProgress, totalKm, unlockedPhaseIds } from './progress.ts'
+import { bossGoals, fuel, missingGoals, levelOf, routeProgress, studyOpening, totalKm, unlockedPhaseIds } from './progress.ts'
 
 const now = new Date('2026-11-28T12:00:00Z')
 
@@ -41,7 +41,8 @@ describe('routeProgress', () => {
     expect(first.goalsMet).toBe(true)
     expect(first.bossReady).toBe(true)
     expect(first.status).toBe('current')
-    expect(second.status).toBe('ahead')
+    // Every word seen and 80% yellow or green: the next city already opens for study (its boss waits).
+    expect(second.status).toBe('early')
   })
   it('needs the green goal too: 80% yellow alone does not open the boss', () => {
     const senses = phases[0].senses
@@ -94,5 +95,37 @@ describe('cities open from the start', () => {
     expect(progress[0].status).toBe('current')
     expect(progress[1].status).toBe('open')
     expect(progress.find((p) => p.city.cefr === 'A2')!.status).toBe('ahead')
+  })
+})
+
+describe('cities open for study ahead of the motorhome', () => {
+  // Every word of a city seen and yellow (5 days): the study goals, without the green share.
+  const yellow = (i: number) => phases.find((p) => p.id === cities[i].phaseId)!.senses.map((s) => card(s.id, 5))
+  const won = (i: number) => ({ phaseId: cities[i].phaseId, at: now, correct: 18, total: 20, passed: true })
+  const ids = (n: number) => cities.slice(0, n).map((c) => c.phaseId)
+
+  it('opens the next city once the current one has every word seen and 80% yellow or green', () => {
+    expect([...unlockedPhaseIds(cities, [], undefined, { phases, cards: [] })]).toEqual(ids(1))
+    expect([...unlockedPhaseIds(cities, [], undefined, { phases, cards: yellow(0) })]).toEqual(ids(2))
+    const almost = yellow(0).slice(1)
+    expect([...unlockedPhaseIds(cities, [], undefined, { phases, cards: almost })]).toEqual(ids(1))
+  })
+  it('opens at most two cities past the motorhome, until its boss falls', () => {
+    const cards = [...yellow(0), ...yellow(1), ...yellow(2)]
+    expect([...unlockedPhaseIds(cities, [], undefined, { phases, cards })]).toEqual(ids(3))
+    expect([...unlockedPhaseIds(cities, [won(0)], undefined, { phases, cards })]).toEqual(ids(4))
+  })
+  it('keeps a city already started open, and leaves bosses out without the study state', () => {
+    const started = [card(phases.find((p) => p.id === cities[1].phaseId)!.senses[0].id, 1)]
+    expect(unlockedPhaseIds(cities, [], undefined, { phases, cards: started }).has(cities[1].phaseId)).toBe(true)
+    expect([...unlockedPhaseIds(cities, [])]).toEqual(ids(1))
+  })
+  it('marks them early on the map and says what opens the next one', () => {
+    const progress = routeProgress(cities, phases, [...yellow(0), ...yellow(1)], [])
+    expect(progress.slice(0, 4).map((p) => p.status)).toEqual(['current', 'early', 'early', 'ahead'])
+    expect(studyOpening(progress, 3)).toEqual({ goalsOf: cities[2], bossOf: cities[0] })
+    expect(studyOpening(progress, 4)).toBeNull()
+    const one = routeProgress(cities, phases, yellow(0).slice(1), [])
+    expect(studyOpening(one, 1)).toEqual({ goalsOf: cities[0], bossOf: undefined })
   })
 })

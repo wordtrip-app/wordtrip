@@ -20,7 +20,7 @@ import { bonusKm } from '../game/bossBonus.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE, OFFERS_PLACEMENT } from '../school/levels.ts'
 import { backupDue } from '../db/backup.ts'
-import { levelOf, routeProgress, totalKm } from '../game/progress.ts'
+import { levelOf, routeProgress, studyOpening, totalKm, type StudyOpening } from '../game/progress.ts'
 import { fmt, fuelBonus, fuelLeft, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
 import { pickWeakWords, workshopReason, type WorkshopReason } from '../workshop/workshop.ts'
 import { RivalBanner } from './Rival.tsx'
@@ -31,6 +31,13 @@ import { useToday } from './useToday.ts'
 function newWordsLeft(left: number, city = 'a cidade atual'): string {
   if (left === 0) return `As novas de ${city} acabaram`
   return left === 1 ? `Só resta 1 nova em ${city}` : `Só restam ${left} novas em ${city}`
+}
+
+/** What opens the next city for study, for the plan's ⓘ. */
+function nextCityText(opening: StudyOpening | null | undefined): string {
+  if (!opening) return ''
+  if (opening.bossOf) return `: a próxima cidade abre depois do chefão de ${opening.bossOf.name}`
+  return `: a próxima cidade abre quando ${opening.goalsOf.name} tiver todas as palavras vistas e 80% delas amarelas ou verdes`
 }
 
 export default function Home() {
@@ -56,13 +63,17 @@ export default function Home() {
     const bonus = bonusKm(bosses)
     const km = totalKm(days, bonus)
     const route = routeCities(profile?.homeCity)
-    const current = routeProgress(route, phases, cards, bosses, undefined, settings.openedBosses).find((p) => p.status === 'current')
+    const progress = routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses)
+    const current = progress.find((p) => p.status === 'current')
+    // The last city open for study (the motorhome's or one ahead of it) and what opens the next.
+    const frontier = progress.findLast((p) => p.status === 'current' || p.status === 'early')
+    const nextOpening = frontier ? studyOpening(progress, progress.indexOf(frontier) + 1) : null
     const now = new Date()
     const tryAt = current?.bossReady ? nextTryAt(current.city.phaseId, bosses, now) : null
     // No current city: the motorhome waits at the customs (🛂 Aduana) of a leg.
     const customs = current ? null : pendingCustoms(route, bosses)
     const customsTryAt = customs ? nextTryAt(customsId(customs), bosses, now) : null
-    return { km, customs, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), spares: sparesLeft(purchases), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
+    return { km, customs, frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), spares: sparesLeft(purchases), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
@@ -146,7 +157,7 @@ export default function Home() {
 
       {!trip?.needsLicense && <div className="card">
         <h2>Plano de hoje <InfoIcon><strong>Revisões</strong> vencem hoje e já aparecem de manhã. <strong>Novas</strong> são as próximas da cidade atual. A meta se divide entre as duas; o que não couber fica para amanhã.
-          {plan && !plan.recovery && plan.newRemaining < plan.newRoom && <> {newWordsLeft(plan.newRemaining, trip?.current?.city.name)}: a próxima cidade abre depois do chefão.</>}
+          {plan && !plan.recovery && plan.newRemaining < plan.newRoom && <> {newWordsLeft(plan.newRemaining, trip?.frontier?.city.name)}{nextCityText(trip?.nextOpening)}.</>}
           {' '}Mais no <Link to="/manual?topico=cards-sessao">manual</Link>.</InfoIcon></h2>
         {plan ? (
           <>

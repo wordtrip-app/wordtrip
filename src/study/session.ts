@@ -105,9 +105,11 @@ export async function unseenSenses(): Promise<NewSense[]> {
     .filter(({ entry, sense }) => entry.detourId === undefined && isUnseen(sense))
     .map(({ sense }) => ({ sense, source: 'explorer' }))
   const early = new Set(explorer.map((e) => e.sense.id))
-  // New route words come only from unlocked cities: the next one opens when a boss is beaten
-  // (intermediate and advanced travelers have the whole A1 leg open from the start).
-  const open = unlockedPhaseIds(cities, await db.bossAttempts.toArray(), (await db.profile.get('me'))?.level)
+  // New route words come only from unlocked cities: the next one opens when a boss is beaten, and
+  // up to two more ahead once the city before meets the study goals (intermediate and advanced
+  // travelers have the whole A1 leg open from the start).
+  const [bosses, profile, cards] = await Promise.all([db.bossAttempts.toArray(), db.profile.get('me'), db.cards.toArray()])
+  const open = unlockedPhaseIds(cities, bosses, profile?.level, { phases, cards })
   const route: NewSense[] = phases
     .filter((p) => open.has(p.id))
     .flatMap(phaseCards)
@@ -242,10 +244,10 @@ async function buildDetourQueue(detourId: number, now: Date): Promise<QueueItem[
 async function buildCityQueue(phaseId: string | undefined, now: Date): Promise<QueueItem[]> {
   const phase = phases.find((p) => p.id === phaseId)
   if (!phase) return []
-  const [seen, bosses, profile] = await Promise.all([db.cards.toCollection().primaryKeys(), db.bossAttempts.toArray(), db.profile.get('me')])
-  const opened = unlockedPhaseIds(cities, bosses, profile?.level).has(phase.id)
+  const [cards, bosses, profile] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me')])
+  const opened = unlockedPhaseIds(cities, bosses, profile?.level, { phases, cards }).has(phase.id)
   const room = !opened ? CITY_TEST_SESSION : (await dayPlan(now)).newRoom
-  const seenIds = new Set(seen)
+  const seenIds = new Set(cards.map((c) => c.id))
   return shuffled(phaseCards(phase)
     .filter((s) => !seenIds.has(`${s.id}#meaning`))
     .slice(0, Math.min(CITY_TEST_SESSION, room)))
@@ -256,13 +258,15 @@ async function buildCityQueue(phaseId: string | undefined, now: Date): Promise<Q
 export const REVISIT_SESSION = 20
 
 /**
- * "Revisitar a cidade": the city's words already studied, the ones most at risk of being forgotten
+ * "Revisitar a cidade" (or "Treinar as palavras" of a shop pack): the words already studied, the ones most at risk of being forgotten
  * first, due or not. Answers count like any review (km, traffic light, next review by FSRS).
  */
-async function buildRevisitQueue(phaseId: string | undefined, now: Date): Promise<QueueItem[]> {
+async function buildRevisitQueue(phaseId: string | undefined, packId: string | undefined, now: Date): Promise<QueueItem[]> {
+  // A shop pack trains the same way ("Treinar as palavras" on the pack's page).
   const phase = phases.find((p) => p.id === phaseId)
-  if (!phase) return []
-  const senses = new Map(phaseCards(phase).map((s) => [s.id, s]))
+  const words = packs.find((p) => p.id === packId)?.senses ?? (phase ? phaseCards(phase) : [])
+  if (!words.length) return []
+  const senses = new Map(words.map((s) => [s.id, s]))
   const cards = (await db.cards.where('senseId').anyOf([...senses.keys()]).toArray())
     .filter((c) => c.fsrs.state !== State.New)
     .sort((a, b) => retrievability(a.fsrs, now) - retrievability(b.fsrs, now))
@@ -331,7 +335,7 @@ export async function buildQueue(kind: SessionKind, now: Date, detourId?: number
   if (kind === 'custom') return buildCustomQueue(round, now)
   if (kind === 'detour') return detourId === undefined ? [] : buildDetourQueue(detourId, now)
   if (kind === 'city') return buildCityQueue(phaseId, now)
-  if (kind === 'revisit') return buildRevisitQueue(phaseId, now)
+  if (kind === 'revisit') return buildRevisitQueue(phaseId, packId, now)
   if (kind === 'pack') return buildPackQueue(packId, now)
   const plan = await dayPlan(now)
   // The daily session brings the day's share of reviews (most at risk first); "Só revisão" brings them all.

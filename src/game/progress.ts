@@ -76,8 +76,11 @@ export function levelOf(km: number): { level: number; kmIntoLevel: number; kmFor
   return { level, kmIntoLevel: left, kmForNext: need }
 }
 
-/** `open`: a city ahead that intermediate and advanced travelers can already study (the whole A1 leg). */
-export type CityStatus = 'done' | 'current' | 'open' | 'ahead'
+/**
+ * `open`: a city ahead that intermediate and advanced travelers can already study (the whole A1 leg).
+ * `early`: a city ahead of the motorhome already open for study (see unlockedPhaseIds); its boss waits for the one before.
+ */
+export type CityStatus = 'done' | 'current' | 'open' | 'early' | 'ahead'
 
 export interface CityProgress {
   city: City
@@ -107,6 +110,7 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
   const bySense = new Map(cards.map((c) => [c.senseId, c]))
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
   const openedBefore = new Set([...opened, ...bosses.map((b) => b.phaseId)])
+  const unlocked = unlockedPhaseIds(cities, bosses, level, { phases, cards })
   let currentFound = false
   return cities.map((city) => {
     const senses = phases.find((p) => p.id === city.phaseId)?.senses ?? []
@@ -126,6 +130,7 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
       status = 'current'
       currentFound = true
     } else if (openFromStart.has(city.phaseId)) status = 'open'
+    else if (unlocked.has(city.phaseId)) status = 'early'
     // The leg's last city beaten but its customs not passed: the motorhome waits at the customs.
     if (status === 'done' && !currentFound && isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) currentFound = true
     const goals = bossGoals(total)
@@ -134,17 +139,49 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
   })
 }
 
+/** How many cities past the motorhome's can be open for study before their bosses. */
+export const STUDY_AHEAD_LIMIT = 2
+
+/** What a city needs for the next one to open for study: every word seen and 80% yellow or green (no green share). */
+export function meetsStudyGoals(total: number, now: Pick<BossGoalCounts, 'seen' | 'ready'>): boolean {
+  const goals = bossGoals(total)
+  return total > 0 && now.seen >= goals.seen && now.ready >= goals.ready
+}
+
+/** The learner's words, so the cities ahead can open for study (left out, only bosses open cities). */
+export interface StudyState {
+  phases: Phase[]
+  cards: StudyCard[]
+}
+
 /**
  * Phases whose new words can be studied: every city up to the current one. The next city opens
  * when its previous city's boss is beaten (and, at the end of a leg, its customs is passed).
+ * With `study`, up to STUDY_AHEAD_LIMIT cities past the current one open too, each once the city
+ * before it meets the study goals (a city already started stays open), so the traveler who learns
+ * fast never runs out of new words while the green ones take their time. Their bosses wait in order.
  */
-export function unlockedPhaseIds(cities: City[], bosses: BossAttempt[], level?: EnglishLevel): Set<string> {
+export function unlockedPhaseIds(cities: City[], bosses: BossAttempt[], level?: EnglishLevel, study?: StudyState): Set<string> {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
   const open = openAtStart(cities, level)
-  for (const city of cities) {
+  let last = -1
+  for (const [i, city] of cities.entries()) {
     open.add(city.phaseId)
+    last = i
     if (!beaten.has(city.phaseId)) break
     if (isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) break
+  }
+  if (!study) return open
+  const bySense = new Map(study.cards.map((c) => [c.senseId, c]))
+  const words = (city: City) => {
+    const senses = study.phases.find((p) => p.id === city.phaseId)?.senses ?? []
+    const cards = senses.map((s) => bySense.get(s.id)).filter((c) => c !== undefined)
+    return { total: senses.length, seen: cards.length, ready: cards.filter((c) => countsForBoss(c.fsrs)).length }
+  }
+  for (let i = last + 1; i <= last + STUDY_AHEAD_LIMIT && i < cities.length; i++) {
+    const before = words(cities[i - 1])
+    if (!meetsStudyGoals(before.total, before) && words(cities[i]).seen === 0) break
+    open.add(cities[i].phaseId)
   }
   return open
 }
@@ -155,4 +192,22 @@ export const OPENS_A1: EnglishLevel[] = ['intermediate', 'advanced']
 /** Cities open from the start for this level (the A1 leg for intermediate and advanced travelers). */
 export function openAtStart(cities: City[], level?: EnglishLevel): Set<string> {
   return new Set(level && OPENS_A1.includes(level) ? cities.filter((c) => c.cefr === 'A1').map((c) => c.phaseId) : [])
+}
+
+/** What the first locked city past the open ones waits for to open for study. */
+export interface StudyOpening {
+  /** The city whose words must meet the study goals (every word seen, 80% yellow or green). */
+  goalsOf: City
+  /** The motorhome's city, whose boss must fall first when STUDY_AHEAD_LIMIT cities are already open ahead. */
+  bossOf?: City
+}
+
+/** For the city at `index` (a locked one right after an open one), what opens it for study; null otherwise. */
+export function studyOpening(progress: CityProgress[], index: number): StudyOpening | null {
+  const p = progress[index]
+  const before = progress[index - 1]
+  if (!p || p.status !== 'ahead' || !before || (before.status !== 'current' && before.status !== 'early')) return null
+  const early = progress.filter((x) => x.status === 'early').length
+  const current = progress.find((x) => x.status === 'current')
+  return { goalsOf: before.city, bossOf: early >= STUDY_AHEAD_LIMIT ? current?.city : undefined }
 }

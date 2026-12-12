@@ -4,7 +4,7 @@ import { CUSTOMS_QUESTIONS } from '../game/customs.ts'
 import { FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_TRIES_PER_DAY } from '../game/finalBoss.ts'
 import { CITY_KM, KM_SCALE } from '../game/km.ts'
 import { PERFECT_BONUS_SHARE, PLACEMENT_BONUS } from '../game/placement.ts'
-import { BOSS_GREEN_SHARE, BOSS_READY_SHARE } from '../game/progress.ts'
+import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, STUDY_AHEAD_LIMIT } from '../game/progress.ts'
 import { fmt, SHELVES, SPARE_TIRE } from '../game/shop.ts'
 import { HOTEL } from '../game/vacation.ts'
 import { DICTATION_PACK_PRICE } from '../dictation/packs.ts'
@@ -76,7 +76,8 @@ export const MANUAL: ManualGroup[] = [
           'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 amarelas ou verdes e 15 verdes. Na tela do chefão aparece também o que ainda falta. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
-          `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e a próxima cidade abre. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
+          `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e o motorhome segue para a próxima cidade. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
+          `**Estudar à frente:** você não precisa esperar o chefão para ter palavras novas. Quando a cidade tem todas as palavras vistas e ${ready} delas 🟡 ou 🟢, a próxima já abre para estudo (📖 no mapa). Dá para estudar até ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome. Os chefões seguem em ordem: o de uma cidade só abre depois que você vence o da anterior.`,
           `**Perdendo:** tente de novo na hora, com perguntas novas. Depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, espere ${BOSS_RETRY_HOURS} horas.`,
           'A última cidade de cada trecho tem um chefão igual ao das outras. Vencendo, abre a 🛂 Aduana do trecho.',
           'Toque no ⓘ ao lado de uma cidade aberta para ler uma curiosidade sobre o lugar.',
@@ -209,7 +210,7 @@ export const MANUAL: ManualGroup[] = [
           'As revisões vêm na ordem de maior risco de esquecer. As que não cabem ficam para o dia seguinte.',
           'Só as revisões que venciam hoje gastam a meta. Treinar palavras que não venciam (Revisitar a cidade, 🔁 Revisões) não tira vaga do plano, e a repetição de um erro na mesma sessão também não conta.',
           'Sobrou vaga de revisão? Ela vira palavra nova, até metade da meta.',
-          'As novas vêm das cidades já abertas. Quando as da cidade atual acabam, o ⓘ do plano avisa: a próxima cidade abre depois do chefão.',
+          'As novas vêm das cidades já abertas, inclusive as que abrem para estudo à frente do motorhome. Quando elas acabam, o ⓘ do plano avisa o que abre a próxima.',
           'O plano vira à meia-noite, mesmo com o app aberto.',
           '**Modo recuperação:** se as revisões atrasadas passarem da meta inteira, as novas pausam até tudo caber de novo.',
           '**Sessão do dia** mistura novas e revisões. Também há **Só novas** (dentro da meta) e **Só revisão** (todas as vencidas, sem limite).',
@@ -453,6 +454,7 @@ export const MANUAL: ManualGroup[] = [
           'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
+          '**🏋️ Treinar as palavras:** na tela do pacote, treina até 20 palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia; acertar de novo no mesmo dia não mexe na agenda, e errar volta o card para 🔴.',
           `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira.`,
           `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
           `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,
