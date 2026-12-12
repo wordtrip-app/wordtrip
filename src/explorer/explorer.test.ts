@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { buildQueue } from '../study/session.ts'
-import { captureWord, explorerSenseId, journalEntryOf, makeGap, sentenceWith } from './explorer.ts'
+import { captureWord, explorerSenseId, groupByLetter, journalEntryOf, letterOf, makeGap, senseOfEntry, sentenceWith } from './explorer.ts'
 
 describe('makeGap', () => {
   it('blanks the word or one of its forms', () => {
@@ -74,5 +74,41 @@ describe('saving a word from the dictionary', () => {
     expect(entry?.status).toBe('inbox')
     expect(entry?.sentence).toBe('The old table was a bit wobbly.')
     expect(entry?.source).toBe('Card de table')
+  })
+})
+
+describe('translations of a word of the learner', () => {
+  it('keep the word, the meaning and the sentence apart', () => {
+    const sense = senseOfEntry({
+      id: 7,
+      word: 'before',
+      status: 'ready',
+      createdAt: new Date(),
+      custom: {
+        lemma: 'before',
+        pos: 'adverb',
+        definition: 'earlier in time; previously',
+        gap: { text: 'Can I taste the cheese ____ I buy it?', answer: 'before', pt: 'Posso provar o queijo antes de comprar?' },
+        translationPt: 'antes',
+        meaningPt: 'antes no tempo; anteriormente',
+        synonyms: [],
+      },
+    })
+    expect(sense?.translationPt).toBe('antes')
+    expect(sense?.definitionPt).toBe('antes no tempo; anteriormente')
+    expect(sense?.examples[0].pt).toBe('Posso provar o queijo antes de comprar?')
+  })
+})
+
+describe('Minhas palavras by letter', () => {
+  it('files words under their first letter, in alphabetical order', () => {
+    const groups = groupByLetter(['soar', 'before', 'Blurt', 'grumpy', 'banter', '3D'], (w) => w)
+    expect(groups.map((g) => g.letter)).toEqual(['B', 'G', 'S', '#'])
+    expect(groups[0].items).toEqual(['banter', 'before', 'Blurt'])
+  })
+
+  it('ignores accents and case', () => {
+    expect(letterOf('éclair')).toBe('E')
+    expect(letterOf(' zest')).toBe('Z')
   })
 })

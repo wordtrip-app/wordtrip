@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import LightBadge from '../components/LightBadge.tsx'
@@ -42,6 +42,8 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
   const [manualPos, setManualPos] = useState<PartOfSpeech>(entry.custom?.pos ?? 'noun')
   const [sentence, setSentence] = useState(entry.custom ? entry.custom.gap.text.replace('____', entry.custom.gap.answer) : (entry.sentence ?? ''))
   const [translation, setTranslation] = useState(entry.custom?.translationPt ?? '')
+  const [meaningPt, setMeaningPt] = useState(entry.custom?.meaningPt ?? '')
+  const [sentencePt, setSentencePt] = useState(entry.custom?.gap.pt ?? '')
   const [source, setSource] = useState(entry.source ?? '')
 
   // Base forms of the typed word that exist in the dictionary ("went" → go).
@@ -82,14 +84,24 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
           lemma: current,
           pos: chosenDict ? POS_FROM_DICT[chosenDict.pos] : manualPos,
           definition,
-          gap: gap!,
+          gap: { ...gap!, pt: sentencePt.trim() || undefined },
           translationPt: translation.trim() || undefined,
+          meaningPt: meaningPt.trim() || undefined,
           synonyms: chosenDict?.synonyms ?? [],
         },
       })
     }
     onDone()
   }
+
+  // The Portuguese of the chosen meaning, right under it (shown under the definition and by Traduzir).
+  const meaningField = (
+    <div className="capture meaning-pt">
+      <label htmlFor="ex-meaning-pt"><strong>Tradução do sentido</strong> <span className="muted">(opcional)</span></label>
+      <input id="ex-meaning-pt" value={meaningPt} onChange={(e) => setMeaningPt(e.target.value)} placeholder="O sentido em português" />
+      <p className="muted small-note">É o que o botão Traduzir mostra.</p>
+    </div>
+  )
 
   return (
     <section className="screen">
@@ -106,6 +118,13 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
           </div>
         )}
         {current && normalizeWord(word) !== current && <p className="muted">{normalizeWord(word)} → {current}</p>}
+        {choice?.kind !== 'route' && (
+          <>
+            <label htmlFor="ex-pt"><strong>Tradução da palavra</strong> <span className="muted">(curta, opcional)</span></label>
+            <input id="ex-pt" value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder="Em português, só a palavra" />
+            <p className="muted small-note">Aparece embaixo da palavra quando o card vira.</p>
+          </>
+        )}
       </div>
 
       {!dict && (
@@ -136,13 +155,16 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
         )}
 
         {dictSenses.map((s, i) => (
-          <label key={i} className="sense-option">
+          <Fragment key={i}>
+          <label className="sense-option">
             <input type="radio" name="sense" checked={choice?.kind === 'dict' && choice.index === i} onChange={() => pickDict(i)} />
             <span>
               <span className="badge">{POS_LABEL[s.pos]}</span> {s.definition}
               {s.example && <em className="muted"> "{s.example}"</em>}
             </span>
           </label>
+          {choice?.kind === 'dict' && choice.index === i && meaningField}
+          </Fragment>
         ))}
 
         <label className="sense-option">
@@ -157,6 +179,7 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
             <textarea value={manualDefinition} onChange={(e) => setManualDefinition(e.target.value)} placeholder="Definição curta em inglês" aria-label="Definição em inglês" rows={2} />
           </div>
         )}
+        {choice?.kind === 'manual' && meaningField}
       </div>
 
       {isCustom && (
@@ -165,8 +188,8 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
           <p className="muted">Use a frase onde você encontrou a palavra. A palavra vira a lacuna do card.</p>
           <textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={3} aria-label="Frase do card" placeholder="Uma frase com a palavra" />
           {sentence.trim() && (gap ? <p className="muted">Card: {gap.text}</p> : <p className="warning">A frase precisa conter "{current}" (ou uma forma dela, como "{current}s" ou "{current}ed").</p>)}
-          <label htmlFor="ex-pt"><strong>Tradução</strong> <span className="muted">(opcional, dá para adicionar depois)</span></label>
-          <input id="ex-pt" value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder="Em português" />
+          <label htmlFor="ex-sentence-pt"><strong>Tradução da frase</strong> <span className="muted">(opcional)</span></label>
+          <input id="ex-sentence-pt" value={sentencePt} onChange={(e) => setSentencePt(e.target.value)} placeholder="A frase em português" />
           <label htmlFor="ex-source"><strong>Onde você viu</strong> <span className="muted">(opcional)</span></label>
           <input id="ex-source" value={source} onChange={(e) => setSource(e.target.value)} placeholder="Podcast, série, livro…" />
         </div>

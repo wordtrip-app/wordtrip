@@ -200,6 +200,11 @@ button.link { border: 0; background: none; padding: 0; color: var(--primary); te
 /* Diário de bordo (Explorer) */
 .capture { display: flex; flex-direction: column; gap: 8px; }
 .capture input, .capture textarea, .capture select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.capture .small-note { margin: -4px 0 0; font-size: 0.8rem; }
+.meaning-pt { margin: 0 0 8px 26px; }
+.letter-group > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+.letter-group + .letter-group { border-top: 1px solid var(--border); }
+.letter-group .entry-list li:first-child { border-top: 1px solid var(--border); }
 button.primary.inline { margin-top: 0; }
 .button.small { display: inline-block; padding: 6px 12px; font-size: 0.9rem; }
 .entry-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }

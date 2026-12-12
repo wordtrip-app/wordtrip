@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import { getPhaseOfSense } from '../content/index.ts'
 import type { ExplorerEntry, StudyCard } from '../db/db.ts'
 import { deleteEntry, senseOfEntry } from '../explorer/explorer.ts'
-import { lightOf } from '../study/scheduler.ts'
-import LightBadge from './LightBadge.tsx'
+import { ToneBadge } from './LightBadge.tsx'
 
 /** One word of the Diário de bordo, with its traffic light and actions. */
 export default function EntryRow({ entry, card, showSource = true }: { entry: ExplorerEntry; card?: StudyCard; showSource?: boolean }) {
@@ -13,7 +12,7 @@ export default function EntryRow({ entry, card, showSource = true }: { entry: Ex
     <li>
       <div>
         <div className="entry-title">
-          {card ? <LightBadge light={lightOf(card.fsrs)} /> : <span className="badge">na fila</span>}
+          {card ? <ToneBadge fsrs={card.fsrs} /> : <span className="badge">na fila</span>}
           <strong>{sense?.lemma ?? entry.word}</strong>
           {sense?.translationPt && <span className="muted">· {sense.translationPt}</span>}
         </div>
