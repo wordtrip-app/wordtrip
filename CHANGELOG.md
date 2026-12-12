@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.88 | 12/12 | #? | Melhoria | Até 2 cidades abrem para estudo à frente do motorhome (todas vistas + 80% 🟡/🟢), chefões em ordem; 🏋️ Treinar as palavras no pacote |
+| 1.88 | 12/12 | #173 | Melhoria | Até 2 cidades abrem para estudo à frente do motorhome (todas vistas + 80% 🟡/🟢), chefões em ordem; 🏋️ Treinar as palavras no pacote |
 | 1.87 | 12/12 | #172 | Melhoria | Diário: traduções separadas da palavra, do sentido e da frase; Minhas palavras por letra, com o tom frágil/firme |
 | 1.86 | 12/12 | #171 | Melhoria | Trilha de IPA: cada som mostra erros, acertos e quando volta, com ⓘ sobre como chega ao 🟢; no chefão, as 2 perguntas do mesmo som são sempre de tipos diferentes |
 | 1.85 | 12/12 | #170 | Correção | Selos do topo do card (semáforo, classe, "nova", 🏪 Lojinha) não passam mais da margem: a letra diminui até caber numa linha |
