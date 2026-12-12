@@ -127,6 +127,7 @@ export default function Study() {
         <div className="card">
           <p>{packId ? packEmptyText(packBlock?.block, packBlock?.limit) : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
           {packId && packBlock?.block === 'session' && <Link className="button" to="/estudar">Fazer a Sessão do dia</Link>}
+          {packId && kind === 'pack' && (packBlock?.block === undefined || packBlock.block === 'quota') && <Link className="button" to={`/estudar?tipo=revisit&pacote=${packSlug}`}>🏋️ Treinar as palavras</Link>}
           <Link className="button primary" to={back.to}>{back.label}</Link>
         </div>
       </section>

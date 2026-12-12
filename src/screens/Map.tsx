@@ -16,7 +16,7 @@ import { bestPct, medalFor } from '../game/testStats.ts'
 import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, roundBest } from '../game/finalBoss.ts'
 import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
-import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, routeProgress, type CityProgress } from '../game/progress.ts'
+import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, STUDY_AHEAD_LIMIT, routeProgress, studyOpening, type CityProgress, type StudyOpening } from '../game/progress.ts'
 import { LIGHTS } from '../study/lights.ts'
 import { timeUntil } from '../study/when.ts'
 import { characterIcon, petIcon } from '../game/traveler.ts'
@@ -86,7 +86,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       {muralCount > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
-      <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. Vencendo, a próxima cidade abre.</p>
+      <p className="muted">De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. A próxima cidade já abre para estudo antes disso: basta ver todas as palavras e deixar {Math.round(BOSS_READY_SHARE * 100)}% amarelas ou verdes. Dá para estudar até {STUDY_AHEAD_LIMIT} cidades à frente do motorhome, e os chefões seguem em ordem.</p>
       {locked && (
         <div className="card school-gate">
           <h2>🚧 Estrada fechada para quem ainda não tem CNH</h2>
@@ -110,6 +110,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           <ol className="trail">
             {stops.map((p) => (
               <CityStop key={p.city.phaseId} p={showAsLocked(p)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
+                before={route[route.indexOf(p.city) - 1]} opening={locked ? null : studyOpening(progress, progress.indexOf(p))}
                 traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
             ))}
             {stops.length > 0 && (
@@ -173,7 +174,9 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   )
 }
 
-function CityStop({ p, bosses, now, reward, traveler, motorhome }: { p: CityProgress; bosses: BossAttempt[]; now: Date; reward?: Reward; traveler: string; motorhome?: string }) {
+function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome }: {
+  p: CityProgress; bosses: BossAttempt[]; now: Date; reward?: Reward; before?: City; opening: StudyOpening | null; traveler: string; motorhome?: string
+}) {
   const { city, status } = p
   const pct = Math.round(p.share * 100)
   const reached = status === 'current' || status === 'open'
@@ -186,7 +189,7 @@ function CityStop({ p, bosses, now, reward, traveler, motorhome }: { p: CityProg
   const story = STORIES[city.phaseId]
   const [showStory, setShowStory] = useState(false)
   // Each city folds to its name and landmark; only the current one starts open.
-  const [open, setOpen] = useState(status === 'current')
+  const [open, setOpen] = useState(status === 'current' || status === 'early')
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
       <span className="trail-icon" aria-hidden="true">{status === 'ahead' && !dev ? '🔒' : city.icon}</span>
@@ -218,13 +221,19 @@ function CityStop({ p, bosses, now, reward, traveler, motorhome }: { p: CityProg
             {arrival && <p className="arrival">{arrival}</p>}
           </>
         )}
+        {status === 'early' && city.available && (
+          <p className="muted">📖 Aberta para estudo: as palavras novas daqui já entram na Sessão do dia. O chefão abre depois que você vencer o de {before?.name}.</p>
+        )}
+        {opening && city.available && (
+          <p className="muted">🔒 Abre para estudo quando {opening.bossOf ? <>você vencer o chefão de {opening.bossOf.name} e </> : null}{opening.goalsOf.name} tiver todas as palavras vistas e 80% delas amarelas ou verdes{opening.bossOf ? ` (no máximo ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome)` : ''}.</p>
+        )}
         {status === 'open' && city.available && (
           <>
             <p className="muted">🔓 Aberta desde o começo: estude esta cidade quando quiser (as palavras novas contam no limite do dia).</p>
             <Link className="button" to={`/estudar?tipo=city&cidade=${city.phaseId}`}>📚 Estudar palavras daqui</Link>
           </>
         )}
-        {city.available && (reached || p.learning + p.learned > 0) && (
+        {city.available && (reached || status === 'early' || p.learning + p.learned > 0) && (
           <>
             <div className="trail-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% amarelas ou verdes`}>
               <span className="discovering" style={{ width: `${(p.discovering / p.total) * 100}%` }} />

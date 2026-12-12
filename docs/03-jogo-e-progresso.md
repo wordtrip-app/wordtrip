@@ -32,11 +32,21 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 ## Cidades, desbloqueio e chefões (`progress.ts`, `boss.ts`)
 
 - Status de cada cidade: `done` (chefão vencido), `current` (a primeira não vencida), `open`
-  (aberta desde o início para intermediário/avançado: todo o A1), `ahead`.
-- Palavras novas só vêm de cidades desbloqueadas: todas até a atual (mais o A1 inteiro para
-  intermediário/avançado). A próxima abre quando o chefão da anterior é vencido; a 1ª cidade de
-  um trecho novo abre só quando a Aduana do trecho anterior é vencida (até lá, nenhuma cidade é
-  `current`: o motorhome espera na fila da aduana).
+  (aberta desde o início para intermediário/avançado: todo o A1), `early` (aberta para estudo à
+  frente do motorhome, abaixo), `ahead`.
+- Palavras novas só vêm de cidades desbloqueadas (`unlockedPhaseIds`): todas até a atual (mais o
+  A1 inteiro para intermediário/avançado). Pelo chefão, a próxima abre quando o chefão da anterior
+  é vencido; a 1ª cidade de um trecho novo só vira `current` quando a Aduana do trecho anterior é
+  vencida (até lá, nenhuma cidade é `current`: o motorhome espera na fila da aduana).
+- **Cidades à frente do motorhome** (`early`, `STUDY_AHEAD_LIMIT = 2`, `meetsStudyGoals`): para
+  quem aprende rápido não ficar sem palavras novas enquanto os 🟢 levam tempo, até **2 cidades
+  depois da atual** abrem para estudo, cada uma quando a cidade anterior tem **todas as palavras
+  vistas e 80% 🟡/🟢** (sem a meta de 🟢). Cidade já começada fica aberta. As palavras entram na
+  Sessão do dia normalmente (meta diária e modo recuperação controlam o acúmulo). Km, ⛽, 🏆 e
+  recompensas continuam só com o chefão, e os **chefões seguem em ordem**: o de uma cidade `early`
+  só abre depois que o da anterior é vencido (tela do chefão mostra 🔒). No mapa, a cidade `early`
+  mostra "📖 Aberta para estudo" e o semáforo; a 1ª trancada depois dela diz o que falta
+  (`studyOpening`). Funções de recurso (ditados etc.) usam só o desbloqueio pelo chefão.
 - O **chefão abre** com três metas (`bossGoals`/`meetsBossGoals` em `src/game/progress.ts`):
   **todas** as palavras da cidade já respondidas pelo menos uma vez (com cor), **80%** em 🟡/🟢
   (40 de 50) **e** pelo menos **30%** em 🟢 (15), arredondando para cima. As mesmas metas valem

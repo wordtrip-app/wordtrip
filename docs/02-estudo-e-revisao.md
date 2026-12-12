@@ -178,7 +178,9 @@ que a tela mostra.
 - Novas vêm primeiro das palavras do **Diário de bordo** (Explorador, prioridade), depois da rota
   na ordem das cidades **desbloqueadas**. A ordem em que as novas aparecem é embaralhada. Quando
   as novas das cidades abertas acabam antes da cota, o Plano de hoje mostra menos novas e o ⓘ
-  dele explica por quê ("As novas de X acabaram: a próxima cidade abre depois do chefão.").
+  dele explica por quê ("As novas de X acabaram: a próxima cidade abre quando X tiver todas as palavras vistas e 80%
+  delas amarelas ou verdes", ou "depois do chefão de Y" quando já há 2 cidades à frente; ver
+  docs/03).
 - O Plano de hoje e o Dashboard se recalculam quando o dia vira (`useToday`: relógio a cada 30 s,
   ao voltar para o app ou focar a janela), mesmo com o app aberto desde antes da meia-noite.
 - Estimativa no Plano de hoje: ~12 s por revisão, ~30 s por nova.
@@ -189,7 +191,7 @@ que a tela mostra.
 | `reviews` · Só revisão | todas as revisões vencidas, sem limite |
 | `new` · Só novas | novas dentro da meta (desligado no modo recuperação) |
 | `pack` · pacote da lojinha | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
-| `revisit` · Revisitar a cidade | até 20 palavras já estudadas da cidade, as de maior risco primeiro (vencidas ou não), valendo como revisão |
+| `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
 | `detour` · Desvio | revisões do desvio + até 10 novas, fora do limite diário |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
@@ -202,7 +204,9 @@ motivo: falta a Sessão do dia, cota usada ou modo recuperação).
 própria de novas, separada da trilha: **metade das novas da meta, arredondada para cima, mínimo 5**
 (15 cards → 5; 50 → 8; 100 → 15). Só libera **depois da Sessão do dia** (`sessionDone`, ou nada
 sobrando nela) e pausa no modo recuperação. A degustação conta na cota. O dia guarda
-`packNewCards`; as novas da trilha são `newCards − packNewCards`.
+`packNewCards`; as novas da trilha são `newCards − packNewCards`. Na tela do pacote, depois da
+primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o treino `revisit` do pacote
+(também oferecido no "Tudo em dia!" do pacote), que não gasta a meta.
 
 ## Frases do dia a dia e mini-diálogos
 

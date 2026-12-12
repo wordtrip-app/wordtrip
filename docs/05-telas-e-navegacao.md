@@ -72,6 +72,9 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   chefão, nome do chefão, ⓘ com a curiosidade (PT/EN), prévia de temas e palavras, campo
   "🎁 Definir uma recompensa" (cidade atual), 🏆 com a melhor nota e "🗺️ Revisitar a cidade"
   (vencidas). Cidades sem conteúdo aparecem "em preparação".
+- Cidades abertas para estudo à frente do motorhome (`early`, docs/03) vêm abertas, com
+  "📖 Aberta para estudo…" e o semáforo (sem botão de chefão); a 1ª trancada depois delas diz o que
+  a abre ("🔒 Abre para estudo quando…").
 - Depois da última cidade de cada trecho, a caixa **🛂 Aduana · fim do trecho A1** (`CustomsStop`):
   🔒 e "Abre quando você vencer o chefão de …" antes; aberta, "🚐 … está na fila da aduana", 50
   perguntas, prêmio e botão 🛂 Enfrentar a aduana; vencida, "🛂 Passaporte carimbado" com a

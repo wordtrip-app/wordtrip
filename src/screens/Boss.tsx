@@ -78,8 +78,8 @@ export default function Boss() {
   const dev = useDevMode()
 
   const data = useLiveQuery(async () => {
-    const [cards, attempts, reward, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), phaseId ? db.rewards.get(phaseId) : undefined, getSettings()])
-    return { cards, attempts, reward, progress: routeProgress(cities, phases, cards, attempts, undefined, settings.openedBosses), now: new Date() }
+    const [cards, attempts, reward, settings, me] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), phaseId ? db.rewards.get(phaseId) : undefined, getSettings(), db.profile.get('me')])
+    return { cards, attempts, reward, progress: routeProgress(cities, phases, cards, attempts, me?.level, settings.openedBosses), now: new Date() }
   }, [phaseId])
   useRememberOpenedBosses(data?.progress)
 
@@ -217,6 +217,8 @@ export default function Boss() {
             <p>🏆 Você já venceu este chefão. Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
             <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
           </>
+        ) : progress?.status === 'early' ? (
+          <p className="muted">🔒 Os chefões seguem em ordem: este abre depois que você vencer o de {cities[cities.indexOf(city) - 1]?.name}.</p>
         ) : !progress?.bossReady ? (
           progress && <BossGoals progress={progress} showNow />
         ) : tryAt > now ? (

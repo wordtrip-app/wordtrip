@@ -8,7 +8,7 @@ import StackedBar from '../components/StackedBar.tsx'
 import { packs } from '../content/index.ts'
 import type { Pack } from '../content/types.ts'
 import { db, getSettings, type StudyCard } from '../db/db.ts'
-import { packDailyLimit } from '../study/session.ts'
+import { packDailyLimit, REVISIT_SESSION } from '../study/session.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { useDevMode } from '../dev.ts'
 import { hasPassed, makeBossQuestions, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
@@ -138,6 +138,12 @@ export default function PackScreen() {
             <StackedBar counts={progress.counts} total={progress.total} />
             <p className="muted">{progress.studied} de {progress.total} palavras estudadas. Os pacotes são um estudo extra: depois da Sessão do dia, liberam até {packDailyLimit(goal)} palavras novas por dia (metade das novas da sua meta, no mínimo 5), sem tirar vagas da trilha. As revisões entram também na Sessão do dia.</p>
             <Link className="button primary" to={`/estudar?tipo=pack&pacote=${packSlug(pack)}`}>Estudar o pacote</Link>
+            {progress.studied > 0 && (
+              <>
+                <Link className="button" to={`/estudar?tipo=revisit&pacote=${packSlug(pack)}`}>🏋️ Treinar as palavras</Link>
+                <p className="muted">Até {REVISIT_SESSION} palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia. Acertar de novo no mesmo dia não mexe na agenda; errar volta o card para 🔴.</p>
+              </>
+            )}
           </div>
 
           <div className="card">
