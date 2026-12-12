@@ -31,6 +31,7 @@ import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
 import Flag from '../components/Flag.tsx'
 import LightBadge, { ToneBadge } from '../components/LightBadge.tsx'
+import { OneLine } from '../components/OneLine.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordChips from '../components/WordChips.tsx'
@@ -350,7 +351,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   return (
     <div className={`card study ${answered ? 'study-answered' : ''}`}>
       {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} context={{ sentence: sentenceWith(lookup, fullSentence, sense.definition), source: `Card de ${sense.lemma}` }} />}
-      <div className="study-meta">
+      <OneLine className="study-meta">
         {/* After answering, the light shows the card as it will be saved (same as "Volta em…"). */}
         <ToneBadge fsrs={(updated ?? card).fsrs} />
         <span className="badge">{sense.kind === 'phrase' ? '💬 frase do dia a dia' : POS_PT[sense.pos]}</span>
@@ -358,7 +359,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         {isNew && <span className="badge badge-new">nova</span>}
         {card.source === 'explorer' && <span className="badge">📓 Diário</span>}
         {card.source === 'pack' && <span className="badge">🏪 Lojinha</span>}
-      </div>
+      </OneLine>
 
       {!answered && (
         <>
@@ -633,12 +634,12 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
 
   return (
     <div className="card study">
-      <div className="study-meta">
+      <OneLine className="study-meta">
         <span className="badge">🎭 mini-diálogo</span>
         {isNew && <span className="badge badge-new">nova</span>}
         {card.mode === 'typing' && <span className="badge">⌨️ digitando</span>}
         <span className="study-meta-light"><ToneBadge fsrs={(updated ?? card).fsrs} /></span>
-      </div>
+      </OneLine>
       <p className="definition"><strong>{sense.lemma}</strong> · {dialogue.partner.icon} {dialogue.partner.name}</p>
       <DialoguePlayer dialogue={dialogue} typing={card.mode === 'typing'} helpers accent={accent} soundEffects={soundEffects}
         onHelp={(h) => (h === 'hint' ? setUsedHint(true) : setUsedTranslation(true))}

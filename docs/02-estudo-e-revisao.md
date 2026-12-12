@@ -11,7 +11,7 @@ as sequências que trocam o modo, a origem (`route`, `side-trip`, `explorer`, `p
 vistas na rodada (`seenExamples`).
 
 **Antes de responder:** selos (semáforo com o tom, "🟡 frágil" ou "🟢 firme"; o 🔴 fica só com o emoji; classe gramatical ou "💬 frase do dia a dia", tempo
-verbal da frase, "nova", "📓 Diário", "🏪 Lojinha"), a definição em inglês com 🔊, a frase com
+verbal da frase, "nova", "📓 Diário", "🏪 Lojinha"; sempre numa linha só: se não couberem, a letra diminui até caber), a definição em inglês com 🔊, a frase com
 lacuna e os botões **Traduzir** (abre a definição em português), **Dica** (mostra a primeira letra
 de cada palavra: `w____`) e, em card novo de múltipla escolha, **Já sei**. Cada palavra da frase e
 da definição pode ser tocada para abrir o Dicionário num popup.
