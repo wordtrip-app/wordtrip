@@ -97,7 +97,12 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
 - **Treinar:** cada som é um card FSRS (`ipaCards`), sessões de 10 com até 4 sons novos do
   desafio atual. Perguntas: ouvir uma palavra e escolher o símbolo, ver o símbolo e escolher a
   palavra, par mínimo (ship × sheep). Respostas em `ipaReviews`. Os símbolos seguem o sotaque.
-- Chefão do desafio quando 80% dos sons estão 🟡/🟢 (70% para vencer). Depois de vencer, **👂
+- **Semáforo:** acertar = Bom, errar = Errei (sem a regra da escrita: 🟢 = próxima volta ≥ 21
+  dias). Repetir o som no mesmo dia não mexe na agenda. Sem erros, chega ao 🟢 em 4 a 14 dias.
+  Cada som da lista mostra erros e acertos do treino (de `ipaReviews`; chefões não contam) e
+  quando volta; ⓘ "Como um som chega ao 🟢" ao lado da legenda.
+- Chefão do desafio quando 80% dos sons estão 🟡/🟢 (70% para vencer). Tem 2 perguntas por som
+  (mínimo 10); o mesmo som nunca repete a pergunta: muda o tipo e, se der, a palavra. Depois de vencer, **👂
   Treinar os sons deste desafio** e 🔁 refazer o chefão. Recomendados: desafio 2 após a CNH,
   3 após o chefão da cidade 1, 4 após São Paulo, 5 após o Rio. Final: **🧑‍🌾 Guarda-florestal**
   (20 perguntas de todos os sons) → selo 👂 Ouvido afiado.

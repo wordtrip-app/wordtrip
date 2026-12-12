@@ -235,7 +235,11 @@ button.primary.inline { margin-top: 0; }
 .ipa-sound { border-top: 1px solid var(--border); padding: 6px 0; }
 .ipa-sound summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .ipa-light { flex: 0 0 1.4em; text-align: center; }
-.ipa-symbol { font-size: 1.4rem; font-weight: 700; min-width: 3.5em; font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; }
+.ipa-symbol { font-size: 1.4rem; font-weight: 700; min-width: 3em; font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; }
+.ipa-word { display: flex; flex-direction: column; line-height: 1.25; }
+.ipa-word { flex: 1; min-width: 0; }
+.ipa-word small { font-size: 0.75rem; }
+.ipa-word .nowrap { white-space: nowrap; }
 .ipa-match { margin-left: auto; }
 .ipa-examples { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ipa-pairs { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { IpaCard } from '../db/db.ts'
 import { SOUNDS } from './sounds.ts'
 import { allStageSoundIds, STAGES } from './camping.ts'
-import { answerIpaCard, makeBossTest, makeQuestion, makeSession, NEW_SOUNDS_PER_SESSION, pickSessionSounds, QUESTION_KINDS, SESSION_SIZE } from './training.ts'
+import { answerIpaCard, ipaTallies, makeBossTest, makeQuestion, makeSession, NEW_SOUNDS_PER_SESSION, pickSessionSounds, QUESTION_KINDS, SESSION_SIZE } from './training.ts'
 
 function seeded(seed: number) {
   return () => {
@@ -94,5 +94,27 @@ describe('camping trail', () => {
     const test = makeBossTest(STAGES[0].soundIds, 10, 'US', seeded(5))
     expect(test).toHaveLength(10)
     expect(new Set(test.map((q) => q.sound.id)).size).toBe(STAGES[0].soundIds.length)
+  })
+
+  it.each(['US', 'UK'] as const)('never repeats a question for the same sound in a boss (%s)', (accent) => {
+    for (const [seed, stage] of STAGES.entries()) {
+      const test = makeBossTest(stage.soundIds, Math.max(10, stage.soundIds.length * 2), accent, seeded(seed + 11))
+      for (const id of stage.soundIds) {
+        const own = test.filter((q) => q.sound.id === id)
+        expect(own).toHaveLength(own.length > 0 ? new Set(own.map((q) => q.kind)).size : 0)
+      }
+    }
+  })
+})
+
+describe('ipaTallies', () => {
+  it('counts right and wrong answers per sound', () => {
+    const t = ipaTallies([
+      { soundId: 'schwa', correct: true }, { soundId: 'schwa', correct: false }, { soundId: 'schwa', correct: true },
+      { soundId: 'ae', correct: false },
+    ])
+    expect(t.get('schwa')).toEqual({ right: 2, wrong: 1 })
+    expect(t.get('ae')).toEqual({ right: 0, wrong: 1 })
+    expect(t.get('th-voiced')).toBeUndefined()
   })
 })
