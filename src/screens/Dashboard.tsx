@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import ShareButton from '../components/ShareButton.tsx'
 import Fold from '../components/Fold.tsx'
+import Crowns from '../components/Crowns.tsx'
 import PeriodReports, { TotalReport } from '../components/PeriodReports.tsx'
 import StackedBar from '../components/StackedBar.tsx'
 import { routeCities } from '../game/route.ts'
@@ -193,6 +194,7 @@ export default function Dashboard() {
         </>
       )}
       {(tests.length > 0 || trails.length > 0) && <TestsCard tests={tests} trails={trails} route={route} />}
+      <Crowns />
       <PeriodReports />
     </section>
   )

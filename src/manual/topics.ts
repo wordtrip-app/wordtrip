@@ -97,7 +97,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'chefao-final',
         title: '🏆 Chefão Final: a viagem inteira',
         bullets: [
-          'Depois da 🛂 Aduana do B2 vem o **Chefão Final**, nos Estados Unidos: o Tio Sam confere todo o inglês da viagem.',
+          'Depois da 🛂 Aduana do B2 vem o **Chefão Final**, nos Estados Unidos: o Tio Sam confere todo o inglês da viagem. Ele tem uma caixa própria no mapa, abaixo dos 4 trechos.',
           `São **2 rounds** de ${FINAL_PER_LEVEL * 2} perguntas escritas, sem tradução e sem dica: o Round 1 tem ${FINAL_PER_LEVEL} palavras do A1 e ${FINAL_PER_LEVEL} do A2, misturadas; o Round 2, ${FINAL_PER_LEVEL} do B1 e ${FINAL_PER_LEVEL} do B2.`,
           'Cada round abre com as mesmas metas do chefão, contando todas as palavras dos dois níveis: todas vistas, 80% amarelas ou verdes e 30% verdes. Depois de aberto, não fecha mais.',
           `O Round 2 abre quando você faz ${FINAL_ROUND2_FROM}% ou mais no Round 1.`,
@@ -484,6 +484,8 @@ export const MANUAL: ManualGroup[] = [
           'Toque numa barra de 🚦 Suas palavras ou 🏷️ Por tema para ampliar: o amarelo e o verde se dividem em **frágil** (claro) e **firme** (escuro), com a legenda de quanto é frágil ou firme e quando essas palavras voltam. Toque de novo para voltar às três cores.',
           '**📅 Revisões dos próximos dias:** a coluna de hoje mostra em tom claro as revisões que não cabem na meta. Elas somam, também em tom claro, na coluna de amanhã.',
           'Cada bloco tem um ⓘ com a explicação.',
+          '**💎 Platina:** ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, CNH e mini chefões das trilhas. Pacotes da lojinha, Oficina e Zé Ferrugem não contam. Conquistada, não se perde mais.',
+          '**💯 Zerar o app:** 100% em todas as provas do app, valendo a melhor nota de cada uma. Os blocos pesam 60% (Viagem), 25% (Autoescola e trilhas) e 15% (Lojinha); dentro de cada um, cada prova pesa pelo número de perguntas. Toque num bloco para ver as provas mais perto dos 100%. Chegando a 100%, você ganha o título 🌟 Lenda da Estrada, que fica para sempre.',
           '**🗓️ Relatório por período:** mensal e anual, comparando com o período anterior.',
         ],
       },

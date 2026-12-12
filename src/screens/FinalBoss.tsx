@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ExamGate from '../components/ExamGate.tsx'
+import Flag from '../components/Flag.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import { phases } from '../content/index.ts'
 import { FINAL_BOSS } from '../content/en/stories.ts'
@@ -174,7 +175,7 @@ export default function FinalBoss() {
     <section className="screen">
       <p className="eyebrow">Fim da viagem · Estados Unidos</p>
       <h1>🏆 Chefão Final</h1>
-      <BossCharacter story={{ boss: FINAL_BOSS }} />
+      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country="US" big />} />
       <div className="card boss-intro">
         <p>A prova da viagem inteira, em 2 rounds. Cada round tem {FINAL_PER_LEVEL * 2} perguntas escritas, misturadas, sem tradução e sem dica.</p>
         <div className="final-rounds">

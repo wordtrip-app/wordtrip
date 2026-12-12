@@ -21,6 +21,7 @@
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
 | `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) e, com ele, `expected` e `typed` (desde 1.66, para os Padrões de erros); com a avaliação automática, `autoGraded` e `openedOptions` (desde 1.59) |
 | `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas (`newCards`, com as de pacote; `packNewCards` só as de pacote; `dueReviewsDone` = respostas que gastaram vaga de revisão do plano), km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |
+| `settings` (Platina e 💯) | — | `platinumAt` e `legendAt`: quando a 💎 Platina e o título 🌟 Lenda da Estrada foram conquistados (nunca se perdem) |
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), Aduana (`customs:A1`), Chefão Final (`final:1`, `final:2`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes`; no Chefão Final também `senseIds`, `answered` e `paused` (campos sem índice, sem versão nova do banco) |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |
 | `explorer` | auto | palavras do Diário (caixa de entrada ou prontas, sentido da rota ou próprio, desvio) |

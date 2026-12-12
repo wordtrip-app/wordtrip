@@ -76,8 +76,10 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   🔒 e "Abre quando você vencer o chefão de …" antes; aberta, "🚐 … está na fila da aduana", 50
   perguntas, prêmio e botão 🛂 Enfrentar a aduana; vencida, "🛂 Passaporte carimbado" com a
   melhor nota e 🔁 Refazer a prova. Não entra na contagem de cidades do trecho.
-- No fim do trecho B2, depois da Aduana, a caixa **🏆 Chefão Final · Estados Unidos** (`FinalStop`):
-  🔒 até a Aduana do B2; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
+- Abaixo dos 4 trechos, fora dos retráteis, a caixa **Chefão Final · Estados Unidos** (`FinalStop`),
+  com 🔒 ou a bandeira dos EUA no lugar do ícone. Fechada mostra só o nome e "Tio Sam confere o
+  inglês da viagem inteira"; abre ao tocar (já aberta quando é a próxima parada). Trancada, diz
+  que abre com a Aduana do B2 e qual é o prêmio; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
   🔁 Refazer os rounds.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês), 🧲 ímãs, botão
@@ -104,6 +106,11 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   ("A1 · Brasil", "🏆 12 de 12" à direita), que só aparece quando o 1º chefão do nível é vencido.
   A Aduana do nível aparece no mesmo retrátil (🛂 quando vencida), sem entrar na contagem.
 - 📝 Provas → 🏆 Chefão Final: um retrátil com os 2 rounds (medalha da melhor nota de cada).
+- Depois de 📝 Provas e antes dos relatórios por período, dois retráteis (`Crowns`): **💎 Platina**
+  (fechado: "· 57 de 127 ouros" ou "· conquistada"; aberto: total, barra e a contagem por tipo, e
+  o selo com a data quando conquistada) e **💯 Zerar o app** (fechado: "· 42%"; aberto: total,
+  barra e os 3 blocos com o peso de cada um; tocar num bloco mostra as 3 provas mais perto dos
+  100%; o selo 🌟 Lenda da Estrada com a data quando completo).
 - 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
   título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
   **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/

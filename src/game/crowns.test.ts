@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+import { cities, packs } from '../content/index.ts'
+import type { BossAttempt, SchoolLesson } from '../db/db.ts'
+import { EXAM_ID } from '../school/quiz.ts'
+import { customsId } from './customs.ts'
+import { completion, completionPct, crownTests, platinumGroups, platinumScore, type CrownTest } from './crowns.ts'
+import { finalRoundId } from './finalBoss.ts'
+import { packBossId } from './shop.ts'
+import { TRAIL_BOSSES } from './trailBosses.ts'
+
+const at = new Date('2026-12-12T12:00:00Z')
+const run = (phaseId: string, correct: number, total: number, extra: Partial<BossAttempt> = {}): BossAttempt =>
+  ({ phaseId, at, correct, total, passed: correct / total >= 0.7, ...extra })
+const input = (attempts: BossAttempt[], lessons: SchoolLesson[] = []) => ({ route: cities, attempts, lessons, packs })
+
+describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
+  it('lists every test of the app once', () => {
+    const tests = crownTests(input([]))
+    expect(new Set(tests.map((t) => t.id)).size).toBe(tests.length)
+    expect(tests.filter((t) => t.id.startsWith('en:'))).toHaveLength(cities.length)
+    expect(tests.filter((t) => t.id.startsWith('customs:'))).toHaveLength(4)
+    expect(tests.filter((t) => t.id.startsWith('final:'))).toHaveLength(2)
+    expect(tests.filter((t) => t.block === 'shop')).toHaveLength(packs.length)
+    expect(tests.every((t) => t.best === 0 && !t.gold)).toBe(true)
+  })
+
+  it('counts golds for the Platina, with the two Final Boss rounds as one', () => {
+    const city = cities[0].phaseId
+    const attempts = [run(city, 18, 20), run(customsId('A1'), 40, 50), run(EXAM_ID, 25, 30), run(finalRoundId(1), 80, 100), run(packBossId(packs[0].id), 20, 20)]
+    const groups = platinumGroups(crownTests(input(attempts)), attempts)
+    const byId = Object.fromEntries(groups.map((g) => [g.id, g]))
+    expect(byId.cities).toMatchObject({ gold: 1, total: cities.length })
+    expect(byId.customs).toMatchObject({ gold: 1, total: 4 })
+    expect(byId.final).toMatchObject({ gold: 0, total: 1 })
+    expect(byId.cnh).toMatchObject({ gold: 1, total: 1 })
+    // Shop packs stay out of the Platina.
+    expect(platinumScore(groups).gold).toBe(3)
+    expect(platinumScore(groups).won).toBe(false)
+  })
+
+  it('wins the Platina with gold everywhere, even a city skipped by placement', () => {
+    const skipped = run(cities[0].phaseId, 0, 1, { passed: true, skipped: true })
+    const tests = crownTests(input([skipped])).map((t): CrownTest => (t.id === cities[0].phaseId ? t : { ...t, gold: true }))
+    const groups = platinumGroups(tests, [run(finalRoundId(1), 70, 100), run(finalRoundId(2), 70, 100)])
+    expect(platinumScore(groups).won).toBe(true)
+    // A skipped city is gold for the Platina, but 0% for the 💯 until it is redone.
+    expect(tests.find((t) => t.id === cities[0].phaseId)).toMatchObject({ gold: true, best: 0 })
+  })
+
+  it('weighs the 💯 by questions inside each block and 60/25/15 between blocks', () => {
+    const tests: CrownTest[] = [
+      { id: 'a', name: 'a', block: 'trip', size: 20, best: 1, gold: true },
+      { id: 'b', name: 'b', block: 'trip', size: 80, best: 0.5, gold: false },
+      { id: 'c', name: 'c', block: 'school', size: 10, best: 0.8, gold: true },
+      { id: 'd', name: 'd', block: 'shop', size: 20, best: 0.2, gold: false },
+    ]
+    const { share, blocks } = completion(tests)
+    expect(blocks.map((b) => b.share)).toEqual([0.6, 0.8, 0.2])
+    expect(share).toBeCloseTo(0.6 * 0.6 + 0.25 * 0.8 + 0.15 * 0.2)
+    expect(blocks[0].closest.map((t) => t.id)).toEqual(['b'])
+    expect(completionPct(0.999)).toBe(99)
+    expect(completionPct(1)).toBe(100)
+  })
+
+  it('reads the trail mini bosses from their saved rows', () => {
+    const boss = TRAIL_BOSSES[0]
+    const tests = crownTests(input([], [{ id: boss.id, best: 9, total: 10, passedAt: at }]))
+    expect(tests.find((t) => t.id === boss.id)).toMatchObject({ size: 10, best: 0.9, gold: true, block: 'school' })
+  })
+})

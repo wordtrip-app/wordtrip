@@ -93,9 +93,10 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 
 ## 🏆 Chefão Final: a prova da viagem inteira (`finalBoss.ts`, tela `FinalBoss`)
 
-- Caixa própria no mapa, no fim do trecho B2, depois da Aduana (`FinalStop`): 🔒 até passar na
-  🛂 Aduana do B2; depois, 🏆 "Chefão Final · Estados Unidos". Personagem: o Tio Sam
-  (`FINAL_BOSS` em `stories.ts`). Rota `/chefao-final`.
+- Caixa própria no mapa, fora dos retráteis dos trechos, logo abaixo do Trecho 4 (`FinalStop`):
+  🔒 até passar na 🛂 Aduana do B2; depois, a bandeira dos EUA (SVG, `Flag` "US"). Personagem: o
+  Tio Sam (`FINAL_BOSS` em `stories.ts`), também com a bandeira. O troféu continua 🏆. Rota
+  `/chefao-final`.
 - **2 rounds** de 100 perguntas escritas, sem tradução e sem dica: Round 1 = 50 palavras do A1 +
   50 do A2; Round 2 = 50 do B1 + 50 do B2, misturadas na ordem. Ids `final:1` e `final:2`.
 - **Medalha por round** pela melhor nota (🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%). O **🏆** vem com 70% nos
@@ -228,6 +229,25 @@ os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`
   é recalculado do histórico (`hotelLedger`).
 - Calendário: 🏁 estudou, 🛞 estepe, 🏨 hotel, 🚩 sem estudo; hoje destacado até valer; dias antes
   do primeiro estudo ficam neutros.
+
+## 💎 Platina e 💯 Zerar o app (`crowns.ts`, componente `Crowns`)
+
+As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
+salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
+mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve") e os mini chefões dos
+pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
+
+- **💎 Platina:** ouro (70% ou mais) em todas as provas do "jogo base", contadas por tipo
+  (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆), CNH e
+  mini chefões das trilhas. Pacotes da lojinha ficam fora (como DLC). Cidade e Aduana puladas pelo
+  nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
+  perde, mesmo quando entra prova nova.
+- **💯 Zerar o app:** cada prova vale a sua **melhor nota** (0 se nunca feita; cidade pulada pelo
+  nivelamento = 0 até ser refeita; pacote não comprado = 0). Dentro de cada bloco, a prova pesa
+  pelo nº de perguntas (cidade 20, Aduana 50, round 100, CNH 30, pacote 20, trilha = o total salvo
+  ou 10 se nunca feita). Blocos com peso fixo (`COMPLETION_BLOCKS`): 🗺️ Viagem 60%, 🏫 Autoescola e
+  trilhas 25%, 🏪 Lojinha 15%. O % mostrado arredonda para baixo (99% até completar). Com 100%, o
+  título **🌟 Lenda da Estrada** vai para `settings.legendAt` e fica para sempre.
 
 ## Recompensas, recados e relatórios
 

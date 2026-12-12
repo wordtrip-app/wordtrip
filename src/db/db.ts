@@ -60,6 +60,10 @@ export interface Settings {
   lastBackupAt?: Date
   /** Cities whose boss already opened once (phase ids): a boss never closes again after opening. */
   openedBosses?: string[]
+  /** When the 💎 Platina was won (it is never lost, even when new tests arrive). */
+  platinumAt?: Date
+  /** When 💯 reached 100% and the title 🌟 Lenda da Estrada was won (kept for good). */
+  legendAt?: Date
   /** Motivational pop-ups already shown (ids like `streak:7`), so each one appears once. */
   cheersShown?: string[]
   /** Modo iniciante: the definition's translation comes open on every card, with no penalty. */
