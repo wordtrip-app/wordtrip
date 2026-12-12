@@ -198,8 +198,17 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   na rota, o sentido é estudado antes ("encontrada na estrada"). Se não, ele completa o card:
   escolhe o sentido no WordNet ou escreve a definição, e dá uma frase sua (a lacuna é gerada,
   `makeGap`). Sentido próprio tem id `ex:<id>`. Tem prioridade nas novas do dia, dá km e
-  estatística, mas não libera chefões. Ao escolher um sentido do dicionário, a tradução vem
-  sugerida quando o app conhece a palavra (`synonymPt`). O título da tela tem ⓘ com o resumo.
+  estatística, mas não libera chefões. Três traduções opcionais, cada uma só no seu lugar do card:
+  da **palavra** (`translationPt`, logo abaixo do campo da palavra; mostrada sob a palavra), do
+  **sentido** (`meaningPt`, abaixo do sentido escolhido; vira `definitionPt`, sob a definição e no
+  Traduzir) e da **frase** (`gap.pt`, sob a frase). Ao escolher um sentido do dicionário, a
+  tradução da palavra vem sugerida quando o app conhece a palavra (`synonymPt`). O título da tela
+  tem ⓘ com o resumo.
+- **Minhas palavras:** um retrátil por letra (`groupByLetter`: só letras com palavra, sem acento,
+  "#" no fim), todos fechados, palavras em ordem alfabética; ao lado, "N palavras · X% ✔️"
+  (acertos das respostas, sem provas). Cada palavra mostra o semáforo com o tom (`ToneBadge`).
+- **Apagar:** some a entrada e o card do sentido próprio (`deleteEntry`); km, ⛽, totais do dia e
+  respostas em `reviews` ficam. Recadastrar cria id novo: card do zero, conta de novo como nova.
 - **Guardar no Diário pelo dicionário:** palavra fora da rota e da lojinha que existe no WordNet
   ganha o botão **📓 Guardar no Diário** (popup e aba do Dicionário). Vai para a caixa de entrada
   com a frase do card onde foi tocada (`sentenceWith`: a frase, ou a definição se a palavra

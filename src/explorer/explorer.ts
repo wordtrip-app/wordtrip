@@ -55,7 +55,7 @@ export function senseOfEntry(entry: ExplorerEntry): Sense | undefined {
     ipaUK: '',
     cefr: 'A1', // not used for explorer words
     definition: w.definition,
-    definitionPt: w.translationPt ?? '',
+    definitionPt: w.meaningPt ?? '',
     translationPt: w.translationPt ?? '',
     examples: [w.gap],
     synonyms: w.synonyms,
@@ -98,6 +98,25 @@ export function sentenceWith(word: string, sentence: string, definition: string)
 export async function journalEntryOf(lemma: string): Promise<ExplorerEntry | undefined> {
   const target = lemma.toLowerCase()
   return db.explorer.filter((e) => (e.custom?.lemma ?? e.word).toLowerCase() === target).first()
+}
+
+/** The letter a word is filed under in "Minhas palavras": its first letter without accents, or "#". */
+export function letterOf(word: string): string {
+  const first = word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().charAt(0).toUpperCase()
+  return /[A-Z]/.test(first) ? first : '#'
+}
+
+/** Items grouped by the letter of their word, letters in order ("#" last) and words alphabetical inside. */
+export function groupByLetter<T>(items: T[], wordOf: (item: T) => string): { letter: string; items: T[] }[] {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const letter = letterOf(wordOf(item))
+    groups.set(letter, [...(groups.get(letter) ?? []), item])
+  }
+  const order = (l: string) => (l === '#' ? 'ZZ' : l)
+  return [...groups]
+    .sort(([a], [b]) => (order(a) < order(b) ? -1 : 1))
+    .map(([letter, list]) => ({ letter, items: [...list].sort((a, b) => wordOf(a).localeCompare(wordOf(b), 'en', { sensitivity: 'base' })) }))
 }
 
 /** Removes an entry. A word of the learner's own also loses its card; a route word stays on the route. */

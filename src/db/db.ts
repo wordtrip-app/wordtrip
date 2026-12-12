@@ -149,10 +149,12 @@ export interface ExplorerWord {
   pos: PartOfSpeech
   /** English definition (chosen from the dictionary or written by the learner). */
   definition: string
-  /** The learner's sentence with the word replaced by `____`, and the word as written there. */
+  /** The learner's sentence with the word replaced by `____`, the word as written there and, optionally, its Portuguese (`pt`). */
   gap: GapSentence
-  /** Portuguese translation, optional (can be added later). */
+  /** Portuguese translation of the word alone ("antes"), shown under the word; optional. */
   translationPt?: string
+  /** Portuguese translation of the chosen meaning, shown under the definition and by Traduzir; optional. */
+  meaningPt?: string
   synonyms: string[]
 }
 
