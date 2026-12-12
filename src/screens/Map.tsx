@@ -116,7 +116,6 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
               <CustomsStop cefr={leg.cefr} cities={stops.map((p) => p.city)} next={route[route.indexOf(stops[stops.length - 1].city) + 1]} bosses={bosses} now={now} locked={locked}
                 traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
             )}
-            {leg.cefr === 'B2' && stops.length > 0 && <FinalStop bosses={bosses} locked={locked} motorhome={profile?.motorhomeName} />}
           </ol>
         )
         const heading = <>Trecho {i + 1} · {leg.name} <span className="muted">· {leg.cefr} · {done} de {stops.length} cidades</span></>
@@ -127,6 +126,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           </details>
         )
       })}
+      <ol className="trail final-trail"><FinalStop bosses={bosses} locked={locked} motorhome={profile?.motorhomeName} /></ol>
 
       <div className="card">
         <h2>🚐 {profile?.motorhomeName ?? 'Seu motorhome'}</h2>
@@ -309,14 +309,19 @@ function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorh
 /** 🏆 The Final Boss, after the B2 customs: two rounds, a medal for each, the 🏆 with gold in both. */
 function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locked: boolean; motorhome?: string }) {
   const status = locked || !finalReached(bosses) ? 'ahead' : finalTrophy(bosses) ? 'done' : 'current'
+  // Folds to its name and character, like the cities; it starts open only while it is the next stop.
+  const [open, setOpen] = useState(status === 'current')
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
-      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : '🏆'}</span>
+      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : <Flag country="US" big />}</span>
       <div className="trail-body">
-        <strong>Chefão Final · Estados Unidos</strong>
-        <p className="muted trail-landmark">{FINAL_BOSS.name.split(',')[0]} confere o inglês da viagem inteira</p>
-        {status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2.</p>}
-        {status !== 'ahead' && (
+        <div className="trail-head">
+          <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}><strong>Chefão Final · Estados Unidos</strong></button>
+          <button className="trail-toggle trail-chevron" aria-hidden="true" tabIndex={-1} onClick={() => setOpen((v) => !v)}>{open ? '▾' : '▸'}</button>
+        </div>
+        <button className="trail-toggle" tabIndex={-1} onClick={() => setOpen((v) => !v)}><p className="muted trail-landmark">{FINAL_BOSS.name.split(',')[0]} confere o inglês da viagem inteira</p></button>
+        {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ Chave das Américas.</p>}
+        {open && status !== 'ahead' && (
           <>
             {status === 'current' && <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está estacionado na Times Square</p>}
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}

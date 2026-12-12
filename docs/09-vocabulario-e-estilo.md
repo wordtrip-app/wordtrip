@@ -17,6 +17,8 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Aduana** (🛂) | prova do trecho todo, numa caixa depois da última cidade; não é cidade | "chefão da fronteira" |
 | **Chefão** | prova de uma cidade do mapa (🏆) | — |
 | **Chefão Final** (🏆) | prova da viagem inteira, em 2 rounds, depois da Aduana do B2; personagem Tio Sam; prêmio 🗝️ Chave das Américas | "Chefão de Nova York" |
+| **Platina** (💎) | ouro em todas as provas do jogo base (sem pacotes) | "troféu de platina" |
+| **Zerar o app** (💯) | 100% em todas as provas do app; completo dá o título **🌟 Lenda da Estrada** | "completar", "100% do jogo" |
 | **Round** | cada metade do Chefão Final (Round 1 = A1 + A2, Round 2 = B1 + B2) | "parte", "fase" |
 | **Mini chefão** | prova de um desafio de trilha, de um pacote ou do rival (🥇) | "chefão" para esses |
 | **Chefão final** | Chefão dos números, Guarda-florestal (IPA) | — |

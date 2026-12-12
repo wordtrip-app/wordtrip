@@ -36,10 +36,10 @@ function Stripes({ dir, bands }: { dir: 'h' | 'v'; bands: [string, number][] }) 
   )
 }
 
-export default function Flag({ country }: { country: Country }) {
+export default function Flag({ country, big = false }: { country: Country; big?: boolean }) {
   const stripes = STRIPES[country]
   return (
-    <svg className="flag" viewBox="0 0 28 20" width="21" height="15" role="img" aria-label={LABEL[country]}>
+    <svg className="flag" viewBox="0 0 28 20" width={big ? 34 : 21} height={big ? 24 : 15} role="img" aria-label={LABEL[country]}>
       {stripes && <Stripes {...stripes} />}
       {country === 'AR' && <circle cx="14" cy="10" r="2.4" fill="#f6b40e" />}
       {(country === 'EC' || country === 'MX') && <circle cx="14" cy="10" r="2.6" fill={country === 'EC' ? '#8b6b2e' : '#8a5a2b'} />}

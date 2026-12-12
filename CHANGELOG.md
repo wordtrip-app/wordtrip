@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.84 | 12/12 | #169 | Novidade | 💎 Platina e 💯 Zerar o app no Dashboard (com o título 🌟 Lenda da Estrada); caixa do Chefão Final fora do Trecho 4, retrátil, com a bandeira dos EUA |
 | 1.83 | 11/12 | #168 | Novidade | 🏆 Chefão Final depois da Aduana do B2: Tio Sam, 2 rounds de 100 (A1 + A2, B1 + B2) com medalha por round, 🏆 com 70% nos dois (+1.000 ⛽ e 🗝️ Chave das Américas), pausa na metade e sem repetir palavra em 24 h |
 | 1.82 | 11/12 | #167 | Melhoria | Selo do semáforo no topo do card já mostra a cor e o tom novos depois de responder (ex.: 🟡 firme → 🟢 frágil) |
 | 1.81 | 11/12 | #166 | Melhoria | Dicionário: cada sentido com tom e quando volta, ☆ e 🚨, tradução da definição e "4 erros · 2 acertos · 📍 cidade"; IPA e 🔊 ao lado da palavra; box "Seus cards desta palavra" saiu; ⓘ no título |

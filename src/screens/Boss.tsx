@@ -3,7 +3,7 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCard } from '../share/cards.ts'
 import { STORIES, type CityStory } from '../content/en/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
@@ -377,10 +377,10 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   )
 }
 
-export function BossCharacter({ story }: { story: Pick<CityStory, 'boss'> }) {
+export function BossCharacter({ story, icon }: { story: Pick<CityStory, 'boss'>; icon?: ReactNode }) {
   return (
     <div className="card boss-character">
-      <span className="boss-character-icon" aria-hidden="true">{story.boss.icon}</span>
+      <span className="boss-character-icon" aria-hidden="true">{icon ?? story.boss.icon}</span>
       <div>
         <p className="muted">Seu adversário</p>
         <strong>{story.boss.name}</strong>

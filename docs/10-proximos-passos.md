@@ -8,14 +8,6 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ✅ **💎 Platina** (2ª coroa do final, aprovada em 11/12): 🥇/🏆 em todas as provas do "jogo
-  base" (80 cidades, 4 Aduanas, Chefão Final, CNH e mini chefões das trilhas). Pacotes da lojinha
-  ficam fora (como DLC), Oficina e Zé também. Conquistada, nunca se perde. Maquete antes do código.
-- ✅ **💯 Zerar o app** (3ª coroa, aprovada em 11/12): barra no Dashboard com a melhor nota de cada
-  prova, pesada pelo nº de perguntas dentro de blocos fixos (Viagem 60%, Autoescola e trilhas 25%,
-  Lojinha 15%); ao tocar, os 3 blocos. Cidade pulada pelo nivelamento precisa ser refeita. 100% =
-  título **🌟 Lenda da Estrada**, que fica mesmo se a barra cair com conteúdo novo. Maquete antes.
-
 - ✅ **Jogo "Who am I?"** (estilo Perfil, no B2): cartas "I am a place / an object / a job" com até
   10 dicas em inglês, da mais difícil para a mais fácil; menos dicas = mais km e ⛽. Baralhos:
   Lugares dos EUA, Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças. O

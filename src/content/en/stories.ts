@@ -23,7 +23,8 @@ export const CUSTOMS_OFFICERS: Record<Cefr, { name: string; about: string }> = {
 
 /** 🏆 The Final Boss, after the B2 customs: the written test of the whole trip, in two rounds. */
 export const FINAL_BOSS = {
-  icon: '🏆',
+  // Drawn as the SVG flag on screen (flag emojis don't render on Windows); the 🏆 is the trophy.
+  icon: '🇺🇸',
   name: 'Tio Sam, dos Estados Unidos',
   about: 'O símbolo dos Estados Unidos aponta para você: "I want YOU!". Antes de entregar a Chave das Américas, ele confere todo o inglês da viagem, do Brasil a Nova York.',
 }
