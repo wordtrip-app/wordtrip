@@ -632,9 +632,12 @@ button.recording { border-color: var(--red); color: var(--red); }
 .inline-audio button.icon { font-size: 1.1rem; padding: 0 3px; vertical-align: middle; }
 .card.study { padding: 12px 14px; }
 .study .verdict { margin: 0 -14px; }
-.study .study-meta { flex-wrap: nowrap; gap: 4px; }
-.study .study-meta .badge { font-size: 0.72rem; padding: 2px 8px; white-space: nowrap; }
-.study .study-meta .light-badge, .study .study-meta-light { font-size: 0.8rem; white-space: nowrap; }
+.study .study-meta { flex-wrap: nowrap; gap: 0.3em; }
+.study .study-meta .badge { font-size: 0.72em; padding: 0.2em 0.7em; white-space: nowrap; }
+.study .study-meta > .light-badge, .study .study-meta-light { font-size: 0.8em; white-space: nowrap; }
+.study .study-meta-light .light-badge { font-size: 1em; }
+.study .study-meta .light-badge { padding: 0.15em 0.8em 0.15em 0.3em; gap: 0.4em; }
+.study .study-meta .light-dot { width: 1.4em; height: 1.4em; font-size: 1.05em; }
 /* The new color and when the card comes back sit beside Continuar, always in view. */
 .study .sticky-action { display: flex; align-items: center; gap: 10px; }
 .study .sticky-action .light-change { flex: 0 1 auto; gap: 4px; font-size: 0.85rem; line-height: 1.2; }
