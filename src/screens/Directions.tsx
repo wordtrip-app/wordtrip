@@ -11,7 +11,7 @@ import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 import {
-  BOSS_PASS, BOSS_ROUTES, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
+  BOSS_AFTER, BOSS_PASS, BOSS_ROUTES, bossReady, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
   TRAIN_ROUND, wordRound, type DirectionsChallenge, type DirectionsMap, type DirectionsQuestion, type Route,
 } from '../directions/trail.ts'
 
@@ -32,7 +32,13 @@ export default function Directions() {
 
 function Trail() {
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
-  if (!lessons) return <section className="screen"><p className="muted">Carregando a trilha…</p></section>
+  // Training answers per challenge (practice log), so the mini boss waits for a round of each.
+  const trained = useLiveQuery(async () => {
+    const out = new Map<string, number>()
+    for (const p of await db.practiceLog.where('source').equals('directions').toArray()) if (p.detail) out.set(p.detail, (out.get(p.detail) ?? 0) + 1)
+    return out
+  })
+  if (!lessons || !trained) return <section className="screen"><p className="muted">Carregando a trilha…</p></section>
   const beaten = (id: string) => !!lessons.find((l) => l.id === directionsLessonId(id))?.passedAt
   return (
     <section className="screen">
@@ -43,13 +49,15 @@ function Trail() {
         const open = challengeOpen(i, beaten)
         const won = beaten(c.id)
         const soon = !c.words.length
+        const done = trained.get(c.id) ?? 0
+        const ready = bossReady(done, won)
         return (
           <details key={c.id} className={`card ipa-stage ${open ? '' : 'locked'} ${won ? 'won' : ''}`} open={open && !won} data-next-challenge={(open && !won && !soon) || undefined}>
             <summary>
               {(() => {
                 const boss = trailBossSummary(lessons.find((l) => l.id === directionsLessonId(c.id)))
                 return <ChallengeHead icon={c.icon} label={`Desafio ${i + 1}`} medal={open ? boss?.medal : soon ? '🚧' : '🔒'} title={c.name}
-                  detail={boss?.detail ?? (open ? 'aberto' : soon ? 'em breve' : `abre ao vencer o Desafio ${i}`)} />
+                  detail={boss?.detail ?? (open ? `${Math.min(done, BOSS_AFTER)} de ${BOSS_AFTER} respostas de treino` : soon ? 'em breve' : `abre ao vencer o Desafio ${i}`)} />
               })()}
             </summary>
             <p>{c.about}</p>
@@ -58,7 +66,9 @@ function Trail() {
               <div className="stage-actions">
                 <Link className="button" to={`/direcoes?desafio=${c.id}&modo=palavras`}>✍️ Treinar as palavras ({TRAIN_ROUND})</Link>
                 <Link className="button" to={`/direcoes?desafio=${c.id}&modo=caminho`}>🗺️ Siga o caminho ({ROUTE_ROUND} rotas)</Link>
-                <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/direcoes?desafio=${c.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : 'Mini chefão'} ({BOSS_WORDS + BOSS_ROUTES} perguntas)</Link>
+                {ready
+                  ? <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/direcoes?desafio=${c.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : 'Mini chefão'} ({BOSS_WORDS + BOSS_ROUTES} perguntas)</Link>
+                  : <p className="muted">⚔️ O mini chefão aparece depois de {BOSS_AFTER} respostas de treino (uma rodada de palavras e uma do Siga o caminho). Faltam {BOSS_AFTER - done}.</p>}
               </div>
             )}
           </details>

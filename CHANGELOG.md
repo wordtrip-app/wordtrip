@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.93 | 13/12 | #178 | Correção | 🧭 Direções: o mini chefão de cada desafio só aparece depois de uma rodada de palavras e uma do Siga o caminho |
 | 1.93 | 13/12 | #178 | Melhoria | Pacote da lojinha: textos curtos, com o detalhe num ⓘ que leva ao manual |
 | 1.92 | 13/12 | #177 | Conteúdo | 🧭 Direções completa: desafio 5 GPS com 30 palavras (feet, miles, saídas, faixas) e Siga o caminho só ouvindo numa rodovia |
 | 1.91 | 13/12 | #176 | Conteúdo | 🧭 Direções, desafio 4 No transporte: 30 palavras (táxi, ônibus, metrô) e Siga o caminho num mapa de metrô com baldeação |

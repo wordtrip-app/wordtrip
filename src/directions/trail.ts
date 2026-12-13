@@ -67,6 +67,8 @@ export const TRAIN_ROUND = 10
 export const ROUTE_ROUND = 6
 /** The mini boss: words and routes mixed. */
 export const BOSS_WORDS = 14
+/** Training answers in a challenge (words or routes) before its mini boss shows up: a round of each. */
+export const BOSS_AFTER = TRAIN_ROUND + ROUTE_ROUND
 export const BOSS_ROUTES = 6
 
 /**
@@ -409,6 +411,9 @@ export function routeRound(c: DirectionsChallenge, size: number, rng: Rng = Math
 export function bossRound(c: DirectionsChallenge, rng: Rng = Math.random): DirectionsQuestion[] {
   return shuffle([...wordRound(c, BOSS_WORDS, rng), ...routeRound(c, BOSS_ROUTES, rng)], rng)
 }
+
+/** Whether the mini boss button shows: after training (a round of words and one of routes), or once beaten. */
+export const bossReady = (trained: number, won: boolean) => won || trained >= BOSS_AFTER
 
 /** Whether a challenge is open: the first one always, the next ones after the mini boss before them. */
 export const challengeOpen = (index: number, beaten: (id: string) => boolean) =>

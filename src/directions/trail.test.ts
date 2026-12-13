@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bossRound, BOSS_ROUTES, BOSS_WORDS, CHALLENGES, challengeOpen, routeRound, TOWN, wordRound } from './trail.ts'
+import { BOSS_AFTER, bossReady, bossRound, BOSS_ROUTES, BOSS_WORDS, CHALLENGES, challengeOpen, routeRound, TOWN, wordRound } from './trail.ts'
 
 describe('directions trail', () => {
   const first = CHALLENGES[0]
@@ -29,6 +29,12 @@ describe('directions trail', () => {
     }
     expect(routeRound(first, 6)).toHaveLength(6)
     expect(bossRound(first)).toHaveLength(BOSS_WORDS + BOSS_ROUTES)
+  })
+  it('shows the mini boss only after a round of words and one of routes, or once beaten', () => {
+    expect(bossReady(0, false)).toBe(false)
+    expect(bossReady(BOSS_AFTER - 1, false)).toBe(false)
+    expect(bossReady(BOSS_AFTER, false)).toBe(true)
+    expect(bossReady(0, true)).toBe(true)
   })
   it('opens a challenge with the mini boss before it, never the map', () => {
     expect(challengeOpen(0, () => false)).toBe(true)
