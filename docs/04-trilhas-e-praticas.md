@@ -74,7 +74,9 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   EUA, *first floor* é o térreo.
 - Cada desafio: **✍️ palavras** (rodadas de 10: ver português, ver inglês ou ouvir), **🗺️ Siga o
   caminho** (rodadas de 6: o app lê e mostra instruções e o aluno toca, num mapinha SVG, o lugar
-  aonde elas levam, saindo do 📍) e **⚔️ mini chefão** (14 palavras + 6 caminhos, 70%).
+  aonde elas levam, saindo do 📍) e **⚔️ mini chefão** (14 palavras + 6 caminhos, 70%). O mini
+  chefão só aparece depois de **16 respostas de treino** no desafio (uma rodada de cada, contadas no
+  `practiceLog`, `bossReady`); vencido, fica sempre disponível.
 - Aberta desde o início (útil para quem vai viajar logo).
 
 ## 📝 Gramática (`src/grammar/`)
