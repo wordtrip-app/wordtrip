@@ -10,6 +10,16 @@ describe('directions trail', () => {
     for (const r of first.routes) expect(TOWN.some((p) => p.id === r.to), r.text).toBe(true)
     expect(new Set(TOWN.map((p) => p.id)).size).toBe(TOWN.length)
   })
+  it('every ready challenge has 30 different words and routes that end at a place of its own map', () => {
+    for (const c of CHALLENGES.filter((x) => x.words.length > 0)) {
+      expect(c.words, c.id).toHaveLength(30)
+      expect(new Set(c.words.map((w) => w.en)).size, c.id).toBe(30)
+      expect(new Set(c.words.map((w) => w.pt)).size, c.id).toBe(30)
+      expect(c.routes.length, c.id).toBeGreaterThanOrEqual(BOSS_ROUTES)
+      for (const r of c.routes) expect(c.map.places.some((p) => p.id === r.to), r.text).toBe(true)
+      expect(new Set(c.map.places.map((p) => p.id)).size, c.id).toBe(c.map.places.length)
+    }
+  })
   it('builds rounds with the right answer among four options', () => {
     for (const q of wordRound(first, 10)) {
       if (q.type !== 'word') throw new Error('word expected')
@@ -22,7 +32,9 @@ describe('directions trail', () => {
   })
   it('opens a challenge with the mini boss before it, never the map', () => {
     expect(challengeOpen(0, () => false)).toBe(true)
+    expect(challengeOpen(1, () => false)).toBe(false)
+    expect(challengeOpen(1, (id) => id === 'words')).toBe(true)
     // The next challenges are still being written.
-    expect(challengeOpen(1, () => true)).toBe(false)
+    expect(challengeOpen(2, () => true)).toBe(false)
   })
 })

@@ -12,7 +12,7 @@ import ChallengeHead from '../components/ChallengeHead.tsx'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 import {
   BOSS_PASS, BOSS_ROUTES, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
-  TOWN, TRAIN_ROUND, wordRound, type DirectionsChallenge, type DirectionsQuestion, type Route,
+  TRAIN_ROUND, wordRound, type DirectionsChallenge, type DirectionsMap, type DirectionsQuestion, type Route,
 } from '../directions/trail.ts'
 
 // 🧭 Direções: the trail page, the word rounds, "Siga o caminho" (tap where the directions lead)
@@ -127,7 +127,7 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
       <p className="muted">Pergunta {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
       {q.type === 'word'
         ? <WordCard key={index} q={q} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />
-        : <RouteCard key={index} route={q.route} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />}
+        : <RouteCard key={index} route={q.route} map={challenge.map} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />}
     </section>
   )
 }
@@ -179,13 +179,13 @@ function WordCard({ q, accent, onAnswer, onNext, last }: { q: WordQ; accent: Acc
 const X = (x: number) => 10 + x * 100
 const Y = (y: number) => 300 - y * 100
 
-function RouteCard({ route, accent, onAnswer, onNext, last }: { route: Route; accent: Accent; onAnswer: (ok: boolean) => Promise<number>; onNext: (total: number) => void; last: boolean }) {
+function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Route; map: DirectionsMap; accent: Accent; onAnswer: (ok: boolean) => Promise<number>; onNext: (total: number) => void; last: boolean }) {
   const [picked, setPicked] = useState<string | null>(null)
   const [total, setTotal] = useState(0)
   useEffect(() => { if (canSpeak()) speak(route.text, accent) }, [route, accent])
   const answered = picked !== null
   const ok = picked === route.to
-  const target = TOWN.find((p) => p.id === route.to)!
+  const target = map.places.find((p) => p.id === route.to)!
   const tap = async (id: string) => {
     if (answered) return
     setPicked(id)
@@ -193,18 +193,18 @@ function RouteCard({ route, accent, onAnswer, onNext, last }: { route: Route; ac
   }
   return (
     <div className="card study">
-      <p className="definition">Você está no 📍, olhando para cima do mapa. Siga as instruções e toque no lugar onde você chega.</p>
+      <p className="definition">{map.intro}</p>
       <p className="big-prompt route-text">{route.text}</p>
       <div className="audio-row">
         <button onClick={() => speak(route.text, accent)}>🔊 Ouvir</button>
         <button onClick={() => speak(route.text, accent, true)}>{secondIcon()} {secondLabel()}</button>
       </div>
-      <svg className="town-map" viewBox="0 0 220 320" role="group" aria-label="Mapa do bairro">
-        {[[1, 0, 1, 2.6], [0, 1, 2, 1], [0, 2, 2, 2]].map(([x1, y1, x2, y2], i) => (
+      <svg className="town-map" viewBox="0 0 220 320" role="group" aria-label={map.label}>
+        {map.lines.map(([x1, y1, x2, y2], i) => (
           <line key={i} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} className="town-street" />
         ))}
         <text x={X(1)} y={Y(0) + 6} className="town-start" textAnchor="middle">📍</text>
-        {TOWN.map((p) => {
+        {map.places.map((p) => {
           const state = answered && p.id === route.to ? 'right' : answered && p.id === picked ? 'wrong' : ''
           return (
             <g key={p.id} className={`town-place ${state}`} role="button" aria-label={p.pt} tabIndex={0}
