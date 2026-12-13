@@ -323,7 +323,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Para pedir informação e entender a resposta: na rua, dentro de shoppings, hotéis e aeroportos, no táxi e no GPS. Aberta desde o começo.',
           'Cada desafio tem: **✍️ as palavras**, **🗺️ Siga o caminho** (ouça e toque no mapinha onde as instruções levam) e o **⚔️ mini chefão** (14 palavras e 6 caminhos).',
-          'Desafios: As palavras do caminho, Em lugares fechados, Na rua, No transporte e GPS. Os dois primeiros estão prontos.',
+          'Desafios: As palavras do caminho, Em lugares fechados, Na rua, No transporte e GPS. Os três primeiros estão prontos.',
           'Atenção ao andar: nos EUA, **first floor** é o térreo e **second floor** é o nosso primeiro andar.',
         ],
       },

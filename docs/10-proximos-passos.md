@@ -19,7 +19,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Trilhas da Autoescola
 
-- ✅ **🧭 Direções, desafios 3 a 5**, um por PR: Na rua, No transporte, GPS e instruções longas (já aparecem como "em breve" em `src/directions/trail.ts`).
+- ✅ **🧭 Direções, desafios 4 e 5**, um por PR: No transporte, GPS e instruções longas (já aparecem como "em breve" em `src/directions/trail.ts`).
 - ✅ **📻 Rádio:** o aluno cola a letra de uma música e o app separa as palavras para treinar
   (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito
   autoral). Hoje a peça abre no chefão de Foz com a tela "em construção". O Ronaldo considera
