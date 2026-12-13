@@ -185,8 +185,16 @@ export interface WildcardChallenge {
   verb: string
   /** One line, in Portuguese, about what the challenge covers. */
   about: string
-  /** The verb's own senses first, then its phrasal verbs. */
+  /**
+   * Every card of the challenge: the route's (and shop packs') senses of the verb listed in
+   * `fromRoute` first, then the verb's own senses and phrasal verbs.
+   */
   senses: Sense[]
+  /**
+   * Senses of the verb that already live on the route or in a shop pack. The trail shows them too
+   * (same card, so nobody reviews a meaning twice), with three sentences of its own added to the card.
+   */
+  fromRoute: { id: string; examples: GapSentence[] }[]
 }
 
 export interface Pack {

@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · get. The route already has get (receive), get on, get off, get up and
 // get lost; this challenge brings the other everyday senses and phrasal verbs.
@@ -10,6 +10,28 @@ export const getChallenge: WildcardChallenge = {
   id: 'en:wild:get',
   verb: 'get',
   about: 'Ficar, chegar, comprar, entender… e get along, get over, get by.',
+  fromRoute: [
+    fromRoute('en:get:v:1', [
+      ['I ____ a nice gift from my aunt.', 'got', 'Ganhei um presente legal da minha tia.', 'past simple', ['received']],
+      ['How much do you ____ for this job?', 'get', 'Quanto você recebe por este trabalho?', 'present simple'],
+      ['We didn’t ____ the tickets in the mail.', 'get', 'Não recebemos os ingressos pelo correio.', 'past simple', ['receive']],
+    ]),
+    fromRoute('en:get-on:v:1', [
+      ['Hurry up and ____ the bus!', 'get on', 'Anda logo e sobe no ônibus!', 'imperative'],
+      ['We ____ the plane two hours late.', 'got on', 'Embarcamos no avião duas horas atrasados.', 'past simple'],
+      ['Let the people off before you ____.', 'get on', 'Deixe as pessoas descerem antes de você subir.', 'imperative'],
+    ]),
+    fromRoute('en:get-off:v:1', [
+      ['Where do I ____ for the stadium?', 'get off', 'Onde eu desço para o estádio?', 'present simple'],
+      ['She ____ the train and looked for a taxi.', 'got off', 'Ela desceu do trem e procurou um táxi.', 'past simple'],
+      ['Tell me when to ____, please.', 'get off', 'Me avisa quando descer, por favor.', 'imperative'],
+    ]),
+    fromRoute('en:get-up:v:1', [
+      ['____! You’re going to be late!', 'Get up', 'Levanta! Você vai se atrasar!', 'imperative'],
+      ['On vacation, I ____ late every day.', 'get up', 'Nas férias, eu acordo tarde todo dia.', 'present simple'],
+      ['We ____ early to see the sunrise.', 'got up', 'Levantamos cedo para ver o nascer do sol.', 'past simple'],
+    ]),
+  ],
   senses: [
     wild('get', 2, 'A2', ...G, 'ficar (cansado, escuro, frio…)', 'to become; to start to be in a new state', 'tornar-se; passar a estar num novo estado', [
       ['It ____ dark very early in winter.', 'gets', 'Escurece muito cedo no inverno.', 'present simple'],

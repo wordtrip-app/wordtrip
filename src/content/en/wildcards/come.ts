@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · come. The route already has come (move toward the speaker); this challenge
 // brings the other everyday senses and phrasal verbs. The last challenge of the trail.
@@ -10,6 +10,13 @@ export const comeChallenge: WildcardChallenge = {
   id: 'en:wild:come',
   verb: 'come',
   about: 'Vir junto, ser de (um lugar), vir em cores, chegar em primeiro… e come up with, come across, come true.',
+  fromRoute: [
+    fromRoute('en:come:v:1', [
+      ['____ here! I want to show you something.', 'Come', 'Vem cá! Quero te mostrar uma coisa.', 'imperative'],
+      ['Your sister ____ to see you yesterday.', 'came', 'Sua irmã veio te ver ontem.', 'past simple'],
+      ['Are you ____ to the beach with us?', 'coming', 'Você vem à praia com a gente?', 'present continuous'],
+    ]),
+  ],
   senses: [
     wild('come', 2, 'A2', ...C, 'ir junto, acompanhar', 'to go somewhere with the person who is speaking', 'ir a algum lugar com quem está falando', [
       ['We’re going to the beach. Do you want to ____?', 'come', 'Vamos à praia. Você quer vir junto?', 'present simple'],
@@ -32,7 +39,7 @@ export const comeChallenge: WildcardChallenge = {
       ['If you ____ third, you still get a medal.', 'come', 'Se você ficar em terceiro, ainda ganha medalha.', 'present simple', ['finish']],
     ], ['sports']),
     wild('come', 6, 'A2', ...C, 'chegar (ônibus, estação, dia)', 'to arrive or to happen', 'chegar ou acontecer', [
-      ['The bus ____ every ten minutes.', 'comes', 'O ônibus passa a cada dez minutos.', 'present simple'],
+      ['The next train ____ in five minutes.', 'comes', 'O próximo trem chega em cinco minutos.', 'present simple', ['arrives']],
       ['Winter is ____. Buy a good jacket.', 'coming', 'O inverno está chegando. Compre uma boa jaqueta.', 'present continuous'],
       ['Your package ____ this morning.', 'came', 'O seu pacote chegou hoje de manhã.', 'past simple', ['arrived']],
     ], ['time']),

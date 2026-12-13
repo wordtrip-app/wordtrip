@@ -22,7 +22,7 @@ import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
-import { getWildcardOfSense } from '../content/index.ts'
+import { getPackOfSense, getWildcardOfSense } from '../content/index.ts'
 import { canSpeak, speak, speakAll, secondIcon, secondLabel } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
@@ -370,7 +370,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         {example.tense && <span className="badge">{example.tense}</span>}
         {isNew && <span className="badge badge-new">nova</span>}
         {card.source === 'explorer' && <span className="badge">📓 Diário</span>}
-        {card.source === 'pack' && <span className="badge">{getWildcardOfSense(card.senseId) ? '🃏 Coringa' : '🏪 Lojinha'}</span>}
+        {card.source === 'pack' && <span className="badge">{getWildcardOfSense(card.senseId) && !getPackOfSense(card.senseId) ? '🃏 Coringa' : '🏪 Lojinha'}</span>}
       </OneLine>
 
       {!answered && (

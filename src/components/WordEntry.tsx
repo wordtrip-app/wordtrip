@@ -84,7 +84,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
           {routeSenses.map((s) => {
             const card = cards?.find((c) => c.senseId === s.id)
             const place = getPhaseOfSense(s.id)?.city
-            const wildcard = getWildcardOfSense(s.id)
+            const wildcard = getPackOfSense(s.id) ? undefined : getWildcardOfSense(s.id)
             const where = place ? `📍 ${place}` : wildcard ? `🃏 Coringa · ${wildcard.verb}` : `🏪 ${getPackOfSense(s.id)?.name ?? 'lojinha'}`
             const tally = answerTally(answers ?? [], s.id)
             return (

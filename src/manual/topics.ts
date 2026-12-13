@@ -331,7 +331,8 @@ export const MANUAL: ManualGroup[] = [
         id: 'coringas',
         title: '🃏 Palavras-coringa',
         bullets: [
-          'Verbos que servem para quase tudo (get, take…). O mapa ensina o primeiro sentido de cada um; aqui ficam os outros sentidos e os phrasal verbs mais comuns. É grátis e fica aberta desde o começo.',
+          'Verbos que servem para quase tudo (get, take…), com todos os sentidos e os phrasal verbs mais comuns. É grátis e fica aberta desde o começo.',
+          'Os sentidos que também estão no mapa (ou num pacote) usam o mesmo card, com 3 frases a mais: se você já estudou na cidade, ele já aparece colorido aqui, e vice-versa.',
           'Um desafio por verbo, com 12 a 16 palavras cada, que entram na sua revisão como as dos pacotes, com o selo 🃏. As palavras novas usam a mesma cota dos pacotes (liberada depois da Sessão do dia), e a primeira vez de cada desafio traz 10 para começar.',
           '**🏋️ Treinar as palavras:** treina as já estudadas do desafio, as mais fracas primeiro, sem gastar a meta do dia.',
           'O **⚔️ mini chefão** (10 perguntas escritas, 70%) aparece quando você já viu todas as palavras do desafio. Vencer abre o próximo, sem esperar o mapa. Sem limite de tentativas; as palavras erradas voltam para a revisão em 🔴.',

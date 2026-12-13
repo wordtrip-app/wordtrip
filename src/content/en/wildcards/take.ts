@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · take. The route already has take (carry with you), take off, take care,
 // take a photo and take it easy, and the Hobbies pack has take up; this challenge brings the rest.
@@ -10,6 +10,23 @@ export const takeChallenge: WildcardChallenge = {
   id: 'en:wild:take',
   verb: 'take',
   about: 'Pegar o ônibus, demorar, tomar remédio, aguentar… e take after, take back, take over.',
+  fromRoute: [
+    fromRoute('en:take:v:1', [
+      ['Can I ____ this magazine? It’s free.', 'take', 'Posso levar esta revista? É de graça.', 'modal verb'],
+      ['I always ____ water when I go hiking.', 'take', 'Sempre levo água quando faço trilha.', 'present simple', ['bring']],
+      ['She ____ her camera on the trip.', 'took', 'Ela levou a câmera na viagem.', 'past simple', ['brought']],
+    ]),
+    fromRoute('en:take-off:v:1', [
+      ['Please turn off your phone before we ____.', 'take off', 'Por favor, desligue o celular antes da decolagem.', 'present simple'],
+      ['The helicopter ____ from the roof.', 'took off', 'O helicóptero decolou do telhado.', 'past simple'],
+      ['What time does the flight to Miami ____?', 'take off', 'Que horas decola o voo para Miami?', 'present simple', ['leave']],
+    ]),
+    fromRoute('en:take-up:v:1', [
+      ['My dad ____ golf when he retired.', 'took up', 'Meu pai começou a jogar golfe quando se aposentou.', 'past simple', ['started']],
+      ['You should ____ yoga. It’s great for stress.', 'take up', 'Você devia começar a fazer ioga. É ótimo para o estresse.', 'modal verb'],
+      ['She ____ the guitar at the age of fifty.', 'took up', 'Ela começou a tocar violão aos cinquenta anos.', 'past simple'],
+    ]),
+  ],
   senses: [
     wild('take', 2, 'A2', ...T, 'pegar (ônibus, táxi, trem)', 'to use a bus, a taxi or a train to go somewhere', 'usar ônibus, táxi ou trem para ir a algum lugar', [
       ['Let’s ____ a taxi to the airport.', 'take', 'Vamos pegar um táxi para o aeroporto.', 'imperative', ['get']],

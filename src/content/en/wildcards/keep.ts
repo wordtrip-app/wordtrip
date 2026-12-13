@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · keep. The route already has keep (not give away) and expressions like keep
 // away, keep the change and keep going; this challenge brings the rest.
@@ -10,6 +10,18 @@ export const keepChallenge: WildcardChallenge = {
   id: 'en:wild:keep',
   verb: 'keep',
   about: 'Continuar fazendo, manter, guardar, cumprir promessa… e keep up, keep in touch, keep track of.',
+  fromRoute: [
+    fromRoute('en:keep:v:1', [
+      ['I ____ every postcard from my trips.', 'keep', 'Guardo todos os cartões-postais das minhas viagens.', 'present simple'],
+      ['“Here’s your money back.” “No, ____ it!”', 'keep', '“Aqui está o seu dinheiro de volta.” “Não, fica com ele!”', 'imperative'],
+      ['Can I ____ this pen? I really like it.', 'keep', 'Posso ficar com esta caneta? Gostei muito dela.', 'modal verb'],
+    ]),
+    fromRoute('en:keep-away:expr:1', [
+      ['____ from the edge of the cliff!', 'Keep away', 'Fique longe da beira do penhasco!', 'imperative'],
+      ['Doctors say to ____ from sick people.', 'keep away', 'Os médicos dizem para ficar longe de pessoas doentes.', 'present simple', ['stay away']],
+      ['____ from that dog. It bites!', 'Keep away', 'Fique longe daquele cachorro. Ele morde!', 'imperative'],
+    ]),
+  ],
   senses: [
     wild('keep', 2, 'A2', ...K, 'continuar (fazendo algo)', 'to continue doing something, with a word ending in -ing', 'continuar fazendo algo, com uma palavra terminada em -ing', [
       ['____ walking until you see the bank.', 'Keep', 'Continue andando até ver o banco.', 'imperative', ['Continue']],

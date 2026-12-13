@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · put. The route already has put (move to a place) and expressions like
 // put down roots, and the Clothes pack has put on; this challenge brings the rest.
@@ -10,6 +10,18 @@ export const putChallenge: WildcardChallenge = {
   id: 'en:wild:put',
   verb: 'put',
   about: 'Escrever o nome, dizer de outro jeito, pôr para dormir… e put off, put away, put up with.',
+  fromRoute: [
+    fromRoute('en:put:v:1', [
+      ['____ the milk in the fridge, please.', 'Put', 'Coloca o leite na geladeira, por favor.', 'imperative'],
+      ['Where did you ____ the car keys?', 'put', 'Onde você pôs a chave do carro?', 'past simple', ['leave']],
+      ['He ____ the photo on the wall.', 'put', 'Ele colocou a foto na parede.', 'past simple', ['hung']],
+    ]),
+    fromRoute('en:put-on:v:1', [
+      ['____ your shoes. We’re leaving.', 'Put on', 'Calça os sapatos. Estamos saindo.', 'imperative'],
+      ['It was cold, so I ____ a sweater.', 'put on', 'Estava frio, então coloquei um suéter.', 'past simple'],
+      ['Don’t forget to ____ sunscreen at the beach.', 'put on', 'Não esquece de passar protetor solar na praia.', 'imperative'],
+    ]),
+  ],
   senses: [
     wild('put', 2, 'A2', ...P, 'escrever, colocar (nome, informação)', 'to write something in a form or on a list', 'escrever algo num formulário ou numa lista', [
       ['____ your name at the top of the page.', 'Put', 'Coloque o seu nome no topo da página.', 'imperative', ['Write']],
@@ -42,7 +54,7 @@ export const putChallenge: WildcardChallenge = {
       ['Use water to ____ the campfire before you leave.', 'put out', 'Use água para apagar a fogueira antes de ir embora.', 'imperative'],
     ], ['nature']),
     wild('put up with', 1, 'B1', 'ˌpʊt ˈʌp wɪð', 'ˌpʊt ˈʌp wɪð', 'aguentar, tolerar', 'to accept something unpleasant without complaining', 'aceitar algo desagradável sem reclamar', [
-      ['I can’t ____ this noise anymore!', 'put up with', 'Não aguento mais esse barulho!', 'modal verb', ['stand']],
+      ['I can’t ____ his bad mood anymore!', 'put up with', 'Não aguento mais o mau humor dele!', 'modal verb', ['stand']],
       ['How do you ____ your neighbor’s dog?', 'put up with', 'Como você aguenta o cachorro do seu vizinho?', 'present simple'],
       ['She ____ a lot of bad jokes from her boss.', 'puts up with', 'Ela aguenta muita piada ruim do chefe.', 'present simple'],
     ], ['feelings']),

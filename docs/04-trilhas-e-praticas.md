@@ -81,12 +81,15 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 
 ## 🃏 Palavras-coringa (`src/wildcards/`, conteúdo em `content/en/wildcards/`)
 
-- Verbos que servem para quase tudo. O mapa ensina o 1º sentido (`:v:1`); a trilha traz os outros
-  sentidos e os phrasal verbs mais comuns, sem repetir lema da rota nem de pacote. Grátis, aberta
-  desde o início.
+- Verbos que servem para quase tudo. A trilha é **completa**: traz todos os sentidos e phrasal
+  verbs do verbo, inclusive os que já estão no mapa ou num pacote (`fromRoute`: o 1º sentido
+  `:v:1` de cada verbo, get on/off/up, take off, keep away e, dos pacotes, take up e put on). Esses
+  usam **o mesmo card** (ninguém revisa o mesmo sentido duas vezes; visto na trilha, já conta como
+  visto na cidade) e ganham 3 frases novas da trilha, diferentes das do mapa. Expressões prontas
+  (take care, have fun, make sure…) ficam só no mapa. Grátis, aberta desde o início.
 - Um desafio por verbo, em cadeia (ícone 🃏 em todos, título = o verbo). Trilha completa, 8
-  desafios: **get** (14), **take** (15), **make** (13), **have** (12), **go** (13), **put** (12),
-  **keep** (12) e **come** (13), cada card com 3 frases.
+  desafios: **get** (18), **take** (18), **make** (14), **have** (13), **go** (14), **put** (14),
+  **keep** (14) e **come** (14), cada card próprio com 3 frases.
 - **Exceção ao resto deste arquivo:** as palavras são **cards de verdade**, no FSRS, estudados como
   os de um pacote da lojinha (sessão `pack` com `coringa=<verbo>`, cota dos pacotes, degustação de
   10, selo 🃏 Coringa; ver docs/02). **🏋️ Treinar as palavras** = `revisit` do desafio.
