@@ -37,7 +37,8 @@ import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordChips from '../components/WordChips.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import TappableText from '../components/TappableText.tsx'
-import { sentenceWith } from '../explorer/explorer.ts'
+import { EXPLORER_PREFIX, sentenceWith } from '../explorer/explorer.ts'
+import { diaryOrigin, wordOrigin } from '../content/origin.ts'
 import WordPopup from '../components/WordPopup.tsx'
 
 /** A card scheduled again within this window is repeated at the end of the session. */
@@ -228,6 +229,13 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const lemmaIpa = (a: Accent) => (a === 'US' ? sense.ipaUS : sense.ipaUK)
   // The memory hook written in the Oficina, shown after answering.
   const mnemonic = useLiveQuery(() => db.mnemonics.get(sense.id), [sense.id])
+  // Where the word comes from, first line of "➕ Mais sobre a palavra". The learner's own Diário
+  // words say where they were found.
+  const diaryEntry = useLiveQuery(
+    () => (sense.id.startsWith(EXPLORER_PREFIX) ? db.explorer.get(Number(sense.id.slice(EXPLORER_PREFIX.length))) : undefined),
+    [sense.id],
+  )
+  const origin = wordOrigin(sense.id) ?? (sense.id.startsWith(EXPLORER_PREFIX) ? diaryOrigin(diaryEntry?.source) : undefined)
   const [mode, setMode] = useState(card.mode)
   const [knownAttempt, setKnownAttempt] = useState(false)
   const [usedTranslation, setUsedTranslation] = useState(false)
@@ -462,6 +470,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
 
           <details className="more-word" open={moreOpen} onToggle={(e) => rememberMore((e.target as HTMLDetailsElement).open)}>
             <summary>➕ Mais sobre a palavra</summary>
+            {origin && <p className="word-origin"><strong>{origin.title}</strong>{origin.detail && <span className="muted"> · {origin.detail}</span>}</p>}
             {sense.ipaUS && (
               <div className="ipa-row muted">
                 <Flag country={accent === 'US' ? 'UK' : 'US'} />
