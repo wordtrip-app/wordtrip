@@ -21,7 +21,7 @@ import { mistakeOf } from '../study/errorKind.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { packDailyLimit } from '../study/session.ts'
-import { BOSS_PASS, BOSS_QUESTIONS, challengeOpen, COMING_SOON, wildcardLessonId, wildcardProgress, wildcardSlug } from '../wildcards/trail.ts'
+import { BOSS_PASS, BOSS_QUESTIONS, challengeOpen, wildcardLessonId, wildcardProgress, wildcardSlug } from '../wildcards/trail.ts'
 import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
 
 // 🃏 Palavras-coringa (Autoescola): the other senses of get, take… and their phrasal verbs, one
@@ -90,12 +90,6 @@ function Trail() {
           </details>
         )
       })}
-      {COMING_SOON.map((verb, i) => (
-        <details key={verb} className="card ipa-stage locked">
-          <summary><ChallengeHead icon="🃏" label={`Desafio ${wildcards.length + i + 1}`} medal="🚧" title={verb} detail="em breve" /></summary>
-          <p className="muted">🚧 Este desafio ainda está sendo escrito.</p>
-        </details>
-      ))}
       <Link className="button" to="/">Voltar ao início</Link>
     </section>
   )
