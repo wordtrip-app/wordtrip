@@ -84,8 +84,9 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 - Verbos que servem para quase tudo. O mapa ensina o 1º sentido (`:v:1`); a trilha traz os outros
   sentidos e os phrasal verbs mais comuns, sem repetir lema da rota nem de pacote. Grátis, aberta
   desde o início.
-- Um desafio por verbo, em cadeia (ícone 🃏 em todos, título = o verbo). Prontos: **get** (14) e
-  **take** (15). Faltam make, have, go, put, keep e come.
+- Um desafio por verbo, em cadeia (ícone 🃏 em todos, título = o verbo). Prontos: **get** (14),
+  **take** (15), **make** (13), **have** (12) e **go** (13), cada card com 3 frases. Faltam put,
+  keep e come.
 - **Exceção ao resto deste arquivo:** as palavras são **cards de verdade**, no FSRS, estudados como
   os de um pacote da lojinha (sessão `pack` com `coringa=<verbo>`, cota dos pacotes, degustação de
   10, selo 🃏 Coringa; ver docs/02). **🏋️ Treinar as palavras** = `revisit` do desafio.

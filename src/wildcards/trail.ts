@@ -10,7 +10,7 @@ import type { StudyCard } from '../db/db.ts'
 import { lightOf, type Light } from '../study/scheduler.ts'
 
 /** The verbs still being written, shown at the end of the trail as "em breve". */
-export const COMING_SOON = ['make', 'have', 'go', 'put', 'keep', 'come']
+export const COMING_SOON = ['put', 'keep', 'come']
 
 export const BOSS_QUESTIONS = 10
 export const BOSS_PASS = 0.7
