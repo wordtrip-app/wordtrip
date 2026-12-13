@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.102 | 13/12 | #PR | Melhoria | Textos de apresentação com 2 linhas e "mais" em todo o app; Prática livre com nomes de uma palavra, abertos por importância, trancados no fim e só 4 botões até tocar em Ver todas |
+| 1.102 | 13/12 | #187 | Melhoria | Textos de apresentação com 2 linhas e "mais" em todo o app; Prática livre com nomes de uma palavra, abertos por importância, trancados no fim e só 4 botões até tocar em Ver todas |
 | 1.101 | 13/12 | #186 | Melhoria | Revisões dos próximos dias: tocar numa barra mostra quantas revisões vêm de cada cidade, prateleira ou trilha; Palavras mais difíceis ordena os temas por 🔴, depois pelo total de erros |
 | 1.100 | 13/12 | #185 | Conteúdo | 🃏 Palavras-coringa completa: os sentidos de cada verbo que já estavam no mapa ou nos pacotes entram na trilha (mesmo card, 3 frases novas) |
 | 1.99 | 13/12 | #184 | Conteúdo | 🃏 Palavras-coringa completa: desafios put, keep e come (8 verbos no total) |
