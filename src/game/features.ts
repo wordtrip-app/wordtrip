@@ -83,7 +83,7 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
 
 /** The next feature still closed, in route order, for "Próxima peça: …". */
-const milestoneOrder = (m: Milestone) => (m === 'start' ? -2 : m === 'license' ? -1 : routeCities().findIndex((c) => c.phaseId === m))
+export const milestoneOrder = (m: Milestone) => (m === 'start' ? -2 : m === 'license' ? -1 : routeCities().findIndex((c) => c.phaseId === m))
 
 /** The panel parts in the order the trip installs them (the Garagem list). */
 export const featuresInOrder = () => [...FEATURES].sort((a, b) => milestoneOrder(a.opens) - milestoneOrder(b.opens))

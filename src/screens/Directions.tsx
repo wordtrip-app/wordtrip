@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -44,7 +45,7 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola · Prática livre</p>
       <h1>🧭 Direções</h1>
-      <p className="muted">Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e um mini chefão.</p>
+      <MoreText>Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e um mini chefão.</MoreText>
       {CHALLENGES.map((c, i) => {
         const open = challengeOpen(i, beaten)
         const won = beaten(c.id)

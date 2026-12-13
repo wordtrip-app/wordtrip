@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { useState } from 'react'
@@ -62,7 +63,7 @@ function NewDuel() {
       <div className="card">
         {ready ? (
           <>
-            <p>Você responde a 10 perguntas com palavras que já estudou na viagem. Depois o app cria um link com essas mesmas perguntas e o seu placar, para mandar no WhatsApp. Quem abrir o link no WordTrip responde às mesmas perguntas e vê quem ganhou.</p>
+            <MoreText className="">Você responde a 10 perguntas com palavras que já estudou na viagem. Depois o app cria um link com essas mesmas perguntas e o seu placar, para mandar no WhatsApp. Quem abrir o link no WordTrip responde às mesmas perguntas e vê quem ganhou.</MoreText>
             <p className="muted">Duelo é só diversão: não mexe nas suas revisões e não dá km.</p>
             <button className="primary" onClick={() => setQuestions(makeDuelQuestions(data.studied, phases))}>Começar o desafio</button>
           </>

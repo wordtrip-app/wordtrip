@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -41,7 +42,7 @@ export default function Shop() {
     <section className="screen">
       <p className="eyebrow">⛽ Parada no posto</p>
       <h1>🏪 Lojinha do posto</h1>
-      <p>Toda parada para abastecer tem uma lojinha de conveniência. Aqui o combustível que você ganha rodando vira pacotes de palavras de temas que ficam fora da rota, e estepes para não perder a sequência. A rota em si é sempre de graça, e dicas e tradução nunca custam ⛽.</p>
+      <MoreText className="">Toda parada para abastecer tem uma lojinha de conveniência. Aqui o combustível que você ganha rodando vira pacotes de palavras de temas que ficam fora da rota, e estepes para não perder a sequência. A rota em si é sempre de graça, e dicas e tradução nunca custam ⛽.</MoreText>
 
       <div className="card shop-balance">
         <span className="shop-balance-number">⛽ {fmt(fuel)}</span>
@@ -56,7 +57,7 @@ export default function Shop() {
 
       <div className="card shop-item">
         <h2>{SPARE_TIRE.icon} {SPARE_TIRE.name}</h2>
-        <p>Imprevisto na estrada? O estepe cobre um dia sem estudo e a sua sequência de dias continua. Ele entra sozinho: no dia seguinte à falha, o app troca o pneu para você.</p>
+        <MoreText className="">Imprevisto na estrada? O estepe cobre um dia sem estudo e a sua sequência de dias continua. Ele entra sozinho: no dia seguinte à falha, o app troca o pneu para você.</MoreText>
         <p className="muted">Você tem {spares} de {SPARE_TIRE.max} estepes. {fmt(SPARE_TIRE.price)} ⛽ cada.</p>
         {spares < SPARE_TIRE.max && (
           <BuyButton label={`Comprar estepe · ${fmt(SPARE_TIRE.price)} ⛽`} price={SPARE_TIRE.price} fuel={fuel} free={dev}
@@ -104,7 +105,7 @@ export default function Shop() {
 
       <details className="card shelf">
         <summary><h2>🎧 Ditados temáticos <span className="muted">· {fmt(DICTATION_PACK_PRICE)} ⛽ cada</span></h2></summary>
-        <p>Vinte frases de uma situação da viagem, lidas em voz alta para você escrever. Cada rodada traz 10 frases, começando pelas que você ainda não domina.</p>
+        <MoreText className="">Vinte frases de uma situação da viagem, lidas em voz alta para você escrever. Cada rodada traz 10 frases, começando pelas que você ainda não domina.</MoreText>
         {dictationsLeft === 0 && <p className="muted">Você já tem todos os ditados. Eles estão no 🧳 Bagageiro.</p>}
         {dictationsLeft > 0 && (
           <ul className="packs">

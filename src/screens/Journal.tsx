@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -59,7 +60,7 @@ export default function Journal() {
 
       <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
         <h2>Encontrou uma palavra nova?</h2>
-        <p className="muted">Num podcast, série ou leitura. Anote agora e escolha o sentido depois, se estiver com pressa.</p>
+        <MoreText>Num podcast, série ou leitura. Anote agora e escolha o sentido depois, se estiver com pressa.</MoreText>
         <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="Palavra em inglês" aria-label="Palavra em inglês" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
         <textarea value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Frase onde você viu (opcional)" aria-label="Frase onde você viu" rows={2} />
         <input value={source} onChange={(e) => setSource(e.target.value)} placeholder="Onde: podcast, série, livro… (opcional)" aria-label="Onde você viu" />

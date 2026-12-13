@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
@@ -44,11 +45,11 @@ export default function School() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola</p>
       <h1>Aulas iniciais</h1>
-      <p className="muted">
+      <MoreText>
         {license
           ? 'Você já tem a sua CNH 🪪! As aulas continuam aqui para reciclagem sempre que quiser.'
           : 'Antes de pegar a estrada, o viajante tira a carteira de motorista. Faça as aulas, passe na prova da CNH e o mapa da viagem abre.'}
-      </p>
+      </MoreText>
       <div className="card">
         <ol className="lessons">
           {LESSONS.map((lesson) => {

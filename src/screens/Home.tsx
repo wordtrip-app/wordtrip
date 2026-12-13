@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import Info, { InfoIcon } from '../components/Info.tsx'
@@ -6,6 +7,9 @@ import StreakCalendar from '../components/StreakCalendar.tsx'
 import InstallTip from '../components/InstallTip.tsx'
 import SyncCard from '../components/SyncCard.tsx'
 import FeatureLink from '../components/FeatureLink.tsx'
+import MoreText from '../components/MoreText.tsx'
+import { OneLine } from '../components/OneLine.tsx'
+import { PRACTICE_VISIBLE, practiceButtons } from '../game/practice.ts'
 import { useDevMode } from '../dev.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
@@ -149,7 +153,7 @@ export default function Home() {
       {trip?.needsLicense && (
         <div className="card school-gate">
           <h2>🚗 Primeiro, a Autoescola <InfoIcon>Todo viajante começa aqui. A prova da CNH confirma que você tem o básico para entender os cards; passando, o mapa e as cidades abrem.</InfoIcon></h2>
-          <p>Antes de pegar a estrada, tire a sua carteira de motorista: faça as aulas iniciais (alfabeto, cumprimentos, números…) e passe na prova da CNH. Aí o mapa e a primeira cidade abrem.</p>
+          <MoreText className="">Antes de pegar a estrada, tire a sua carteira de motorista: faça as aulas iniciais (alfabeto, cumprimentos, números…) e passe na prova da CNH. Aí o mapa e a primeira cidade abrem.</MoreText>
           <Link className="button primary" to="/autoescola">Ir para a Autoescola</Link>
         </div>
       )}
@@ -195,34 +199,19 @@ export default function Home() {
 
       <div className="card">
         <h2>🚗 Autoescola <InfoIcon>As aulas iniciais ensinam o básico (alfabeto, cumprimentos, números…) e terminam na prova da CNH. A prática livre não mexe no calendário de revisões. As trilhas (números, direções, gramática, IPA, ditado), os ⭐ Favoritos e a lojinha ficam abertos desde o começo; dentro de cada trilha, um desafio abre o seguinte, e o que estiver adiante da viagem mostra um 💡 Recomendado. Hotel, Rádio, Oficina e 🔁 Revisões abrem com os chefões (os botões com 🔒 mostram quando).</InfoIcon></h2>
-        <p className="muted">Onde o viajante tira a carteira e volta para a reciclagem. Sem limite diário: treine o que quiser, quando quiser.</p>
+        <MoreText>Onde o viajante tira a carteira e volta para a reciclagem. Sem limite diário: treine o que quiser, quando quiser.</MoreText>
         <Link className="button" to="/autoescola">🪪 Aulas iniciais e prova da CNH</Link>
         <h3>Prática livre</h3>
-        <div className="gym-grid">
-          <FeatureLink id="numbers" />
-          <FeatureLink id="directions" />
-          <FeatureLink id="grammar" />
-          <FeatureLink id="wildcards" />
-          <FeatureLink id="ipa" />
-          <FeatureLink id="hotel" />
-          <FeatureLink id="dictation" />
-          <FeatureLink id="radio" />
-          <Link className="button" to="/garagem">🎛️ Garagem</Link>
-          <FeatureLink id="workshop" />
-          <FeatureLink id="shop" label="🏪 Lojinha" />
-          <Link className="button" to="/favoritos">⭐ Favoritos</Link>
-          <FeatureLink id="reviews" />
-        </div>
-        {trip && <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />}
+        {trip && <FreePractice panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />}
       </div>
 
 
       {trip?.offerPlacement && (
         <div className="card school-gate">
           <h2>📝 Prova de nivelamento <InfoIcon>Uma prova para quem já sabe inglês pular trechos. Começou, valeu: sair conta como tentativa. São {PLACEMENT_TRIES} tentativas, com espera crescente entre elas. Passando, as cidades do trecho ficam concluídas e você ganha km e ⛽ de bônus.</InfoIcon></h2>
-          <p>{trip.offerPlacement === 'A1'
+          <MoreText className="">{trip.offerPlacement === 'A1'
             ? `Já sabe o básico? Passe na prova do trecho A1, as cidades do Brasil ficam concluídas e você ganha ${fmt(PLACEMENT_BONUS.A1)} km e ⛽ de bônus. Antes, vale fazer alguns exercícios das cidades do Brasil para pegar o jeito do app.`
-            : `Vai bem no A2? Passe na prova do trecho A2, as cidades da América do Sul ficam concluídas, o B1 abre e você ganha ${fmt(PLACEMENT_BONUS.A2)} km e ⛽ de bônus.`}</p>
+            : `Vai bem no A2? Passe na prova do trecho A2, as cidades da América do Sul ficam concluídas, o B1 abre e você ganha ${fmt(PLACEMENT_BONUS.A2)} km e ⛽ de bônus.`}</MoreText>
           <Link className="button primary" to="/nivelamento">Fazer a prova</Link>
         </div>
       )}
@@ -244,7 +233,7 @@ export default function Home() {
       {trip && featureStatus('caravan', trip.panel, dev) !== 'hidden' && (
         <div className={`card ${featureStatus('caravan', trip.panel, dev) === 'locked' ? 'card-locked' : ''}`}>
           <h2>🚐 Caravana <InfoIcon>A parte social: desafio da semana, duelo por link e convite para os amigos. Nada sai do seu celular sem você tocar em compartilhar.</InfoIcon></h2>
-          <p className="muted">Estude com os amigos: desafio da semana, duelo por link e um convite pronto para o grupo do WhatsApp.</p>
+          <MoreText>Estude com os amigos: desafio da semana, duelo por link e um convite pronto para o grupo do WhatsApp.</MoreText>
           <FeatureLink id="caravan" label="🚐 Ir para a caravana" />
         </div>
       )}
@@ -271,6 +260,34 @@ function WorkshopInvite({ reason }: { reason: WorkshopReason }) {
       <p>{INVITE[reason]}</p>
       <Link className="button primary" to="/oficina">Ir para a Oficina</Link>
     </div>
+  )
+}
+
+/** Prática livre: the first buttons, and the rest (with the panel line) behind "Ver todas". */
+function FreePractice({ panel, homeCity, dev }: { panel: ReturnType<typeof tripState>; homeCity?: string; dev: boolean }) {
+  const [all, setAll] = useState(false)
+  const buttons = practiceButtons(panel, dev)
+  const shown = all ? buttons : buttons.slice(0, PRACTICE_VISIBLE)
+  const installed = FEATURES.filter((f) => featureStatus(f, panel) === 'open').length
+  return (
+    <>
+      <div className="gym-grid">
+        {shown.map((b) => b.status === 'open'
+          ? <Link key={b.id} className="button" to={b.to}>{b.icon} {b.label}</Link>
+          : (
+            <div key={b.id} className="button disabled feature-locked" aria-disabled="true">
+              🔒 {b.label}
+              <OneLine className="lock-when">{milestoneText(FEATURES.find((f) => f.id === b.id)!.opens, homeCity).replace(/^vencer o /, '')}</OneLine>
+            </div>
+          ))}
+      </div>
+      {all && <GarageLine panel={panel} homeCity={homeCity} />}
+      {buttons.length > PRACTICE_VISIBLE && (
+        <button type="button" className="practice-toggle" onClick={() => setAll(!all)} aria-expanded={all}>
+          {all ? '▴ Mostrar menos' : `▾ Ver todas (${buttons.length}) · ${installed} de ${FEATURES.length} peças`}
+        </button>
+      )}
+    </>
   )
 }
 

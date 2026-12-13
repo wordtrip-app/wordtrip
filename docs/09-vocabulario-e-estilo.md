@@ -25,7 +25,7 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Prova da CNH** | prova da Autoescola que libera o mapa | — |
 | **Prova de nivelamento** | prova para pular um trecho | — |
 | **Autoescola** | aulas iniciais + CNH + Prática livre | "Academia" |
-| **Prática livre** | menu de trilhas e treinos no Início | "treinos livres" para o menu |
+| **Prática livre** | menu de trilhas e treinos no Início; cada botão com uma palavra só (Coringas, IPA, Lojinha, Números), o nome completo fica no título da tela | "treinos livres" para o menu; nomes longos no botão |
 | **Treino livre** | rodada avulsa dentro de uma trilha | — |
 | **Parada no posto** / lojinha do posto | a loja | — |
 | **Prateleira** | grupo de pacotes da lojinha | — |

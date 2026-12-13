@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import ConversionGuide from '../components/ConversionGuide.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -89,11 +90,11 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola · Prática livre</p>
       <h1>🔢 Trilha dos números</h1>
-      <p className="muted">Números, horas, datas, preços, medidas e contas em inglês, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o mini chefão ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</p>
+      <MoreText>Números, horas, datas, preços, medidas e contas em inglês, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o mini chefão ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
       {NUMBER_CHALLENGES.map((c) => <ChallengeBlock key={c.number} challenge={c} isOpen={isOpen} early={early} lessons={lessons} cards={cards} dev={dev} />)}
       <div className={`card ipa-stage ${finalReady ? '' : 'locked'}`}>
         <h2>{finalReady ? FINAL_BOSS.icon : '🔒'} {FINAL_BOSS.name}</h2>
-        <p>{FINAL_BOSS.about}</p>
+        <MoreText className="">{FINAL_BOSS.about}</MoreText>
         {finalWon && <p>🥇 Você já tem o <strong>{NUMBERS_BADGE}</strong>.</p>}
         {finalReady
           ? <Link className="button primary" to={`/numeros?etapa=${FINAL_BOSS.id}`}>⚔️ {finalWon ? 'Enfrentar de novo' : 'Enfrentar o chefão final'}</Link>
@@ -103,7 +104,7 @@ function Trail() {
         intro="Os níveis que esperam a viagem chegar mais longe. Ficam fora do chefão final." />
       <div className="card">
         <h2>🎨 Treino livre</h2>
-        <p className="muted">Escolha o que treinar, o nível e a quantidade, incluindo as cores. Não mexe na trilha.</p>
+        <MoreText>Escolha o que treinar, o nível e a quantidade, incluindo as cores. Não mexe na trilha.</MoreText>
         <Link className="button" to="/numeros?livre=1">Abrir o treino livre</Link>
       </div>
       <Link className="button" to="/">Voltar ao início</Link>
@@ -311,7 +312,7 @@ function FreePractice() {
       <section className="screen">
         <p className="eyebrow">🔢 Números · Treino livre</p>
         <h1>🎨 Treino livre</h1>
-        <p className="muted">Treino livre de números, horas, preços, datas, medidas, contas faladas e cores, com áudio. As perguntas mudam a cada sessão.</p>
+        <MoreText>Treino livre de números, horas, preços, datas, medidas, contas faladas e cores, com áudio. As perguntas mudam a cada sessão.</MoreText>
         <div className="card settings-group">
           <h2>O que treinar</h2>
           <div className="chips">

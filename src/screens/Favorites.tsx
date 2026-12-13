@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -43,7 +44,7 @@ export default function Favorites() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola · Prática livre</p>
       <h1>⭐ Favoritos</h1>
-      <p className="muted">As palavras que você marcou com a ☆ no card (depois de responder) ou no Dicionário. Busque qualquer palavra que você já viu, da viagem ou das trilhas da Autoescola, para marcar ou desmarcar. Toque na palavra para abrir o card dela.</p>
+      <MoreText>As palavras que você marcou com a ☆ no card (depois de responder) ou no Dicionário. Busque qualquer palavra que você já viu, da viagem ou das trilhas da Autoescola, para marcar ou desmarcar. Toque na palavra para abrir o card dela.</MoreText>
       <Search seen={seen} accent={accent} />
       {mine.length === 0 ? (
         <div className="card">
@@ -121,7 +122,7 @@ function TrainCard({ mine, onStart }: { mine: SeenSense[]; onStart: (round: Sens
   return (
     <div className="card">
       <h2>🎯 Treinar favoritos</h2>
-      <p className="muted">Complete as frases com as suas palavras favoritas. O treino dá km e conta para a sequência, mas não muda as revisões dos cards.</p>
+      <MoreText>Complete as frases com as suas palavras favoritas. O treino dá km e conta para a sequência, mas não muda as revisões dos cards.</MoreText>
       <label className="check-line">
         <input type="checkbox" checked={onlyRed} onChange={(e) => setOnlyRed(e.target.checked)} /> Só as 🔴 Descobrindo
       </label>

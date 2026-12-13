@@ -1,3 +1,4 @@
+import MoreText from './MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { db } from '../db/db.ts'
@@ -34,7 +35,7 @@ export default function HotelStay() {
   return (
     <div className="card">
       <h2>{HOTEL.icon} {HOTEL.name}</h2>
-      <p>Folgas ganhas com a constância: a cada {weeks} semanas seguidas de estudo você ganha 1 dia de hotel (guardando até {HOTEL.maxDays}). No dia de hotel você não precisa estudar e a sequência continua. Reserve com um dia de antecedência; se faltar um dia sem estudo e não houver estepe, o app usa um dia de hotel sozinho. Dia não usado em 6 meses vira {fmt(HOTEL.fuelPerExpiredDay)} ⛽.</p>
+      <MoreText className="">Folgas ganhas com a constância: a cada {weeks} semanas seguidas de estudo você ganha 1 dia de hotel (guardando até {HOTEL.maxDays}). No dia de hotel você não precisa estudar e a sequência continua. Reserve com um dia de antecedência; se faltar um dia sem estudo e não houver estepe, o app usa um dia de hotel sozinho. Dia não usado em 6 meses vira {fmt(HOTEL.fuelPerExpiredDay)} ⛽.</MoreText>
       <p><strong>{balance}</strong> {balance === 1 ? 'dia guardado' : 'dias guardados'} · próximo dia em {nextIn} {nextIn === 1 ? 'dia' : 'dias'} de estudo seguidos{balance >= HOTEL.maxDays && ' (você já está no limite)'}</p>
       {upcoming.length > 0 && (
         <>

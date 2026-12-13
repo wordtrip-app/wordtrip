@@ -1,3 +1,4 @@
+import MoreText from './MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db } from '../db/db.ts'
@@ -16,7 +17,7 @@ export default function GrammarBoosts() {
   return (
     <div className="card">
       <h2>🩺 Reforço sob medida</h2>
-      <p className="muted">Erros de forma (a palavra certa, com -s, -ed… no lugar errado) não trazem a palavra para a Oficina: o que precisa de reforço é a regra. Acerte 80% numa rodada e o aviso some.</p>
+      <MoreText>Erros de forma (a palavra certa, com -s, -ed… no lugar errado) não trazem a palavra para a Oficina: o que precisa de reforço é a regra. Acerte 80% numa rodada e o aviso some.</MoreText>
       {boosts.map((b) => {
         const info = ERROR_KINDS[b.kind]
         return (

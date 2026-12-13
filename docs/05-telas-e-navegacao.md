@@ -52,9 +52,13 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
 6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`, que avisa quando as novas da cidade acabam; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
-7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas:
-   Números | Direções, Gramática | 🃏 Palavras-coringa, IPA | Hotel, Ditado | Rádio, Garagem |
-   Oficina, Lojinha | Favoritos, 🔁 Revisões. Embaixo, "N de 14 peças · Próxima: …".
+7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas, com
+   nomes de uma palavra só (todos os botões com a mesma altura). Ordem (`src/game/practice.ts`):
+   os abertos por importância (🔁 Revisões, 🔧 Oficina, 📝 Gramática, 🃏 Coringas, 🔢 Números,
+   🧭 Direções, 🎧 Ditado, 🏕️ IPA, ⭐ Favoritos, 🏪 Lojinha, 🏨 Hotel, 📻 Rádio, 🎛️ Garagem) e os
+   trancados (🔒 + "chefão de …" numa linha) no fim, na ordem em que abrem. Só os 4 primeiros
+   aparecem; "▾ Ver todas (N) · X de 14 peças" mostra o resto, a linha "N de 14 peças instaladas no
+   painel · Próxima: …" e "▴ Mostrar menos". Começa sempre fechada.
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. Cartão de sincronização (quando o login do Google expirou) e dica de instalar o app.
 10. "Hora de renovar o seguro do motorhome" (backup vencido).
@@ -182,6 +186,10 @@ graça.
   de opções (treino livre da gramática, prateleiras) começam fechadas com um resumo ao lado do
   título ("N de M disponíveis").
 - **Explicações** com ⓘ (`InfoIcon`/`Info`): tocar abre um balão; nada de textos longos soltos.
+- **Textos de apresentação e explicação** (topo das telas e dos blocos, 💡 Recomendado) usam
+  `MoreText`: 2 linhas e "… mais" para abrir; aberto, termina em "menos". Só aparece o "mais"
+  quando o texto passa de 2 linhas, então no computador quase nunca aparece. Fecha de novo ao sair
+  da tela. Avisos (⚠, modo recuperação), resultados e perguntas dos cards nunca encolhem.
   Dicas longas viram tabelinha retrátil (fórmula, valores comuns, truque).
 - **Texto justificado só em parágrafos longos** (≥ 160 caracteres, marcados por `useLongText`);
   textos curtos alinhados à esquerda.

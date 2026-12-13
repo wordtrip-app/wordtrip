@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -90,11 +91,11 @@ export default function Ipa() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola · Prática livre</p>
       <h1>🏕️ Trilha de IPA no camping</h1>
-      <p className="muted">
+      <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
         como /ʃɪp/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o
         sotaque escolhido nos Ajustes ({accent === 'US' ? 'americano' : 'britânico'}).
-      </p>
+      </MoreText>
       {passed(RANGER.id, lessons) && (
         <div className="card license-badge">
           <span className="license-icon" aria-hidden="true">👂</span>

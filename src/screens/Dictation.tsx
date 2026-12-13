@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -76,7 +77,7 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow">🎧 Ditado</p>
       <h1>Trilha do ditado</h1>
-      <p className="muted">O app lê a frase e você escreve tudo. São {STAGES.length} desafios, das frases curtas a duas frases seguidas, e cada uma termina num mini chefão. A trilha acompanha a viagem: as frases saem só das palavras que você já estudou.</p>
+      <MoreText>O app lê a frase e você escreve tudo. São {STAGES.length} desafios, das frases curtas a duas frases seguidas, e cada uma termina num mini chefão. A trilha acompanha a viagem: as frases saem só das palavras que você já estudou.</MoreText>
       {STAGES.map((s, i) => {
         const open = isOpen(i)
         const won = beaten(s.id)

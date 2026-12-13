@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -40,7 +41,7 @@ export default function Caravan() {
     <section className="screen">
       <p className="eyebrow">🚐 Caravana</p>
       <h1>Viajar junto é melhor</h1>
-      <p>Chame os amigos que também estão aprendendo inglês para uma caravana: um grupo no WhatsApp onde cada um posta o seu progresso, cumpre o desafio da semana e manda duelos por link.</p>
+      <MoreText className="">Chame os amigos que também estão aprendendo inglês para uma caravana: um grupo no WhatsApp onde cada um posta o seu progresso, cumpre o desafio da semana e manda duelos por link.</MoreText>
 
       <div className="card">
         <h2>🏁 Desafio da semana</h2>
@@ -52,7 +53,7 @@ export default function Caravan() {
 
       <div className="card">
         <h2>⚔️ Duelo por link</h2>
-        <p>Responda a 10 perguntas e mande o link com o seu placar. Quem abrir responde às mesmas perguntas e devolve o resultado.</p>
+        <MoreText className="">Responda a 10 perguntas e mande o link com o seu placar. Quem abrir responde às mesmas perguntas e devolve o resultado.</MoreText>
         <Link className="button primary" to="/duelo/novo">Desafiar um amigo</Link>
         {duels.length > 0 && (
           <>
