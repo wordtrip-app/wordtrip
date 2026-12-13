@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.98 | 13/12 | #PR | Conteúdo | 🃏 Palavras-coringa: desafios make, have e go; todo card da trilha com 3 frases (get e take ganharam a 3ª) |
+| 1.98 | 13/12 | #183 | Conteúdo | 🃏 Palavras-coringa: desafios make, have e go; todo card da trilha com 3 frases (get e take ganharam a 3ª) |
 | 1.97 | 13/12 | #182 | Melhoria | ➕ Mais sobre a palavra começa pela origem: cidade, prateleira e pacote, desafio das Palavras-coringa ou Diário |
 | 1.96 | 13/12 | #181 | Novidade | 🃏 Palavras-coringa na Autoescola: desafios get e take (sentidos que o mapa não tem + phrasal verbs), cards na revisão como pacote e mini chefão; ícone dos cards virou ♣️ |
 | 1.95 | 13/12 | #180 | Conteúdo | Lojinha: pacotes Saúde 1 (corpo e sintomas) e Animais selvagens nos Básicos; teste barra palavra de pacote repetida do mapa |
