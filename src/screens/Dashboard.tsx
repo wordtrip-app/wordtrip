@@ -26,7 +26,10 @@ import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
 import { coveredDates, sparesLeft, sparesUsed } from '../game/shop.ts'
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
-import { accuracy, firmCounts, forecast, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
+import { wordOrigin } from '../content/origin.ts'
+import { EXPLORER_PREFIX } from '../explorer/explorer.ts'
+import type { StudyCard } from '../db/db.ts'
+import { accuracy, firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -109,8 +112,8 @@ export default function Dashboard() {
             <Bars bars={minutesPerDay(days, now)} unit="min" />
           </Fold>
 
-          <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque no gráfico para ver os números.</>}>
-            <Bars bars={forecast(cards, now, plannedToday)} unit="revisões" legend={forecastLegend} />
+          <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia.</>}>
+            <ForecastBars bars={forecast(cards, now, plannedToday)} cards={cards} now={now} />
           </Fold>
 
           <Fold title="🎯 Acertos" info="Respostas dos últimos 30 dias: quantas você acertou e em quantas abriu a tradução. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo.">
@@ -141,7 +144,7 @@ export default function Dashboard() {
             ) : (
               <>
                 <p className="muted">As {hard.length} palavras com mais erros (fora erros de forma, como -s ou -ed), por tema.</p>
-                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, { biggestFirst: true, urgent: (h) => lightOf(h.card.fsrs) === 'discovering' }).map((group) => (
+                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, { biggestFirst: true, urgent: (h) => lightOf(h.card.fsrs) === 'discovering', weight: (h) => h.mistakes }).map((group) => (
                   <details key={group.key} className="more-word hard-group">
                     <summary><span className="summary-line"><span>{capitalize(group.name)} · {group.items.length}</span> <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></span></summary>
                     <ol className="hard-words">
@@ -328,44 +331,75 @@ function CityTests({ tests, route }: { tests: TestStats[]; route: City[] }) {
   )
 }
 
-/** "35 no plano de hoje · 13 ficam para amanhã", shown when the forecast is tapped. */
-function forecastLegend(bars: DayBar[]): ReactNode {
-  const [today, tomorrow] = bars
+/** "35 no plano de hoje · 13 ficam para amanhã", shown under today's breakdown. */
+function forecastLegend(today: DayBar): ReactNode {
   const carried = today.carried ?? 0
   if (!carried) return <>Todas as {today.value} revisões de hoje estão no Plano de hoje.</>
+  return <><span className="bar-swatch" /> {today.value - carried} no plano de hoje · <span className="bar-swatch carried" /> {carried} {carried === 1 ? 'fica' : 'ficam'} para amanhã</>
+}
+
+const WEEKDAY_NAME: Record<string, string> = { dom: 'Domingo', seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', 'sáb': 'Sábado' }
+
+/** Where a card's word comes from, for the forecast breakdown ("📍 Salvador", "🧃 Básicos"). */
+const originTitle = (card: StudyCard) => wordOrigin(card.senseId)?.title ?? (card.senseId.startsWith(EXPLORER_PREFIX) ? '📓 Diário de bordo' : 'Outras')
+
+/** One column per day. A column's `carried` part is drawn in a lighter tone on top. */
+function BarColumn({ bar, max, state }: { bar: DayBar; max: number; state?: 'selected' | 'dimmed' }) {
   return (
-    <>
-      <span className="bar-swatch" /> {today.value - carried} no plano de hoje · <span className="bar-swatch carried" /> {carried} {carried === 1 ? 'fica' : 'ficam'} para amanhã
-      {tomorrow && <> (amanhã: {tomorrow.value - carried} previstas + {carried})</>}
-    </>
+    <div className={`bar-col${state ? ` ${state}` : ''}`}>
+      <span className="bar-value">{bar.value}</span>
+      <div className="bar-track">
+        <div className="bar-stack" style={{ height: `${(bar.value / max) * 100}%` }}>
+          {!!bar.carried && <div className="bar-fill carried" style={{ flex: bar.carried }} />}
+          {bar.value - (bar.carried ?? 0) > 0 && <div className="bar-fill" style={{ flex: bar.value - (bar.carried ?? 0) }} />}
+        </div>
+      </div>
+      <span className="bar-label">{bar.label}</span>
+    </div>
   )
 }
 
-/**
- * Columns, one per day. A column's `carried` part is drawn in a lighter tone on top. With a
- * `legend`, tapping the chart shows it below (and tapping again hides it), like the stacked bars.
- */
-function Bars({ bars, unit, legend }: { bars: DayBar[]; unit: string; legend?: (bars: DayBar[]) => ReactNode }) {
-  const [pinned, setPinned] = useState(false)
+const barsLabel = (bars: DayBar[], unit: string) => bars.map((b) => `${b.label}: ${b.value} ${unit}${b.carried ? ` (${b.carried} de hoje para amanhã)` : ''}`).join(', ')
+
+function Bars({ bars, unit }: { bars: DayBar[]; unit: string }) {
   const max = Math.max(1, ...bars.map((b) => b.value))
-  const label = bars.map((b) => `${b.label}: ${b.value} ${unit}${b.carried ? ` (${b.carried} de hoje para amanhã)` : ''}`).join(', ')
-  const columns = bars.map((b) => (
-    <div key={b.date} className="bar-col">
-      <span className="bar-value">{b.value}</span>
-      <div className="bar-track">
-        <div className="bar-stack" style={{ height: `${(b.value / max) * 100}%` }}>
-          {!!b.carried && <div className="bar-fill carried" style={{ flex: b.carried }} />}
-          {b.value - (b.carried ?? 0) > 0 && <div className="bar-fill" style={{ flex: b.value - (b.carried ?? 0) }} />}
-        </div>
-      </div>
-      <span className="bar-label">{b.label}</span>
-    </div>
-  ))
-  if (!legend) return <div className="bars" role="img" aria-label={label}>{columns}</div>
+  return <div className="bars" role="img" aria-label={barsLabel(bars, unit)}>{bars.map((b) => <BarColumn key={b.date} bar={b} max={max} />)}</div>
+}
+
+/**
+ * The reviews of the next days. Tapping a day shows below how many come from each city, shop
+ * shelf or trail (never the words themselves); tapping it again hides it.
+ */
+function ForecastBars({ bars, cards, now }: { bars: DayBar[]; cards: StudyCard[]; now: Date }) {
+  const [picked, setPicked] = useState<number | null>(null)
+  const max = Math.max(1, ...bars.map((b) => b.value))
+  const bar = picked === null ? undefined : bars[picked]
+  const carriedIn = picked !== null && picked > 0 ? bar?.carried ?? 0 : 0
+  const origins = bar ? forecastOrigins(cards, now, bar.date, originTitle) : []
   return (
     <>
-      <button type="button" className="bars bars-button" aria-label={label} aria-expanded={pinned} onClick={() => setPinned((p) => !p)}>{columns}</button>
-      {pinned && <p className="bar-legend muted">{legend(bars)}</p>}
+      <div className="bars" role="group" aria-label={barsLabel(bars, 'revisões')}>
+        {bars.map((b, i) => (
+          <button key={b.date} type="button" className="bars-button" aria-pressed={picked === i} aria-label={`${b.label}: ${b.value} revisões`} onClick={() => setPicked(picked === i ? null : i)}>
+            <BarColumn bar={b} max={max} state={picked === null ? undefined : picked === i ? 'selected' : 'dimmed'} />
+          </button>
+        ))}
+      </div>
+      {bar && (
+        <div className="day-detail">
+          <p className="day-title">
+            <strong>{picked === 0 ? 'Hoje' : WEEKDAY_NAME[bar.label] ?? bar.label} · {bar.value} {bar.value === 1 ? 'revisão' : 'revisões'}</strong>
+            {picked === 0 && <span className="muted"> (com as atrasadas)</span>}
+          </p>
+          {bar.value === 0 ? <p className="muted">Nenhuma revisão neste dia.</p> : (
+            <ul className="day-origins">
+              {origins.map((o) => <li key={o.title}><span>{o.title}</span><strong>{o.count}</strong></li>)}
+              {carriedIn > 0 && <li><span>➕ Que não couberam hoje</span><strong>{carriedIn}</strong></li>}
+            </ul>
+          )}
+          {picked === 0 && bar.value > 0 && <p className="bar-legend muted">{forecastLegend(bar)}</p>}
+        </div>
+      )}
     </>
   )
 }
