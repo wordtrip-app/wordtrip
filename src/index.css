@@ -806,6 +806,14 @@ button.recording { border-color: var(--red); color: var(--red); }
 .town-place text { font-size: 17px; pointer-events: none; }
 .town-place.right circle { fill: var(--ok-bg); stroke: var(--green); stroke-width: 3; }
 .town-place.wrong circle { fill: var(--bad-bg); stroke: var(--red); stroke-width: 3; }
+/* Subway map (Direções 4): colored lines, stations as small circles with their names. */
+.subway-red { stroke: var(--red); stroke-width: 8; stroke-linecap: round; }
+.subway-blue { stroke: #2563eb; stroke-width: 8; stroke-linecap: round; }
+.town-place.station circle { stroke: var(--text); stroke-width: 2.5; }
+.town-place.station circle.station-hit { fill: transparent; stroke: none; }
+.town-place.station text { font-size: 11px; fill: var(--text); }
+.town-place.station.right circle:not(.station-hit) { fill: var(--ok-bg); stroke: var(--green); stroke-width: 4; }
+.town-place.station.wrong circle:not(.station-hit) { fill: var(--bad-bg); stroke: var(--red); stroke-width: 4; }
 /* A start button waiting for a choice: washed out, not just transparent. */
 .button.primary:disabled { filter: saturate(0.2); }
 /* Shop shelves fold; the title stays a heading inside the summary. */

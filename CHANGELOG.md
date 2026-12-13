@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.91 | 13/12 | #176 | Conteúdo | 🧭 Direções, desafio 4 No transporte: 30 palavras (táxi, ônibus, metrô) e Siga o caminho num mapa de metrô com baldeação |
 | 1.90 | 13/12 | #175 | Conteúdo | 🧭 Direções, desafio 3 Na rua: 30 palavras (atravessar, quadras, rotatória, pontos de referência) e Siga o caminho no centro |
 | 1.89 | 13/12 | #174 | Conteúdo | 🧭 Direções, desafio 2 Em lugares fechados: 30 palavras (andar, elevador, first floor = térreo) e Siga o caminho num shopping |
 | 1.88 | 12/12 | #173 | Melhoria | Até 2 cidades abrem para estudo à frente do motorhome (todas vistas + 80% 🟡/🟢), chefões em ordem; 🏋️ Treinar as palavras no pacote |

@@ -17,6 +17,8 @@ export interface Place {
   emoji: string
   x: number
   y: number
+  /** Subway stations: where the name goes (the map shows names, not emojis). */
+  label?: 'above' | 'right' | 'left'
 }
 
 /** Directions from the start (bottom of Main Street, facing up) that end at one place. */
@@ -35,6 +37,12 @@ export interface DirectionsMap {
   places: Place[]
   /** [x1, y1, x2, y2] in map units. */
   lines: [number, number, number, number][]
+  /** CSS class of each line (subway lines have colors); streets when absent. */
+  lineClasses?: string[]
+  /** Where "you are here" (📍) stands; the bottom of the main line when absent. */
+  start?: [number, number]
+  /** Places drawn as subway stations: a small circle with the name beside it. */
+  stations?: boolean
 }
 
 export interface DirectionsChallenge {
@@ -130,6 +138,28 @@ export const STREETS: Place[] = [
 const STREETS_MAP: DirectionsMap = {
   label: 'Mapa do centro', places: STREETS, lines: GRID_LINES,
   intro: 'Você está no 📍, olhando para cima do mapa. O semáforo fica na primeira esquina. Siga as instruções e toque no lugar onde você chega.',
+}
+
+/**
+ * The subway of challenge 4: the red line runs across (Airport → Stadium) and the blue line runs
+ * up and down (Beach → University); they cross at Central, where you change trains. You start at Airport.
+ */
+export const SUBWAY: Place[] = [
+  { id: 'airport', en: 'Airport', pt: 'Aeroporto', emoji: '✈️', x: 0.1, y: 1.4, label: 'above' },
+  { id: 'museum', en: 'Museum', pt: 'Museu', emoji: '🏛️', x: 0.55, y: 1.4, label: 'above' },
+  { id: 'central', en: 'Central', pt: 'Central', emoji: '🚉', x: 1, y: 1.4, label: 'left' },
+  { id: 'market', en: 'Market', pt: 'Mercado', emoji: '🛒', x: 1.45, y: 1.4, label: 'above' },
+  { id: 'stadium', en: 'Stadium', pt: 'Estádio', emoji: '🏟️', x: 1.9, y: 1.4, label: 'above' },
+  { id: 'university', en: 'University', pt: 'Universidade', emoji: '🎓', x: 1, y: 2.6, label: 'right' },
+  { id: 'park', en: 'Park', pt: 'Parque', emoji: '🌳', x: 1, y: 2, label: 'right' },
+  { id: 'harbor', en: 'Harbor', pt: 'Porto', emoji: '⚓', x: 1, y: 0.75, label: 'right' },
+  { id: 'beach', en: 'Beach', pt: 'Praia', emoji: '🏖️', x: 1, y: 0.15, label: 'right' },
+]
+
+const SUBWAY_MAP: DirectionsMap = {
+  label: 'Mapa do metrô', places: SUBWAY, stations: true, start: [0.1, 1.4],
+  lines: [[0.1, 1.4, 1.9, 1.4], [1, 0.15, 1, 2.6]], lineClasses: ['subway-red', 'subway-blue'],
+  intro: 'Você está no 📍, na estação Airport. A linha vermelha (red line) vai para os lados e a azul (blue line) para cima e para baixo. Siga as instruções e toque na estação onde você desce.',
 }
 
 const w = (en: string, pt: string, emoji: string): DirectionWord => ({ en, pt, emoji })
@@ -238,7 +268,39 @@ export const CHALLENGES: DirectionsChallenge[] = [
     ],
     map: STREETS_MAP,
   },
-  { id: 'transport', icon: '🚕', name: 'No transporte', about: 'Falar com o taxista e o motorista, pegar o ônibus certo, baldeação no metrô. Em breve.', words: [], routes: [], map: TOWN_MAP },
+  {
+    id: 'transport', icon: '🚕', name: 'No transporte',
+    about: 'Táxi, ônibus e metrô: falar com o motorista, pagar a passagem, contar paradas, fazer baldeação e o "Siga o caminho" num mapa de metrô.',
+    words: [
+      w('the subway', 'o metrô', '🚇'), w('the subway line', 'a linha do metrô', '〰️'), w('the station', 'a estação', '🚉'),
+      w('the stop', 'a parada', '🚏'), w('the platform', 'a plataforma', '🧍'), w('the ticket', 'o bilhete', '🎫'),
+      w('the fare', 'a tarifa', '💵'), w('the turnstile', 'a catraca', '🚧'), w('transfer', 'fazer baldeação', '🔃'),
+      w('toward', 'sentido, em direção a', '⤴️'), w('get on', 'embarque, suba (no ônibus ou trem)', '🆙'), w('get off', 'desça (do ônibus ou trem)', '🚪'),
+      w('the next stop', 'a próxima parada', '⏭️'), w('the last stop', 'a última parada', '🔚'), w('the bus driver', 'o motorista de ônibus', '🚌'),
+      w('the taxi driver', 'o taxista', '🚕'), w('the meter', 'o taxímetro', '📟'), w('the tip', 'a gorjeta', '🪙'),
+      w('the rush hour', 'a hora do rush', '⏰'), w('the schedule', 'a tabela de horários', '🗓️'), w('round trip', 'ida e volta', '🔄'),
+      w('one way', 'só ida', '➡️'), w('Take me to this address, please.', 'Me leve a este endereço, por favor.', '📍'), w('Could you drop me off here?', 'Pode me deixar aqui?', '✋'),
+      w('Keep the change.', 'Pode ficar com o troco.', '💰'), w('Does this bus go downtown?', 'Este ônibus vai para o centro?', '❓'), w('Which line goes to the airport?', 'Qual linha vai para o aeroporto?', '✈️'),
+      w('How much is the fare?', 'Quanto é a passagem?', '💲'), w('Where do I change trains?', 'Onde eu faço baldeação?', '🙋'), w('Is this seat taken?', 'Este lugar está ocupado?', '💺'),
+    ],
+    routes: [
+      r('Take the red line toward Stadium and get off at the first stop.', 'Pegue a linha vermelha sentido Stadium e desça na primeira parada.', 'museum'),
+      r('Take the red line toward Stadium and get off at the second stop.', 'Pegue a linha vermelha sentido Stadium e desça na segunda parada.', 'central'),
+      r('Take the red line toward Stadium and get off at the third stop.', 'Pegue a linha vermelha sentido Stadium e desça na terceira parada.', 'market'),
+      r('Take the red line toward Stadium. Stay on the train until the end of the line.', 'Pegue a linha vermelha sentido Stadium. Fique no trem até o fim da linha.', 'stadium'),
+      r('Take the red line and get off one stop after Central.', 'Pegue a linha vermelha e desça uma parada depois da Central.', 'market'),
+      r('Take the red line toward Stadium. Get off one stop before Central.', 'Pegue a linha vermelha sentido Stadium. Desça uma parada antes da Central.', 'museum'),
+      r('Don\'t change trains. Take the red line toward Stadium and get off at the stop before the last one.', 'Não troque de trem. Pegue a linha vermelha sentido Stadium e desça na penúltima parada.', 'market'),
+      r('Take the red line to Central. Transfer to the blue line toward University and get off at the first stop.', 'Pegue a linha vermelha até a Central. Faça baldeação para a linha azul sentido University e desça na primeira parada.', 'park'),
+      r('Take the red line toward Stadium. Change at Central to the blue line toward University and get off at the second stop.', 'Pegue a linha vermelha sentido Stadium. Faça baldeação na Central para a linha azul sentido University e desça na segunda parada.', 'university'),
+      r('Change at Central to the blue line toward Beach. Get off at the next stop.', 'Faça baldeação na Central para a linha azul sentido Beach. Desça na próxima parada.', 'harbor'),
+      r('Change at Central to the blue line toward Beach and get off at the last stop.', 'Faça baldeação na Central para a linha azul sentido Beach e desça na última parada.', 'beach'),
+      r('Take the red line two stops, transfer to the blue line and go one stop toward Beach.', 'Pegue a linha vermelha por duas paradas, faça baldeação para a linha azul e ande uma parada sentido Beach.', 'harbor'),
+      r('Go to Central, transfer to the blue line and ride it to the end, toward Beach.', 'Vá até a Central, faça baldeação para a linha azul e vá até o fim, sentido Beach.', 'beach'),
+      r('Take the red line to Central, then the blue line one stop toward University.', 'Pegue a linha vermelha até a Central e depois a linha azul uma parada sentido University.', 'park'),
+    ],
+    map: SUBWAY_MAP,
+  },
   { id: 'gps', icon: '🛰️', name: 'GPS e instruções longas', about: '"In 300 feet, take the second exit" e caminhos de 3 ou 4 passos. Em breve.', words: [], routes: [], map: TOWN_MAP },
 ]
 
