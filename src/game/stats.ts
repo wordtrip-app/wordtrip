@@ -89,6 +89,35 @@ export function minutesPerDay(days: StudyDay[], now: Date, count = 7): DayBar[] 
  * today's plan brings (`plannedToday`), the ones that don't fit move on: they are the light part
  * of today's bar and are added, also light, to tomorrow's.
  */
+/** The forecast column a card falls in: 0 (today) when it is overdue or due today. */
+function forecastIndex(card: StudyCard, now: Date, index: Map<string, number>): number | undefined {
+  return card.fsrs.due <= now ? 0 : index.get(localDate(card.fsrs.due))
+}
+
+export interface OriginCount {
+  /** Where the words come from, with its emoji ("📍 Salvador", "🧃 Básicos"). */
+  title: string
+  count: number
+}
+
+/**
+ * The reviews of one forecast day (`date`, today with the overdue ones), summed by where the words
+ * come from, biggest first (ties in alphabetical order). No word is named: the review stays a surprise.
+ */
+export function forecastOrigins(cards: StudyCard[], now: Date, date: string, originOf: (card: StudyCard) => string): OriginCount[] {
+  const today = localDate(now)
+  const counts = new Map<string, number>()
+  for (const c of cards) {
+    const day = c.fsrs.due <= now ? today : localDate(c.fsrs.due)
+    if (day !== date) continue
+    const title = originOf(c)
+    counts.set(title, (counts.get(title) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .map(([title, count]) => ({ title, count }))
+    .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, 'pt'))
+}
+
 export function forecast(cards: StudyCard[], now: Date, plannedToday?: number, count = 7): DayBar[] {
   const bars: DayBar[] = Array.from({ length: count }, (_, i) => {
     const day = new Date(+now + i * DAY)
@@ -96,7 +125,7 @@ export function forecast(cards: StudyCard[], now: Date, plannedToday?: number, c
   })
   const index = new Map(bars.map((b, i) => [b.date, i]))
   for (const c of cards) {
-    const due = c.fsrs.due <= now ? 0 : index.get(localDate(c.fsrs.due))
+    const due = forecastIndex(c, now, index)
     if (due !== undefined) bars[due].value++
   }
   const left = plannedToday === undefined ? 0 : Math.max(0, bars[0].value - plannedToday)
@@ -153,12 +182,14 @@ export interface TopicOrder<T> {
   biggestFirst?: boolean
   /** Themes with urgent items come before all others, the most urgent items first. */
   urgent?: (item: T) => boolean
+  /** Next, themes whose items weigh the most in total (e.g. the most mistakes), before size. */
+  weight?: (item: T) => number
 }
 
 /**
  * Items grouped by the first theme of their word; inside a group the order is kept. Themes are
- * sorted by `order` (urgent items, then size), then by name; the words without a theme ("Outras")
- * lose every tie, so they come last unless they have more urgent items.
+ * sorted by `order` (urgent items, then total weight, then size), then by name; the words without
+ * a theme ("Outras") lose every tie.
  */
 export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>, order: TopicOrder<T> = {}): { key: string; name: string; items: T[] }[] {
   const groups = new Map<string, T[]>()
@@ -168,10 +199,13 @@ export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: 
   }
   const nameOf = (key: string) => (key === 'other' ? 'Outras' : names[key as Topic])
   const urgentCount = (list: T[]) => (order.urgent ? list.filter(order.urgent).length : 0)
+  const { weight } = order
+  const weightOf = (list: T[]) => (weight ? list.reduce((sum, item) => sum + weight(item), 0) : 0)
   return [...groups.entries()]
-    .map(([key, list]) => ({ key, name: nameOf(key), items: list, urgent: urgentCount(list) }))
+    .map(([key, list]) => ({ key, name: nameOf(key), items: list, urgent: urgentCount(list), weight: weightOf(list) }))
     .sort((a, b) =>
       b.urgent - a.urgent ||
+      b.weight - a.weight ||
       (order.biggestFirst ? b.items.length - a.items.length : 0) ||
       Number(a.key === 'other') - Number(b.key === 'other') ||
       a.name.localeCompare(b.name, 'pt'))

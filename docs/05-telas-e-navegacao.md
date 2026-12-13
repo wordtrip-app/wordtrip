@@ -135,10 +135,14 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   e resumo curto em letra menor, sem quebrar linha: "23 palavras · 95% ✔️".
 - 📅 Revisões dos próximos dias: a coluna de hoje mostra em tom claro as revisões que não cabem na
   meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
-  no gráfico mostra "35 no plano de hoje · 13 ficam para amanhã (amanhã: 18 previstas + 13)".
+  numa barra destaca o dia (as outras ficam apagadas) e mostra embaixo "Segunda · 30 revisões" e a
+  soma por origem (`forecastOrigins` + `wordOrigin`: 📍 cidade, prateleira da lojinha, 🃏
+  Palavras-coringa, 📓 Diário de bordo), da maior para a menor, **sem nomear palavras** (a revisão
+  continua surpresa). Hoje inclui as atrasadas e a linha "35 no plano de hoje · 13 ficam para
+  amanhã"; amanhã ganha "➕ Que não couberam hoje". Tocar de novo fecha.
 - 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
-  por tema (primeiro tema da palavra; ordem: temas com mais palavras 🔴 primeiro, depois os com mais
-  palavras, depois alfabética; "Outras" perde os empates), todos fechados, com o título "Tema · N" e o
+  por tema (primeiro tema da palavra; ordem: temas com mais palavras 🔴 primeiro, depois os que somam
+  mais erros, depois os com mais palavras, depois alfabética; "Outras" perde os empates), todos fechados, com o título "Tema · N" e o
   resumo do semáforo à direita; cada palavra no padrão dos favoritos: `🟡 1. look · olhar` e os
   erros alinhados à direita.
 

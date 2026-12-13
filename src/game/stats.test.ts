@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { accuracy, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -100,6 +100,22 @@ describe('stats', () => {
     const list = [s('a', 'food'), s('b', 'home'), s('c', 'home'), s('d', 'work'), s('e', 'work'), s('f', 'work'), s('g', 'animals'), s('h', undefined), s('i', 'health')]
     const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true, urgent: (x) => red.has(x.id) })
     expect(groups.map((g) => g.name)).toEqual(['casa', 'animais', 'Outras', 'trabalho', 'comida', 'saúde'])
+  })
+
+  it('puts the themes with the most mistakes second, after the red ones', () => {
+    const base = [...senses.values()][0]
+    const s = (id: string, topic: Sense['topics'][number], mistakes: number, red = false) => ({ ...base, id, topics: [topic], mistakes, red })
+    const list = [s('a', 'work', 1), s('b', 'work', 1), s('c', 'work', 1), s('d', 'food', 10), s('e', 'home', 1, true)]
+    const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true, urgent: (x) => x.red, weight: (x) => x.mistakes })
+    expect(groups.map((g) => g.name)).toEqual(['casa', 'comida', 'trabalho'])
+  })
+
+  it('sums a forecast day by where the words come from, overdue ones today', () => {
+    const due = (id: string, offset: number) => card(id, { due: new Date(+now + offset * DAY), state: 2 })
+    const cards = [due('a', -3), due('b', 0.1), due('c', 1), due('d', 1), due('e', 1)]
+    const origin = (c: StudyCard) => (c.senseId === 'e' ? 'B' : 'A')
+    expect(forecastOrigins(cards, now, localDate(now), origin)).toEqual([{ title: 'A', count: 2 }])
+    expect(forecastOrigins(cards, now, localDate(new Date(+now + DAY)), origin)).toEqual([{ title: 'A', count: 2 }, { title: 'B', count: 1 }])
   })
 
   it('groups cards and answers by topic', () => {

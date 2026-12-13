@@ -464,6 +464,14 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bar-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--primary); vertical-align: middle; }
 .bar-swatch.carried { opacity: 0.4; }
 .bar-label { color: var(--muted); }
+.bar-col.dimmed .bar-fill { opacity: 0.35; }
+.bar-col.dimmed .bar-fill.carried { opacity: 0.15; }
+.bar-col.selected .bar-value, .bar-col.selected .bar-label { font-weight: 700; color: inherit; }
+.day-detail { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.day-title { margin: 0 0 6px; }
+.day-origins { list-style: none; margin: 0; padding: 0; }
+.day-origins li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent); }
+.day-origins li:last-child { border-bottom: 0; }
 .hard-words { list-style: none; padding: 0; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 8px; }
 .hard-words li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; text-align: left; }
 .hard-word { flex: 1; min-width: 0; }
