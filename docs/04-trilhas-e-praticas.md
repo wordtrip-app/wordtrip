@@ -79,6 +79,23 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   `practiceLog`, `bossReady`); vencido, fica sempre disponível.
 - Aberta desde o início (útil para quem vai viajar logo).
 
+## 🃏 Palavras-coringa (`src/wildcards/`, conteúdo em `content/en/wildcards/`)
+
+- Verbos que servem para quase tudo. O mapa ensina o 1º sentido (`:v:1`); a trilha traz os outros
+  sentidos e os phrasal verbs mais comuns, sem repetir lema da rota nem de pacote. Grátis, aberta
+  desde o início.
+- Um desafio por verbo, em cadeia (ícone 🃏 em todos, título = o verbo). Prontos: **get** (14) e
+  **take** (15). Faltam make, have, go, put, keep e come.
+- **Exceção ao resto deste arquivo:** as palavras são **cards de verdade**, no FSRS, estudados como
+  os de um pacote da lojinha (sessão `pack` com `coringa=<verbo>`, cota dos pacotes, degustação de
+  10, selo 🃏 Coringa; ver docs/02). **🏋️ Treinar as palavras** = `revisit` do desafio.
+- Cada desafio mostra a barra do semáforo (depois da 1ª palavra vista), "N de M palavras vistas" e,
+  num retrátil fechado, a lista das palavras (padrão favoritos, semáforo à esquerda).
+- **⚔️ Mini chefão:** 10 perguntas escritas (sem tradução nem dica, `BossQuestionCard`), 70%,
+  aparece quando **todas as palavras do desafio foram vistas** (ou depois de enfrentado uma vez).
+  Recorde em `schoolLessons` (`wild:<id>`); palavras erradas voltam para a revisão em 🔴
+  (`markExamMisses`), como no pacote. Sem limite de tentativas; vencer abre o próximo desafio.
+
 ## 📝 Gramática (`src/grammar/`)
 
 Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aberto):

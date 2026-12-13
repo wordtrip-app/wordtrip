@@ -1,5 +1,5 @@
 import { State } from 'ts-fsrs'
-import { allSenses, cities, packs, phaseCards, phases } from '../content/index.ts'
+import { allSenses, cities, packs, phaseCards, phases, wildcards } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
@@ -162,6 +162,11 @@ export async function dayPlan(now: Date): Promise<DayPlan> {
 
 export type SessionKind = 'mixed' | 'reviews' | 'new' | 'detour' | 'city' | 'pack' | 'revisit' | 'custom'
 
+/** The words of a shop pack or of a 🃏 Palavras-coringa challenge (both study the same way). */
+export function packWords(id: string | undefined): Sense[] | undefined {
+  return (packs.find((p) => p.id === id) ?? wildcards.find((w) => w.id === id))?.senses
+}
+
 /** New words a shop-pack session brings at most. */
 export const PACK_NEW_PER_SESSION = 10
 
@@ -264,7 +269,7 @@ export const REVISIT_SESSION = 20
 async function buildRevisitQueue(phaseId: string | undefined, packId: string | undefined, now: Date): Promise<QueueItem[]> {
   // A shop pack trains the same way ("Treinar as palavras" on the pack's page).
   const phase = phases.find((p) => p.id === phaseId)
-  const words = packs.find((p) => p.id === packId)?.senses ?? (phase ? phaseCards(phase) : [])
+  const words = packWords(packId) ?? (phase ? phaseCards(phase) : [])
   if (!words.length) return []
   const senses = new Map(words.map((s) => [s.id, s]))
   const cards = (await db.cards.where('senseId').anyOf([...senses.keys()]).toArray())
@@ -286,12 +291,13 @@ async function buildCustomQueue(request: RoundRequest | undefined, now: Date): P
 }
 
 /**
- * A shop pack's session: its due reviews, then up to PACK_NEW_PER_SESSION new words from the
+ * A shop pack's (or a Palavras-coringa challenge's) session: its due reviews, then up to PACK_NEW_PER_SESSION new words from the
  * pack's own daily quota (see packNewRoom), apart from the route's.
  */
 async function buildPackQueue(packId: string | undefined, now: Date): Promise<QueueItem[]> {
-  const pack = packs.find((p) => p.id === packId)
-  if (!pack) return []
+  const senses = packWords(packId)
+  if (!senses) return []
+  const pack = { senses }
   const ids = new Set(pack.senses.map((s) => s.id))
   const byId = new Map(pack.senses.map((s) => [s.id, s]))
   const reviews: QueueItem[] = (await dueReviews(now))

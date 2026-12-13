@@ -21,8 +21,8 @@ import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.
 import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
-import { buildQueue, distractors, packPlan, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
-import { packs } from '../content/index.ts'
+import { buildQueue, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
+import { getWildcardOfSense } from '../content/index.ts'
 import { canSpeak, speak, speakAll, secondIcon, secondLabel } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
@@ -56,11 +56,11 @@ const POS_PT: Record<Sense['pos'], string> = {
 }
 
 /** Why a shop pack has no new words right now (its own quota opens after the daily session). */
-function packEmptyText(block: PackBlock | undefined, limit = 0): string {
-  const none = 'Este pacote não tem revisões para agora'
-  if (block === 'session') return `${none}. As palavras novas dos pacotes são um estudo extra: liberam ${limit} por dia depois que você termina a Sessão do dia.`
+function packEmptyText(block: PackBlock | undefined, limit = 0, wildcard = false): string {
+  const none = `${wildcard ? 'Este desafio' : 'Este pacote'} não tem revisões para agora`
+  if (block === 'session') return `${none}. As palavras novas dos pacotes e das Palavras-coringa são um estudo extra: liberam ${limit} por dia depois que você termina a Sessão do dia.`
   if (block === 'recovery') return `${none}, e as palavras novas estão pausadas no modo recuperação. Coloque as revisões em dia e elas voltam.`
-  if (block === 'quota') return `${none}, e você já estudou as ${limit} palavras novas de pacotes de hoje. Amanhã chegam mais.`
+  if (block === 'quota') return `${none}, e você já estudou as ${limit} palavras novas de pacotes e coringas de hoje. Amanhã chegam mais.`
   return `${none}, e todas as palavras dele já foram estudadas.`
 }
 
@@ -70,11 +70,14 @@ export default function Study() {
   const detourId = params.get('desvio') ? Number(params.get('desvio')) : undefined
   const phaseId = params.get('cidade') ?? undefined
   const packSlug = params.get('pacote')
-  const packId = packSlug ? `en:pack:${packSlug}` : undefined
+  // 🃏 Palavras-coringa challenges study like shop packs (?coringa=get).
+  const wildcardVerb = params.get('coringa')
+  const packId = packSlug ? `en:pack:${packSlug}` : wildcardVerb ? `en:wild:${wildcardVerb}` : undefined
   // "Revisões": the filters travel in the URL; the cards are drawn again on every start.
   const roundKey = kind === 'custom' ? params.toString() : ''
   // A shop pack's session goes back to the pack's page.
   const back = packSlug ? { to: `/loja/${packSlug}`, label: 'Voltar ao pacote' }
+    : wildcardVerb ? { to: '/coringas', label: 'Voltar à trilha' }
     : kind === 'revisit' && phaseId ? { to: `/revisitar/${phaseId}`, label: 'Voltar à cidade' }
     : kind === 'custom' ? { to: '/revisoes', label: 'Voltar às Revisões' }
     : { to: '/', label: 'Voltar ao início' }
@@ -95,8 +98,8 @@ export default function Study() {
     void buildQueue(kind, new Date(), detourId, phaseId, packId, round)
       .then((q) => (kind === 'mixed' ? insertDictations(q) : q))
       .then(setQueue)
-    const pack = packs.find((p) => p.id === packId)
-    if (pack) void packPlan(pack, new Date()).then(setPackBlock)
+    const senses = packWords(packId)
+    if (senses) void packPlan({ senses }, new Date()).then(setPackBlock)
     void getSettings().then((s) => {
       setAccent(s.accent)
       setSoundEffects(s.soundEffects)
@@ -125,9 +128,9 @@ export default function Study() {
       <section className="screen">
         <h1>Tudo em dia! 🎉</h1>
         <div className="card">
-          <p>{packId ? packEmptyText(packBlock?.block, packBlock?.limit) : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
+          <p>{packId ? packEmptyText(packBlock?.block, packBlock?.limit, !!wildcardVerb) : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
           {packId && packBlock?.block === 'session' && <Link className="button" to="/estudar">Fazer a Sessão do dia</Link>}
-          {packId && kind === 'pack' && (packBlock?.block === undefined || packBlock.block === 'quota') && <Link className="button" to={`/estudar?tipo=revisit&pacote=${packSlug}`}>🏋️ Treinar as palavras</Link>}
+          {packId && kind === 'pack' && (packBlock?.block === undefined || packBlock.block === 'quota') && <Link className="button" to={`/estudar?tipo=revisit&${wildcardVerb ? `coringa=${wildcardVerb}` : `pacote=${packSlug}`}`}>🏋️ Treinar as palavras</Link>}
           <Link className="button primary" to={back.to}>{back.label}</Link>
         </div>
       </section>
@@ -359,7 +362,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         {example.tense && <span className="badge">{example.tense}</span>}
         {isNew && <span className="badge badge-new">nova</span>}
         {card.source === 'explorer' && <span className="badge">📓 Diário</span>}
-        {card.source === 'pack' && <span className="badge">🏪 Lojinha</span>}
+        {card.source === 'pack' && <span className="badge">{getWildcardOfSense(card.senseId) ? '🃏 Coringa' : '🏪 Lojinha'}</span>}
       </OneLine>
 
       {!answered && (

@@ -257,11 +257,11 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
       <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
       <TestGroup title="🏆 Chefão Final" tests={tests.filter((t) => isFinalId(t.id))} route={route} />
       <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !isRouteTest(t.id) && !isFinalId(t.id))} route={route} />
-      {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções'] as const).map((trail) => {
+      {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções', 'Palavras-coringa'] as const).map((trail) => {
         const list = trails.filter((t) => t.trail === trail)
         return list.length > 0 && (
           <details key={trail} className="month-group">
-            <summary>{TRAIL_ICON[trail]} Trilha {trail === 'IPA' ? 'de IPA' : trail === 'Ditado' ? 'do ditado' : trail === 'Direções' ? 'de Direções' : trail === 'Gramática' ? 'de Gramática' : 'dos números'} <span className="muted">({list.length})</span></summary>
+            <summary>{TRAIL_ICON[trail]} Trilha {trail === 'IPA' ? 'de IPA' : trail === 'Ditado' ? 'do ditado' : trail === 'Direções' ? 'de Direções' : trail === 'Gramática' ? 'de Gramática' : trail === 'Palavras-coringa' ? 'de Palavras-coringa' : 'dos números'} <span className="muted">({list.length})</span></summary>
             <ul className="test-stats">
               {list.map((t) => (
                 <TestRow key={t.id} medal={medalFor(scorePct(t.best, t.total))} name={t.name}

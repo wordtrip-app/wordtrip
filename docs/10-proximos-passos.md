@@ -12,13 +12,13 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   10 dicas em inglês, da mais difícil para a mais fácil; menos dicas = mais km e ⛽. Baralhos:
   Lugares dos EUA, Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças. O
   1º baralho é presente ao passar na Aduana do B1 (antes disso, cadeado no Início).
-- ✅ **Palavras-coringa** (*get*, *take*, *make*, *have*, *go*…): trilha própria na Autoescola (não
-  mexe no mapa, que está fechado), um desafio por verbo com os outros sentidos e phrasal verbs, cards
-  na revisão. Hoje cada uma tem só o 1º sentido (`:v:1`).
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 
 ## Trilhas da Autoescola
+
+- ✅ **🃏 Palavras-coringa, desafios 3 a 8:** make, have e go (um PR), depois put, keep e come
+  (outro PR), no molde de get e take (docs/04).
 
 - ✅ **📻 Rádio:** o aluno cola a letra de uma música e o app separa as palavras para treinar
   (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito

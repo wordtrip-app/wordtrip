@@ -172,7 +172,7 @@ ela); senão, o chefão da cidade indicada.
 
 | Peça | Aparece | Abre |
 |---|---|---|
-| 🔢 Números, horas e cores · 🧭 Direções · 🏕️ IPA · 🎧 Ditado · 📝 Gramática · 🏪 Lojinha | início | início |
+| 🔢 Números, horas e cores · 🧭 Direções · 🃏 Palavras-coringa · 🏕️ IPA · 🎧 Ditado · 📝 Gramática · 🏪 Lojinha | início | início |
 | 🚐 Caravana | CNH | chefão da cidade 1 |
 | ☁️ Sincronizar pelo Google Drive | CNH | chefão do Rio (cidade 3) |
 | 🔧 Oficina | chefão da cidade 1 | chefão de São Paulo (cidade 2) |
@@ -245,7 +245,7 @@ os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`
 
 As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
 salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
-mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve") e os mini chefões dos
+mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa) e os mini chefões dos
 pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas do "jogo base", contadas por tipo

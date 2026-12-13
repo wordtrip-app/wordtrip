@@ -80,13 +80,14 @@ import { phase78 } from './en/phases/78-wall-street.ts'
 import { phase79 } from './en/phases/79-times-square.ts'
 import { phase80 } from './en/phases/80-empire-state-building.ts'
 import { packs } from './en/packs/index.ts'
+import { wildcards } from './en/wildcards/index.ts'
 import { EXTRA_EXAMPLES } from './en/examples/index.ts'
 import { withNumberAccepted } from '../study/number.ts'
-import type { City, Pack, Phase, Sense } from './types.ts'
+import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
 
 export const phases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
 export const cities = allCities
-export { packs }
+export { packs, wildcards }
 
 /** The cities of one leg (same level), in order: the last one is the border. */
 export const legOf = (city: City, route: City[] = cities) => route.filter((c) => c.cefr === city.cefr)
@@ -119,6 +120,20 @@ for (const pack of packs) {
     senseById.set(s.id, s)
     packBySense.set(s.id, pack)
   }
+}
+
+// 🃏 Palavras-coringa (Autoescola): studied and reviewed like pack words, off the route.
+const wildcardBySense = new Map<string, WildcardChallenge>()
+for (const challenge of wildcards) {
+  for (const s of challenge.senses) {
+    senseById.set(s.id, s)
+    wildcardBySense.set(s.id, challenge)
+  }
+}
+
+/** The Palavras-coringa challenge a sense belongs to, if any. */
+export function getWildcardOfSense(id: string): WildcardChallenge | undefined {
+  return wildcardBySense.get(id)
 }
 
 export function getPackOfSense(id: string): Pack | undefined {

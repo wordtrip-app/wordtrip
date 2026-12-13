@@ -15,6 +15,7 @@ histórias), e fica em `src/content/` sob CC BY-NC 4.0. Nada é copiado de dicio
 | `examples/a1-NN.ts`, `a2-NN.ts`, `b1-NN.ts` | frases extras (2 por card) das cidades que nasceram com uma frase só; somadas aos exemplos do card em `content/index.ts` |
 | `stories.ts` | chefão (nome, ícone, descrição em PT) e curiosidade (PT e EN) de cada cidade, por phaseId |
 | `packs/<tema>.ts`, `packs/index.ts` | pacotes da lojinha (30 palavras cada) |
+| `wildcards/<verbo>.ts`, `wildcards/index.ts` | 🃏 Palavras-coringa: um desafio por verbo (`id` `en:wild:<verbo>`), com os sentidos que o mapa não tem (`wild(lema, n, …)`, `n` a partir de 2, porque o mapa tem o 1º) e os phrasal verbs (lema próprio, `n` 1), 2 frases cada. Phrasal verb novo precisa de linha em `verbForms.ts` e das formas em `wordIpa.ts`; não pode repetir lema da rota nem de pacote (teste em `wildcards/trail.test.ts`) |
 | `verbForms.ts` | formas de cada verbo (3ª pessoa, passado, particípio, -ing, irregular); o helper preenche `forms` sozinho |
 | `wordForms.ts` | plurais que fogem da regra (irregular, -ves, igual, -oes, incontável, só no plural) com IPA, e a comparação dos adjetivos (regras de -er/-est, dobra, -ier, more/most, irregulares e a lista dos que não se comparam) |
 | `wordIpa.ts` | IPA das formas verbais e de sinônimos/antônimos (gerado por `scripts/build-word-ipa.mjs`, não editar à mão) |
