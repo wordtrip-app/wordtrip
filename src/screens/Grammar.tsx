@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -56,14 +57,14 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola · Prática livre</p>
       <h1>📝 Gramática</h1>
-      <p className="muted">Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente o mini chefão ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</p>
+      <MoreText>Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente o mini chefão ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</MoreText>
       {GROUPS.map((group) => {
         const wonCount = group.challenges.filter((ch) => grammarBeaten(ch.topic, lessons)).length
         const allWon = wonCount === group.challenges.length
         return (
           <details key={group.id} className="card settings-block grammar-group" open={group === nextGroup}>
             <summary><h2>{group.icon} {group.name} <span className="muted">· {allWon ? '🥇 todos vencidos' : `${wonCount} de ${group.challenges.length} vencidos`}</span></h2></summary>
-            <p className="muted">{group.about}</p>
+            <MoreText>{group.about}</MoreText>
             {group.challenges.map((ch, i) => {
               const info = topicInfo(ch.topic)!
               const open = dev || grammarChallengeOpen(group, i, lessons)
@@ -97,7 +98,7 @@ function Trail() {
       })}
       <div className="card">
         <h2>🎯 Treino livre</h2>
-        <p>Misture os assuntos que você já venceu num baralho só, escolhendo a quantidade e se quer escolher ou digitar a resposta.</p>
+        <MoreText className="">Misture os assuntos que você já venceu num baralho só, escolhendo a quantidade e se quer escolher ou digitar a resposta.</MoreText>
         <Link className="button primary" to="/gramatica/livre">Abrir o treino livre</Link>
       </div>
       <Link className="button" to="/">Voltar</Link>

@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { Link } from 'react-router-dom'
 import Fold from '../components/Fold.tsx'
 import { FEATURES, featuresInOrder, featureStatus, milestoneText } from '../game/features.ts'
@@ -18,7 +19,7 @@ export default function Garage() {
       <p className="eyebrow">🎛️ Garagem</p>
       <h1>O painel do motorhome</h1>
       <div className="card">
-        <p>O motorhome começa com um painel simples e ganha uma peça nova a cada conquista: a CNH e os chefões das cidades. Assim você foca no seu nível agora, sem um monte de botões de uma vez.</p>
+        <MoreText className="">O motorhome começa com um painel simples e ganha uma peça nova a cada conquista: a CNH e os chefões das cidades. Assim você foca no seu nível agora, sem um monte de botões de uma vez.</MoreText>
         <p><strong>{open} de {FEATURES.length}</strong> peças instaladas.</p>
       </div>
       <Fold title="🎛️ Peças do painel" open>

@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import StackedBar from '../components/StackedBar.tsx'
@@ -25,7 +26,7 @@ export default function Luggage() {
     <section className="screen">
       <p className="eyebrow">🏪 Lojinha do posto</p>
       <h1>🧳 Bagageiro</h1>
-      <p>Os pacotes que você já comprou ficam guardados aqui, no bagageiro do motorhome, separados pelas mesmas prateleiras da lojinha.</p>
+      <MoreText className="">Os pacotes que você já comprou ficam guardados aqui, no bagageiro do motorhome, separados pelas mesmas prateleiras da lojinha.</MoreText>
 
       {groups.length === 0 && dictations.length === 0 && (
         <p className="muted">O bagageiro ainda está vazio. Quando você comprar um pacote na lojinha, ele vem para cá.</p>

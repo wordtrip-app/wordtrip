@@ -287,13 +287,14 @@ export const MANUAL: ManualGroup[] = [
           'A **prova da CNH** tem 30 perguntas de todas as aulas. Com 70%, o mapa abre.',
           'Não passou? A 2ª tentativa é na hora. Depois de 2, espere 24 horas.',
           'A Autoescola fica sempre aberta, para reciclagem e para a Prática livre.',
+          'Na Prática livre aparecem 4 botões, os mais importantes que já abriram. Toque em **Ver todas** para ver o resto; os trancados (🔒) ficam no fim, na ordem em que abrem.',
         ],
       },
       {
         id: 'trilhas',
         title: '🛤️ Como funcionam as trilhas',
         bullets: [
-          'As trilhas ficam na **Prática livre**: números, direções, gramática, IPA e ditado.',
+          'As trilhas ficam na **Prática livre**: gramática, coringas, números, direções, ditado e IPA.',
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',

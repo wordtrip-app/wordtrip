@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -51,9 +52,9 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow">🚗 Autoescola · Prática livre</p>
       <h1>🃏 Palavras-coringa</h1>
-      <p className="muted">Oito verbos que servem para quase tudo. Cada desafio traz os outros sentidos do verbo e os phrasal verbs mais comuns. As palavras entram na sua revisão, como as dos pacotes, e o mini chefão abre quando você já viu todas.{' '}
+      <MoreText>Oito verbos que servem para quase tudo. Cada desafio traz os outros sentidos do verbo e os phrasal verbs mais comuns. As palavras entram na sua revisão, como as dos pacotes, e o mini chefão abre quando você já viu todas.{' '}
         <InfoIcon>É grátis. As palavras novas usam a mesma cota dos pacotes da lojinha: até {packDailyLimit(goal)} por dia, liberadas depois da Sessão do dia (a primeira vez de cada desafio traz 10 para começar). As revisões entram na Sessão do dia com o selo 🃏. Mais no <Link to="/manual?topico=coringas">manual</Link>.</InfoIcon>
-      </p>
+      </MoreText>
       {wildcards.map((c, i) => {
         const open = challengeOpen(i, beaten)
         const won = beaten(c.id)

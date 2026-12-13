@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
@@ -96,7 +97,7 @@ export default function Workshop() {
         <GrammarBoosts />
         <div className="card">
           <h2>Nada para consertar 🎉</h2>
-          <p>A Oficina conserta as palavras que travam de verdade: as que você erra em 3 dias diferentes (em 30 dias), as que esquece 2 vezes depois de saber (em 60 dias) e as que você marca com 🚨 no card. Um erro solto não traz a palavra: as revisões já cuidam dela.</p>
+          <MoreText className="">A Oficina conserta as palavras que travam de verdade: as que você erra em 3 dias diferentes (em 30 dias), as que esquece 2 vezes depois de saber (em 60 dias) e as que você marca com 🚨 no card. Um erro solto não traz a palavra: as revisões já cuidam dela.</MoreText>
           <AnchorsLink />
           <Link className="button primary" to="/">Voltar</Link>
         </div>

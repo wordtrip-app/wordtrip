@@ -1,3 +1,4 @@
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -29,7 +30,7 @@ export default function Anchors() {
     <section className="screen">
       <p className="eyebrow">🔧 Oficina</p>
       <h1>⚓ Minhas âncoras</h1>
-      <p className="muted">Todas as âncoras que você escreveu. Elas aparecem no card quando a palavra volta nas revisões.</p>
+      <MoreText>Todas as âncoras que você escreveu. Elas aparecem no card quando a palavra volta nas revisões.</MoreText>
       {rows.length > 0 && (
         <div className="card">
           <form className="search" onSubmit={(e) => e.preventDefault()}>
