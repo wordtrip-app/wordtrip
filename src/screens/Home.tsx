@@ -202,6 +202,7 @@ export default function Home() {
           <FeatureLink id="numbers" />
           <FeatureLink id="directions" />
           <FeatureLink id="grammar" />
+          <FeatureLink id="wildcards" />
           <FeatureLink id="ipa" />
           <FeatureLink id="hotel" />
           <FeatureLink id="dictation" />

@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate } from 'react-router-dom'
-import { getPackOfSense, getPhaseOfSense, getSensesByLemma } from '../content/index.ts'
+import { getPackOfSense, getPhaseOfSense, getSensesByLemma, getWildcardOfSense } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { functionWord } from '../dictionary/functionWords.ts'
 import { POS_LABEL, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
@@ -84,12 +84,13 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
           {routeSenses.map((s) => {
             const card = cards?.find((c) => c.senseId === s.id)
             const place = getPhaseOfSense(s.id)?.city
-            const where = place ? `📍 ${place}` : `🏪 ${getPackOfSense(s.id)?.name ?? 'lojinha'}`
+            const wildcard = getWildcardOfSense(s.id)
+            const where = place ? `📍 ${place}` : wildcard ? `🃏 Coringa · ${wildcard.verb}` : `🏪 ${getPackOfSense(s.id)?.name ?? 'lojinha'}`
             const tally = answerTally(answers ?? [], s.id)
             return (
               <div key={s.id} className="route-sense">
                 <div className="route-sense-head">
-                  {card ? <ToneBadge fsrs={card.fsrs} comesBack /> : <span className="badge">{place ? `na rota · ${place}` : `🏪 lojinha · ${getPackOfSense(s.id)?.name}`}</span>}
+                  {card ? <ToneBadge fsrs={card.fsrs} comesBack /> : <span className="badge">{place ? `na rota · ${place}` : wildcard ? `🃏 Palavras-coringa · ${wildcard.verb}` : `🏪 lojinha · ${getPackOfSense(s.id)?.name}`}</span>}
                   {card && (
                     <span className="route-sense-actions">
                       <FavoriteStar senseId={s.id} />

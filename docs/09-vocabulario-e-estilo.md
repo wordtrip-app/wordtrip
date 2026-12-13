@@ -69,7 +69,8 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - 🧳 Bagageiro (pacotes comprados); ⏲️ lembretes na agenda; ⛺ Barraca no teto (upgrade do motorhome).
 - 🔊 ouvir; 🐢 devagar / 🐆 rápido (segunda velocidade); 🎙️ gravar.
 - 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
-- Cada trilha: 🔢 números, 🧭 direções, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
+- ♣️ os cards (grupo do manual e introdução); 🃏 Palavras-coringa (trilha e selo dos cards dela).
+- Cada trilha: 🔢 números, 🧭 direções, 🃏 Palavras-coringa, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
   ⭐ favoritos, 🎛️ Garagem, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
 
 ## Tom e escrita

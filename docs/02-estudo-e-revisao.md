@@ -190,8 +190,8 @@ que a tela mostra.
 | `mixed` · Sessão do dia | revisões do dia + novas, espalhadas (`interleave`); a partir de Medellín, 1 ditado a cada 6 cards (até 3) |
 | `reviews` · Só revisão | todas as revisões vencidas, sem limite |
 | `new` · Só novas | novas dentro da meta (desligado no modo recuperação) |
-| `pack` · pacote da lojinha | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
-| `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
+| `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
+| `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`, ou do desafio coringa, com `coringa=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
 | `detour` · Desvio | revisões do desvio + até 10 novas, fora do limite diário |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
@@ -206,7 +206,10 @@ própria de novas, separada da trilha: **metade das novas da meta, arredondada p
 sobrando nela) e pausa no modo recuperação. A degustação conta na cota. O dia guarda
 `packNewCards`; as novas da trilha são `newCards − packNewCards`. Na tela do pacote, depois da
 primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o treino `revisit` do pacote
-(também oferecido no "Tudo em dia!" do pacote), que não gasta a meta.
+(também oferecido no "Tudo em dia!" do pacote), que não gasta a meta. Os desafios das
+🃏 Palavras-coringa (docs/04) estudam do mesmo jeito: cards com `source: 'pack'`, a mesma cota
+(dividida com os pacotes), degustação de 10 na 1ª sessão de cada desafio, km de "demais" e o selo
+**🃏 Coringa** no card, no lugar de 🏪 Lojinha.
 
 ## Frases do dia a dia e mini-diálogos
 

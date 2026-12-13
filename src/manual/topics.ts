@@ -146,11 +146,11 @@ export const MANUAL: ManualGroup[] = [
   },
   {
     id: 'cards',
-    title: '🃏 Os cards',
+    title: '♣️ Os cards',
     topics: [
       {
         id: 'card',
-        title: '🃏 O card',
+        title: '♣️ O card',
         bullets: [
           'Cada card é um sentido da palavra: a definição em inglês e uma frase com lacuna.',
           'Com a **🧪 Avaliação automática** (ligada em Ajustes), todo card traz o campo para digitar e as alternativas escondidas no botão **Ver alternativas**. Na revisão, tente lembrar antes de abrir: abrir vale no máximo Bom. Na palavra nova, use as ajudas sem medo: chutar e acertar é pior, porque a palavra demora a voltar.',
@@ -328,6 +328,17 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'coringas',
+        title: '🃏 Palavras-coringa',
+        bullets: [
+          'Verbos que servem para quase tudo (get, take…). O mapa ensina o primeiro sentido de cada um; aqui ficam os outros sentidos e os phrasal verbs mais comuns. É grátis e fica aberta desde o começo.',
+          'Um desafio por verbo, com 12 a 16 palavras cada, que entram na sua revisão como as dos pacotes, com o selo 🃏. As palavras novas usam a mesma cota dos pacotes (liberada depois da Sessão do dia), e a primeira vez de cada desafio traz 10 para começar.',
+          '**🏋️ Treinar as palavras:** treina as já estudadas do desafio, as mais fracas primeiro, sem gastar a meta do dia.',
+          'O **⚔️ mini chefão** (10 perguntas escritas, 70%) aparece quando você já viu todas as palavras do desafio. Vencer abre o próximo, sem esperar o mapa. Sem limite de tentativas; as palavras erradas voltam para a revisão em 🔴.',
+          'Desafios prontos: get e take. Em breve: make, have, go, put, keep e come.',
+        ],
+      },
+      {
         id: 'gramatica',
         title: '📝 Gramática',
         bullets: [
@@ -453,7 +464,7 @@ export const MANUAL: ManualGroup[] = [
           'Fica na Prática livre e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
           `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Por enquanto só os Básicos têm pacotes. Temas grandes vêm em níveis (Saúde 1, Saúde 2…), cada um numa prateleira acima, e nenhuma palavra de pacote repete o mapa.`,
           'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
-          'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
+          'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia, dividida com as 🃏 Palavras-coringa. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
           '**🏋️ Treinar as palavras:** na tela do pacote, treina até 20 palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia; acertar de novo no mesmo dia não mexe na agenda, e errar volta o card para 🔴.',
           `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira.`,

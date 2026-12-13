@@ -28,6 +28,7 @@ import Ipa from './screens/Ipa.tsx'
 import GrammarFree from './screens/GrammarFree.tsx'
 import Grammar from './screens/Grammar.tsx'
 import Directions from './screens/Directions.tsx'
+import Wildcards from './screens/Wildcards.tsx'
 import Workshop from './screens/Workshop.tsx'
 import Rival from './screens/Rival.tsx'
 import Anchors from './screens/Anchors.tsx'
@@ -119,6 +120,7 @@ export default function App() {
           <Route path="/gramatica" element={<FeatureGate id="grammar"><Grammar /></FeatureGate>} />
           <Route path="/gramatica/livre" element={<FeatureGate id="grammar"><GrammarFree /></FeatureGate>} />
           <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
+          <Route path="/coringas" element={<FeatureGate id="wildcards"><Wildcards /></FeatureGate>} />
           <Route path="/oficina" element={<FeatureGate id="workshop"><Workshop /></FeatureGate>} />
           <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
           <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />

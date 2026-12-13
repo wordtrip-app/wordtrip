@@ -177,6 +177,18 @@ export interface Phase {
 export type Shelf = 'basic' | 'daily' | 'special' | 'premium'
 
 /** A themed vocabulary pack sold for ⛽ at the shop, outside the main route. */
+/** 🃏 Palavras-coringa: one challenge of the Autoescola trail, the other senses of a do-it-all verb and its phrasal verbs. */
+export interface WildcardChallenge {
+  /** e.g. `en:wild:get`. Stable: the trail's progress points to it. */
+  id: string
+  /** The verb, shown as the challenge's title. */
+  verb: string
+  /** One line, in Portuguese, about what the challenge covers. */
+  about: string
+  /** The verb's own senses first, then its phrasal verbs. */
+  senses: Sense[]
+}
+
 export interface Pack {
   /** e.g. `en:pack:sports`. */
   id: string

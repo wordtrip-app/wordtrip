@@ -28,7 +28,7 @@
 | `detours` | auto | desvios (texto importado) |
 | `ipaCards` / `ipaReviews` | som / auto | FSRS de cada som e respostas do treino de IPA |
 | `numberCards` | `num:<nível>:<item>` | FSRS dos cards da trilha dos números |
-| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), aulas da Autoescola |
+| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), aulas da Autoescola |
 | `practiceLog` | auto | cada resposta de prática: data, trilha (`school`, `ipa`, `grammar`, `numbers`, `dictation`, `workshop`, `rival`, `directions`, `favorites`), detalhe, km |
 | `mnemonics` | senseId | âncora da Oficina |
 | `workshops` | auto | sessões da Oficina (palavras e as produzidas certo) |

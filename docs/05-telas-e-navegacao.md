@@ -24,7 +24,7 @@ confirmação (`mayLeave`).
 | `/loja`, `/loja/:slug`, `/bagageiro` | Shop, PackScreen, Luggage | peça `shop` |
 | `/caravana`, `/duelo`, `/duelo/novo` | Caravan, Duel | |
 | `/dicionario`, `/dicionario/:word` | Dictionary | palavra com IPA (sotaque de Ajustes) e 🔊 + 2ª velocidade na mesma linha; sentidos da rota/lojinha com semáforo, ☆, 🚨, tradução da definição e estatística (docs/04); sentidos do WordNet; ⓘ no título. Aberta também pelas 🧗 Palavras mais difíceis |
-| `/numeros`, `/direcoes`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado` | trilhas | |
+| `/numeros`, `/direcoes`, `/coringas`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado` | trilhas | |
 | `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
 | `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Manaus) |
@@ -53,8 +53,8 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`, que avisa quando as novas da cidade acabam; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
 7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas:
-   Números | Direções, Gramática | IPA, Hotel | Ditado, Rádio | Garagem, Oficina | Lojinha,
-   Favoritos | 🔁 Revisões. Embaixo, "N de 13 peças · Próxima: …".
+   Números | Direções, Gramática | 🃏 Palavras-coringa, IPA | Hotel, Ditado | Rádio, Garagem |
+   Oficina, Lojinha | Favoritos, 🔁 Revisões. Embaixo, "N de 14 peças · Próxima: …".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. Cartão de sincronização (quando o login do Google expirou) e dica de instalar o app.
 10. "Hora de renovar o seguro do motorhome" (backup vencido).
@@ -156,7 +156,7 @@ graça.
 
 ## Manual (`Manual`)
 
-- Texto em `src/manual/topics.ts`: grupos (🗺️ A viagem, 🃏 Os cards, 🔥 Constância, 🚗 Autoescola,
+- Texto em `src/manual/topics.ts`: grupos (🗺️ A viagem, ♣️ Os cards, 🔥 Constância, 🚗 Autoescola,
   ⛽ Km, combustível e lojinha, 📊 Progresso e amigos, ⚙️ Ajustes), cada um com tópicos curtos em
   bullets. O grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
 - Explica só como o app funciona hoje: nada de histórico nem "mudou na versão X".

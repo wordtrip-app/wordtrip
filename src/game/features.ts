@@ -10,7 +10,7 @@ import { DEFAULT_HOME, routeCities } from './route.ts'
 /** 'start' = from day one; 'license' = after the CNH exam; otherwise the phase whose boss opens it. */
 export type Milestone = 'start' | 'license' | string
 
-export type FeatureId = 'numbers' | 'directions' | 'ipa' | 'grammar' | 'dictation' | 'workshop' | 'shop' | 'caravan' | 'sync' | 'export' | 'hotel' | 'radio' | 'reviews'
+export type FeatureId = 'numbers' | 'directions' | 'ipa' | 'grammar' | 'dictation' | 'workshop' | 'shop' | 'caravan' | 'sync' | 'export' | 'hotel' | 'radio' | 'reviews' | 'wildcards'
 
 export interface Feature {
   id: FeatureId
@@ -29,6 +29,7 @@ export interface Feature {
 export const FEATURES: Feature[] = [
   { id: 'numbers', icon: '🔢', name: 'Números, horas e cores', about: 'Uma trilha de 6 desafios com baralhos de 30 cards e mini chefões, para treinar antes mesmo da CNH, e treino livre com cores.', to: '/numeros', visible: 'start', opens: 'start' },
   { id: 'directions', icon: '🧭', name: 'Direções', about: 'Pedir informação e entender o caminho, na rua e em lugares fechados: palavras, Siga o caminho no mapinha e mini chefões.', to: '/direcoes', visible: 'start', opens: 'start' },
+  { id: 'wildcards', icon: '🃏', name: 'Palavras-coringa', about: 'Os outros sentidos de get, take e outros verbos que servem para tudo, com os phrasal verbs mais comuns. Grátis, com cards na revisão e mini chefões.', to: '/coringas', visible: 'start', opens: 'start' },
   { id: 'ipa', icon: '🏕️', name: 'Trilha de IPA', about: 'Os sons do inglês comparados com o português. O desafio 1 é livre; as seguintes acompanham a viagem.', to: '/ipa', visible: 'start', opens: 'start' },
   { id: 'caravan', icon: '🚐', name: 'Caravana', about: 'Desafio da semana, duelo por link e convite para os amigos no WhatsApp.', to: '/caravana', visible: 'license', opens: 'en:a1:01' },
   { id: 'dictation', icon: '🎧', name: 'Ditado', about: 'O app lê uma frase e você escreve. Uma trilha de 8 desafios com mini chefões, com as palavras que você já estudou, e treino livre por assunto.', to: '/ditado', visible: 'start', opens: 'start' },
