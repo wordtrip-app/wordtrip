@@ -26,6 +26,17 @@ export interface Route {
   to: string
 }
 
+/** The little map of a challenge: places plus the lines (streets or hallways) between them. */
+export interface DirectionsMap {
+  /** Read aloud by screen readers. */
+  label: string
+  /** Shown above the route: where "you are here" is. */
+  intro: string
+  places: Place[]
+  /** [x1, y1, x2, y2] in map units. */
+  lines: [number, number, number, number][]
+}
+
 export interface DirectionsChallenge {
   id: string
   icon: string
@@ -34,6 +45,7 @@ export interface DirectionsChallenge {
   /** Empty while the challenge is still being written ("em breve"). */
   words: DirectionWord[]
   routes: Route[]
+  map: DirectionsMap
 }
 
 export const BOSS_PASS = 0.7
@@ -62,6 +74,39 @@ export const TOWN: Place[] = [
   { id: 'restaurant', en: 'the restaurant', pt: 'o restaurante', emoji: '🍝', x: 1.7, y: 2.2 },
   { id: 'park', en: 'the park', pt: 'o parque', emoji: '🌳', x: 1, y: 2.85 },
 ]
+
+/** Main Street plus 1st and 2nd Street. Challenge 2 reuses the same shape as hallways. */
+const GRID_LINES: [number, number, number, number][] = [[1, 0, 1, 2.6], [0, 1, 2, 1], [0, 2, 2, 2]]
+
+const TOWN_MAP: DirectionsMap = {
+  label: 'Mapa do bairro', places: TOWN, lines: GRID_LINES,
+  intro: 'Você está no 📍, olhando para cima do mapa. Siga as instruções e toque no lugar onde você chega.',
+}
+
+/**
+ * The ground floor of a mall for challenge 2: the main hallway goes up from the entrance (📍) to
+ * the food court, crossed by the first and the second hallway. Same geometry as the town, so
+ * "on your left/right" works the same way.
+ */
+export const MALL: Place[] = [
+  { id: 'info-desk', en: 'the information desk', pt: 'o balcão de informações', emoji: 'ℹ️', x: 0.78, y: 0.5 },
+  { id: 'cafe', en: 'the café', pt: 'o café', emoji: '☕', x: 1.22, y: 0.5 },
+  { id: 'shoe-store', en: 'the shoe store', pt: 'a loja de sapatos', emoji: '👟', x: 0.3, y: 0.8 },
+  { id: 'bookstore', en: 'the bookstore', pt: 'a livraria', emoji: '📚', x: 0.3, y: 1.2 },
+  { id: 'restroom', en: 'the restroom', pt: 'o banheiro', emoji: '🚻', x: 1.7, y: 0.8 },
+  { id: 'drugstore', en: 'the drugstore', pt: 'a farmácia', emoji: '💊', x: 1.7, y: 1.2 },
+  { id: 'elevator', en: 'the elevator', pt: 'o elevador', emoji: '🛗', x: 0.78, y: 1.5 },
+  { id: 'escalator', en: 'the escalator', pt: 'a escada rolante', emoji: '🔼', x: 1.22, y: 1.5 },
+  { id: 'phone-store', en: 'the cell phone store', pt: 'a loja de celulares', emoji: '📱', x: 0.3, y: 1.8 },
+  { id: 'clothing-store', en: 'the clothing store', pt: 'a loja de roupas', emoji: '👕', x: 1.7, y: 1.8 },
+  { id: 'movie-theater', en: 'the movie theater', pt: 'o cinema', emoji: '🎬', x: 1.7, y: 2.2 },
+  { id: 'food-court', en: 'the food court', pt: 'a praça de alimentação', emoji: '🍔', x: 1, y: 2.85 },
+]
+
+const MALL_MAP: DirectionsMap = {
+  label: 'Mapa do shopping', places: MALL, lines: GRID_LINES,
+  intro: 'Você está na entrada do shopping (📍), olhando para cima do mapa. Siga as instruções e toque no lugar onde você chega.',
+}
 
 const w = (en: string, pt: string, emoji: string): DirectionWord => ({ en, pt, emoji })
 const r = (text: string, pt: string, to: string): Route => ({ text, pt, to })
@@ -99,11 +144,45 @@ export const CHALLENGES: DirectionsChallenge[] = [
       r('Go straight. It is opposite the bakery, near the corner.', 'Siga reto. Fica em frente à padaria, perto da esquina.', 'bank'),
       r('Go straight. It is opposite the bank.', 'Siga reto. Fica em frente ao banco.', 'bakery'),
     ],
+    map: TOWN_MAP,
   },
-  { id: 'indoors', icon: '🏢', name: 'Em lugares fechados', about: 'Hostel, shopping e aeroporto: corredor, escada, andar, elevador, escada rolante, "a segunda porta à esquerda". Em breve.', words: [], routes: [] },
-  { id: 'streets', icon: '🚶', name: 'Na rua', about: 'Atravessar, passar pelo semáforo, rotatória, quadras e pontos de referência. Em breve.', words: [], routes: [] },
-  { id: 'transport', icon: '🚕', name: 'No transporte', about: 'Falar com o taxista e o motorista, pegar o ônibus certo, baldeação no metrô. Em breve.', words: [], routes: [] },
-  { id: 'gps', icon: '🛰️', name: 'GPS e instruções longas', about: '"In 300 feet, take the second exit" e caminhos de 3 ou 4 passos. Em breve.', words: [], routes: [] },
+  {
+    id: 'indoors', icon: '🏢', name: 'Em lugares fechados',
+    about: 'Shopping, hotel e aeroporto: corredor, andar, elevador, escada rolante, o "first floor" americano (que é o térreo) e o "Siga o caminho" dentro de um shopping.',
+    words: [
+      w('the hallway', 'o corredor', '🚶'), w('the floor', 'o andar', '🏢'), w('the ground floor', 'o térreo', '🟫'),
+      w('the first floor', 'o térreo (nos EUA)', '1️⃣'), w('the second floor', 'o primeiro andar (nos EUA)', '2️⃣'), w('upstairs', 'lá em cima', '⬆️'),
+      w('downstairs', 'lá embaixo', '⬇️'), w('the basement', 'o subsolo', '🕳️'), w('the elevator', 'o elevador', '🛗'),
+      w('the escalator', 'a escada rolante', '🔼'), w('the stairs', 'a escada', '🪜'), w('the entrance', 'a entrada', '🏬'),
+      w('the exit', 'a saída', '🏃'), w('the restroom', 'o banheiro', '🚻'), w('the information desk', 'o balcão de informações', 'ℹ️'),
+      w('the front desk', 'a recepção (do hotel)', '🛎️'), w('the lobby', 'o saguão', '🛋️'), w('the room', 'o quarto', '🛏️'),
+      w('the door', 'a porta', '🚪'), w('the second door on the left', 'a segunda porta à esquerda', '👈'), w('at the end of the hallway', 'no fim do corredor', '🔚'),
+      w('go up', 'suba', '⏫'), w('go down', 'desça', '⏬'), w('take the elevator', 'pegue o elevador', '👆'),
+      w('the gate', 'o portão de embarque', '🛫'), w('the baggage claim', 'a esteira de bagagens', '🧳'), w('the food court', 'a praça de alimentação', '🍔'),
+      w('Excuse me, where is the restroom?', 'Com licença, onde fica o banheiro?', '🙋'), w('Which floor is it on?', 'Fica em que andar?', '❓'),
+      w('Is there an elevator?', 'Tem elevador?', '🤔'),
+    ],
+    routes: [
+      r('Walk straight ahead. The information desk is on your left.', 'Siga em frente. O balcão de informações fica à sua esquerda.', 'info-desk'),
+      r('Walk straight. The café is on your right, before the first hallway.', 'Siga reto. O café fica à sua direita, antes do primeiro corredor.', 'cafe'),
+      r('Walk straight. It is opposite the information desk.', 'Siga reto. Fica em frente ao balcão de informações.', 'cafe'),
+      r('Turn right into the first hallway. The restroom is on your right.', 'Vire à direita no primeiro corredor. O banheiro fica à sua direita.', 'restroom'),
+      r('Turn right into the first hallway. The drugstore is on your left.', 'Vire à direita no primeiro corredor. A farmácia fica à sua esquerda.', 'drugstore'),
+      r('Turn left into the first hallway. The bookstore is on your right.', 'Vire à esquerda no primeiro corredor. A livraria fica à sua direita.', 'bookstore'),
+      r('Turn left into the first hallway. The shoe store is on your left.', 'Vire à esquerda no primeiro corredor. A loja de sapatos fica à sua esquerda.', 'shoe-store'),
+      r('Go past the first hallway. The escalator is on your right.', 'Passe o primeiro corredor. A escada rolante fica à sua direita.', 'escalator'),
+      r('Go past the first hallway. The elevator is on your left, opposite the escalator.', 'Passe o primeiro corredor. O elevador fica à sua esquerda, em frente à escada rolante.', 'elevator'),
+      r('Need to go upstairs? Walk past the first hallway and take the elevator on your left.', 'Precisa subir? Passe o primeiro corredor e pegue o elevador à sua esquerda.', 'elevator'),
+      r('Walk to the end of the hallway. The food court is in front of you.', 'Siga até o fim do corredor. A praça de alimentação fica na sua frente.', 'food-court'),
+      r('Turn right into the second hallway. The clothing store is on your right.', 'Vire à direita no segundo corredor. A loja de roupas fica à sua direita.', 'clothing-store'),
+      r('Turn right into the second hallway. The movie theater is on your left, opposite the clothing store.', 'Vire à direita no segundo corredor. O cinema fica à sua esquerda, em frente à loja de roupas.', 'movie-theater'),
+      r('Turn left into the second hallway. The cell phone store is on your left.', 'Vire à esquerda no segundo corredor. A loja de celulares fica à sua esquerda.', 'phone-store'),
+    ],
+    map: MALL_MAP,
+  },
+  { id: 'streets', icon: '🚶', name: 'Na rua', about: 'Atravessar, passar pelo semáforo, rotatória, quadras e pontos de referência. Em breve.', words: [], routes: [], map: TOWN_MAP },
+  { id: 'transport', icon: '🚕', name: 'No transporte', about: 'Falar com o taxista e o motorista, pegar o ônibus certo, baldeação no metrô. Em breve.', words: [], routes: [], map: TOWN_MAP },
+  { id: 'gps', icon: '🛰️', name: 'GPS e instruções longas', about: '"In 300 feet, take the second exit" e caminhos de 3 ou 4 passos. Em breve.', words: [], routes: [], map: TOWN_MAP },
 ]
 
 export const directionsLessonId = (challengeId: string) => `dir:${challengeId}`

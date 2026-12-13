@@ -19,14 +19,11 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Trilhas da Autoescola
 
-- ✅ **🧭 Direções, desafios 2 a 5**, um por PR: Em lugares fechados, Na rua, No transporte, GPS e
-  instruções longas (já aparecem como "em breve" em `src/directions/trail.ts`).
+- ✅ **🧭 Direções, desafios 3 a 5**, um por PR: Na rua, No transporte, GPS e instruções longas (já aparecem como "em breve" em `src/directions/trail.ts`).
 - ✅ **📻 Rádio:** o aluno cola a letra de uma música e o app separa as palavras para treinar
   (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito
   autoral). Hoje a peça abre no chefão de Foz com a tela "em construção". O Ronaldo considera
   importante, não firula.
-- ⏸️ **Jogos de palavras:** palavras cruzadas (em espera até familiares testarem o app), forca e
-  soletrando.
 - 💭 Treino por tema com selo (o "Passeio por tema" do plano da V1): reunir os sentidos de um tema
   até um nível acima do aluno. Hoje os Favoritos por tema e a lojinha cobrem parte disso.
 
@@ -58,8 +55,8 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
 
 ## Estudo e jogo
 
-- ⏸️ **🧪 Avaliação automática, decisão final** (teste desde a 1.59): se aprovada, vira o único modo
-  e saem os botões de nota, o Já sei, a troca escolha → escrita e a chave em Ajustes (docs/02).
+- ✅ **🧪 Avaliação automática como único modo** (aprovada em 12/12): saem os botões de nota, o Já sei,
+  a troca escolha → escrita e a chave em Ajustes (docs/02).
 - ✅ **Recalibrar o km estimado por cidade** (≈ 16/12): olhar o `practiceLog` do Ronaldo depois de
   ~2 semanas de uso e ajustar se a prática livre estiver mudando muito o ritmo.
 - ✅ **Interface em inglês**, sugerida ao chegar no B1 (o campo `uiLanguage` já existe no perfil,
@@ -82,12 +79,6 @@ Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
   a nova origem no cliente OAuth, docs/06).
 - 💭 Publicar o app no Google (sair do modo de teste) se mais pessoas forem sincronizar; hoje cada
   pessoa precisa estar em *Usuários de teste* (até 100).
-
-## Pendências do Ronaldo (testes no uso real)
-
-- Testar a sincronização também no computador.
-- Usar a 🧪 Avaliação automática por alguns dias e decidir se fica como único modo.
-- Lembrar qual era a outra "regrinha chata" que faltou na Gramática, se não estiver lá.
 
 ## Limitações conhecidas
 
