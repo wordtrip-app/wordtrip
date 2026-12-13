@@ -123,8 +123,17 @@ for (const pack of packs) {
 }
 
 // 🃏 Palavras-coringa (Autoescola): studied and reviewed like pack words, off the route.
+// The verb's senses that live on the route or in a pack join the challenge (same card) and get
+// the trail's three sentences on top of their own.
 const wildcardBySense = new Map<string, WildcardChallenge>()
 for (const challenge of wildcards) {
+  const shared = challenge.fromRoute.map(({ id, examples }) => {
+    const s = senseById.get(id)
+    if (!s) throw new Error(`Palavras-coringa: ${id} is not on the route or in a pack`)
+    s.examples = [...s.examples, ...examples]
+    return s
+  })
+  challenge.senses = [...shared, ...challenge.senses]
   for (const s of challenge.senses) {
     senseById.set(s.id, s)
     wildcardBySense.set(s.id, challenge)

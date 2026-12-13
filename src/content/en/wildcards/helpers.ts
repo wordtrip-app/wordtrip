@@ -1,7 +1,12 @@
 import { sense } from '../../helpers.ts'
-import type { Cefr, Sense, Tense, Topic } from '../../types.ts'
+import type { Cefr, GapSentence, Sense, Tense, Topic } from '../../types.ts'
 
 type Example = [text: string, answer: string, pt: string, tense?: Tense, accepted?: string[]]
+
+const gap = ([text, answer, pt, tense, accepted]: Example): GapSentence => ({ text, answer, pt, ...(tense ? { tense } : {}), ...(accepted ? { accepted } : {}) })
+
+/** A sense of the verb that already lives on the route (or in a pack), with the trail's own three sentences. */
+export const fromRoute = (id: string, examples: Example[]) => ({ id, examples: examples.map(gap) })
 
 /**
  * A verb card of the 🃏 Palavras-coringa trail. `n` numbers the senses of a lemma: the route
@@ -13,6 +18,6 @@ export function wild(
 ): Sense {
   return sense(lemma, 'verb', ipaUS, ipaUK, {
     n, cefr, definition, definitionPt, translationPt, topics, synonyms: [],
-    examples: examples.map(([text, answer, pt, tense, accepted]) => ({ text, answer, pt, ...(tense ? { tense } : {}), ...(accepted ? { accepted } : {}) })),
+    examples: examples.map(gap),
   })
 }

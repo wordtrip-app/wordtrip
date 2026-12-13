@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · go. The route already has go (move or travel) and expressions like go for
 // it and go with the flow; this challenge brings the other everyday senses and phrasal verbs.
@@ -10,6 +10,13 @@ export const goChallenge: WildcardChallenge = {
   id: 'en:wild:go',
   verb: 'go',
   about: 'Ir embora, ficar (go bad), dar certo, ir nadar… e go out, go on, go ahead.',
+  fromRoute: [
+    fromRoute('en:go:v:1', [
+      ['We ____ to Chile last year.', 'went', 'Fomos ao Chile no ano passado.', 'past simple', ['traveled']],
+      ['Where are you ____ on vacation?', 'going', 'Para onde você vai nas férias?', 'present continuous'],
+      ['I ____ to work by bike.', 'go', 'Vou para o trabalho de bicicleta.', 'present simple'],
+    ]),
+  ],
   senses: [
     wild('go', 2, 'A2', ...G, 'ir embora, sair', 'to leave a place', 'sair de um lugar', [
       ['I have to ____ now. See you tomorrow!', 'go', 'Tenho que ir agora. Até amanhã!', 'modal verb', ['leave']],

@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · have. The route already has have (own) and expressions like have fun and
 // have a good trip; this challenge brings the other everyday senses and the most common chunks.
@@ -10,6 +10,13 @@ export const haveChallenge: WildcardChallenge = {
   id: 'en:wild:have',
   verb: 'have',
   about: 'Comer, tomar banho, ter dor de cabeça, fazer festa… e have to, have a look, have a go.',
+  fromRoute: [
+    fromRoute('en:have:v:1', [
+      ['We ____ a small house near the lake.', 'have', 'Temos uma casinha perto do lago.', 'present simple', ['own']],
+      ['Does the hotel ____ a pool?', 'have', 'O hotel tem piscina?', 'present simple'],
+      ['I ____ a lot of friends in Canada.', 'have', 'Tenho muitos amigos no Canadá.', 'present simple'],
+    ]),
+  ],
   senses: [
     wild('have', 2, 'A2', ...H, 'comer, tomar (refeição, bebida)', 'to eat or drink something', 'comer ou beber algo', [
       ['I usually ____ eggs for breakfast.', 'have', 'Eu costumo comer ovos no café da manhã.', 'present simple', ['eat']],

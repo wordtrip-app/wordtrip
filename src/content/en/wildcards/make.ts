@@ -1,5 +1,5 @@
 import type { WildcardChallenge } from '../../types.ts'
-import { wild } from './helpers.ts'
+import { fromRoute, wild } from './helpers.ts'
 
 // 🃏 Palavras-coringa · make. The route already has make (create or produce) and expressions like
 // make sure and make a wish; this challenge brings the other everyday senses and phrasal verbs.
@@ -10,6 +10,13 @@ export const makeChallenge: WildcardChallenge = {
   id: 'en:wild:make',
   verb: 'make',
   about: 'Fazer um erro, obrigar, ganhar dinheiro, dar tempo… e make up, make out, make fun of.',
+  fromRoute: [
+    fromRoute('en:make:v:1', [
+      ['My grandmother ____ this blanket by hand.', 'made', 'Minha avó fez este cobertor à mão.', 'past simple'],
+      ['They ____ cars in this factory.', 'make', 'Eles fabricam carros nesta fábrica.', 'present simple', ['build', 'produce']],
+      ['I’ll ____ sandwiches for the road.', 'make', 'Vou fazer sanduíches para a estrada.', 'future (will)'],
+    ]),
+  ],
   senses: [
     wild('make', 2, 'A2', ...M, 'fazer (erro, escolha, plano, ligação)', 'to do something like a mistake, a decision, a plan or a phone call', 'fazer algo como um erro, uma decisão, um plano ou uma ligação', [
       ['Everybody ____ mistakes when they start.', 'makes', 'Todo mundo erra quando está começando.', 'present simple'],
