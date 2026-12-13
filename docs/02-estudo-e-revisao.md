@@ -19,7 +19,7 @@ da definição pode ser tocada para abrir o Dicionário num popup.
 **Depois de responder (tudo na mesma tela):** tarja de certo/quase/errado; 💡 dica gramatical se
 errou; âncora da Oficina (se houver); a palavra em destaque com IPA do sotaque, 🔊, 🐢/🐆, ☆
 favorito e 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04); tradução; a frase completa com tradução; o significado; o bloco retrátil **➕ Mais sobre
-a palavra** (IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
+a palavra** (primeiro a origem: "📍 Salvador · cidade 5 de 80 · A1", a prateleira e o pacote "🧃 Básicos · 👕 Roupas e moda", "🃏 Palavras-coringa · Desafio 2: take" ou "📓 Diário de bordo · achada em: …"; só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
 antônimo com tradução e IPA, 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
 com "Volta em…", a nova cor do semáforo e **Continuar**. O app lembra se o aluno prefere o ➕ aberto
 (`localStorage`). O selo do semáforo no topo do card também passa a mostrar a cor e o tom novos

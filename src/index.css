@@ -944,3 +944,4 @@ details.shelf > summary h2 { display: inline; }
 .crown-block-head { display: flex; justify-content: space-between; gap: 8px; }
 .crown-closest { font-size: 0.85rem; margin-top: 4px; }
 .crown-small { font-size: 0.85rem; }
+.word-origin .muted { font-size: 0.85rem; }
