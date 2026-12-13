@@ -127,7 +127,7 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
       <p className="muted">Pergunta {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
       {q.type === 'word'
         ? <WordCard key={index} q={q} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />
-        : <RouteCard key={index} route={q.route} map={challenge.map} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />}
+        : <RouteCard key={index} route={q.route} map={challenge.map} listenFirst={challenge.listenFirst} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />}
     </section>
   )
 }
@@ -179,7 +179,7 @@ function WordCard({ q, accent, onAnswer, onNext, last }: { q: WordQ; accent: Acc
 const X = (x: number) => 10 + x * 100
 const Y = (y: number) => 300 - y * 100
 
-function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Route; map: DirectionsMap; accent: Accent; onAnswer: (ok: boolean) => Promise<number>; onNext: (total: number) => void; last: boolean }) {
+function RouteCard({ route, map, listenFirst, accent, onAnswer, onNext, last }: { route: Route; map: DirectionsMap; listenFirst?: boolean; accent: Accent; onAnswer: (ok: boolean) => Promise<number>; onNext: (total: number) => void; last: boolean }) {
   const [picked, setPicked] = useState<string | null>(null)
   const [total, setTotal] = useState(0)
   useEffect(() => { if (canSpeak()) speak(route.text, accent) }, [route, accent])
@@ -187,6 +187,7 @@ function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Rout
   const ok = picked === route.to
   const target = map.places.find((p) => p.id === route.to)!
   const start = map.start ?? [1, 0]
+  const [showText, setShowText] = useState(!listenFirst)
   const tap = async (id: string) => {
     if (answered) return
     setPicked(id)
@@ -195,7 +196,14 @@ function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Rout
   return (
     <div className="card study">
       <p className="definition">{map.intro}</p>
-      <p className="big-prompt route-text">{route.text}</p>
+      {showText || answered
+        ? <p className="big-prompt route-text">{route.text}</p>
+        : (
+          <div className="listen-only">
+            <p>🙈 Só ouvindo: o texto aparece depois da resposta</p>
+            <button className="pill-button" onClick={() => setShowText(true)}>👁️ Mostrar o texto</button>
+          </div>
+        )}
       <div className="audio-row">
         <button onClick={() => speak(route.text, accent)}>🔊 Ouvir</button>
         <button onClick={() => speak(route.text, accent, true)}>{secondIcon()} {secondLabel()}</button>
@@ -227,7 +235,13 @@ function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Rout
             </g>
           )
         })}
-        <text x={X(start[0])} y={Y(start[1]) + (map.start ? 24 : 6)} className="town-start" textAnchor="middle">📍</text>
+        {map.signs?.map((g) => (
+          <g key={g.text} className="road-sign">
+            <rect x={X(g.x) - 17} y={Y(g.y) - 7} width={34} height={13} rx={2} />
+            <text x={X(g.x)} y={Y(g.y) + 2} textAnchor="middle">{g.text}</text>
+          </g>
+        ))}
+        <text x={X(start[0])} y={Y(start[1]) + (map.start ? 24 : 6)} className="town-start" textAnchor="middle">{map.startIcon ?? '📍'}</text>
       </svg>
       {answered && (
         <div className="reveal">

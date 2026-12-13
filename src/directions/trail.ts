@@ -43,6 +43,10 @@ export interface DirectionsMap {
   start?: [number, number]
   /** Places drawn as subway stations: a small circle with the name beside it. */
   stations?: boolean
+  /** What stands at the start instead of 📍 (the car on the GPS map). */
+  startIcon?: string
+  /** Green road signs ("EXIT 1"), in map units. */
+  signs?: { x: number; y: number; text: string }[]
 }
 
 export interface DirectionsChallenge {
@@ -54,6 +58,8 @@ export interface DirectionsChallenge {
   words: DirectionWord[]
   routes: Route[]
   map: DirectionsMap
+  /** Like a real GPS: the route is only heard; the text shows after the answer (or on request). */
+  listenFirst?: boolean
 }
 
 export const BOSS_PASS = 0.7
@@ -160,6 +166,34 @@ const SUBWAY_MAP: DirectionsMap = {
   label: 'Mapa do metrô', places: SUBWAY, stations: true, start: [0.1, 1.4],
   lines: [[0.1, 1.4, 1.9, 1.4], [1, 0.15, 1, 2.6]], lineClasses: ['subway-red', 'subway-blue'],
   intro: 'Você está no 📍, na estação Airport. A linha vermelha (red line) vai para os lados e a azul (blue line) para cima e para baixo. Siga as instruções e toque na estação onde você desce.',
+}
+
+/**
+ * The highway of challenge 5: you drive up from the bottom (🚗). Exit 1 has a hotel on the right
+ * and an outlet mall on the left; exit 2 goes right and forks (stadium on the left branch, beach on
+ * the right); exit 3 has the airport on the left and a rest area on the right; downtown is at the end.
+ */
+export const HIGHWAY: Place[] = [
+  { id: 'hotel', en: 'the hotel', pt: 'o hotel', emoji: '🏨', x: 1.9, y: 0.75 },
+  { id: 'outlet', en: 'the outlet mall', pt: 'o outlet', emoji: '🛍️', x: 0.1, y: 0.75 },
+  { id: 'stadium', en: 'the stadium', pt: 'o estádio', emoji: '🏟️', x: 1.93, y: 1.95 },
+  { id: 'beach', en: 'the beach', pt: 'a praia', emoji: '🏖️', x: 1.93, y: 1.4 },
+  { id: 'airport', en: 'the airport', pt: 'o aeroporto', emoji: '✈️', x: 0.1, y: 2.3 },
+  { id: 'rest-area', en: 'the rest area', pt: 'a área de descanso', emoji: '🅿️', x: 1.9, y: 2.4 },
+  { id: 'downtown', en: 'downtown', pt: 'o centro', emoji: '🏙️', x: 1, y: 2.78 },
+]
+
+const HIGHWAY_MAP: DirectionsMap = {
+  label: 'Mapa da rodovia', places: HIGHWAY, startIcon: '🚗',
+  lines: [
+    [1, 0.05, 1, 2.75],
+    [1, 0.55, 1.9, 0.75], [1, 0.55, 0.1, 0.75],
+    [1, 1.3, 1.65, 1.68], [1.65, 1.68, 1.93, 1.95], [1.65, 1.68, 1.93, 1.4],
+    [1, 2.1, 0.1, 2.3], [1, 2.1, 1.9, 2.4],
+  ],
+  lineClasses: ['highway', 'ramp', 'ramp', 'ramp', 'ramp', 'ramp', 'ramp', 'ramp'],
+  signs: [{ x: 1.32, y: 0.42, text: 'EXIT 1' }, { x: 1.32, y: 1.17, text: 'EXIT 2' }, { x: 1.32, y: 1.97, text: 'EXIT 3' }],
+  intro: 'Você está no 🚗, dirigindo para cima do mapa. Ouça o GPS e toque no lugar onde você chega.',
 }
 
 const w = (en: string, pt: string, emoji: string): DirectionWord => ({ en, pt, emoji })
@@ -301,7 +335,39 @@ export const CHALLENGES: DirectionsChallenge[] = [
     ],
     map: SUBWAY_MAP,
   },
-  { id: 'gps', icon: '🛰️', name: 'GPS e instruções longas', about: '"In 300 feet, take the second exit" e caminhos de 3 ou 4 passos. Em breve.', words: [], routes: [], map: TOWN_MAP },
+  {
+    id: 'gps', icon: '🛰️', name: 'GPS e instruções longas',
+    about: 'Feet e miles, saídas, faixas, "keep right", "recalculating" e o "Siga o caminho" numa rodovia, só ouvindo, como num GPS de verdade.',
+    words: [
+      w('in 300 feet', 'em 300 pés (uns 90 metros)', '📏'), w('in a quarter mile', 'em um quarto de milha (uns 400 metros)', '¼'), w('in half a mile', 'em meia milha (uns 800 metros)', '½'),
+      w('the exit', 'a saída', '↗️'), w('take exit 2', 'pegue a saída 2', '2️⃣'), w('the highway', 'a rodovia', '🛣️'),
+      w('the freeway', 'a via expressa (sem pedágio)', '🚗'), w('the lane', 'a faixa (da pista)', '🛤️'), w('the left lane', 'a faixa da esquerda', '⬅️'),
+      w('keep left', 'mantenha-se à esquerda', '↖️'), w('keep right', 'mantenha-se à direita', '↗'), w('merge', 'entre na pista (convirja)', '🔀'),
+      w('make a U-turn', 'faça o retorno', '↩️'), w('the ramp', 'a alça de acesso', '➰'), w('the toll', 'o pedágio', '💳'),
+      w('the speed limit', 'o limite de velocidade', '🔢'), w('continue for 2 miles', 'siga por 2 milhas (uns 3 km)', '▶️'), w('Your destination is on the right.', 'Seu destino fica à direita.', '🏠'),
+      w('You have arrived.', 'Você chegou.', '✅'), w('Recalculating.', 'Recalculando.', '🔄'), w('the traffic jam', 'o engarrafamento', '🚦'),
+      w('road closed', 'via interditada', '🚧'), w('the shoulder', 'o acostamento', '🦺'), w('the overpass', 'o viaduto', '🌉'),
+      w('the tunnel', 'o túnel', '🚇'), w('the rest area', 'a área de descanso', '🅿️'), w('slow down', 'diminua a velocidade', '🐢'),
+      w('head north', 'siga para o norte', '⬆️'), w('the fork', 'a bifurcação', '🍴'), w('the next exit', 'a próxima saída', '⏭️'),
+    ],
+    routes: [
+      r('In 300 feet, take exit 1 and turn right. Your destination is on the right.', 'Em 300 pés, pegue a saída 1 e vire à direita. Seu destino fica à direita.', 'hotel'),
+      r('In a quarter mile, take exit 1 and turn left.', 'Em um quarto de milha, pegue a saída 1 e vire à esquerda.', 'outlet'),
+      r('Take the first exit. At the end of the ramp, turn left.', 'Pegue a primeira saída. No fim da alça, vire à esquerda.', 'outlet'),
+      r('Use the right lane to take exit 1. Then turn right.', 'Use a faixa da direita para pegar a saída 1. Depois vire à direita.', 'hotel'),
+      r('Continue on the highway for 2 miles. Take exit 2, then keep left at the fork.', 'Siga na rodovia por 2 milhas. Pegue a saída 2 e mantenha-se à esquerda na bifurcação.', 'stadium'),
+      r('In half a mile, take exit 2. Then keep right. Your destination is on the right.', 'Em meia milha, pegue a saída 2. Depois mantenha-se à direita. Seu destino fica à direita.', 'beach'),
+      r('Take exit 2. At the fork, keep left.', 'Pegue a saída 2. Na bifurcação, mantenha-se à esquerda.', 'stadium'),
+      r('Skip the first exit. At the second exit, keep right at the fork.', 'Passe a primeira saída. Na segunda saída, mantenha-se à direita na bifurcação.', 'beach'),
+      r('Stay on the highway past exits 1 and 2. Take exit 3 on the left.', 'Fique na rodovia depois das saídas 1 e 2. Pegue a saída 3 à esquerda.', 'airport'),
+      r('Recalculating. Take exit 3 on the left and follow the signs to the airport.', 'Recalculando. Pegue a saída 3 à esquerda e siga as placas para o aeroporto.', 'airport'),
+      r('After exit 2, take the next exit on the right.', 'Depois da saída 2, pegue a próxima saída à direita.', 'rest-area'),
+      r('Take exit 3 and keep right. The rest area is ahead.', 'Pegue a saída 3 e mantenha-se à direita. A área de descanso fica logo à frente.', 'rest-area'),
+      r('Continue straight for 3 miles. Don\'t take any exit. You have arrived downtown.', 'Siga reto por 3 milhas. Não pegue nenhuma saída. Você chegou ao centro.', 'downtown'),
+      r('Stay in the left lane and continue to the end of the highway.', 'Fique na faixa da esquerda e siga até o fim da rodovia.', 'downtown'),
+    ],
+    map: HIGHWAY_MAP, listenFirst: true,
+  },
 ]
 
 export const directionsLessonId = (challengeId: string) => `dir:${challengeId}`
