@@ -17,8 +17,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Trilhas da Autoescola
 
-- ✅ **🃏 Palavras-coringa, desafios 3 a 8:** make, have e go (um PR), depois put, keep e come
-  (outro PR), no molde de get e take (docs/04).
+- ✅ **🃏 Palavras-coringa, desafios 6 a 8:** put, keep e come, no molde dos outros (docs/04).
 
 - ✅ **📻 Rádio:** o aluno cola a letra de uma música e o app separa as palavras para treinar
   (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito

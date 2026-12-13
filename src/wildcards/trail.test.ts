@@ -5,7 +5,7 @@ import { newStudyCard } from '../study/scheduler.ts'
 import { challengeOpen, wildcardProgress } from './trail.ts'
 
 describe('Palavras-coringa content', () => {
-  it('gives every challenge 12 to 16 cards with unique ids, two sentences each', () => {
+  it('gives every challenge 12 to 16 cards with unique ids, three sentences each', () => {
     const ids = allSenses().map((s) => s.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const c of wildcards) {
@@ -14,7 +14,7 @@ describe('Palavras-coringa content', () => {
       for (const s of c.senses) {
         expect(getWildcardOfSense(s.id)).toBe(c)
         expect(s.lemma === c.verb || s.lemma.startsWith(`${c.verb} `), s.id).toBe(true)
-        expect(s.examples, s.id).toHaveLength(2)
+        expect(s.examples, s.id).toHaveLength(3)
         for (const e of s.examples) expect(e.text.split('____'), s.id).toHaveLength(2)
       }
     }

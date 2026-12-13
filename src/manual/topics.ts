@@ -335,7 +335,7 @@ export const MANUAL: ManualGroup[] = [
           'Um desafio por verbo, com 12 a 16 palavras cada, que entram na sua revisão como as dos pacotes, com o selo 🃏. As palavras novas usam a mesma cota dos pacotes (liberada depois da Sessão do dia), e a primeira vez de cada desafio traz 10 para começar.',
           '**🏋️ Treinar as palavras:** treina as já estudadas do desafio, as mais fracas primeiro, sem gastar a meta do dia.',
           'O **⚔️ mini chefão** (10 perguntas escritas, 70%) aparece quando você já viu todas as palavras do desafio. Vencer abre o próximo, sem esperar o mapa. Sem limite de tentativas; as palavras erradas voltam para a revisão em 🔴.',
-          'Desafios prontos: get e take. Em breve: make, have, go, put, keep e come.',
+          'Desafios prontos: get, take, make, have e go. Em breve: put, keep e come.',
         ],
       },
       {
