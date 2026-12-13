@@ -203,8 +203,9 @@ os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`
 | 4 | 🎁 Premium | B2 | 400 ⛽ |
 
   Pacotes em ordem alfabética dentro da prateleira; prateleiras sem pacote mostram os temas "em
-  breve" (`COMING_SOON`). Novos pacotes só depois da trilha principal chegar ao B2 (Família e
-  Namoro foram exceção por serem essenciais).
+  breve" (`COMING_SOON`). Tema grande vira **níveis** (até 4, do mais frequente ao menos
+  frequente), cada nível uma prateleira acima do anterior (ex.: Saúde 1 nos Básicos, Saúde 2 no
+  Dia a dia). Palavra de pacote nunca repete uma palavra da rota nem de outro pacote.
 - Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro** (`/bagageiro`, botão no topo da
   lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado); os
   ditados temáticos comprados também. Lá o botão "Abrir o pacote" é o de compra invertido

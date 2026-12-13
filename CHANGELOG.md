@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.95 | 13/12 | #180 | Conteúdo | Lojinha: pacotes Saúde 1 (corpo e sintomas) e Animais selvagens nos Básicos; teste barra palavra de pacote repetida do mapa |
 | 1.94 | 13/12 | #179 | Correção | 🧭 Direções: o mini chefão de cada desafio só aparece depois de uma rodada de palavras e uma do Siga o caminho |
 | 1.93 | 13/12 | #178 | Melhoria | Pacote da lojinha: textos curtos, com o detalhe num ⓘ que leva ao manual |
 | 1.92 | 13/12 | #177 | Conteúdo | 🧭 Direções completa: desafio 5 GPS com 30 palavras (feet, miles, saídas, faixas) e Siga o caminho só ouvindo numa rodovia |

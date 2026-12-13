@@ -106,7 +106,11 @@ em `examples/`; Santa Fe em diante já nascem com 3 frases no próprio card.
 2. Acrescente em `packs/index.ts`. A tela ordena por nome dentro da prateleira.
 3. Tire o tema de `COMING_SOON` em `game/shop.ts`, se estava lá; se for o primeiro pacote de uma
    prateleira, atualize o tópico "Lojinha do posto" em `src/manual/topics.ts`.
-4. Ids de sentido do pacote não podem repetir os da rota (o teste confere).
+4. Nenhuma palavra (lema) do pacote pode existir na rota ou em outro pacote; ids de sentido também
+   não repetem (o teste em `content.test.ts` confere). Verbo novo precisa de `VERB_FORMS` e da IPA
+   das formas (`FORM_IPA` em `wordIpa.ts`).
+5. Tema em níveis: um arquivo por nível (`health1.ts`, id `en:pack:health-1`, nome "Saúde 1: …"),
+   cada nível uma prateleira acima do anterior.
 
 Ditado temático: entrada nova em `dictationPacks` (`dictation/packs.ts`), id `en:dict:<slug>`, 20
 frases sem algarismos e sem aspas, com tradução.

@@ -451,7 +451,7 @@ export const MANUAL: ManualGroup[] = [
         title: '🏪 Lojinha do posto',
         bullets: [
           'Fica na Prática livre e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
-          `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Por enquanto só os Básicos têm pacotes.`,
+          `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Por enquanto só os Básicos têm pacotes. Temas grandes vêm em níveis (Saúde 1, Saúde 2…), cada um numa prateleira acima, e nenhuma palavra de pacote repete o mapa.`,
           'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
