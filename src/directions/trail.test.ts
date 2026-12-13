@@ -34,7 +34,8 @@ describe('directions trail', () => {
     expect(challengeOpen(0, () => false)).toBe(true)
     expect(challengeOpen(1, () => false)).toBe(false)
     expect(challengeOpen(1, (id) => id === 'words')).toBe(true)
+    expect(challengeOpen(2, (id) => id === 'indoors')).toBe(true)
     // The next challenges are still being written.
-    expect(challengeOpen(2, () => true)).toBe(false)
+    expect(challengeOpen(3, () => true)).toBe(false)
   })
 })

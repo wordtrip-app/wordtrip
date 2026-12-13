@@ -108,6 +108,30 @@ const MALL_MAP: DirectionsMap = {
   intro: 'Você está na entrada do shopping (📍), olhando para cima do mapa. Siga as instruções e toque no lugar onde você chega.',
 }
 
+/**
+ * A bigger neighborhood for challenge 3, with the traffic lights at the first corner. Same
+ * geometry again: the routes add landmarks ("keep going until you see…") and counting blocks.
+ */
+export const STREETS: Place[] = [
+  { id: 'parking-lot', en: 'the parking lot', pt: 'o estacionamento', emoji: '🅿️', x: 0.78, y: 0.5 },
+  { id: 'flower-shop', en: 'the flower shop', pt: 'a floricultura', emoji: '💐', x: 1.22, y: 0.5 },
+  { id: 'church', en: 'the church', pt: 'a igreja', emoji: '⛪', x: 0.3, y: 0.8 },
+  { id: 'library', en: 'the library', pt: 'a biblioteca', emoji: '📖', x: 0.3, y: 1.2 },
+  { id: 'police-station', en: 'the police station', pt: 'a delegacia', emoji: '🚓', x: 1.7, y: 0.8 },
+  { id: 'fire-station', en: 'the fire station', pt: 'o corpo de bombeiros', emoji: '🚒', x: 1.7, y: 1.2 },
+  { id: 'hospital', en: 'the hospital', pt: 'o hospital', emoji: '🏥', x: 0.78, y: 1.5 },
+  { id: 'mall', en: 'the mall', pt: 'o shopping', emoji: '🛍️', x: 1.22, y: 1.5 },
+  { id: 'laundromat', en: 'the laundromat', pt: 'a lavanderia', emoji: '🧺', x: 0.3, y: 1.8 },
+  { id: 'pizza-place', en: 'the pizza place', pt: 'a pizzaria', emoji: '🍕', x: 1.7, y: 1.8 },
+  { id: 'ice-cream-shop', en: 'the ice cream shop', pt: 'a sorveteria', emoji: '🍦', x: 1.7, y: 2.2 },
+  { id: 'square', en: 'the square', pt: 'a praça', emoji: '⛲', x: 1, y: 2.85 },
+]
+
+const STREETS_MAP: DirectionsMap = {
+  label: 'Mapa do centro', places: STREETS, lines: GRID_LINES,
+  intro: 'Você está no 📍, olhando para cima do mapa. O semáforo fica na primeira esquina. Siga as instruções e toque no lugar onde você chega.',
+}
+
 const w = (en: string, pt: string, emoji: string): DirectionWord => ({ en, pt, emoji })
 const r = (text: string, pt: string, to: string): Route => ({ text, pt, to })
 
@@ -180,7 +204,40 @@ export const CHALLENGES: DirectionsChallenge[] = [
     ],
     map: MALL_MAP,
   },
-  { id: 'streets', icon: '🚶', name: 'Na rua', about: 'Atravessar, passar pelo semáforo, rotatória, quadras e pontos de referência. Em breve.', words: [], routes: [], map: TOWN_MAP },
+  {
+    id: 'streets', icon: '🚶', name: 'Na rua',
+    about: 'Atravessar, passar pelo semáforo, contar quadras, rotatória, pontos de referência ("continue até ver a igreja") e o "Siga o caminho" no centro da cidade.',
+    words: [
+      w('cross the street', 'atravesse a rua', '🚸'), w('go past', 'passe por', '⏭️'), w('keep going', 'continue', '▶️'),
+      w('until you see', 'até ver', '👀'), w('take the first right', 'pegue a primeira à direita', '↗️'), w('take the second left', 'pegue a segunda à esquerda', '↖️'),
+      w('two blocks', 'duas quadras', '🏘️'), w('the intersection', 'o cruzamento', '✖️'), w('the roundabout', 'a rotatória', '🔄'),
+      w('the landmark', 'o ponto de referência', '📌'), w('across from', 'do outro lado de', '🔀'), w('around the corner', 'logo depois da esquina', '↪️'),
+      w('on the corner of', 'na esquina de', '🔲'), w('the bridge', 'a ponte', '🌉'), w('the square', 'a praça', '⛲'),
+      w('the parking lot', 'o estacionamento', '🅿️'), w('the gas station', 'o posto de gasolina', '🛢️'), w('the one-way street', 'a rua de mão única', '⛔'),
+      w('the dead end', 'a rua sem saída', '🚫'), w('the pedestrian', 'o pedestre', '🚶‍♂️'), w('the sign', 'a placa', '🪧'),
+      w('the stop sign', 'a placa de pare', '🛑'), w('the building', 'o prédio', '🏙️'), w('the police station', 'a delegacia', '🚓'),
+      w('follow this street', 'siga esta rua', '👣'), w('You can\'t miss it.', 'Não tem como errar.', '👌'), w('It\'s a five-minute walk.', 'Fica a cinco minutos a pé.', '⏱️'),
+      w('I\'m lost.', 'Estou perdido.', '😵'), w('Can you show me on the map?', 'Pode me mostrar no mapa?', '🗺️'), w('Is it within walking distance?', 'Dá para ir a pé?', '👟'),
+    ],
+    routes: [
+      r('Go past the traffic lights. The hospital is on your left.', 'Passe o semáforo. O hospital fica à sua esquerda.', 'hospital'),
+      r('Go past the traffic lights and keep going. The mall is on your right, across from the hospital.', 'Passe o semáforo e continue. O shopping fica à sua direita, do outro lado do hospital.', 'mall'),
+      r('Walk one block and turn right at the traffic lights. The police station is on your right.', 'Ande uma quadra e vire à direita no semáforo. A delegacia fica à sua direita.', 'police-station'),
+      r('Turn right at the traffic lights. The fire station is on your left, across from the police station.', 'Vire à direita no semáforo. O corpo de bombeiros fica à sua esquerda, do outro lado da delegacia.', 'fire-station'),
+      r('Take the first left. The church is on your left.', 'Pegue a primeira à esquerda. A igreja fica à sua esquerda.', 'church'),
+      r('Take the first left. The library is on your right, across from the church.', 'Pegue a primeira à esquerda. A biblioteca fica à sua direita, do outro lado da igreja.', 'library'),
+      r('Walk two blocks and turn right. The pizza place is on your right.', 'Ande duas quadras e vire à direita. A pizzaria fica à sua direita.', 'pizza-place'),
+      r('Take the second right. The ice cream shop is on your left.', 'Pegue a segunda à direita. A sorveteria fica à sua esquerda.', 'ice-cream-shop'),
+      r('Take the second left. The laundromat is on your left.', 'Pegue a segunda à esquerda. A lavanderia fica à sua esquerda.', 'laundromat'),
+      r('Follow this street to the end. You can\'t miss it: the square is right in front of you.', 'Siga esta rua até o fim. Não tem como errar: a praça fica bem na sua frente.', 'square'),
+      r('Don\'t cross the street. The parking lot is on your left, before the traffic lights.', 'Não atravesse a rua. O estacionamento fica à sua esquerda, antes do semáforo.', 'parking-lot'),
+      r('The flower shop is on this street, on your right, before the traffic lights.', 'A floricultura fica nesta rua, à sua direita, antes do semáforo.', 'flower-shop'),
+      r('Keep going until you see the hospital. The mall is across the street.', 'Continue até ver o hospital. O shopping fica do outro lado da rua.', 'mall'),
+      r('Keep going until you see the mall, then take the next right. The pizza place is on your right.', 'Continue até ver o shopping e pegue a próxima à direita. A pizzaria fica à sua direita.', 'pizza-place'),
+      r('Walk two blocks. The ice cream shop is around the corner on the right, across from the pizza place.', 'Ande duas quadras. A sorveteria fica logo depois da esquina, à direita, do outro lado da pizzaria.', 'ice-cream-shop'),
+    ],
+    map: STREETS_MAP,
+  },
   { id: 'transport', icon: '🚕', name: 'No transporte', about: 'Falar com o taxista e o motorista, pegar o ônibus certo, baldeação no metrô. Em breve.', words: [], routes: [], map: TOWN_MAP },
   { id: 'gps', icon: '🛰️', name: 'GPS e instruções longas', about: '"In 300 feet, take the second exit" e caminhos de 3 ou 4 passos. Em breve.', words: [], routes: [], map: TOWN_MAP },
 ]
