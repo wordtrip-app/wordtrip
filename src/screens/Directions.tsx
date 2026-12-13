@@ -186,6 +186,7 @@ function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Rout
   const answered = picked !== null
   const ok = picked === route.to
   const target = map.places.find((p) => p.id === route.to)!
+  const start = map.start ?? [1, 0]
   const tap = async (id: string) => {
     if (answered) return
     setPicked(id)
@@ -201,23 +202,36 @@ function RouteCard({ route, map, accent, onAnswer, onNext, last }: { route: Rout
       </div>
       <svg className="town-map" viewBox="0 0 220 320" role="group" aria-label={map.label}>
         {map.lines.map(([x1, y1, x2, y2], i) => (
-          <line key={i} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} className="town-street" />
+          <line key={i} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} className={map.lineClasses?.[i] ?? 'town-street'} />
         ))}
-        <text x={X(1)} y={Y(0) + 6} className="town-start" textAnchor="middle">📍</text>
         {map.places.map((p) => {
           const state = answered && p.id === route.to ? 'right' : answered && p.id === picked ? 'wrong' : ''
+          const label = p.label === 'above' ? { x: X(p.x), y: Y(p.y) - 15, anchor: 'middle' }
+            : p.label === 'left' ? { x: X(p.x) - 14, y: Y(p.y) + 22, anchor: 'end' }
+              : { x: X(p.x) + 14, y: Y(p.y) + 4, anchor: 'start' }
           return (
-            <g key={p.id} className={`town-place ${state}`} role="button" aria-label={p.pt} tabIndex={0}
+            <g key={p.id} className={`town-place ${map.stations ? 'station' : ''} ${state}`} role="button" aria-label={p.pt} tabIndex={0}
               onClick={() => void tap(p.id)} onKeyDown={(e) => { if (e.key === 'Enter') void tap(p.id) }}>
-              <circle cx={X(p.x)} cy={Y(p.y)} r={15} />
-              <text x={X(p.x)} y={Y(p.y) + 6} textAnchor="middle">{p.emoji}</text>
+              {map.stations ? (
+                <>
+                  <circle cx={X(p.x)} cy={Y(p.y)} r={18} className="station-hit" />
+                  <circle cx={X(p.x)} cy={Y(p.y)} r={p.id === 'central' ? 11 : 8} />
+                  <text x={label.x} y={label.y} textAnchor={label.anchor as 'middle' | 'start' | 'end'}>{p.en}</text>
+                </>
+              ) : (
+                <>
+                  <circle cx={X(p.x)} cy={Y(p.y)} r={15} />
+                  <text x={X(p.x)} y={Y(p.y) + 6} textAnchor="middle">{p.emoji}</text>
+                </>
+              )}
             </g>
           )
         })}
+        <text x={X(start[0])} y={Y(start[1]) + (map.start ? 24 : 6)} className="town-start" textAnchor="middle">📍</text>
       </svg>
       {answered && (
         <div className="reveal">
-          <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Você chegou!' : `✘ O caminho levava até ${target.pt} ${target.emoji}`}</p>
+          <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Você chegou!' : `✘ O caminho levava até ${map.stations ? `a estação ${target.en}` : `${target.pt} ${target.emoji}`}`}</p>
           <p className="muted">{route.pt}</p>
           <button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button>
         </div>

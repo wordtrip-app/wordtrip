@@ -60,13 +60,15 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 
 ## 🧭 Direções (`src/directions/`)
 
-- 5 desafios: 🧭 As palavras do caminho, 🏢 Em lugares fechados e 🚶 Na rua (prontos), 🚕 No
-  transporte e 🛰️ GPS e instruções longas (estes dois "em breve": `words: []`).
+- 5 desafios: 🧭 As palavras do caminho, 🏢 Em lugares fechados, 🚶 Na rua e 🚕 No transporte
+  (prontos) e 🛰️ GPS e instruções longas ("em breve": `words: []`).
 - Cada desafio tem o seu mapinha (`map`: lugares + linhas). O 1º é um bairro (`TOWN`); o 2º é o
   térreo de um shopping (`MALL`), com o mesmo desenho (corredor principal e dois corredores
   cruzando), para "à esquerda/à direita" funcionar igual. O 3º é o centro da cidade (`STREETS`),
   de novo com o mesmo desenho, com o semáforo na primeira esquina, quadras contadas e pontos de
-  referência ("continue até ver o hospital"). O 2º ensina a pegadinha do andar: nos
+  referência ("continue até ver o hospital"). O 4º é um mapa de metrô (`SUBWAY`, `stations: true`):
+  linha vermelha na horizontal e azul na vertical, cruzando na Central; o aluno sai do 📍 em
+  Airport e toca a estação onde desce (contar paradas, sentido, baldeação). O 2º ensina a pegadinha do andar: nos
   EUA, *first floor* é o térreo.
 - Cada desafio: **✍️ palavras** (rodadas de 10: ver português, ver inglês ou ouvir), **🗺️ Siga o
   caminho** (rodadas de 6: o app lê e mostra instruções e o aluno toca, num mapinha SVG, o lugar
