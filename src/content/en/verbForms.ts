@@ -1159,4 +1159,8 @@ export const VERB_FORMS: Record<string, VerbForms> = {
   outdo: v('outdoes', 'outdid', 'outdone', 'outdoing', true),
   envision: v('envisions', 'envisioned', 'envisioned', 'envisioning', false),
   aspire: v('aspires', 'aspired', 'aspired', 'aspiring', false),
+  // Shop pack Saúde 1.
+  sneeze: v('sneezes', 'sneezed', 'sneezed', 'sneezing', false),
+  sprain: v('sprains', 'sprained', 'sprained', 'spraining', false),
+  bleed: v('bleeds', 'bled', 'bled', 'bleeding', true),
 }

@@ -123,6 +123,19 @@ describe('shop packs', () => {
     expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
   })
 
+  it('never repeats in a pack a word of the main route or of another pack', () => {
+    const routeLemmas = new Set(phases.flatMap((p) => p.senses.map((s) => s.lemma.toLowerCase())))
+    const seen = new Map<string, string>()
+    for (const p of packs) {
+      for (const s of p.senses) {
+        const lemma = s.lemma.toLowerCase()
+        expect(routeLemmas.has(lemma), `${p.id}: "${s.lemma}" is already on the route`).toBe(false)
+        expect(seen.get(lemma), `${p.id}: "${s.lemma}" is already in ${seen.get(lemma)}`).toBeUndefined()
+        seen.set(lemma, p.id)
+      }
+    }
+  })
+
   it('gives every pack a boss and a souvenir', () => {
     for (const p of packs) {
       expect(p.boss.name.length, p.id).toBeGreaterThan(3)

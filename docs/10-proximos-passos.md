@@ -12,10 +12,11 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   10 dicas em inglês, da mais difícil para a mais fácil; menos dicas = mais km e ⛽. Baralhos:
   Lugares dos EUA, Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças. O
   1º baralho é presente ao passar na Aduana do B1 (antes disso, cadeado no Início).
-- ✅ **Palavras-coringa** (*get*, *take*, *make*, *like*): voltar nas cidades seguintes com os
-  outros sentidos principais, um card por sentido. Hoje cada uma tem só o 1º sentido (`:v:1`).
-- 💭 Recompensas grátis por constância (do plano do B1/B2): sequência de 30 dias = um pacote de
-  diálogos; marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
+- ✅ **Palavras-coringa** (*get*, *take*, *make*, *have*, *go*…): trilha própria na Autoescola (não
+  mexe no mapa, que está fechado), um desafio por verbo com os outros sentidos e phrasal verbs, cards
+  na revisão. Hoje cada uma tem só o 1º sentido (`:v:1`).
+- 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
+  marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 
 ## Trilhas da Autoescola
 
@@ -23,29 +24,39 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito
   autoral). Hoje a peça abre no chefão de Foz com a tela "em construção". O Ronaldo considera
   importante, não firula.
-- 💭 Treino por tema com selo (o "Passeio por tema" do plano da V1): reunir os sentidos de um tema
-  até um nível acima do aluno. Hoje os Favoritos por tema e a lojinha cobrem parte disso.
 
 ## Lojinha (Parada no posto)
 
-Regra: pacotes novos só **depois da trilha até o B2** (exceção já aberta: Família e Namoro, por
-serem vocabulário essencial). Formato: 30 palavras por frequência; temas grandes viram níveis
-(30 + 30…); mini chefão de 20 perguntas a 70%; preço da prateleira (100/200/300/400 ⛽).
+Plano aprovado em 13/12. Regras: 30 palavras por frequência; tema grande em até 4 níveis, cada
+nível uma prateleira acima do anterior; nenhuma palavra repete a rota ou outro pacote (teste);
+nível "Expressões" (idiomáticas do tema) fica uma prateleira acima do vocabulário do tema.
+Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1, Animais selvagens.
 
-| Prateleira | Temas |
-|---|---|
-| 🥨 Do dia a dia (A2) | ✅ Igreja e fé (era o passeio "Parada na igreja"), Aeroporto, Saúde, Cozinha, Casa |
-| ☕ Especiais (B1) | ✅ Inglês das ruas (gírias, contrações), Chat e internet (abreviações), Trabalho e entrevista, Dinheiro e banco, Cinema e séries |
-| 🎁 Premium (B2) | ✅ Negócios, Tecnologia, Ciência, Política, Direito |
-| A definir | 💭 Ideias do Ronaldo: Mercado (supermercado e feira), Ferramentas (reparos em casa), Salão (cabelo, barba e beleza), Shopping (lojas e trocas), Profissões (talvez um por área, Premium), Zoológico (Básicos), Polícia |
-| A definir | 💭 Sugestões do Claude: Carro e estrada, Camping e natureza, Clima e estações, Festas e feriados, Emoções e sentimentos |
+| Tema | 🧃 Básicos | 🥨 Do dia a dia | ☕ Especiais | 🎁 Premium |
+|---|---|---|---|---|
+| Saúde | feito | ✅ 2 Consulta e farmácia | ✅ 3 Hospital e emergência | 💭 4 Anatomia |
+| Esportes | feito | 💭 2 Academia e treino | 💭 3 Olimpíadas | 💭 4 Expressões |
+| Música | feito | 💭 2 Instrumentos e estúdio | 💭 3 Expressões | |
+| Família / Namoro | feitos | 💭 2 In-laws e fases da vida / 💭 2 Expressões | | |
+| Países ("Who am I?") | ✅ 1 | ✅ 2 | ✅ 3 | ✅ 4 |
+| Trabalho | | ✅ 1 Profissões e escritório | ✅ 2 Entrevista e carreira | ✅ 3 RH e contratos |
+| Casa e reparos | | ✅ 1 Cômodos e objetos | ✅ 2 Ferramentas e consertos | |
+| Escola | | 💭 1 Sala e material | 💭 2 Sistema escolar dos EUA | |
+| Feriados | | ✅ 1 Natal, Ano Novo, Páscoa… | ✅ 2 Feriados dos EUA | |
+| Mercado e compras · Aeroporto · Igreja e fé · Salão | | ✅ 1 cada | | |
+| Negócios (com dinheiro e banco) · Tecnologia · Polícia e justiça · Inglês das ruas | | | ✅ 1 cada | ✅ 2 cada |
+| Capitais ("Who am I?") | | | ✅ 1 | ✅ 2 |
+| Chat e internet · Cinema e séries | | | ✅ 1 cada | |
+| Política e notícias · Ciência | | | | ✅ 1 cada |
+| Comida e Clima (só expressões) | | | 💭 1 | |
 
-Os temas ✅ já aparecem como "em breve" (`COMING_SOON` em `src/game/shop.ts`).
+Países e Capitais esperam o jogo "Who am I?". Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
+e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras deles.
 
-- ✅ Formatos novos na lojinha (do plano do B1/B2): pacotes de diálogos (6 cenas de um tema:
-  aeroporto e imigração, médico, hotel, aluguel de carro, entrevista, reunião), pacotes de 30
-  expressões idiomáticas e baralhos extras do "Who am I?". Preços a definir na escala atual.
-- ✅ **Personalização com ⛽:** cor do motorhome, adesivos, acessórios do personagem e do pet.
+- ✅ Formatos novos na lojinha: pacotes de diálogos (6 cenas de um tema) e baralhos extras do
+  "Who am I?". Preços a definir na escala atual.
+- ⏸️ **Personalização com ⛽** (cor do motorhome, adesivos, personagem e pet): em espera desde
+  13/12. Só faz sentido com trabalho gráfico próprio; o app segue simples, com emojis.
 
 ## Comunidade
 
