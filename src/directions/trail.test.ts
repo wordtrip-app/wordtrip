@@ -36,7 +36,7 @@ describe('directions trail', () => {
     expect(challengeOpen(1, (id) => id === 'words')).toBe(true)
     expect(challengeOpen(2, (id) => id === 'indoors')).toBe(true)
     expect(challengeOpen(3, (id) => id === 'streets')).toBe(true)
-    // The next challenges are still being written.
-    expect(challengeOpen(4, () => true)).toBe(false)
+    expect(challengeOpen(4, (id) => id === 'transport')).toBe(true)
+    expect(CHALLENGES.every((c) => c.words.length > 0)).toBe(true)
   })
 })

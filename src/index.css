@@ -813,6 +813,14 @@ button.recording { border-color: var(--red); color: var(--red); }
 .town-place.station circle.station-hit { fill: transparent; stroke: none; }
 .town-place.station text { font-size: 11px; fill: var(--text); }
 .town-place.station.right circle:not(.station-hit) { fill: var(--ok-bg); stroke: var(--green); stroke-width: 4; }
+.highway { stroke: var(--border); stroke-width: 18; stroke-linecap: round; }
+.ramp { stroke: var(--border); stroke-width: 10; stroke-linecap: round; }
+.road-sign rect { fill: #15803d; }
+.road-sign text { fill: #fff; font-size: 8px; font-weight: 700; }
+/* GPS (Direções 5): the route is only heard until the answer. */
+.listen-only { border: 1px dashed var(--border); border-radius: 12px; padding: 12px; text-align: center; color: var(--muted); margin: 10px 0; }
+.listen-only p { margin: 0 0 6px; }
+.pill-button { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--surface); color: var(--text); font-size: 0.85rem; }
 .town-place.station.wrong circle:not(.station-hit) { fill: var(--bad-bg); stroke: var(--red); stroke-width: 4; }
 /* A start button waiting for a choice: washed out, not just transparent. */
 .button.primary:disabled { filter: saturate(0.2); }
