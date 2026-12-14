@@ -6,7 +6,9 @@ import { Rating } from 'ts-fsrs'
  * what the learner did, instead of the four buttons.
  *
  * - The starting grade comes from how the word was answered: typed from memory = Fácil
- *   (Super Fácil on a new card), chosen among the options = Bom.
+ *   (Super Fácil on a new card), chosen among the options = Bom. On a review (a card already
+ *   learned, FSRS state Review, 🟡 or 🟢) opening the options is at most Difícil: there the goal
+ *   is to recall the word alone, so the word comes back sooner.
  * - Each help used (Traduzir, Dica, a "Quase!" typo) lowers it one step, down to Difícil.
  * - A wrong answer is Errei; the right word in the wrong form (-s, -ed…) is Difícil.
  *
@@ -27,6 +29,8 @@ export interface AutoGradeInput {
   formError?: boolean
   /** First time the card is answered. */
   isNew: boolean
+  /** The card was already learned (FSRS state Review) before this answer. */
+  isReview?: boolean
   /** False when the Portuguese is shown from the start (modo iniciante, everyday phrases). */
   superEasyAllowed: boolean
 }
@@ -36,7 +40,7 @@ const LADDER: AutoGrade[] = ['superEasy', 'easy', 'good', 'hard']
 
 export function autoGrade(i: AutoGradeInput): AutoGrade {
   if (!i.correct) return i.formError ? 'hard' : 'again'
-  const start = !i.typed ? 2 : i.isNew && i.superEasyAllowed ? 0 : 1
+  const start = !i.typed ? (i.isReview ? 3 : 2) : i.isNew && i.superEasyAllowed ? 0 : 1
   const helps = Number(i.typo) + Number(i.usedTranslation) + Number(i.usedHint)
   return LADDER[Math.min(start + helps, LADDER.length - 1)]
 }
@@ -64,6 +68,6 @@ export function autoRating(g: AutoGrade): Grade {
 export function autoReason(i: AutoGradeInput): string {
   if (!i.correct) return i.formError ? 'acertou a palavra, errou só a forma' : 'resposta errada'
   const helps = [i.usedTranslation && 'tradução', i.usedHint && 'dica', i.typo && 'um erro de letra'].filter(Boolean) as string[]
-  const how = i.typed ? 'digitou de memória' : 'escolheu nas alternativas'
+  const how = i.typed ? 'digitou de memória' : i.isReview ? 'escolheu nas alternativas numa revisão' : 'escolheu nas alternativas'
   return helps.length ? `${how}, com ${helps.join(' e ')}` : `${how}, sem ajuda`
 }

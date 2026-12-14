@@ -58,8 +58,12 @@ ligado). Se aprovada, vira o único modo e os botões saem. Ligada:
   alternativas troca o campo pelas 4 opções e não fecha mais. Não existe **Já sei** (digitar é o
   "já sei") nem a troca escolha → escrita: o modo de cada resposta é o que o aluno usou. Texto
   abaixo das ajudas: no card novo, "se não souber, use as ajudas" (não incentivar chute: acertar
-  chutando adia demais a volta); na revisão, "tente lembrar; abrir as alternativas vale no máximo Bom".
-- **Nota:** começa em **Fácil** se digitou, **Bom** se abriu as alternativas; cada ajuda
+  chutando adia demais a volta); nos passos de aprendizado, "abrir as alternativas vale no máximo
+  Bom"; na revisão, "abrir as alternativas vale no máximo Difícil".
+- **Nota:** começa em **Fácil** se digitou, **Bom** se abriu as alternativas no card novo ou nos
+  passos de aprendizado, e **Difícil** se abriu as alternativas numa **revisão** (card já aprendido,
+  estado FSRS Review, 🟡 ou 🟢: ali o objetivo é lembrar sozinho, então a palavra volta mais cedo);
+  cada ajuda
   (Traduzir, Dica, typo "Quase!") desce um degrau, até **Difícil**. Errou = **Errei**; erro de forma
   = **Difícil**. Notas gravadas: Super Fácil 10, Fácil 9, Bom 8, Difícil 5, Errei 2.
 - **⭐ Super Fácil:** só card novo, digitado exato sem nenhuma ajuda, e nunca no modo iniciante nem

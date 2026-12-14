@@ -153,7 +153,7 @@ export const MANUAL: ManualGroup[] = [
         title: '♣️ O card',
         bullets: [
           'Cada card é um sentido da palavra: a definição em inglês e uma frase com lacuna.',
-          'Com a **🧪 Avaliação automática** (ligada em Ajustes), todo card traz o campo para digitar e as alternativas escondidas no botão **Ver alternativas**. Na revisão, tente lembrar antes de abrir: abrir vale no máximo Bom. Na palavra nova, use as ajudas sem medo: chutar e acertar é pior, porque a palavra demora a voltar.',
+          'Com a **🧪 Avaliação automática** (ligada em Ajustes), todo card traz o campo para digitar e as alternativas escondidas no botão **Ver alternativas**. Na revisão de uma palavra já aprendida (🟡 ou 🟢), tente lembrar antes de abrir: abrir vale no máximo Difícil, e a palavra volta mais cedo. Na palavra nova, use as ajudas sem medo: chutar e acertar é pior, porque a palavra demora a voltar.',
           'Com ela desligada: no começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, a nota (automática ou nos botões) e quando a palavra volta.',
@@ -190,7 +190,7 @@ export const MANUAL: ManualGroup[] = [
         title: '🔢 A nota de cada card',
         bullets: [
           'Traduzir e pedir dica fazem parte do aprendizado: use sempre que precisar. A nota só decide quando a palavra volta.',
-          '**🧪 Avaliação automática** (teste, ligada em Ajustes): o app dá a nota pelo que você fez, sem botões. Digitou de memória: **Fácil**. Abriu as alternativas e acertou: **Bom**. Cada ajuda (Traduzir, Dica, erro de letra) desce um degrau, até **Difícil**. Errou: **Errei**; errou só a forma: Difícil.',
+          '**🧪 Avaliação automática** (teste, ligada em Ajustes): o app dá a nota pelo que você fez, sem botões. Digitou de memória: **Fácil**. Abriu as alternativas e acertou: **Bom** na palavra nova e nos passos de aprendizado, **Difícil** na revisão de palavra já aprendida (🟡 ou 🟢). Cada ajuda (Traduzir, Dica, erro de letra) desce um degrau, até **Difícil**. Errou: **Errei**; errou só a forma: Difícil.',
           '**⭐ Super Fácil:** só na primeira vez da palavra, digitada exata sem nenhuma ajuda. Vai direto para o 🟢 e volta em 3 a 4 semanas. Não existe no modo iniciante nem nas frases do dia a dia, porque lá o português já aparece.',
           'Com a avaliação automática desligada, depois de responder você escolhe **Errei** (2), **Difícil** (5), **Bom** (8) ou **Fácil** (10). O botão do seu último acerto já vem marcado.',
           `Nos botões, descontos: tradução −${PENALTY.translation}, dica −${PENALTY.hint} e, só em frases longas, erro pequeno de ortografia −${PENALTY.typo}. Resposta errada fica em no máximo ${WRONG_ANSWER_CAP}.`,

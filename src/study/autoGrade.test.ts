@@ -19,6 +19,16 @@ describe('automatic grading', () => {
     expect(autoGrade({ ...base, typed: false, isNew: false })).toBe('good')
   })
 
+  it('gives at most Difícil when the options are opened on a review', () => {
+    const review = { ...base, isNew: false, isReview: true }
+    expect(autoGrade({ ...review, typed: false })).toBe('hard')
+    expect(autoGrade({ ...review, typed: false, usedHint: true })).toBe('hard')
+    expect(autoGrade({ ...review, typed: false, correct: false })).toBe('again')
+    expect(autoGrade(review)).toBe('easy')
+    expect(autoGrade({ ...review, usedHint: true })).toBe('good')
+    expect(autoReason({ ...review, typed: false })).toBe('escolheu nas alternativas numa revisão, sem ajuda')
+  })
+
   it('lowers one step per help, down to Difícil', () => {
     expect(autoGrade({ ...base, isNew: false, usedTranslation: true })).toBe('good')
     expect(autoGrade({ ...base, isNew: false, usedTranslation: true, usedHint: true })).toBe('hard')
