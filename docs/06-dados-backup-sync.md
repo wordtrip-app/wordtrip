@@ -55,7 +55,9 @@ baixar do Drive.
   exceto `recordings`. Datas gravadas como `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo
   de versão mais nova é recusado com aviso.
 - **Carregar** substitui tudo (tabelas desconhecidas são ignoradas; gravações ficam) e conta como
-  backup em dia.
+  backup em dia. Dá para carregar em Ajustes ou na primeira tela do cadastro (pula a configuração);
+  os dois usam `loadBackupText` (`db/loadBackup.ts`), que também atualiza dados antigos (km, trilha
+  de números).
 - Lembrete no Início a cada N dias (padrão 7; 0 desliga) desde o último backup ou o início da
   viagem. Ao fim de uma lição, chefão ou mini chefão (`saveNudge`, ligado por padrão): sincroniza
   se o Drive estiver conectado; senão (ou se falhar) mostra lembrete com atalho para o seguro.

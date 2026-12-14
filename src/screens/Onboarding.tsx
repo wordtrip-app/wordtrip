@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { db, DEFAULT_SETTINGS, type Accent, getSettings, POMODORO_GOAL_MINUTES, type EnglishLevel, type Settings, type CharacterChoice, type PetChoice, type Profile } from '../db/db.ts'
 import HowItWorks from '../components/HowItWorks.tsx'
+import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
@@ -41,6 +42,17 @@ export default function Onboarding() {
       setSyncMessage(e instanceof Error ? e.message : 'Não deu para buscar a viagem.')
     }
   }
+  // Already has a backup file ("seguro"): load it and skip the setup (the app then opens the trip).
+  async function loadBackup(file: File | undefined) {
+    if (!file) return
+    setSyncMessage('Carregando o seguro…')
+    try {
+      await loadBackupText(await file.text())
+      if (!(await db.profile.get('me'))) setSyncMessage('Esse arquivo não tem uma viagem. Configure uma nova abaixo.')
+    } catch (e) {
+      setSyncMessage(e instanceof Error ? e.message : 'Não deu para carregar o arquivo.')
+    }
+  }
   const [goalMinutes, setGoalMinutes] = useState(DEFAULT_SETTINGS.dailyGoalMinutes)
   // Offered (and on by default) only for goals above half an hour.
   const [pomodoro, setPomodoro] = useState<Settings['pomodoro']>({ ...DEFAULT_SETTINGS.pomodoro, enabled: true })
@@ -71,11 +83,13 @@ export default function Onboarding() {
           <p className="muted">Dá para rever tudo isso depois em Ajustes → Abrir o manual.</p>
           <button className="button primary" onClick={() => setStep(1)}>Vamos lá!</button>
           {syncAvailable() && (
-            <>
-              <button className="button" onClick={() => void bringFromDrive()}>☁️ Já viajo em outro aparelho: trazer do Google Drive</button>
-              {syncMessage && <p role="status">{syncMessage}</p>}
-            </>
+            <button className="button" onClick={() => void bringFromDrive()}>☁️ Já viajo em outro aparelho: trazer do Google Drive</button>
           )}
+          <label className="button">
+            🛡️ Tenho um seguro salvo: carregar o arquivo
+            <input type="file" accept="application/json,.json" hidden onChange={(e) => void loadBackup(e.target.files?.[0])} />
+          </label>
+          {syncMessage && <p role="status">{syncMessage}</p>}
         </div>
       )}
       {step === 1 && (
