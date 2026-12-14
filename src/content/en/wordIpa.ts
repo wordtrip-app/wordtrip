@@ -1697,6 +1697,8 @@ export const WORD_IPA: Record<string, IpaPair> = {
   'thanks': ['θæŋks', 'θæŋks'],
   'the same': ['ðə seɪm', 'ðə seɪm'],
   'theatre': ['ˈθiːətɚ', 'ˈθiːətə'],
+  'hippopotamus': ['ˌhɪpəˈpɑːtəməs', 'ˌhɪpəˈpɒtəməs'],
+  'rhinoceros': ['raɪˈnɑːsərəs', 'raɪˈnɒsərəs'],
   'therapy': ['ˈθerəpi', 'ˈθerəpi'],
   'throwaway': ['ˈθroʊəweɪ', 'ˈθrəʊəweɪ'],
   'ticket price': ['ˈtɪkɪt praɪs', 'ˈtɪkɪt praɪs'],

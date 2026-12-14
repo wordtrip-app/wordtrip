@@ -102,6 +102,8 @@ export const SYNONYM_PT: Record<string, string> = {
   "normally": "normalmente",
   "nowhere": "em lugar nenhum",
   "theatre": "teatro (grafia britânica)",
+  "hippopotamus": "hipopótamo (nome completo)",
+  "rhinoceros": "rinoceronte (nome completo)",
   "firm": "firma, empresa",
   "message": "mensagem",
   "laptop": "notebook",

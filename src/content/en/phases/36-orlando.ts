@@ -371,7 +371,7 @@ export const phase36: Phase = {
       topics: ['hobbies', 'descriptions'],
     }),
     sense('realistic', 'adjective', 'ˌriːəˈlɪstɪk', 'ˌrɪəˈlɪstɪk', {
-      definition: 'that looks like the real thing',
+      definition: 'that looks almost exactly like life',
       definitionPt: 'que parece de verdade',
       translationPt: 'realista',
       examples: [{ tense: 'present simple', text: 'The dinosaurs in the show look very ____.', answer: 'realistic', accepted: ['real'], pt: 'Os dinossauros do espetáculo parecem bem reais.' }],

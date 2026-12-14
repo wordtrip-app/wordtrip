@@ -310,7 +310,7 @@ export const phase46: Phase = {
       definition: "a thick, strong rope made of metal wires",
       definitionPt: "corda grossa e forte feita de fios de metal",
       translationPt: "cabo (de aço)",
-      examples: [{ tense: 'present simple', text: "A ____ under the street pulls the cable cars up the hill.", answer: "cable", pt: "Um cabo debaixo da rua puxa os bondinhos morro acima." }, { tense: 'past simple', text: "Workers changed the old ____ on the bridge.", answer: "cables", pt: "Os trabalhadores trocaram os cabos velhos da ponte." }, { tense: 'present simple', text: "The main ____ of the Golden Gate is almost one meter thick.", answer: "cables", accepted: ["cable"], pt: "Os cabos principais da Golden Gate têm quase um metro de espessura." }],
+      examples: [{ tense: 'present simple', text: "A ____ under the street pulls the old trams up the hill.", answer: "cable", pt: "Um cabo debaixo da rua puxa os bondinhos morro acima." }, { tense: 'past simple', text: "Workers changed the old ____ on the bridge.", answer: "cables", pt: "Os trabalhadores trocaram os cabos velhos da ponte." }, { tense: 'present simple', text: "The main ____ of the Golden Gate is almost one meter thick.", answer: "cables", accepted: ["cable"], pt: "Os cabos principais da Golden Gate têm quase um metro de espessura." }],
       synonyms: [],
       topics: ['transport'],
     }),

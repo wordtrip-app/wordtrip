@@ -233,8 +233,8 @@ export const phase37: Phase = {
       topics: ['clothes'],
     }),
     sense('denim', 'noun', 'ˈdenɪm', 'ˈdenɪm', {
-      definition: 'a strong blue cotton cloth used to make jeans',
-      definitionPt: 'tecido de algodão azul e resistente usado para fazer calça jeans',
+      definition: 'a strong blue cotton cloth used to make pants and jackets',
+      definitionPt: 'tecido de algodão azul e resistente usado para fazer calças e jaquetas',
       translationPt: 'brim, jeans (tecido)',
       examples: [{ tense: 'past continuous', text: 'Everybody in the bar was wearing ____ and boots.', answer: 'denim', accepted: ['jeans'], pt: 'Todo mundo no bar estava de jeans e botas.' }],
       synonyms: ['jeans'],

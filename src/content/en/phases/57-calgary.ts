@@ -167,7 +167,7 @@ export const phase57: Phase = {
       definition: "a young cow",
       definitionPt: "um filhote de vaca",
       translationPt: "bezerro",
-      examples: [{ tense: 'present simple', text: "In calf roping, the cowboy catches a ____ with a rope.", answer: "calf", pt: "Na laçada de bezerro, o caubói pega um bezerro com uma corda." }, { tense: 'past simple', text: "The ____ ran away from the cowboy.", answer: "calf", pt: "O bezerro fugiu do caubói." }, { tense: 'present simple', text: "A ____ stays with its mother for months.", answer: "calf", pt: "Um bezerro fica com a mãe por meses." }],
+      examples: [{ tense: 'present simple', text: "In the rodeo, the cowboy catches a ____ with a rope.", answer: "calf", pt: "No rodeio, o caubói pega um bezerro com uma corda." }, { tense: 'past simple', text: "The ____ ran away from the cowboy.", answer: "calf", pt: "O bezerro fugiu do caubói." }, { tense: 'present simple', text: "A ____ stays with its mother for months.", answer: "calf", pt: "Um bezerro fica com a mãe por meses." }],
       synonyms: [],
       topics: ['animals'],
     }),

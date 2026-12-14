@@ -69,6 +69,14 @@ daquela palavra (pelo menos 4 palavras seguidas iguais; frase do dia a dia, 3), 
 se quiser. Isso amarra palavra + frase + contexto. Lacunas de chefão só para palavras sem
 ambiguidade.
 
+**Nada entrega a resposta antes de responder.** O que aparece antes (`definition`,
+`definitionPt`, a frase em volta da lacuna e a fala do diálogo) não pode ter a palavra, outra forma
+dela (*beans*, *directions*), a grafia britânica (*theatre*, *tyre*) nem o nome completo de uma
+abreviação (*dormitory*, *hippopotamus*). Isso vai na `note` (💬, aparece depois) ou em `synonyms`.
+Cuidado também com o nome próprio que contém a palavra (*Half Dome* para *dome*, *Pisco sour* para
+*sour*) e com a fala que diz a palavra antes da lacuna (*Seals! Hundreds of ____*). Teste em
+`src/content/giveaway.test.ts`.
+
 ## Como adicionar uma cidade
 
 1. Escreva `phases/NN-cidade.ts` (NN = número na viagem inteira) exportando `phaseNN: Phase` com

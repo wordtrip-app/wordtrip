@@ -322,7 +322,7 @@ export const phase18: Phase = {
       definition: 'smooth and level, with no high or low parts',
       definitionPt: 'liso e nivelado, sem partes altas ou baixas',
       translationPt: 'plano, liso',
-      examples: [{ tense: 'present simple', text: 'The salt flat is completely ____.', answer: 'flat', pt: 'O salar é completamente plano.' }],
+      examples: [{ tense: 'present simple', text: 'The salt desert is completely ____.', answer: 'flat', pt: 'O salar é completamente plano.' }],
       synonyms: ['level'],
       topics: ['descriptions'],
     }),

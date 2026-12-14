@@ -198,7 +198,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "And this year, the best actor prize is very hard.", pt: "E este ano, o prêmio de melhor ator está muito disputado." },
     { speaker: 'you', text: "Right. There are five ____ for best actor this year.", answer: "nominees", wrong: ["nominee", "nominations", "nominates"], pt: "Isso. Há cinco indicados a melhor ator este ano." },
     { speaker: 'them', text: "Do you know who found my actress her first role?", pt: "Você sabe quem arrumou o primeiro papel da minha atriz?" },
-    { speaker: 'you', text: "Her agent! Her ____ finds her roles in movies and TV shows.", answer: "agent", wrong: ["agency", "urgent", "agents"], pt: "O agente dela! O agente dela arruma papéis para ela no cinema e na TV." },
+    { speaker: 'you', text: "I know! Her ____ finds her roles in movies and TV shows.", answer: "agent", wrong: ["agency", "urgent", "agents"], pt: "Eu sei! O agente dela arruma papéis para ela no cinema e na TV." },
     { speaker: 'them', text: "Yes, but the most important thing is what she can do.", pt: "Sim, mas o mais importante é o que ela sabe fazer." },
     { speaker: 'you', text: "True. She has a real ____ for singing, too.", answer: "talent", accepted: ["gift"], wrong: ["talents", "talented", "tablet"], pt: "Verdade. Ela tem um talento de verdade para cantar também." },
     { speaker: 'them', text: "(At the award show) And the winner is... my actress! What a night!", pt: "(Na cerimônia) E a vencedora é... a minha atriz! Que noite!" },

@@ -203,7 +203,7 @@ const porchSession: Dialogue = {
     { speaker: 'them', text: 'Yes, and they play music. What is this instrument, with the round body?', pt: 'Sim, e tocam música. Que instrumento é este, de corpo redondo?' },
     { speaker: 'you', text: 'That’s easy! My grandpa played the ____ on the porch every evening.', answer: 'banjo', wrong: ['banjos', 'bingo', 'banjo of'], pt: 'Essa é fácil! O meu avô tocava banjo na varanda todo fim de tarde.' },
     { speaker: 'them', text: 'And this one? It looks like a violin.', pt: 'E este? Parece um violino.' },
-    { speaker: 'you', text: 'It’s a fiddle! In my old group, the ____ player was the best musician.', answer: 'fiddle', accepted: ['violin'], wrong: ['fiddles', 'riddle', 'middle'], pt: 'É uma rabeca! No meu antigo grupo, o rabequeiro era o melhor músico.' },
+    { speaker: 'you', text: 'Yes, but here it has another name! In my old group, the ____ player was the best musician.', answer: 'fiddle', accepted: ['violin'], wrong: ['fiddles', 'riddle', 'middle'], pt: 'Sim, mas aqui tem outro nome! No meu antigo grupo, o rabequeiro era o melhor músico.' },
     { speaker: 'them', text: 'Ha! Now watch my fingers on the banjo.', pt: 'Ha! Agora olhe os meus dedos no banjo.' },
     { speaker: 'you', text: 'Wow! You are ____ the strings of your banjo very fast.', answer: 'plucking', accepted: ['picking'], wrong: ['pluck', 'plucked of', 'plugging'], pt: 'Uau! Você está dedilhando as cordas do banjo bem rápido.' },
     { speaker: 'them', text: 'This is fast, happy mountain music.', pt: 'Isto é música rápida e alegre das montanhas.' },

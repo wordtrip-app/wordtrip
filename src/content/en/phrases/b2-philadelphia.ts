@@ -149,7 +149,7 @@ const dlg1: Sense = dialogue("philadelphia-independence-hall", "A tour of Indepe
       { speaker: 'them', text: "It says, “Proclaim liberty throughout all the land.” People who fought slavery used it as their symbol.", pt: "Diz: “Proclamai a liberdade por toda a terra.” Quem lutava contra a escravidão usava o sino como símbolo." },
       { speaker: 'you', text: "Beautiful. The Liberty Bell became a symbol of ____ for everyone.", answer: "freedom", wrong: ["freedoms", "free", "kingdom"], pt: "Que bonito. O Sino da Liberdade virou um símbolo de liberdade para todos." },
       { speaker: 'them', text: "Thank you for coming! Any last questions?", pt: "Obrigada por virem! Alguma última pergunta?" },
-      { speaker: 'you', text: "Just one: where’s the best cheesesteak? You can’t leave Philly without trying a ____.", answer: "cheesesteak", wrong: ["cheesesteaks", "cheesecake", "steakhouse"], pt: "Só uma: onde fica o melhor sanduíche de carne com queijo? Não dá para sair da Filadélfia sem provar um." },
+      { speaker: 'you', text: "Just one: where’s the best sandwich in town? You can’t leave Philly without trying a ____.", answer: "cheesesteak", wrong: ["cheesesteaks", "cheesecake", "steakhouse"], pt: "Só uma: onde fica o melhor sanduíche da cidade? Não dá para sair da Filadélfia sem provar um." },
     ],
   },
 })

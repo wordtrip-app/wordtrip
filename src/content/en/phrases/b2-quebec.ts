@@ -201,7 +201,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "It’s an ice hotel! Did you use the sleeping bag?", pt: "É um hotel de gelo! Você usou o saco de dormir?" },
     { speaker: 'you', text: "Yes. But the bag was thin, and the wind came through the door. It was ____ cold.", answer: "bitterly", wrong: ["bitter", "better", "butterly"], pt: "Usei. Mas o saco era fino, e o vento entrava pela porta. Estava um frio de rachar." },
     { speaker: 'them', text: "The door is a curtain. That’s the design.", pt: "A porta é uma cortina. É o design." },
-    { speaker: 'you', text: "Your website said, \"Make yourself at ____.\" My home has a door!", answer: "home", wrong: ["hole", "house", "homes"], pt: "O seu site dizia: \"Fique à vontade\". A minha casa tem porta!" },
+    { speaker: 'you', text: "Your website said, \"Make yourself at ____.\" My house has a door!", answer: "home", wrong: ["hole", "house", "homes"], pt: "O seu site dizia: \"Fique à vontade\". A minha casa tem porta!" },
     { speaker: 'them', text: "Ha! Fair point. What else?", pt: "Ha! Faz sentido. Que mais?" },
     { speaker: 'you', text: "At 3 a.m., the other guests ____ around the fire to keep warm. Me too.", answer: "huddled", wrong: ["huddle", "hurdled", "cuddled"], pt: "Às 3 da manhã, os outros hóspedes se amontoaram em volta do fogo para se aquecer. Eu também." },
     { speaker: 'them', text: "The fire is outside, in the hot tub area.", pt: "O fogo fica lá fora, na área da banheira quente." },

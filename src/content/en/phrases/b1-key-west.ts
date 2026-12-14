@@ -164,7 +164,7 @@ const downTheKeys: Dialogue = {
   partner: captainJo,
   turns: [
     { speaker: 'them', text: 'Hi! I’m Captain Jo. Thanks for the ride. It’s a long road to Key West.', pt: 'Oi! Sou a Capitã Jo. Obrigada pela carona. É uma estrada comprida até Key West.' },
-    { speaker: 'you', text: 'No problem! I read that the Overseas Highway is a ____ that connects the islands with forty-two bridges.', answer: 'highway', accepted: ['road'], wrong: ['high way of', 'highways', 'hallway'], pt: 'Imagina! Eu li que a Overseas Highway é uma rodovia que liga as ilhas com quarenta e duas pontes.' },
+    { speaker: 'you', text: 'No problem! I read that the Overseas route is a ____ that connects the islands with forty-two bridges.', answer: 'highway', accepted: ['road'], wrong: ['high way of', 'highways', 'hallway'], pt: 'Imagina! Eu li que a rota Overseas é uma rodovia que liga as ilhas com quarenta e duas pontes.' },
     { speaker: 'them', text: 'Yes. The longest bridge is seven miles long. Look at the water on both sides!', pt: 'Isso. A ponte mais longa tem sete milhas. Olhe a água dos dois lados!' },
     { speaker: 'you', text: 'Wow! The drive to Key West is one of the most ____ in the country.', answer: 'scenic', accepted: ['beautiful'], wrong: ['scene', 'scenery', 'cynic'], choiceOnly: true, pt: 'Uau! A estrada até Key West é uma das mais bonitas do país.' },
     { speaker: 'them', text: 'Open the window. Feel the wind from the sea.', pt: 'Abra a janela. Sinta o vento do mar.' },

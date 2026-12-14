@@ -115,7 +115,7 @@ export const phase58: Phase = {
       topics: ['money'],
     }),
     sense("bubble", 'verb', "ˈbʌbəl", "ˈbʌbəl", {
-      definition: "to make bubbles, like boiling water",
+      definition: "to make round balls of gas, like boiling water",
       definitionPt: "fazer bolhas, como água fervendo",
       translationPt: "borbulhar",
       examples: [{ tense: 'present continuous', text: "The mud is ____ like soup.", answer: "bubbling", pt: "A lama está borbulhando feito sopa." }, { tense: 'past simple', text: "The pool ____ and turned blue.", answer: "bubbled", pt: "A piscina borbulhou e ficou azul." }, { tense: 'present simple', text: "Hot water ____ up from deep underground.", answer: "bubbles", pt: "A água quente borbulha lá do fundo da terra." }],
