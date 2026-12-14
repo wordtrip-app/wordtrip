@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
+import { State } from 'ts-fsrs'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Sense } from '../content/types.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
@@ -271,6 +272,8 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const answerMode = auto ? (openedOptions ? 'choice' : 'typing') : mode
   const autoInput = {
     correct, typed: !openedOptions, typo: check === 'typo', usedTranslation, usedHint, formError, isNew,
+    // On a review (already learned) the options are at most Difícil: the goal there is to recall alone.
+    isReview: card.fsrs.state === State.Review,
     // With the Portuguese shown from the start, typing the word is a translation, not a recall.
     superEasyAllowed: !beginnerMode && !isPhrase,
   }
@@ -394,7 +397,9 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
             <p className="muted">
               {isNew
                 ? 'Palavra nova: se não souber, use as ajudas. O app avalia sozinho quando ela volta para revisão.'
-                : 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.'}
+                : autoInput.isReview
+                  ? 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Difícil, e a palavra volta mais cedo.'
+                  : 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.'}
             </p>
           )}
 
