@@ -993,3 +993,16 @@ details.shelf > summary h2 { display: inline; }
 .whoami-rules { font-size: 0.85rem; margin: 0; }
 .whoami-big { font-size: 1.3rem; font-weight: 800; text-align: center; margin: 0; }
 .whoami-center { text-align: center; margin: 0; }
+
+/* Rádio: stations, verses and the chosen words */
+.radio-artist { font-weight: 600; margin: 8px 0 2px; }
+.radio-songs { list-style: none; padding: 0 0 0 12px; margin: 0; }
+.radio-songs li a { padding: 6px 0; color: inherit; text-decoration: none; }
+.radio-verse { border-top: 1px solid var(--border); padding: 10px 0; }
+.radio-verse:first-child { border-top: 0; }
+.radio-verse .pt-line { display: block; }
+.radio-words { margin: 8px 0 0 24px; gap: 6px; }
+.radio-words .chip { min-height: 32px; padding: 4px 10px; }
+.radio-pick { margin: 8px 0 0 24px; padding: 8px 10px; border-radius: 10px; background: var(--bg); }
+.radio-pick p { margin: 0 0 6px; }
+.radio-translation { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }

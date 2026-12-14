@@ -376,7 +376,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
       {!answered && (
         <>
           <div className="study-block">
-            <p className="definition"><TappableText text={sense.definition} onWord={setLookup} />{definitionAudio}</p>
+            <p className="definition"><TappableText text={sense.definition || sense.translationPt} onWord={setLookup} />{sense.definition && definitionAudio}</p>
             {(usedTranslation || beginnerMode || isPhrase) && definitionPt}
           </div>
           {sentence}

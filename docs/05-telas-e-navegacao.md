@@ -30,6 +30,7 @@ confirmação (`mayLeave`).
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
 | `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Manaus) |
 | `/hotel`, `/radio` | Hotel, Radio | peças |
+| `/radio/nova`, `/radio/:id` | RadioNew, RadioSong | nova música; página da música |
 | `/autoescola`, `/nivelamento` | School, Placement | |
 | `/manual`, `/dicas` | Manual, Tips | manual do app e "Como estudar melhor" |
 

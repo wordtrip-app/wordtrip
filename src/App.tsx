@@ -36,6 +36,8 @@ import Hotel from './screens/Hotel.tsx'
 import { mayLeave } from './game/examGuard.ts'
 import { forgiveHungTests } from './game/attempts.ts'
 import Radio from './screens/Radio.tsx'
+import RadioNew from './screens/RadioNew.tsx'
+import RadioSong from './screens/RadioSong.tsx'
 import WhoAmI from './screens/WhoAmI.tsx'
 import Dictation from './screens/Dictation.tsx'
 import Journal from './screens/Journal.tsx'
@@ -132,6 +134,8 @@ export default function App() {
           <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
           <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />
           <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
+          <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
+          <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />
           <Route path="/ajustes" element={<Settings />} />
           <Route path="/manual" element={<Manual />} />
           <Route path="/dicas" element={<Tips />} />

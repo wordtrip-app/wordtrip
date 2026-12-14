@@ -303,5 +303,24 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   amigo ainda não tem perfil, o duelo espera o cadastro. Não dá km nem mexe nas revisões.
 - **Compartilhar:** imagens desenhadas em canvas (`src/share/`) para WhatsApp/Instagram com o
   link do app: cartão-postal, resumo da semana, conquistas.
-- **📻 Rádio:** tela "em construção" (aprender com letras coladas pelo aluno, que ficam só no
-  aparelho).
+- **📻 Rádio** (`src/radio/`, telas `Radio`, `RadioNew`, `RadioSong`): o aluno cola a letra de uma
+  música e, num campo separado e opcional, a tradução (pareada linha por linha; aviso quando o
+  número de linhas não bate). Artista, gênero (lista `GENRES`; ids estáveis) e título com
+  tradução opcional. O app não traz letras prontas (direito autoral); a letra fica no aparelho e
+  no backup do aluno.
+  - **Versos:** cada linha cantada vira um verso numerado; rótulos como "[Chorus]" e linhas vazias
+    saem; repetidos (ignorando maiúsculas e pontuação) viram um só, com "×N".
+  - **Escolha:** o aluno marca versos e toca nas palavras; tocar na vizinha junta uma expressão.
+    O app já deixa marcada, no máximo uma por verso, a primeira palavra que o dicionário conhece
+    e que o app não ensina (nem rota nem lojinha), sem palavras muito comuns e nomes. Palavra 📍
+    (já na rota) vira o **card da rota adiantado**, como no Desvio; se o sentido for outro, o
+    aluno desmarca e cria o card dele. Card próprio: sentido do WordNet (↻ troca) e tradução
+    (sugerida quando o app conhece a palavra); sem sentido no dicionário, a tradução é
+    obrigatória e vira o enunciado do card. Lacuna = o próprio verso, com a tradução do verso.
+  - **Baralho:** de 10 a 30 cards; guardado como um desvio (`detours.song`) com os cards no
+    Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km e entra no estudo do dia, mas
+    não libera chefões e fica fora de Provas, 💎 e 💯. Apagar a música apaga os cards próprios; as
+    palavras da rota continuam na rota.
+  - **Telas:** `/radio` = estações por gênero (retráteis fechados, "N músicas"), artista e música
+    em ordem alfabética; `/radio/nova` = formulário e escolha; `/radio/:id` = semáforo, 📚 Estudar
+    e os cards. 🎵 Complete a letra e 🎧 Ditado aparecem como "em breve" (docs/10).
