@@ -1,0 +1,53 @@
+import type { PartOfSpeech } from '../content/types.ts'
+import { db, type ExplorerEntry, type Song } from '../db/db.ts'
+
+/** One card chosen in a song: a word or expression of a verse. */
+export interface SongPick {
+  /** The verse as written, and its translation. */
+  verse: string
+  versePt?: string
+  /** The verse with the chosen words blanked, and the words as written there. */
+  gap: { text: string; answer: string }
+  /** Set to study the route's own card of this word (early, like the Desvio). */
+  routeSenseId?: string
+  /** For the learner's own card: base form, meaning and translation. */
+  lemma: string
+  pos: PartOfSpeech
+  definition: string
+  synonyms: string[]
+  translationPt?: string
+}
+
+export interface NewSong {
+  title: string
+  song: Song
+  picks: SongPick[]
+}
+
+/** Saves a song and its cards (Diário entries tied to it, trained in the song's sessions). */
+export async function createSong({ title, song, picks }: NewSong): Promise<number> {
+  const now = new Date()
+  const name = title.trim() || 'Música'
+  return db.transaction('rw', db.detours, db.explorer, async () => {
+    const textWords = song.verses.reduce((sum, v) => sum + v.times * v.en.split(/\s+/).length, 0)
+    const songId = (await db.detours.add({ name, textWords, song, createdAt: now })) as number
+    const source = `📻 ${name}${song.artist.trim() ? ` · ${song.artist.trim()}` : ''}`
+    const entries: ExplorerEntry[] = picks.map((p) => {
+      const base = { word: p.lemma, sentence: p.verse, source, status: 'ready' as const, detourId: songId, createdAt: now }
+      if (p.routeSenseId) return { ...base, senseId: p.routeSenseId }
+      return {
+        ...base,
+        custom: {
+          lemma: p.lemma,
+          pos: p.pos,
+          definition: p.definition,
+          gap: { text: p.gap.text, answer: p.gap.answer, ...(p.versePt ? { pt: p.versePt } : {}) },
+          translationPt: p.translationPt?.trim() || undefined,
+          synonyms: p.synonyms,
+        },
+      }
+    })
+    await db.explorer.bulkAdd(entries)
+    return songId
+  })
+}

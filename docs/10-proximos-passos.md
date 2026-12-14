@@ -19,10 +19,11 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 ## Trilhas da Autoescola
 
 
-- ✅ **📻 Rádio:** o aluno cola a letra de uma música e o app separa as palavras para treinar
-  (ditado e lacunas). A letra fica só no aparelho; o app não traz letras prontas (direito
-  autoral). Hoje a peça abre no chefão de Foz com a tela "em construção". O Ronaldo considera
-  importante, não firula.
+- ✅ **📻 Rádio, próximas entregas** (maquete aprovada em 13/12, `/mnt/project-files/radio/`):
+  PR 2 = 🎵 Complete a letra (versos da música em ordem, com as palavras escolhidas em branco) e
+  mini chefão da música (20 perguntas, 70%, abre como os pacotes, 🥇🥈🥉 só na página e na
+  estação, sem ⛽, fora de Provas, 💎 e 💯); PR 3 = 🎧 Ditado dos versos. Depois: editar a música
+  (versos e cards) sem apagar.
 
 ## Lojinha (Parada no posto)
 

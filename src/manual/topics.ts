@@ -392,6 +392,19 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'radio',
+        title: '📻 Rádio',
+        bullets: [
+          'Cole a letra de uma música e, se quiser, a tradução no campo de baixo (uma linha para cada verso).',
+          'Cada verso vira uma frase numerada. Os repetidos, como o refrão, aparecem uma vez só.',
+          'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
+          'O app já marca as palavras que ele ainda não ensina. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
+          'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e entram no estudo do dia, mas não liberam chefões.',
+          'Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
+          'O app não traz letras prontas. A letra fica no seu aparelho e no seu backup.',
+        ],
+      },
+      {
         id: 'revisoes',
         title: '🔁 Revisões',
         bullets: [

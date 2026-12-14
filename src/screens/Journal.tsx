@@ -15,7 +15,7 @@ export default function Journal() {
   const ready = useLiveQuery(async () =>
     (await db.explorer.where('status').equals('ready').reverse().sortBy('createdAt')).filter((e) => e.detourId === undefined),
   )
-  const detours = useLiveQuery(() => db.detours.orderBy('createdAt').reverse().toArray())
+  const detours = useLiveQuery(async () => (await db.detours.orderBy('createdAt').reverse().toArray()).filter((d) => !d.song))
   const detourWords = useLiveQuery(() => db.explorer.where('detourId').above(0).toArray())
   const cards = useLiveQuery(() => db.cards.toArray())
   const readyIds = (ready ?? []).map((e) => e.senseId ?? (e.id !== undefined ? explorerSenseId(e.id) : '')).join(',')

@@ -184,7 +184,19 @@ export interface Detour {
   name: string
   /** Number of words in the imported text. */
   textWords: number
+  /** Set when the text is a song pasted in the Rádio (then `name` is its title). */
+  song?: Song
   createdAt: Date
+}
+
+/** A song of the Rádio. Its lyrics stay on the device (and in the learner's own backup). */
+export interface Song {
+  artist: string
+  /** Station id (see GENRES in src/radio/radio.ts). */
+  genre: string
+  titlePt?: string
+  /** The distinct verses, in the song's order, with the learner's translation when given. */
+  verses: { en: string; pt?: string; times: number }[]
 }
 
 export interface StudyDay {
