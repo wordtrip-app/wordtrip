@@ -31,7 +31,10 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
   resultados, sem React e sem Dexie (o comentário do topo diz "Kept free of the database so it is
   easy to test"). Escritas no banco ficam em funções pequenas (`store.ts`, `saveAnswer`,
   `recordPractice`, `attempts.ts`).
-- **Telas leem com `useLiveQuery`** (dexie-react-hooks), então tudo se atualiza sozinho.
+- **Telas leem com `useLiveQuery`** (dexie-react-hooks), então tudo se atualiza sozinho. Dentro
+  de um `useLiveQuery` o Dexie recusa gravações (`ReadOnlyError`, a tela quebra): uma função de
+  leitura que às vezes grava (como o modo recuperação no `dayPlan`) usa `saveOutsideLiveQuery`
+  (`study/session.ts`).
 - **Constantes de regra com nome** no topo de cada módulo (`BOSS_PASS_SHARE`, `KM_SCALE`, `HOTEL`,
   `SHELVES`…). O manual do app (`src/manual/topics.ts`) importa essas constantes para não divergir.
 - Transações Dexie para gravações que mexem em mais de uma tabela. Cuidado: `markExerciseDone`
@@ -66,6 +69,13 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
   funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, B1, tem ~1,5 MB).
   O dicionário (`data/**`) e o pdf.js ficam fora do precache. Quando entrar um segundo idioma,
   separar também por idioma.
+- **Quando algo quebra:** um `ErrorBoundary` (`components/ErrorBoundary.tsx`) envolve as telas
+  (em `App.tsx`, zerado a cada troca de rota, com a barra de baixo funcionando) e o app inteiro
+  (em `main.tsx`). Em vez de tela em branco, mostra "🛠️ Esta tela travou", o erro em uma linha e
+  três botões: voltar ao início, recarregar e 🧹 Atualizar o app (`recovery/refreshApp.ts`: tira
+  o service worker e os caches do app e recarrega; não mexe no IndexedDB nem no cache do
+  dicionário). Se nada aparecer em 15 s (código do app que nem carregou, banco que não abre), o
+  `index.html` mostra sozinho "🛠️ O WordTrip não abriu" com o mesmo botão, em JavaScript puro.
 - Manifesto em português, `start_url` e `scope` iguais ao `base` (`/wordtrip/`, ou a variável
   `BASE_PATH`). Ícones em `public/icons/`.
 - Links compartilhados usam a própria origem do app (`APP_URL` em `share/cards.ts`), então seguem o

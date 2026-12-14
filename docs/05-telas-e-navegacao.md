@@ -7,7 +7,8 @@ Pages). Sem perfil, o app mostra só o **cadastro** (`Onboarding`).
 
 🏠 Início (`/`) · 🗺️ Mapa (`/mapa`) · 📓 Diário (`/diario`) · 📖 Dicionário (`/dicionario`) ·
 📊 Dashboard (`/painel`) · ⚙️ Ajustes (`/ajustes`). Durante uma prova, tocar na barra pede
-confirmação (`mayLeave`).
+confirmação (`mayLeave`). Se uma tela quebrar, ela vira "🛠️ Esta tela travou" (erro + botões
+para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando (ver docs/07).
 
 ## Rotas
 
@@ -38,7 +39,8 @@ Telas de peça usam `FeatureGate`: enquanto a peça está fechada, mostram o que
 
 ## Cadastro (`Onboarding`)
 
-Passos: apresentação (com "☁️ Já viajo em outro aparelho: trazer do Google Drive") → nome e cidade
+Passos: apresentação (com "☁️ Já viajo em outro aparelho: trazer do Google Drive" e "🛡️ Tenho um
+seguro salvo: carregar o arquivo", que pulam o cadastro) → nome e cidade
 de partida (não pode ser um destino da rota: aviso e botão bloqueado, ver docs/01) → nível de inglês (5 opções, cada uma explica onde a viagem começa) e sotaque → quem
 dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome → cards por dia (10–100) e
 minutos por dia (com explicação do pomodoro acima de 30 min). Níveis do zero, pré e iniciante ligam

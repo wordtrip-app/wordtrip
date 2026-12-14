@@ -125,10 +125,24 @@ export async function senseMap(): Promise<Map<string, Sense>> {
   return map
 }
 
+/**
+ * Runs a write, also when called from a screen's live query (Home and Dashboard compute the day
+ * plan inside one): Dexie refuses writes there with a ReadOnlyError, which used to break the
+ * screen. Then the write runs a moment later, outside the query, and the query simply re-runs.
+ */
+export async function saveOutsideLiveQuery(write: () => Promise<unknown>): Promise<void> {
+  try {
+    await write()
+  } catch (e) {
+    if (!(e instanceof Error) || e.name !== 'ReadOnlyError') throw e
+    setTimeout(() => void write().catch(() => undefined), 0)
+  }
+}
+
 async function updateRecovery(reviewsDue: number): Promise<boolean> {
   const settings = await getSettings()
   const recovery = nextRecovery(settings.recoveryActive, reviewsDue, settings.cardsPerDay)
-  if (recovery !== settings.recoveryActive) await db.settings.put({ ...settings, recoveryActive: recovery })
+  if (recovery !== settings.recoveryActive) await saveOutsideLiveQuery(() => db.settings.put({ ...settings, recoveryActive: recovery }))
   return recovery
 }
 

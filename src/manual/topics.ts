@@ -613,9 +613,11 @@ export const MANUAL: ManualGroup[] = [
         title: '🛡️ Seguro do motorhome (backup)',
         bullets: [
           'Tudo fica só neste aparelho. Em 🛡️ Seguro e sincronização, salve um arquivo com a viagem e carregue depois, em qualquer aparelho.',
+          'Num aparelho novo, a primeira tela já tem **🛡️ Tenho um seguro salvo**: carrega o arquivo e pula a configuração.',
           'O app lembra de renovar o seguro (semanal; dá para mudar ou desligar).',
           'Atualizar o app não apaga nada. Limpar os dados do navegador, desinstalar ou, no iPhone, ficar 7 dias sem abrir fora da tela inicial pode apagar.',
           'Por isso, instale o WordTrip na tela inicial e mantenha o seguro em dia.',
+          'Se uma tela travar, o app mostra **🛠️ Esta tela travou** com o erro e botões para voltar. **🧹 Atualizar o app** baixa de novo a versão mais nova sem apagar cards, km nem o seguro.',
         ],
       },
       {

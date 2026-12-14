@@ -72,7 +72,7 @@ export class Dictionary {
 // ---- Download and cache ------------------------------------------------------------------------
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/en/dictionary.json`
-const CACHE_NAME = 'wordtrip-dictionary-v1'
+export const DICTIONARY_CACHE = 'wordtrip-dictionary-v1'
 /** Approximate size shown to the learner before downloading. */
 export const DOWNLOAD_SIZE_MB = 5
 
@@ -88,7 +88,7 @@ export function loadDictionary(): Promise<Dictionary | null> {
   if (instance) return Promise.resolve(instance)
   loading ??= (async () => {
     if (!cacheAvailable()) return null
-    const cached = await (await caches.open(CACHE_NAME)).match(DATA_URL)
+    const cached = await (await caches.open(DICTIONARY_CACHE)).match(DATA_URL)
     if (!cached) return null
     instance = new Dictionary((await cached.json()) as DictionaryData)
     return instance
@@ -105,7 +105,7 @@ export async function downloadDictionary(): Promise<Dictionary> {
   const text = await response.text()
   const data = JSON.parse(text) as DictionaryData
   if (cacheAvailable()) {
-    const cache = await caches.open(CACHE_NAME)
+    const cache = await caches.open(DICTIONARY_CACHE)
     await cache.put(DATA_URL, new Response(text, { headers: { 'Content-Type': 'application/json' } }))
   }
   instance = new Dictionary(data)
