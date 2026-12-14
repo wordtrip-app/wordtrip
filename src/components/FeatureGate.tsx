@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { FEATURES, featureStatus, milestoneText, type FeatureId } from '../game/features.ts'
+import { citiesUntil, FEATURES, featureStatus, milestoneText, type FeatureId } from '../game/features.ts'
+import { BLOCK_TITLE, blockOf } from '../game/practice.ts'
+import { PEEKS } from '../game/peek.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { useDevMode } from '../dev.ts'
 
-// Wraps the screen of a panel feature: until its milestone, a link straight to it shows what it is
-// and what opens it, instead of the screen.
+// Wraps the screen of a panel feature: until its milestone, the 🔒 button (or a link straight to
+// it) opens a peek instead of the screen: what it does, a small sample and what opens it.
 
 export default function FeatureGate({ id, children }: { id: FeatureId; children: ReactNode }) {
   const state = useTripState()
@@ -13,15 +15,45 @@ export default function FeatureGate({ id, children }: { id: FeatureId; children:
   if (!state) return null
   const feature = FEATURES.find((f) => f.id === id)!
   if (featureStatus(feature, state.trip, dev) === 'open') return <>{children}</>
+  const block = blockOf(id)
+  const peek = PEEKS[id]
+  const left = citiesUntil(feature.opens, state.trip, state.homeCity)
   return (
     <section className="screen">
-      <h1>{feature.icon} {feature.name}</h1>
-      <div className="card">
-        <p>{feature.about}</p>
-        <p>🔒 Esta peça do motorhome abre ao <strong>{milestoneText(feature.opens, state.homeCity)}</strong>.</p>
-        <Link className="button primary" to="/garagem">Ver a Garagem</Link>
-        <Link className="button" to="/">Voltar ao início</Link>
+      <div>
+        {block && <p className="eyebrow">{BLOCK_TITLE[block]}</p>}
+        <h1>{feature.icon} {feature.name}</h1>
       </div>
+      <div className="lock-bar">
+        🔒 Abre ao {milestoneText(feature.opens, state.homeCity)}
+        {left.length > 0 && <small>{citiesLeftText(left)}</small>}
+      </div>
+      <div className="card">
+        <h2>O que tem aqui</h2>
+        {peek ? <ul className="peek-list">{peek.does.map((line) => <li key={line}>{line}</li>)}</ul> : <p>{feature.about}</p>}
+      </div>
+      {peek && (
+        <div className="card">
+          <h2>Uma espiada</h2>
+          <div className="peek-sample">
+            {peek.sample.map((line) => <p key={line}>{highlight(line)}</p>)}
+          </div>
+        </div>
+      )}
+      <Link className="button primary" to="/mapa">🗺️ Ver no mapa</Link>
+      <Link className="button" to="/">Voltar ao início</Link>
     </section>
   )
+}
+
+/** "Falta 1 cidade: Foz." / "Faltam 2 cidades: Balneário e Foz." / "Faltam 12 cidades." */
+function citiesLeftText(names: string[]): string {
+  if (names.length === 1) return `Falta 1 cidade: ${names[0]}.`
+  if (names.length <= 3) return `Faltam ${names.length} cidades: ${names.slice(0, -1).join(', ')} e ${names.at(-1)}.`
+  return `Faltam ${names.length} cidades.`
+}
+
+/** Words between *asterisks* come out highlighted. */
+function highlight(line: string): ReactNode[] {
+  return line.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))
 }

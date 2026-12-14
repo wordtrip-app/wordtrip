@@ -128,3 +128,12 @@ export const GRAMMAR_TOPIC_OPENS: Record<string, Milestone> = {
 }
 
 export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPENS[topic] ?? 'en:a1:02'
+
+/** The route cities whose boss the traveler still has to beat to reach a milestone ("Faltam 2 cidades"). */
+export function citiesUntil(m: Milestone, trip: TripState, homeCity?: string): string[] {
+  const route = routeCities(homeCity)
+  let last = -1
+  if (m.startsWith('customs:')) last = route.map((c) => c.cefr as string).lastIndexOf(m.slice('customs:'.length))
+  else if (m !== 'start' && m !== 'license') last = route.findIndex((c) => c.phaseId === m)
+  return route.slice(0, last + 1).filter((c) => !trip.beaten.has(c.phaseId)).map((c) => c.name)
+}

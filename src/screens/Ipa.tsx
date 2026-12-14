@@ -89,7 +89,7 @@ export default function Ipa() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola · Prática livre</p>
+      <p className="eyebrow">🚗 Autoescola</p>
       <h1>🏕️ Trilha de IPA no camping</h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,

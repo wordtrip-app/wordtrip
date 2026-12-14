@@ -91,7 +91,7 @@ export default function Reviews() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola</p>
+      <p className="eyebrow">🎛️ Painel do motorhome</p>
       <h1>🔁 Revisões <InfoIcon>Monte um treino com os cards da rota que você já respondeu. Cada filtro tem uma chave: desligado, vale tudo. Os cards são sorteados na hora de começar, então a ordem nunca se repete. As respostas valem como revisão: mexem no semáforo e na próxima data de cada card.</InfoIcon></h1>
       <p className="muted">Treino sob medida com as palavras da rota que você já viu.</p>
 

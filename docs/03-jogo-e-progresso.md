@@ -182,8 +182,11 @@ ela); senão, o chefão da cidade indicada.
 | 📻 Rádio | chefão dos Lençóis | chefão de Foz (última cidade do A1) |
 | 🔁 Revisões | CNH | chefão de Manaus (cidade 8) |
 
-Telas de peças fechadas mostram um cartão "abre ao …" (`FeatureGate`). A Garagem lista as peças na
-ordem em que abrem. O **modo desenvolvedor** abre tudo.
+No Início, os botões do Autoescola e do Painel do motorhome aparecem **desde o começo**, mesmo antes
+do marco "Aparece" (que vale para os outros lugares, como Ajustes). Tocar numa peça fechada abre a
+**espiada** (`FeatureGate` + `src/game/peek.ts`): em que bloco ela fica, "🔒 Abre ao …" com as cidades
+que faltam (até 3 pelo nome), "O que tem aqui" (3 linhas), "Uma espiada" (um exemplo inventado) e
+"🗺️ Ver no mapa". A Garagem lista as peças na ordem em que abrem. O **modo desenvolvedor** abre tudo.
 
 As trilhas da Autoescola não esperam a viagem: dentro de cada uma, o mini chefão abre o próximo
 desafio. O que está adiante da viagem mostra **💡 Recomendado ao …** (componente `Recommend`);

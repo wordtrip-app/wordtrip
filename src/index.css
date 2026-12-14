@@ -296,7 +296,8 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sti
 .trail-boss { font-weight: 600; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 50%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
 @media (prefers-reduced-motion: reduce) { .trail-stop.current .trail-icon { animation: none; } }
-.trip-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.trip-stats { display: flex; gap: 6px; margin-top: 10px; }
+.trip-stats > .info { flex: 1 1 0; min-width: 0; }
 .trip-stats > span:not(.info) { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-weight: 600; font-size: 0.9rem; }
 .trail-counts .state-discovering { color: var(--red); }
 .trail-counts .state-learning { color: var(--yellow); }
@@ -322,7 +323,12 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sti
 /* Explanations on tap (Info component) */
 .info { position: relative; display: inline-block; }
 .info-trigger { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; }
-.trip-stats .info-trigger { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-weight: 600; font-size: 0.9rem; }
+.trip-stats .info-trigger { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 2px; }
+/* The figures at the top: icon, number and unit stacked in tiles of the same width, always one row. */
+.stat-tile { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.stat-tile > span { font-size: 1.05rem; }
+.stat-tile strong { font-size: 0.88rem; white-space: nowrap; }
+.stat-tile small { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
 .info-icon .info-trigger { color: var(--primary); font-weight: 700; padding: 0 4px; font-size: 0.95em; }
 .info-bubble {
   position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: max-content; max-width: min(280px, calc(100vw - 48px));
@@ -611,7 +617,15 @@ button.recording { border-color: var(--red); color: var(--red); }
 .button.feature-locked { opacity: 0.75; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .button.feature-locked small { font-weight: normal; font-size: 0.75rem; color: var(--muted, #64748b); }
 .card-locked h2::before { content: '🔒 '; }
-.garage-line { margin-top: 12px; }
+.garage-line { margin: 10px 0 0; font-size: 0.85rem; line-height: 1.4; }
+a.button.feature-locked { cursor: pointer; }
+/* Peek of a locked page */
+.lock-bar { background: var(--owned); color: var(--owned-text); border-radius: 12px; padding: 10px 12px; font-weight: 600; }
+.lock-bar small { display: block; font-weight: 400; }
+.peek-list { margin: 6px 0; padding-left: 20px; }
+.peek-sample { border: 1px dashed var(--border); border-radius: 12px; padding: 6px 12px; opacity: 0.85; }
+.peek-sample p { margin: 6px 0; }
+.peek-sample mark { background: var(--owned); color: var(--owned-text); border-radius: 4px; padding: 0 3px; }
 .garage-list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border, #e2e8f0); list-style: none; }
 .garage-list { padding: 0; }
 .garage-list .garage-icon { font-size: 1.4rem; }
@@ -962,7 +976,7 @@ details.shelf > summary h2 { display: inline; }
 .more-fade { position: absolute; right: 0; bottom: 0; padding-left: 2.5em; background: linear-gradient(to right, transparent, var(--more-bg) 2em); }
 .recommend .more-fade { bottom: 0.25rem; }
 
-/* Prática livre: every button the same height; the locked ones say what opens them in one line. */
+/* Autoescola and Painel blocks: every button the same height; the locked ones say what opens them in one line. */
 .gym-grid .button { height: 60px; box-sizing: border-box; padding: 6px 8px; white-space: nowrap; overflow: hidden; }
 .gym-grid .button.feature-locked .lock-when { width: 100%; font-weight: normal; font-size: 0.75rem; color: var(--muted, #64748b); white-space: nowrap; overflow: hidden; }
 .practice-toggle { display: block; width: 100%; margin-top: 8px; background: none; border: 1px dashed var(--border); border-radius: 12px; padding: 10px; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
@@ -1006,3 +1020,4 @@ details.shelf > summary h2 { display: inline; }
 .radio-pick { margin: 8px 0 0 24px; padding: 8px 10px; border-radius: 10px; background: var(--bg); }
 .radio-pick p { margin: 0 0 6px; }
 .radio-translation { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.garage-line a { white-space: nowrap; font-weight: 600; color: var(--primary); }

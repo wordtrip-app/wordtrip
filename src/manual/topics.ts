@@ -266,7 +266,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           `A cada ${HOTEL.earnEveryDays / 7} semanas seguidas de estudo você ganha 1 dia de hotel. Dá para guardar até ${HOTEL.maxDays}.`,
           'No dia de hotel você não precisa estudar, e a sequência continua.',
-          'Reserve com pelo menos 1 dia de antecedência em Autoescola → Prática livre → 🏨 Hotel (abre no chefão dos Lençóis Maranhenses). Dá para cancelar.',
+          'Reserve com pelo menos 1 dia de antecedência em 🎛️ Painel do motorhome → 🏨 Hotel (abre no chefão dos Lençóis Maranhenses). Dá para cancelar.',
           'Sem estepe, o app usa um dia de hotel sozinho para salvar a sequência.',
           `Cada dia vale por 6 meses. Se não for usado, vira ${HOTEL.fuelPerExpiredDay} ⛽.`,
         ],
@@ -286,15 +286,15 @@ export const MANUAL: ManualGroup[] = [
           'Cada aula tem uma parte para ouvir e repetir e um exercício de múltipla escolha.',
           'A **prova da CNH** tem 30 perguntas de todas as aulas. Com 70%, o mapa abre.',
           'Não passou? A 2ª tentativa é na hora. Depois de 2, espere 24 horas.',
-          'A Autoescola fica sempre aberta, para reciclagem e para a Prática livre.',
-          'Na Prática livre aparecem 4 botões, os mais importantes que já abriram. Toque em **Ver todas** para ver o resto; os trancados (🔒) ficam no fim, na ordem em que abrem.',
+          'No Início, fica no botão **🪪 Habilitação** do bloco 🚗 Autoescola: o primeiro antes da CNH, e no fim depois dela, para reciclagem.',
+          'O Início tem dois blocos: **🚗 Autoescola** (as trilhas) e **🎛️ Painel do motorhome** (Revisões, Oficina, Favoritos, lojinha, Hotel, Caravana e Rádio). Cada um mostra 4 botões, os mais importantes que já abriram; **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
         ],
       },
       {
         id: 'trilhas',
         title: '🛤️ Como funcionam as trilhas',
         bullets: [
-          'As trilhas ficam na **Prática livre**: gramática, coringas, números, direções, ditado e IPA.',
+          'As trilhas ficam no bloco **🚗 Autoescola** do Início: gramática, coringas, números, direções, ditado, IPA e Who am I?.',
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',
@@ -437,7 +437,7 @@ export const MANUAL: ManualGroup[] = [
         title: '⭐ Favoritos',
         bullets: [
           'Toque na ☆ do card para guardar a palavra.',
-          'A página fica em Prática livre → ⭐ Favoritos, com busca por qualquer palavra que você já viu.',
+          'A página fica em 🎛️ Painel do motorhome → ⭐ Favoritos, com busca por qualquer palavra que você já viu.',
           '**🎯 Treinar favoritos:** frases para completar (dá para escolher só as 🔴). Não muda as revisões.',
           'Tocar numa favorita abre o card dela, para consultar.',
         ],
@@ -489,7 +489,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'lojinha',
         title: '🏪 Lojinha do posto',
         bullets: [
-          'Fica na Prática livre e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
+          'Fica no 🎛️ Painel do motorhome e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
           `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Temas grandes vêm em níveis (Saúde 1, Saúde 2…), cada um numa prateleira acima, e nenhuma palavra de pacote repete o mapa.`,
           'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia, dividida com as 🃏 Palavras-coringa. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
@@ -506,8 +506,9 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'O painel do motorhome começa simples e ganha uma peça nova a cada conquista.',
           'As trilhas da Autoescola e a lojinha ficam abertas desde o começo.',
-          'Botão com 🔒 mostra o que o abre. Ao vencer um chefão, aparece o cartão 🆕 Peças novas.',
-          'A lista completa fica na 🎛️ Garagem, na Prática livre.',
+          'Todo botão aparece desde o começo. O que tem 🔒 mostra o que o abre e, tocando, você dá uma espiada: o que a peça faz, um exemplo e quantas cidades faltam.',
+          'Ao vencer um chefão, aparece o cartão 🆕 Peças novas.',
+          'A lista completa fica na 🎛️ Garagem, no rodapé do bloco Painel do motorhome.',
         ],
       },
     ],
