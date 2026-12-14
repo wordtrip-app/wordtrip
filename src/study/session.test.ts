@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto'
+import { liveQuery } from 'dexie'
 import { Rating } from 'ts-fsrs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
@@ -56,6 +57,17 @@ describe('day plan', () => {
     expect(plan.reviewsDue).toBe(50)
     expect(plan.recovery).toBe(true)
     expect(plan.newRemaining).toBe(0)
+  })
+
+  it('turns recovery on from inside a live query (the Home screen) without breaking it', async () => {
+    const past = new Date('2026-11-01T10:00:00')
+    await db.cards.bulkPut(phases[0].senses.map((s) => applyReview(newStudyCard(s.id, 'route', past), Rating.Good, 8, true, past)))
+    const plan = await new Promise<Awaited<ReturnType<typeof dayPlan>>>((resolve, reject) => {
+      const sub = liveQuery(() => dayPlan(now)).subscribe({ next: (p) => { sub.unsubscribe(); resolve(p) }, error: reject })
+    })
+    expect(plan.recovery).toBe(true)
+    await new Promise((r) => setTimeout(r, 20))
+    expect((await db.settings.get('app'))?.recoveryActive).toBe(true)
   })
 })
 

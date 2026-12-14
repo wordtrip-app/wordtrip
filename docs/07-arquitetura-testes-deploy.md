@@ -31,7 +31,10 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
   resultados, sem React e sem Dexie (o comentário do topo diz "Kept free of the database so it is
   easy to test"). Escritas no banco ficam em funções pequenas (`store.ts`, `saveAnswer`,
   `recordPractice`, `attempts.ts`).
-- **Telas leem com `useLiveQuery`** (dexie-react-hooks), então tudo se atualiza sozinho.
+- **Telas leem com `useLiveQuery`** (dexie-react-hooks), então tudo se atualiza sozinho. Dentro
+  de um `useLiveQuery` o Dexie recusa gravações (`ReadOnlyError`, a tela quebra): uma função de
+  leitura que às vezes grava (como o modo recuperação no `dayPlan`) usa `saveOutsideLiveQuery`
+  (`study/session.ts`).
 - **Constantes de regra com nome** no topo de cada módulo (`BOSS_PASS_SHARE`, `KM_SCALE`, `HOTEL`,
   `SHELVES`…). O manual do app (`src/manual/topics.ts`) importa essas constantes para não divergir.
 - Transações Dexie para gravações que mexem em mais de uma tabela. Cuidado: `markExerciseDone`
