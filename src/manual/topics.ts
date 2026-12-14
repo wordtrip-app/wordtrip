@@ -616,6 +616,7 @@ export const MANUAL: ManualGroup[] = [
           'O app lembra de renovar o seguro (semanal; dá para mudar ou desligar).',
           'Atualizar o app não apaga nada. Limpar os dados do navegador, desinstalar ou, no iPhone, ficar 7 dias sem abrir fora da tela inicial pode apagar.',
           'Por isso, instale o WordTrip na tela inicial e mantenha o seguro em dia.',
+          'Se uma tela travar, o app mostra **🛠️ Esta tela travou** com o erro e botões para voltar. **🧹 Atualizar o app** baixa de novo a versão mais nova sem apagar cards, km nem o seguro.',
         ],
       },
       {

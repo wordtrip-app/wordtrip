@@ -3,9 +3,10 @@ import { migrateKm } from './game/kmMigration.ts'
 import { useEffect } from 'react'
 import { useLongText } from './longText.ts'
 import { setSecondRate, setVoiceGenders } from './study/speech.ts'
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { db, getSettings } from './db/db.ts'
 import ScrollToTop from './components/ScrollToTop.tsx'
+import ErrorBoundary from './components/ErrorBoundary.tsx'
 import Boss from './screens/Boss.tsx'
 import Customs from './screens/Customs.tsx'
 import FinalBoss from './screens/FinalBoss.tsx'
@@ -67,6 +68,7 @@ const tabs = [
 ]
 
 export default function App() {
+  const { pathname } = useLocation()
   useLongText()
   useEffect(() => { void getSettings().then((s) => { setVoiceGenders(s.voices); setSecondRate(s.secondRate) }) }, [])
   // Wrapped in an object so "still loading" (undefined) differs from "no profile yet".
@@ -96,52 +98,55 @@ export default function App() {
     <div className="app">
       <ScrollToTop />
       <main className="content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/estudar" element={<Study />} />
-          <Route path="/mapa" element={<JourneyMap />} />
-          <Route path="/chefao/:phaseId" element={<Boss />} />
-          <Route path="/aduana/:cefr" element={<Customs />} />
-          <Route path="/chefao-final" element={<FinalBoss />} />
-          <Route path="/revisitar/:phaseId" element={<Revisit />} />
-          <Route path="/diario" element={<Journal />} />
-          <Route path="/diario/completar/:id" element={<ExplorerForm />} />
-          <Route path="/diario/desvio/novo" element={<DetourNew />} />
-          <Route path="/diario/desvio/:id" element={<DetourView />} />
-          <Route path="/painel" element={<Dashboard />} />
-          <Route path="/garagem" element={<Garage />} />
-          <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
-          <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
-          <Route path="/caravana" element={<FeatureGate id="caravan"><Caravan /></FeatureGate>} />
-          <Route path="/duelo" element={<DuelScreen />} />
-          <Route path="/duelo/novo" element={<DuelScreen />} />
-          <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />
-          <Route path="/dicionario" element={<Dictionary />} />
-          <Route path="/dicionario/:word" element={<Dictionary />} />
-          <Route path="/numeros" element={<Numbers />} />
-          <Route path="/ipa" element={<Ipa />} />
-          <Route path="/gramatica" element={<FeatureGate id="grammar"><Grammar /></FeatureGate>} />
-          <Route path="/gramatica/livre" element={<FeatureGate id="grammar"><GrammarFree /></FeatureGate>} />
-          <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
-          <Route path="/coringas" element={<FeatureGate id="wildcards"><Wildcards /></FeatureGate>} />
-          <Route path="/oficina" element={<FeatureGate id="workshop"><Workshop /></FeatureGate>} />
-          <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
-          <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />
-          <Route path="/ditado" element={<Dictation />} />
-          <Route path="/favoritos" element={<Favorites />} />
-          <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />
-          <Route path="/card/:id" element={<CardView />} />
-          <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
-          <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />
-          <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
-          <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
-          <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />
-          <Route path="/ajustes" element={<Settings />} />
-          <Route path="/manual" element={<Manual />} />
-          <Route path="/dicas" element={<Tips />} />
-          <Route path="/autoescola" element={<School />} />
-          <Route path="/nivelamento" element={<Placement />} />
-        </Routes>
+        {/* A screen that breaks shows a way back; the tab bar below keeps working. */}
+        <ErrorBoundary resetKey={pathname}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/estudar" element={<Study />} />
+            <Route path="/mapa" element={<JourneyMap />} />
+            <Route path="/chefao/:phaseId" element={<Boss />} />
+            <Route path="/aduana/:cefr" element={<Customs />} />
+            <Route path="/chefao-final" element={<FinalBoss />} />
+            <Route path="/revisitar/:phaseId" element={<Revisit />} />
+            <Route path="/diario" element={<Journal />} />
+            <Route path="/diario/completar/:id" element={<ExplorerForm />} />
+            <Route path="/diario/desvio/novo" element={<DetourNew />} />
+            <Route path="/diario/desvio/:id" element={<DetourView />} />
+            <Route path="/painel" element={<Dashboard />} />
+            <Route path="/garagem" element={<Garage />} />
+            <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
+            <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
+            <Route path="/caravana" element={<FeatureGate id="caravan"><Caravan /></FeatureGate>} />
+            <Route path="/duelo" element={<DuelScreen />} />
+            <Route path="/duelo/novo" element={<DuelScreen />} />
+            <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />
+            <Route path="/dicionario" element={<Dictionary />} />
+            <Route path="/dicionario/:word" element={<Dictionary />} />
+            <Route path="/numeros" element={<Numbers />} />
+            <Route path="/ipa" element={<Ipa />} />
+            <Route path="/gramatica" element={<FeatureGate id="grammar"><Grammar /></FeatureGate>} />
+            <Route path="/gramatica/livre" element={<FeatureGate id="grammar"><GrammarFree /></FeatureGate>} />
+            <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
+            <Route path="/coringas" element={<FeatureGate id="wildcards"><Wildcards /></FeatureGate>} />
+            <Route path="/oficina" element={<FeatureGate id="workshop"><Workshop /></FeatureGate>} />
+            <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
+            <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />
+            <Route path="/ditado" element={<Dictation />} />
+            <Route path="/favoritos" element={<Favorites />} />
+            <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />
+            <Route path="/card/:id" element={<CardView />} />
+            <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
+            <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />
+            <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
+            <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
+            <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />
+            <Route path="/ajustes" element={<Settings />} />
+            <Route path="/manual" element={<Manual />} />
+            <Route path="/dicas" element={<Tips />} />
+            <Route path="/autoescola" element={<School />} />
+            <Route path="/nivelamento" element={<Placement />} />
+          </Routes>
+        </ErrorBoundary>
       </main>
       <nav className="tabbar" aria-label="Navegação principal">
         {tabs.map((t) => (

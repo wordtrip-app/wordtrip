@@ -11,6 +11,27 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="stuck" hidden style="max-width:28rem;margin:3rem auto;padding:1rem;font-family:system-ui,sans-serif;color:#0f172a;background:#f8fafc;border-radius:12px">
+      <h1 style="font-size:1.3rem">🛠️ O WordTrip não abriu</h1>
+      <p>Pode ser uma cópia antiga do app presa no navegador. Seu progresso continua salvo neste aparelho.</p>
+      <button id="stuck-refresh" style="font-size:1rem;padding:.6rem 1rem;border-radius:8px;border:0;background:#0f766e;color:#fff">🧹 Atualizar o app</button>
+      <p style="font-size:.9rem;color:#475569">Baixa de novo a versão mais nova. Não apaga cards, km nem o seguro.</p>
+    </div>
+    <script>
+      // Shown only when the app has drawn nothing after a while (the app's own code may be the part
+      // that failed, so this stays in plain JavaScript). Same steps as src/recovery/refreshApp.ts,
+      // keeping the downloaded dictionary cache.
+      setTimeout(function () {
+        var root = document.getElementById('root')
+        if (root && root.childNodes.length) return
+        document.getElementById('stuck').hidden = false
+        document.getElementById('stuck-refresh').onclick = function () {
+          var sw = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister() })) }) : Promise.resolve()
+          var cs = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== 'wordtrip-dictionary-v1' }).map(function (k) { return caches.delete(k) })) }) : Promise.resolve()
+          Promise.all([sw, cs]).catch(function () {}).then(function () { location.reload() })
+        }
+      }, 15000)
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

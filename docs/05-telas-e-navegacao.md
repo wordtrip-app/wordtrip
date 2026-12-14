@@ -7,7 +7,8 @@ Pages). Sem perfil, o app mostra só o **cadastro** (`Onboarding`).
 
 🏠 Início (`/`) · 🗺️ Mapa (`/mapa`) · 📓 Diário (`/diario`) · 📖 Dicionário (`/dicionario`) ·
 📊 Dashboard (`/painel`) · ⚙️ Ajustes (`/ajustes`). Durante uma prova, tocar na barra pede
-confirmação (`mayLeave`).
+confirmação (`mayLeave`). Se uma tela quebrar, ela vira "🛠️ Esta tela travou" (erro + botões
+para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando (ver docs/07).
 
 ## Rotas
 
