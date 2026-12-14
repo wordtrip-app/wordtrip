@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.110 | 14/12 | #191 | Melhoria | Barras dos pacotes, Bagageiro, Coringas e Rádio também ampliam os tons frágil/firme com a legenda ao tocar |
 | 1.109 | 14/12 | #194 | Melhoria | Primeira tela do app ganha 🛡️ Tenho um seguro salvo: carrega o arquivo de backup e pula a configuração inicial |
 | 1.108 | 14/12 | #193 | Correção | Início e Dashboard não travam mais quando o modo recuperação liga ou desliga (acontecia ao carregar um seguro com muitas revisões vencidas, como depois do nivelamento) |
 | 1.107 | 14/12 | #192 | Correção | Tela que trava não deixa mais o app em branco: aparece 🛠️ Esta tela travou, com o erro e botões para voltar ao início, recarregar ou 🧹 Atualizar o app (baixa a versão nova sem apagar o progresso); se o app nem abrir em 15 s, o mesmo botão aparece sozinho |

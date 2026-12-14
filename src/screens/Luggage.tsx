@@ -42,7 +42,7 @@ export default function Luggage() {
               return (
                 <li key={pack.id} className="pack">
                   <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.senses.length} palavras{beaten ? ' · 🥇' : ''}</span></p>
-                  <StackedBar counts={progress.counts} total={progress.total} />
+                  <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
                   <Link className="button primary owned" to={`/loja/${packSlug(pack)}`}>🏪 Abrir o pacote <span className="on-primary-muted">· {progress.studied} de {progress.total}</span></Link>
                 </li>
               )

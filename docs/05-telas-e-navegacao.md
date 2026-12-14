@@ -129,7 +129,7 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   Uma linha fina separa as provas.
 - Todo bloco do Dashboard tem um ⓘ no título (`Fold` com `info`) com a explicação; o texto
   explicativo não fica solto no bloco.
-- Barras do semáforo (`StackedBar`: Dashboard, Por tema, pacotes, Bagageiro) e a barra de cada
+- Barras do semáforo (`StackedBar`: Dashboard, Por tema, pacotes, Bagageiro, Coringas, Rádio; todas com o zoom frágil/firme ao tocar) e a barra de cada
   cidade no mapa seguem a ordem do semáforo: 🔴 à esquerda, 🟡, 🟢 à direita. Tocar (ou passar o
   mouse) mostra embaixo "🔴 25% · 🟡 30% · 🟢 45%" (e "sem cor" se houver card nunca respondido);
   tocar de novo esconde.

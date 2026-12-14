@@ -18,6 +18,7 @@ import { makeBossQuestions, passMark, type BossQuestion } from '../game/boss.ts'
 import { minutesFor } from '../game/attempts.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { trailBossSummary } from '../game/testStats.ts'
+import { firmCounts } from '../game/stats.ts'
 import { mistakeOf } from '../study/errorKind.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { markExerciseDone } from '../study/practice.ts'
@@ -72,7 +73,7 @@ function Trail() {
             {!open && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}
             {open && (
               <>
-                {progress.seen > 0 && <StackedBar counts={progress.counts} total={progress.total} />}
+                {progress.seen > 0 && <StackedBar counts={progress.counts} total={progress.total} firm={firmCounts(cards.filter((card) => progress.lights.has(card.senseId)))} />}
                 <details className="wildcard-words">
                   <summary className="muted">📋 As {progress.total} palavras do desafio</summary>
                   <ul className="favorite-list">

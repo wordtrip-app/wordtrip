@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import EntryRow from '../components/EntryRow.tsx'
+import { firmCounts } from '../game/stats.ts'
 import StackedBar from '../components/StackedBar.tsx'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION, deleteDetour } from '../detour/detour.ts'
@@ -37,7 +38,7 @@ export default function RadioSong() {
       <h1>{song.name}</h1>
       <p className="muted">{song.song.titlePt && `${song.song.titlePt} · `}{words.length} cards · {song.song.verses.length} versos</p>
       <div className="card">
-        <StackedBar counts={counts} total={words.length} />
+        <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
         <p className="muted">{seen} de {words.length} vistas · até {DETOUR_NEW_PER_SESSION} novas por treino; as revisões também entram no seu estudo do dia.</p>
         <Link className="button primary" to={`/estudar?tipo=detour&desvio=${id}`}>📚 Estudar o baralho</Link>
         <button className="button" disabled>🎵 Complete a letra · em breve</button>
