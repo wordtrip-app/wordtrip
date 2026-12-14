@@ -23,7 +23,8 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   português; ouvir → escolher). Aula passa com **80%**, repetível à vontade.
 - **CNH:** 30 perguntas de todas as aulas, 70%, regras de tentativa iguais às do chefão. Com a CNH
   o mapa abre e o selo aparece no topo do mapa.
-- A Autoescola fica sempre aberta para "reciclagem" e hospeda a **Prática livre** (Início).
+- A Autoescola fica sempre aberta para "reciclagem": no Início, é o botão **🪪 Habilitação** do bloco
+  🚗 Autoescola, que reúne as trilhas (o Painel do motorhome reúne as ferramentas; ver docs/05).
 
 ## 🔢 Trilha dos números (`src/numbers/`)
 

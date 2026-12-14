@@ -1,32 +1,35 @@
 import { describe, expect, it } from 'vitest'
 import type { BossAttempt } from '../db/db.ts'
-import { tripState } from './features.ts'
-import { PRACTICE, practiceButtons } from './practice.ts'
+import { FEATURES, tripState } from './features.ts'
+import { BLOCKS, blockButtons, blockOf } from './practice.ts'
 
 const won = (phaseId: string): BossAttempt => ({ phaseId, at: new Date(), correct: 10, total: 10, passed: true })
+const labels = (block: 'school' | 'panel', trip: ReturnType<typeof tripState>) => blockButtons(block, trip).map((b) => b.label)
 
-describe('Prática livre buttons', () => {
-  it('uses one word per button, so all buttons have the same height', () => {
-    for (const b of PRACTICE) expect(b.label).not.toMatch(/[\s-]/)
+describe('Autoescola and Painel do motorhome buttons', () => {
+  it('uses one word per button (Who am I? is the one exception), so all buttons have the same height', () => {
+    for (const b of [...BLOCKS.school, ...BLOCKS.panel]) if (b.label !== 'Who am I?') expect(b.label).not.toMatch(/[\s-]/)
   })
 
-  it('puts the open ones first by importance and the locked ones last, in the order they open', () => {
-    const licensed = tripState([won('school:cnh'), won('en:a1:01')], 'zero')
-    expect(practiceButtons(licensed).map((b) => b.label)).toEqual([
-      'Gramática', 'Coringas', 'Números', 'Direções', 'Ditado', 'IPA', 'Favoritos', 'Lojinha', 'Garagem',
-      'Oficina', 'Hotel', 'Revisões', 'Who?', // Rádio shows up only at Lençóis
-    ])
+  it('has a button for every feature with a page of its own, in one block only', () => {
+    for (const f of FEATURES.filter((x) => x.to !== '/ajustes')) expect(blockOf(f.id), f.id).toBeDefined()
+  })
+
+  it('shows every button from day one, the locked ones at the end in the order they open', () => {
+    const start = tripState([], 'zero')
+    expect(labels('school', start)).toEqual(['Habilitação', 'Gramática', 'Coringas', 'Números', 'Direções', 'Ditado', 'IPA', 'Who am I?'])
+    expect(labels('panel', start)).toEqual(['Favoritos', 'Lojinha', 'Caravana', 'Oficina', 'Hotel', 'Revisões', 'Rádio'])
+    expect(blockButtons('panel', start).at(-1)?.status).toBe('locked')
+  })
+
+  it('moves Habilitação to the end of the open ones after the CNH', () => {
+    const licensed = tripState([won('school:cnh')], 'zero')
+    expect(labels('school', licensed)).toEqual(['Gramática', 'Coringas', 'Números', 'Direções', 'Ditado', 'IPA', 'Habilitação', 'Who am I?'])
   })
 
   it('moves a feature up to its place once it opens', () => {
     const manaus = tripState(['school:cnh', 'en:a1:01', 'en:a1:02', 'en:a1:06', 'en:a1:08'].map(won), 'zero')
-    expect(practiceButtons(manaus).slice(0, 4).map((b) => b.label)).toEqual(['Revisões', 'Oficina', 'Gramática', 'Coringas'])
-    expect(practiceButtons(manaus).at(-1)?.label).toBe('Who?') // opens at the Aduana do B1, after Rádio
-  })
-
-  it('leaves out what has not shown up yet', () => {
-    const labels = practiceButtons(tripState([], 'zero')).map((b) => b.label)
-    expect(labels).not.toContain('Hotel')
-    expect(labels.slice(0, 4)).toEqual(['Gramática', 'Coringas', 'Números', 'Direções'])
+    expect(labels('panel', manaus)).toEqual(['Revisões', 'Oficina', 'Favoritos', 'Lojinha', 'Hotel', 'Caravana', 'Rádio'])
+    expect(blockButtons('panel', manaus).at(-1)?.status).toBe('locked') // Rádio opens at Foz
   })
 })

@@ -48,27 +48,31 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 ## Início (`Home`), de cima para baixo
 
-1. Cabeçalho: "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1"), saudação, chips com ⓘ: 🎓 trecho (ou Autoescola), 🛣️ km, ⛽,
-   📈 nível, 🛞 estepes (se houver).
+1. Cabeçalho: "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1"), saudação e os
+   números da viagem em **blocos de mesma largura, sempre numa linha** (ícone, número e unidade
+   empilhados; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com ponto do milhar), ⛽, 📈 nível e
+   🛞 estepes (só se houver).
 2. Duelo esperando (se veio de um link antes do cadastro).
 3. Calendário da sequência (semana; toca para abrir o mês).
 4. Convite do chefão (quando apareceu), com as peças que ele abre; ou "🛂 A Aduana do trecho … abriu!".
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
 6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`, que avisa quando as novas da cidade acabam; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
-7. **🚗 Autoescola**: botão das aulas e da CNH e a **Prática livre** em grade de 2 colunas, com
-   nomes de uma palavra só (todos os botões com a mesma altura). Ordem (`src/game/practice.ts`):
-   os abertos por importância (🔁 Revisões, 🔧 Oficina, 📝 Gramática, 🃏 Coringas, 🔢 Números,
-   🧭 Direções, 🎧 Ditado, 🏕️ IPA, ⭐ Favoritos, 🏪 Lojinha, 🏨 Hotel, 📻 Rádio, 🎛️ Garagem) e os
-   trancados (🔒 + "chefão de …" numa linha) no fim, na ordem em que abrem. Só os 4 primeiros
-   aparecem; "▾ Ver todas (N) · X de 14 peças" mostra o resto, a linha "N de 14 peças instaladas no
-   painel · Próxima: …" e "▴ Mostrar menos". Começa sempre fechada.
+7. **🚗 Autoescola** (as trilhas, com medalhas) e **🎛️ Painel do motorhome** (as ferramentas
+   da viagem): dois cards com botões em grade de 2 colunas, nomes curtos e a mesma altura
+   (`src/game/practice.ts`). Autoescola: 📝 Gramática, 🃏 Coringas, 🔢 Números, 🧭 Direções,
+   🎧 Ditado, 🏕️ IPA, 🕵️ Who am I? e 🪪 Habilitação (aulas e CNH: 1º botão antes da CNH, último
+   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🏨 Hotel,
+   🚐 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
+   "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
+   o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
+   aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
+   O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. Cartão de sincronização (quando o login do Google expirou) e dica de instalar o app.
 10. "Hora de renovar o seguro do motorhome" (backup vencido).
 11. Convite da Oficina e do Zé Ferrugem (quando aplicável).
-12. 🚐 Caravana (a partir da CNH; trancada até abrir).
-13. 🚦 Como ler o semáforo + link para o manual.
+12. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
 
 ## Mapa (`Map`)
 

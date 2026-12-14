@@ -43,7 +43,7 @@ function Trail() {
   const beaten = (id: string) => !!lessons.find((l) => l.id === directionsLessonId(id))?.passedAt
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola · Prática livre</p>
+      <p className="eyebrow">🚗 Autoescola</p>
       <h1>🧭 Direções</h1>
       <MoreText>Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e um mini chefão.</MoreText>
       {CHALLENGES.map((c, i) => {

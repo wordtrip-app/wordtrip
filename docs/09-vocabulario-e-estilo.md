@@ -24,8 +24,9 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Chefão final** | Chefão dos números, Guarda-florestal (IPA) | — |
 | **Prova da CNH** | prova da Autoescola que libera o mapa | — |
 | **Prova de nivelamento** | prova para pular um trecho | — |
-| **Autoescola** | aulas iniciais + CNH + Prática livre | "Academia" |
-| **Prática livre** | menu de trilhas e treinos no Início; cada botão com uma palavra só (Coringas, IPA, Lojinha, Números), o nome completo fica no título da tela | "treinos livres" para o menu; nomes longos no botão |
+| **Autoescola** | bloco das trilhas no Início + 🪪 Habilitação (aulas iniciais e CNH); cada botão com uma palavra só (exceção: Who am I?), o nome completo fica no título da tela | "Academia"; "Prática livre" (nome antigo do menu) |
+| **Painel do motorhome** | bloco das ferramentas da viagem no Início (Revisões, Oficina, Favoritos, Lojinha, Hotel, Caravana, Rádio), com a Garagem no rodapé | "Prática livre" |
+| **Habilitação** | botão das aulas iniciais e da prova da CNH | nome longo no botão |
 | **Treino livre** | rodada avulsa dentro de uma trilha | — |
 | **Parada no posto** / lojinha do posto | a loja | — |
 | **Prateleira** | grupo de pacotes da lojinha | — |
@@ -71,7 +72,7 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
 - ♣️ os cards (grupo do manual e introdução); 🃏 Palavras-coringa (trilha e selo dos cards dela).
 - Cada trilha: 🔢 números, 🧭 direções, 🃏 Palavras-coringa, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
-  ⭐ favoritos, 🎛️ Garagem, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
+  ⭐ favoritos, 🎛️ Garagem e Painel do motorhome (a Garagem é a lista das peças do painel), 🪪 Habilitação, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
 
 ## Tom e escrita
 

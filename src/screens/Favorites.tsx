@@ -21,7 +21,7 @@ import { lightOf } from '../study/scheduler.ts'
 import { distractors } from '../study/session.ts'
 import { canSpeak, speak } from '../study/speech.ts'
 
-// ⭐ Favoritos (Autoescola → Prática livre): the senses the traveler starred on the card or in the
+// ⭐ Favoritos (Painel do motorhome on the home screen): the senses the traveler starred on the card or in the
 // Dictionary. A search over every word already seen, a free training round (it gives the "other"
 // km and keeps the streak, but never changes the review schedule) and the list by theme.
 
@@ -42,7 +42,7 @@ export default function Favorites() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola · Prática livre</p>
+      <p className="eyebrow">🎛️ Painel do motorhome</p>
       <h1>⭐ Favoritos</h1>
       <MoreText>As palavras que você marcou com a ☆ no card (depois de responder) ou no Dicionário. Busque qualquer palavra que você já viu, da viagem ou das trilhas da Autoescola, para marcar ou desmarcar. Toque na palavra para abrir o card dela.</MoreText>
       <Search seen={seen} accent={accent} />

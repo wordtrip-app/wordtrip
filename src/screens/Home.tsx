@@ -6,12 +6,12 @@ import TrafficLight from '../components/TrafficLight.tsx'
 import StreakCalendar from '../components/StreakCalendar.tsx'
 import InstallTip from '../components/InstallTip.tsx'
 import SyncCard from '../components/SyncCard.tsx'
-import FeatureLink from '../components/FeatureLink.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { OneLine } from '../components/OneLine.tsx'
-import { PRACTICE_VISIBLE, practiceButtons } from '../game/practice.ts'
+import { BLOCK_VISIBLE, blockButtons, type BlockId } from '../game/practice.ts'
+import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
-import { FEATURES, featureStatus, featuresOpenedBy, milestoneText, nextFeature, tripState } from '../game/features.ts'
+import { FEATURES, featureStatus, type FeatureId, featuresOpenedBy, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
 import { phases } from '../content/index.ts'
 import { db, getSettings, type BossAttempt, type EnglishLevel } from '../db/db.ts'
@@ -98,22 +98,22 @@ export default function Home() {
         </p>
         {trip && (
           <div className="trip-stats">
-            <Info label={<>🎓 {trip.needsLicense ? 'Autoescola' : trip.current?.city.cefr ?? trip.customs ?? 'B2'}</>}>
+            <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
               <strong>Em que nível você está.</strong> {trip.needsLicense
                 ? 'Você ainda está na Autoescola: passe na prova da CNH para pegar a estrada no trecho A1.'
                 : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (Brasil e América do Sul), B1 é o intermediário e B2 a meta final, já perto de Nova York.`}
             </Info>
-            <Info label={<>🛣️ {trip.km} km</>}>
+            <Info label={<StatTile icon="🛣️" value={fmt(trip.km)} unit="km" />}>
               <strong>Quilômetros rodados.</strong> Cada resposta faz o motorhome andar: revisões, palavras novas e prática valem km fixos, que aumentam a cada trecho. Os km nunca diminuem e definem o seu nível.
             </Info>
-            <Info label={<>⛽ {fmt(trip.fuel)}</>}>
+            <Info label={<StatTile icon="⛽" value={fmt(trip.fuel)} unit="combust." />}>
               <strong>Combustível.</strong> Cada km rodado vira 1 ⛽, que você gasta na <Link to="/loja">lojinha do posto</Link>: pacotes de palavras de outros temas e estepes que protegem a sequência de dias. Dicas e tradução nunca custam combustível.
             </Info>
-            <Info label={<>📈 Nível {trip.level}</>}>
+            <Info label={<StatTile icon="📈" value={String(trip.level)} unit="nível" />}>
               <strong>Nível do viajante.</strong> Sobe com os km rodados: o nível 2 pede 100 km, o 3 mais 200, o 4 mais 300, e assim por diante.
             </Info>
             {trip.spares > 0 && (
-              <Info label={<>🛞 {trip.spares}</>}>
+              <Info label={<StatTile icon="🛞" value={String(trip.spares)} unit={trip.spares === 1 ? 'estepe' : 'estepes'} />}>
                 <strong>Estepes.</strong> Você tem {trip.spares} de {SPARE_TIRE.max}. Se ficar um dia sem estudar, no dia seguinte o app troca o pneu sozinho e a sua sequência continua. Compre mais na <Link to="/loja">lojinha do posto</Link>.
               </Info>
             )}
@@ -197,13 +197,22 @@ export default function Home() {
         )}
       </div>}
 
-      <div className="card">
-        <h2>🚗 Autoescola <InfoIcon>As aulas iniciais ensinam o básico (alfabeto, cumprimentos, números…) e terminam na prova da CNH. A prática livre não mexe no calendário de revisões. As trilhas (números, direções, gramática, IPA, ditado), os ⭐ Favoritos e a lojinha ficam abertos desde o começo; dentro de cada trilha, um desafio abre o seguinte, e o que estiver adiante da viagem mostra um 💡 Recomendado. Hotel, Rádio, Oficina e 🔁 Revisões abrem com os chefões (os botões com 🔒 mostram quando).</InfoIcon></h2>
-        <MoreText>Onde o viajante tira a carteira e volta para a reciclagem. Sem limite diário: treine o que quiser, quando quiser.</MoreText>
-        <Link className="button" to="/autoescola">🪪 Aulas iniciais e prova da CNH</Link>
-        <h3>Prática livre</h3>
-        {trip && <FreePractice panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />}
-      </div>
+      {trip && (
+        <div className="card">
+          <h2>🚗 Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e Who am I?, cada uma com desafios, mini chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem.</InfoIcon></h2>
+          <MoreText>Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser.</MoreText>
+          <ButtonBlock block="school" panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />
+        </div>
+      )}
+
+      {trip && (
+        <div className="card">
+          <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, a lojinha, 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças.</InfoIcon></h2>
+          <MoreText>As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões.</MoreText>
+          <ButtonBlock block="panel" panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />
+          <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />
+        </div>
+      )}
 
 
       {trip?.offerPlacement && (
@@ -230,19 +239,10 @@ export default function Home() {
       {workshop && trip && featureStatus('workshop', trip.panel, dev) === 'open' && <WorkshopInvite reason={workshop} />}
       {trip && featureStatus('workshop', trip.panel, dev) === 'open' && <RivalBanner />}
 
-      {trip && featureStatus('caravan', trip.panel, dev) !== 'hidden' && (
-        <div className={`card ${featureStatus('caravan', trip.panel, dev) === 'locked' ? 'card-locked' : ''}`}>
-          <h2>🚐 Caravana <InfoIcon>A parte social: desafio da semana, duelo por link e convite para os amigos. Nada sai do seu celular sem você tocar em compartilhar.</InfoIcon></h2>
-          <MoreText>Estude com os amigos: desafio da semana, duelo por link e um convite pronto para o grupo do WhatsApp.</MoreText>
-          <FeatureLink id="caravan" label="🚐 Ir para a caravana" />
-        </div>
-      )}
-
-      <div className="card">
-        <h2>🚦 Como ler o semáforo <InfoIcon>Cada palavra tem uma cor: vermelho é descobrindo (errou ou esqueceu), amarelo é aprendendo (acertou, revisões de até 20 dias) e verde é aprendida (21 dias ou mais). Palavra que você ainda não viu fica sem cor.</InfoIcon></h2>
+      <Fold title="🚦 Como ler o semáforo" info="Cada palavra tem uma cor: vermelho é descobrindo (errou ou esqueceu), amarelo é aprendendo (acertou, revisões de até 20 dias) e verde é aprendida (21 dias ou mais). Palavra que você ainda não viu fica sem cor.">
         <TrafficLight />
         <p><Link to="/manual">📘 Como funciona o WordTrip</Link></p>
-      </div>
+      </Fold>
     </section>
   )
 }
@@ -263,32 +263,47 @@ function WorkshopInvite({ reason }: { reason: WorkshopReason }) {
   )
 }
 
-/** Prática livre: the first buttons, and the rest (with the panel line) behind "Ver todas". */
-function FreePractice({ panel, homeCity, dev }: { panel: ReturnType<typeof tripState>; homeCity?: string; dev: boolean }) {
+/** The figures at the top: icon, number and unit stacked, so all of them fit side by side on a phone. */
+function StatTile({ icon, value, unit }: { icon: string; value: string; unit: string }) {
+  return (
+    <span className="stat-tile">
+      <span aria-hidden="true">{icon}</span>
+      <strong>{value}</strong>
+      <small>{unit}</small>
+    </span>
+  )
+}
+
+/** A block of buttons (Autoescola or Painel): the first ones, and the rest behind "Ver todas". */
+function ButtonBlock({ block, panel, homeCity, dev }: { block: BlockId; panel: ReturnType<typeof tripState>; homeCity?: string; dev: boolean }) {
   const [all, setAll] = useState(false)
-  const buttons = practiceButtons(panel, dev)
-  const shown = all ? buttons : buttons.slice(0, PRACTICE_VISIBLE)
-  const installed = FEATURES.filter((f) => featureStatus(f, panel) === 'open').length
+  const buttons = blockButtons(block, panel, dev)
+  const shown = all ? buttons : buttons.slice(0, BLOCK_VISIBLE)
   return (
     <>
       <div className="gym-grid">
         {shown.map((b) => b.status === 'open'
           ? <Link key={b.id} className="button" to={b.to}>{b.icon} {b.label}</Link>
           : (
-            <div key={b.id} className="button disabled feature-locked" aria-disabled="true">
-              🔒 {b.label}
-              <OneLine className="lock-when">{milestoneText(FEATURES.find((f) => f.id === b.id)!.opens, homeCity).replace(/^vencer o /, '')}</OneLine>
-            </div>
+            // Locked, but it still opens: the page shows a peek of what is coming.
+            <Link key={b.id} className="button feature-locked" to={b.to}>
+              <span>🔒 {b.icon} {b.label}</span>
+              <OneLine className="lock-when">{lockWhen(b.id as FeatureId, homeCity)}</OneLine>
+            </Link>
           ))}
       </div>
-      {all && <GarageLine panel={panel} homeCity={homeCity} />}
-      {buttons.length > PRACTICE_VISIBLE && (
+      {buttons.length > BLOCK_VISIBLE && (
         <button type="button" className="practice-toggle" onClick={() => setAll(!all)} aria-expanded={all}>
-          {all ? '▴ Mostrar menos' : `▾ Ver todas (${buttons.length}) · ${installed} de ${FEATURES.length} peças`}
+          {all ? '▴ Mostrar menos' : `▾ Ver todas (${buttons.length})`}
         </button>
       )}
     </>
   )
+}
+
+/** "chefão de Foz do Iguaçu" or "Aduana do B1", under a 🔒 button. */
+function lockWhen(id: FeatureId, homeCity?: string): string {
+  return milestoneText(FEATURES.find((f) => f.id === id)!.opens, homeCity).replace(/^(vencer|passar na) (o |a )?/, '')
 }
 
 /** "4 de 11 peças · Próxima: Oficina, ao vencer o chefão de São Paulo". */
@@ -297,8 +312,9 @@ function GarageLine({ panel, homeCity }: { panel: ReturnType<typeof tripState>; 
   const next = nextFeature(panel)
   return (
     <p className="muted garage-line">
-      {open} de {FEATURES.length} peças instaladas no painel
+      {open} de {FEATURES.length} peças instaladas
       {next && <> · Próxima: {next.icon} {next.name}, ao {milestoneText(next.opens, homeCity)}</>}
+      {' · '}<Link to="/garagem">Ver a 🎛️ Garagem ›</Link>
     </p>
   )
 }
