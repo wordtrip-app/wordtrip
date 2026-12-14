@@ -1,14 +1,13 @@
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
-import { resetOldNumbersTrail } from '../numbers/store.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { migrateKm } from '../game/kmMigration.ts'
 import { useEffect, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../version.ts'
 import { Link } from 'react-router-dom'
 import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS } from '../game/traveler.ts'
-import { backedUpTables, backupFileName, createBackup, decodeBackup, encodeBackup, restoreBackup } from '../db/backup.ts'
+import { backedUpTables, backupFileName, createBackup, encodeBackup } from '../db/backup.ts'
+import { loadBackupText } from '../db/loadBackup.ts'
 import { buildSqlExport, csvFileName, sqlFileName, toCsv, wordRows } from '../db/dataExport.ts'
 import { getSense } from '../content/index.ts'
 import SyncCard from '../components/SyncCard.tsx'
@@ -485,9 +484,7 @@ function InsuranceCard() {
   const restore = async () => {
     if (!pending) return
     try {
-      await restoreBackup(db, decodeBackup(await pending.text()))
-      await migrateKm()
-      await resetOldNumbersTrail()
+      await loadBackupText(await pending.text())
       setPending(null)
       setMessage('Seguro carregado! Sua viagem voltou ao ponto em que o arquivo foi salvo.')
     } catch (e) {
