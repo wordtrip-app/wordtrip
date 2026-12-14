@@ -86,6 +86,9 @@ describe('pack progress', () => {
     const p = packProgress(pack, cards)
     expect(p.seen).toBe(pack.senses.length)
     expect(p.bossReady).toBe(true)
+    // The bar's tones: greens at 30 days are fragile, yellows at 5 days are fragile.
+    expect(p.firm).toEqual({ learning: 0, learned: 0 })
+    expect(packProgress(pack, pack.senses.map((s) => at(s.id, 70))).firm.learned).toBe(pack.senses.length)
     // All yellow, no green: closed (the case that opened too early before).
     expect(packProgress(pack, pack.senses.map((s) => at(s.id, 5))).bossReady).toBe(false)
     // One word never seen: closed.

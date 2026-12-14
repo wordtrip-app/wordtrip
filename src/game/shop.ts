@@ -3,7 +3,8 @@ import { cities, packs } from '../content/index.ts'
 import { legStartKm } from './km.ts'
 import { type Purchase, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { addLight, countsForBoss } from '../study/scheduler.ts'
+import { addLight, countsForBoss, lightOf } from '../study/scheduler.ts'
+import { toneOf, type FirmCounts } from '../study/lights.ts'
 import { bossGoals, fuel, meetsBossGoals, totalKm, type BossGoalCounts } from './progress.ts'
 import { HOTEL, hotelFuel, hotelLedger } from './vacation.ts'
 import { bonusKm, testFuel } from './bossBonus.ts'
@@ -118,6 +119,8 @@ export interface PackProgress {
   total: number
   studied: number
   counts: { discovering: number; learning: number; learned: number }
+  /** Firm yellow and green words (the fragile/firm tones of the bar when it is tapped). */
+  firm: FirmCounts
   /** Words answered at least once. */
   seen: number
   /** Words at least yellow, from 0 to 1. */
@@ -133,6 +136,7 @@ export interface PackProgress {
 export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttempt[] = []): PackProgress {
   const bySense = new Map(cards.map((c) => [c.senseId, c]))
   const counts = { discovering: 0, learning: 0, learned: 0 }
+  const firm = { learning: 0, learned: 0 }
   let studied = 0
   let ready = 0
   for (const s of pack.senses) {
@@ -140,6 +144,8 @@ export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttem
     if (!card) continue
     studied++
     addLight(counts, card.fsrs)
+    const light = lightOf(card.fsrs)
+    if ((light === 'learning' || light === 'learned') && toneOf(light, card.fsrs.scheduled_days) === 'firm') firm[light]++
     if (countsForBoss(card.fsrs)) ready++
   }
   const total = pack.senses.length
@@ -147,7 +153,7 @@ export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttem
   const seen = counts.discovering + counts.learning + counts.learned
   const goalsMet = meetsBossGoals(total, { seen, ready, green: counts.learned })
   const faced = attempts.some((a) => a.phaseId === packBossId(pack.id))
-  return { total, studied, counts, seen, share, goals: bossGoals(total), goalsMet, bossReady: goalsMet || faced }
+  return { total, studied, counts, firm, seen, share, goals: bossGoals(total), goalsMet, bossReady: goalsMet || faced }
 }
 
 /** The boss attempt id of a pack's mini-boss, kept with the city bosses. */
