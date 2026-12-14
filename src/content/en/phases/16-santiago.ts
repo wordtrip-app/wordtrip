@@ -234,7 +234,7 @@ export const phase16: Phase = {
       topics: ['transport'],
     }),
     sense('direction', 'noun', 'dəˈrekʃən', 'daɪˈrekʃən', {
-      definition: 'the way you go or face, like north or left; directions tell you how to get somewhere',
+      definition: 'the way you go or face, like north or left; in the plural, the instructions for how to get somewhere',
       definitionPt: 'o sentido para onde você vai ou olha, como norte ou esquerda; no plural, as instruções de como chegar',
       translationPt: 'direção, sentido; instruções de caminho',
       examples: [{ tense: 'modal verb', text: 'Could you give me ____ to the Plaza de Armas?', answer: 'directions', pt: 'Você poderia me explicar como chegar à Plaza de Armas?' }],

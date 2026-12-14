@@ -216,8 +216,9 @@ export const phase12: Phase = {
       topics: ["work"],
     }),
     sense("line", 'noun', "laɪn", "laɪn", {
-      definition: "people waiting one behind the other (UK: queue)",
-      definitionPt: "pessoas esperando uma atrás da outra (no Reino Unido: queue)",
+      definition: "people waiting one behind the other",
+      definitionPt: "pessoas esperando uma atrás da outra",
+      note: "No Reino Unido a fila se chama queue.",
       translationPt: "fila",
       examples: [{ tense: 'imperative', text: "Please wait in ____.", answer: "line", pt: "Por favor, aguarde na fila." }],
       synonyms: ["queue"],

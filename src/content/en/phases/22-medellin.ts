@@ -174,8 +174,8 @@ export const phase22: Phase = {
       topics: ['places'],
     }),
     sense('bean', 'noun', 'biːn', 'biːn', {
-      definition: 'a seed that people cook and eat; coffee beans are used to make coffee',
-      definitionPt: 'uma semente que se cozinha e come; os grãos de café são usados para fazer café',
+      definition: 'a seed that people cook and eat; coffee is made from one kind of it',
+      definitionPt: 'uma semente que se cozinha e come; o café é feito de um tipo dela',
       translationPt: 'feijão; grão (de café)',
       examples: [{ tense: 'present simple', text: 'Colombian coffee ____ are famous all over the world.', answer: 'beans', pt: 'Os grãos de café colombianos são famosos no mundo todo.' }],
       synonyms: [],

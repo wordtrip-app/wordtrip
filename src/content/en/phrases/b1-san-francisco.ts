@@ -168,7 +168,7 @@ const boss1: Dialogue = {
     { speaker: 'them', text: "Hold on! This is the steepest hill in town.", pt: "Segurem firme! Esta é a ladeira mais íngreme da cidade." },
     { speaker: 'you', text: "Wow! The street goes up so ____ that it has steps on the sidewalk.", answer: "steeply", wrong: ["steep", "sleepily", "deeply"], pt: "Uau! A rua sobe de forma tão íngreme que tem degraus na calçada." },
     { speaker: 'them', text: "Don’t worry. Something under the street pulls us up.", pt: "Não se preocupem. Uma coisa debaixo da rua puxa a gente para cima." },
-    { speaker: 'you', text: "I read about it. A ____ under the street pulls the cable cars up the hill.", answer: "cable", wrong: ["table", "cables", "candle"], pt: "Eu li sobre isso. Um cabo debaixo da rua puxa os bondinhos morro acima." },
+    { speaker: 'you', text: "I read about it. A ____ under the street pulls the old trams up the hill.", answer: "cable", wrong: ["table", "cables", "candle"], pt: "Eu li sobre isso. Um cabo debaixo da rua puxa os bondinhos morro acima." },
     { speaker: 'them', text: "Right! And now we go down. Hold on tight!", pt: "Isso! E agora a gente desce. Segurem firme!" },
     { speaker: 'you', text: "Ha! Look! Tourists ____ to the pole on the cable car going downhill!", answer: "cling", accepted: ["hold"], wrong: ["clung", "clink", "climb"], pt: "Ha! Olha! Os turistas se agarram ao poste no bondinho na descida!" },
     { speaker: 'them', text: "Ha! And your son? Is he OK?", pt: "Ha! E o seu filho? Está bem?" },

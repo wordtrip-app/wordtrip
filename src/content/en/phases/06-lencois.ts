@@ -191,8 +191,9 @@ export const phase06: Phase = {
       topics: ["nature"],
     }),
     sense("tire", 'noun', "ˈtaɪɚ", "ˈtaɪə", {
-      definition: "the round rubber part around a wheel (UK: tyre)",
-      definitionPt: "a parte redonda de borracha em volta da roda (no Reino Unido: tyre)",
+      definition: "the round rubber part around a wheel",
+      definitionPt: "a parte redonda de borracha em volta da roda",
+      note: "No Reino Unido se escreve tyre.",
       translationPt: "pneu",
       examples: [{ tense: 'present simple', text: "The front ____ is flat. We need a new one.", answer: "tire", pt: "O pneu da frente está furado. Precisamos de um novo." }],
       synonyms: ["tyre"],

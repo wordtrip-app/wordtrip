@@ -206,7 +206,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "Now look down. Everything is so green.", pt: "Agora olhe para baixo. Tudo é tão verde." },
     { speaker: 'you', text: "Yes! Big ____ grow under the redwoods.", answer: "ferns", wrong: ["fern", "farms", "firms"], pt: "Sim! Samambaias grandes crescem debaixo das sequoias." },
     { speaker: 'them', text: "And what is that soft green carpet on the stones?", pt: "E o que é aquele tapete verde e macio nas pedras?" },
-    { speaker: 'you', text: "It’s moss! Soft green ____ covers the rocks near the creek.", answer: "moss", wrong: ["mass", "mossy", "moose"], pt: "É musgo! Um musgo verde e macio cobre as pedras perto do riacho." },
+    { speaker: 'you', text: "It’s a little plant! Soft green ____ covers the rocks near the creek.", answer: "moss", wrong: ["mass", "mossy", "moose"], pt: "É uma plantinha! Um musgo verde e macio cobre as pedras perto do riacho." },
     { speaker: 'them', text: "Yes. The sun almost never gets in here.", pt: "Isso. O sol quase nunca entra aqui." },
     { speaker: 'you', text: "That’s why the forest is cool and ____ even in summer.", answer: "damp", accepted: ["wet"], wrong: ["dump", "dam", "dampen"], pt: "Por isso a floresta é fresca e úmida mesmo no verão." },
     { speaker: 'them', text: "Shh! Look up again. What’s that big bird?", pt: "Psiu! Olhe para cima de novo. Que pássaro grande é aquele?" },

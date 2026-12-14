@@ -307,7 +307,7 @@ export const phase48: Phase = {
       topics: ['home', 'food'],
     }),
     sense("rainfall", 'noun', "ˈreɪnfɔːl", "ˈreɪnfɔːl", {
-      definition: "the amount of rain that falls in a place",
+      definition: "the amount of water that comes down from the clouds in a place",
       definitionPt: "a quantidade de chuva que cai num lugar",
       translationPt: "chuva (quantidade), precipitação",
       examples: [{ tense: 'present simple', text: "The city gets a lot of ____, but not heavy storms.", answer: "rainfall", accepted: ["rain"], pt: "A cidade recebe muita chuva, mas não tempestades fortes." }, { tense: 'past simple', text: "The ____ last month was the highest in ten years.", answer: "rainfall", pt: "A chuva do mês passado foi a maior em dez anos." }, { tense: 'present simple', text: "Plants here are green because of the constant ____.", answer: "rainfall", accepted: ["rain"], pt: "As plantas aqui são verdes por causa da chuva constante." }],

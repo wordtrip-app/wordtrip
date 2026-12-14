@@ -48,7 +48,7 @@ export const haveChallenge: WildcardChallenge = {
       ['You don’t ____ pay. It’s free!', 'have to', 'Você não precisa pagar. É de graça!', 'present simple', ['need to']],
       ['We ____ wait two hours at the airport.', 'had to', 'Tivemos que esperar duas horas no aeroporto.', 'past simple'],
     ]),
-    wild('have got', 1, 'A2', 'hæv ˈɡɑːt', 'hæv ˈɡɒt', 'ter (mais comum no Reino Unido)', 'to have or own something; used a lot in British English', 'ter ou possuir algo; muito usado no inglês britânico', [
+    wild('have got', 1, 'A2', 'hæv ˈɡɑːt', 'hæv ˈɡɒt', 'ter (mais comum no Reino Unido)', 'to own or possess something; used a lot in British English', 'ter ou possuir algo; muito usado no inglês britânico', [
       ['I ____ two brothers and a sister.', 'have got', 'Tenho dois irmãos e uma irmã.', 'present simple', ['have']],
       ['We ____ a new car. Do you want to see it?', 'have got', 'Temos um carro novo. Quer ver?', 'present simple', ['have']],
       ['She ____ beautiful green eyes.', 'has got', 'Ela tem lindos olhos verdes.', 'present simple', ['has']],

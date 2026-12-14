@@ -186,8 +186,9 @@ export const phase08: Phase = {
       topics: ["nature"],
     }),
     sense("theater", 'noun', "ˈθiːətɚ", "ˈθɪətə", {
-      definition: "a building where people go to see plays, operas or shows (UK: theatre)",
-      definitionPt: "prédio onde se assistem peças, óperas ou espetáculos (no Reino Unido: theatre)",
+      definition: "a building where people go to see plays, operas or shows",
+      definitionPt: "prédio onde se assistem peças, óperas ou espetáculos",
+      note: "No Reino Unido se escreve theatre.",
       translationPt: "teatro",
       examples: [{ tense: 'present simple', text: "The Amazon ____ is pink and has a golden dome.", answer: "theater", pt: "O Teatro Amazonas é rosa e tem uma cúpula dourada." }],
       synonyms: ["theatre"],

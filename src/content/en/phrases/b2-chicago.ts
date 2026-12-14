@@ -213,7 +213,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "Money is limited, you know.", pt: "O dinheiro é limitado, sabe." },
     { speaker: 'you', text: "I know. The city ____ the trains for years.", answer: "underfunded", wrong: ["underfund", "unfounded", "refunded"], pt: "Eu sei. A cidade deu verba insuficiente aos trens durante anos." },
     { speaker: 'them', text: "And in winter, people need snowplows, not trains!", pt: "E no inverno o povo precisa de limpa-neve, não de trem!" },
-    { speaker: 'you', text: "Snowplows? Last winter, the ____ didn’t come to our street for two days.", answer: "snowplow", wrong: ["snowfall", "snowplows", "snowball"], pt: "Limpa-neve? No inverno passado, o limpa-neve não passou na nossa rua por dois dias." },
+    { speaker: 'you', text: "Yes, the big trucks! Last winter, the ____ didn’t come to our street for two days.", answer: "snowplow", wrong: ["snowfall", "snowplows", "snowball"], pt: "Sim, os caminhões! No inverno passado, o limpa-neve não passou na nossa rua por dois dias." },
     { speaker: 'them', text: "So you want me to forget the potholes?", pt: "Então você quer que eu esqueça os buracos?" },
     { speaker: 'you', text: "No. Fix the roads, but we should ____ more money to public transit too.", answer: "allocate", wrong: ["allocated", "locate", "advocate"], pt: "Não. Conserte as ruas, mas deveríamos destinar mais dinheiro ao transporte público também." },
     { speaker: 'them', text: "The incumbent never did that.", pt: "O atual vereador nunca fez isso." },

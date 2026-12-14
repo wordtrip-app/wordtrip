@@ -40,7 +40,7 @@ export const sanAntonioPhrases: Sense[] = [
   }),
   p('Could we get a table by the river?', 'kʊd wi ɡet ə ˈteɪbəl baɪ ðə ˈrɪvɚ', 'kʊd wi ɡet ə ˈteɪbl baɪ ðə ˈrɪvə', {
     definition: 'a polite question in a restaurant to sit next to the water',
-    definitionPt: 'No River Walk, você quer uma mesa na beira do rio.',
+    definitionPt: 'No passeio à beira-rio de San Antonio, você quer uma mesa na beira do rio.',
     translationPt: 'Podemos ficar numa mesa na beira do rio?',
     example: { text: 'It’s a beautiful night. Could we get a table by the ____?', answer: 'river', wrong: ['rive', 'riverside of', 'rivers'], pt: 'A noite está linda. Podemos ficar numa mesa na beira do rio?' },
     note: 'by = ao lado de: a table by the window (perto da janela).',

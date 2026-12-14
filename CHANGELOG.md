@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.113 | 14/12 | #197 | Correção | Significados, traduções e frases não entregam mais a resposta: grafia britânica (theatre, tyre), abreviações (dormitory) e outras formas da palavra saíram do que aparece antes de responder e foram para a dica 💬 ou os sinônimos; teste novo barra a volta do problema |
 | 1.112 | 14/12 | #196 | Melhoria | 🧪 Avaliação automática: abrir as alternativas na revisão de uma palavra já aprendida (🟡 ou 🟢) vale no máximo Difícil, para ela voltar mais cedo; card novo e passos de aprendizado seguem até Bom |
 | 1.111 | 14/12 | #195 | Melhoria | Início dividido em 🚗 Autoescola (trilhas + 🪪 Habilitação) e 🎛️ Painel do motorhome (ferramentas, Caravana e Garagem no rodapé); botões 🔒 aparecem desde o começo e abrem uma espiada; números do topo em blocos numa linha; semáforo fechado |
 | 1.110 | 14/12 | #191 | Melhoria | Barras dos pacotes, Bagageiro, Coringas e Rádio também ampliam os tons frágil/firme com a legenda ao tocar |

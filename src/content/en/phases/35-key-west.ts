@@ -265,7 +265,7 @@ export const phase35: Phase = {
       definition: 'a big, fast road between cities',
       definitionPt: 'estrada grande e rápida entre cidades',
       translationPt: 'rodovia, estrada',
-      examples: [{ tense: 'present simple', text: 'The Overseas Highway is a ____ that connects the islands with forty-two bridges.', answer: 'highway', pt: 'A Overseas Highway é uma rodovia que liga as ilhas com quarenta e duas pontes.' }],
+      examples: [{ tense: 'present simple', text: 'The Overseas route is a ____ that connects the islands with forty-two bridges.', answer: 'highway', pt: 'A rota Overseas é uma rodovia que liga as ilhas com quarenta e duas pontes.' }],
       synonyms: ['road', 'freeway'],
       topics: ['transport'],
     }),

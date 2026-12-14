@@ -149,8 +149,9 @@ export const phase68: Phase = {
       topics: ['places'],
     }),
     sense("dorm", 'noun', "dɔːrm", "dɔːm", {
-      definition: "a building where university students live (short for \"dormitory\")",
-      definitionPt: "prédio onde moram os estudantes da universidade (abreviação de \"dormitory\")",
+      definition: "a building where university students live",
+      definitionPt: "prédio onde moram os estudantes da universidade",
+      note: "É a forma curta de dormitory.",
       translationPt: "alojamento, república estudantil",
       examples: [{ tense: 'past simple', text: "I shared a tiny ____ room with two students.", answer: "dorm", pt: "Dividi um quartinho do alojamento com dois estudantes." }, { tense: 'present simple', text: "The ____ are noisy on Friday nights.", answer: "dorms", pt: "Os alojamentos são barulhentos nas sextas à noite." }, { tense: 'future (will)', text: "You’ll live in a ____ in your first year.", answer: "dorm", pt: "Você vai morar num alojamento no primeiro ano." }],
       synonyms: [],

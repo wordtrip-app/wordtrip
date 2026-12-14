@@ -415,7 +415,7 @@ export const phase45: Phase = {
       topics: ['places'],
     }),
     sense("northward", 'adverb', "ˈnɔːrθwɚd", "ˈnɔːθwəd", {
-      definition: "toward the north",
+      definition: "in the direction that a compass needle points",
       definitionPt: "em direção ao norte",
       translationPt: "rumo ao norte",
       examples: [{ tense: 'present continuous', text: "We are driving ____ along the coast to San Francisco.", answer: "northward", accepted: ["north"], pt: "Estamos dirigindo rumo ao norte pela costa até San Francisco." }, { tense: 'present simple', text: "In spring, the whales swim ____ to Alaska.", answer: "northward", accepted: ["north"], pt: "Na primavera, as baleias nadam rumo ao norte até o Alasca." }, { tense: 'past simple', text: "The storm moved ____ during the night.", answer: "northward", accepted: ["north"], pt: "A tempestade foi para o norte durante a noite." }],

@@ -189,7 +189,7 @@ export const phase51: Phase = {
     }),
     sense("tremor", 'noun', "ˈtremɚ", "ˈtremə", {
       definition: "a small shaking of the ground",
-      definitionPt: "pequeno tremor do chão",
+      definitionPt: "pequeno abalo do chão",
       translationPt: "tremor (de terra)",
       examples: [{ tense: 'past simple', text: "We felt a small ____ during breakfast, and the cups moved.", answer: "tremor", pt: "Sentimos um pequeno tremor durante o café da manhã, e as xícaras se mexeram." }, { tense: 'present simple', text: "Alaska has thousands of tiny ____ every year.", answer: "tremors", pt: "O Alasca tem milhares de tremores minúsculos todo ano." }, { tense: 'present simple', text: "Locals don’t even notice a light ____ anymore.", answer: "tremor", pt: "Os moradores nem percebem mais um tremor leve." }],
       synonyms: [],
@@ -285,7 +285,7 @@ export const phase51: Phase = {
     }),
     sense("aftershock", 'noun', "ˈæftɚʃɑːk", "ˈɑːftəʃɒk", {
       definition: "a smaller shaking of the ground that comes after a big earthquake",
-      definitionPt: "tremor menor que vem depois de um grande terremoto",
+      definitionPt: "abalo menor que vem depois de um grande terremoto",
       translationPt: "réplica (de terremoto)",
       examples: [{ tense: 'past simple', text: "There were dozens of ____ after the big earthquake.", answer: "aftershocks", pt: "Houve dezenas de réplicas depois do grande terremoto." }, { tense: 'present simple', text: "An ____ can be as dangerous as the first earthquake.", answer: "aftershock", pt: "Uma réplica pode ser tão perigosa quanto o primeiro terremoto." }, { tense: 'past continuous', text: "We were sleeping when a strong ____ shook the hotel.", answer: "aftershock", accepted: ["tremor"], pt: "Estávamos dormindo quando uma réplica forte sacudiu o hotel." }],
       synonyms: [],

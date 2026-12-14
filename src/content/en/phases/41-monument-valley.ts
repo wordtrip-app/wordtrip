@@ -423,7 +423,7 @@ export const phase41: Phase = {
       topics: ['places'],
     }),
     sense("westward", 'adverb', "ˈwestwɚd", "ˈwestwəd", {
-      definition: "toward the west",
+      definition: "toward the side where the sun goes down",
       definitionPt: "em direção ao oeste",
       translationPt: "rumo ao oeste",
       examples: [{ tense: 'past simple', text: "The pioneers traveled ____ in wagons.", answer: "westward", accepted: ["west"], pt: "Os pioneiros viajaram rumo ao oeste em carroças." }, { tense: 'future (will)', text: "Tomorrow we will drive ____ for eight hours.", answer: "westward", accepted: ["west"], pt: "Amanhã vamos dirigir rumo ao oeste por oito horas." }, { tense: 'present continuous', text: "The storm is moving ____.", answer: "westward", accepted: ["west"], pt: "A tempestade está se movendo para o oeste." }],

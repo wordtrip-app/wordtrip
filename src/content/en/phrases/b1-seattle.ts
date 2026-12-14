@@ -170,7 +170,7 @@ const boss1: Dialogue = {
     { speaker: 'them', text: "Careful! Here comes another one!", pt: "Cuidado! Lá vem outro!" },
     { speaker: 'you', text: "____ up! A fish is flying your way!", answer: "Heads", accepted: ["heads"], wrong: ["Head", "Hands", "Hats"], pt: "Olha aí! Tem um peixe voando na sua direção!" },
     { speaker: 'them', text: "Nice catch! Now, what do you want to buy?", pt: "Boa pegada! Agora, o que você quer comprar?" },
-    { speaker: 'you', text: "Salmon, please. Wild ____ from Alaska is very popular here.", answer: "salmon", wrong: ["salmons", "lemon", "sermon"], pt: "Salmão, por favor. O salmão selvagem do Alasca é muito popular aqui." },
+    { speaker: 'you', text: "The pink fish, please. Wild ____ from Alaska is very popular here.", answer: "salmon", wrong: ["salmons", "lemon", "sermon"], pt: "O peixe rosado, por favor. O salmão selvagem do Alasca é muito popular aqui." },
     { speaker: 'them', text: "Good choice. Do you want the whole fish?", pt: "Boa escolha. Quer o peixe inteiro?" },
     { speaker: 'you', text: "No bones, please. Could you ____ it for me, please?", answer: "fillet", wrong: ["fill", "filled", "follow"], pt: "Sem espinha, por favor. Você poderia filetar para mim, por favor?" },
     { speaker: 'them', text: "Of course. Here, touch this one. How does it feel?", pt: "Claro. Aqui, toque neste. Como é?" },

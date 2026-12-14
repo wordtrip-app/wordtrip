@@ -20,7 +20,7 @@ export const phase34: Phase = {
     // Verbs
     sense('skate', 'verb', 'skeɪt', 'skeɪt', {
       definition: 'to move on special shoes with wheels or blades',
-      definitionPt: 'deslizar com patins ou com um skate',
+      definitionPt: 'deslizar com patins ou com uma prancha de rodinhas',
       translationPt: 'patinar, andar de skate',
       examples: [{ tense: 'past simple', text: 'Yesterday we ____ along the beach path at sunset.', answer: 'skated', pt: 'Ontem a gente patinou pela ciclovia da praia no pôr do sol.' }],
       synonyms: ['roll'],
@@ -415,7 +415,7 @@ export const phase34: Phase = {
     }),
     sense('fashionably', 'adverb', 'ˈfæʃənəbli', 'ˈfæʃənəbli', {
       definition: 'in a modern and stylish way; arriving this way “late” means a little late on purpose',
-      definitionPt: 'de um jeito moderno e estiloso; “fashionably late” é chegar um pouco atrasado de propósito',
+      definitionPt: 'de um jeito moderno e estiloso; chegar assim “atrasado” é chegar um pouco atrasado de propósito',
       translationPt: 'na moda, com estilo',
       examples: [{ tense: 'present simple', text: 'In Miami, people arrive at parties ____ late.', answer: 'fashionably', pt: 'Em Miami, as pessoas chegam às festas com um atraso charmoso.' }],
       synonyms: [],

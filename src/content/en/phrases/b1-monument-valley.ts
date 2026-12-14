@@ -209,7 +209,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "In our stories, Coyote is a trickster. He always makes trouble. Ha!", pt: "Nas nossas histórias, o Coiote é trapaceiro. Ele sempre arruma confusão. Ha!" },
     { speaker: 'you', text: "Ha! And now everything is quiet again. I love the ____ of the desert at night.", answer: "stillness", accepted: ["silence", "calm"], wrong: ["stiffness", "illness", "stillest"], pt: "Ha! E agora está tudo quieto de novo. Eu amo a quietude do deserto à noite." },
     { speaker: 'them', text: "Me too. And look up. No city lights here.", pt: "Eu também. E olhe para cima. Sem luzes de cidade aqui." },
-    { speaker: 'you', text: "So many stars! Can we sleep under the ____ tonight?", answer: "stars", wrong: ["start", "stairs", "star"], pt: "Quantas estrelas! A gente pode dormir sob as estrelas hoje?" },
+    { speaker: 'you', text: "So many lights in the sky! Can we sleep under the ____ tonight?", answer: "stars", wrong: ["start", "stairs", "star"], pt: "Quantas luzes no céu! A gente pode dormir sob as estrelas hoje?" },
     { speaker: 'them', text: "Ha! It’s cold, but OK. I will bring blankets. And tomorrow my grandmother will bless you before your trip.", pt: "Ha! Está frio, mas tudo bem. Vou trazer cobertores. E amanhã a minha avó vai abençoar você antes da viagem." },
     { speaker: 'you', text: "Thank you. In my family, my grandmother ____ us before every trip, too.", answer: "blesses", wrong: ["bless", "blesser", "blouses"], pt: "Obrigado. Na minha família, a minha avó também nos abençoa antes de toda viagem." },
     { speaker: 'them', text: "Then you are part of our family now. Good night.", pt: "Então agora você faz parte da nossa família. Boa noite." },

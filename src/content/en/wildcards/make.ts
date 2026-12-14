@@ -38,7 +38,7 @@ export const makeChallenge: WildcardChallenge = {
       ['Your message ____ my day!', 'made', 'Sua mensagem ganhou o meu dia!', 'past simple'],
       ['Too much coffee ____ me nervous.', 'makes', 'Café demais me deixa nervoso.', 'present simple'],
     ], ['feelings']),
-    wild('make', 6, 'A2', ...M, 'conseguir chegar, dar tempo', 'to arrive somewhere in time, or to be able to come to an event', 'conseguir chegar a tempo, muitas vezes em “make it”', [
+    wild('make', 6, 'A2', ...M, 'conseguir chegar, dar tempo', 'to arrive somewhere in time, or to be able to come to an event', 'conseguir chegar a tempo ou conseguir ir a um evento', [
       ['We ____ it to the airport just in time.', 'made', 'Conseguimos chegar ao aeroporto bem na hora.', 'past simple'],
       ['Sorry, I can’t ____ it to your party tonight.', 'make', 'Desculpa, não vou conseguir ir à sua festa hoje.', 'modal verb'],
       ['Run! We can still ____ the last bus.', 'make', 'Corre! Ainda dá para pegar o último ônibus.', 'modal verb', ['catch']],

@@ -314,7 +314,7 @@ export const phase20: Phase = {
       definition: 'with a sharp taste, like lemon or vinegar',
       definitionPt: 'de sabor ácido, como limão ou vinagre',
       translationPt: 'azedo, ácido',
-      examples: [{ tense: 'present simple', text: 'Pisco sour is ____ and sweet at the same time.', answer: 'sour', pt: 'O pisco sour é azedo e doce ao mesmo tempo.' }],
+      examples: [{ tense: 'present simple', text: 'The famous pisco cocktail is ____ and sweet at the same time.', answer: 'sour', pt: 'O famoso coquetel de pisco é azedo e doce ao mesmo tempo.' }],
       synonyms: [],
       antonym: 'sweet',
       topics: ['food'],

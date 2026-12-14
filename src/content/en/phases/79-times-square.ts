@@ -68,7 +68,7 @@ export const phase79: Phase = {
       topics: ['descriptions'],
     }),
     sense("elbow", 'verb', "ˈelboʊ", "ˈelbəʊ", {
-      definition: "to push people with your arms and elbows to move forward",
+      definition: "to push people with your arms to move forward",
       definitionPt: "empurrar as pessoas com os braços e cotovelos para passar",
       translationPt: "abrir caminho com os cotovelos",
       examples: [{ tense: 'past simple', text: "A man ____ his way to the front of the line.", answer: "elbowed", pt: "Um homem abriu caminho com os cotovelos até a frente da fila." }, { tense: 'present continuous', text: "Everyone is ____ to get a better view.", answer: "elbowing", pt: "Todo mundo está se acotovelando para ver melhor." }, { tense: 'imperative', text: "Don’t ____ people. Just say “excuse me”.", answer: "elbow", pt: "Não empurre as pessoas. Só diga “com licença”." }],
@@ -403,7 +403,7 @@ export const phase79: Phase = {
     }),
     sense("blindingly", 'adverb', "ˈblaɪndɪŋli", "ˈblaɪndɪŋli", {
       definition: "so brightly that you can’t see; also, extremely, as in “obvious to everyone”",
-      definitionPt: "tão forte que não se enxerga; também, extremamente (“blindingly obvious” = óbvio demais)",
+      definitionPt: "tão forte que não se enxerga; também, extremamente como em “óbvio para todos”",
       translationPt: "de cegar; extremamente",
       examples: [{ tense: 'present simple', text: "The screens are ____ bright, even at noon.", answer: "blindingly", pt: "Os telões são fortes de cegar, mesmo ao meio-dia." }, { tense: 'present simple', text: "The answer is ____ obvious.", answer: "blindingly", pt: "A resposta é óbvia demais." }, { tense: 'past simple', text: "The snow was ____ white.", answer: "blindingly", pt: "A neve estava de um branco de cegar." }],
       synonyms: [],

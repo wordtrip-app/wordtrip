@@ -18,7 +18,7 @@ export const clothesPack: Pack = {
       ['She is wearing a long blue ____.', 'skirt', 'Ela está usando uma saia longa azul.', 'present continuous'], ['clothes']),
     word('jeans', 'noun', 'dʒiːnz', 'dʒiːnz', 'calça jeans', 'pants made of strong blue cotton', 'calça feita de algodão azul resistente',
       ['I wear ____ almost every day.', 'jeans', 'Uso calça jeans quase todo dia.', 'present simple'], ['clothes']),
-    word('shorts', 'noun', 'ʃɔːrts', 'ʃɔːts', 'bermuda, short', 'short pants that end above the knees', 'calça curta que termina acima dos joelhos',
+    word('shorts', 'noun', 'ʃɔːrts', 'ʃɔːts', 'bermuda, short', 'pants that end above the knees', 'calça curta que termina acima dos joelhos',
       ['It\'s hot today. Put on your ____!', 'shorts', 'Está calor hoje. Põe a bermuda!', 'imperative'], ['clothes']),
     word('sneakers', 'noun', 'ˈsniːkɚz', 'ˈsniːkəz', 'tênis', 'comfortable shoes that you wear for sports or every day', 'sapatos confortáveis para esporte ou para o dia a dia',
       ['I need new ____ for the gym.', 'sneakers', 'Preciso de tênis novos para a academia.', 'present simple'], ['clothes', 'sports'], ['trainers']),
