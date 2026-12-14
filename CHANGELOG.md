@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.108 | 14/12 | — | Correção | Início e Dashboard não travam mais quando o modo recuperação liga ou desliga (acontecia ao carregar um seguro com muitas revisões vencidas, como depois do nivelamento) |
+| 1.108 | 14/12 | #193 | Correção | Início e Dashboard não travam mais quando o modo recuperação liga ou desliga (acontecia ao carregar um seguro com muitas revisões vencidas, como depois do nivelamento) |
 | 1.107 | 14/12 | #192 | Correção | Tela que trava não deixa mais o app em branco: aparece 🛠️ Esta tela travou, com o erro e botões para voltar ao início, recarregar ou 🧹 Atualizar o app (baixa a versão nova sem apagar o progresso); se o app nem abrir em 15 s, o mesmo botão aparece sozinho |
 | 1.105 | 14/12 | #190 | Novidade | 📻 Rádio: cole a letra e a tradução de uma música, escolha versos e palavras (repetidos saem, inéditas vêm marcadas, 📍 = card da rota) e crie o baralho da música (10 a 30 cards); estações por gênero, artista e música |
 | 1.104 | 14/12 | #189 | Novidade | 🕵️ Who am I?: jogo de adivinhar com 10 pistas embaralhadas (10 pontos por carta, −1 por pista, −2 por erro), placar por baralho com 🥇🥈🥉, Platina e 💯; 1º baralho Lugares dos EUA (30 cartas), presente da Aduana do B1, e escolha de baralho nas cidades 56, 62, 68, 74 e 80 |
