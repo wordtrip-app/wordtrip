@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
+import ErrorBoundary from './components/ErrorBoundary.tsx'
 import { applyTheme, getTheme } from './theme.ts'
 
 applyTheme(getTheme())
@@ -11,7 +12,10 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* HashRouter keeps deep links working on GitHub Pages and offline. */}
     <HashRouter>
-      <App />
+      {/* Last line of defense: an error outside the screens (e.g. the database not opening). */}
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     </HashRouter>
   </StrictMode>,
 )
