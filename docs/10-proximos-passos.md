@@ -28,11 +28,11 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 Plano aprovado em 13/12. Regras: 30 palavras por frequência; tema grande em até 4 níveis, cada
 nível uma prateleira acima do anterior; nenhuma palavra repete a rota ou outro pacote (teste);
 nível "Expressões" (idiomáticas do tema) fica uma prateleira acima do vocabulário do tema.
-Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1, Animais selvagens.
+Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Animais selvagens.
 
 | Tema | 🧃 Básicos | 🥨 Do dia a dia | ☕ Especiais | 🎁 Premium |
 |---|---|---|---|---|
-| Saúde | feito | ✅ 2 Consulta e farmácia | ✅ 3 Hospital e emergência | 💭 4 Anatomia |
+| Saúde | feito | feito | feito | feito |
 | Esportes | feito | 💭 2 Academia e treino | 💭 3 Olimpíadas | 💭 4 Expressões |
 | Música | feito | 💭 2 Instrumentos e estúdio | 💭 3 Expressões | |
 | Família / Namoro | feitos | 💭 2 In-laws e fases da vida / 💭 2 Expressões | | |
