@@ -14,14 +14,14 @@ describe('Prática livre buttons', () => {
     const licensed = tripState([won('school:cnh'), won('en:a1:01')], 'zero')
     expect(practiceButtons(licensed).map((b) => b.label)).toEqual([
       'Gramática', 'Coringas', 'Números', 'Direções', 'Ditado', 'IPA', 'Favoritos', 'Lojinha', 'Garagem',
-      'Oficina', 'Hotel', 'Revisões', // Rádio shows up only at Lençóis
+      'Oficina', 'Hotel', 'Revisões', 'Who?', // Rádio shows up only at Lençóis
     ])
   })
 
   it('moves a feature up to its place once it opens', () => {
     const manaus = tripState(['school:cnh', 'en:a1:01', 'en:a1:02', 'en:a1:06', 'en:a1:08'].map(won), 'zero')
     expect(practiceButtons(manaus).slice(0, 4).map((b) => b.label)).toEqual(['Revisões', 'Oficina', 'Gramática', 'Coringas'])
-    expect(practiceButtons(manaus).at(-1)?.label).toBe('Rádio')
+    expect(practiceButtons(manaus).at(-1)?.label).toBe('Who?') // opens at the Aduana do B1, after Rádio
   })
 
   it('leaves out what has not shown up yet', () => {

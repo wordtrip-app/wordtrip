@@ -1,3 +1,4 @@
+import NewParts from '../components/NewParts.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -74,6 +75,7 @@ export default function Customs() {
             <>
               <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(id))} ⛽</strong>{firstTry && result.correct === result.total && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
               {upgrade && <p>{upgrade.icon} Upgrade no motorhome: <strong>{upgrade.name}</strong>. {upgrade.text}</p>}
+              <NewParts milestone={id} />
               <div className="row share-row">
                 <ShareButton card={achievementCard('leg', leg.name)} label="🛣️ Compartilhar o trecho" />
               </div>

@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.103 | 14/12 | #— | Novidade | 🕵️ Who am I?: jogo de adivinhar com 10 pistas embaralhadas (10 pontos por carta, −1 por pista, −2 por erro), placar por baralho com 🥇🥈🥉, Platina e 💯; 1º baralho Lugares dos EUA (30 cartas), presente da Aduana do B1, e escolha de baralho nas cidades 56, 62, 68, 74 e 80 |
 | 1.102 | 13/12 | #187 | Melhoria | Textos de apresentação com 2 linhas e "mais" em todo o app; Prática livre com nomes de uma palavra, abertos por importância, trancados no fim e só 4 botões até tocar em Ver todas |
 | 1.101 | 13/12 | #186 | Melhoria | Revisões dos próximos dias: tocar numa barra mostra quantas revisões vêm de cada cidade, prateleira ou trilha; Palavras mais difíceis ordena os temas por 🔴, depois pelo total de erros |
 | 1.100 | 13/12 | #185 | Conteúdo | 🃏 Palavras-coringa completa: os sentidos de cada verbo que já estavam no mapa ou nos pacotes entram na trilha (mesmo card, 3 frases novas) |

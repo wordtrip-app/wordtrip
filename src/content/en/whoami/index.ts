@@ -1,0 +1,16 @@
+import type { WhoAmIDeck } from '../../../whoami/game.ts'
+import { PLACES } from './places.ts'
+
+// 🕵️ Who am I?: the six decks, in the order shown. A deck with no cards yet shows "em breve".
+// Ids are stable: the saved records and the traveler's picks point to them.
+
+export const DECKS: WhoAmIDeck[] = [
+  { id: 'places', icon: '🏞️', name: 'Lugares dos EUA', kind: 'I am a place.', cards: PLACES },
+  { id: 'jobs', icon: '👩‍⚕️', name: 'Profissões', kind: 'I am a job.', cards: [] },
+  { id: 'food', icon: '🍔', name: 'Comida', kind: 'I am something to eat or drink.', cards: [] },
+  { id: 'home', icon: '🛋️', name: 'Objetos de casa', kind: 'I am an object.', cards: [] },
+  { id: 'screen', icon: '🎬', name: 'Filmes e séries', kind: 'I am a movie or a series.', cards: [] },
+  { id: 'business', icon: '💼', name: 'Negócios e finanças', kind: 'I am a business word.', cards: [] },
+]
+
+export const deckById = (id: string) => DECKS.find((d) => d.id === id)

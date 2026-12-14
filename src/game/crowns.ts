@@ -8,9 +8,11 @@ import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalRoundId, finalTrophy } from './fina
 import { PACK_BOSS_QUESTIONS, packBossId } from './shop.ts'
 import { bestPct } from './testStats.ts'
 import { TRAIL_BOSSES } from './trailBosses.ts'
+import { DECKS } from '../content/en/whoami/index.ts'
+import { cardRecords, deckCeiling, deckScore, MEDALS } from '../whoami/game.ts'
 
 // The last two crowns of the trip, for the Dashboard: 💎 Platina (gold in every test of the base
-// game) and 💯 Zerar o app (100% in every test of the app, weighed). Both read the saved tests only.
+// game, Who am I? decks included) and 💯 Zerar o app (100% in every test of the app, weighed). Both read the saved tests only.
 // Kept free of React and of the database so it is easy to test.
 
 /** Size given to a trail mini boss never taken (its number of questions is known only after a try). */
@@ -19,7 +21,7 @@ export const TRAIL_DEFAULT_SIZE = 10
 /** Weight of each block in the 💯 bar (they add up to 1). */
 export const COMPLETION_BLOCKS = [
   { id: 'trip', icon: '🗺️', name: 'Viagem', weight: 0.6, about: 'Chefões das cidades, Aduanas e Chefão Final' },
-  { id: 'school', icon: '🏫', name: 'Autoescola e trilhas', weight: 0.25, about: 'CNH e mini chefões das trilhas' },
+  { id: 'school', icon: '🏫', name: 'Autoescola e trilhas', weight: 0.25, about: 'CNH, mini chefões das trilhas e baralhos do Who am I?' },
   { id: 'shop', icon: '🏪', name: 'Lojinha', weight: 0.15, about: 'Mini chefões dos pacotes (pacote não comprado conta 0%)' },
 ] as const
 
@@ -71,11 +73,25 @@ export function crownTests({ route, attempts, lessons, packs }: CrownInput): Cro
       const taken = !!l && l.total > 0
       return { id: b.id, name: `${b.trail} · ${b.name}`, block: 'school' as const, size: taken ? l.total : TRAIL_DEFAULT_SIZE, best: taken ? Math.min(1, l.best / l.total) : 0, gold: !!l?.passedAt }
     }),
+    // 🕵️ Who am I?: each deck is a test of its cards; the score is the sum of the best marks.
+    ...whoAmITests(lessons),
     ...packs.map((p) => {
       const id = packBossId(p.id)
       return { id, name: `Pacote ${p.name}`, block: 'shop' as const, size: PACK_BOSS_QUESTIONS, best: best(id, attempts), gold: passed(id, attempts) }
     }),
   ]
+}
+
+/** Id of a Who am I? deck as a crown test. */
+export const whoAmITestId = (deckId: string) => `whoami-deck:${deckId}`
+
+/** The Who am I? decks that have cards, with their score as a share of the ceiling. */
+function whoAmITests(lessons: SchoolLesson[]): CrownTest[] {
+  const records = cardRecords(lessons)
+  return DECKS.filter((d) => d.cards.length).map((d) => {
+    const best = deckScore(d, records) / deckCeiling(d)
+    return { id: whoAmITestId(d.id), name: `Who am I? · ${d.name}`, block: 'school' as const, size: d.cards.length, best, gold: best >= MEDALS[0].share }
+  })
 }
 
 /** 💎 Platina: gold in every test of the base game. Shop packs, the Oficina and its rival stay out. */
@@ -89,7 +105,8 @@ export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): Pla
     // The two rounds make one gold: the 🏆.
     { id: 'final', icon: '🏆', name: 'Chefão Final (os 2 rounds)', gold: finalTrophy(attempts) ? 1 : 0, total: 1 },
     { id: 'cnh', icon: '🪪', name: 'CNH', ...count(tests.filter((t) => t.id === EXAM_ID)) },
-    { id: 'trails', icon: '🥇', name: 'Mini chefões das trilhas', ...count(tests.filter((t) => t.block === 'school' && t.id !== EXAM_ID)) },
+    { id: 'trails', icon: '🥇', name: 'Mini chefões das trilhas', ...count(tests.filter((t) => t.block === 'school' && t.id !== EXAM_ID && !t.id.startsWith('whoami-deck:'))) },
+    { id: 'whoami', icon: '🕵️', name: 'Baralhos do Who am I?', ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) },
   ]
 }
 

@@ -22,6 +22,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - Os km ficam em `days.xp`. Km nunca diminuem. Se a escala mudar, suba `KM_SCALE_VERSION`
   (`kmMigration.ts`): os km de todos os dias são recalculados do histórico ao abrir o app.
 - **Nível do viajante** (📈): nível 2 com 100 km, depois +200, +300… (`levelOf`).
+- Os pontos do 🕵️ Who am I? viram km (1 ponto = 1 km, até 300 por baralho; veja docs/04).
 - **⛽ Combustível** = km totais + bônus − gastos. Bônus que não são km do estudo:
   chefão de cidade **+50**, Aduana **+200** (só na 1ª vitória), 🏆 Chefão Final **+1.000** (só na 1ª vez com ouro nos dois rounds), gabarito na 1ª tentativa **+25**,
   vitória sobre o rival da Oficina **+75**, dia de hotel vencido sem uso **+100**, e os km do
@@ -245,18 +246,19 @@ os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`
 
 As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
 salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
-mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa) e os mini chefões dos
-pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
+mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
+das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas do "jogo base", contadas por tipo
-  (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆), CNH e
-  mini chefões das trilhas. Pacotes da lojinha ficam fora (como DLC). Cidade e Aduana puladas pelo
+  (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆), CNH,
+  mini chefões das trilhas e baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
+  gastar ⛽). Pacotes da lojinha ficam fora (como DLC). Cidade e Aduana puladas pelo
   nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
   perde, mesmo quando entra prova nova.
 - **💯 Zerar o app:** cada prova vale a sua **melhor nota** (0 se nunca feita; cidade pulada pelo
   nivelamento = 0 até ser refeita; pacote não comprado = 0). Dentro de cada bloco, a prova pesa
   pelo nº de perguntas (cidade 20, Aduana 50, round 100, CNH 30, pacote 20, trilha = o total salvo
-  ou 10 se nunca feita). Blocos com peso fixo (`COMPLETION_BLOCKS`): 🗺️ Viagem 60%, 🏫 Autoescola e
+  ou 10 se nunca feita, baralho do Who am I? = 30). Blocos com peso fixo (`COMPLETION_BLOCKS`): 🗺️ Viagem 60%, 🏫 Autoescola e
   trilhas 25%, 🏪 Lojinha 15%. O % mostrado arredonda para baixo (99% até completar). Com 100%, o
   título **🌟 Lenda da Estrada** vai para `settings.legendAt` e fica para sempre.
 
