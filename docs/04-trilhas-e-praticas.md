@@ -79,6 +79,34 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   `practiceLog`, `bossReady`); vencido, fica sempre disponível.
 - Aberta desde o início (útil para quem vai viajar logo).
 
+## 🕵️ Who am I? (`src/whoami/`, conteúdo em `content/en/whoami/`, tela `WhoAmI`, `/who-am-i`)
+
+- Jogo de adivinhar no estilo Perfil. Peça do painel (`whoami`): aparece trancada com a CNH e abre
+  ao passar na 🛂 Aduana do B1 (`customs:B1`).
+- 6 baralhos de 30 cartas (`DECKS`): 🏞️ Lugares dos EUA, 👩‍⚕️ Profissões, 🍔 Comida, 🛋️ Objetos
+  de casa, 🎬 Filmes e séries, 💼 Negócios e finanças. Só Lugares dos EUA tem cartas; os outros
+  mostram 🚧 Em breve.
+- **Desbloqueio:** Lugares dos EUA é o presente da Aduana do B1. Vencer o chefão das cidades 56, 62,
+  68, 74 e 80 (`CHOICE_MILESTONES`) dá **uma escolha**: o aluno escolhe qual baralho abrir
+  (`settings.whoAmIDecks`), sem poder trocar depois. Voucher na prateleira Premium da lojinha: ainda não feito.
+- **Carta:** "I am a place." e 10 botões numerados. Por trás deles estão as 10 pistas (escritas da
+  mais difícil para a mais fácil), **embaralhadas a cada vez**. O aluno toca num número, lê a pista e
+  digita o palpite ou abre outra.
+- **Pontos (= km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada
+  palpite errado tira 2. Acertou: ganha o que sobrou (mínimo 1). Com 3 erros ou 0 pontos, a carta é
+  perdida: o app mostra a resposta e as pistas abertas, e ela vale 0. Não há alternativas.
+- **Resposta:** aceita a resposta e os outros nomes (`accepted`), sem diferenciar maiúsculas, com ou
+  sem *the*, pontos ou "Saint/St."; em nomes de 6 letras ou mais, aceita um erro de digitação.
+- **Placar do baralho** = soma da melhor marca de cada carta (teto 300). Só o que passa da marca
+  anterior vira km e ⛽ (`kmGain`). Uma carta já jogada só melhora a marca **7 dias** depois da
+  última vez que contou; antes disso, ela entra como **treino**, sem km. A rodada traz primeiro as
+  cartas que ainda podem pontuar, em ordem aleatória; se nenhuma pode, a rodada inteira é treino.
+- **Medalhas** pelo placar: 🥇 210 (70%), 🥈 150, 🥉 90. Cada baralho com cartas entra na 💎 Platina
+  (🥇) e no 💯 (bloco da Autoescola, peso 30), veja docs/03.
+- Cada carta salva numa linha `schoolLessons` (`whoami:<id da carta>`: `best` e `playedAt`). Os km
+  ficam também em `days.gameKm`, para sobreviver a uma mudança de escala de km.
+- Não usa FSRS, semáforo nem Revisões: as cartas não são cards de estudo.
+
 ## 🃏 Palavras-coringa (`src/wildcards/`, conteúdo em `content/en/wildcards/`)
 
 - Verbos que servem para quase tudo. A trilha é **completa**: traz todos os sentidos e phrasal

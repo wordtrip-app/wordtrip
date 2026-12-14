@@ -8,10 +8,11 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ✅ **Jogo "Who am I?"** (estilo Perfil, no B2): cartas "I am a place / an object / a job" com até
-  10 dicas em inglês, da mais difícil para a mais fácil; menos dicas = mais km e ⛽. Baralhos:
-  Lugares dos EUA, Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças. O
-  1º baralho é presente ao passar na Aduana do B1 (antes disso, cadeado no Início).
+- ✅ **🕵️ Who am I?: os outros 5 baralhos** (Profissões, Comida, Objetos de casa, Filmes e séries,
+  Negócios e finanças), 30 cartas de 10 pistas cada, 2 ou 3 por PR. O jogo e Lugares dos EUA já
+  estão prontos (docs/04).
+- ✅ **Voucher do Who am I? na prateleira 4 Premium** da lojinha: abre um baralho sem esperar a
+  escolha do mapa. Preço a definir na frente da lojinha.
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 
@@ -48,7 +49,7 @@ Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, An
 | Política e notícias · Ciência | | | | ✅ 1 cada |
 | Comida e Clima (só expressões) | | | 💭 1 | |
 
-Países e Capitais esperam o jogo "Who am I?". Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
+Países e Capitais usam o motor do jogo "Who am I?" (já pronto). Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
 e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras deles.
 
 - ✅ Formatos novos na lojinha: pacotes de diálogos (6 cenas de um tema) e baralhos extras do

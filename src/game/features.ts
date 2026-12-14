@@ -10,7 +10,7 @@ import { DEFAULT_HOME, routeCities } from './route.ts'
 /** 'start' = from day one; 'license' = after the CNH exam; otherwise the phase whose boss opens it. */
 export type Milestone = 'start' | 'license' | string
 
-export type FeatureId = 'numbers' | 'directions' | 'ipa' | 'grammar' | 'dictation' | 'workshop' | 'shop' | 'caravan' | 'sync' | 'export' | 'hotel' | 'radio' | 'reviews' | 'wildcards'
+export type FeatureId = 'numbers' | 'directions' | 'ipa' | 'grammar' | 'dictation' | 'workshop' | 'shop' | 'caravan' | 'sync' | 'export' | 'hotel' | 'radio' | 'reviews' | 'wildcards' | 'whoami'
 
 export interface Feature {
   id: FeatureId
@@ -40,6 +40,7 @@ export const FEATURES: Feature[] = [
   { id: 'hotel', icon: '🏨', name: 'Hotel', about: 'Dias de descanso ganhos com a constância: reserve e a sequência continua sem estudar.', to: '/hotel', visible: 'license', opens: 'en:a1:06' },
   { id: 'radio', icon: '📻', name: 'Rádio', about: 'Aprenda com as músicas que você gosta: cole a letra e treine as palavras dela. Em construção.', to: '/radio', visible: 'en:a1:06', opens: 'en:a1:12' },
   { id: 'reviews', icon: '🔁', name: 'Revisões', about: 'Treino sob medida com os cards da rota que você já viu: filtre por nível, cor do semáforo e tema, e escolha quantos.', to: '/revisoes', visible: 'license', opens: 'en:a1:08' },
+  { id: 'whoami', icon: '🕵️', name: 'Who am I?', about: 'Adivinhe o lugar, a profissão ou o objeto com o mínimo de pistas em inglês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros você escolhe no caminho do B2.', to: '/who-am-i', visible: 'license', opens: 'customs:B1' },
   { id: 'export', icon: '📤', name: 'Exportar para Excel e SQL', about: 'Os seus dados de estudo em planilha ou banco de dados, para analisar do seu jeito.', to: '/ajustes', visible: 'en:a1:01', opens: 'en:a1:07' },
 ]
 
@@ -74,6 +75,7 @@ export function featureStatus(f: Feature | FeatureId, trip: TripState, dev = fal
 export function milestoneText(m: Milestone, homeCity?: string): string {
   if (m === 'start') return 'começar a viagem'
   if (m === 'license') return 'tirar a CNH'
+  if (m.startsWith('customs:')) return `passar na Aduana do ${m.slice('customs:'.length)}`
   const city = routeCities(homeCity).find((c) => c.phaseId === m)
   if (city?.name === DEFAULT_HOME) return 'vencer o chefão da sua cidade'
   return `vencer o chefão de ${city?.name ?? m}`
@@ -83,7 +85,13 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
 
 /** The next feature still closed, in route order, for "Próxima peça: …". */
-export const milestoneOrder = (m: Milestone) => (m === 'start' ? -2 : m === 'license' ? -1 : routeCities().findIndex((c) => c.phaseId === m))
+export function milestoneOrder(m: Milestone): number {
+  if (m === 'start') return -2
+  if (m === 'license') return -1
+  // An Aduana comes right after the last city of its leg.
+  if (m.startsWith('customs:')) return routeCities().map((c) => c.cefr as string).lastIndexOf(m.slice('customs:'.length)) + 0.5
+  return routeCities().findIndex((c) => c.phaseId === m)
+}
 
 /** The panel parts in the order the trip installs them (the Garagem list). */
 export const featuresInOrder = () => [...FEATURES].sort((a, b) => milestoneOrder(a.opens) - milestoneOrder(b.opens))

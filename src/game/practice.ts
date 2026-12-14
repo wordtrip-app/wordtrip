@@ -29,6 +29,7 @@ export const PRACTICE: PracticeButton[] = [
   feature('numbers', 'Números'),
   feature('directions', 'Direções'),
   feature('dictation', 'Ditado'),
+  feature('whoami', 'Who?'),
   feature('ipa', 'IPA'),
   { id: 'favorites', icon: '⭐', label: 'Favoritos', to: '/favoritos' },
   feature('shop', 'Lojinha'),

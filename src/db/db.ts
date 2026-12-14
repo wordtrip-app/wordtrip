@@ -60,6 +60,8 @@ export interface Settings {
   lastBackupAt?: Date
   /** Cities whose boss already opened once (phase ids): a boss never closes again after opening. */
   openedBosses?: string[]
+  /** 🕵️ Who am I?: decks the traveler picked with the choices earned on the map (the first deck is not listed). */
+  whoAmIDecks?: string[]
   /** When the 💎 Platina was won (it is never lost, even when new tests arrive). */
   platinumAt?: Date
   /** When 💯 reached 100% and the title 🌟 Lenda da Estrada was won (kept for good). */
@@ -199,6 +201,8 @@ export interface StudyDay {
   xp: number
   /** Answers in practice outside the review schedule (Autoescola, IPA, grammar, numbers, Oficina). */
   practiceAnswers?: number
+  /** km won in 🕵️ Who am I? (already inside xp; kept apart so a km rescale keeps them). */
+  gameKm?: number
   /** The daily session ("Sessão do dia") was finished on this day. */
   sessionDone?: boolean
   /** A whole exercise was finished on this day (a session, a lesson, a test, a practice round). */
@@ -261,7 +265,7 @@ export interface IpaCard {
 
 /** Spaced-repetition card for one item of the numbers trail (`num:numbers1:n13`). */
 /** Where a practice answer came from, so one trail's km can be found (and taken back) exactly. */
-export type PracticeSource = 'school' | 'ipa' | 'grammar' | 'numbers' | 'dictation' | 'workshop' | 'rival' | 'directions' | 'favorites'
+export type PracticeSource = 'school' | 'ipa' | 'grammar' | 'numbers' | 'dictation' | 'workshop' | 'rival' | 'directions' | 'favorites' | 'whoami'
 
 /** A word sense the traveler starred (⭐ Favoritos). */
 export interface Favorite {
@@ -318,6 +322,8 @@ export interface SchoolLesson {
   trained?: number
   /** Oficina rival: the ten words of this challenge. */
   senseIds?: string[]
+  /** 🕵️ Who am I? card (`whoami:<card id>`): when its best mark last counted (it can improve again 7 days later). */
+  playedAt?: Date
 }
 
 /** One Oficina (reinforcement workshop) session, kept to know when to suggest the next one. */

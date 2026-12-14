@@ -1,3 +1,4 @@
+import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
 import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCard } from '../share/cards.ts'
@@ -348,6 +349,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
             <NewParts milestone={city.phaseId} />
+            {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou uma escolha no <Link to="/who-am-i">Who am I?</Link>: abra o baralho que quiser.</p>}
             <div className="row share-row">
               <ShareButton card={postcardCard(city, STORIES[city.phaseId]?.boss.name, next?.name)} label="📤 Compartilhar o postal" />
             </div>

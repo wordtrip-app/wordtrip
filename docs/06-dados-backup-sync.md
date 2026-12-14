@@ -17,10 +17,10 @@
 | Tabela | Chave | Conteúdo |
 |---|---|---|
 | `profile` | `'me'` | nome, personagem, pet, motorhome, cidade de partida, nível declarado |
-| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, 🧪 avaliação automática (`autoGrade`), recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), versões de migração (`kmScale`, `numbersTrail`) |
+| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, 🧪 avaliação automática (`autoGrade`), recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), baralhos do 🕵️ Who am I? escolhidos no mapa (`whoAmIDecks`), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
 | `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) e, com ele, `expected` e `typed` (desde 1.66, para os Padrões de erros); com a avaliação automática, `autoGraded` e `openedOptions` (desde 1.59) |
-| `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas (`newCards`, com as de pacote; `packNewCards` só as de pacote; `dueReviewsDone` = respostas que gastaram vaga de revisão do plano), km (`xp`), respostas de prática, `sessionDone`, `exerciseDone` |
+| `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas (`newCards`, com as de pacote; `packNewCards` só as de pacote; `dueReviewsDone` = respostas que gastaram vaga de revisão do plano), km (`xp`), km do 🕵️ Who am I? (`gameKm`, já dentro de `xp`), respostas de prática, `sessionDone`, `exerciseDone` |
 | `settings` (Platina e 💯) | — | `platinumAt` e `legendAt`: quando a 💎 Platina e o título 🌟 Lenda da Estrada foram conquistados (nunca se perdem) |
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), Aduana (`customs:A1`), Chefão Final (`final:1`, `final:2`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes`; no Chefão Final também `senseIds`, `answered` e `paused` (campos sem índice, sem versão nova do banco) |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |
@@ -28,8 +28,8 @@
 | `detours` | auto | desvios (texto importado) |
 | `ipaCards` / `ipaReviews` | som / auto | FSRS de cada som e respostas do treino de IPA |
 | `numberCards` | `num:<nível>:<item>` | FSRS dos cards da trilha dos números |
-| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), aulas da Autoescola |
-| `practiceLog` | auto | cada resposta de prática: data, trilha (`school`, `ipa`, `grammar`, `numbers`, `dictation`, `workshop`, `rival`, `directions`, `favorites`), detalhe, km |
+| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), `whoami:<carta>` (melhor marca de 0 a 10 em `best` e `playedAt`), aulas da Autoescola |
+| `practiceLog` | auto | cada resposta de prática: data, trilha (`school`, `ipa`, `grammar`, `numbers`, `dictation`, `workshop`, `rival`, `directions`, `favorites`, `whoami`), detalhe, km |
 | `mnemonics` | senseId | âncora da Oficina |
 | `workshops` | auto | sessões da Oficina (palavras e as produzidas certo) |
 | `purchases` | auto | compras com ⛽ (pacotes, ditados, `spare-tire`) e dias de hotel (`hotel-day`, custo 0); `usedFor` = dia coberto |

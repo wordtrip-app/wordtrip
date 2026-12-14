@@ -1,0 +1,237 @@
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { useLiveQuery } from 'dexie-react-hooks'
+import MoreText from '../components/MoreText.tsx'
+import { db, getSettings } from '../db/db.ts'
+import { useDevMode } from '../dev.ts'
+import { useActiveTime } from '../study/activeTime.ts'
+import { markExerciseDone } from '../study/practice.ts'
+import { playCorrect, playWrong } from '../audio/effects.ts'
+import { DECKS, deckById } from '../content/en/whoami/index.ts'
+import {
+  CARD_POINTS, cardRecords, CLUE_COST, deckAccess, deckCeiling, deckMedal, deckScore, isLost, isRightGuess, MAX_WRONG, medalLine,
+  milestoneCityNumber, REPLAY_DAYS, roundCards, scoresAgainAt, shuffledOrder, winPoints, WRONG_COST, type CardRecord, type WhoAmICard, type WhoAmIDeck,
+} from '../whoami/game.ts'
+import { finishCard, pickDeck } from '../whoami/store.ts'
+
+// 🕵️ Who am I?: the decks page and a round of cards. URLs: /who-am-i · ?baralho=places
+
+export default function WhoAmI() {
+  useActiveTime(true)
+  const [params] = useSearchParams()
+  const deck = deckById(params.get('baralho') ?? '')
+  const data = useLiveQuery(async () => {
+    const [lessons, attempts, settings] = await Promise.all([db.schoolLessons.toArray(), db.bossAttempts.toArray(), getSettings()])
+    return { records: cardRecords(lessons), beaten: new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId)), picked: settings.whoAmIDecks ?? [] }
+  })
+  const dev = useDevMode()
+  if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
+  const access = deckAccess(data.beaten, data.picked, dev, DECKS)
+  if (deck && deck.cards.length && access.open.has(deck.id)) return <Round key={deck.id} deck={deck} records={data.records} />
+  return <Decks records={data.records} access={access} />
+}
+
+function Decks({ records, access }: { records: Map<string, CardRecord>; access: ReturnType<typeof deckAccess> }) {
+  const [confirm, setConfirm] = useState<string | null>(null)
+  const choosable = (d: WhoAmIDeck) => access.choices > 0 && !access.open.has(d.id) && d.cards.length > 0
+  const next = access.nextChoiceAt ? `na cidade ${milestoneCityNumber(access.nextChoiceAt)}` : undefined
+  return (
+    <section className="screen">
+      <p className="eyebrow">🚗 Autoescola · Prática livre</p>
+      <h1>🕵️ Who am I?</h1>
+      <MoreText>
+        Descubra quem é a carta com o mínimo de pistas em inglês. São 10 pistas escondidas atrás de números, embaralhadas a cada vez:
+        toque num número, leia a pista e tente responder ou abra outra. Cada carta vale até {CARD_POINTS} km e {CARD_POINTS} ⛽: a 1ª
+        pista é grátis, cada pista a mais tira {CLUE_COST} e cada palpite errado tira {WRONG_COST}. Com {MAX_WRONG} erros ou 0 pontos, a carta é perdida.
+      </MoreText>
+      {access.choices > 0 && DECKS.some(choosable) && (
+        <div className="tip">🎁 Você tem {access.choices === 1 ? '1 escolha' : `${access.choices} escolhas`}: toque num baralho para abrir.</div>
+      )}
+      {DECKS.map((d) => {
+        const open = access.open.has(d.id)
+        const score = deckScore(d, records)
+        const played = d.cards.filter((c) => records.has(c.id)).length
+        const medal = deckMedal(score, d)
+        const detail = !d.cards.length ? '🚧 Em breve'
+          : open ? `${medal ? `${medal} ` : ''}${score} de ${deckCeiling(d)} · ${played} de ${d.cards.length} cartas jogadas`
+          : choosable(d) ? '🔓 Toque para escolher este'
+          : `🔒 ${next ? `Próxima escolha ${next}` : 'Sem escolhas no mapa por enquanto'}`
+        const body = (
+          <>
+            <span className="whoami-deck-icon" aria-hidden="true">{d.icon}</span>
+            <span className="whoami-deck-text"><strong>{d.name}</strong><span className="muted">{detail}</span></span>
+          </>
+        )
+        if (open && d.cards.length) return <Link key={d.id} className="whoami-deck" to={`/who-am-i?baralho=${d.id}`}>{body}</Link>
+        if (choosable(d)) {
+          return (
+            <div key={d.id} className="whoami-deck-wrap">
+              <button className="whoami-deck" onClick={() => setConfirm(confirm === d.id ? null : d.id)}>{body}</button>
+              {confirm === d.id && (
+                <div className="card">
+                  <p>Abrir <strong>{d.name}</strong> com esta escolha? Não dá para trocar depois.</p>
+                  <div className="row">
+                    <button className="primary inline" onClick={() => void pickDeck(d.id).then(() => setConfirm(null))}>Abrir</button>
+                    <button className="button" onClick={() => setConfirm(null)}>Cancelar</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )
+        }
+        return <div key={d.id} className="whoami-deck locked">{body}</div>
+      })}
+      <p className="muted whoami-note">
+        {medalLine({ cards: DECKS[0].cards }).map((m) => `${m.medal} ${m.points}`).join(' · ')} pontos num baralho de 30 cartas. Carta já jogada só melhora a
+        marca depois de {REPLAY_DAYS} dias; antes disso é treino, sem km. Baralhos novos: um a cada 6 cidades do B2 (56, 62, 68, 74 e 80), você escolhe qual.
+      </p>
+    </section>
+  )
+}
+
+type Play = { order: number[]; opened: number[]; wrong: string[]; status: 'playing' | 'won' | 'lost'; km: number }
+
+const newPlay = (): Play => ({ order: shuffledOrder(), opened: [], wrong: [], status: 'playing', km: 0 })
+
+function Round({ deck, records }: { deck: WhoAmIDeck; records: Map<string, CardRecord> }) {
+  // The round is drawn once, when it starts, so saving a card does not reshuffle it.
+  const [round] = useState(() => roundCards(deck, records, new Date()))
+  const [index, setIndex] = useState(0)
+  const [play, setPlay] = useState<Play>(newPlay)
+  const [guess, setGuess] = useState('')
+  const [roundKm, setRoundKm] = useState(0)
+  const [ended, setEnded] = useState(false)
+  const [soundEffects, setSoundEffects] = useState(true)
+  useEffect(() => { void getSettings().then((s) => setSoundEffects(s.soundEffects)) }, [])
+
+  const card = round.cards[index]
+  if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} />
+
+  const points = winPoints(play.opened.length, play.wrong.length)
+  const last = play.opened.at(-1)
+
+  const finish = async (status: 'won' | 'lost', wrong = play.wrong) => {
+    const value = status === 'won' ? winPoints(play.opened.length, wrong.length) : 0
+    if (soundEffects) (status === 'won' ? playCorrect : playWrong)()
+    const km = round.training ? 0 : await finishCard(card.id, value)
+    setRoundKm((k) => k + km)
+    setPlay({ ...play, wrong, status, km })
+  }
+
+  const answer = () => {
+    if (!guess.trim() || !play.opened.length) return
+    if (isRightGuess(guess, card)) return void finish('won')
+    const wrong = [...play.wrong, guess.trim()]
+    setGuess('')
+    if (isLost(play.opened.length, wrong.length)) return void finish('lost', wrong)
+    if (soundEffects) playWrong()
+    setPlay({ ...play, wrong })
+  }
+
+  const openClue = (button: number) => {
+    if (play.opened.includes(button)) return
+    const opened = [...play.opened, button]
+    if (isLost(opened.length, play.wrong.length)) {
+      setPlay({ ...play, opened })
+      return void finish('lost')
+    }
+    setPlay({ ...play, opened })
+  }
+
+  const nextCard = () => {
+    setIndex((i) => i + 1)
+    setPlay(newPlay())
+    setGuess('')
+    if (index + 1 >= round.cards.length) void markExerciseDone()
+  }
+
+  const clueOf = (button: number) => card.clues[play.order[button]]
+  const record = records.get(card.id)
+
+  return (
+    <section className="screen">
+      <div className="whoami-hud">
+        <span className="muted">{deck.icon} {deck.name} · carta {index + 1} de {round.cards.length}</span>
+        <span>{play.wrong.length > 0 && `❌ ${play.wrong.length} de ${MAX_WRONG}`}</span>
+      </div>
+      {round.training && index === 0 && <div className="tip">🏋️ Treino: todas as cartas já contaram nos últimos {REPLAY_DAYS} dias. Esta rodada não dá km.</div>}
+      {play.status === 'playing' ? (
+        <div className="card whoami-card">
+          <div className="whoami-title">
+            <strong>{deck.kind}</strong>
+            <span className="whoami-points">{points}</span>
+          </div>
+          <p className="muted whoami-points-label">pontos que a carta ainda vale</p>
+          <div className="whoami-grid">
+            {play.order.map((_, button) => (
+              <button
+                key={button}
+                className={button === last ? 'current' : play.opened.includes(button) ? 'opened' : ''}
+                onClick={() => openClue(button)}
+                aria-label={`Pista ${button + 1}`}
+              >{button + 1}</button>
+            ))}
+          </div>
+          {play.opened.length === 0 && <p className="muted">Toque num número para ver a primeira pista (ela é grátis).</p>}
+          <ul className="whoami-clues">
+            {play.opened.map((b) => <li key={b} className={b === last ? 'last' : ''}><span>{b + 1}</span>{clueOf(b)}</li>)}
+          </ul>
+          {play.opened.length > 0 && (
+            <form onSubmit={(e) => { e.preventDefault(); answer() }}>
+              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Your guess…" autoCapitalize="off" autoComplete="off" spellCheck={false} />
+              <button className="primary" type="submit" disabled={!guess.trim()}>Responder</button>
+            </form>
+          )}
+          {play.wrong.length > 0 && <p className="muted">Palpites errados: {play.wrong.join(', ')}</p>}
+          <p className="muted whoami-rules">Abrir outra pista: −{CLUE_COST} · errar: −{WRONG_COST} · {MAX_WRONG} erros ou 0 pontos: carta perdida</p>
+          <button className="button" onClick={() => setEnded(true)}>Parar a rodada</button>
+        </div>
+      ) : (
+        <CardResult card={card} play={play} record={record} training={round.training} onNext={nextCard} />
+      )}
+    </section>
+  )
+}
+
+function CardResult({ card, play, record, training, onNext }: { card: WhoAmICard; play: Play; record?: CardRecord; training: boolean; onNext: () => void }) {
+  const won = play.status === 'won'
+  const value = won ? winPoints(play.opened.length, play.wrong.length) : 0
+  const best = Math.max(value, record?.best ?? 0)
+  const again = training ? scoresAgainAt(record) : undefined
+  const clues = won ? card.clues : play.opened.map((b) => card.clues[play.order[b]])
+  return (
+    <div className="card whoami-card">
+      <div className={`verdict ${won ? 'ok' : 'wrong'}`}>{won ? `✔️ ${card.answer}` : '✖️ Carta perdida'}</div>
+      {!won && <p className="whoami-big">Era: {card.answer}</p>}
+      {training
+        ? <p className="muted whoami-center">Treino, sem km.{again && ` Esta carta volta a valer pontos em ${again.toLocaleDateString('pt-BR')}.`}</p>
+        : <p className="whoami-big">{play.km > 0 ? `+${play.km} km · +${play.km} ⛽` : '0 km nesta carta'}</p>}
+      <p className="muted whoami-center">
+        {won ? `${play.opened.length === 1 ? '1 pista' : `${play.opened.length} pistas`}, ${play.wrong.length === 1 ? '1 erro' : `${play.wrong.length} erros`}.` : `Palpites errados: ${play.wrong.join(', ') || 'nenhum'}.`}
+        {!training && ` Melhor marca desta carta: ${best} de ${CARD_POINTS}.`}
+        {!training && best < CARD_POINTS && ` Ela pode melhorar daqui a ${REPLAY_DAYS} dias.`}
+      </p>
+      <strong>{won ? 'As 10 pistas, da mais difícil à mais fácil' : 'As pistas que você abriu'}</strong>
+      <ul className="whoami-clues">{clues.map((c) => <li key={c}>{c}</li>)}</ul>
+      <button className="primary" onClick={onNext}>Próxima carta</button>
+    </div>
+  )
+}
+
+function RoundEnd({ deck, km, training }: { deck: WhoAmIDeck; km: number; training: boolean }) {
+  const records = useLiveQuery(async () => cardRecords(await db.schoolLessons.toArray()))
+  if (!records) return null
+  const score = deckScore(deck, records)
+  const medal = deckMedal(score, deck)
+  const nextMedal = medalLine(deck).filter((m) => m.points > score).at(-1)
+  return (
+    <section className="screen">
+      <h1>{deck.icon} Fim da rodada</h1>
+      <div className="card">
+        {!training && <p>Esta rodada: <strong>+{km} km · +{km} ⛽</strong></p>}
+        <p>Placar do baralho: <strong>{score} de {deckCeiling(deck)}</strong>{medal && ` ${medal}`}{nextMedal && ` · faltam ${nextMedal.points - score} para o ${nextMedal.medal}`}</p>
+        <Link className="button primary" to="/who-am-i">Voltar aos baralhos</Link>
+      </div>
+    </section>
+  )
+}

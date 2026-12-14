@@ -966,3 +966,30 @@ details.shelf > summary h2 { display: inline; }
 .gym-grid .button { height: 60px; box-sizing: border-box; padding: 6px 8px; white-space: nowrap; overflow: hidden; }
 .gym-grid .button.feature-locked .lock-when { width: 100%; font-weight: normal; font-size: 0.75rem; color: var(--muted, #64748b); white-space: nowrap; overflow: hidden; }
 .practice-toggle { display: block; width: 100%; margin-top: 8px; background: none; border: 1px dashed var(--border); border-radius: 12px; padding: 10px; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* 🕵️ Who am I? */
+.whoami-deck { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; font: inherit; }
+.whoami-deck.locked { opacity: 0.6; }
+.whoami-deck-wrap { display: flex; flex-direction: column; gap: 8px; }
+.whoami-deck-icon { font-size: 1.6rem; }
+.whoami-deck-text { display: flex; flex-direction: column; }
+.whoami-deck-text .muted { font-size: 0.85rem; }
+.whoami-note { font-size: 0.85rem; }
+.whoami-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; }
+.whoami-card { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.whoami-card .verdict { margin: -16px -16px 0; }
+.whoami-title { display: flex; justify-content: space-between; align-items: center; font-size: 1.25rem; }
+.whoami-points { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+.whoami-points-label { margin: -12px 0 0; font-size: 0.85rem; text-align: right; }
+.whoami-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.whoami-grid button { height: 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 1.1rem; }
+.whoami-grid button.opened { background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: var(--primary); color: var(--primary); }
+.whoami-grid button.current { background: var(--primary); border-color: var(--primary); color: var(--primary-text); }
+.whoami-clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.whoami-clues li { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 0.95rem; }
+.whoami-clues li span { color: var(--muted); font-weight: 700; margin-right: 6px; }
+.whoami-clues li.last { border: 2px solid var(--primary); }
+.whoami-guess { width: 100%; padding: 12px; font-size: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.whoami-rules { font-size: 0.85rem; margin: 0; }
+.whoami-big { font-size: 1.3rem; font-weight: 800; text-align: center; margin: 0; }
+.whoami-center { text-align: center; margin: 0; }

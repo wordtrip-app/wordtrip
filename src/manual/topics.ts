@@ -329,6 +329,19 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'who-am-i',
+        title: '🕵️ Who am I?',
+        bullets: [
+          'Jogo de adivinhar: a carta diz "I am a place." e você descobre quem ela é com o mínimo de pistas em inglês. Abre ao passar na 🛂 Aduana do B1.',
+          'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
+          '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta.',
+          'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
+          '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
+          '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
+          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. Os outros 5 (Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças) chegam aos poucos; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
+        ],
+      },
+      {
         id: 'coringas',
         title: '🃏 Palavras-coringa',
         bullets: [
@@ -505,7 +518,7 @@ export const MANUAL: ManualGroup[] = [
           'Toque numa barra de 🚦 Suas palavras ou 🏷️ Por tema para ampliar: o amarelo e o verde se dividem em **frágil** (claro) e **firme** (escuro), com a legenda de quanto é frágil ou firme e quando essas palavras voltam. Toque de novo para voltar às três cores.',
           '**📅 Revisões dos próximos dias:** a coluna de hoje mostra em tom claro as revisões que não cabem na meta. Elas somam, também em tom claro, na coluna de amanhã. Toque numa barra para ver quantas revisões do dia vêm de cada cidade, prateleira da lojinha ou trilha (sem mostrar as palavras).',
           'Cada bloco tem um ⓘ com a explicação.',
-          '**💎 Platina:** ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, CNH e mini chefões das trilhas. Pacotes da lojinha, Oficina e Zé Ferrugem não contam. Conquistada, não se perde mais.',
+          '**💎 Platina:** ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, CNH, mini chefões das trilhas e baralhos do 🕵️ Who am I? (🥇 = 210 de 300). Pacotes da lojinha, Oficina e Zé Ferrugem não contam. Conquistada, não se perde mais.',
           '**💯 Zerar o app:** 100% em todas as provas do app, valendo a melhor nota de cada uma. Os blocos pesam 60% (Viagem), 25% (Autoescola e trilhas) e 15% (Lojinha); dentro de cada um, cada prova pesa pelo número de perguntas. Toque num bloco para ver as provas mais perto dos 100%. Chegando a 100%, você ganha o título 🌟 Lenda da Estrada, que fica para sempre.',
           '**🗓️ Relatório por período:** mensal e anual, comparando com o período anterior.',
         ],

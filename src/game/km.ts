@@ -66,6 +66,6 @@ export function recomputeDays(days: StudyDay[], reviews: ReviewEntry[], cards: S
   return days.map((d) => {
     const endOfDay = new Date(`${d.date}T23:59:59`)
     const practice = (d.practiceAnswers ?? 0) * kmFor('other', travelerLeg(route, attempts, endOfDay))
-    return { ...d, xp: (km.get(d.date) ?? 0) + practice }
+    return { ...d, xp: (km.get(d.date) ?? 0) + practice + (d.gameKm ?? 0) }
   })
 }
