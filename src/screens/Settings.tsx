@@ -214,6 +214,7 @@ export default function Settings() {
           <Link className="button" to="/manual">📘 Manual</Link>
           <Link className="button" to="/dicas">🧭 Como estudar melhor</Link>
         </div>
+        <Link className="button" to="/instalar">📲 Instalar o app</Link>
       </Block>
 
       <Block title="💡 Sugestões">

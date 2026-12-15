@@ -35,6 +35,7 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Ímã de geladeira** | souvenir do mini chefão de pacote | — |
 | **Cartão-postal** | prêmio de cada chefão do mapa | — |
 | **Mural de conquistas** | recompensas, selos e vitórias, no fim do mapa | — |
+| **Quadro de avisos** 📢 | avisos temporários do Início (❗ 🎉 ⏰ 📰) | "mural" (é o de conquistas), "notificação" |
 | **Garagem** | página das peças do painel | "Oficina" para isso |
 | **Oficina** | reforço das palavras que mais erra | "Garagem" para isso |
 | **Zé Ferrugem** 🧰 | o rival da Oficina | — |

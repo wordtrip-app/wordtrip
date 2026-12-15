@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import Info, { InfoIcon } from '../components/Info.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
 import StreakCalendar from '../components/StreakCalendar.tsx'
-import InstallTip from '../components/InstallTip.tsx'
-import SyncCard from '../components/SyncCard.tsx'
+import NoticeBoard from '../components/NoticeBoard.tsx'
+import type { Notice } from '../game/notices.ts'
 import MoreText from '../components/MoreText.tsx'
 import { OneLine } from '../components/OneLine.tsx'
 import { BLOCK_VISIBLE, blockButtons, type BlockId } from '../game/practice.ts'
@@ -27,7 +27,6 @@ import { backupDue } from '../db/backup.ts'
 import { levelOf, routeProgress, studyOpening, totalKm, type StudyOpening } from '../game/progress.ts'
 import { fmt, fuelBonus, fuelLeft, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
 import { pickWeakWords, workshopReason, type WorkshopReason } from '../workshop/workshop.ts'
-import { RivalBanner } from './Rival.tsx'
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 
@@ -121,6 +120,8 @@ export default function Home() {
         )}
       </header>
 
+      {trip && <NoticeBoard base={homeNotices(trip, workshop, dev)} context={{ trip: trip.panel, homeCity: trip.profile?.homeCity, km: trip.km, leg: trip.current?.city.cefr ?? trip.customs ?? 'B2' }} />}
+
       {pendingDuel() && (
         <div className="card boss-invite">
           <h2>⚔️ Tem um duelo esperando por você! <InfoIcon>Um amigo mandou um desafio por link. Você responde às mesmas palavras e o app compara os resultados.</InfoIcon></h2>
@@ -130,25 +131,6 @@ export default function Home() {
       )}
 
       <StreakCalendar />
-
-      {trip?.bossNow && trip.current && (
-        <div className="card boss-invite">
-          <h2>⚔️ O chefão de {trip.current.city.name} apareceu! <InfoIcon>Cada cidade termina num chefão: uma prova com as palavras dela. Passa com 70% e o placar só aparece no fim. Começou, valeu: sair conta como tentativa.</InfoIcon></h2>
-          <p>Você já domina {Math.round(trip.current.share * 100)}% das palavras da cidade. Vença o chefão para seguir viagem.</p>
-          {featuresOpenedBy(trip.current.city.phaseId).length > 0 && (
-            <p>🎁 Vencendo, o motorhome ganha: {featuresOpenedBy(trip.current.city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}.</p>
-          )}
-          <Link className="button primary" to={`/chefao/${trip.current.city.phaseId}`}>Enfrentar o chefão</Link>
-        </div>
-      )}
-
-      {trip?.customsNow && trip.customs && (
-        <div className="card boss-invite">
-          <h2>🛂 A Aduana do trecho {trip.customs} abriu! <InfoIcon>No fim de cada trecho, a Aduana faz uma prova com as palavras de todas as cidades dele. Passa com 70% e o placar só aparece no fim. Começou, valeu: sair conta como tentativa.</InfoIcon></h2>
-          <p>Passe na prova do trecho para ganhar o upgrade do motorhome e seguir viagem.</p>
-          <Link className="button primary" to={`/aduana/${trip.customs}`}>🛂 Enfrentar a aduana</Link>
-        </div>
-      )}
 
       {trip?.needsLicense && (
         <div className="card school-gate">
@@ -225,19 +207,6 @@ export default function Home() {
         </div>
       )}
 
-      <SyncCard compact />
-      <InstallTip />
-
-      {trip?.insuranceDue && (
-        <div className="card insurance-invite">
-          <h2>🛡️ Hora de renovar o seguro do motorhome <InfoIcon>O seguro é um arquivo de backup com todo o seu progresso. Guarde-o fora do celular (Drive, e-mail) para recuperar a viagem se trocar ou perder o aparelho.</InfoIcon></h2>
-          <p>Salve um arquivo com o seu progresso para não perder nada se algo acontecer com o celular.</p>
-          <Link className="button primary" to="/ajustes">Ir para o seguro</Link>
-        </div>
-      )}
-
-      {workshop && trip && featureStatus('workshop', trip.panel, dev) === 'open' && <WorkshopInvite reason={workshop} />}
-      {trip && featureStatus('workshop', trip.panel, dev) === 'open' && <RivalBanner />}
 
       <Fold title="🚦 Como ler o semáforo" info="Cada palavra tem uma cor: vermelho é descobrindo (errou ou esqueceu), amarelo é aprendendo (acertou, revisões de até 20 dias) e verde é aprendida (21 dias ou mais). Palavra que você ainda não viu fica sem cor.">
         <TrafficLight />
@@ -253,14 +222,36 @@ const INVITE: Record<WorkshopReason, string> = {
   city: 'Cidade concluída! Antes de seguir viagem, passe na Oficina para reforçar as palavras que mais deram trabalho.',
 }
 
-function WorkshopInvite({ reason }: { reason: WorkshopReason }) {
-  return (
-    <div className="card workshop-invite">
-      <h2>🔧 Parada na Oficina <InfoIcon>A Oficina junta as palavras que travam de verdade (erradas em 3 dias diferentes em 30 dias, esquecidas 2 vezes em 60 dias ou marcadas com 🚨) e faz um treino rápido só com elas, sem mexer no calendário de revisões.</InfoIcon></h2>
-      <p>{INVITE[reason]}</p>
-      <Link className="button primary" to="/oficina">Ir para a Oficina</Link>
-    </div>
-  )
+/** The 📢 Quadro de avisos notices that come from the trip on Home (the board adds trails, parts and news). */
+function homeNotices(trip: {
+  bossNow: boolean; customsNow: boolean; customs: string | null; insuranceDue: boolean; panel: ReturnType<typeof tripState>
+  current?: { city: { name: string; phaseId: string }; share: number }; frontier?: { status: string; city: { name: string; phaseId: string } }
+}, workshop: WorkshopReason | null | undefined, dev: boolean): Notice[] {
+  const out: Notice[] = []
+  if (trip.bossNow && trip.current) {
+    const gifts = featuresOpenedBy(trip.current.city.phaseId)
+    out.push({ id: `boss:${trip.current.city.phaseId}`, group: 'attention', icon: '⚔️', title: `O chefão de ${trip.current.city.name} apareceu!`,
+      text: `Você já domina ${Math.round(trip.current.share * 100)}% das palavras da cidade. Vença o chefão para seguir viagem.${gifts.length ? ` 🎁 Vencendo, o motorhome ganha: ${gifts.map((f) => `${f.icon} ${f.name}`).join(', ')}.` : ''}`,
+      action: { label: 'Enfrentar ›', to: `/chefao/${trip.current.city.phaseId}` } })
+  }
+  if (trip.customsNow && trip.customs) {
+    out.push({ id: `customs:${trip.customs}`, group: 'attention', icon: '🛂', title: `A Aduana do trecho ${trip.customs} abriu!`,
+      text: 'Passe na prova do trecho para ganhar o upgrade do motorhome e seguir viagem.', action: { label: 'Enfrentar ›', to: `/aduana/${trip.customs}` } })
+  }
+  if (trip.insuranceDue) {
+    out.push({ id: 'insurance', group: 'attention', icon: '🛡️', repeat: true, title: 'Hora de renovar o seguro do motorhome',
+      text: 'Salve um arquivo com o seu progresso para não perder nada se algo acontecer com o celular.', action: { label: 'Ir para o seguro ›', to: '/ajustes' } })
+  }
+  // A city ahead of the motorhome opened for study (its new words join the plan).
+  if (trip.frontier && trip.frontier.status === 'early') {
+    out.push({ id: `study:${trip.frontier.city.phaseId}`, group: 'opened', icon: '📍', title: `${trip.frontier.city.name} abriu para estudo`,
+      text: `As palavras novas de ${trip.frontier.city.name} já entram no Plano de hoje, antes mesmo do chefão da cidade atual.`, action: { label: 'Ver no mapa ›', to: '/mapa' } })
+  }
+  if (workshop && featureStatus('workshop', trip.panel, dev) === 'open') {
+    out.push({ id: `workshop:${workshop}`, group: 'reminder', icon: '🔧', repeat: true, title: 'Parada na Oficina', text: INVITE[workshop],
+      action: { label: 'Ir para a Oficina ›', to: '/oficina' } })
+  }
+  return out
 }
 
 /** The figures at the top: icon, number and unit stacked, so all of them fit side by side on a phone. */

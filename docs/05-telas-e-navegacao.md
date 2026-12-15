@@ -34,6 +34,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/radio/nova`, `/radio/:id`, `/radio/:id/letra` | RadioNew, RadioSong, RadioLyrics | nova música; página da música (com mini chefão); 🎵 Complete a letra |
 | `/autoescola`, `/nivelamento` | School, Placement | |
 | `/manual`, `/dicas` | Manual, Tips | manual do app e "Como estudar melhor" |
+| `/instalar` | Install | 📲 Instalar o app: passos por aparelho em retráteis (iPhone Safari, iPhone Chrome, Android, computador); o do aparelho atual abre sozinho com "seu aparelho" |
 
 Telas de peça usam `FeatureGate`: enquanto a peça está fechada, mostram o que ela é e o que a abre.
 
@@ -52,9 +53,13 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    números da viagem em **blocos de mesma largura, sempre numa linha** (ícone, número e unidade
    empilhados; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com ponto do milhar), ⛽, 📈 nível e
    🛞 estepes (só se houver).
-2. Duelo esperando (se veio de um link antes do cadastro).
-3. Calendário da sequência (semana; toca para abrir o mês).
-4. Convite do chefão (quando apareceu), com as peças que ele abre; ou "🛂 A Aduana do trecho … abriu!".
+2. **📢 Quadro de avisos** (só quando há aviso; regras em docs/03): o aviso mais urgente, com o
+   botão da ação e **OK**; "▾ Mais N avisos" (com os ícones dos outros) abre a lista e "▴ Mostrar
+   menos" fecha. Cada aviso: ícone, grupo (❗ Atenção, 🎉 Abriu, ⏰ Lembrete, 📰 Novidade · vN),
+   título, uma linha de texto. O convite do chefão, a Aduana, o seguro, o Google Drive, a dica de
+   instalar, a Oficina e o Zé Ferrugem vivem aqui (não têm mais card próprio).
+3. Duelo esperando (se veio de um link antes do cadastro).
+4. Calendário da sequência (semana; toca para abrir o mês).
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
 6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`, que avisa quando as novas da cidade acabam; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
@@ -69,10 +74,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
-9. Cartão de sincronização (quando o login do Google expirou) e dica de instalar o app.
-10. "Hora de renovar o seguro do motorhome" (backup vencido).
-11. Convite da Oficina e do Zé Ferrugem (quando aplicável).
-12. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
+9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
 
 ## Mapa (`Map`)
 
@@ -167,7 +169,7 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
 🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
 lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações ·
-📘 Ajuda (manual, dicas) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
+📘 Ajuda (manual, dicas, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
 graça.

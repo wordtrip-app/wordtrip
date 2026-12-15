@@ -1,13 +1,10 @@
 import { useState } from 'react'
-import { InfoIcon } from './Info.tsx'
-import { savedToken, syncAvailable } from '../sync/drive.ts'
+import { syncAvailable } from '../sync/drive.ts'
 import { disconnect, syncNow, syncResultText } from '../sync/sync.ts'
 import { useSyncState } from '../sync/useSync.ts'
 
-// "Sincronizar com o Google Drive": the full card in Ajustes, a compact one on Home when a tap is
-// needed (Google's login expired or both sides changed).
-
-const STALE_MS = 30 * 60_000
+// "Sincronizar com o Google Drive", in Ajustes. When a tap is needed (Google's login expired or both
+// sides changed), the 📢 Quadro de avisos on Home points here (components/deviceChecks.ts).
 
 const CONFIRM_TEXT = {
   device: 'Ficar com a viagem deste aparelho? A viagem que está no Drive será apagada e substituída por esta.',
@@ -16,18 +13,14 @@ const CONFIRM_TEXT = {
 
 const when = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 
-export default function SyncCard({ compact = false }: { compact?: boolean }) {
+export default function SyncCard() {
   const sync = useSyncState()
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   // Picking a side in a conflict replaces the other one for good, so it asks once more first.
   const [confirming, setConfirming] = useState<'device' | 'drive' | null>(null)
-  // Taken once per render: Home asks for a tap when the last sync is old and Google's login expired.
-  const [now] = useState(() => Date.now())
 
   if (!syncAvailable()) return null
-  const stale = !sync.lastSyncAt || now - new Date(sync.lastSyncAt).getTime() > STALE_MS
-  if (compact && !(sync.connected && (sync.conflict || (stale && !savedToken())))) return null
 
   const run = async (keep?: 'device' | 'drive') => {
     setBusy(true)
@@ -44,10 +37,8 @@ export default function SyncCard({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="card settings-group sync-card">
-      <h2>☁️ Sincronizar com o Google Drive{compact && <> <InfoIcon>Este aviso aparece quando o Google pede um toque para continuar sincronizando, ou quando este aparelho e o Drive mudaram ao mesmo tempo e você precisa escolher qual viagem fica.</InfoIcon></>}</h2>
-      {!compact && (
-        <p className="muted">Guarda a sua viagem no seu próprio Google Drive, numa pasta escondida que só o WordTrip enxerga, e deixa o celular e o computador iguais. O app sincroniza sozinho ao abrir e ao sair; de vez em quando o Google pede para você tocar em sincronizar de novo.</p>
-      )}
+      <h2>☁️ Sincronizar com o Google Drive</h2>
+      <p className="muted">Guarda a sua viagem no seu próprio Google Drive, numa pasta escondida que só o WordTrip enxerga, e deixa o celular e o computador iguais. O app sincroniza sozinho ao abrir e ao sair; de vez em quando o Google pede para você tocar em sincronizar de novo.</p>
       {sync.conflict ? (
         <div className="warning">
           <p>Este aparelho e o Drive mudaram desde a última sincronização. Qual viagem fica? A outra é substituída.</p>
@@ -73,7 +64,7 @@ export default function SyncCard({ compact = false }: { compact?: boolean }) {
       )}
       {sync.lastSyncAt && <p className="muted">Última sincronização: {when(sync.lastSyncAt)}</p>}
       {message && <p role="status">{message}</p>}
-      {!compact && sync.connected && (
+      {sync.connected && (
         <button className="button" onClick={() => { disconnect(); setMessage('Desconectado. Os dados continuam neste aparelho e no Drive.') }}>Desconectar deste aparelho</button>
       )}
     </div>
