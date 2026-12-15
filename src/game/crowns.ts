@@ -94,7 +94,7 @@ function whoAmITests(lessons: SchoolLesson[]): CrownTest[] {
   })
 }
 
-/** 💎 Platina: gold in every test of the base game. Shop packs, the Oficina and its rival stay out. */
+/** 💎 Platina: gold in every test, shop packs included (bought or not). The Oficina and its rival stay out. */
 export interface PlatinumGroup { id: string; icon: string; name: string; gold: number; total: number }
 
 export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): PlatinumGroup[] {
@@ -107,6 +107,7 @@ export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): Pla
     { id: 'cnh', icon: '🪪', name: 'CNH', ...count(tests.filter((t) => t.id === EXAM_ID)) },
     { id: 'trails', icon: '🥇', name: 'Mini chefões das trilhas', ...count(tests.filter((t) => t.block === 'school' && t.id !== EXAM_ID && !t.id.startsWith('whoami-deck:'))) },
     { id: 'whoami', icon: '🕵️', name: 'Baralhos do Who am I?', ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) },
+    { id: 'packs', icon: '🏪', name: 'Mini chefões dos pacotes', ...count(tests.filter((t) => t.block === 'shop')) },
   ]
 }
 

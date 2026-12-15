@@ -252,10 +252,11 @@ salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefã
 mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
 das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
-- **💎 Platina:** ouro (70% ou mais) em todas as provas do "jogo base", contadas por tipo
+- **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆), CNH,
-  mini chefões das trilhas e baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
-  gastar ⛽). Pacotes da lojinha ficam fora (como DLC). Cidade e Aduana puladas pelo
+  mini chefões das trilhas, baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
+  gastar ⛽) e mini chefões dos pacotes da lojinha (todos os publicados; pacote não comprado = sem
+  ouro; pacote novo aumenta o total). Cidade e Aduana puladas pelo
   nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
   perde, mesmo quando entra prova nova.
 - **💯 Zerar o app:** cada prova vale a sua **melhor nota** (0 se nunca feita; cidade pulada pelo
