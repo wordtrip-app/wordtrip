@@ -15,7 +15,7 @@ import FavoriteStar from '../components/FavoriteStar.tsx'
 import StruggleFlag from '../components/StruggleFlag.tsx'
 import { errorKind, isFormError } from '../study/errorKind.ts'
 import CheerPopup from '../components/CheerPopup.tsx'
-import { applyKnownShortcut, applyReview, applySuperEasy, lightOf } from '../study/scheduler.ts'
+import { applyKnownShortcut, applyReview, applySuperEasy } from '../study/scheduler.ts'
 import { AUTO_LABEL, AUTO_SCORE, autoGrade, autoRating, autoReason, type AutoGrade, type AutoGradeInput } from '../study/autoGrade.ts'
 import { timeUntil } from '../study/when.ts'
 import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.ts'
@@ -31,7 +31,7 @@ import DictationCard from '../components/DictationCard.tsx'
 import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
 import Flag from '../components/Flag.tsx'
-import LightBadge, { ToneBadge } from '../components/LightBadge.tsx'
+import { ToneBadge } from '../components/LightBadge.tsx'
 import { OneLine } from '../components/OneLine.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
@@ -601,7 +601,7 @@ function LightChange({ after, at }: { after: StudyCard; at: Date }) {
   return (
     <p className="light-change">
       <span className="muted">Volta {back}</span>
-      <LightBadge light={lightOf(after.fsrs)} compact />
+      <ToneBadge fsrs={after.fsrs} />
     </p>
   )
 }

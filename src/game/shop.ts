@@ -3,8 +3,8 @@ import { cities, packs } from '../content/index.ts'
 import { legStartKm } from './km.ts'
 import { type Purchase, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { addLight, countsForBoss, lightOf } from '../study/scheduler.ts'
-import { toneOf, type FirmCounts } from '../study/lights.ts'
+import { addLight, countsForBoss } from '../study/scheduler.ts'
+import { addFirm, type FirmCounts } from '../study/lights.ts'
 import { bossGoals, fuel, meetsBossGoals, totalKm, type BossGoalCounts } from './progress.ts'
 import { HOTEL, hotelFuel, hotelLedger } from './vacation.ts'
 import { bonusKm, testFuel } from './bossBonus.ts'
@@ -144,8 +144,7 @@ export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttem
     if (!card) continue
     studied++
     addLight(counts, card.fsrs)
-    const light = lightOf(card.fsrs)
-    if ((light === 'learning' || light === 'learned') && toneOf(light, card.fsrs.scheduled_days) === 'firm') firm[light]++
+    addFirm(firm, card.fsrs)
     if (countsForBoss(card.fsrs)) ready++
   }
   const total = pack.senses.length
