@@ -286,12 +286,15 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
     const reviewed = grade === 'superEasy'
       ? applySuperEasy(card, answeredAt, () => superEasyRoll)
       : grade
-        ? applyReview({ ...card, mode: answerMode }, autoRating(grade), score, correct, answeredAt)
+        ? applyReview({ ...card, mode: answerMode }, autoRating(grade), score, correct, answeredAt, {
+          // Help or options on a review: the word comes back in a quarter of its interval (not a form slip).
+          shrinkHard: autoInput.isReview && !formError,
+        })
         : shortcutConfirmed
           ? applyKnownShortcut(card, answeredAt)
           : applyReview({ ...card, mode }, toRating(score), score, correct, answeredAt)
     return { ...reviewed, seenExamples: nextSeen(sense.examples.length, card.seenExamples, exampleIndex) }
-  }, [answeredAt, grade, superEasyRoll, answerMode, shortcutConfirmed, card, mode, score, correct, sense.examples.length, exampleIndex])
+  }, [answeredAt, grade, superEasyRoll, answerMode, shortcutConfirmed, card, mode, score, correct, formError, autoInput.isReview, sense.examples.length, exampleIndex])
 
   function submit(answer: string) {
     setTyped(answer)
@@ -398,7 +401,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
               {isNew
                 ? 'Palavra nova: se não souber, use as ajudas. O app avalia sozinho quando ela volta para revisão.'
                 : autoInput.isReview
-                  ? 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Difícil, e a palavra volta mais cedo.'
+                  ? 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Difícil, e a palavra volta em 1/4 do prazo.'
                   : 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.'}
             </p>
           )}
