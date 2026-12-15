@@ -121,6 +121,9 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
   ("A1 · Brasil", "🏆 12 de 12" à direita), que só aparece quando o 1º chefão do nível é vencido.
   A Aduana do nível aparece no mesmo retrátil (🛂 quando vencida), sem entrar na contagem.
 - 📝 Provas → 🏆 Chefão Final: um retrátil com os 2 rounds (medalha da melhor nota de cada).
+- 📝 Provas → ordem dos retráteis: ⚔️ Chefões das cidades, 🏆 Chefão Final, 📋 Autoescola e
+  nivelamento, as trilhas (Gramática, IPA, Ditado, Números, Direções, Palavras-coringa) e, por
+  último, 🏪 Lojinha (mini-chefões dos pacotes, ids `pack:`).
 - Depois de 📝 Provas e antes dos relatórios por período, dois retráteis (`Crowns`): **💎 Platina**
   (fechado: "· 57 de 127 ouros" ou "· conquistada"; aberto: total, barra e a contagem por tipo, e
   o selo com a data quando conquistada) e **💯 Zerar o app** (fechado: "· 42%"; aberto: total,

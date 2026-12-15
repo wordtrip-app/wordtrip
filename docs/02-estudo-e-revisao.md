@@ -21,7 +21,7 @@ errou; âncora da Oficina (se houver); a palavra em destaque com IPA do sotaque,
 favorito e 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04); tradução; a frase completa com tradução; o significado; o bloco retrátil **➕ Mais sobre
 a palavra** (primeiro a origem: "📍 Salvador · cidade 5 de 80 · A1", a prateleira e o pacote "🧃 Básicos · 👕 Roupas e moda", "🃏 Palavras-coringa · Desafio 2: take" ou "📓 Diário de bordo · achada em: …"; só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
 antônimo com tradução e IPA, 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
-com "Volta em…", a nova cor do semáforo e **Continuar**. O app lembra se o aluno prefere o ➕ aberto
+com "Volta em…" e **Continuar** (a cor nova fica só no selo do topo). O app lembra se o aluno prefere o ➕ aberto
 (`localStorage`). O selo do semáforo no topo do card também passa a mostrar a cor e o tom novos
 (ex.: de "🟡 firme" para "🟢 frágil"), acompanhando a nota escolhida.
 
@@ -157,7 +157,7 @@ Oficina.
 **Tons (`toneOf`, em `src/study/lights.ts`):** 🟡 e 🟢 se dividem em **frágil** e **firme** pelo
 intervalo: 🟡 frágil até 7 dias, 🟡 firme de 8 a 20 (`FIRM_DAYS`), 🟢 frágil de 21 a 59, 🟢 firme a
 partir de 60 (`GREEN_FIRM_DAYS`). É só informação: não muda nenhuma regra (chefões, metas).
-Aparece no selo do card de estudo ("🟡 frágil"), ao lado do "Volta em…" depois de responder, nos cards dos 🔢 Números, no Dicionário e na tela do card
+Aparece no selo do card de estudo ("🟡 frágil"), nos cards dos 🔢 Números, no Dicionário e na tela do card
 ("🟡 frágil · volta em 5 dias", sem o nome do estado) e nas barras do semáforo (ao tocar).
 
 Cartões antigos sem o campo `missed` usam a regra antiga (não-Review = 🔴) até a próxima
