@@ -60,3 +60,20 @@ export function caravanInvite(appUrl: string, name?: string): string {
     `Baixe aqui: ${appUrl}`,
   ].join('\n')
 }
+
+/** The message that invites a friend to install the app: a short summary and the link. Open from
+ *  day one, even before the rest of the Caravana. */
+export function appInvite(appUrl: string, name?: string): string {
+  return [
+    `👋 Oi! Estou aprendendo inglês com o WordTrip e quero te convidar.${name ? ` (convite de ${name})` : ''}`,
+    '',
+    '🚐 É um app grátis de vocabulário para quem fala português: você viaja de motorhome do Brasil até Nova York, com 80 cidades do básico ao avançado. Cada cidade traz palavras novas e um chefão no fim.',
+    '',
+    '• Cards com a definição em inglês e frases de exemplo, revisados na hora certa para você não esquecer.',
+    '• Trilhas de pronúncia, gramática, números e ditado.',
+    '• Funciona sem internet e não pede e-mail nem senha.',
+    '',
+    `📲 Para instalar, abra o link no celular e toque em "Adicionar à tela inicial":`,
+    appUrl,
+  ].join('\n')
+}

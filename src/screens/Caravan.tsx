@@ -1,3 +1,4 @@
+import AppInvite from '../components/AppInvite.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -7,8 +8,9 @@ import { caravanInvite, challengeOf, challengeProgress } from '../duel/caravan.t
 import { outcomeOf } from '../duel/duel.ts'
 import { fmt } from '../game/shop.ts'
 import { APP_URL } from '../share/cards.ts'
+import { shareText } from '../share/shareText.ts'
 
-// Caravana: studying with friends. The invite for a WhatsApp group, the weekly challenge (the same
+// Caravana: studying with friends. The invite to install the app (open from day one), the invite for a WhatsApp group, the weekly challenge (the same
 // for everyone) and duels by link. Everything works offline: what travels is the link and the pictures.
 
 export default function Caravan() {
@@ -24,24 +26,13 @@ export default function Caravan() {
   const invite = caravanInvite(APP_URL, name)
   const done = progress >= challenge.goal
 
-  const shareInvite = async () => {
-    try {
-      if (navigator.share) {
-        await navigator.share({ text: invite })
-        return
-      }
-    } catch {
-      return // the learner closed the share sheet
-    }
-    window.open(`https://wa.me/?text=${encodeURIComponent(invite)}`, '_blank', 'noopener')
-    setNote('Abrimos o WhatsApp com a mensagem pronta.')
-  }
-
   return (
     <section className="screen">
       <p className="eyebrow">🚐 Caravana</p>
       <h1>Viajar junto é melhor</h1>
       <MoreText className="">Chame os amigos que também estão aprendendo inglês para uma caravana: um grupo no WhatsApp onde cada um posta o seu progresso, cumpre o desafio da semana e manda duelos por link.</MoreText>
+
+      <AppInvite />
 
       <div className="card">
         <h2>🏁 Desafio da semana</h2>
@@ -78,7 +69,7 @@ export default function Caravan() {
         <h2>📣 Monte sua caravana</h2>
         <p>Uma mensagem pronta para criar o grupo, com o link do app e as regras da caravana:</p>
         <pre className="invite-preview">{invite}</pre>
-        <button className="primary" onClick={() => void shareInvite()}>📤 Enviar o convite</button>
+        <button className="primary" onClick={() => void shareText(invite).then(setNote)}>📤 Convidar para o grupo</button>
         {note && <p className="muted">{note}</p>}
       </div>
     </section>

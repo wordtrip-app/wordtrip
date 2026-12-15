@@ -46,6 +46,7 @@ import Journal from './screens/Journal.tsx'
 import Numbers from './screens/Numbers.tsx'
 import Dashboard from './screens/Dashboard.tsx'
 import Garage from './screens/Garage.tsx'
+import AppInvite from './components/AppInvite.tsx'
 import FeatureGate from './components/FeatureGate.tsx'
 import Settings from './screens/Settings.tsx'
 import Study from './screens/Study.tsx'
@@ -117,7 +118,7 @@ export default function App() {
             <Route path="/garagem" element={<Garage />} />
             <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
             <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
-            <Route path="/caravana" element={<FeatureGate id="caravan"><Caravan /></FeatureGate>} />
+            <Route path="/caravana" element={<FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate>} />
             <Route path="/duelo" element={<DuelScreen />} />
             <Route path="/duelo/novo" element={<DuelScreen />} />
             <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />

@@ -296,8 +296,12 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
 - **Treinar a pronúncia:** grava até 8 s com o microfone; guarda a **primeira** e a **mais
   recente** de cada sentido (`recordings`), só no aparelho (fora do backup e do sync). Ajustes
   mostra o espaço, apaga e exporta (.zip ou compartilhar).
-- **Caravana:** desafio da semana igual para todos (depende só da data; semana de segunda a
-  domingo; km, dias, minutos ou cards), convite pronto para grupo de WhatsApp, histórico de duelos.
+- **Caravana:** no topo, **📲 Convide um amigo para o WordTrip** (`appInvite`): mensagem com um
+  resumo do app, o nome do cadastro e o link para instalar. Esse card funciona **desde o primeiro
+  dia**, também na espiada 🔒 (`FeatureGate` com `openPart`); o resto abre no chefão da cidade 1:
+  desafio da semana igual para todos (depende só da data; semana de segunda a domingo; km, dias,
+  minutos ou cards), histórico de duelos e 📣 Monte sua caravana (convite com as regras do grupo,
+  botão "Convidar para o grupo"). Os dois convites abrem o compartilhar do celular ou o WhatsApp.
 - **Duelo por link** (sem servidor): o desafiante responde 10 perguntas de múltipla escolha com
   palavras que já estudou (das 60 primeiras da rota); o link `#/duelo?d=<base64url>` leva as
   perguntas e o placar; o amigo responde as mesmas e recebe o placar com botão de revanche. Se o
