@@ -20,10 +20,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 
 - ✅ **📻 Rádio, próximas entregas** (maquete aprovada em 13/12, `/mnt/project-files/radio/`):
-  PR 2 = 🎵 Complete a letra (versos da música em ordem, com as palavras escolhidas em branco) e
-  mini chefão da música (20 perguntas, 70%, abre como os pacotes, 🥇🥈🥉 só na página e na
-  estação, sem ⛽, fora de Provas, 💎 e 💯); PR 3 = 🎧 Ditado dos versos. Depois: editar a música
-  (versos e cards) sem apagar.
+  PR 3 = 🎧 Ditado dos versos. Depois: editar a música (versos e cards) sem apagar.
 
 ## Lojinha (Parada no posto)
 

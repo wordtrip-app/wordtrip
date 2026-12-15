@@ -400,6 +400,8 @@ export const MANUAL: ManualGroup[] = [
           'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
           'O app já marca as palavras que ele ainda não ensina. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
           'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e entram no estudo do dia, mas não liberam chefões.',
+          '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
+          '**🎤 Mini chefão:** até 20 perguntas com os cards da música. Abre como o dos pacotes (todas vistas, 80% amarelas ou verdes e 30% verdes). Vence com 70% (🥇); 🥈 a partir de 50% e 🥉 a partir de 30%. Não dá ⛽ e não entra nas Provas, na 💎 Platina nem no 💯.',
           'Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
           'O app não traz letras prontas. A letra fica no seu aparelho e no seu backup.',
         ],

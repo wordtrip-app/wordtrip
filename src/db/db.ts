@@ -197,6 +197,10 @@ export interface Song {
   titlePt?: string
   /** The distinct verses, in the song's order, with the learner's translation when given. */
   verses: { en: string; pt?: string; times: number }[]
+  /** Tries of the song's mini-boss (kept here, outside the trip's tests: no ⛽, Provas, 💎 or 💯). */
+  bossTries?: { at: Date; correct: number; total: number }[]
+  /** Best share (0–1) of blanks right in "Complete a letra". */
+  lyricsBest?: number
 }
 
 export interface StudyDay {
