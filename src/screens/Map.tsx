@@ -1,3 +1,4 @@
+import StackedBar from '../components/StackedBar.tsx'
 import MoreText from '../components/MoreText.tsx'
 import ShareButton from '../components/ShareButton.tsx'
 import { kmToReach } from '../game/km.ts'
@@ -236,11 +237,7 @@ function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome
         )}
         {city.available && (reached || status === 'early' || p.learning + p.learned > 0) && (
           <>
-            <div className="trail-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% amarelas ou verdes`}>
-              <span className="discovering" style={{ width: `${(p.discovering / p.total) * 100}%` }} />
-              <span className="learning" style={{ width: `${(p.learning / p.total) * 100}%` }} />
-              <span className="learned" style={{ width: `${(p.learned / p.total) * 100}%` }} />
-            </div>
+            <StackedBar counts={{ discovering: p.discovering, learning: p.learning, learned: p.learned }} total={p.total} firm={p.firm} />
             <p className="trail-counts">
               <span className="state-discovering">{LIGHTS.discovering.icon} {p.discovering}</span>
               <span className="state-learning">{LIGHTS.learning.icon} {p.learning}</span>

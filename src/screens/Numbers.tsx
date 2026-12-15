@@ -28,8 +28,7 @@ import { totalKm } from '../game/progress.ts'
 import { LIGHTS } from '../study/lights.ts'
 import { checkAnswer } from '../study/answer.ts'
 import { canSpeak, speak, speakWays, secondIcon, secondLabel } from '../study/speech.ts'
-import LightBadge from '../components/LightBadge.tsx'
-import { lightOf } from '../study/scheduler.ts'
+import { ToneBadge } from '../components/LightBadge.tsx'
 import { timeUntil } from '../study/when.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
 import { trailBossSummary } from '../game/testStats.ts'
@@ -431,7 +430,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
       )}
       {cardId && !answered && (
         <div className="study-meta">
-          <LightBadge light={card && lightOf(card.fsrs)} compact />
+          {card && <ToneBadge fsrs={card.fsrs} />}
           {!card && <span className="badge badge-new">nova</span>}
         </div>
       )}
@@ -524,7 +523,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
             {after && (
               <p className="light-change">
                 <span className="muted">Volta {timeUntil(after.due, answeredAt!)}</span>
-                <LightBadge light={lightOf(after)} compact />
+                <ToneBadge fsrs={after} />
               </p>
             )}
             <button className="primary" onClick={() => onNext(result, chosen)}>Continuar</button>

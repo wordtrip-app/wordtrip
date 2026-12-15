@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Fragment, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
-import LightBadge from '../components/LightBadge.tsx'
+import { ToneBadge } from '../components/LightBadge.tsx'
 import { getPhaseOfSense, getRouteSensesByLemma } from '../content/index.ts'
 import { synonymPt } from '../content/wordPt.ts'
 import type { PartOfSpeech } from '../content/types.ts'
@@ -11,7 +11,6 @@ import { POS_LABEL } from '../dictionary/dictionary.ts'
 import { normalizeWord } from '../dictionary/lemmatize.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import { makeGap, POS_FROM_DICT } from '../explorer/explorer.ts'
-import { lightOf } from '../study/scheduler.ts'
 
 const POS_OPTIONS: [PartOfSpeech, string][] = [
   ['noun', 'substantivo'],
@@ -145,7 +144,7 @@ function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {
                 <label key={s.id} className={`sense-option ${card ? 'disabled' : ''}`}>
                   <input type="radio" name="sense" disabled={!!card} checked={choice?.kind === 'route' && choice.senseId === s.id} onChange={() => setChoice({ kind: 'route', senseId: s.id })} />
                   <span>
-                    {card && <LightBadge light={lightOf(card.fsrs)} />} <strong>{s.translationPt}</strong> · {s.definition}
+                    {card && <ToneBadge fsrs={card.fsrs} comesBack />} <strong>{s.translationPt}</strong> · {s.definition}
                     {card && <em className="muted"> (você já estuda essa)</em>}
                   </span>
                 </label>

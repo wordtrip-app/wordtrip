@@ -1,4 +1,4 @@
-import { LEARNED_DAYS, type Light } from './scheduler.ts'
+import { LEARNED_DAYS, lightOf, type Light, type TrackedCard } from './scheduler.ts'
 
 /** Icon and label of each traffic-light state (colors always come with an icon). */
 export const LIGHTS: Record<Light, { icon: string; label: string; hint: string }> = {
@@ -62,6 +62,12 @@ export function lightDetail(light: Light | undefined, scheduledDays: number, due
 
 /** Firm words of each color (see FIRM_DAYS and GREEN_FIRM_DAYS). */
 export interface FirmCounts { learning: number; learned: number }
+
+/** Adds a card to firm counts when it is a firm yellow or green word. */
+export function addFirm(firm: FirmCounts, card: TrackedCard) {
+  const light = lightOf(card)
+  if ((light === 'learning' || light === 'learned') && toneOf(light, card.scheduled_days) === 'firm') firm[light]++
+}
 
 /** One line of the Dashboard bar legend: the tone's color (a CSS class of the bar) and its text. */
 export interface LegendRow { tone: 'discovering' | 'fragile' | 'learning' | 'fragile-learned' | 'learned'; text: string }

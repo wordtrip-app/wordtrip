@@ -154,8 +154,8 @@ Oficina.
 **Tons (`toneOf`, em `src/study/lights.ts`):** 🟡 e 🟢 se dividem em **frágil** e **firme** pelo
 intervalo: 🟡 frágil até 7 dias, 🟡 firme de 8 a 20 (`FIRM_DAYS`), 🟢 frágil de 21 a 59, 🟢 firme a
 partir de 60 (`GREEN_FIRM_DAYS`). É só informação: não muda nenhuma regra (chefões, metas).
-Aparece no selo do card de estudo ("🟡 frágil"), no Dicionário e na tela do card
-("🟡 frágil · volta em 5 dias", sem o nome do estado) e na barra 🚦 Suas palavras do Dashboard.
+Aparece no selo do card de estudo ("🟡 frágil"), ao lado do "Volta em…" depois de responder, nos cards dos 🔢 Números, no Dicionário e na tela do card
+("🟡 frágil · volta em 5 dias", sem o nome do estado) e nas barras do semáforo (ao tocar).
 
 Cartões antigos sem o campo `missed` usam a regra antiga (não-Review = 🔴) até a próxima
 resposta. **Para chefões e mini chefões conta todo card 🟡 ou 🟢** (`countsForBoss`), exatamente o

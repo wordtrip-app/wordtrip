@@ -51,6 +51,11 @@ describe('routeProgress', () => {
     const fewGreen = senses.slice(0, 45).map((s, i) => card(s.id, i < 14 ? 30 : 5))
     expect(routeProgress(cities, phases, fewGreen, [])[0].bossReady).toBe(false)
   })
+  it('counts the firm yellow and green words of a city (the tones of its bar)', () => {
+    const senses = phases[0].senses
+    const cards = [card(senses[0].id, 70), card(senses[1].id, 30), card(senses[2].id, 10), card(senses[3].id, 3)]
+    expect(routeProgress(cities, phases, cards, [])[0].firm).toEqual({ learning: 1, learned: 1 })
+  })
   it('needs every word seen: one word never answered keeps the boss closed', () => {
     const senses = phases[0].senses
     const allButOne = senses.slice(1).map((s, i) => card(s.id, i < 20 ? 30 : 5))

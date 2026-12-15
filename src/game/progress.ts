@@ -1,6 +1,7 @@
 import type { City, Phase } from '../content/types.ts'
 import type { BossAttempt, EnglishLevel, StudyCard, StudyDay } from '../db/db.ts'
 import { addLight, countsForBoss } from '../study/scheduler.ts'
+import { addFirm, type FirmCounts } from '../study/lights.ts'
 import { customsId, isLegEnd } from './customs.ts'
 
 // The road trip: how far the learner has driven (Km), the fuel they have (⛽) and where each
@@ -88,6 +89,8 @@ export interface CityProgress {
   discovering: number
   learning: number
   learned: number
+  /** Firm yellow and green words (the fragile/firm tones of the bar when it is tapped). */
+  firm: FirmCounts
   /** Words at least yellow (learning or learned), from 0 to 1. */
   share: number
   /** Words answered at least once. */
@@ -115,10 +118,12 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
   return cities.map((city) => {
     const senses = phases.find((p) => p.id === city.phaseId)?.senses ?? []
     const counts = { discovering: 0, learning: 0, learned: 0 }
+    const firm = { learning: 0, learned: 0 }
     let ready = 0
     for (const s of senses) {
       const card = bySense.get(s.id)
       if (card) addLight(counts, card.fsrs)
+      if (card) addFirm(firm, card.fsrs)
       if (card && countsForBoss(card.fsrs)) ready++
     }
     const seen = counts.discovering + counts.learning + counts.learned
@@ -135,7 +140,7 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
     if (status === 'done' && !currentFound && isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) currentFound = true
     const goals = bossGoals(total)
     const goalsMet = meetsBossGoals(total, { seen, ready, green: counts.learned })
-    return { city, total, ...counts, seen, share, goals, goalsMet, bossReady: goalsMet || openedBefore.has(city.phaseId), status }
+    return { city, total, ...counts, firm, seen, share, goals, goalsMet, bossReady: goalsMet || openedBefore.has(city.phaseId), status }
   })
 }
 

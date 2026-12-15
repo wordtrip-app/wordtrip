@@ -1,7 +1,7 @@
 import type { Sense, Topic } from '../content/types.ts'
 import { type ReviewEntry, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
-import { addLight, lightOf, type Light } from '../study/scheduler.ts'
-import { toneOf, type FirmCounts } from '../study/lights.ts'
+import { addLight, type Light } from '../study/scheduler.ts'
+import { addFirm, type FirmCounts } from '../study/lights.ts'
 import { localDate } from '../study/session.ts'
 import { wordMiss } from '../workshop/workshop.ts'
 
@@ -18,10 +18,7 @@ export function lightCounts(cards: StudyCard[]): Record<Light, number> {
 /** Yellow and green words that are firm (see toneOf); the other ones of each color are fragile. */
 export function firmCounts(cards: StudyCard[]): FirmCounts {
   const counts: FirmCounts = { learning: 0, learned: 0 }
-  for (const c of cards) {
-    const light = lightOf(c.fsrs)
-    if ((light === 'learning' || light === 'learned') && toneOf(light, c.fsrs.scheduled_days) === 'firm') counts[light]++
-  }
+  for (const c of cards) addFirm(counts, c.fsrs)
   return counts
 }
 
@@ -235,8 +232,7 @@ export function topicStats(cards: StudyCard[], reviews: ReviewEntry[], senses: M
       const s = get(topic)
       s.total++
       addLight(s.counts, card.fsrs)
-      const light = lightOf(card.fsrs)
-      if ((light === 'learning' || light === 'learned') && toneOf(light, card.fsrs.scheduled_days) === 'firm') s.firm[light]++
+      addFirm(s.firm, card.fsrs)
     }
   }
   for (const r of reviews) {
