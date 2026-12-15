@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.118 | 15/12 | #202 | Conteúdo | Lojinha: pacotes Esportes 2 (academia e treino, Do dia a dia), Esportes 3 (Olimpíadas, Especiais) e Esportes 4 (expressões do esporte, Premium), 30 palavras cada |
 | 1.115 | 15/12 | #— | Melhoria | 🧪 Difícil numa revisão por ajuda ou alternativas não estica mais o prazo: a palavra volta em 1/4 do prazo anterior, entre 2 e 20 dias (🟡) |
 | 1.114 | 14/12 | #198 | Melhoria | Barra das cidades no mapa também amplia frágil/firme ao tocar; tom ("🟡 frágil") também depois de responder, nos 🔢 Números e ao completar palavra do Diário |
 | 1.113 | 14/12 | #197 | Correção | Significados, traduções e frases não entregam mais a resposta: grafia britânica (theatre, tyre), abreviações (dormitory) e outras formas da palavra saíram do que aparece antes de responder e foram para a dica 💬 ou os sinônimos; teste novo barra a volta do problema |
