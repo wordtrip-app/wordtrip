@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { InfoIcon } from './Info.tsx'
@@ -10,6 +10,7 @@ import { localDate, saveOutsideLiveQuery } from '../study/session.ts'
 import { useSyncState } from '../sync/useSync.ts'
 import { appInstalled, installTipClosedBefore, syncNeedsTap } from './deviceChecks.ts'
 import { APP_VERSION } from '../version.ts'
+import { applyUpdate, subscribeUpdate, updateReady } from '../pwa/update.ts'
 
 // 📢 Quadro de avisos, at the top of Home: the most urgent notice, and the others behind
 // "Mais N avisos". OK (or the notice's button) takes it off the board; see game/notices.ts.
@@ -26,6 +27,7 @@ async function saveMemory(update: (memory: NoticeMemory) => NoticeMemory | null,
 export default function NoticeBoard({ base, context }: { base: Notice[]; context: Omit<NoticeContext, 'newsFrom' | 'now'> }) {
   const [open, setOpen] = useState(false)
   const sync = useSyncState()
+  const newVersion = useSyncExternalStore(subscribeUpdate, updateReady)
   const [now] = useState(() => new Date())
   const settings = useLiveQuery(() => getSettings())
   const { trip, homeCity, km, leg } = context
@@ -35,6 +37,11 @@ export default function NoticeBoard({ base, context }: { base: Notice[]; context
   )
 
   const device: Notice[] = []
+  if (newVersion) {
+    device.push({ id: 'update', group: 'attention', icon: '🆙', repeat: true, title: 'Versão nova pronta',
+      text: 'Toque em Atualizar agora: o app recarrega em um segundo e nada do seu progresso se perde. Se preferir, ela entra sozinha na próxima vez que você abrir o app.',
+      action: { label: 'Atualizar agora', run: applyUpdate } })
+  }
   if (syncNeedsTap(sync, now.getTime())) {
     device.push({ id: 'sync', group: 'attention', icon: '☁️', repeat: true, title: 'O Google Drive pede um toque',
       text: sync.conflict ? 'Este aparelho e o Drive mudaram ao mesmo tempo: escolha qual viagem fica.' : 'O login do Google expirou. Entre de novo para continuar sincronizando.',
@@ -88,7 +95,8 @@ function NoticeRow({ notice: n, onRead }: { notice: Notice; onRead: (id: string)
         <h3>{n.title}</h3>
         <p>{n.text}</p>
         <div className="row">
-          {n.action && <Link className="button primary" to={n.action.to} onClick={() => onRead(n.id)}>{n.action.label}</Link>}
+          {n.action?.to && <Link className="button primary" to={n.action.to} onClick={() => onRead(n.id)}>{n.action.label}</Link>}
+          {n.action?.run && <button className="button primary" onClick={n.action.run}>{n.action.label}</button>}
           <button className="button" onClick={() => onRead(n.id)}>OK</button>
         </div>
       </div>

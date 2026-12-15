@@ -17,6 +17,8 @@ export interface NewsItem {
 export const NEWS: NewsItem[] = [
   { id: 'notice-board', version: '1.123', icon: '📢', title: 'Chegou o Quadro de avisos',
     text: 'Aqui aparece o que abriu na viagem, o que está esperando por você e as novidades do app. Toque em OK para tirar um aviso.' },
+  { id: 'update-notice', version: '1.124', icon: '🆙', title: 'Atualizar na hora',
+    text: 'Quando sair uma versão nova do app, o quadro avisa e um toque em Atualizar agora já coloca ela para funcionar, sem perder nada.' },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

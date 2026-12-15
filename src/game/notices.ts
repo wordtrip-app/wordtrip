@@ -22,7 +22,7 @@ export interface Notice {
   title: string
   text: string
   /** The button that takes the traveler there; tapping it also counts as read. */
-  action?: { label: string; to: string }
+  action?: { label: string; to?: string; run?: () => void }
   /** Comes back after OK while the reason lasts (3, 6 and 12 days later). */
   repeat?: boolean
   /** Small text after the group label, like the version of a novelty. */
@@ -102,7 +102,7 @@ export function afterShowing(memory: NoticeMemory, candidates: Notice[], shown: 
 }
 
 /** Ids of repeating notices (forgotten when their reason ends). */
-export const REPEATING_PREFIXES = ['idle:', 'stalled:', 'insurance', 'sync', 'workshop', 'rival']
+export const REPEATING_PREFIXES = ['update', 'idle:', 'stalled:', 'insurance', 'sync', 'workshop', 'rival']
 
 /** The memory after OK (or after the action button). */
 export function markRead(memory: NoticeMemory, id: string, now: Date): NoticeMemory {

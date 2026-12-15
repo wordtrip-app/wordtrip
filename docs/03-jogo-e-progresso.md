@@ -200,13 +200,13 @@ dentro do grupo, a ordem em que os motivos são montados.
 
 | Grupo | Avisos |
 |---|---|
-| ❗ Atenção | chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou conflito; leva a Ajustes) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
+| ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou conflito; leva a Ajustes) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
 | 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · escolha de baralho do 🕵️ Who am I? |
 | ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem mini chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
 | 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |
 
 - **OK** ou o botão do aviso marcam lido (`settings.notices`). O que abriu e as novidades não voltam.
-  Lembretes, seguro e Drive voltam **3, 6 e 12 dias** depois de cada OK enquanto o motivo durar;
+  Lembretes, seguro, Drive e versão nova voltam **3, 6 e 12 dias** depois de cada OK enquanto o motivo durar;
   depois descansam até o motivo acabar (o registro é apagado e um motivo novo começa do zero).
 - No máximo **1 lembrete novo por dia** entra no quadro.
 - O aviso some sozinho quando o motivo acaba, mesmo sem OK.

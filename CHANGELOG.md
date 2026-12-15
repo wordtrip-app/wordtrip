@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.124 | 15/12 | #208 | Melhoria | Com o app aberto, ele confere versão nova a cada hora e ao voltar à tela; pronta, o 📢 quadro mostra 🆙 Versão nova pronta com "Atualizar agora" (sem isso, entra na próxima abertura) |
 | 1.123 | 15/12 | #207 | Novidade | 📢 Quadro de avisos no Início (❗ Atenção, 🎉 Abriu, ⏰ Lembrete, 📰 Novidade; OK tira, lembretes voltam em 3/6/12 dias) junta os avisos soltos (chefão, Aduana, seguro, Drive, Oficina, Zé Ferrugem); página 📲 Instalar o app (iPhone, Android, computador) |
 | 1.122 | 15/12 | #206 | Novidade | 🚐 Caravana ganhou no topo o 📲 Convide um amigo para o WordTrip (resumo do app + link para instalar), aberto desde o primeiro dia; o botão do grupo virou "Convidar para o grupo" |
 | 1.121 | 15/12 | #205 | Melhoria | 💎 Platina passa a contar os mini chefões de todos os pacotes da lojinha (comprados ou não; pacote novo aumenta o total) |

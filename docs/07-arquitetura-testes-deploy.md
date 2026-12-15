@@ -59,8 +59,10 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
 ## Build e PWA
 
 - `npm run build` = `tsc -b` + `vite build` (dicionário gerado antes).
-- `vite-plugin-pwa` com `registerType: 'autoUpdate'`: o app se atualiza sozinho na próxima
-  abertura. O conteúdo de `src/content/en/` sai em **um arquivo por nível** (`content-a1`,
+- `vite-plugin-pwa` com `registerType: 'prompt'` (`src/pwa/update.ts`): com internet, a versão
+  nova baixa em segundo plano e entra na próxima abertura do app (fechado de verdade) ou na hora,
+  pelo aviso 🆙 "Versão nova pronta" do 📢 Quadro de avisos ("Atualizar agora" recarrega). Com o
+  app aberto, confere versão nova a cada hora e sempre que ele volta à tela. O conteúdo de `src/content/en/` sai em **um arquivo por nível** (`content-a1`,
   `content-a2`, `content-b1`, `content-b2`) mais `content-shared` (pacotes, IPA, formas verbais
   etc.), separado do código do app (`contentChunk` em `vite.config.ts`). O nível vem do nome do
   arquivo: número da cidade em `phases/NN-*.ts` (até 12 A1, até 24 A2, até 50 B1, depois B2) e
