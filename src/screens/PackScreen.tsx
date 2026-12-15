@@ -17,6 +17,7 @@ import { hasPassed, makeBossQuestions, nextTryAt, passMark, type BossQuestion } 
 import { fmt, fuelBonus, fuelLeft, ownsPack, PACK_BOSS_QUESTIONS, packBossId, packPrice, packProgress, packSlug, shelfInfo } from '../game/shop.ts'
 import { buyPack } from '../shop/store.ts'
 import { LIGHTS } from '../study/lights.ts'
+import { bestPct } from '../game/testStats.ts'
 import { lightOf, type Light } from '../study/scheduler.ts'
 import { timeUntil } from '../study/when.ts'
 import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
@@ -163,7 +164,7 @@ export default function PackScreen() {
               </div>
             </div>
             {beaten ? (
-              <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} e ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
+              <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
             ) : (
               <>
                 {leftLastTry(bossId, attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}

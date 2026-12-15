@@ -23,7 +23,7 @@ import { TOPIC_ICON, TOPIC_PT } from '../game/preview.ts'
 import { levelOf, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
-import { coveredDates, sparesLeft, sparesUsed } from '../game/shop.ts'
+import { coveredDates, packBossId, sparesLeft, sparesUsed } from '../game/shop.ts'
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 import { wordOrigin } from '../content/origin.ts'
@@ -259,7 +259,7 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
       <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
       <TestGroup title="🏆 Chefão Final" tests={tests.filter((t) => isFinalId(t.id))} route={route} />
-      <TestGroup title="📋 Autoescola, nivelamento e pacotes" tests={tests.filter((t) => !isRouteTest(t.id) && !isFinalId(t.id))} route={route} />
+      <TestGroup title="📋 Autoescola e nivelamento" tests={tests.filter((t) => !isRouteTest(t.id) && !isFinalId(t.id) && !isPackTest(t.id))} route={route} />
       {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções', 'Palavras-coringa'] as const).map((trail) => {
         const list = trails.filter((t) => t.trail === trail)
         return list.length > 0 && (
@@ -274,9 +274,13 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
           </details>
         )
       })}
+      <TestGroup title="🏪 Lojinha" tests={tests.filter((t) => isPackTest(t.id))} route={route} />
     </Fold>
   )
 }
+
+/** Mini bosses of the shop packs (ids from packBossId). */
+const isPackTest = (id: string) => id.startsWith(packBossId(''))
 
 /** City bosses and customs: the tests of the map, listed by level. */
 const isRouteTest = (id: string) => id.startsWith('en:') || isCustomsId(id)
