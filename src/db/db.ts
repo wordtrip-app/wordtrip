@@ -68,6 +68,10 @@ export interface Settings {
   legendAt?: Date
   /** Motivational pop-ups already shown (ids like `streak:7`), so each one appears once. */
   cheersShown?: string[]
+  /** 📢 Quadro de avisos: per notice id, the day it first showed and when OK was tapped (game/notices.ts). */
+  notices?: Record<string, { seen?: string; okAt?: string; times?: number }>
+  /** 📢 The app version the traveler reads 📰 news from (news of later versions show on the board). */
+  newsFrom?: string
   /** Modo iniciante: the definition's translation comes open on every card, with no penalty. */
   beginnerMode: boolean
   /** 🧪 Automatic grading (test): the app grades each answer from what the learner did, without the

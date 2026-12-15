@@ -17,7 +17,7 @@
 | Tabela | Chave | Conteúdo |
 |---|---|---|
 | `profile` | `'me'` | nome, personagem, pet, motorhome, cidade de partida, nível declarado |
-| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, 🧪 avaliação automática (`autoGrade`), recuperação, sons, lembrete do seguro, último backup, recados já mostrados, chefões já abertos (`openedBosses`), baralhos do 🕵️ Who am I? escolhidos no mapa (`whoAmIDecks`), versões de migração (`kmScale`, `numbersTrail`) |
+| `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, 🧪 avaliação automática (`autoGrade`), recuperação, sons, lembrete do seguro, último backup, recados já mostrados, 📢 avisos lidos (`notices`) e versão das novidades (`newsFrom`), chefões já abertos (`openedBosses`), baralhos do 🕵️ Who am I? escolhidos no mapa (`whoAmIDecks`), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
 | `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) e, com ele, `expected` e `typed` (desde 1.66, para os Padrões de erros); com a avaliação automática, `autoGraded` e `openedOptions` (desde 1.59) |
 | `days` | data local `YYYY-MM-DD` | tempo ativo, cards, novas (`newCards`, com as de pacote; `packNewCards` só as de pacote; `dueReviewsDone` = respostas que gastaram vaga de revisão do plano), km (`xp`), km do 🕵️ Who am I? (`gameKm`, já dentro de `xp`), respostas de prática, `sessionDone`, `exerciseDone` |

@@ -1,0 +1,37 @@
+// 📰 Novidades do app, shown once each on the 📢 Quadro de avisos. Add a line here in the PR that
+// brings something the traveler should know about: new packs or challenges, and technical changes
+// they will notice. Newest last; ids never change.
+
+import type { Notice } from './notices.ts'
+
+export interface NewsItem {
+  id: string
+  /** The app version that brought it (src/version.ts). */
+  version: string
+  icon: string
+  title: string
+  text: string
+  action?: { label: string; to: string }
+}
+
+export const NEWS: NewsItem[] = [
+  { id: 'notice-board', version: '1.123', icon: '📢', title: 'Chegou o Quadro de avisos',
+    text: 'Aqui aparece o que abriu na viagem, o que está esperando por você e as novidades do app. Toque em OK para tirar um aviso.' },
+]
+
+/** The version a traveler starts reading news from: someone already traveling before the board sees its news. */
+export const NEWS_BEFORE_BOARD = '1.122'
+
+/** Compares "1.9" and "1.123" as versions, not as text. */
+export function versionAfter(a: string, b: string): boolean {
+  const [a1, a2 = 0] = a.split('.').map(Number)
+  const [b1, b2 = 0] = b.split('.').map(Number)
+  return a1 !== b1 ? a1 > b1 : a2 > b2
+}
+
+/** The news newer than `from`, as notices. */
+export function newsNotices(from: string, news: NewsItem[] = NEWS): Notice[] {
+  return news.filter((n) => versionAfter(n.version, from)).map((n) => ({
+    id: `news:${n.id}`, group: 'news', icon: n.icon, title: n.title, text: n.text, action: n.action, tag: `v${n.version}`,
+  }))
+}

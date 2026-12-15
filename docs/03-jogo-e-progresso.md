@@ -192,6 +192,30 @@ As trilhas da Autoescola não esperam a viagem: dentro de cada uma, o mini chef�
 desafio. O que está adiante da viagem mostra **💡 Recomendado ao …** (componente `Recommend`);
 os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`.
 
+## 📢 Quadro de avisos (`notices.ts`, `noticeStore.ts`, `news.ts`, componente `NoticeBoard`)
+
+No Início (docs/05). Cada aviso tem id estável, grupo, ícone, título, uma linha e, se couber, um
+botão que leva até lá. Ordem: **❗ Atenção** > **🎉 Abriu** > **⏰ Lembrete** > **📰 Novidade**;
+dentro do grupo, a ordem em que os motivos são montados.
+
+| Grupo | Avisos |
+|---|---|
+| ❗ Atenção | chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou conflito; leva a Ajustes) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
+| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · escolha de baralho do 🕵️ Who am I? |
+| ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem mini chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
+| 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |
+
+- **OK** ou o botão do aviso marcam lido (`settings.notices`). O que abriu e as novidades não voltam.
+  Lembretes, seguro e Drive voltam **3, 6 e 12 dias** depois de cada OK enquanto o motivo durar;
+  depois descansam até o motivo acabar (o registro é apagado e um motivo novo começa do zero).
+- No máximo **1 lembrete novo por dia** entra no quadro.
+- O aviso some sozinho quando o motivo acaba, mesmo sem OK.
+- Primeira vez: quem já viajava começa com os 🎉 atuais marcados como lidos e lê as novidades a
+  partir da 1.122; quem começa agora lê a partir da versão instalada.
+- **Novidade nova:** acrescente uma linha em `NEWS` no PR que traz algo que o viajante deve saber
+  (pacotes, desafios, mudanças técnicas visíveis), com a versão do PR. Ids nunca mudam.
+- Sem servidor, o quadro só existe com o app aberto: não há notificação no celular.
+
 ## Lojinha "Parada no posto" (`shop.ts`)
 
 - Aberta desde o início. A rota é sempre grátis; a lojinha só vende o que fica fora dela. Dicas e

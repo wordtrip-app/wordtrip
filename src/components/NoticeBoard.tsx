@@ -1,0 +1,97 @@
+import { useEffect, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Link } from 'react-router-dom'
+import { InfoIcon } from './Info.tsx'
+import { db, getSettings } from '../db/db.ts'
+import { afterShowing, boardNotices, firstMemory, GROUP_LABEL, markRead, type Notice, type NoticeMemory } from '../game/notices.ts'
+import { NEWS_BEFORE_BOARD } from '../game/news.ts'
+import { trailAndExtraNotices, type NoticeContext } from '../game/noticeStore.ts'
+import { localDate, saveOutsideLiveQuery } from '../study/session.ts'
+import { useSyncState } from '../sync/useSync.ts'
+import { appInstalled, installTipClosedBefore, syncNeedsTap } from './deviceChecks.ts'
+import { APP_VERSION } from '../version.ts'
+
+// 📢 Quadro de avisos, at the top of Home: the most urgent notice, and the others behind
+// "Mais N avisos". OK (or the notice's button) takes it off the board; see game/notices.ts.
+
+async function saveMemory(update: (memory: NoticeMemory) => NoticeMemory | null, newsFrom?: string) {
+  await saveOutsideLiveQuery(async () => {
+    const settings = await getSettings()
+    const next = update(settings.notices ?? {})
+    if (!next && (!newsFrom || settings.newsFrom)) return
+    await db.settings.put({ ...settings, notices: next ?? settings.notices ?? {}, newsFrom: settings.newsFrom ?? newsFrom })
+  })
+}
+
+export default function NoticeBoard({ base, context }: { base: Notice[]; context: Omit<NoticeContext, 'newsFrom' | 'now'> }) {
+  const [open, setOpen] = useState(false)
+  const sync = useSyncState()
+  const [now] = useState(() => new Date())
+  const settings = useLiveQuery(() => getSettings())
+  const { trip, homeCity, km, leg } = context
+  const extra = useLiveQuery(
+    () => trailAndExtraNotices({ trip, homeCity, km, leg, now, newsFrom: settings?.newsFrom ?? APP_VERSION }),
+    [trip, homeCity, km, leg, now, settings?.newsFrom],
+  )
+
+  const device: Notice[] = []
+  if (syncNeedsTap(sync, now.getTime())) {
+    device.push({ id: 'sync', group: 'attention', icon: '☁️', repeat: true, title: 'O Google Drive pede um toque',
+      text: sync.conflict ? 'Este aparelho e o Drive mudaram ao mesmo tempo: escolha qual viagem fica.' : 'O login do Google expirou. Entre de novo para continuar sincronizando.',
+      action: { label: 'Ir para Ajustes ›', to: '/ajustes' } })
+  }
+  if (!appInstalled() && !installTipClosedBefore()) {
+    device.push({ id: 'install', group: 'attention', icon: '📲', title: 'Instale o WordTrip na tela inicial',
+      text: 'Abre como um app, funciona sem internet e o celular protege melhor o seu progresso.', action: { label: 'Como instalar ›', to: '/instalar' } })
+  }
+  const candidates = extra ? [...base, ...device, ...extra] : null
+  const memory = settings?.notices
+  const today = localDate(now)
+  const shown = candidates && memory ? boardNotices(candidates, memory, now, today) : []
+
+  // First run: what the traveler already knows starts as read. Then each notice shown gets its day.
+  useEffect(() => {
+    if (!candidates || !settings) return
+    if (!settings.notices) {
+      void db.cards.count().then((cards) => saveMemory(() => firstMemory(candidates, now), cards > 0 ? NEWS_BEFORE_BOARD : APP_VERSION))
+      return
+    }
+    if (afterShowing(settings.notices, candidates, shown, today)) void saveMemory((m) => afterShowing(m, candidates, shown, today))
+    // No dependency list: candidates are new arrays on every render, and this writes only when something changed.
+  })
+
+  if (!shown.length) return null
+  const read = (id: string) => void saveMemory((m) => markRead(m, id, new Date()))
+  const [first, ...rest] = shown
+  return (
+    <div className="card notice-board">
+      <h2 className="board-head">📢 Quadro de avisos <InfoIcon>Aqui aparece o que abriu na viagem, o que está esperando por você e as novidades do app, do mais urgente para o menos. Toque em OK para tirar um aviso. Os lembretes voltam depois de alguns dias se o motivo continuar.</InfoIcon>
+        <span className="board-count">{shown.length === 1 ? '1 aviso' : `${shown.length} avisos`}</span></h2>
+      <NoticeRow notice={first} onRead={read} />
+      {rest.length > 0 && open && <div className="notice-list">{rest.map((n) => <NoticeRow key={n.id} notice={n} onRead={read} />)}</div>}
+      {rest.length > 0 && (
+        <button className="board-more" onClick={() => setOpen(!open)}>
+          {open ? '▴ Mostrar menos' : `▾ Mais ${rest.length === 1 ? '1 aviso' : `${rest.length} avisos`}`}
+          {!open && <span aria-hidden="true">{rest.slice(0, 6).map((n) => n.icon).join(' ')}</span>}
+        </button>
+      )}
+    </div>
+  )
+}
+
+function NoticeRow({ notice: n, onRead }: { notice: Notice; onRead: (id: string) => void }) {
+  return (
+    <div className="notice">
+      <div className="notice-icon" aria-hidden="true">{n.icon}</div>
+      <div className="notice-body">
+        <p className={`notice-tag ${n.group}`}>{GROUP_LABEL[n.group]}{n.tag && ` · ${n.tag}`}</p>
+        <h3>{n.title}</h3>
+        <p>{n.text}</p>
+        <div className="row">
+          {n.action && <Link className="button primary" to={n.action.to} onClick={() => onRead(n.id)}>{n.action.label}</Link>}
+          <button className="button" onClick={() => onRead(n.id)}>OK</button>
+        </div>
+      </div>
+    </div>
+  )
+}

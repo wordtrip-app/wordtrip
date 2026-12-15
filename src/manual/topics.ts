@@ -540,6 +540,18 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'avisos',
+        title: '📢 Quadro de avisos',
+        bullets: [
+          'No Início, logo abaixo dos números da viagem. Mostra o aviso mais urgente; "Mais N avisos" abre os outros.',
+          'Ordem: ❗ Atenção (chefão, Aduana, seguro, Google Drive, instalar o app), 🎉 Abriu (cidade, peça nova, desafio que chegou na hora recomendada, prateleira da lojinha, baralho do Who am I?), ⏰ Lembrete e 📰 Novidade do app.',
+          'Lembretes: IPA ou Números 5 dias sem treino com 5 revisões vencidas; desafio de Gramática, Ditado ou Direções começado e parado há 7 dias; Oficina e Zé Ferrugem.',
+          'OK (ou o botão do aviso) tira o aviso. O que abriu e as novidades não voltam; lembretes voltam depois de 3, 6 e 12 dias se o motivo continuar. No máximo 1 lembrete novo por dia.',
+          'O aviso some sozinho quando deixa de fazer sentido. O quadro só aparece com o app aberto: não há notificação no celular.',
+          'Instalar o app: Ajustes → 📘 Ajuda → 📲 Instalar o app, com os passos do iPhone (Safari e Chrome), do Android e do computador.',
+        ],
+      },
+      {
         id: 'recados',
         title: '🎉 Recados de incentivo',
         bullets: [

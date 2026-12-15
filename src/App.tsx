@@ -13,6 +13,7 @@ import FinalBoss from './screens/FinalBoss.tsx'
 import JourneyMap from './screens/Map.tsx'
 import Manual from './screens/Manual.tsx'
 import Tips from './screens/Tips.tsx'
+import Install from './screens/Install.tsx'
 import School from './screens/School.tsx'
 import Placement from './screens/Placement.tsx'
 import Revisit from './screens/Revisit.tsx'
@@ -146,6 +147,7 @@ export default function App() {
             <Route path="/ajustes" element={<Settings />} />
             <Route path="/manual" element={<Manual />} />
             <Route path="/dicas" element={<Tips />} />
+            <Route path="/instalar" element={<Install />} />
             <Route path="/autoescola" element={<School />} />
             <Route path="/nivelamento" element={<Placement />} />
           </Routes>
