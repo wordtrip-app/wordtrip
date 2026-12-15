@@ -1021,3 +1021,6 @@ details.shelf > summary h2 { display: inline; }
 .radio-pick p { margin: 0 0 6px; }
 .radio-translation { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
 .garage-line a { white-space: nowrap; font-weight: 600; color: var(--primary); }
+.lyric p { margin: 0 0 6px; line-height: 1.9; }
+.lyric .pt-line { display: block; line-height: 1.4; }
+.lyric-blank { width: auto; min-width: 4ch; padding: 2px 6px; margin: 0 2px; border: 0; border-bottom: 2px solid var(--primary); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; }

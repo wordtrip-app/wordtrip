@@ -8,9 +8,9 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ✅ **🕵️ Who am I?: os outros 5 baralhos** (Profissões, Comida, Objetos de casa, Filmes e séries,
-  Negócios e finanças), 30 cartas de 10 pistas cada, 2 ou 3 por PR. O jogo e Lugares dos EUA já
-  estão prontos (docs/04).
+- ✅ **🕵️ Who am I?: os 4 baralhos que faltam** (Comida, Objetos de casa, Filmes e séries,
+  Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O
+  jogo, Lugares dos EUA e Profissões já estão prontos (docs/04).
 - ✅ **Voucher do Who am I? na prateleira 4 Premium** da lojinha: abre um baralho sem esperar a
   escolha do mapa. Preço a definir na frente da lojinha.
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
@@ -20,10 +20,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 
 - ✅ **📻 Rádio, próximas entregas** (maquete aprovada em 13/12, `/mnt/project-files/radio/`):
-  PR 2 = 🎵 Complete a letra (versos da música em ordem, com as palavras escolhidas em branco) e
-  mini chefão da música (20 perguntas, 70%, abre como os pacotes, 🥇🥈🥉 só na página e na
-  estação, sem ⛽, fora de Provas, 💎 e 💯); PR 3 = 🎧 Ditado dos versos. Depois: editar a música
-  (versos e cards) sem apagar.
+  PR 3 = 🎧 Ditado dos versos. Depois: editar a música (versos e cards) sem apagar.
 
 ## Lojinha (Parada no posto)
 

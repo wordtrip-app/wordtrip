@@ -338,7 +338,7 @@ export const MANUAL: ManualGroup[] = [
           'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
           '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
           '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
-          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. Os outros 5 (Profissões, Comida, Objetos de casa, Filmes e séries, Negócios e finanças) chegam aos poucos; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
+          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. 👩‍⚕️ Profissões já está pronto, e os outros (Comida, Objetos de casa, Filmes e séries, Negócios e finanças) chegam aos poucos; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
         ],
       },
       {
@@ -400,6 +400,8 @@ export const MANUAL: ManualGroup[] = [
           'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
           'O app já marca as palavras que ele ainda não ensina. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
           'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e entram no estudo do dia, mas não liberam chefões.',
+          '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
+          '**🎤 Mini chefão:** até 20 perguntas com os cards da música. Abre como o dos pacotes (todas vistas, 80% amarelas ou verdes e 30% verdes). Vence com 70% (🥇); 🥈 a partir de 50% e 🥉 a partir de 30%. Não dá ⛽ e não entra nas Provas, na 💎 Platina nem no 💯.',
           'Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
           'O app não traz letras prontas. A letra fica no seu aparelho e no seu backup.',
         ],

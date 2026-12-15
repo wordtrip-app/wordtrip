@@ -51,3 +51,17 @@ export async function createSong({ title, song, picks }: NewSong): Promise<numbe
     return songId
   })
 }
+
+/** Saves a try of the song's mini-boss in the song (outside the trip's tests). */
+export async function saveSongBossTry(songId: number, t: { at: Date; correct: number; total: number }): Promise<void> {
+  const d = await db.detours.get(songId)
+  if (!d?.song) return
+  await db.detours.update(songId, { song: { ...d.song, bossTries: [...(d.song.bossTries ?? []), t] } })
+}
+
+/** Keeps the best share of "Complete a letra". */
+export async function saveLyricsScore(songId: number, share: number): Promise<void> {
+  const d = await db.detours.get(songId)
+  if (!d?.song || (d.song.lyricsBest ?? -1) >= share) return
+  await db.detours.update(songId, { song: { ...d.song, lyricsBest: share } })
+}

@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { InfoIcon } from '../components/Info.tsx'
 import { db } from '../db/db.ts'
+import { songMedal } from '../radio/boss.ts'
 import { stationsOf } from '../radio/radio.ts'
 
 /** "Rádio": the learner's songs, one station per genre, then artist and title alphabetically. */
@@ -11,7 +12,7 @@ export default function Radio() {
     const entries = await db.explorer.where('detourId').above(0).toArray()
     return all.flatMap((d) =>
       d.song && d.id !== undefined
-        ? [{ id: d.id, title: d.name, titlePt: d.song.titlePt, artist: d.song.artist, genre: d.song.genre, cards: entries.filter((e) => e.detourId === d.id).length }]
+        ? [{ id: d.id, title: d.name, titlePt: d.song.titlePt, artist: d.song.artist, genre: d.song.genre, cards: entries.filter((e) => e.detourId === d.id).length, medal: songMedal(d.song.bossTries) }]
         : [],
     )
   })
@@ -51,7 +52,7 @@ export default function Radio() {
                       <li key={s.id}>
                         <Link to={`/radio/${s.id}`} className="row-between">
                           <span>{s.title}{s.titlePt && <span className="muted"> · {s.titlePt}</span>}</span>
-                          <span className="muted">{s.cards}</span>
+                          <span className="muted">{s.cards}{s.medal && ` · ${s.medal}`}</span>
                         </Link>
                       </li>
                     ))}
