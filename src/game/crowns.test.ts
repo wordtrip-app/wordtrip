@@ -8,6 +8,7 @@ import { finalRoundId } from './finalBoss.ts'
 import { packBossId } from './shop.ts'
 import { TRAIL_BOSSES } from './trailBosses.ts'
 import { PLACES } from '../content/en/whoami/places.ts'
+import { DECKS } from '../content/en/whoami/index.ts'
 
 const at = new Date('2026-12-12T12:00:00Z')
 const run = (phaseId: string, correct: number, total: number, extra: Partial<BossAttempt> = {}): BossAttempt =>
@@ -69,8 +70,8 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     const deck = tests.find((t) => t.id === 'whoami-deck:places')!
     expect(deck).toMatchObject({ block: 'school', size: 30, best: 0.7, gold: true })
     const groups = platinumGroups(tests, [])
-    expect(groups.find((g) => g.id === 'whoami')).toMatchObject({ gold: 1, total: 1 })
-    expect(groups.find((g) => g.id === 'trails')!.total).toBe(tests.filter((t) => t.block === 'school').length - 2) // without the CNH and the deck
+    expect(groups.find((g) => g.id === 'whoami')).toMatchObject({ gold: 1, total: DECKS.filter((d) => d.cards.length).length })
+    expect(groups.find((g) => g.id === 'trails')!.total).toBe(tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:')).length - 1) // without the CNH and the decks
   })
 
   it('reads the trail mini bosses from their saved rows', () => {
