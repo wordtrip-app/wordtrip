@@ -8,9 +8,9 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ✅ **🕵️ Who am I?: os outros 5 baralhos** (Profissões, Comida, Objetos de casa, Filmes e séries,
-  Negócios e finanças), 30 cartas de 10 pistas cada, 2 ou 3 por PR. O jogo e Lugares dos EUA já
-  estão prontos (docs/04).
+- ✅ **🕵️ Who am I?: os 4 baralhos que faltam** (Comida, Objetos de casa, Filmes e séries,
+  Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O
+  jogo, Lugares dos EUA e Profissões já estão prontos (docs/04).
 - ✅ **Voucher do Who am I? na prateleira 4 Premium** da lojinha: abre um baralho sem esperar a
   escolha do mapa. Preço a definir na frente da lojinha.
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);

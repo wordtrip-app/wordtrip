@@ -85,8 +85,8 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 - Jogo de adivinhar no estilo Perfil. Peça do painel (`whoami`): aparece trancada com a CNH e abre
   ao passar na 🛂 Aduana do B1 (`customs:B1`).
 - 6 baralhos de 30 cartas (`DECKS`): 🏞️ Lugares dos EUA, 👩‍⚕️ Profissões, 🍔 Comida, 🛋️ Objetos
-  de casa, 🎬 Filmes e séries, 💼 Negócios e finanças. Só Lugares dos EUA tem cartas; os outros
-  mostram 🚧 Em breve.
+  de casa, 🎬 Filmes e séries, 💼 Negócios e finanças. Lugares dos EUA e Profissões têm cartas;
+  os outros mostram 🚧 Em breve.
 - **Desbloqueio:** Lugares dos EUA é o presente da Aduana do B1. Vencer o chefão das cidades 56, 62,
   68, 74 e 80 (`CHOICE_MILESTONES`) dá **uma escolha**: o aluno escolhe qual baralho abrir
   (`settings.whoAmIDecks`), sem poder trocar depois. Voucher na prateleira Premium da lojinha: ainda não feito.
