@@ -37,7 +37,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // prompt: the new version waits for the next launch or the 📢 "Atualizar agora" (src/pwa/update.ts).
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'icons/icon.svg'],
       manifest: {
         name: 'WordTrip',
