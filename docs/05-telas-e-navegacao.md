@@ -31,7 +31,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
 | `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Manaus) |
 | `/hotel`, `/radio` | Hotel, Radio | peças |
-| `/radio/nova`, `/radio/:id` | RadioNew, RadioSong | nova música; página da música |
+| `/radio/nova`, `/radio/:id`, `/radio/:id/letra` | RadioNew, RadioSong, RadioLyrics | nova música; página da música (com mini chefão); 🎵 Complete a letra |
 | `/autoescola`, `/nivelamento` | School, Placement | |
 | `/manual`, `/dicas` | Manual, Tips | manual do app e "Como estudar melhor" |
 

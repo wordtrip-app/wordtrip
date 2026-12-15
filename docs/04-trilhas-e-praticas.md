@@ -322,6 +322,19 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
     Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km e entra no estudo do dia, mas
     não libera chefões e fica fora de Provas, 💎 e 💯. Apagar a música apaga os cards próprios; as
     palavras da rota continuam na rota.
+  - **🎵 Complete a letra** (`/radio/:id/letra`, `src/radio/boss.ts`): os versos da música em
+    ordem, com as palavras escolhidas em branco (`lyricParts`; palavras da rota acham a forma no
+    verso com `makeGap`). Um verso por vez, com "Ver a tradução do verso"; versos sem lacuna
+    aparecem em cinza. Correção igual à dos cards (`checkAnswer`). É treino: não mexe na agenda.
+    Guarda a melhor % (`song.lyricsBest`), mostrada no botão.
+  - **🎤 Mini chefão da música:** até 20 perguntas escritas com os cards já estudados (todos, no
+    modo desenvolvedor), sem tradução nem dica, como o dos pacotes. Abre com 100% vistas, 80%
+    amarelas ou verdes e 30% verdes; enfrentado uma vez, fica aberto. Vence com 70% (🥇); 🥈 a
+    partir de 50% e 🥉 a partir de 30% (melhor tentativa). 2 tentativas seguidas, depois 24 h;
+    vencido, encerra. Erros voltam para 🔴. As tentativas ficam na própria música
+    (`song.bossTries`), fora de `bossAttempts`: não dão ⛽ e ficam fora de Provas, 💎 e 💯. A
+    medalha aparece na página e ao lado da música na estação.
   - **Telas:** `/radio` = estações por gênero (retráteis fechados, "N músicas"), artista e música
-    em ordem alfabética; `/radio/nova` = formulário e escolha; `/radio/:id` = semáforo, 📚 Estudar
-    e os cards. 🎵 Complete a letra e 🎧 Ditado aparecem como "em breve" (docs/10).
+    em ordem alfabética, com cards e medalha; `/radio/nova` = formulário e escolha; `/radio/:id` =
+    semáforo, 📚 Estudar, 🎵 Complete a letra, mini chefão e os cards. 🎧 Ditado aparece como "em
+    breve" (docs/10).
