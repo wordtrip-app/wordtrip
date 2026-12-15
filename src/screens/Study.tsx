@@ -598,13 +598,11 @@ function AutoGradeNote({ grade, input }: { grade: AutoGrade; input: AutoGradeInp
   )
 }
 
-/** When the card comes back, with the dot of the color it will have. */
+/** When the card comes back (its new light shows in the card's top badge). */
 function LightChange({ after, at }: { after: StudyCard; at: Date }) {
-  const back = timeUntil(after.fsrs.due, at)
   return (
     <p className="light-change">
-      <span className="muted">Volta {back}</span>
-      <ToneBadge fsrs={after.fsrs} />
+      <span className="muted">Volta {timeUntil(after.fsrs.due, at)}</span>
     </p>
   )
 }
