@@ -35,8 +35,9 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(byId.customs).toMatchObject({ gold: 1, total: 4 })
     expect(byId.final).toMatchObject({ gold: 0, total: 1 })
     expect(byId.cnh).toMatchObject({ gold: 1, total: 1 })
-    // Shop packs stay out of the Platina.
-    expect(platinumScore(groups).gold).toBe(3)
+    // Shop packs count too, bought or not.
+    expect(byId.packs).toMatchObject({ gold: 1, total: packs.length })
+    expect(platinumScore(groups).gold).toBe(4)
     expect(platinumScore(groups).won).toBe(false)
   })
 

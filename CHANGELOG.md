@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.121 | 15/12 | #205 | Melhoria | 💎 Platina passa a contar os mini chefões de todos os pacotes da lojinha (comprados ou não; pacote novo aumenta o total) |
 | 1.120 | 15/12 | #204 | Melhoria | Pacote vencido mostra a melhor nota do mini-chefão ao lado da data; em Dashboard → Provas a 🏪 Lojinha ganhou retrátil próprio abaixo das trilhas |
 | 1.119 | 15/12 | #203 | Melhoria | Depois de responder, o rodapé mostra só "Volta em…" (o semáforo já atualiza no selo do topo do card) |
 | 1.118 | 15/12 | #202 | Conteúdo | Lojinha: pacotes Esportes 2 (academia e treino, Do dia a dia), Esportes 3 (Olimpíadas, Especiais) e Esportes 4 (expressões do esporte, Premium), 30 palavras cada |
