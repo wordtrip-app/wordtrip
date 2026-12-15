@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.118 | 15/12 | #202 | Conteúdo | Lojinha: pacotes Esportes 2 (academia e treino, Do dia a dia), Esportes 3 (Olimpíadas, Especiais) e Esportes 4 (expressões do esporte, Premium), 30 palavras cada |
 | 1.117 | 15/12 | #201 | Novidade | 📻 Rádio: 🎵 Complete a letra (versos em ordem com as palavras da música em branco, sem mexer na agenda) e 🎤 mini chefão da música (até 20 perguntas, 70% = 🥇, 🥈 50%, 🥉 30%; sem ⛽, fora de Provas, 💎 e 💯) |
 | 1.116 | 15/12 | #200 | Conteúdo | 🕵️ Who am I?: baralho 👩‍⚕️ Profissões (30 cartas de 10 pistas) |
 | 1.115 | 15/12 | #— | Melhoria | 🧪 Difícil numa revisão por ajuda ou alternativas não estica mais o prazo: a palavra volta em 1/4 do prazo anterior, entre 2 e 20 dias (🟡) |

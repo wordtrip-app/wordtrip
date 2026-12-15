@@ -121,6 +121,9 @@ em `examples/`; Santa Fe em diante já nascem com 3 frases no próprio card.
    das formas (`FORM_IPA` em `wordIpa.ts`).
 5. Tema em níveis: um arquivo por nível (`health1.ts`, id `en:pack:health-1`, nome "Saúde 1: …"),
    cada nível uma prateleira acima do anterior.
+   Nível "Expressões" (ex.: `sports4.ts`): expressões idiomáticas do tema com `pos` `expression`
+   (ou `noun`), resposta igual à expressão inteira (frase no imperativo, futuro, modal ou presente
+   sem flexão) e nenhuma repetida dos `phrases/b2-*.ts` (conferir com grep; o teste não pega).
 
 Ditado temático: entrada nova em `dictationPacks` (`dictation/packs.ts`), id `en:dict:<slug>`, 20
 frases sem algarismos e sem aspas, com tradução.
