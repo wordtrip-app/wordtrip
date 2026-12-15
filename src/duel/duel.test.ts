@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { getSense, phases } from '../content/index.ts'
 import type { StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { caravanInvite, challengeOf, challengeProgress, CHALLENGES, weekStart } from './caravan.ts'
+import { appInvite, caravanInvite, challengeOf, challengeProgress, CHALLENGES, weekStart } from './caravan.ts'
 import { decodeDuel, duelLink, DUEL_QUESTIONS, encodeDuel, makeDuelQuestions, outcomeOf, type Duel } from './duel.ts'
 
 function seeded(seed = 7) {
@@ -73,5 +73,12 @@ describe('caravan', () => {
 
   it('writes the invite with the app link', () => {
     expect(caravanInvite('https://example.com/wordtrip/', 'Ana')).toContain('https://example.com/wordtrip/')
+  })
+
+  it('writes the app invite with the link at the end and the name only when known', () => {
+    const invite = appInvite('https://example.com/wordtrip/', 'Ana')
+    expect(invite.endsWith('https://example.com/wordtrip/')).toBe(true)
+    expect(invite).toContain('(convite de Ana)')
+    expect(appInvite('https://example.com/wordtrip/')).not.toContain('convite de')
   })
 })

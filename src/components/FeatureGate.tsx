@@ -8,8 +8,10 @@ import { useDevMode } from '../dev.ts'
 
 // Wraps the screen of a panel feature: until its milestone, the 🔒 button (or a link straight to
 // it) opens a peek instead of the screen: what it does, a small sample and what opens it.
+// `openPart` is a piece that works from day one (the app invite in the Caravana): it shows above
+// the lock, and the lock then speaks of "the rest".
 
-export default function FeatureGate({ id, children }: { id: FeatureId; children: ReactNode }) {
+export default function FeatureGate({ id, children, openPart }: { id: FeatureId; children: ReactNode; openPart?: ReactNode }) {
   const state = useTripState()
   const dev = useDevMode()
   if (!state) return null
@@ -24,12 +26,13 @@ export default function FeatureGate({ id, children }: { id: FeatureId; children:
         {block && <p className="eyebrow">{BLOCK_TITLE[block]}</p>}
         <h1>{feature.icon} {feature.name}</h1>
       </div>
+      {openPart}
       <div className="lock-bar">
-        🔒 Abre ao {milestoneText(feature.opens, state.homeCity)}
+        🔒 {openPart ? `O resto da ${feature.name} abre` : 'Abre'} ao {milestoneText(feature.opens, state.homeCity)}
         {left.length > 0 && <small>{citiesLeftText(left)}</small>}
       </div>
       <div className="card">
-        <h2>O que tem aqui</h2>
+        <h2>{openPart ? 'O que mais tem aqui' : 'O que tem aqui'}</h2>
         {peek ? <ul className="peek-list">{peek.does.map((line) => <li key={line}>{line}</li>)}</ul> : <p>{feature.about}</p>}
       </div>
       {peek && (

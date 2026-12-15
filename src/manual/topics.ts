@@ -560,6 +560,7 @@ export const MANUAL: ManualGroup[] = [
         title: '🚐 Caravana e duelo',
         bullets: [
           'A **Caravana** fica no Início, para estudar com os amigos.',
+          '**📲 Convide um amigo para o WordTrip:** uma mensagem com um resumo do app e o link para instalar. Funciona desde o primeiro dia; o resto da Caravana abre no chefão da cidade 1.',
           '**Monte sua caravana:** uma mensagem pronta para criar um grupo no WhatsApp.',
           '**Desafio da semana:** uma meta igual para todos (km, dias, minutos ou cards), de segunda a domingo.',
           '**Duelo por link:** 10 perguntas com palavras que você já estudou. Mande o link, o amigo responde às mesmas e devolve o placar.',
