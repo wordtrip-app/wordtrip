@@ -102,6 +102,28 @@ function capUntyped(card: FsrsCard, now: Date): FsrsCard {
   return { ...card, scheduled_days: UNTYPED_MAX_DAYS, due: new Date(now.getTime() + UNTYPED_MAX_DAYS * 86_400_000) }
 }
 
+/** Difícil on a review that needed help: the share of the last interval the card comes back in, and its bounds. */
+export const HARD_REVIEW = { share: 1 / 4, minDays: 2, maxDays: UNTYPED_MAX_DAYS } as const
+
+/**
+ * FSRS reads Difícil as "recalled with effort" and still stretches the interval (a 60-day green
+ * card would come back in about 4 months). When the learner needed help or the options to recall a
+ * card already in review, the word comes back in a quarter of its last interval instead, between 2
+ * and 20 days (yellow), and its stability drops to that interval so the next answers grow from there.
+ */
+export function shrinkAfterHardReview(before: FsrsCard, after: TrackedCard, now: Date): TrackedCard {
+  if (before.state !== State.Review || after.state !== State.Review || answeredToday(before, now)) return after
+  const { share, minDays, maxDays } = HARD_REVIEW
+  const days = Math.min(maxDays, Math.max(minDays, Math.round(before.scheduled_days * share)))
+  if (days >= after.scheduled_days) return after
+  return {
+    ...after,
+    scheduled_days: days,
+    due: new Date(now.getTime() + days * 86_400_000),
+    stability: Math.min(after.stability, days),
+  }
+}
+
 /**
  * Applies an answer to a card: FSRS scheduling plus the multiple-choice → typing rule.
  * - A card never typed right goes to typing after 1 right choice with score ≥ 7 ("Bom"/"Fácil"),
@@ -116,8 +138,11 @@ export function applyReview(
   score: number,
   correct: boolean,
   now: Date,
+  /** Difícil on a review that needed help or the options: see shrinkAfterHardReview. */
+  opts: { shrinkHard?: boolean } = {},
 ): StudyCard {
   let next = step(card.fsrs, now, rating)
+  if (opts.shrinkHard && rating === Rating.Hard) next = shrinkAfterHardReview(card.fsrs, next, now)
   let { mode, choiceStreak, typingFailStreak } = card
   const typedRight = card.typedRight || (mode === 'typing' && correct)
 

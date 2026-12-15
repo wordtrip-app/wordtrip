@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { autoGrade, autoReason, type AutoGradeInput } from './autoGrade.ts'
-import { applySuperEasy, lightOf, newStudyCard } from './scheduler.ts'
+import { createEmptyCard, Rating, State } from 'ts-fsrs'
+import { applyReview, applySuperEasy, lightOf, newStudyCard } from './scheduler.ts'
 
 const base: AutoGradeInput = {
   correct: true, typed: true, typo: false, usedTranslation: false, usedHint: false, isNew: true, superEasyAllowed: true,
@@ -60,5 +61,30 @@ describe('Super Fácil scheduling', () => {
       expect(card.typedRight).toBe(true)
       expect(card.mode).toBe('typing')
     }
+  })
+})
+
+describe('Difícil on a review that needed help', () => {
+  const now = new Date('2026-12-14T12:00:00Z')
+  const reviewCard = (days: number) => {
+    const last = new Date(now.getTime() - days * 86_400_000)
+    const fsrs = { ...createEmptyCard(last), state: State.Review, stability: days, difficulty: 5, last_review: last, due: now, scheduled_days: days, reps: 5, missed: false }
+    return { ...newStudyCard('en:go:v:1', 'route', last, 'typing'), fsrs, typedRight: true }
+  }
+
+  it('comes back in a quarter of the last interval, between 2 and 20 days (yellow)', () => {
+    for (const [before, after] of [[60, 15], [100, 20], [30, 8], [5, 2]]) {
+      const card = applyReview(reviewCard(before), Rating.Hard, 5, true, now, { shrinkHard: true })
+      expect(card.fsrs.scheduled_days).toBe(after)
+      expect(card.fsrs.stability).toBeLessThanOrEqual(after)
+      expect(lightOf(card.fsrs)).toBe('learning')
+    }
+  })
+
+  it('keeps plain FSRS without the option (form slip) or on a learning card', () => {
+    expect(applyReview(reviewCard(60), Rating.Hard, 5, true, now).fsrs.scheduled_days).toBeGreaterThan(60)
+    const learning = newStudyCard('en:go:v:1', 'route', now)
+    const plain = applyReview(learning, Rating.Hard, 5, true, now)
+    expect(applyReview(learning, Rating.Hard, 5, true, now, { shrinkHard: true }).fsrs.scheduled_days).toBe(plain.fsrs.scheduled_days)
   })
 })
