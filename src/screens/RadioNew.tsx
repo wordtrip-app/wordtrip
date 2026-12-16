@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { getPackOfSense, getPhaseOfSense, getRouteSensesByLemma, getSensesByLemma } from '../content/index.ts'
 import { synonymPt } from '../content/wordPt.ts'
 import { pickLemma } from '../detour/analyze.ts'
-import type { Dictionary } from '../dictionary/dictionary.ts'
+import { wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import { POS_FROM_DICT } from '../explorer/explorer.ts'
 import { mayLeave, useExamGuard } from '../game/examGuard.ts'
@@ -13,10 +13,13 @@ import {
   bestSuggestions, GENRES, gapOf, isCommonWord, parseSong, routeWords, SONG_MAX_CARDS, SONG_MIN_CARDS, splitInterleaved,
   SUGGESTED_DEFAULT, SUGGESTED_PRESETS, suggestions, tokenize, translationMismatch, type Suggestion, type Token, type Verse,
 } from '../radio/radio.ts'
-import { createSong, type SongPick } from '../radio/store.ts'
+import { createSong, deleteSongDraft, saveSongDraft, type SongPick } from '../radio/store.ts'
+import { db } from '../db/db.ts'
 
 /** Suggested site to find lyrics with their translation (opens outside the app). */
 const LYRICS_SITE = 'https://www.letras.mus.br/'
+/** Google Translate with the text already filled in, English to Portuguese (opens outside the app). */
+const translateUrl = (text: string) => `https://translate.google.com/?sl=en&tl=pt&op=translate&text=${encodeURIComponent(text)}`
 
 const LEAVE_WARNING = 'Se você sair agora, as escolhas desta música se perdem (elas só ficam salvas quando você cria o baralho). Deseja sair mesmo assim?'
 
@@ -29,6 +32,9 @@ interface Span {
   /** Which dictionary meaning is used (index in the lookup). */
   meaning: number
   translation: string
+  /** The learner's own meaning in English, when the dictionary has none, and its translation. */
+  definition: string
+  meaningPt: string
 }
 
 interface VerseState {
@@ -56,13 +62,26 @@ function spanFacts(v: VerseState, s: Span, dict: Dictionary) {
 }
 
 function newSpan(v: VerseState, from: number, to: number, dict: Dictionary): Span {
-  const draft: Span = { from, to, meaning: 0, translation: '' }
+  const draft: Span = { from, to, meaning: 0, translation: '', definition: '', meaningPt: '' }
   const f = spanFacts(v, draft, dict)
   const pos = f.meanings[0] ? POS_FROM_DICT[f.meanings[0].pos] : 'noun'
   return { ...draft, translation: f.known?.translationPt ?? synonymPt(f.lemma, pos) ?? '' }
 }
 
 const spanKey = (n: number, s: Span) => `pick-${n}-${s.from}`
+
+/** Everything on the screen, kept by "Salvar rascunho" to continue later. */
+interface DraftState {
+  artist: string
+  genre: string
+  title: string
+  titlePt: string
+  interleaved: boolean
+  lyrics: string
+  translation: string
+  suggested: Suggestion[]
+  verses: VerseState[]
+}
 
 /** The verses with only the given words marked (a shortcut or the first suggestions). */
 function marked(list: VerseState[], picks: Suggestion[], dict: Dictionary): VerseState[] {
@@ -90,7 +109,24 @@ export default function RadioNew() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [nextMissing, setNextMissing] = useState(0)
   const [busy, setBusy] = useState(false)
+  // After a Confirmar with words missing their meaning: the alert (until closed) and the red outlines.
+  const [attempted, setAttempted] = useState(false)
+  const [alertOpen, setAlertOpen] = useState(false)
+  // The draft being continued ("?rascunho=<id>"), if any.
+  const draftParam = useSearchParams()[0].get('rascunho')
+  const [draftId, setDraftId] = useState<number | undefined>(draftParam ? Number(draftParam) : undefined)
   useExamGuard(verses !== null && !busy, false, LEAVE_WARNING)
+
+  useEffect(() => {
+    if (!draftParam) return
+    void db.detours.get(Number(draftParam)).then((d) => {
+      const saved = d?.song?.draft as DraftState | undefined
+      if (!saved) return
+      setArtist(saved.artist); setGenre(saved.genre); setTitle(saved.title); setTitlePt(saved.titlePt)
+      setInterleaved(saved.interleaved); setLyrics(saved.lyrics); setTranslation(saved.translation)
+      setSuggested(saved.suggested); setPreset(null); setVerses(saved.verses)
+    })
+  }, [draftParam])
 
   // Every chosen span with its facts, in the song's order; a word chosen again is a repeat.
   const chosen = useMemo(() => {
@@ -104,7 +140,7 @@ export default function RadioNew() {
             const repeatOf = first.get(f.lemma)
             if (repeatOf === undefined) first.set(f.lemma, v.verse.n)
             const own = !f.route || !!s.own
-            const missing = own && repeatOf === undefined && !f.meanings[s.meaning] && !s.translation.trim()
+            const missing = own && repeatOf === undefined && !f.meanings[s.meaning] && !s.definition.trim()
             return { v, s, f, own, repeatOf, missing }
           }),
     )
@@ -178,13 +214,33 @@ export default function RadioNew() {
     })
   }
 
-  function goToMissing() {
+  function goToMissing(from = nextMissing) {
     if (!missing.length) return
-    const c = missing[nextMissing % missing.length]
-    setNextMissing((n) => n + 1)
+    const c = missing[from % missing.length]
+    setNextMissing(from + 1)
     const el = document.getElementById(spanKey(c.v.verse.n, c.s))
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     el?.querySelector('input')?.focus({ preventScroll: true })
+  }
+
+  /** Confirmar: creates the deck, or points at the first word still missing its meaning. */
+  function confirm() {
+    if (missing.length > 0) {
+      setAttempted(true)
+      setAlertOpen(true)
+      setNextMissing(0)
+      goToMissing(0)
+      return
+    }
+    void save()
+  }
+
+  async function saveDraft() {
+    if (!verses) return
+    setBusy(true)
+    const draft: DraftState = { artist, genre, title, titlePt, interleaved, lyrics, translation, suggested, verses }
+    setDraftId(await saveSongDraft(draftId, title, { artist: artist.trim(), genre: genre || 'other', titlePt: titlePt.trim() || undefined, verses: [], draft }))
+    navigate('/radio', { replace: true })
   }
 
   function picks(): SongPick[] {
@@ -197,9 +253,10 @@ export default function RadioNew() {
         routeSenseId: own ? undefined : f.route.id,
         lemma: f.lemma,
         pos: meaning ? POS_FROM_DICT[meaning.pos] : s.to > s.from ? 'expression' : 'noun',
-        definition: meaning?.definition ?? '',
+        definition: meaning?.definition ?? s.definition.trim(),
         synonyms: meaning?.synonyms ?? [],
         translationPt: s.translation,
+        meaningPt: meaning ? undefined : s.meaningPt,
       }
     })
   }
@@ -217,6 +274,7 @@ export default function RadioNew() {
       },
       picks: picks(),
     })
+    if (draftId !== undefined) await deleteSongDraft(draftId)
     navigate(`/radio/${id}`, { replace: true })
   }
 
@@ -235,16 +293,23 @@ export default function RadioNew() {
   if (verses) {
     const repeated = verses.reduce((n, v) => n + v.verse.times - 1, 0)
     const short = SONG_MIN_CARDS - total
-    const label = short > 0 ? `Criar baralho (faltam ${short} cards)`
-      : total > SONG_MAX_CARDS ? `Criar baralho (${total - SONG_MAX_CARDS} cards a mais)`
-      : missing.length > 0 ? `Criar baralho (faltam ${missing.length} ${missing.length === 1 ? 'tradução' : 'traduções'})`
-      : `Criar baralho (${total})`
+    const label = short > 0 ? `✔ Confirmar (faltam ${short} cards)`
+      : total > SONG_MAX_CARDS ? `✔ Confirmar (${total - SONG_MAX_CARDS} a mais)`
+      : `✔ Confirmar (${total})`
     return (
       <section className="screen radio-choose">
         <div className="radio-legend">
-          <span>Toque: escolher · Vizinha: juntar · 📍 na rota</span>
+          <span><strong>{total} cards</strong> · <span className={attempted && missing.length ? 'radio-missing-count' : undefined}>faltam {missing.length}</span></span>
           <button className="link" onClick={() => setHelpOpen((o) => !o)} aria-expanded={helpOpen}>❓ Ajuda</button>
         </div>
+        {alertOpen && missing.length > 0 && (
+          <p className="radio-warning">
+            ⚠️ {missing.length} {missing.length === 1 ? 'palavra sem significado' : 'palavras sem significado'} ·{' '}
+            <button className="link" onClick={() => goToMissing()}>Próxima ›</button>
+            <button className="radio-warning-close" aria-label="Fechar o aviso" onClick={() => setAlertOpen(false)}>✕</button>
+          </p>
+        )}
+        <button className="link radio-back" onClick={() => { if (mayLeave()) setVerses(null) }}>‹ Voltar à letra</button>
         <p className="eyebrow">📻 {title || 'Música'}{artist && ` · ${artist}`}</p>
         <h1>
           Escolha o que estudar{' '}
@@ -260,7 +325,9 @@ export default function RadioNew() {
             <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão (strike + a + deal).</li>
             <li>📍 = a palavra já está numa cidade: vem com a tradução da rota e não pede nada. Se na música o sentido for outro, desmarque "Estudar o card da rota" e crie o seu.</li>
             <li>As outras pedem o sentido e a tradução. ↻ outro sentido mostra os sentidos do dicionário: escolha o que combina com a música.</li>
-            <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem precisa da sua tradução.</li>
+            <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em inglês (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>
+            <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em inglês) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
+            <li>💾 Salvar rascunho guarda tudo como está para continuar depois (em 📝 Rascunhos, na página do Rádio). ✔ Confirmar cria o baralho; se faltar algum significado, o app leva até ele.</li>
             <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
           </ul>
         </details>
@@ -277,17 +344,11 @@ export default function RadioNew() {
             ))}
             <button type="button" className="chip" aria-pressed={preset === 'route'} onClick={() => applyPreset('route')}>Só 📍 da rota</button>
           </div>
-          <p className="muted">⚠️ As escolhas só ficam salvas quando você cria o baralho.</p>
+          <p className="muted">⚠️ Sair sem 💾 Salvar rascunho ou ✔ Confirmar perde as escolhas.</p>
         </div>
-        {missing.length > 0 && (
-          <p className="radio-warning">
-            ⚠️ {missing.length} {missing.length === 1 ? 'palavra sem tradução' : 'palavras sem tradução'} ·{' '}
-            <button className="link" onClick={goToMissing}>Ir para a próxima ›</button>
-          </p>
-        )}
         <div className="card">
           {verses.map((v) => (
-            <div key={v.verse.n} className="radio-verse">
+            <div key={v.verse.n} className={`radio-verse${attempted && missing.some((c) => c.v.verse.n === v.verse.n) ? ' radio-verse-missing' : ''}`}>
               <label className="sense-option bare">
                 <input
                   type="checkbox"
@@ -318,7 +379,7 @@ export default function RadioNew() {
                     const c = chosen.find((x) => x.v.verse.n === v.verse.n && x.s === s)
                     if (c?.repeatOf !== undefined) return <p key={spanKey(v.verse.n, s)} className="radio-repeat">⚠️ "{c.f.text}" já foi escolhida no verso {c.repeatOf}: não vira outro card.</p>
                     return (
-                      <SpanPanel key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} v={v} span={s} dict={dict} missing={!!c?.missing}
+                      <SpanPanel key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} v={v} span={s} dict={dict} missing={attempted && !!c?.missing}
                         onChange={(next) => update(v.verse.n, (cur) => ({ ...cur, spans: cur.spans.map((x) => (x === s ? next : x)) }))} />
                     )
                   })}
@@ -328,8 +389,8 @@ export default function RadioNew() {
           ))}
         </div>
         <div className="radio-actions">
-          <button className="button" onClick={() => { if (mayLeave()) setVerses(null) }}>Voltar</button>
-          <button className="primary" disabled={busy || missing.length > 0 || total < SONG_MIN_CARDS || total > SONG_MAX_CARDS} onClick={() => void save()}>{label}</button>
+          <button className="button" disabled={busy} onClick={() => void saveDraft()}>💾 Salvar rascunho</button>
+          <button className="primary" disabled={busy || total < SONG_MIN_CARDS || total > SONG_MAX_CARDS} onClick={confirm}>{label}</button>
         </div>
       </section>
     )
@@ -407,24 +468,38 @@ function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: Ve
       {(!f.route || span.own) && (
         <>
           {meaning ? (
-            <p className="muted">
-              {meaning.definition}
-              {f.meanings.length > 1 && (
-                <>
-                  {' '}
-                  <button className="link" onClick={() => onChange({ ...span, meaning: (span.meaning + 1) % f.meanings.length })}>↻ outro sentido</button>
-                </>
-              )}
-            </p>
+            <>
+              <p className="muted">
+                {meaning.definition}
+                {f.meanings.length > 1 && (
+                  <>
+                    {' '}
+                    <button className="link" onClick={() => onChange({ ...span, meaning: (span.meaning + 1) % f.meanings.length })}>↻ outro sentido</button>
+                  </>
+                )}
+              </p>
+              <input className="radio-translation" value={span.translation} placeholder="Tradução da palavra" aria-label="Tradução da palavra"
+                onChange={(e) => onChange({ ...span, translation: e.target.value })} />
+            </>
           ) : (
-            <p className="muted">O dicionário não tem esta palavra ou expressão: escreva a tradução, que vira o enunciado do card.</p>
+            <>
+              <p className="muted">O dicionário não tem esta palavra ou expressão: escreva o significado.</p>
+              <label className="radio-field">Significado em inglês (obrigatório)
+                <textarea className={`radio-translation${missing ? ' radio-missing' : ''}`} rows={2} value={span.definition}
+                  onChange={(e) => onChange({ ...span, definition: e.target.value })} />
+              </label>
+              <label className="radio-field">Tradução da palavra
+                <input className="radio-translation" value={span.translation} onChange={(e) => onChange({ ...span, translation: e.target.value })} />
+              </label>
+              <label className="radio-field">Tradução do significado <span className="muted">(opcional)</span>
+                <input className="radio-translation" value={span.meaningPt} onChange={(e) => onChange({ ...span, meaningPt: e.target.value })} />
+              </label>
+            </>
           )}
-          <input
-            className={`radio-translation${missing ? ' radio-missing' : ''}`}
-            value={span.translation}
-            placeholder={meaning ? 'Tradução' : 'Tradução (obrigatória)'}
-            onChange={(e) => onChange({ ...span, translation: e.target.value })}
-          />
+          <p className="radio-links">
+            <a href={wiktionaryUrl(f.lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
+            <a href={translateUrl(f.text)} target="_blank" rel="noreferrer">🌐 Google Tradutor ↗</a>
+          </p>
         </>
       )}
     </div>

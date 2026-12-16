@@ -318,21 +318,29 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   no backup do aluno.
   - **Versos:** cada linha cantada vira um verso numerado; rótulos como "[Chorus]" e linhas vazias
     saem; repetidos (ignorando maiúsculas e pontuação) viram um só, com "×N".
-  - **Escolha:** legenda fixa no topo ("Toque: escolher · Vizinha: juntar · 📍 na rota" + ❓ Ajuda,
-    que abre o retrátil "Como usar"), ⓘ no título e botões Voltar / Criar baralho fixos embaixo.
-    O aluno marca versos e toca nas palavras; tocar na vizinha junta uma expressão. O app marca de
-    início **10 sugestões** (`suggestions`, `bestSuggestions`): no máximo uma por verso, a primeira
-    palavra que o dicionário conhece e que o app não ensina (nem rota nem lojinha), **nunca a mesma
-    palavra duas vezes**, sem palavras muito comuns (too, very, just…) e nomes; primeiro as que o
-    app sabe traduzir. Atalhos no topo: Todos / nenhum, **10 · 15 · 20** sugestões e **Só 📍 da
-    rota** (`routeWords`, revisão sem digitar). Palavra escolhida de novo em outro verso mostra
-    "já escolhida no verso N" e não vira outro card. Palavra 📍 (já na rota) vira o **card da rota
-    adiantado**, como no Desvio; se o sentido for outro, o aluno desmarca e cria o card dele. Card
-    próprio: sentido do WordNet (↻ troca) e tradução (sugerida quando o app conhece a palavra); sem
-    sentido no dicionário, a tradução é obrigatória e vira o enunciado do card: o aviso "N palavras
-    sem tradução · Ir para a próxima ›" leva a cada campo, contornado de vermelho. Sair da tela
-    antes de criar o baralho pede confirmação (as escolhas se perdem). Lacuna = o próprio verso,
-    com a tradução do verso.
+  - **Escolha:** barra fina fixa no topo ("N cards · faltam M · ❓ Ajuda", que abre o retrátil
+    "Como usar"), link "‹ Voltar à letra", ⓘ no título e botões fixos embaixo **💾 Salvar rascunho**
+    e **✔ Confirmar**. O aluno marca versos e toca nas palavras; tocar na vizinha junta uma
+    expressão. O app marca de início **10 sugestões** (`suggestions`, `bestSuggestions`): no máximo
+    uma por verso, a primeira palavra que o dicionário conhece e que o app não ensina (nem rota nem
+    lojinha), **nunca a mesma palavra duas vezes**, sem palavras muito comuns (too, very, just…) e
+    nomes; primeiro as que o app sabe traduzir. Atalhos no topo: Todos / nenhum, **10 · 15 · 20**
+    sugestões e **Só 📍 da rota** (`routeWords`, revisão sem digitar). Palavra escolhida de novo em
+    outro verso mostra "já escolhida no verso N" e não vira outro card. Palavra 📍 (já na rota) vira
+    o **card da rota adiantado**, como no Desvio; se o sentido for outro, o aluno desmarca e cria o
+    card dele. Card próprio: sentido do WordNet (↻ troca) e tradução da palavra (sugerida quando o
+    app conhece a palavra). Sem sentido no dicionário, abrem os mesmos campos do Diário:
+    **significado em inglês (obrigatório)**, tradução da palavra e tradução do significado
+    (opcional). Cada palavra tem links 🔎 Wiktionary (`wiktionaryUrl`) e 🌐 Google Tradutor (já
+    com a palavra), sites de terceiros com aviso de isenção na Ajuda e na página do Rádio. O aviso
+    de significado faltando **só aparece ao tocar em Confirmar**: a tela rola até o primeiro, o verso
+    e o campo ficam com contorno vermelho e o alerta "N palavras sem significado · Próxima ›" tem ✕
+    para fechar; tentar de novo sem corrigir repete. **Rascunho** (`saveSongDraft`): guarda a tela
+    inteira em `detours.song.draft` (sem cards, fora das estações), listado em "📝 Rascunhos" na
+    página do Rádio (`/radio/nova?rascunho=<id>`); ao confirmar, o rascunho vira a música e é
+    apagado. Sair sem salvar nem confirmar pede confirmação. Lacuna = o próprio verso, com a
+    tradução do verso. Editar um card na página da música abre o Diário e volta para a música
+    (`?voltar=`).
   - **Baralho:** de 10 a 30 cards; guardado como um desvio (`detours.song`) com os cards no
     Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km e entra no estudo do dia, mas
     não libera chefões e fica fora de Provas, 💎 e 💯. Apagar a música apaga os cards próprios; as

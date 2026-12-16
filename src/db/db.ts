@@ -207,6 +207,8 @@ export interface Song {
   lyricsBest?: number
   /** Best share (0–1) of words right in a round of "Ditado dos versos". */
   dictationBest?: number
+  /** Set while the song is a draft ("Salvar rascunho"): the choice screen as it was, no cards yet. */
+  draft?: unknown
 }
 
 export interface StudyDay {

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { allSenses } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { deleteDetour } from '../detour/detour.ts'
-import { createSong } from './store.ts'
+import { createSong, deleteSongDraft, saveSongDraft } from './store.ts'
 
 beforeEach(async () => {
   await db.delete()
@@ -43,5 +43,19 @@ describe('createSong', () => {
     await deleteDetour(id)
     expect(await db.explorer.count()).toBe(0)
     expect(await db.detours.count()).toBe(0)
+  })
+})
+
+describe('song drafts', () => {
+  it('saves and updates a draft, then deletes it (never a finished song)', async () => {
+    const draftSong = { artist: 'Mia Lane', genre: 'folk', verses: [], draft: { step: 1 } }
+    const id = await saveSongDraft(undefined, 'Open Road', draftSong)
+    expect(await saveSongDraft(id, 'Open Road 2', { ...draftSong, draft: { step: 2 } })).toBe(id)
+    expect((await db.detours.get(id))?.song?.draft).toEqual({ step: 2 })
+    const songId = await createSong({ title: 'Paper Boats', song, picks: [] })
+    await deleteSongDraft(songId)
+    expect(await db.detours.get(songId)).toBeDefined()
+    await deleteSongDraft(id)
+    expect(await db.detours.get(id)).toBeUndefined()
   })
 })

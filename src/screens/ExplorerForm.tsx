@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Fragment, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { getPhaseOfSense, getRouteSensesByLemma } from '../content/index.ts'
@@ -27,9 +27,11 @@ type Choice = { kind: 'route'; senseId: string } | { kind: 'dict'; index: number
 export default function ExplorerForm() {
   const { id } = useParams()
   const navigate = useNavigate()
+  // Opened from another screen (a Rádio song): saving or going back returns there.
+  const back = useSearchParams()[0].get('voltar')
   const entry = useLiveQuery(() => db.explorer.get(Number(id)), [id])
   if (entry === undefined) return <section className="screen"><p className="muted">Carregando…</p></section>
-  return <Form key={entry.id} entry={entry} onDone={() => navigate('/diario')} />
+  return <Form key={entry.id} entry={entry} onDone={() => navigate(back?.startsWith('/') ? back : '/diario')} />
 }
 
 function Form({ entry, onDone }: { entry: ExplorerEntry; onDone: () => void }) {

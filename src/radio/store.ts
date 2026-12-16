@@ -10,12 +10,13 @@ export interface SongPick {
   gap: { text: string; answer: string }
   /** Set to study the route's own card of this word (early, like the Desvio). */
   routeSenseId?: string
-  /** For the learner's own card: base form, meaning and translation. */
+  /** For the learner's own card: base form, meaning and translations (word and meaning). */
   lemma: string
   pos: PartOfSpeech
   definition: string
   synonyms: string[]
   translationPt?: string
+  meaningPt?: string
 }
 
 export interface NewSong {
@@ -43,6 +44,7 @@ export async function createSong({ title, song, picks }: NewSong): Promise<numbe
           definition: p.definition,
           gap: { text: p.gap.text, answer: p.gap.answer, ...(p.versePt ? { pt: p.versePt } : {}) },
           translationPt: p.translationPt?.trim() || undefined,
+          meaningPt: p.meaningPt?.trim() || undefined,
           synonyms: p.synonyms,
         },
       }
@@ -71,4 +73,19 @@ export async function saveDictationScore(songId: number, share: number): Promise
   const d = await db.detours.get(songId)
   if (!d?.song || (d.song.dictationBest ?? -1) >= share) return
   await db.detours.update(songId, { song: { ...d.song, dictationBest: share } })
+}
+
+/** Saves the choice screen as a draft (a song with no cards yet); returns its id. */
+export async function saveSongDraft(draftId: number | undefined, title: string, song: Song): Promise<number> {
+  const name = title.trim() || 'Música'
+  if (draftId !== undefined && (await db.detours.get(draftId))?.song?.draft) {
+    await db.detours.update(draftId, { name, song })
+    return draftId
+  }
+  return (await db.detours.add({ name, textWords: 0, song, createdAt: new Date() })) as number
+}
+
+/** Deletes a draft once its deck is created (drafts have no cards). */
+export async function deleteSongDraft(draftId: number): Promise<void> {
+  if ((await db.detours.get(draftId))?.song?.draft) await db.detours.delete(draftId)
 }
