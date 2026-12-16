@@ -6,8 +6,10 @@ import { featureStatus, tripState, type FeatureId, type FeatureStatus, type Trip
 /** What the trip has reached (licence and beaten bosses), live from the database. */
 export function useTripState(): { trip: TripState; homeCity?: string } | undefined {
   return useLiveQuery(async () => {
-    const [bosses, profile] = await Promise.all([db.bossAttempts.toArray(), db.profile.get('me')])
-    return { trip: tripState(bosses, profile?.level), homeCity: profile?.homeCity }
+    const [bosses, profile, songs] = await Promise.all([db.bossAttempts.toArray(), db.profile.get('me'), db.detours.filter((d) => !!d.song).count()])
+    const trip = tripState(bosses, profile?.level)
+    // Songs created before the Rádio moved to the Aduana do A2 keep it open.
+    return { trip: songs > 0 ? { ...trip, kept: new Set(['radio' as const]) } : trip, homeCity: profile?.homeCity }
   })
 }
 

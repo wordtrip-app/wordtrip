@@ -308,20 +308,31 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   amigo ainda não tem perfil, o duelo espera o cadastro. Não dá km nem mexe nas revisões.
 - **Compartilhar:** imagens desenhadas em canvas (`src/share/`) para WhatsApp/Instagram com o
   link do app: cartão-postal, resumo da semana, conquistas.
-- **📻 Rádio** (`src/radio/`, telas `Radio`, `RadioNew`, `RadioSong`): o aluno cola a letra de uma
-  música e, num campo separado e opcional, a tradução (pareada linha por linha; aviso quando o
-  número de linhas não bate). Artista, gênero (lista `GENRES`; ids estáveis) e título com
+- **📻 Rádio** (`src/radio/`, telas `Radio`, `RadioNew`, `RadioSong`): abre na **Aduana do A2**
+  (escolher sentido e tradução pede mais que o básico); quem já criou uma música fica com ele
+  aberto. O aluno cola a letra de uma música e a tradução: por padrão num campo só, com a tradução
+  embaixo de cada verso (`splitInterleaved`, como mostram os sites de letras), ou em dois campos
+  pareados linha por linha (aviso quando o número de linhas não bate). Link sugerido para achar a
+  letra: Letras (letras.mus.br). Artista, gênero (lista `GENRES`; ids estáveis) e título com
   tradução opcional. O app não traz letras prontas (direito autoral); a letra fica no aparelho e
   no backup do aluno.
   - **Versos:** cada linha cantada vira um verso numerado; rótulos como "[Chorus]" e linhas vazias
     saem; repetidos (ignorando maiúsculas e pontuação) viram um só, com "×N".
-  - **Escolha:** o aluno marca versos e toca nas palavras; tocar na vizinha junta uma expressão.
-    O app já deixa marcada, no máximo uma por verso, a primeira palavra que o dicionário conhece
-    e que o app não ensina (nem rota nem lojinha), sem palavras muito comuns e nomes. Palavra 📍
-    (já na rota) vira o **card da rota adiantado**, como no Desvio; se o sentido for outro, o
-    aluno desmarca e cria o card dele. Card próprio: sentido do WordNet (↻ troca) e tradução
-    (sugerida quando o app conhece a palavra); sem sentido no dicionário, a tradução é
-    obrigatória e vira o enunciado do card. Lacuna = o próprio verso, com a tradução do verso.
+  - **Escolha:** legenda fixa no topo ("Toque: escolher · Vizinha: juntar · 📍 na rota" + ❓ Ajuda,
+    que abre o retrátil "Como usar"), ⓘ no título e botões Voltar / Criar baralho fixos embaixo.
+    O aluno marca versos e toca nas palavras; tocar na vizinha junta uma expressão. O app marca de
+    início **10 sugestões** (`suggestions`, `bestSuggestions`): no máximo uma por verso, a primeira
+    palavra que o dicionário conhece e que o app não ensina (nem rota nem lojinha), **nunca a mesma
+    palavra duas vezes**, sem palavras muito comuns (too, very, just…) e nomes; primeiro as que o
+    app sabe traduzir. Atalhos no topo: Todos / nenhum, **10 · 15 · 20** sugestões e **Só 📍 da
+    rota** (`routeWords`, revisão sem digitar). Palavra escolhida de novo em outro verso mostra
+    "já escolhida no verso N" e não vira outro card. Palavra 📍 (já na rota) vira o **card da rota
+    adiantado**, como no Desvio; se o sentido for outro, o aluno desmarca e cria o card dele. Card
+    próprio: sentido do WordNet (↻ troca) e tradução (sugerida quando o app conhece a palavra); sem
+    sentido no dicionário, a tradução é obrigatória e vira o enunciado do card: o aviso "N palavras
+    sem tradução · Ir para a próxima ›" leva a cada campo, contornado de vermelho. Sair da tela
+    antes de criar o baralho pede confirmação (as escolhas se perdem). Lacuna = o próprio verso,
+    com a tradução do verso.
   - **Baralho:** de 10 a 30 cards; guardado como um desvio (`detours.song`) com os cards no
     Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km e entra no estudo do dia, mas
     não libera chefões e fica fora de Provas, 💎 e 💯. Apagar a música apaga os cards próprios; as

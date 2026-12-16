@@ -1,16 +1,24 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { getPackOfSense, getPhaseOfSense, getRouteSensesByLemma, getSensesByLemma } from '../content/index.ts'
+import { synonymPt } from '../content/wordPt.ts'
 import { pickLemma } from '../detour/analyze.ts'
 import type { Dictionary } from '../dictionary/dictionary.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import { POS_FROM_DICT } from '../explorer/explorer.ts'
+import { mayLeave, useExamGuard } from '../game/examGuard.ts'
 import {
-  GENRES, gapOf, isCommonWord, parseSong, SONG_MAX_CARDS, SONG_MIN_CARDS, suggestWord, tokenize,
-  translationMismatch, type Token, type Verse,
+  bestSuggestions, GENRES, gapOf, isCommonWord, parseSong, routeWords, SONG_MAX_CARDS, SONG_MIN_CARDS, splitInterleaved,
+  SUGGESTED_DEFAULT, SUGGESTED_PRESETS, suggestions, tokenize, translationMismatch, type Suggestion, type Token, type Verse,
 } from '../radio/radio.ts'
 import { createSong, type SongPick } from '../radio/store.ts'
+
+/** Suggested site to find lyrics with their translation (opens outside the app). */
+const LYRICS_SITE = 'https://www.letras.mus.br/'
+
+const LEAVE_WARNING = 'Se você sair agora, as escolhas desta música se perdem (elas só ficam salvas quando você cria o baralho). Deseja sair mesmo assim?'
 
 /** A chosen word or expression: tokens from..to of a verse, inclusive. */
 interface Span {
@@ -50,7 +58,19 @@ function spanFacts(v: VerseState, s: Span, dict: Dictionary) {
 function newSpan(v: VerseState, from: number, to: number, dict: Dictionary): Span {
   const draft: Span = { from, to, meaning: 0, translation: '' }
   const f = spanFacts(v, draft, dict)
-  return { ...draft, translation: f.known?.translationPt ?? '' }
+  const pos = f.meanings[0] ? POS_FROM_DICT[f.meanings[0].pos] : 'noun'
+  return { ...draft, translation: f.known?.translationPt ?? synonymPt(f.lemma, pos) ?? '' }
+}
+
+const spanKey = (n: number, s: Span) => `pick-${n}-${s.from}`
+
+/** The verses with only the given words marked (a shortcut or the first suggestions). */
+function marked(list: VerseState[], picks: Suggestion[], dict: Dictionary): VerseState[] {
+  const byVerse = new Map(picks.map((p) => [p.verse, p.token]))
+  return list.map((v) => {
+    const i = byVerse.get(v.verse.n)
+    return i === undefined ? { ...v, checked: false, spans: [] } : { ...v, checked: true, spans: [newSpan(v, i, i, dict)] }
+  })
 }
 
 /** "Nova música": paste the lyrics, pick verses and words, create the song's deck. */
@@ -61,43 +81,95 @@ export default function RadioNew() {
   const [genre, setGenre] = useState('')
   const [title, setTitle] = useState('')
   const [titlePt, setTitlePt] = useState('')
+  const [interleaved, setInterleaved] = useState(true)
   const [lyrics, setLyrics] = useState('')
   const [translation, setTranslation] = useState('')
   const [verses, setVerses] = useState<VerseState[] | null>(null)
+  const [suggested, setSuggested] = useState<Suggestion[]>([])
+  const [preset, setPreset] = useState<number | 'route' | null>(SUGGESTED_DEFAULT)
+  const [helpOpen, setHelpOpen] = useState(false)
+  const [nextMissing, setNextMissing] = useState(0)
   const [busy, setBusy] = useState(false)
+  useExamGuard(verses !== null && !busy, false, LEAVE_WARNING)
 
-  const total = useMemo(() => (verses ?? []).reduce((n, v) => n + (v.checked ? v.spans.length : 0), 0), [verses])
+  // Every chosen span with its facts, in the song's order; a word chosen again is a repeat.
+  const chosen = useMemo(() => {
+    if (!dict || !verses) return []
+    const first = new Map<string, number>()
+    return verses.flatMap((v) =>
+      !v.checked
+        ? []
+        : v.spans.map((s) => {
+            const f = spanFacts(v, s, dict)
+            const repeatOf = first.get(f.lemma)
+            if (repeatOf === undefined) first.set(f.lemma, v.verse.n)
+            const own = !f.route || !!s.own
+            const missing = own && repeatOf === undefined && !f.meanings[s.meaning] && !s.translation.trim()
+            return { v, s, f, own, repeatOf, missing }
+          }),
+    )
+  }, [verses, dict])
+  const cards = chosen.filter((c) => c.repeatOf === undefined)
+  const missing = cards.filter((c) => c.missing)
+  const total = cards.length
 
   function separate() {
     if (!dict) return
     const facts = (word: string) => {
       const lemma = pickLemma(word.toLowerCase(), dict.resolve(word.toLowerCase()))
-      return { lemma, inApp: !!lemma && getSensesByLemma(lemma).length > 0 }
+      const inApp = !!lemma && getSensesByLemma(lemma).length > 0
+      return { lemma, inApp, knownPt: !!lemma && !!synonymPt(lemma, 'noun') }
     }
-    let suggested = 0
-    const list = parseSong(lyrics, translation).map((verse) => {
-      const tokens = tokenize(verse.en)
-      const state: VerseState = { verse, tokens, checked: false, spans: [] }
-      const i = suggested < SONG_MAX_CARDS ? suggestWord(tokens, facts) : undefined
-      if (i !== undefined) {
-        suggested++
-        state.checked = true
-        state.spans = [newSpan(state, i, i, dict)]
-      }
-      return state
-    })
-    setVerses(list)
+    const { lyrics: en, translation: pt } = interleaved ? splitInterleaved(lyrics) : { lyrics, translation }
+    const list = parseSong(en, pt).map((verse): VerseState => ({ verse, tokens: tokenize(verse.en), checked: false, spans: [] }))
+    const all = suggestions(list.map((v) => ({ n: v.verse.n, tokens: v.tokens })), facts)
+    setSuggested(all)
+    setPreset(SUGGESTED_DEFAULT)
+    setVerses(marked(list, bestSuggestions(all, SUGGESTED_DEFAULT), dict))
+    window.scrollTo(0, 0)
   }
 
-  const update = (n: number, change: (v: VerseState) => VerseState) =>
+  function applyPreset(p: number | 'route') {
+    if (!dict || !verses) return
+    setPreset(p)
+    if (p === 'route') {
+      const routeLemma = (word: string) => {
+        const lemma = pickLemma(word.toLowerCase(), dict.resolve(word.toLowerCase()))
+        return lemma && getRouteSensesByLemma(lemma).length ? lemma : undefined
+      }
+      setVerses(marked(verses, routeWords(verses.map((v) => ({ n: v.verse.n, tokens: v.tokens })), routeLemma, SUGGESTED_PRESETS[SUGGESTED_PRESETS.length - 1]), dict))
+    } else {
+      setVerses(marked(verses, bestSuggestions(suggested, p), dict))
+    }
+  }
+
+  const allChecked = !!verses && verses.length > 0 && verses.every((v) => v.checked)
+  function toggleAll() {
+    if (!dict || !verses) return
+    setPreset(null)
+    if (allChecked) {
+      setVerses(verses.map((v) => ({ ...v, checked: false })))
+      return
+    }
+    const byVerse = new Map(suggested.map((s) => [s.verse, s.token]))
+    setVerses(verses.map((v) => {
+      const i = byVerse.get(v.verse.n)
+      const spans = v.spans.length || i === undefined ? v.spans : [newSpan(v, i, i, dict)]
+      return { ...v, checked: true, spans }
+    }))
+  }
+
+  const update = (n: number, change: (v: VerseState) => VerseState) => {
+    setPreset(null)
     setVerses((list) => list && list.map((v) => (v.verse.n === n ? change(v) : v)))
+  }
 
   function tap(v: VerseState, i: number) {
     if (!dict) return
     update(v.verse.n, (cur) => {
       const inside = cur.spans.find((s) => i >= s.from && i <= s.to)
       if (inside) return { ...cur, spans: cur.spans.filter((s) => s !== inside) }
-      // A word next to a chosen one joins it into an expression ("make" + "a" + "deal").
+      // A word next to a chosen one joins it into an expression ("strike" + "a" + "deal").
       const next = cur.spans.find((s) => i === s.to + 1 || i === s.from - 1)
       const spans = next
         ? cur.spans.map((s) => (s === next ? newSpan(cur, Math.min(s.from, i), Math.max(s.to, i), dict) : s))
@@ -106,29 +178,30 @@ export default function RadioNew() {
     })
   }
 
+  function goToMissing() {
+    if (!missing.length) return
+    const c = missing[nextMissing % missing.length]
+    setNextMissing((n) => n + 1)
+    const el = document.getElementById(spanKey(c.v.verse.n, c.s))
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    el?.querySelector('input')?.focus({ preventScroll: true })
+  }
+
   function picks(): SongPick[] {
-    if (!dict || !verses) return []
-    return verses.flatMap((v) =>
-      !v.checked
-        ? []
-        : v.spans.map((s) => {
-            const f = spanFacts(v, s, dict)
-            const gap = gapOf(v.verse.en, v.tokens, s.from, s.to)
-            const meaning = f.meanings[s.meaning]
-            const own = !f.route || s.own
-            return {
-              verse: v.verse.en,
-              versePt: v.verse.pt,
-              gap,
-              routeSenseId: own ? undefined : f.route.id,
-              lemma: f.lemma,
-              pos: meaning ? POS_FROM_DICT[meaning.pos] : s.to > s.from ? 'expression' : 'noun',
-              definition: meaning?.definition ?? '',
-              synonyms: meaning?.synonyms ?? [],
-              translationPt: s.translation,
-            }
-          }),
-    )
+    return cards.map(({ v, s, f, own }) => {
+      const meaning = f.meanings[s.meaning]
+      return {
+        verse: v.verse.en,
+        versePt: v.verse.pt,
+        gap: gapOf(v.verse.en, v.tokens, s.from, s.to),
+        routeSenseId: own ? undefined : f.route.id,
+        lemma: f.lemma,
+        pos: meaning ? POS_FROM_DICT[meaning.pos] : s.to > s.from ? 'expression' : 'noun',
+        definition: meaning?.definition ?? '',
+        synonyms: meaning?.synonyms ?? [],
+        translationPt: s.translation,
+      }
+    })
   }
 
   async function save() {
@@ -161,16 +234,57 @@ export default function RadioNew() {
 
   if (verses) {
     const repeated = verses.reduce((n, v) => n + v.verse.times - 1, 0)
-    const missing = SONG_MIN_CARDS - total
-    // A card needs a prompt: the dictionary's meaning or, when it has none, the learner's translation.
-    const blank = picks().filter((p) => !p.routeSenseId && !p.definition && !p.translationPt?.trim()).length
+    const short = SONG_MIN_CARDS - total
+    const label = short > 0 ? `Criar baralho (faltam ${short} cards)`
+      : total > SONG_MAX_CARDS ? `Criar baralho (${total - SONG_MAX_CARDS} cards a mais)`
+      : missing.length > 0 ? `Criar baralho (faltam ${missing.length} ${missing.length === 1 ? 'tradução' : 'traduções'})`
+      : `Criar baralho (${total})`
     return (
-      <section className="screen">
+      <section className="screen radio-choose">
+        <div className="radio-legend">
+          <span>Toque: escolher · Vizinha: juntar · 📍 na rota</span>
+          <button className="link" onClick={() => setHelpOpen((o) => !o)} aria-expanded={helpOpen}>❓ Ajuda</button>
+        </div>
         <p className="eyebrow">📻 {title || 'Música'}{artist && ` · ${artist}`}</p>
-        <h1>Escolha o que estudar</h1>
+        <h1>
+          Escolha o que estudar{' '}
+          <InfoIcon>Cada verso que você marcar vira um ou mais cards: a palavra escolhida some do verso e você completa. O baralho da música precisa de {SONG_MIN_CARDS} a {SONG_MAX_CARDS} cards. Toque em ❓ Ajuda para o passo a passo.</InfoIcon>
+        </h1>
         <p className="muted">
           {verses.length} versos{repeated > 0 && ` · ${repeated} repetidos tirados`} · <strong>{total} cards</strong> (mínimo {SONG_MIN_CARDS}, máximo {SONG_MAX_CARDS})
         </p>
+        <details className="card radio-help" open={helpOpen} onToggle={(e) => setHelpOpen(e.currentTarget.open)}>
+          <summary><strong>❓ Como usar</strong></summary>
+          <ul>
+            <li>O app já marca até {SUGGESTED_DEFAULT} versos, cada um com uma palavra que ele ainda não ensina, sem repetir palavra. Mude à vontade.</li>
+            <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão (strike + a + deal).</li>
+            <li>📍 = a palavra já está numa cidade: vem com a tradução da rota e não pede nada. Se na música o sentido for outro, desmarque "Estudar o card da rota" e crie o seu.</li>
+            <li>As outras pedem o sentido e a tradução. ↻ outro sentido mostra os sentidos do dicionário: escolha o que combina com a música.</li>
+            <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem precisa da sua tradução.</li>
+            <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
+          </ul>
+        </details>
+        <div className="card">
+          <label className="sense-option bare">
+            <input type="checkbox" checked={allChecked} onChange={toggleAll} />
+            <span>Todos / nenhum</span>
+          </label>
+          <div className="chips radio-presets">
+            {SUGGESTED_PRESETS.map((n) => (
+              <button key={n} type="button" className="chip" aria-pressed={preset === n} onClick={() => applyPreset(n)}>
+                {n === SUGGESTED_DEFAULT ? `${n} sugeridas` : n}
+              </button>
+            ))}
+            <button type="button" className="chip" aria-pressed={preset === 'route'} onClick={() => applyPreset('route')}>Só 📍 da rota</button>
+          </div>
+          <p className="muted">⚠️ As escolhas só ficam salvas quando você cria o baralho.</p>
+        </div>
+        {missing.length > 0 && (
+          <p className="radio-warning">
+            ⚠️ {missing.length} {missing.length === 1 ? 'palavra sem tradução' : 'palavras sem tradução'} ·{' '}
+            <button className="link" onClick={goToMissing}>Ir para a próxima ›</button>
+          </p>
+        )}
         <div className="card">
           {verses.map((v) => (
             <div key={v.verse.n} className="radio-verse">
@@ -200,29 +314,38 @@ export default function RadioNew() {
                       )
                     })}
                   </div>
-                  {v.spans.map((s) => (
-                    <SpanPanel key={`${s.from}-${s.to}`} v={v} span={s} dict={dict} onChange={(next) => update(v.verse.n, (cur) => ({ ...cur, spans: cur.spans.map((x) => (x === s ? next : x)) }))} />
-                  ))}
+                  {v.spans.map((s) => {
+                    const c = chosen.find((x) => x.v.verse.n === v.verse.n && x.s === s)
+                    if (c?.repeatOf !== undefined) return <p key={spanKey(v.verse.n, s)} className="radio-repeat">⚠️ "{c.f.text}" já foi escolhida no verso {c.repeatOf}: não vira outro card.</p>
+                    return (
+                      <SpanPanel key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} v={v} span={s} dict={dict} missing={!!c?.missing}
+                        onChange={(next) => update(v.verse.n, (cur) => ({ ...cur, spans: cur.spans.map((x) => (x === s ? next : x)) }))} />
+                    )
+                  })}
                 </>
               )}
             </div>
           ))}
         </div>
-        <p className="muted">Toque numa palavra para escolher; toque na vizinha para juntar uma expressão. 📍 = a palavra já está na rota.</p>
-        {blank > 0 && <p className="muted">⚠️ Escreva a tradução das palavras que o dicionário não conhece ({blank}).</p>}
-        <button className="primary" disabled={busy || blank > 0 || total < SONG_MIN_CARDS || total > SONG_MAX_CARDS} onClick={() => void save()}>
-          {missing > 0 ? `Criar baralho (faltam ${missing} cards)` : total > SONG_MAX_CARDS ? `Criar baralho (${total - SONG_MAX_CARDS} cards a mais)` : `Criar baralho com ${total} cards`}
-        </button>
-        <button className="button" onClick={() => setVerses(null)}>Voltar à letra</button>
+        <div className="radio-actions">
+          <button className="button" onClick={() => { if (mayLeave()) setVerses(null) }}>Voltar</button>
+          <button className="primary" disabled={busy || missing.length > 0 || total < SONG_MIN_CARDS || total > SONG_MAX_CARDS} onClick={() => void save()}>{label}</button>
+        </div>
       </section>
     )
   }
 
-  const mismatch = translationMismatch(lyrics, translation)
+  const mismatch = !interleaved && translationMismatch(lyrics, translation)
   return (
     <section className="screen">
       <p className="eyebrow">📻 Rádio · Nova música</p>
-      <h1>Cole a letra</h1>
+      <h1>
+        Cole a letra{' '}
+        <InfoIcon>Cole a letra em inglês e a tradução. Na próxima tela, cada verso vira uma frase numerada (os repetidos aparecem uma vez) e você escolhe as palavras que viram cards. O app não traz letras prontas: a letra fica só no seu aparelho e no seu backup.</InfoIcon>
+      </h1>
+      <p className="card muted">
+        🔎 Procurando a letra? O <a href={LYRICS_SITE} target="_blank" rel="noreferrer">Letras (letras.mus.br) ↗</a> mostra a música com a tradução.
+      </p>
       <div className="card capture">
         <label htmlFor="song-artist"><strong>Artista</strong></label>
         <input id="song-artist" value={artist} onChange={(e) => setArtist(e.target.value)} />
@@ -235,10 +358,26 @@ export default function RadioNew() {
         <input id="song-title" value={title} onChange={(e) => setTitle(e.target.value)} />
         <label htmlFor="song-title-pt"><strong>Título em português</strong> <span className="muted">(opcional)</span></label>
         <input id="song-title-pt" value={titlePt} onChange={(e) => setTitlePt(e.target.value)} />
-        <label htmlFor="song-lyrics"><strong>Letra em inglês</strong></label>
-        <textarea id="song-lyrics" rows={8} value={lyrics} onChange={(e) => setLyrics(e.target.value)} />
-        <label htmlFor="song-translation"><strong>Tradução</strong> <span className="muted">(opcional, uma linha para cada verso)</span></label>
-        <textarea id="song-translation" rows={8} value={translation} onChange={(e) => setTranslation(e.target.value)} />
+        <label className="radio-toggle">
+          <span>
+            <strong>A tradução veio embaixo de cada verso</strong>
+            <span className="muted small-note"> Cole tudo junto: o app separa as linhas.</span>
+          </span>
+          <input type="checkbox" checked={interleaved} onChange={(e) => setInterleaved(e.target.checked)} />
+        </label>
+        {interleaved ? (
+          <>
+            <label htmlFor="song-lyrics"><strong>Letra com a tradução</strong></label>
+            <textarea id="song-lyrics" rows={12} value={lyrics} onChange={(e) => setLyrics(e.target.value)} placeholder={'Verso em inglês\nTradução do verso\nVerso em inglês\nTradução do verso'} />
+          </>
+        ) : (
+          <>
+            <label htmlFor="song-lyrics"><strong>Letra em inglês</strong></label>
+            <textarea id="song-lyrics" rows={8} value={lyrics} onChange={(e) => setLyrics(e.target.value)} />
+            <label htmlFor="song-translation"><strong>Tradução</strong> <span className="muted">(uma linha para cada verso)</span></label>
+            <textarea id="song-translation" rows={8} value={translation} onChange={(e) => setTranslation(e.target.value)} />
+          </>
+        )}
         {mismatch && <p className="muted">⚠️ A tradução não tem o mesmo número de linhas da letra. Confira os pares na próxima tela.</p>}
         <p className="muted">A letra fica só no seu aparelho (e no seu backup).</p>
       </div>
@@ -250,13 +389,13 @@ export default function RadioNew() {
 }
 
 /** The chosen word's card: the route's card (📍) or the learner's own, with meaning and translation. */
-function SpanPanel({ v, span, dict, onChange }: { v: VerseState; span: Span; dict: Dictionary; onChange: (s: Span) => void }) {
+function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: VerseState; span: Span; dict: Dictionary; missing: boolean; onChange: (s: Span) => void }) {
   const f = spanFacts(v, span, dict)
   const city = f.route && getPhaseOfSense(f.route.id)?.city
   const pack = f.route || !f.known ? undefined : getPackOfSense(f.known.id)
   const meaning = f.meanings[span.meaning]
   return (
-    <div className="radio-pick">
+    <div className="radio-pick" id={id}>
       <p><strong>{f.text}</strong>{f.lemma !== f.text.toLowerCase() && <span className="muted"> ({f.lemma})</span>}</p>
       {f.route && (
         <label className="sense-option bare">
@@ -278,12 +417,12 @@ function SpanPanel({ v, span, dict, onChange }: { v: VerseState; span: Span; dic
               )}
             </p>
           ) : (
-            <p className="muted">O dicionário não tem esta palavra ou expressão: o card mostra a sua tradução.</p>
+            <p className="muted">O dicionário não tem esta palavra ou expressão: escreva a tradução, que vira o enunciado do card.</p>
           )}
           <input
-            className="radio-translation"
+            className={`radio-translation${missing ? ' radio-missing' : ''}`}
             value={span.translation}
-            placeholder="Tradução (ex.: fazer um trato)"
+            placeholder={meaning ? 'Tradução' : 'Tradução (obrigatória)'}
             onChange={(e) => onChange({ ...span, translation: e.target.value })}
           />
         </>

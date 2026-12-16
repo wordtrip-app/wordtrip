@@ -179,7 +179,7 @@ ela); senão, o chefão da cidade indicada.
 | 🔧 Oficina | chefão da cidade 1 | chefão de São Paulo (cidade 2) |
 | 🏨 Hotel | CNH | chefão dos Lençóis (cidade 6) |
 | 📤 Exportar para Excel e SQL | chefão da cidade 1 | chefão de Noronha (cidade 7) |
-| 📻 Rádio | chefão dos Lençóis | chefão de Foz (última cidade do A1) |
+| 📻 Rádio | CNH | Aduana do A2 (quem já tem música fica com ele aberto: `TripState.kept`) |
 | 🔁 Revisões | CNH | chefão de Manaus (cidade 8) |
 
 No Início, os botões do Autoescola e do Painel do motorhome aparecem **desde o começo**, mesmo antes
