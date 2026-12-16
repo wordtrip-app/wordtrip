@@ -91,6 +91,21 @@ export function parseSong(lyrics: string, translation = ''): Verse[] {
   return verses
 }
 
+/**
+ * Splits lyrics pasted with the translation under each verse (as lyrics sites show them): the
+ * sung lines alternate, English first. Labels and empty lines are left out.
+ */
+export function splitInterleaved(text: string): { lyrics: string; translation: string } {
+  const sung = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !/^[[(].*[\])]$/.test(l))
+  return {
+    lyrics: sung.filter((_, i) => i % 2 === 0).join('\n'),
+    translation: sung.filter((_, i) => i % 2 === 1).join('\n'),
+  }
+}
+
 /** True when both fields were filled but their sung lines don't match one to one. */
 export function translationMismatch(lyrics: string, translation: string): boolean {
   if (!translation.trim()) return false
@@ -129,6 +144,8 @@ const COMMON = new Set(
   into up down out off i me my you your he him his she her it its we us our they them their who what
   when where why how is am are was were be been have has had do does did not no yes will would can could
   should may might must just oh ooh yeah la na hey baby gonna wanna gotta ain't im i'm you're we're
+  too very really so much more most some any all never ever always still only also then now here there
+  well yes no not one two get got go gone come let make like know say said tell
   they're it's don't can't won't i'll i've i'd you'll`.split(/\s+/),
 )
 
@@ -141,21 +158,70 @@ export interface WordFacts {
   lemma?: string
   /** The app already teaches this lemma (on the route or in a shop pack). */
   inApp: boolean
+  /** The app can suggest its translation (less to type). */
+  knownPt?: boolean
 }
 
+/** Default number of suggested words: the deck's minimum, so a song is ready to create at once. */
+export const SUGGESTED_DEFAULT = SONG_MIN_CARDS
+/** Shortcuts on the choice screen: how many suggestions to mark. */
+export const SUGGESTED_PRESETS = [10, 15, 20]
+
+export interface Suggestion {
+  /** Verse number and token index of the suggested word. */
+  verse: number
+  token: number
+  lemma: string
+  knownPt: boolean
+}
+
+const isName = (tokens: Token[], i: number) => i > 0 && tokens[i].text[0] !== tokens[i].text[0].toLowerCase()
+
 /**
- * Picks the word suggested in each verse: the first one the dictionary knows and the app doesn't
- * teach yet (route and shop packs), at most one per verse. Returns the token index per verse.
+ * Every possible suggestion, in the song's order: in each verse, the first word the dictionary
+ * knows and the app doesn't teach yet (route and shop packs), never a word already suggested in
+ * an earlier verse, very common words or names.
  */
-export function suggestWord(tokens: Token[], facts: (word: string) => WordFacts): number | undefined {
-  for (let i = 0; i < tokens.length; i++) {
-    const word = tokens[i].text
-    if (isCommonWord(word) || word.length < 3) continue
-    if (word[0] !== word[0].toLowerCase() && i > 0) continue // a name (Mary, London)
-    const f = facts(word)
-    if (f.lemma && !f.inApp) return i
+export function suggestions(verses: { n: number; tokens: Token[] }[], facts: (word: string) => WordFacts): Suggestion[] {
+  const used = new Set<string>()
+  const list: Suggestion[] = []
+  for (const v of verses) {
+    for (let i = 0; i < v.tokens.length; i++) {
+      const word = v.tokens[i].text
+      if (isCommonWord(word) || word.length < 3 || isName(v.tokens, i)) continue
+      const f = facts(word)
+      if (!f.lemma || f.inApp || used.has(f.lemma)) continue
+      used.add(f.lemma)
+      list.push({ verse: v.n, token: i, lemma: f.lemma, knownPt: !!f.knownPt })
+      break
+    }
   }
-  return undefined
+  return list
+}
+
+/** The `count` suggestions to mark: those the app can translate first (less typing), then song order. */
+export function bestSuggestions(list: Suggestion[], count: number): Suggestion[] {
+  const ranked = [...list.filter((s) => s.knownPt), ...list.filter((s) => !s.knownPt)].slice(0, count)
+  return list.filter((s) => ranked.includes(s))
+}
+
+/** For "Só 📍 da rota": the first route word of each verse, each word once, up to `count`. */
+export function routeWords(verses: { n: number; tokens: Token[] }[], routeLemma: (word: string) => string | undefined, count: number): Suggestion[] {
+  const used = new Set<string>()
+  const list: Suggestion[] = []
+  for (const v of verses) {
+    if (list.length >= count) break
+    for (let i = 0; i < v.tokens.length; i++) {
+      const word = v.tokens[i].text
+      if (isCommonWord(word) || word.length < 3 || isName(v.tokens, i)) continue
+      const lemma = routeLemma(word)
+      if (!lemma || used.has(lemma)) continue
+      used.add(lemma)
+      list.push({ verse: v.n, token: i, lemma, knownPt: true })
+      break
+    }
+  }
+  return list
 }
 
 export interface SongInfo {

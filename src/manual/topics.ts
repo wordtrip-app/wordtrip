@@ -395,10 +395,11 @@ export const MANUAL: ManualGroup[] = [
         id: 'radio',
         title: '📻 Rádio',
         bullets: [
-          'Cole a letra de uma música e, se quiser, a tradução no campo de baixo (uma linha para cada verso).',
+          'Abre na Aduana do A2. Cole a letra de uma música com a tradução embaixo de cada verso (como no site Letras), ou desligue a chave e use dois campos.',
           'Cada verso vira uma frase numerada. Os repetidos, como o refrão, aparecem uma vez só.',
           'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
-          'O app já marca as palavras que ele ainda não ensina. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
+          'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
+          'Palavra que o dicionário não conhece pede a sua tradução: o aviso no topo leva a cada campo. Tocar em ❓ Ajuda explica tudo na própria tela.',
           'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e entram no estudo do dia, mas não liberam chefões.',
           '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
           '**🎧 Ditado dos versos:** o app lê um verso que tem cards e você escreve o verso inteiro, com a mesma correção do Ditado. Rodadas de até 10 versos. É treino: não mexe nas revisões.',

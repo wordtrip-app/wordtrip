@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.127 | 16/12 | #— | Melhoria | 📻 Rádio: tela de escolha com legenda e botões fixos, ❓ Ajuda, ⓘ, atalhos 10/15/20/Só 📍, sugestões sem repetir palavra, aviso que leva à tradução que falta (contorno vermelho) e confirmação ao sair; letra com a tradução embaixo num campo só e link do Letras; Rádio passa a abrir na Aduana do A2 |
 | 1.126 | 16/12 | #210 | Conteúdo | 🕵️ Who am I?: baralho 🍔 Comida (30 cartas de 10 pistas) |
 | 1.125 | 16/12 | #209 | Novidade | 📻 Rádio: 🎧 Ditado dos versos (rodadas de até 10 versos com cards, mesma correção do Ditado, só treino) |
 | 1.124 | 15/12 | #208 | Melhoria | Com o app aberto, ele confere versão nova a cada hora e ao voltar à tela; pronta, o 📢 quadro mostra 🆙 Versão nova pronta com "Atualizar agora" (sem isso, entra na próxima abertura) |
