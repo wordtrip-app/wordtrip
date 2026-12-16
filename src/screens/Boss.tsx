@@ -25,6 +25,8 @@ import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQues
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
+import { bestPct, tryPct } from '../game/testStats.ts'
+import RecordNote from '../components/RecordNote.tsx'
 import BossGoals from '../components/BossGoals.tsx'
 import { checkAnswer, checkBest, type AnswerCheck } from '../study/answer.ts'
 import { timeUntil } from '../study/when.ts'
@@ -65,7 +67,7 @@ export default function Boss() {
   const city = cities.find((c) => c.phaseId === phaseId)
   const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
-  const [result, setResult] = useState<{ passed: boolean; correct: number; total: number; missed: Missed[]; mistakes: ExamMistake[] } | null>(null)
+  const [result, setResult] = useState<{ passed: boolean; correct: number; total: number; missed: Missed[]; mistakes: ExamMistake[]; previousBest?: number } | null>(null)
   // B1 on: the boss is a conversation (null until it starts, then its answered lines).
   const [talk, setTalk] = useState<TurnResult[] | 'playing' | null>(null)
   const [chosenTalk, setChosenTalk] = useState<Dialogue | null>(null)
@@ -99,20 +101,22 @@ export default function Boss() {
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
     const tryAgain = () => { setQuestions(null); setAnswers([]); setTalk(null); setChosenTalk(null); setResult(null); setAttemptId(null); setRetake(false) }
     const firstTry = data.attempts.filter((a) => a.phaseId === city.phaseId).length === 1
-    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} />
+    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} />
   }
 
   /** Saves the attempt; the words the boss caught count as wrong answers (🔴, review right away). */
   const record = async (correct: number, total: number, missedIds: string[], missed: Missed[], mistakes: ExamMistake[]) => {
     const passed = hasPassed(correct, total)
     const now = new Date()
+    // The record before this try (the try itself is already saved, unfinished, since it started).
+    const previousBest = retake ? bestPct(city.phaseId, data.attempts.filter((a) => a.id !== attemptId)) : undefined
     await db.transaction('rw', [db.bossAttempts, db.rewards, db.cards, db.reviews], async () => {
       if (attemptId !== null) await finishAttempt(attemptId, correct, total, passed, mistakes)
       else await db.bossAttempts.add({ phaseId: city.phaseId, at: now, correct, total, passed, mistakes })
       if (passed && !retake) await db.rewards.update(city.phaseId, { claimedAt: now })
       await markExamMisses(missedIds, now, mistakes)
     })
-    setResult({ passed, correct, total, missed, mistakes })
+    setResult({ passed, correct, total, missed, mistakes, previousBest })
   }
 
   if (bossTalk && talk) {
@@ -302,8 +306,8 @@ export function BossQuestionCard({ title, icon = '⚔️', question, number, tot
   )
 }
 
-function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, perfectFirst, mistakes }: {
-  retryNow: boolean; onRetry: () => void; retake: boolean; perfectFirst: boolean; mistakes: ExamMistake[]
+function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes }: {
+  retryNow: boolean; onRetry: () => void; retake: boolean; previousBest?: number; perfectFirst: boolean; mistakes: ExamMistake[]
   cities: City[]; cityIndex: number; legEnd: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
 }) {
   const city = cities[cityIndex]
@@ -314,7 +318,8 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
       <section className="screen">
         <h1>🔁 Prova refeita</h1>
         <div className="card">
-          <p><strong>{correct}</strong> de {total} acertos ({Math.round((correct / total) * 100)}%).</p>
+          <p><strong>{correct}</strong> de {total} acertos ({tryPct(correct, total)}%).</p>
+          <RecordNote previousBest={previousBest} pct={tryPct(correct, total)} />
           {missed.length > 0 && (
             <>
               <p>O que escapou voltou para a sua revisão:</p>

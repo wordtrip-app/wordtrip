@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, topicStats } from './stats.ts'
+import { accuracy, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -42,6 +42,13 @@ describe('stats', () => {
     expect(bars).toHaveLength(7)
     expect(bars[6].value).toBe(15)
     expect(bars[0].value).toBe(0)
+  })
+
+  it('averages minutes a day over the week and since the first study day, days off included', () => {
+    // 20 days of history: 10 min on day -19 and 30 min today; the rest without study.
+    const days = [day(-19, { activeSeconds: 600 }), day(0, { activeSeconds: 1800 })]
+    expect(studyAverages(days, now)).toEqual({ week: 4, history: 2 })
+    expect(studyAverages([], now)).toEqual({ week: 0, history: 0 })
   })
 
   it('counts the firm yellow (back in 8 to 20 days) and green (60 days or more) words', () => {

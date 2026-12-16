@@ -144,8 +144,8 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           </details>
         )}
         {magnets.length > 0 && (
-          <>
-            <h3>🧲 Ímãs de geladeira</h3>
+          <details className="collection">
+            <summary><h3>🧲 Ímãs de geladeira ({magnets.length})</h3></summary>
             <div className="magnets">
               {magnets.map((p) => (
                 <Link key={p.id} to={`/loja/${packSlug(p)}`} className="magnet" title={`${p.souvenir.name} · ${p.name}`}>
@@ -154,7 +154,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
                 </Link>
               ))}
             </div>
-          </>
+          </details>
         )}
         <Link className="button" to="/loja">⛽ Parada no posto</Link>
       </div>

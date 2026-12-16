@@ -18,6 +18,8 @@ import { CUSTOMS_QUESTIONS, customsId, customsPool, customsStatus } from '../gam
 import { useExamGuard } from '../game/examGuard.ts'
 import { routeCities } from '../game/route.ts'
 import { fmt } from '../game/shop.ts'
+import { bestPct, tryPct } from '../game/testStats.ts'
+import RecordNote from '../components/RecordNote.tsx'
 import { achievementCard } from '../share/cards.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { mistakeOf, type ExamMistake } from '../study/errorKind.ts'
@@ -29,7 +31,7 @@ import { BossCharacter, BossQuestionCard, TestPatterns, type Answer, type Missed
 // into the next leg, upgrades the motorhome and pays the customs ⛽. Same rules as a city boss:
 // no hint, 70% to win, 2 tries in a row then 24 h, the score hidden until the end.
 
-interface Result { passed: boolean; correct: number; total: number; missed: Missed[]; mistakes: ExamMistake[] }
+interface Result { passed: boolean; correct: number; total: number; missed: Missed[]; mistakes: ExamMistake[]; previousBest?: number }
 
 export default function Customs() {
   useActiveTime(true)
@@ -68,7 +70,8 @@ export default function Customs() {
         <h1>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : '💥 Não foi dessa vez'}</h1>
         <div className="card">
           {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} pediu para você revisar e voltar.`}</p>}
-          <p><strong>{result.correct}</strong> de {result.total} acertos ({Math.round((result.correct / result.total) * 100)}%). Precisava de {passMark(result.total)} (70%).</p>
+          <p><strong>{result.correct}</strong> de {result.total} acertos ({tryPct(result.correct, result.total)}%). Precisava de {passMark(result.total)} (70%).</p>
+          {retake && <RecordNote previousBest={result.previousBest} pct={tryPct(result.correct, result.total)} />}
           <TestPatterns mistakes={result.mistakes} />
           <SaveNudge />
           {result.passed && !retake && (
@@ -104,11 +107,13 @@ export default function Customs() {
       const correct = all.length - missed.length
       const passed = hasPassed(correct, all.length)
       const mistakes = missed.map(mistakeOf)
+      // The record before this try (the try itself is already saved, unfinished, since it started).
+      const previousBest = retake ? bestPct(id, data.attempts.filter((a) => a.id !== attemptId)) : undefined
       await db.transaction('rw', [db.bossAttempts, db.cards, db.reviews], async () => {
         if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed, mistakes)
         await markExamMisses(missed.map((a) => a.question.sense.id), new Date(), mistakes)
       })
-      setResult({ passed, correct, total: all.length, mistakes, missed: missed.map((a) => ({ key: a.question.sense.id, text: a.question.answer, note: a.question.sense.translationPt })) })
+      setResult({ passed, correct, total: all.length, mistakes, previousBest, missed: missed.map((a) => ({ key: a.question.sense.id, text: a.question.answer, note: a.question.sense.translationPt })) })
     }
     if (answers.length >= questions.length) return <section className="screen"><p className="muted">Contando os acertos…</p></section>
     return (

@@ -11,7 +11,7 @@ import StackedBar from '../components/StackedBar.tsx'
 import { routeCities } from '../game/route.ts'
 import { weeklyCard } from '../share/cards.ts'
 import { allSenses, packs } from '../content/index.ts'
-import { cityTestsByLeg, medalFor, testStats, type TestStats } from '../game/testStats.ts'
+import { cityTestsByLeg, medalFor, pctText, testStats, type TestStats } from '../game/testStats.ts'
 import { grammarMisses } from '../game/errorCompare.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 import { BOSS_PASS_SHARE } from '../game/boss.ts'
@@ -29,7 +29,7 @@ import { useToday } from './useToday.ts'
 import { wordOrigin } from '../content/origin.ts'
 import { EXPLORER_PREFIX } from '../explorer/explorer.ts'
 import type { StudyCard } from '../db/db.ts'
-import { accuracy, firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, topicStats, type DayBar } from '../game/stats.ts'
+import { accuracy, firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -108,8 +108,8 @@ export default function Dashboard() {
             />
           </Fold>
 
-          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias.">
-            <Bars bars={minutesPerDay(days, now)} unit="min" />
+          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias. A linha tracejada é a sua média histórica: o total de minutos dividido pelos dias desde o seu primeiro estudo, contando os dias sem estudo.">
+            <StudyTime bars={minutesPerDay(days, now)} averages={studyAverages(days, now)} />
           </Fold>
 
           <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia.</>}>
@@ -203,11 +203,14 @@ export default function Dashboard() {
   )
 }
 
+/** The pack of a pack mini-boss id ("pack:pets" → "Animais de estimação"). */
+const packName = (id: string) => packs.find((p) => p.id === id.slice('pack:'.length))?.name ?? 'pacote'
+
 /** Name of a test from its id: city bosses, customs, pack mini-bosses, the CNH and placement tests. */
 function testName(id: string, route: City[]): string {
   if (id === 'school:cnh') return '🪪 Prova da CNH'
   if (id.startsWith('placement:')) return `📝 Nivelamento ${id.slice('placement:'.length)}`
-  if (id.startsWith('pack:')) return `🏪 Mini-chefão · ${packs.find((p) => p.id === id.slice('pack:'.length))?.name ?? 'pacote'}`
+  if (id.startsWith('pack:')) return `🏪 Mini-chefão · ${packName(id)}`
   if (isCustomsId(id)) return `🛂 Aduana · fim do trecho ${cefrOfCustoms(id)}`
   if (isFinalId(id)) return `🏆 Chefão Final · Round ${id.slice('final:'.length)}`
   const city = route.find((c) => c.phaseId === id)
@@ -290,8 +293,8 @@ function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
   return (
     <ul className="test-stats">
       {tests.map((t) => (
-        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={testName(t.id, route)}
-          detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}% · média ${t.average}%`}>
+        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={isPackTest(t.id) ? packName(t.id) : testName(t.id, route)}
+          detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}%${t.average === undefined ? '' : ` · média geral ${pctText(t.average)}`}`}>
           <TryRow label={t.passed ? `Até passar (${t.tries.length})` : 'Tentativas'} tries={t.tries} />
           {t.retakes.length > 0 && <TryRow label={`Refeitas depois de aprovado (${t.retakes.length})`} tries={t.retakes} />}
         </TestRow>
@@ -365,9 +368,38 @@ function BarColumn({ bar, max, state }: { bar: DayBar; max: number; state?: 'sel
 
 const barsLabel = (bars: DayBar[], unit: string) => bars.map((b) => `${b.label}: ${b.value} ${unit}${b.carried ? ` (${b.carried} de hoje para amanhã)` : ''}`).join(', ')
 
-function Bars({ bars, unit }: { bars: DayBar[]; unit: string }) {
-  const max = Math.max(1, ...bars.map((b) => b.value))
-  return <div className="bars" role="img" aria-label={barsLabel(bars, unit)}>{bars.map((b) => <BarColumn key={b.date} bar={b} max={max} />)}</div>
+/**
+ * Minutes of the last 7 days, with the dashed line of the historical average over the bars, and
+ * below them the two averages side by side and the difference in words.
+ */
+function StudyTime({ bars, averages }: { bars: DayBar[]; averages: { week: number; history: number } }) {
+  const max = Math.max(1, averages.history, ...bars.map((b) => b.value))
+  const diff = averages.week - averages.history
+  const minutes = (n: number) => `${n} ${n === 1 ? 'minuto' : 'minutos'}`
+  return (
+    <>
+      <div className="bars-wrap">
+        <div className="bars" role="img" aria-label={`${barsLabel(bars, 'min')}. Média histórica: ${averages.history} min por dia`}>{bars.map((b) => <BarColumn key={b.date} bar={b} max={max} />)}</div>
+        {averages.history > 0 && (
+          // Bars are 110 px tall, above a label 0.8rem × 1.25 and the 4 px gap of the column.
+          <div className="bars-average" style={{ bottom: `calc(1rem + 4px + ${(averages.history / max) * 110}px)` }}>
+            <span className="bars-average-tag">média {averages.history}</span>
+          </div>
+        )}
+      </div>
+      {averages.history > 0 && (
+        <>
+          <div className="stat-tiles">
+            <div className="stat-tile"><span className="stat-number">{averages.week} min</span><span>por dia nos últimos 7</span></div>
+            <div className="stat-tile"><span className="stat-number">{averages.history} min</span><span>por dia na média histórica</span></div>
+          </div>
+          <p className="muted">
+            {diff === 0 ? 'Nos últimos 7 dias você estudou na sua média.' : `Nos últimos 7 dias você estudou ${minutes(Math.abs(diff))} por dia a ${diff > 0 ? 'mais' : 'menos'} que a sua média.`}
+          </p>
+        </>
+      )}
+    </>
+  )
 }
 
 /**

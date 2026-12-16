@@ -99,14 +99,17 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   que abre com a Aduana do B2 e qual é o prêmio; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
   🔁 Refazer os rounds.
-- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês), 🧲 ímãs, botão
+- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês) e 🧲 ímãs de
+  geladeira, os dois retráteis fechados com a contagem no título, botão
   da lojinha e 🏆 Mural de conquistas (retrátil).
 
 ## Dashboard
 
 Topo: **🧭 Acumulado histórico**. Depois, blocos retráteis. **Todos começam fechados**: o usuário abre o que quer ver.
 🚦 Suas palavras · 🔥 Constância (com botão de compartilhar o resumo da semana) · ⏱️ Tempo de
-estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dias) · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
+estudo (7 dias, com a linha tracejada da média histórica e, embaixo, a média dos 7 dias × a
+histórica e a diferença em minutos; `studyAverages` em `game/stats.ts`, a histórica conta os dias
+sem estudo desde o primeiro estudo) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dias) · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
 - 🔍 Padrões de erros (`ErrorCompare`, lógica em `game/errorCompare.ts`): erros de gramática
   (os tipos com tema na Gramática) e de ortografia, das provas e do dia a dia; palavra trocada e
@@ -134,7 +137,8 @@ estudo (7 dias) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos (30 dia
 - 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
   título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
   **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/
-  média ou a data em que venceu; nos chefões e provas, a linha "Até passar (N): ✘ 50% ✔ 80%".
+  média geral ou a data em que venceu; nos chefões e provas, a linha "Até passar (N): ✘ 50% ✔ 80%".
+  No retrátil 🏪 Lojinha, o título é só o nome do pacote (sem "Mini-chefão").
   Uma linha fina separa as provas.
 - Todo bloco do Dashboard tem um ⓘ no título (`Fold` com `info`) com a explicação; o texto
   explicativo não fica solto no bloco.

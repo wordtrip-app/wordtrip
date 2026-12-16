@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cityTestsByLeg, realTries, testStats, trailBossSummary } from './testStats.ts'
+import { cityTestsByLeg, pctText, realTries, recordNote, testStats, trailBossSummary } from './testStats.ts'
 
 const day = (n: number) => new Date(2026, 10, n, 12)
 
@@ -63,5 +63,31 @@ describe('city bosses by level', () => {
     const later = cityTestsByLeg(testStats([...[1, 2].map((n) => ({ phaseId: `a${n}`, at: at(n), correct: 15, total: 20, passed: true })), { phaseId: 'customs:A1', at: at(3), correct: 40, total: 50, passed: true }, { phaseId: 'b1', at: at(4), correct: 15, total: 20, passed: true }]), route)
     expect(later.next).toBeUndefined()
     expect(later.legs.map((l) => l.cefr)).toEqual(['A1', 'A2'])
+  })
+})
+
+describe('average and record note', () => {
+  it('averages every finished try, retakes included, leaving out the ones left in the middle', () => {
+    const [stats] = testStats([
+      { phaseId: 'en:a1:01', at: day(1), correct: 4, total: 20, passed: false, unfinished: true },
+      { phaseId: 'en:a1:01', at: day(2), correct: 12, total: 20, passed: false },
+      { phaseId: 'en:a1:01', at: day(3), correct: 16, total: 20, passed: true },
+      { phaseId: 'en:a1:01', at: day(4), correct: 18, total: 20, passed: true },
+    ])
+    expect(stats.average).toBe(76.7)
+    expect(pctText(76.7)).toBe('76,7%')
+    expect(pctText(100)).toBe('100%')
+  })
+  it('has no average when every try was left in the middle', () => {
+    const [stats] = testStats([{ phaseId: 'school:cnh', at: day(1), correct: 0, total: 30, passed: false, unfinished: true }])
+    expect(stats.average).toBeUndefined()
+  })
+  it('tells a new record, a tie and a lower score apart', () => {
+    expect(recordNote(undefined, 80)).toBeUndefined()
+    expect(recordNote(70, 95)).toMatchObject({ tone: 'up', icon: '🎊' })
+    expect(recordNote(70, 95)?.text).toContain('Faltam só 5 pontos')
+    expect(recordNote(85, 100)).toMatchObject({ tone: 'up', icon: '💯' })
+    expect(recordNote(85, 85)).toMatchObject({ tone: 'same', icon: '🎯' })
+    expect(recordNote(75, 60)).toMatchObject({ tone: 'down', icon: '💪' })
   })
 })

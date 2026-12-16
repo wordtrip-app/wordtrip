@@ -17,7 +17,8 @@ import { hasPassed, makeBossQuestions, nextTryAt, passMark, type BossQuestion } 
 import { fmt, fuelBonus, fuelLeft, ownsPack, PACK_BOSS_QUESTIONS, packBossId, packPrice, packProgress, packSlug, shelfInfo } from '../game/shop.ts'
 import { buyPack } from '../shop/store.ts'
 import { LIGHTS } from '../study/lights.ts'
-import { bestPct } from '../game/testStats.ts'
+import { bestPct, tryPct } from '../game/testStats.ts'
+import RecordNote from '../components/RecordNote.tsx'
 import { lightOf, type Light } from '../study/scheduler.ts'
 import { timeUntil } from '../study/when.ts'
 import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
@@ -41,7 +42,7 @@ export default function PackScreen() {
   const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
   const [attemptId, setAttemptId] = useState<number | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
-  const [result, setResult] = useState<{ passed: boolean; correct: number } | null>(null)
+  const [result, setResult] = useState<{ passed: boolean; correct: number; retake: boolean; previousBest?: number } | null>(null)
   useExamGuard(attemptId !== null && result === null)
   const [message, setMessage] = useState<string | null>(null)
 
@@ -59,7 +60,7 @@ export default function PackScreen() {
     const retryAt = nextTryAt(bossId, data.attempts, data.now)
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
     const tryAgain = () => { setQuestions(null); setAnswers([]); setResult(null); setAttemptId(null) }
-    return <PackBossResult pack={pack} answers={answers} passed={result.passed} correct={result.correct} retryNow={retryNow} onRetry={tryAgain} onBack={tryAgain} />
+    return <PackBossResult pack={pack} answers={answers} passed={result.passed} correct={result.correct} retake={result.retake} previousBest={result.previousBest} retryNow={retryNow} onRetry={tryAgain} onBack={tryAgain} />
   }
 
   if (questions) {
@@ -67,6 +68,10 @@ export default function PackScreen() {
       const correct = all.filter((a) => a.check !== 'wrong').length
       const passed = hasPassed(correct, all.length)
       const now = new Date()
+      // Taken again after beating it: compare with the record before this try (already saved, unfinished).
+      const earlier = data.attempts.filter((a) => a.id !== attemptId)
+      const retake = earlier.some((a) => a.phaseId === bossId && a.passed)
+      const previousBest = retake ? bestPct(bossId, earlier) : undefined
       await db.transaction('rw', [db.bossAttempts, db.cards, db.reviews], async () => {
         const mistakes = all.filter((a) => a.check === 'wrong').map(mistakeOf)
         if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed, mistakes)
@@ -74,7 +79,7 @@ export default function PackScreen() {
         // The words the mini-boss caught count as wrong answers (🔴, review right away).
         await markExamMisses(all.filter((a) => a.check === 'wrong').map((a) => a.question.sense.id), now, mistakes)
       })
-      setResult({ passed, correct })
+      setResult({ passed, correct, retake, previousBest })
     }
     if (answers.length >= questions.length) return <section className="screen"><p className="muted">Contando os acertos…</p></section>
     return (
@@ -164,7 +169,11 @@ export default function PackScreen() {
               </div>
             </div>
             {beaten ? (
-              <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
+              <>
+                <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
+                <p>Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
+                <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
+              </>
             ) : (
               <>
                 {leftLastTry(bossId, attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
@@ -200,10 +209,29 @@ export default function PackScreen() {
   )
 }
 
-function PackBossResult({ pack, answers, passed, correct, retryNow, onRetry, onBack }: {
-  pack: Pack; answers: Answer[]; passed: boolean; correct: number; retryNow: boolean; onRetry: () => void; onBack: () => void
+function PackBossResult({ pack, answers, passed, correct, retake, previousBest, retryNow, onRetry, onBack }: {
+  pack: Pack; answers: Answer[]; passed: boolean; correct: number; retake: boolean; previousBest?: number; retryNow: boolean; onRetry: () => void; onBack: () => void
 }) {
   const missed = answers.filter((a) => a.check === 'wrong')
+  if (retake) {
+    return (
+      <section className="screen">
+        <h1>🔁 Prova refeita</h1>
+        <div className="card">
+          <p><strong>{correct}</strong> de {answers.length} acertos ({tryPct(correct, answers.length)}%).</p>
+          <RecordNote previousBest={previousBest} pct={tryPct(correct, answers.length)} />
+          <TestPatterns mistakes={missed.map(mistakeOf)} />
+          <SaveNudge />
+          {missed.length > 0 && (
+            <ul className="missed">
+              {missed.map((a) => <li key={a.question.sense.id}><strong>{a.question.answer}</strong> <span className="muted">· {a.question.sense.translationPt}</span></li>)}
+            </ul>
+          )}
+          <button className="primary" onClick={onBack}>Voltar ao pacote</button>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="screen">
       <h1>{passed ? '🥇 Mini-chefão vencido!' : '💥 Não foi dessa vez'}</h1>
