@@ -9,7 +9,7 @@ import Flag from './Flag.tsx'
 // A dictation: hear a sentence (normal or slow, as many times as needed), type all of it and see,
 // word by word, what was right, what was misspelled and what was missing.
 
-export default function DictationCard({ item, accent, soundEffects, onDone, slow = true, maxPlays, stage, label = '🎧 ditado' }: {
+export default function DictationCard({ item, accent, soundEffects, onDone, slow = true, maxPlays, stage, label = '🎧 ditado', save = saveDictation }: {
   item: DictationItem
   accent: Accent
   soundEffects: boolean
@@ -21,6 +21,8 @@ export default function DictationCard({ item, accent, soundEffects, onDone, slow
   /** The trail stage of a training round, saved with the dictation. */
   stage?: string
   label?: string
+  /** Saves the result and returns the km gained (default: the Ditado's own history). */
+  save?: (item: DictationItem, check: DictationCheck, now: Date, stage?: string) => Promise<number>
 }) {
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<DictationCheck | null>(null)
@@ -48,7 +50,7 @@ export default function DictationCard({ item, accent, soundEffects, onDone, slow
 
   async function next() {
     if (!check) return
-    onDone(await saveDictation(item, check, new Date(), stage), check)
+    onDone(await save(item, check, new Date(), stage), check)
   }
 
   return (

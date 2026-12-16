@@ -19,8 +19,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 ## Trilhas da Autoescola
 
 
-- ✅ **📻 Rádio, próximas entregas** (maquete aprovada em 13/12, `/mnt/project-files/radio/`):
-  PR 3 = 🎧 Ditado dos versos. Depois: editar a música (versos e cards) sem apagar.
+- 💭 **📻 Rádio:** editar uma música (versos, tradução e cards) sem precisar apagar e criar de
+  novo.
 
 ## Lojinha (Parada no posto)
 
