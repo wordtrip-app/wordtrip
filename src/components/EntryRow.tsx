@@ -5,7 +5,7 @@ import { deleteEntry, senseOfEntry } from '../explorer/explorer.ts'
 import { ToneBadge } from './LightBadge.tsx'
 
 /** One word of the Diário de bordo, with its traffic light and actions. */
-export default function EntryRow({ entry, card, showSource = true }: { entry: ExplorerEntry; card?: StudyCard; showSource?: boolean }) {
+export default function EntryRow({ entry, card, showSource = true, back }: { entry: ExplorerEntry; card?: StudyCard; showSource?: boolean; back?: string }) {
   const sense = senseOfEntry(entry)
   const city = entry.senseId ? getPhaseOfSense(entry.senseId)?.city : undefined
   return (
@@ -21,7 +21,7 @@ export default function EntryRow({ entry, card, showSource = true }: { entry: Ex
         {showSource && entry.source && <p className="muted">📍 {entry.source}</p>}
       </div>
       <div className="entry-actions">
-        {entry.custom && <Link className="button small" to={`/diario/completar/${entry.id}`}>Editar</Link>}
+        {entry.custom && <Link className="button small" to={`/diario/completar/${entry.id}${back ? `?voltar=${encodeURIComponent(back)}` : ''}`}>Editar</Link>}
         <button
           className="icon"
           onClick={() => {

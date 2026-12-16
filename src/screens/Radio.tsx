@@ -11,12 +11,14 @@ export default function Radio() {
     const all = await db.detours.toArray()
     const entries = await db.explorer.where('detourId').above(0).toArray()
     return all.flatMap((d) =>
-      d.song && d.id !== undefined
+      d.song && !d.song.draft && d.id !== undefined
         ? [{ id: d.id, title: d.name, titlePt: d.song.titlePt, artist: d.song.artist, genre: d.song.genre, cards: entries.filter((e) => e.detourId === d.id).length, medal: songMedal(d.song.bossTries) }]
         : [],
     )
   })
   const stations = stationsOf(songs ?? [])
+  // Songs saved with "Salvar rascunho": no cards yet, continued on the choice screen.
+  const drafts = useLiveQuery(async () => (await db.detours.toArray()).filter((d) => d.song?.draft))
 
   return (
     <section className="screen">
@@ -29,6 +31,22 @@ export default function Radio() {
           chefões. <Link to="/manual?topico=autoescola-radio">Mais no manual</Link>.
         </InfoIcon>
       </h1>
+      {drafts && drafts.length > 0 && (
+        <div className="card">
+          <h2>📝 Rascunhos</h2>
+          <ul className="radio-songs">
+            {drafts.map((d) => (
+              <li key={d.id}>
+                <Link to={`/radio/nova?rascunho=${d.id}`} className="row-between">
+                  <span>{d.name}{d.song?.artist && <span className="muted"> · {d.song.artist}</span>}</span>
+                  <span className="muted">continuar ›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="muted">Rascunho ainda não vira card. Confirme para criar o baralho.</p>
+        </div>
+      )}
       {songs && songs.length === 0 && (
         <div className="card">
           <p>Nenhuma música ainda. Cole a letra de uma canção em inglês e transforme os versos em cards.</p>
@@ -65,6 +83,7 @@ export default function Radio() {
       )}
       <Link className="button primary" to="/radio/nova">➕ Nova música</Link>
       <p className="muted">As letras ficam só no seu aparelho (e no seu backup). O app não traz letras prontas.</p>
+      <p className="muted">Os links para o Letras, o Wiktionary e o Google Tradutor levam a sites de terceiros (precisam de internet). Estão aqui só para facilitar: o app não responde pelo conteúdo deles.</p>
     </section>
   )
 }

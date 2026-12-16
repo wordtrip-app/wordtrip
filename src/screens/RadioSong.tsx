@@ -167,7 +167,7 @@ export default function RadioSong() {
       <details className="card pack-words">
         <summary>Cards da música ({words.length})</summary>
         <ul className="entry-list">
-          {words.map((w) => <EntryRow key={w.id} entry={w} card={cardOf(w)} showSource={false} />)}
+          {words.map((w) => <EntryRow key={w.id} entry={w} card={cardOf(w)} showSource={false} back={`/radio/${id}`} />)}
         </ul>
       </details>
       <button

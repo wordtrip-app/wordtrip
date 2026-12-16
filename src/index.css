@@ -1063,3 +1063,12 @@ details.shelf > summary h2 { display: inline; }
 .radio-actions { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 5; display: flex; gap: 8px; padding: 8px 0 4px; background: var(--bg); }
 .radio-actions .button { flex: 0 0 auto; }
 .radio-actions .primary { flex: 1; }
+.radio-back { display: block; margin: 0 0 4px; font-weight: 600; }
+.radio-warning { position: sticky; top: 44px; padding-right: 36px; }
+.radio-warning-close { position: absolute; top: 4px; right: 6px; border: 0; background: none; color: var(--muted); font-weight: 700; min-height: 32px; min-width: 32px; cursor: pointer; }
+.radio-missing-count { color: var(--red); font-weight: 600; }
+.radio-verse-missing { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 10px; }
+.radio-field { display: block; margin-top: 6px; font-size: 0.85rem; font-weight: 600; }
+.radio-field .radio-translation { margin-top: 2px; font-weight: normal; }
+.radio-links { display: flex; gap: 14px; margin: 6px 0 0; font-size: 0.85rem; }
+.radio-actions .button { flex: 1; }
