@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.126 | 16/12 | #— | Conteúdo | 🕵️ Who am I?: baralho 🍔 Comida (30 cartas de 10 pistas) |
 | 1.125 | 16/12 | #209 | Novidade | 📻 Rádio: 🎧 Ditado dos versos (rodadas de até 10 versos com cards, mesma correção do Ditado, só treino) |
 | 1.124 | 15/12 | #208 | Melhoria | Com o app aberto, ele confere versão nova a cada hora e ao voltar à tela; pronta, o 📢 quadro mostra 🆙 Versão nova pronta com "Atualizar agora" (sem isso, entra na próxima abertura) |
 | 1.123 | 15/12 | #207 | Novidade | 📢 Quadro de avisos no Início (❗ Atenção, 🎉 Abriu, ⏰ Lembrete, 📰 Novidade; OK tira, lembretes voltam em 3/6/12 dias) junta os avisos soltos (chefão, Aduana, seguro, Drive, Oficina, Zé Ferrugem); página 📲 Instalar o app (iPhone, Android, computador) |
