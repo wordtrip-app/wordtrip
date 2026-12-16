@@ -205,6 +205,8 @@ export interface Song {
   bossTries?: { at: Date; correct: number; total: number }[]
   /** Best share (0–1) of blanks right in "Complete a letra". */
   lyricsBest?: number
+  /** Best share (0–1) of words right in a round of "Ditado dos versos". */
+  dictationBest?: number
 }
 
 export interface StudyDay {

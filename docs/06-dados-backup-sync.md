@@ -25,7 +25,7 @@
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), Aduana (`customs:A1`), Chefão Final (`final:1`, `final:2`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes`; no Chefão Final também `senseIds`, `answered` e `paused` (campos sem índice, sem versão nova do banco) |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |
 | `explorer` | auto | palavras do Diário (caixa de entrada ou prontas, sentido da rota ou próprio, desvio) |
-| `detours` | auto | desvios (texto importado) e músicas do 📻 Rádio (`song`: artista, gênero, versos, tentativas do mini chefão, melhor % do Complete a letra) |
+| `detours` | auto | desvios (texto importado) e músicas do 📻 Rádio (`song`: artista, gênero, versos, tentativas do mini chefão, melhor % do Complete a letra e do Ditado dos versos) |
 | `ipaCards` / `ipaReviews` | som / auto | FSRS de cada som e respostas do treino de IPA |
 | `numberCards` | `num:<nível>:<item>` | FSRS dos cards da trilha dos números |
 | `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), `whoami:<carta>` (melhor marca de 0 a 10 em `best` e `playedAt`), aulas da Autoescola |

@@ -65,3 +65,10 @@ export async function saveLyricsScore(songId: number, share: number): Promise<vo
   if (!d?.song || (d.song.lyricsBest ?? -1) >= share) return
   await db.detours.update(songId, { song: { ...d.song, lyricsBest: share } })
 }
+
+/** Keeps the best share of a "Ditado dos versos" round. */
+export async function saveDictationScore(songId: number, share: number): Promise<void> {
+  const d = await db.detours.get(songId)
+  if (!d?.song || (d.song.dictationBest ?? -1) >= share) return
+  await db.detours.update(songId, { song: { ...d.song, dictationBest: share } })
+}

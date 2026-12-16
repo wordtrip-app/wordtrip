@@ -141,7 +141,7 @@ export default function RadioSong() {
         <p className="muted">{seen} de {words.length} vistas · até {DETOUR_NEW_PER_SESSION} novas por treino; as revisões também entram no seu estudo do dia.</p>
         <Link className="button primary" to={`/estudar?tipo=detour&desvio=${id}`}>📚 Estudar o baralho</Link>
         <Link className="button" to={`/radio/${id}/letra`}>🎵 Complete a letra{song.song.lyricsBest !== undefined && ` · melhor ${Math.round(song.song.lyricsBest * 100)}%`}</Link>
-        <button className="button" disabled>🎧 Ditado dos versos · em breve</button>
+        <Link className="button" to={`/radio/${id}/ditado`}>🎧 Ditado dos versos{song.song.dictationBest !== undefined && ` · melhor ${Math.round(song.song.dictationBest * 100)}%`}</Link>
       </div>
 
       <div className="card">

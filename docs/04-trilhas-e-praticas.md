@@ -331,6 +331,10 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
     verso com `makeGap`). Um verso por vez, com "Ver a tradução do verso"; versos sem lacuna
     aparecem em cinza. Correção igual à dos cards (`checkAnswer`). É treino: não mexe na agenda.
     Guarda a melhor % (`song.lyricsBest`), mostrada no botão.
+  - **🎧 Ditado dos versos** (`/radio/:id/ditado`): rodadas de até 10 versos que têm cards, em
+    ordem aleatória, com o mesmo cartão e a mesma correção do Ditado (`DictationCard`,
+    `checkDictation`). É treino: não dá km, não mexe na agenda e fica fora do histórico do Ditado
+    (tabela `dictations`). Guarda a melhor média da rodada (`song.dictationBest`).
   - **🎤 Mini chefão da música:** até 20 perguntas escritas com os cards já estudados (todos, no
     modo desenvolvedor), sem tradução nem dica, como o dos pacotes. Abre com 100% vistas, 80%
     amarelas ou verdes e 30% verdes; enfrentado uma vez, fica aberto. Vence com 70% (🥇); 🥈 a
@@ -340,5 +344,4 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
     medalha aparece na página e ao lado da música na estação.
   - **Telas:** `/radio` = estações por gênero (retráteis fechados, "N músicas"), artista e música
     em ordem alfabética, com cards e medalha; `/radio/nova` = formulário e escolha; `/radio/:id` =
-    semáforo, 📚 Estudar, 🎵 Complete a letra, mini chefão e os cards. 🎧 Ditado aparece como "em
-    breve" (docs/10).
+    semáforo, 📚 Estudar, 🎵 Complete a letra, 🎧 Ditado dos versos, mini chefão e os cards.
