@@ -501,7 +501,7 @@ export const MANUAL: ManualGroup[] = [
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia, dividida com as 🃏 Palavras-coringa. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
           '**🏋️ Treinar as palavras:** na tela do pacote, treina até 20 palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia; acertar de novo no mesmo dia não mexe na agenda, e errar volta o card para 🔴.',
-          `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇).`,
+          `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
           `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
           `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,
         ],

@@ -169,7 +169,11 @@ export default function PackScreen() {
               </div>
             </div>
             {beaten ? (
-              <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
+              <>
+                <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
+                <p>Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
+                <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
+              </>
             ) : (
               <>
                 {leftLastTry(bossId, attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
