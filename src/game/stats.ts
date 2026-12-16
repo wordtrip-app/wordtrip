@@ -82,6 +82,20 @@ export function minutesPerDay(days: StudyDay[], now: Date, count = 7): DayBar[] 
 }
 
 /**
+ * Minutes a day on average: over the last `count` days, and over the whole history (every day from
+ * the first study day until today, days without study included, so both compare fairly).
+ */
+export function studyAverages(days: StudyDay[], now: Date, count = 7): { week: number; history: number } {
+  const minutes = (list: StudyDay[]) => list.reduce((sum, d) => sum + d.activeSeconds, 0) / 60
+  const week = minutesPerDay(days, now, count).reduce((sum, b) => sum + b.value, 0) / count
+  const today = localDate(now)
+  const studied = days.filter((d) => d.activeSeconds > 0 && d.date <= today).sort((a, b) => a.date.localeCompare(b.date))
+  if (studied.length === 0) return { week: Math.round(week), history: 0 }
+  const span = Math.round((Date.parse(today) - Date.parse(studied[0].date)) / DAY) + 1
+  return { week: Math.round(week), history: Math.round(minutes(studied) / span) }
+}
+
+/**
  * Reviews due on each of the next `count` days (today includes the overdue ones). With the reviews
  * today's plan brings (`plannedToday`), the ones that don't fit move on: they are the light part
  * of today's bar and are added, also light, to tomorrow's.

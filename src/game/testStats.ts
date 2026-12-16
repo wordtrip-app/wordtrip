@@ -24,11 +24,12 @@ export interface TestStats {
   retakes: TestTry[]
   passed: boolean
   best: number
-  average: number
+  /** Average of every finished try (until passing and retakes), 1 decimal; tries left in the middle stay out. */
+  average?: number
   last: Date
 }
 
-const pctOf = (a: BossAttempt) => (a.total ? Math.round((a.correct / a.total) * 100) : 0)
+const pctOf = (a: BossAttempt) => tryPct(a.correct, a.total)
 
 /** Real tries only: cities finished by a placement test are not tries (older ones share its time). */
 export function realTries(attempts: BossAttempt[]): BossAttempt[] {
@@ -53,11 +54,50 @@ export function testStats(attempts: BossAttempt[]): TestStats[] {
         retakes,
         passed: firstPass >= 0,
         best: Math.max(...all.map((t) => t.pct)),
-        average: Math.round(tries.reduce((sum, t) => sum + t.pct, 0) / tries.length),
+        average: averageOf(all.filter((t) => !t.unfinished).map((t) => t.pct)),
         last: sorted[sorted.length - 1].at,
       }
     })
     .sort((a, b) => b.last.getTime() - a.last.getTime())
+}
+
+/** Average of the scores with 1 decimal (87.5); undefined when there is none. */
+function averageOf(scores: number[]): number | undefined {
+  return scores.length ? Math.round((scores.reduce((sum, p) => sum + p, 0) / scores.length) * 10) / 10 : undefined
+}
+
+/** A score in the Brazilian way, with at most 1 decimal: "87,5%", "100%". */
+export const pctText = (pct: number) => `${pct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`
+
+/** The message at the end of a retake, comparing the new score with the best one before it. */
+export interface RecordNote {
+  tone: 'up' | 'same' | 'down'
+  icon: string
+  title: string
+  text: string
+}
+
+/** Score (%) of a try, as the Dashboard shows it. */
+export const tryPct = (correct: number, total: number) => (total ? Math.round((correct / total) * 100) : 0)
+
+/**
+ * The message at the end of a test taken again after passing it: a new record (and how far from
+ * 100%), the same score, or below the record (which stays). Undefined without an earlier score.
+ */
+export function recordNote(previousBest: number | undefined, pct: number): RecordNote | undefined {
+  if (previousBest === undefined) return undefined
+  if (pct > previousBest) {
+    if (pct === 100) return { tone: 'up', icon: '💯', title: 'Nota máxima!', text: `Você foi de ${previousBest}% para 100% nesta prova. Daqui não dá para subir mais.` }
+    const gap = 100 - pct
+    const left = gap === 1 ? 'Falta só 1 ponto' : gap <= 10 ? `Faltam só ${gap} pontos` : `Faltam ${gap} pontos`
+    return { tone: 'up', icon: '🎊', title: 'Novo recorde!', text: `Sua melhor nota nesta prova subiu de ${previousBest}% para ${pct}%. ${left} para os 100%.` }
+  }
+  if (pct === previousBest) {
+    return pct === 100
+      ? { tone: 'same', icon: '💯', title: 'Nota máxima de novo!', text: 'Você repetiu os 100% nesta prova.' }
+      : { tone: 'same', icon: '🎯', title: 'Empatou com o seu recorde', text: `(${pct}%). Falta pouco para passar dele!` }
+  }
+  return { tone: 'down', icon: '💪', title: 'Não foi dessa vez.', text: `Você fez ${pct}%, e o seu recorde continua ${previousBest}%. As palavras que escaparam já voltaram para a revisão: estude mais um pouco e tente de novo.` }
 }
 
 /** Best score (%) in one test, real tries only (finished or not); undefined if never taken. */

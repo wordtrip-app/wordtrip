@@ -116,6 +116,7 @@ export const MANUAL: ManualGroup[] = [
           '**Treinar as palavras da cidade:** até 20 das que você já estudou, primeiro as mais perto de serem esquecidas. Vale como revisão normal.',
           '**Refazer a prova:** para melhorar a nota. A melhor nota aparece no mapa, ao lado do 🏆.',
           'As refeitas não dão prêmio nem têm espera, e aparecem separadas no Dashboard.',
+          'No fim da refeita, o app compara a nota com o seu recorde nessa prova: 🎊 novo recorde, 🎯 empate ou 💪 abaixo (o recorde continua valendo).',
         ],
       },
       {
@@ -500,7 +501,7 @@ export const MANUAL: ManualGroup[] = [
           'Os pacotes são um estudo extra, com uma cota própria de palavras novas: metade das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia, dividida com as 🃏 Palavras-coringa. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
           'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
           '**🏋️ Treinar as palavras:** na tela do pacote, treina até 20 palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia; acertar de novo no mesmo dia não mexe na agenda, e errar volta o card para 🔴.',
-          `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota.`,
+          `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇).`,
           `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
           `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,
         ],
@@ -528,7 +529,8 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Fica na barra de baixo: palavras por cor, dias seguidos, tempo de estudo, revisões dos próximos 7 dias, acertos, palavras mais difíceis e desempenho por tema.',
           '**🧭 Acumulado histórico:** tudo desde o primeiro dia.',
-          '**📝 Provas:** cada prova, com tentativas, melhor nota e evolução.',
+          '**⏱️ Tempo de estudo:** minutos dos últimos 7 dias, com uma linha tracejada na sua média histórica (todos os dias desde o primeiro estudo, contando os dias parados) e as duas médias embaixo.',
+          '**📝 Provas:** cada prova, com tentativas, melhor nota, média geral (todas as tentativas terminadas; as que você deixou no meio ficam fora) e evolução.',
           '**🔍 Padrões de erros:** os erros de gramática e de ortografia nas provas e no dia a dia, lado a lado em barras (em % dos erros de cada lado). Mostra o erro mais frequente para treinar antes da próxima prova e, em cada tipo, os últimos erros e o atalho para treinar.',
           '**📝 Provas:** os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo. Os mini-chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
           'Todos os blocos do Dashboard começam fechados: toque no que quiser ver.',

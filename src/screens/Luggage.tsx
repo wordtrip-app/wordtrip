@@ -5,6 +5,7 @@ import StackedBar from '../components/StackedBar.tsx'
 import { packs } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { ownsPack, packBossId, packProgress, packSlug, SHELVES } from '../game/shop.ts'
+import { bestPct } from '../game/testStats.ts'
 import { dictationPacks, dictationPackSlug } from '../dictation/packs.ts'
 
 // "Bagageiro do motorhome": the packs already bought, taken off the shop shelves and kept here,
@@ -38,10 +39,12 @@ export default function Luggage() {
           <ul className="packs">
             {owned.map((pack) => {
               const progress = packProgress(pack, cards, attempts)
-              const beaten = attempts.some((a) => a.phaseId === packBossId(pack.id) && a.passed)
+              const bossId = packBossId(pack.id)
+              const best = attempts.some((a) => a.phaseId === bossId && a.passed) ? bestPct(bossId, attempts) : undefined
               return (
                 <li key={pack.id} className="pack">
-                  <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.senses.length} palavras{beaten ? ' · 🥇' : ''}</span></p>
+                  <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong></p>
+                  {best !== undefined && <p className="pack-medal muted">🥇 melhor nota {best}%</p>}
                   <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
                   <Link className="button primary owned" to={`/loja/${packSlug(pack)}`}>🏪 Abrir o pacote <span className="on-primary-muted">· {progress.studied} de {progress.total}</span></Link>
                 </li>

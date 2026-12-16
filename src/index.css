@@ -1072,3 +1072,15 @@ details.shelf > summary h2 { display: inline; }
 .radio-field .radio-translation { margin-top: 2px; font-weight: normal; }
 .radio-links { display: flex; gap: 14px; margin: 6px 0 0; font-size: 0.85rem; }
 .radio-actions .button { flex: 1; }
+
+/* The record message at the end of a retake: green border for a new record, yellow when below it. */
+.record-note { border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.record-note.up { border-color: var(--green); }
+.record-note.down { border-color: var(--yellow); }
+
+/* Tempo de estudo: the dashed line of the historical average over the bars (labels 0.8rem tall). */
+.bars-wrap { position: relative; }
+.bars-average { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--text); opacity: 0.55; pointer-events: none; }
+.bars-average-tag { position: absolute; right: 0; bottom: 2px; font-size: 0.72rem; color: var(--muted); background: var(--surface); padding: 0 4px; }
+.bars-wrap .bar-label { line-height: 1.25; }
+.pack-medal { margin: 2px 0 0; font-size: 0.9rem; }

@@ -84,6 +84,9 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (cartão 🆕). Na última cidade do trecho, a vitória abre a 🛂 Aduana.
 - **Refazer a prova** depois de vencer (Revisitar a cidade): sem prêmio e sem espera; as refeitas
   ficam separadas no Dashboard. A **melhor nota** aparece no mapa ao lado do 🏆 e no Revisitar.
+  No fim da refeita (chefão, Aduana e mini chefão de pacote), uma mensagem compara a nota com o
+  recorde de antes (`recordNote` em `game/testStats.ts`): 🎊 Novo recorde (quantos pontos faltam
+  para 100%), 💯 Nota máxima, 🎯 Empatou ou 💪 Não foi dessa vez (o recorde continua valendo).
 - Nenhuma prova repete pergunta na mesma rodada (`distinct.ts` para geradores aleatórios).
 
 ## 🛂 Aduana: a prova do trecho (`customs.ts`, tela `Customs`)
@@ -235,7 +238,9 @@ dentro do grupo, a ordem em que os motivos são montados.
   frequente), cada nível uma prateleira acima do anterior (ex.: Saúde 1 nos Básicos, Saúde 2 no
   Dia a dia). Palavra de pacote nunca repete uma palavra da rota nem de outro pacote.
 - Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro** (`/bagageiro`, botão no topo da
-  lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado); os
+  lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado). Cada
+  pacote mostra ícone e nome; com o mini chefão vencido, a linha "🥇 melhor nota 85%"; depois a
+  barra do semáforo e o botão (que já traz "N de 30"); os
   ditados temáticos comprados também. Lá o botão "Abrir o pacote" é o de compra invertido
   (`.button.primary.owned`: verde-água claro com texto escuro; no tema escuro, fundo escuro com
   texto claro), para a cor forte ficar só para comprar. A frase das metas do chefão (`BossGoals`)
@@ -304,4 +309,5 @@ das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivel
   sequência, tempo, km, palavras novas, acertos (sem os de prova), cidades, provas e mini chefões
   das trilhas. Tempo: `33 min` → `2h05min` → `73 horas` (a partir de 24 h, `studyTime`).
 - **Prova (Dashboard → Provas):** por prova, tentativas até passar, refeitas à parte, melhor nota,
-  média e evolução; deixadas no meio aparecem como tal.
+  **média geral** (todas as tentativas terminadas, até passar e refeitas; as deixadas no meio 🚪
+  ficam fora; 1 casa decimal, "87,5%") e evolução; deixadas no meio aparecem como tal.
