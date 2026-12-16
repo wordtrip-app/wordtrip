@@ -11,7 +11,8 @@ import { OneLine } from '../components/OneLine.tsx'
 import { BLOCK_VISIBLE, blockButtons, type BlockId } from '../game/practice.ts'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
-import { FEATURES, featureStatus, type FeatureId, featuresOpenedBy, milestoneText, nextFeature, tripState } from '../game/features.ts'
+import { FEATURES, featureStatus, type FeatureId, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
+import { featuresByVoucher } from '../game/vouchers.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
 import { phases } from '../content/index.ts'
 import { db, getSettings, type BossAttempt, type EnglishLevel } from '../db/db.ts'
@@ -80,7 +81,7 @@ export default function Home() {
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
-      panel: tripState(bosses, profile?.level) }
+      panel: keepOpen(tripState(bosses, profile?.level), featuresByVoucher(purchases)) }
   })
   useRememberOpenedBosses(trip?.current ? [trip.current] : undefined)
 

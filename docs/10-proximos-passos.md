@@ -11,8 +11,6 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 - ✅ **🕵️ Who am I?: os 3 baralhos que faltam** (Objetos de casa, Filmes e séries,
   Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O
   jogo, Lugares dos EUA, Profissões e Comida já estão prontos (docs/04).
-- ✅ **Voucher do Who am I? na prateleira 4 Premium** da lojinha: abre um baralho sem esperar a
-  escolha do mapa. Preço a definir na frente da lojinha.
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 

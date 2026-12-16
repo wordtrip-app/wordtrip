@@ -48,7 +48,7 @@ export const FEATURES: Feature[] = [
 export interface TripState {
   license: boolean
   beaten: Set<string>
-  /** Features that stay open whatever the milestone (the Rádio once the traveler has a song). */
+  /** Features that stay open whatever the milestone (the Rádio once the traveler has a song, a 🎫 VIP voucher). */
   kept?: Set<FeatureId>
 }
 
@@ -57,6 +57,12 @@ export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripStat
   // Only travelers who start from zero take the CNH exam; the others start with it.
   const license = !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => id.startsWith('en:'))
   return { license, beaten }
+}
+
+/** The trip with these features kept open whatever their milestone. */
+export function keepOpen(trip: TripState, ids: Iterable<FeatureId>): TripState {
+  const kept = new Set([...(trip.kept ?? []), ...ids])
+  return kept.size ? { ...trip, kept } : trip
 }
 
 export function reached(m: Milestone, trip: TripState): boolean {

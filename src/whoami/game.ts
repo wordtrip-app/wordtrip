@@ -140,14 +140,20 @@ export interface DeckAccess {
   nextChoiceAt?: string
 }
 
-/** Open decks: the first one after the Aduana do B1, then the ones the traveler picked on the map. */
-export function deckAccess(beaten: Set<string>, picked: string[], dev = false, decks: Pick<WhoAmIDeck, 'id'>[] = []): DeckAccess {
+/** What the 🎫 VIP shelf of the shop opened: the game itself (with the first deck) and single decks. */
+export interface DeckVouchers { game: boolean; decks: string[] }
+
+/**
+ * Open decks: the first one after the Aduana do B1 (or the game voucher), then the ones the
+ * traveler picked on the map and the ones bought with a deck voucher.
+ */
+export function deckAccess(beaten: Set<string>, picked: string[], dev = false, decks: Pick<WhoAmIDeck, 'id'>[] = [], vouchers: DeckVouchers = { game: false, decks: [] }): DeckAccess {
   if (dev) return { open: new Set(decks.map((d) => d.id)), choices: 0 }
-  const first = beaten.has(FIRST_DECK_MILESTONE)
+  const first = beaten.has(FIRST_DECK_MILESTONE) || vouchers.game
   const earned = first ? CHOICE_MILESTONES.filter((m) => beaten.has(m)).length : 0
   const used = picked.filter((id) => id !== FIRST_DECK).length
   return {
-    open: new Set(first ? [FIRST_DECK, ...picked] : []),
+    open: new Set(first ? [FIRST_DECK, ...picked, ...vouchers.decks] : []),
     choices: Math.max(0, earned - used),
     nextChoiceAt: CHOICE_MILESTONES.find((m) => !beaten.has(m)),
   }
