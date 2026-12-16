@@ -5,13 +5,18 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { packs, phases } from '../content/index.ts'
 import { LEGS } from '../content/legs.ts'
-import { db } from '../db/db.ts'
+import { db, getSettings, type Purchase } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { routeProgress, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { routeCities } from '../game/route.ts'
 import { COMING_SOON, fmt, fuelBonus, fuelLeft, ownsPack, packSlug, SHELVES, shelfKm, shelfOnTime, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
-import { buyDictationPack, buyPack, buySpareTire, type BuyResult } from '../shop/store.ts'
+import { buyDictationPack, buyPack, buySpareTire, buyVoucher, type BuyResult } from '../shop/store.ts'
+import { DECKS } from '../content/en/whoami/index.ts'
+import { featureStatus, FEATURES, type TripState } from '../game/features.ts'
+import { useTripState } from '../game/useTrip.ts'
+import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS } from '../game/vouchers.ts'
+import { deckAccess } from '../whoami/game.ts'
 import { DICTATION_PACK_PRICE, dictationPacks, dictationPackSlug } from '../dictation/packs.ts'
 import { dictationOpen } from '../dictation/store.ts'
 
@@ -22,14 +27,16 @@ export default function Shop() {
   const navigate = useNavigate()
   const dev = useDevMode()
   const [message, setMessage] = useState<string | null>(null)
+  const tripState = useTripState()
   const data = useLiveQuery(async () => {
-    const [days, purchases, cards, bosses, profile, lessons] = await Promise.all([
-      db.days.toArray(), db.purchases.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.schoolLessons.toArray(),
+    const [days, purchases, cards, bosses, profile, lessons, settings] = await Promise.all([
+      db.days.toArray(), db.purchases.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.schoolLessons.toArray(), getSettings(),
     ])
     const current = routeProgress(routeCities(profile?.homeCity), phases, cards, bosses).find((p) => p.status === 'current')
-    return { fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons)), km: totalKm(days, bonusKm(bosses)), purchases, cards, leg: current?.city.cefr ?? 'B2', dictation: await dictationOpen() }
+    return { fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons)), km: totalKm(days, bonusKm(bosses)), purchases, cards, leg: current?.city.cefr ?? 'B2', dictation: await dictationOpen(),
+      beaten: new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId)), picked: settings.whoAmIDecks ?? [] }
   })
-  if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
+  if (!data || !tripState) return <section className="screen"><p className="muted">Carregando…</p></section>
   const { fuel, km, purchases, leg } = data
   const spares = sparesLeft(purchases)
   const dictationsLeft = dictationPacks.filter((p) => !ownsPack(p.id, purchases)).length
@@ -103,6 +110,11 @@ export default function Shop() {
         )
       })}
 
+      {(dev || tripState.trip.license) && (
+        <VipShelf fuel={fuel} dev={dev} purchases={purchases} trip={tripState.trip} beaten={data.beaten} picked={data.picked}
+          onBought={(result, to) => (result === 'ok' ? navigate(to) : setMessage(explain(result)))} />
+      )}
+
       <details className="card shelf">
         <summary><h2>🎧 Ditados temáticos <span className="muted">· {fmt(DICTATION_PACK_PRICE)} ⛽ cada</span></h2></summary>
         <MoreText className="">Vinte frases de uma situação da viagem, lidas em voz alta para você escrever. Cada rodada traz 10 frases, começando pelas que você ainda não domina.</MoreText>
@@ -128,6 +140,53 @@ export default function Shop() {
         )}
       </details>
     </section>
+  )
+}
+
+/**
+ * 🎫 VIP: vouchers that open the Rádio or the Who am I? before their map milestone, and then
+ * single Who am I? decks. A voucher leaves the shelf once what it opens is open.
+ */
+function VipShelf({ fuel, dev, purchases, trip, beaten, picked, onBought }: {
+  fuel: number; dev: boolean; purchases: Purchase[]; trip: TripState; beaten: Set<string>; picked: string[]
+  onBought: (result: BuyResult, to: string) => void
+}) {
+  const parts = FEATURE_VOUCHERS.filter((v) => featureStatus(v.feature, trip) !== 'open')
+  const gameOpen = featureStatus('whoami', trip) === 'open'
+  const access = deckAccess(beaten, picked, false, DECKS, deckVouchers(purchases))
+  const decks = gameOpen ? DECKS.filter((d) => d.cards.length > 0 && !access.open.has(d.id)) : []
+  const soon = gameOpen ? DECKS.filter((d) => !d.cards.length).map((d) => d.name).sort((a, b) => a.localeCompare(b, 'pt')) : []
+  return (
+    <details className="card shelf">
+      <summary><h2>🎫 VIP <span className="muted">· vouchers</span></h2></summary>
+      <MoreText className="">Quer abrir uma peça antes da hora? Troque ⛽ por um voucher. Sem voucher, ela abre normalmente pelo mapa.</MoreText>
+      {parts.length + decks.length > 0 && (
+        <ul className="packs">
+          {parts.map((v) => (
+            <li key={v.id} className="pack">
+              <p className="pack-title"><span className="pack-icon" aria-hidden="true">{v.icon}</span> <strong>{v.name}</strong></p>
+              <p>{v.about}</p>
+              <div className="pack-actions">
+                <BuyButton label={`Comprar · ${fmt(v.price)} ⛽`} price={v.price} fuel={fuel} free={dev}
+                  onBuy={async () => onBought(await buyVoucher(v.id, v.price, dev), FEATURES.find((f) => f.id === v.feature)!.to)} />
+              </div>
+            </li>
+          ))}
+          {decks.map((d) => (
+            <li key={d.id} className="pack">
+              <p className="pack-title"><span className="pack-icon" aria-hidden="true">{d.icon}</span> <strong>Baralho {d.name}</strong> <span className="muted">· {d.cards.length} cartas</span></p>
+              <p>Abre o baralho no 🕵️ Who am I? sem esperar a próxima escolha do mapa.</p>
+              <div className="pack-actions">
+                <BuyButton label={`Comprar · ${fmt(DECK_VOUCHER_PRICE)} ⛽`} price={DECK_VOUCHER_PRICE} fuel={fuel} free={dev}
+                  onBuy={async () => onBought(await buyVoucher(deckVoucherId(d.id), DECK_VOUCHER_PRICE, dev), `/who-am-i?baralho=${d.id}`)} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {parts.length + decks.length === 0 && <p className="muted">{gameOpen && !soon.length ? 'Você já abriu tudo o que a VIP tem.' : 'Nada para abrir agora: as peças desta prateleira já estão no seu painel.'}</p>}
+      {soon.length > 0 && <p className="muted">Em breve: {soon.join(', ')}.</p>}
+    </details>
   )
 }
 

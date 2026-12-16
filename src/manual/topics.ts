@@ -1,4 +1,5 @@
 import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
+import { DECK_VOUCHER_PRICE, FEATURE_VOUCHERS } from '../game/vouchers.ts'
 import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
 import { CUSTOMS_QUESTIONS } from '../game/customs.ts'
 import { FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_TRIES_PER_DAY } from '../game/finalBoss.ts'
@@ -504,6 +505,7 @@ export const MANUAL: ManualGroup[] = [
           `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
           `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
           `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,
+          `**🎫 VIP** (aparece com a CNH): vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Lugares dos EUA) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
         ],
       },
       {

@@ -13,6 +13,7 @@ import {
   milestoneCityNumber, REPLAY_DAYS, roundCards, scoresAgainAt, shuffledOrder, winPoints, WRONG_COST, type CardRecord, type WhoAmICard, type WhoAmIDeck,
 } from '../whoami/game.ts'
 import { finishCard, pickDeck } from '../whoami/store.ts'
+import { deckVouchers } from '../game/vouchers.ts'
 
 // 🕵️ Who am I?: the decks page and a round of cards. URLs: /who-am-i · ?baralho=places
 
@@ -21,12 +22,12 @@ export default function WhoAmI() {
   const [params] = useSearchParams()
   const deck = deckById(params.get('baralho') ?? '')
   const data = useLiveQuery(async () => {
-    const [lessons, attempts, settings] = await Promise.all([db.schoolLessons.toArray(), db.bossAttempts.toArray(), getSettings()])
-    return { records: cardRecords(lessons), beaten: new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId)), picked: settings.whoAmIDecks ?? [] }
+    const [lessons, attempts, settings, purchases] = await Promise.all([db.schoolLessons.toArray(), db.bossAttempts.toArray(), getSettings(), db.purchases.toArray()])
+    return { records: cardRecords(lessons), beaten: new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId)), picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases) }
   })
   const dev = useDevMode()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const access = deckAccess(data.beaten, data.picked, dev, DECKS)
+  const access = deckAccess(data.beaten, data.picked, dev, DECKS, data.vouchers)
   if (deck && deck.cards.length && access.open.has(deck.id)) return <Round key={deck.id} deck={deck} records={data.records} />
   return <Decks records={data.records} access={access} />
 }

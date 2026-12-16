@@ -253,6 +253,13 @@ dentro do grupo, a ordem em que os motivos são montados.
   depois da Sessão do dia (metade das novas da meta, mínimo 5; ver docs/02).
 - **Ditados temáticos:** 400 ⛽ cada (20 frases; ver docs/04).
 - **🛞 Estepe:** 150 ⛽, no máximo 2 guardados.
+- **🎫 VIP** (`vouchers.ts`, componente `VipShelf` na `Shop`): retrátil depois da Premium e antes
+  dos ditados, visível com a CNH. Vouchers de peça: 📻 Rádio **4.000 ⛽** e 🕵️ Who am I? **7.000 ⛽**
+  (abre o jogo com o baralho Lugares dos EUA). O voucher entra em `TripState.kept` (`keepOpen`) e
+  some da prateleira quando a peça já está aberta, pelo mapa ou por ele. Com o Who am I? aberto:
+  um voucher por baralho pronto e ainda fechado, **1.000 ⛽** cada (`deckVoucherId`), sem gastar as
+  escolhas do mapa; os baralhos sem cartas aparecem em "Em breve". Ids em `purchases`:
+  `voucher:radio`, `voucher:whoami`, `voucher:deck:<baralho>`. Não vão para o Bagageiro.
 - Gasto = soma das compras, mas pacote comprado por preço antigo conta pelo preço atual (a
   diferença volta ao tanque automaticamente, `spentFuel`).
 - Compras ficam na tabela `purchases`. O modo desenvolvedor compra de graça.

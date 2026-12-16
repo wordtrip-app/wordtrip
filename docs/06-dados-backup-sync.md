@@ -32,7 +32,7 @@
 | `practiceLog` | auto | cada resposta de prática: data, trilha (`school`, `ipa`, `grammar`, `numbers`, `dictation`, `workshop`, `rival`, `directions`, `favorites`, `whoami`), detalhe, km |
 | `mnemonics` | senseId | âncora da Oficina |
 | `workshops` | auto | sessões da Oficina (palavras e as produzidas certo) |
-| `purchases` | auto | compras com ⛽ (pacotes, ditados, `spare-tire`) e dias de hotel (`hotel-day`, custo 0); `usedFor` = dia coberto |
+| `purchases` | auto | compras com ⛽ (pacotes, ditados, `spare-tire`, vouchers `voucher:*` da 🎫 VIP) e dias de hotel (`hotel-day`, custo 0); `usedFor` = dia coberto |
 | `duels` | auto | duelos enviados e respondidos |
 | `dictations` | auto | ditados feitos (precisão, trilha) |
 | `favorites` | senseId | sentidos marcados com ⭐ |

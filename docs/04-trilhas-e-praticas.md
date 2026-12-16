@@ -89,7 +89,7 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   os outros mostram 🚧 Em breve.
 - **Desbloqueio:** Lugares dos EUA é o presente da Aduana do B1. Vencer o chefão das cidades 56, 62,
   68, 74 e 80 (`CHOICE_MILESTONES`) dá **uma escolha**: o aluno escolhe qual baralho abrir
-  (`settings.whoAmIDecks`), sem poder trocar depois. Voucher na prateleira Premium da lojinha: ainda não feito.
+  (`settings.whoAmIDecks`), sem poder trocar depois. Atalhos na prateleira 🎫 VIP da lojinha (docs/03): o voucher do jogo abre a peça com Lugares dos EUA, e cada voucher de baralho abre um baralho sem gastar escolha (`deckAccess` lê `deckVouchers`).
 - **Carta:** "I am a place." e 10 botões numerados. Por trás deles estão as 10 pistas (escritas da
   mais difícil para a mais fácil), **embaralhadas a cada vez**. O aluno toca num número, lê a pista e
   digita o palpite ou abre outra.
@@ -310,7 +310,7 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   link do app: cartão-postal, resumo da semana, conquistas.
 - **📻 Rádio** (`src/radio/`, telas `Radio`, `RadioNew`, `RadioSong`): abre na **Aduana do A2**
   (escolher sentido e tradução pede mais que o básico); quem já criou uma música fica com ele
-  aberto. O aluno cola a letra de uma música e a tradução: por padrão num campo só, com a tradução
+  aberto, e o voucher 📻 da prateleira 🎫 VIP abre antes (docs/03). O aluno cola a letra de uma música e a tradução: por padrão num campo só, com a tradução
   embaixo de cada verso (`splitInterleaved`, como mostram os sites de letras), ou em dois campos
   pareados linha por linha (aviso quando o número de linhas não bate). Link sugerido para achar a
   letra: Letras (letras.mus.br). Artista, gênero (lista `GENRES`; ids estáveis) e título com

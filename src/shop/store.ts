@@ -49,6 +49,10 @@ export async function applySpareTires(now = new Date()): Promise<string[]> {
   })
 }
 
+/** Buys a 🎫 VIP voucher (a panel part or a Who am I? deck); each one only once. */
+export const buyVoucher = (itemId: string, price: number, free = false) =>
+  buy(itemId, price, (purchases) => (ownsPack(itemId, purchases) ? 'owned' : 'ok'), free)
+
 export const buyDictationPack = (pack: DictationPack, free = false) =>
   buy(pack.id, DICTATION_PACK_PRICE, (purchases) => (ownsPack(pack.id, purchases) ? 'owned' : 'ok'), free)
 

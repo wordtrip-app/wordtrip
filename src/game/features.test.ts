@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { BossAttempt } from '../db/db.ts'
-import { FEATURES, featureStatus, grammarTopicOpens, ipaStageMilestone, milestoneText, nextFeature, reached, tripState } from './features.ts'
+import type { BossAttempt, Purchase } from '../db/db.ts'
+import { deckAccess } from '../whoami/game.ts'
+import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS, featuresByVoucher } from './vouchers.ts'
+import { FEATURES, featureStatus, keepOpen, grammarTopicOpens, ipaStageMilestone, milestoneText, nextFeature, reached, tripState } from './features.ts'
 
 const won = (phaseId: string): BossAttempt => ({ phaseId, at: new Date(), correct: 10, total: 10, passed: true })
 
@@ -53,5 +55,33 @@ describe('panel that grows with the trip', () => {
     expect(milestoneText('en:a1:01', 'Santo André')).toBe('vencer o chefão de Santo André')
     expect(milestoneText('en:a1:02')).toBe('vencer o chefão de São Paulo')
     expect(nextFeature(tripState([won('school:cnh')], 'zero'))?.opens).toBe('en:a1:01')
+  })
+})
+
+describe('🎫 VIP vouchers', () => {
+  const buy = (itemId: string): Purchase => ({ itemId, cost: 0, at: new Date() })
+
+  it('opens the Rádio and the Who am I? before their Aduana, and only those', () => {
+    const licensed = tripState([won('school:cnh')], 'zero')
+    expect(featureStatus('radio', licensed)).toBe('locked')
+    const radio = keepOpen(licensed, featuresByVoucher([buy('voucher:radio')]))
+    expect(featureStatus('radio', radio)).toBe('open')
+    expect(featureStatus('whoami', radio)).toBe('locked')
+    expect(featureStatus('whoami', keepOpen(licensed, featuresByVoucher([buy('voucher:whoami')])))).toBe('open')
+    expect(keepOpen(licensed, [])).toBe(licensed)
+  })
+
+  it('prices the vouchers as approved: Rádio 4.000, Who am I? 7.000, a deck 1.000', () => {
+    expect(Object.fromEntries(FEATURE_VOUCHERS.map((v) => [v.feature, v.price]))).toEqual({ radio: 4000, whoami: 7000 })
+    expect(DECK_VOUCHER_PRICE).toBe(1000)
+  })
+
+  it('opens the first Who am I? deck with the game voucher and single decks with their own', () => {
+    expect([...deckAccess(new Set(), [], false, [], deckVouchers([buy('voucher:whoami')])).open]).toEqual(['places'])
+    const both = deckAccess(new Set(), [], false, [], deckVouchers([buy('voucher:whoami'), buy(deckVoucherId('food'))]))
+    expect([...both.open].sort()).toEqual(['food', 'places'])
+    // A deck voucher does not use a pick earned on the map.
+    const map = deckAccess(new Set(['customs:B1', 'en:b2:06']), [], false, [], deckVouchers([buy(deckVoucherId('food'))]))
+    expect(map.choices).toBe(1)
   })
 })
