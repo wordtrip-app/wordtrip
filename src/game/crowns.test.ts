@@ -80,4 +80,14 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     const tests = crownTests(input([], [{ id: boss.id, best: 9, total: 10, passedAt: at }]))
     expect(tests.find((t) => t.id === boss.id)).toMatchObject({ size: 10, best: 0.9, gold: true, block: 'school' })
   })
+
+  it('counts the CNH once, apart from the trail mini bosses, and splits these by trail', () => {
+    const groups = platinumGroups(crownTests(input([run(EXAM_ID, 9, 10)])), [])
+    const cnh = groups.find((g) => g.id === 'cnh')!
+    const trails = groups.find((g) => g.id === 'trails')!
+    expect(cnh).toMatchObject({ gold: 1, total: 1 })
+    expect(trails.gold).toBe(0)
+    expect(trails.parts!.reduce((sum, p) => sum + p.total, 0)).toBe(trails.total)
+    expect(trails.parts!.map((p) => p.name)).toEqual([...new Set(TRAIL_BOSSES.map((b) => b.trail))])
+  })
 })

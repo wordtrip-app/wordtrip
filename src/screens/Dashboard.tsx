@@ -23,13 +23,17 @@ import { TOPIC_ICON, TOPIC_PT } from '../game/preview.ts'
 import { levelOf, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
-import { coveredDates, packBossId, sparesLeft, sparesUsed } from '../game/shop.ts'
+import { coveredDates, packBossId, spareDates, sparesLeft, sparesUsed } from '../game/shop.ts'
+import { hotelDates } from '../game/vacation.ts'
+import { calendarShare, longestStreak, studyCalendar, type CalendarDay } from '../game/constancy.ts'
+import { countTotal, GRADES, gradeReport, type GradeReport } from '../game/grades.ts'
+import { localDate } from '../study/session.ts'
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 import { wordOrigin } from '../content/origin.ts'
 import { EXPLORER_PREFIX } from '../explorer/explorer.ts'
 import type { StudyCard } from '../db/db.ts'
-import { accuracy, firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, type DayBar } from '../game/stats.ts'
+import { firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -52,10 +56,10 @@ export default function Dashboard() {
     const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const route = routeCities(profile?.homeCity)
     const city = route.find((c) => !beaten.has(c.phaseId)) ?? route[route.length - 1]
-    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
+    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), spareDays: spareDates(purchases), hotelDays: hotelDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
   }, [day])
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, usedSpares, spares, plannedToday, now } = data
+  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, spareDays, hotelDays, usedSpares, spares, plannedToday, now } = data
   const inARow = streak(days, now, covered)
   const senses = new Map(allSenses().map((s) => [s.id, s]))
   const counts = lightCounts(cards)
@@ -63,7 +67,9 @@ export default function Dashboard() {
   const { level } = levelOf(km)
   const studiedDays = days.filter(isStudyDay).length
   const totalSeconds = days.reduce((sum, d) => sum + d.activeSeconds, 0)
-  const acc = accuracy(reviews, now)
+  const grades = gradeReport(reviews)
+  const hotelUsed = [...hotelDays].filter((d) => d <= localDate(now)).length
+  const share = calendarShare(days, covered, now)
   const hard = hardestWords(cards, reviews, senses)
   const topics = topicStats(cards, reviews, senses)
   // Sounds never trained have no light, like words never seen.
@@ -95,38 +101,40 @@ export default function Dashboard() {
             <p className="muted">{cards.length} palavras estudadas até agora.</p>
           </Fold>
 
-          <Fold title="🔥 Constância" info="Quantos dias seguidos você estudou, quantos dias de estudo já somou e o tempo total. Um estepe cobre um dia parado sem quebrar a sequência. Embaixo, os km rodados e o seu nível.">
+          <Fold title="🔥 Constância" info="Quantos dias seguidos você estudou, quantos dias de estudo já somou e o tempo total. O calendário mostra as últimas 12 semanas: estudou, estepe, hotel ou parado. Um estepe ou um dia de hotel cobre um dia parado sem quebrar a sequência. Maior sequência, estepes e dias de hotel contam desde o primeiro dia. Se você ficar 14 dias ou mais parado, o percentual de dias com estudo recomeça a contar da sua volta.">
             <div className="stat-tiles">
               <div className="stat-tile"><span className="stat-number">{inARow}</span><span>dias seguidos</span></div>
               <div className="stat-tile"><span className="stat-number">{studiedDays}</span><span>dias de estudo</span></div>
               <div className="stat-tile"><span className="stat-number">{duration(totalSeconds)}</span><span>no total</span></div>
             </div>
-            <p className="muted">🛣️ {km} km rodados · nível {level} · 🛞 {spares} {spares === 1 ? 'estepe' : 'estepes'} no motorhome{usedSpares > 0 && ` (${usedSpares} já ${usedSpares === 1 ? 'usado' : 'usados'})`}</p>
+            <p className="block-label">Últimas 12 semanas</p>
+            <StudyCalendar calendar={studyCalendar(days, spareDays, hotelDays, now)} />
+            <div className="stat-tiles">
+              <div className="stat-tile"><span className="stat-number">{longestStreak(days, covered)}</span><span>maior sequência</span></div>
+              <div className="stat-tile"><span className="stat-number">{usedSpares}</span><span>{usedSpares === 1 ? 'estepe usado' : 'estepes usados'}</span></div>
+              <div className="stat-tile"><span className="stat-number">{hotelUsed}</span><span>{hotelUsed === 1 ? 'dia de hotel' : 'dias de hotel'}</span></div>
+            </div>
+            {share.total > 0 && <p className="muted">Nas últimas 12 semanas: {share.studied} de {share.total} {share.total === 1 ? 'dia' : 'dias'} com estudo ({pct(share.studied, share.total)}%).</p>}
+            <p className="muted">🛣️ {km} km rodados · nível {level} · 🛞 {spares} {spares === 1 ? 'estepe' : 'estepes'} no motorhome</p>
             <ShareButton
               card={weeklyCard({ city: city.name, streak: inARow, learned: counts.learned, ...lastWeek(days, now) })}
               label="📤 Compartilhar o resumo da semana"
             />
           </Fold>
 
-          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias. A linha tracejada é a sua média histórica: o total de minutos dividido pelos dias desde o seu primeiro estudo, contando os dias sem estudo.">
-            <StudyTime bars={minutesPerDay(days, now)} averages={studyAverages(days, now)} />
+          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias. A linha tracejada é a sua média histórica: o total de minutos dividido pelos dias desde o seu primeiro estudo, contando os dias sem estudo. Toque no gráfico para ver o valor da média. Se você ficar 14 dias ou mais parado, a média recomeça a contar da sua volta.">
+            <StudyTime bars={minutesPerDay(days, now)} averages={studyAverages(days, now, 7, covered)} />
           </Fold>
 
           <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia.</>}>
             <ForecastBars bars={forecast(cards, now, plannedToday)} cards={cards} now={now} />
           </Fold>
 
-          <Fold title="🎯 Acertos" info="Respostas dos últimos 30 dias: quantas você acertou e em quantas abriu a tradução. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo.">
-            {acc.answers === 0 ? (
-              <p className="muted">Nenhuma resposta nos últimos 30 dias.</p>
+          <Fold title="🎯 Acertos" info="Como suas respostas se dividem entre as notas: Errei, Difícil, Bom, Fácil e Super Fácil. As barras comparam o histórico com os seus últimos 30 dias de estudo (dias parados ficam de fora). Embaixo, o total de cada nota desde o começo e os acertos dos últimos 30 dias de estudo. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo. Palavras pegas nas provas não entram.">
+            {grades.answers === 0 ? (
+              <p className="muted">Nenhuma resposta ainda.</p>
             ) : (
-              <>
-                <div className="stat-tiles">
-                  <div className="stat-tile"><span className="stat-number">{pct(acc.correct, acc.answers)}%</span><span>de acertos</span></div>
-                  <div className="stat-tile"><span className="stat-number">{acc.answers}</span><span>respostas</span></div>
-                  <div className="stat-tile"><span className="stat-number">{pct(acc.withTranslation, acc.answers)}%</span><span>com tradução</span></div>
-                </div>
-              </>
+              <Grades report={grades} />
             )}
           </Fold>
 
@@ -376,17 +384,18 @@ function StudyTime({ bars, averages }: { bars: DayBar[]; averages: { week: numbe
   const max = Math.max(1, averages.history, ...bars.map((b) => b.value))
   const diff = averages.week - averages.history
   const minutes = (n: number) => `${n} ${n === 1 ? 'minuto' : 'minutos'}`
+  const [showTag, setShowTag] = useState(false)
   return (
     <>
-      <div className="bars-wrap">
-        <div className="bars" role="img" aria-label={`${barsLabel(bars, 'min')}. Média histórica: ${averages.history} min por dia`}>{bars.map((b) => <BarColumn key={b.date} bar={b} max={max} />)}</div>
+      <button type="button" className="bars-wrap bars-tap" aria-pressed={showTag} aria-label={`${barsLabel(bars, 'min')}. Média histórica: ${averages.history} min por dia. Toque para mostrar o valor da média.`} onClick={() => setShowTag((v) => !v)}>
+        <span className="bars" aria-hidden="true">{bars.map((b) => <BarColumn key={b.date} bar={b} max={max} />)}</span>
         {averages.history > 0 && (
           // Bars are 110 px tall, above a label 0.8rem × 1.25 and the 4 px gap of the column.
-          <div className="bars-average" style={{ bottom: `calc(1rem + 4px + ${(averages.history / max) * 110}px)` }}>
-            <span className="bars-average-tag">média {averages.history}</span>
-          </div>
+          <span className="bars-average solid" style={{ bottom: `calc(1rem + 4px + ${(averages.history / max) * 110}px)` }}>
+            {showTag && <span className="bars-average-tag">média {averages.history} min</span>}
+          </span>
         )}
-      </div>
+      </button>
       {averages.history > 0 && (
         <>
           <div className="stat-tiles">
@@ -436,6 +445,76 @@ function ForecastBars({ bars, cards, now }: { bars: DayBar[]; cards: StudyCard[]
           {picked === 0 && bar.value > 0 && <p className="bar-legend muted">{forecastLegend(bar)}</p>}
         </div>
       )}
+    </>
+  )
+}
+
+const shortDate = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}`
+
+/** 🎯 Acertos: two bars per grade (history × last study days), the comparison of mistakes in words, the totals and the recent tiles. */
+function Grades({ report }: { report: GradeReport }) {
+  const historyTotal = countTotal(report.history)
+  const recentTotal = countTotal(report.recent)
+  const share = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0)
+  const rows = GRADES.map((g) => ({ ...g, history: share(report.history[g.id], historyTotal), recent: share(report.recent[g.id], recentTotal) }))
+  const max = Math.max(1, ...rows.flatMap((r) => [r.history, r.recent]))
+  const again = rows[0]
+  return (
+    <>
+      <p className="grade-legend"><span className="grade-swatch history" /> Histórico &nbsp; <span className="grade-swatch recent" /> Últimos 30 dias de estudo</p>
+      <ul className="grade-rows">
+        {rows.map((r) => (
+          <li key={r.id} className="grade-row" aria-label={`${r.label}: ${r.history}% no histórico, ${r.recent}% nos últimos 30 dias de estudo`}>
+            <span className="grade-name">{r.id === 'superEasy' ? '⭐ ' : ''}{r.label}</span>
+            <span className="grade-bars" aria-hidden="true">
+              <span className="grade-line"><span className="grade-bar history" style={{ width: `${(r.history / max) * 78}%` }} /><span className="grade-pct muted">{r.history}%</span></span>
+              <span className="grade-line"><span className="grade-bar recent" style={{ width: `${(r.recent / max) * 78}%` }} /><span className="grade-pct"><strong>{r.recent}%</strong></span></span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {report.from && report.to && <p className="muted">Últimos 30 dias de estudo: de {shortDate(report.from)} a {shortDate(report.to)}. Dias parados ficam de fora.</p>}
+      {recentTotal < historyTotal && (
+        <p>{again.recent === again.history ? <>Nos últimos 30 dias de estudo você errou na sua média: <strong>{again.recent}%</strong>.</>
+          : <>Nos últimos 30 dias de estudo você errou {again.recent < again.history ? 'menos' : 'mais'} que na sua média: <strong>{again.recent}%</strong> contra {again.history}%.</>}</p>
+      )}
+      <p className="block-label">Desde o começo · {historyTotal} {historyTotal === 1 ? 'resposta' : 'respostas'}</p>
+      <div className="grade-cells">
+        {GRADES.map((g) => (
+          <div key={g.id} className="grade-cell"><strong>{report.history[g.id]}</strong><small>{share(report.history[g.id], historyTotal)}%</small><span>{g.label}</span></div>
+        ))}
+      </div>
+      <p className="block-label">Últimos 30 dias de estudo</p>
+      <div className="stat-tiles">
+        <div className="stat-tile"><span className="stat-number">{pct(report.correct, report.answers)}%</span><span>de acertos</span></div>
+        <div className="stat-tile"><span className="stat-number">{report.answers}</span><span>respostas</span></div>
+        <div className="stat-tile"><span className="stat-number">{pct(report.withTranslation, report.answers)}%</span><span>com tradução</span></div>
+      </div>
+    </>
+  )
+}
+
+const MONTH = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+const CAL_KIND: Record<CalendarDay['kind'], string> = { studied: 'estudou', spare: 'estepe', hotel: 'hotel', missed: 'parado', empty: '' }
+
+/** 🔥 Constância: 12 weeks, Monday to Sunday, one column a week, with the months below. */
+function StudyCalendar({ calendar }: { calendar: CalendarDay[] }) {
+  const months = [...new Set(calendar.map((d) => Number(d.date.slice(5, 7)) - 1))].map((m) => MONTH[m])
+  const studied = calendar.filter((d) => d.kind === 'studied').length
+  return (
+    <>
+      <div className="cal-wrap" role="img" aria-label={`Calendário das últimas 12 semanas: ${studied} dias com estudo`}>
+        <div className="cal-days" aria-hidden="true"><span>seg</span><span /><span>qua</span><span /><span>sex</span><span /><span>dom</span></div>
+        <div className="cal" aria-hidden="true">
+          {calendar.map((d) => (
+            <span key={d.date} className={`cal-day ${d.kind}${d.today ? ' today' : ''}`} title={`${shortDate(d.date)}${CAL_KIND[d.kind] ? ` · ${CAL_KIND[d.kind]}` : ''}`}>
+              {d.kind === 'spare' ? '🛞' : d.kind === 'hotel' ? '🏨' : ''}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="cal-months" aria-hidden="true">{months.map((m) => <span key={m}>{m}</span>)}</div>
+      <p className="cal-legend"><span className="cal-day studied" /> estudou &nbsp; <span className="cal-day spare">🛞</span> estepe &nbsp; <span className="cal-day hotel">🏨</span> hotel &nbsp; <span className="cal-day missed" /> parado &nbsp; <span className="cal-day studied today" />&nbsp;hoje</p>
     </>
   )
 }

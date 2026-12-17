@@ -94,6 +94,10 @@ export const sparesLeft = (purchases: Purchase[]) => purchases.filter((p) => p.i
 export const coveredDates = (purchases: Purchase[]) =>
   new Set(purchases.filter((p) => (p.itemId === SPARE_TIRE.id || p.itemId === HOTEL.id) && p.usedFor).map((p) => p.usedFor as string))
 
+/** The days a spare tire covered. */
+export const spareDates = (purchases: Purchase[]) =>
+  new Set(purchases.filter((p) => p.itemId === SPARE_TIRE.id && p.usedFor).map((p) => p.usedFor as string))
+
 /** Spare tires already used on a missed day. */
 export const sparesUsed = (purchases: Purchase[]) => purchases.filter((p) => p.itemId === SPARE_TIRE.id && p.usedFor).length
 
