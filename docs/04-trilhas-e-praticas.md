@@ -254,7 +254,7 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   opções" troca a digitação por 4 alternativas sem penalidade. Não mexe no FSRS. Palavras das
   trilhas não entram no treino (não têm frases).
 
-## 📓 Diário de bordo, Desvios e Dicionário
+## 📓 Diário de bordo, Passeios e Dicionário
 
 - **Explorador:** o aluno anota uma palavra achada por aí (campo da palavra + "Frase onde você viu",
   opcional; vai para **📥 Para completar**). Se já existe na rota, o sentido é estudado antes
@@ -282,11 +282,14 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   estar também na rota e numa música: é o mesmo card). O 📢 Quadro avisa (🎉) a cada 10 prontas
   fora de baralho (`readyNoticeStep`).
 - **🗂️ Meus baralhos:** por prateleira (retráteis fechados), com Editar (`/diario/baralho/:id`:
-  renomear, marcar e desmarcar palavras, 🗑️ Excluir baralho) e 📝 Rascunhos (Continuar). Palavra
-  tirada de um baralho, ou de um baralho excluído, volta para as prontas **com o histórico**.
+  renomear, marcar e desmarcar palavras, 🗑️ Excluir baralho) e 📝 Rascunhos (Continuar; os de
+  Passeio também). Palavra tirada de um baralho, ou de um baralho excluído, volta para as prontas
+  **com o histórico** (a de um Passeio volta para as 📋 Sobras dele). Em 🛣️ Passeios, cada texto
+  mostra os baralhos, "N baralhos · 📋 M sobras", 🎴 Baralho com as sobras e 🗑️ Excluir passeio;
+  editar um baralho de Passeio só mistura palavras do mesmo texto.
 - **🧤 Porta-luvas** (`/porta-luvas`, botão do 🎛️ Painel, aberto desde o início): prateleiras 🔖
-  Achados e 🛣️ Passeios (esta só quando tiver baralho), baralhos em ordem alfabética (com mais de
-  15, retráteis por letra), cada um com nome, medalha, barra do semáforo e "N palavras · cabem mais
+  Achados e 🛣️ Passeios (esta só quando tiver baralho, com um retrátil por texto: "N baralhos ·
+  📋 M sobras"), baralhos em ordem alfabética (com mais de 15, retráteis por letra), cada um com nome, medalha, barra do semáforo e "N palavras · cabem mais
   M". No topo, quanto sobra hoje da **cota extra** (docs/02). Página do baralho
   (`/porta-luvas/:id`, `DeckScreen`): semáforo, 📚 Estudar o baralho (`/estudar?tipo=detour`),
   ⚔️ mini chefão igual ao da música (até 20 perguntas, abre com 100% vistas, 80% amarelas ou
@@ -304,9 +307,25 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   (na aba, com "Completar agora →"; no popup, sem link, para não sair da sessão) ou, já completa, o
   semáforo dela com "📓 Diário" (`journalEntryOf`). Palavra da rota mantém o link discreto
   "+ Diário de bordo (outro sentido)".
-- **Desvio:** colar um texto ou PDF (`pdfjs-dist`); o app tira palavras gramaticais e as que o
-  aluno já sabe, e lista as candidatas. As escolhidas viram palavras do desvio, treinadas na sessão
-  própria (até 10 novas por sessão, da cota extra; docs/02).
+- **🛣️ Fazer um passeio** (`/diario/passeio/novo`, `TripNew`; regras em `src/trip/`): título até
+  40 letras (em branco = "Passeio N", `tripTitle`) e um texto ou PDF (`pdfjs-dist`) de até 1.500
+  palavras (`TRIP_WORD_LIMIT`; o resto é cortado, com aviso). O app tira palavras gramaticais,
+  nomes próprios e as que o aluno já sabe ou estuda (`analyzeText`) e mostra o resumo (palavras,
+  diferentes, já sabe, estudando, novas). Escolha: ordem por vezes no texto → o app já traduz →
+  mais comum em inglês (mais sentidos no WordNet) → alfabética (`rankWords`); 15 marcadas, atalhos
+  Todas/nenhuma, 10, 15, 20 e 30; lista de 30 em 30 (Ver mais). Cada palavra mostra a tradução e o
+  significado propostos (1º sentido do WordNet, o de verbo quando o texto usou forma de verbo, e a
+  frase do texto); ✏️ abre o **esqueleto do card** ali mesmo. Palavra 📍 da rota estuda o card da
+  rota adiantado; palavra sem sentido no dicionário fica em vermelho até ganhar significado
+  (✔ Criar baralho leva até ela). Barra fixa "<título> N: X cards · faltam M" + ❓ Ajuda;
+  💾 Salvar rascunho (`trip.draft`) e ✔ Criar baralho (10 a 30), que cria o baralho
+  "<título> N" (`tripDeckName`) na prateleira 🛣️ Passeios e abre a página dele. O Passeio é uma
+  linha de `detours` com `trip`; o baralho aponta para ele por `deck.tripId` e as palavras por
+  `tripId`. As não escolhidas ficam nas **📋 Sobras** do texto (`trip.leftovers`, mais as já
+  completadas que saíram de um baralho), nunca nos 🔖 Achados; o próximo baralho sai delas
+  (`/diario/passeio/:id`). Excluir o Passeio apaga os baralhos, as palavras próprias e os cards
+  (📍 da rota ficam). Desvios antigos (antes dos Passeios) continuam abrindo em
+  `/diario/desvio/:id`.
 - **Dicionário** (`src/dictionary/`): WordNet 3.1 offline, baixado sob demanda (~5 MB
   comprimido) e guardado no Cache Storage; lematização própria e lista de palavras gramaticais.
   Aba própria e popup ao tocar numa palavra; link ao Wiktionary (online). No topo: palavra, IPA
@@ -353,20 +372,25 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
     nomes; primeiro as que o app sabe traduzir. Atalhos no topo: Todos / nenhum, **10 · 15 · 20**
     sugestões e **Só 📍 da rota** (`routeWords`, revisão sem digitar). Palavra escolhida de novo em
     outro verso mostra "já escolhida no verso N" e não vira outro card. Palavra 📍 (já na rota) vira
-    o **card da rota adiantado**, como no Desvio; se o sentido for outro, o aluno desmarca e cria o
+    o **card da rota adiantado**, como no Passeio; se o sentido for outro, o aluno desmarca e cria o
     card dele. Card próprio: sentido do WordNet (↻ troca) e tradução da palavra (sugerida quando o
     app conhece a palavra). Sem sentido no dicionário, abrem os mesmos campos do Diário:
     **significado em inglês (obrigatório)**, tradução da palavra e tradução do significado
     (opcional). Cada palavra tem links 🔎 Wiktionary (`wiktionaryUrl`) e 🌐 Google Tradutor (já
-    com a palavra), sites de terceiros com aviso de isenção na Ajuda e na página do Rádio. O aviso
+    com a palavra), sites de terceiros com aviso de isenção na Ajuda e na página do Rádio.
+    **✏️ Montar o card completo** troca os campos rápidos pelo **esqueleto do card** (o mesmo do
+    Diário, `CardSkeleton` com `lockFirst`): o verso fica como 1ª frase, com a lacuna e a tradução
+    dele, e dá para pôr mais 2 frases, IPA, formas do verbo, sinônimo e antônimo (`SongPick.extra`);
+    "Fechar o esqueleto" volta aos campos rápidos. O aviso
     de significado faltando **só aparece ao tocar em Confirmar**: a tela rola até o primeiro, o verso
     e o campo ficam com contorno vermelho e o alerta "N palavras sem significado · Próxima ›" tem ✕
     para fechar; tentar de novo sem corrigir repete. **Rascunho** (`saveSongDraft`): guarda a tela
     inteira em `detours.song.draft` (sem cards, fora das estações), listado em "📝 Rascunhos" na
     página do Rádio (`/radio/nova?rascunho=<id>`); ao confirmar, o rascunho vira a música e é
     apagado. Sair sem salvar nem confirmar pede confirmação. Lacuna = o próprio verso, com a
-    tradução do verso. Editar um card na página da música abre o Diário e volta para a música
-    (`?voltar=`).
+    tradução do verso. Editar um card na página da música abre o esqueleto do card no Diário, com o
+    verso travado como 1ª frase (a lacuna salva fica: `SkeletonSentence.fixed`), e volta para a
+    música (`?voltar=`).
   - **Baralho:** de 10 a 30 cards; guardado como um desvio (`detours.song`) com os cards no
     Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km, as novas usam a cota extra (docs/02) e as revisões entram no estudo do dia, mas
     não libera chefões e fica fora de Provas, 💎 e 💯. Apagar a música apaga os cards próprios; as

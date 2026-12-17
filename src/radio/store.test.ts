@@ -14,6 +14,22 @@ const routeSense = allSenses()[0]
 const song = { artist: 'Mia Lane', genre: 'folk', verses: [{ en: 'Maybe we can strike a deal with the sun', pt: 'Talvez a gente faça um trato com o sol', times: 1 }] }
 
 describe('createSong', () => {
+  it('keeps what the card skeleton added (more sentences, antonym)', async () => {
+    const id = await createSong({
+      title: 'Sun',
+      song,
+      picks: [{
+        verse: song.verses[0].en,
+        gap: { text: 'Maybe we can ____ with the sun', answer: 'strike a deal' },
+        lemma: 'strike a deal', pos: 'expression', definition: 'to agree', synonyms: [],
+        extra: { moreGaps: [{ text: 'They ____ at last.', answer: 'struck a deal' }], antonym: 'disagree' },
+      }],
+    })
+    const [entry] = await db.explorer.where('detourId').equals(id).toArray()
+    expect(entry.custom?.moreGaps).toHaveLength(1)
+    expect(entry.custom?.antonym).toBe('disagree')
+  })
+
   it('saves the song and its cards: own cards use the verse, route words point to the route card', async () => {
     const id = await createSong({
       title: 'Open Road',

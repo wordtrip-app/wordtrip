@@ -19,7 +19,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
 | `/chefao-final` | FinalBoss | 🏆 Chefão Final: os 2 rounds, a pausa na metade e o resultado do round |
 | `/revisitar/:phaseId` | Revisit | treinar palavras da cidade ou refazer a prova |
-| `/diario`, `/diario/completar/:id`, `/diario/desvio/novo`, `/diario/desvio/:id` | Journal, ExplorerForm, DetourNew, DetourView | |
+| `/diario`, `/diario/completar/:id`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
 | `/loja`, `/loja/:slug`, `/bagageiro` | Shop, PackScreen, Luggage | peça `shop` |

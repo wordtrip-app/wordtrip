@@ -183,8 +183,8 @@ que a tela mostra.
 - **Modo recuperação:** liga quando as revisões vencidas passam da meta inteira; aí as novas pausam
   e a meta toda vai para revisões. Desliga quando as vencidas cabem nas vagas de revisão do dia.
 - As novas da Sessão do dia são **só da rota**, na ordem das cidades **desbloqueadas**. As
-  palavras do Diário são estudadas só no baralho delas (🧤 Porta-luvas), na música (📻 Rádio) ou no
-  desvio, com a cota extra (abaixo). A ordem em que as novas aparecem é embaralhada. Quando
+  palavras do Diário são estudadas só no baralho delas (🧤 Porta-luvas), na música (📻 Rádio) ou num
+  desvio antigo, com a cota extra (abaixo). A ordem em que as novas aparecem é embaralhada. Quando
   as novas das cidades abertas acabam antes da cota, o Plano de hoje mostra menos novas e o ⓘ
   dele explica por quê ("As novas de X acabaram: a próxima cidade abre quando X tiver todas as palavras vistas e 80%
   delas amarelas ou verdes", ou "depois do chefão de Y" quando já há 2 cidades à frente; ver
@@ -201,7 +201,7 @@ que a tela mostra.
 | `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
 | `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`, ou do desafio coringa, com `coringa=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
-| `detour` · baralho do 🧤 Porta-luvas, música do 📻 Rádio ou Desvio (`desvio=<id>`, `voltar=` volta à página) | revisões do baralho + até 10 novas da **cota extra** (abaixo), com a degustação de 10 na 1ª sessão, como os pacotes |
+| `detour` · baralho do 🧤 Porta-luvas (Achados ou Passeio), música do 📻 Rádio ou desvio antigo (`desvio=<id>`, `voltar=` volta à página) | revisões do baralho + até 10 novas da **cota extra** (abaixo), com a degustação de 10 na 1ª sessão, como os pacotes |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
 
 Terminar a Sessão do dia marca `sessionDone`; terminar qualquer sessão com cards marca

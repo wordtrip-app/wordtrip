@@ -44,7 +44,8 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Diário de bordo** | onde o aluno anota, completa e junta as palavras dele em baralhos | — |
 | **🧤 Porta-luvas** | os baralhos do aluno, para estudar (prateleiras 🔖 Achados e 🛣️ Passeios) | — |
 | **Cota extra** | novas do estudo extra (lojinha, Coringas, Rádio, Porta-luvas) | — |
-| **Desvio** | texto importado para estudar | — |
+| **🛣️ Passeio** | texto importado que vira baralhos do Porta-luvas (o antigo Desvio) | Desvio, Excursão |
+| **📋 Sobras** | palavras de um Passeio que ainda não estão em baralho | — |
 | **Caravana** | grupo de amigos, desafio da semana | — |
 | **Duelo por link** | desafio entre amigos | — |
 | **Km** / **⛽ combustível** / **📈 nível do viajante** | pontos do estudo / moeda da lojinha / nível por km | "XP" na interface |

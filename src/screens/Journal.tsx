@@ -4,8 +4,9 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import EntryRow from '../components/EntryRow.tsx'
 import { InfoIcon } from '../components/Info.tsx'
-import { db, type ExplorerEntry } from '../db/db.ts'
-import { DECK_MIN, DECK_SHELVES, decksOf, draftsOf, shelfGroups, type Shelf } from '../deck/deck.ts'
+import { db, type Detour, type ExplorerEntry } from '../db/db.ts'
+import { DECK_MIN, DECK_SHELVES, decksOf, draftsOf, leftoverCount, shelfGroups, tripsOf, type Shelf } from '../deck/deck.ts'
+import { deleteTrip } from '../trip/store.ts'
 import { useFeature } from '../game/useTrip.ts'
 import { captureWord, deleteEntry, explorerSenseId, groupByLetter, senseOfEntry } from '../explorer/explorer.ts'
 import { lightOf } from '../study/scheduler.ts'
@@ -15,13 +16,16 @@ export default function Journal() {
   const navigate = useNavigate()
   const inbox = useLiveQuery(() => db.explorer.where('status').equals('inbox').reverse().sortBy('createdAt'))
   const ready = useLiveQuery(async () =>
-    (await db.explorer.where('status').equals('ready').reverse().sortBy('createdAt')).filter((e) => e.detourId === undefined),
+    (await db.explorer.where('status').equals('ready').reverse().sortBy('createdAt')).filter((e) => e.detourId === undefined && e.tripId === undefined),
   )
   const allDetours = useLiveQuery(() => db.detours.orderBy('createdAt').reverse().toArray())
-  // Old-style text imports (Desvios); decks and songs live elsewhere.
-  const detours = allDetours?.filter((d) => !d.song && !d.deck)
+  // Old-style text imports (Desvios, before the Passeios); decks, songs and Passeios live elsewhere.
+  const detours = allDetours?.filter((d) => !d.song && !d.deck && !d.trip)
   const decks = decksOf(allDetours ?? [])
   const drafts = draftsOf(allDetours ?? [])
+  const trips = tripsOf(allDetours ?? [])
+  const tripDrafts = trips.filter((t) => t.trip?.draft)
+  const tripWords = useLiveQuery(() => db.explorer.filter((e) => e.tripId !== undefined).toArray())
   const detourWords = useLiveQuery(() => db.explorer.where('detourId').above(0).toArray())
   const cards = useLiveQuery(() => db.cards.toArray())
   const readyIds = (ready ?? []).map((e) => e.senseId ?? (e.id !== undefined ? explorerSenseId(e.id) : '')).join(',')
@@ -60,8 +64,9 @@ export default function Journal() {
         frases, o significado e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
         A palavra completa fica pronta. Junte de 10 a 30 prontas em 🎴 Montar baralho: o baralho vai para o 🧤 Porta-luvas, no Painel,
         onde você estuda (as novas usam a cota extra do dia). Fora de um baralho, a palavra espera e não entra no estudo.<br />
-        Em 🗂️ Meus baralhos, edite, renomeie ou exclua um baralho; a palavra tirada volta para as prontas com o histórico.<br />
-        Nos Desvios, cole um texto ou PDF e escolha palavras para treinar à parte. Para letras de música, use o 📻 Rádio.
+        Em 🛣️ Fazer um passeio, cole um texto ou PDF (até 1.500 palavras): as palavras novas dele viram baralhos com o nome do texto, e
+        as que sobram ficam nas 📋 Sobras do texto, para o próximo. Para letras de música, use o 📻 Rádio.<br />
+        Em 🗂️ Meus baralhos, edite, renomeie ou exclua um baralho; a palavra tirada volta para as prontas (ou para as Sobras do texto) com o histórico.
       </InfoIcon></h1>
 
       <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
@@ -112,33 +117,35 @@ export default function Journal() {
       </div>
 
       <div className="card">
-        <h2>Desvios 🛣️</h2>
-        <p className="muted">
-          Cole um texto (notícia, artigo) ou um PDF de um assunto que você gosta. O app tira as palavras que você
-          já sabe e monta um treino só com as que faltam. Cada texto vira um lugar fora da rota.
-        </p>
+        <h2>🛣️ Fazer um passeio</h2>
+        <MoreText>Cole um texto ou PDF em inglês (até 1.500 palavras) de um assunto que você gosta e transforme as palavras novas dele em baralhos sobre o assunto.</MoreText>
+        <Link className="button" to="/diario/passeio/novo">Importar um texto ›</Link>
         {radio === 'open' && <p className="muted small-note">🎵 Música? Use o <Link to="/radio">📻 Rádio</Link>, feito para letras.</p>}
-        <ul className="entry-list">
-          {detours?.map((d) => {
-            const words = detourWords?.filter((w) => w.detourId === d.id) ?? []
-            const learned = words.filter((w) => {
-              const c = cardOf(w)
-              return c && lightOf(c.fsrs) === 'learned'
-            }).length
-            return (
-              <li key={d.id}>
-                <div>
-                  <strong>📍 {d.name}</strong>
-                  <p className="muted">{words.length} palavras · {learned} aprendidas</p>
-                </div>
-                <div className="entry-actions">
-                  <Link className="button small" to={`/diario/desvio/${d.id}`}>Abrir</Link>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-        <Link className="button" to="/diario/desvio/novo">+ Fazer um desvio (importar texto)</Link>
+        {detours && detours.length > 0 && (
+          <>
+            <p className="muted small-note">Desvios antigos:</p>
+            <ul className="entry-list">
+              {detours.map((d) => {
+                const words = detourWords?.filter((w) => w.detourId === d.id) ?? []
+                const learned = words.filter((w) => {
+                  const c = cardOf(w)
+                  return c && lightOf(c.fsrs) === 'learned'
+                }).length
+                return (
+                  <li key={d.id}>
+                    <div>
+                      <strong>📍 {d.name}</strong>
+                      <p className="muted">{words.length} palavras · {learned} aprendidas</p>
+                    </div>
+                    <div className="entry-actions">
+                      <Link className="button small" to={`/diario/desvio/${d.id}`}>Abrir</Link>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          </>
+        )}
       </div>
 
       <div className="card">
@@ -146,6 +153,7 @@ export default function Journal() {
         {decks.length === 0 && drafts.length === 0 && <p className="muted">Nenhum baralho ainda. Os que você montar ficam aqui para editar e no 🧤 Porta-luvas para estudar.</p>}
         {(Object.keys(DECK_SHELVES) as Shelf[]).map((shelf) => {
           const list = decks.filter((d) => d.deck?.shelf === shelf)
+          if (shelf === 'trips') return <TripShelf key={shelf} trips={trips} decks={list} words={tripWords ?? []} />
           if (list.length === 0) return null
           return (
             <details key={shelf} className="letter-group">
@@ -161,10 +169,16 @@ export default function Journal() {
             </details>
           )
         })}
-        {drafts.length > 0 && (
+        {drafts.length + tripDrafts.length > 0 && (
           <details className="letter-group">
-            <summary>📝 Rascunhos <span className="muted topic-summary">{drafts.length}</span></summary>
+            <summary>📝 Rascunhos <span className="muted topic-summary">{drafts.length + tripDrafts.length}</span></summary>
             <ul className="entry-list">
+              {tripDrafts.map((t) => (
+                <li key={t.id}>
+                  <div><strong>🛣️ {t.name || 'Passeio sem título'}</strong><p className="muted">{(t.trip?.draft as { chosen?: string[] } | undefined)?.chosen?.length ?? 0} palavras escolhidas</p></div>
+                  <div className="entry-actions"><Link className="button small" to={`/diario/passeio/${t.id}`}>Continuar</Link></div>
+                </li>
+              ))}
               {drafts.map((d) => (
                 <li key={d.id}>
                   <div><strong>{d.name || 'Sem nome'}</strong><p className="muted">{d.deck?.draft?.entryIds.length ?? 0} palavras escolhidas</p></div>
@@ -176,5 +190,46 @@ export default function Journal() {
         )}
       </div>
     </section>
+  )
+}
+
+/** 🛣️ Passeios in 🗂️ Meus baralhos: each text with its decks, its 📋 Sobras and the next deck. */
+function TripShelf({ trips, decks, words }: { trips: Detour[]; decks: Detour[]; words: ExplorerEntry[] }) {
+  // A Passeio shows once it has words (a first draft sits in 📝 Rascunhos).
+  const list = trips.filter((t) => words.some((w) => w.tripId === t.id)).sort((a, b) => a.name.localeCompare(b.name, 'pt', { numeric: true }))
+  if (list.length === 0) return null
+  return (
+    <details className="letter-group">
+      <summary>🛣️ Passeios <span className="muted topic-summary">{list.length} {list.length === 1 ? 'texto' : 'textos'} · {decks.length} {decks.length === 1 ? 'baralho' : 'baralhos'}</span></summary>
+      {list.map((t) => {
+        const own = shelfGroups(decks.filter((d) => d.deck?.tripId === t.id)).flatMap((g) => g.decks)
+        const left = leftoverCount(t, words)
+        return (
+          <div key={t.id} className="trip-group">
+            <p className="row-between"><strong>{t.name}</strong><span className="muted small-note">{own.length} {own.length === 1 ? 'baralho' : 'baralhos'} · 📋 {left} sobras</span></p>
+            <ul className="entry-list">
+              {own.map((d) => (
+                <li key={d.id}>
+                  <div><strong>{d.name}</strong><p className="muted">{words.filter((w) => w.detourId === d.id).length} palavras</p></div>
+                  <div className="entry-actions"><Link className="button small" to={`/diario/baralho/${d.id}`}>Editar</Link></div>
+                </li>
+              ))}
+            </ul>
+            <div className="row">
+              {left > 0 && <Link className="button small" to={`/diario/passeio/${t.id}`}>🎴 Baralho com as sobras</Link>}
+              <button
+                type="button"
+                className="button small"
+                onClick={() => {
+                  if (window.confirm(`Excluir o passeio "${t.name}"? Os baralhos dele e as palavras suas (com o histórico) são apagados; as palavras 📍 da rota continuam na rota.`)) void deleteTrip(t.id!)
+                }}
+              >
+                🗑️ Excluir passeio
+              </button>
+            </div>
+          </div>
+        )
+      })}
+    </details>
   )
 }

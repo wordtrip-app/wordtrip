@@ -17,13 +17,6 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 ## Trilhas da Autoescola
 
 
-- ✅ **📓 Diário em baralhos: o que falta** (aprovado em maquete em 17/12, `diario-baralhos/`;
-  feitos o esqueleto do card, 🎴 Montar baralho, 🗂️ Meus baralhos, 🧤 Porta-luvas e a cota extra).
-  (3) Desvio vira 🛣️ **Passeio**: título até 40 letras ("Passeio N"), texto até 1.500 palavras,
-  escolha como no Rádio (ordem por frequência no texto → o app já traduz → mais comum; ✏️ abre
-  o esqueleto), vários baralhos por texto na prateleira 🛣️ Passeios e 📋 Sobras do texto (nunca nos
-  Achados; palavra tirada de um baralho do Passeio volta para as Sobras). (4) Rádio usa o
-  esqueleto do card para criar e editar as palavras.
 - 💭 **📻 Rádio:** editar uma música (versos, tradução e cards) sem precisar apagar e criar de
   novo.
 
@@ -94,11 +87,11 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 ## Limitações conhecidas
 
-- **Desvios:** o app escolhe o sentido mais comum de cada palavra; em músicas e textos com gírias
-  ou expressões ("drive me up the wall") ele erra. Dá para corrigir em Editar.
+- **Passeios:** o app propõe o sentido mais comum de cada palavra; em textos com gírias ou
+  expressões ("drive me up the wall") ele erra. Dá para conferir no ✏️ antes de criar o baralho.
 - **Dicionário offline (WordNet):** não traz tradução em português nem expressões idiomáticas; a
   tradução das palavras próprias é manual.
-- **Palavras próprias** (Explorador e Desvios) não têm IPA, só áudio.
+- **Palavras próprias:** a IPA só vem quando o app conhece a palavra; nas outras é um campo opcional.
 - **Lembretes:** sem servidor, o app não toca o celular sozinho nem sabe à noite se a sequência do
   dia já está garantida. Por isso os lembretes vão para a agenda do celular (Ajustes → ⏲️) e o da
   noite toca todo dia. Aviso só quando falta estudar exigiria push com servidor.

@@ -19,13 +19,18 @@ export default function ExplorerForm() {
   // Opened from another screen (a Rádio song): saving or going back returns there.
   const back = useSearchParams()[0].get('voltar')
   const entry = useLiveQuery(() => db.explorer.get(Number(id)), [id])
+  // A Rádio card keeps its verse as the first sentence.
+  const fromSong = useLiveQuery(async () => {
+    const detourId = (await db.explorer.get(Number(id)))?.detourId
+    return detourId !== undefined && !!(await db.detours.get(detourId))?.song
+  }, [id])
   const dictionary = useDictionary()
   // The skeleton starts filled with what the dictionary knows, so wait until it has loaded (or is missing).
-  if (entry === undefined || dictionary.status === 'checking') return <section className="screen"><p className="muted">Carregando…</p></section>
-  return <Form key={entry.id} entry={entry} dictionary={dictionary} onDone={() => navigate(back?.startsWith('/') ? back : '/diario')} />
+  if (entry === undefined || fromSong === undefined || dictionary.status === 'checking') return <section className="screen"><p className="muted">Carregando…</p></section>
+  return <Form key={entry.id} entry={entry} dictionary={dictionary} lockFirst={fromSong} onDone={() => navigate(back?.startsWith('/') ? back : '/diario')} />
 }
 
-function Form({ entry, dictionary, onDone }: { entry: ExplorerEntry; dictionary: ReturnType<typeof useDictionary>; onDone: () => void }) {
+function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; dictionary: ReturnType<typeof useDictionary>; lockFirst: boolean; onDone: () => void }) {
   const { dict, status, download } = dictionary
   const accent = useAccent()
   // Base forms of the captured word that exist in the dictionary ("went" → go).
@@ -102,7 +107,7 @@ function Form({ entry, dictionary, onDone }: { entry: ExplorerEntry; dictionary:
         </div>
       )}
 
-      {routeChoice === null && <CardSkeleton key={current} value={skeleton} onChange={setSkeleton} meanings={meanings} />}
+      {routeChoice === null && <CardSkeleton key={current} value={skeleton} onChange={setSkeleton} meanings={meanings} lockFirst={lockFirst && !!entry.custom} />}
 
       {routeChoice === null && problems.length > 0 && <p className="muted small-note">Falta: {problems.join(' ')}</p>}
       <button className="primary" onClick={() => void save()} disabled={!canSave}>✔ Salvar palavra</button>

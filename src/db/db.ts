@@ -186,8 +186,10 @@ export interface ExplorerEntry {
   senseId?: string
   /** Set for words that are not in the app's content. */
   custom?: ExplorerWord
-  /** Set for words imported from a text ("Desvio"); they are trained in that detour's sessions. */
+  /** The deck, song or text the word is studied in (`detours` row); without it, a word of the learner's waits. */
   detourId?: number
+  /** Set for words of a 🛣️ Passeio (imported text): they stay with that text, in its decks or its 📋 Sobras. */
+  tripId?: number
   createdAt: Date
 }
 
@@ -201,7 +203,29 @@ export interface Detour {
   song?: Song
   /** Set for a deck of the 🧤 Porta-luvas (then `name` is the deck's name; its words point here by `detourId`). */
   deck?: Deck
+  /** Set for a 🛣️ Passeio: a text the learner imported (then `name` is its title; its decks point here by `deck.tripId`). */
+  trip?: Trip
   createdAt: Date
+}
+
+/** A word of a Passeio's text not chosen yet (📋 Sobras), as the text analysis found it. */
+export interface TripWord {
+  lemma: string
+  /** How many times it appears in the text. */
+  count: number
+  /** A sentence of the text with it. */
+  sentence: string
+  /** The route sense it would study early (📍), when the word is on the route. */
+  routeSenseId?: string
+  posHint?: 'v'
+}
+
+/** A 🛣️ Passeio: an imported text, split into decks of the 🧤 Porta-luvas. */
+export interface Trip {
+  /** Words of the text not in a deck yet and never set up (📋 Sobras); set-up ones are entries with `tripId`. */
+  leftovers: TripWord[]
+  /** The choice screen kept by "Salvar rascunho" (title, text, choices), to continue later. */
+  draft?: unknown
 }
 
 /** A deck of the 🧤 Porta-luvas, made in the Diário from the learner's own words. */
@@ -212,6 +236,8 @@ export interface Deck {
   bossTries?: { at: Date; correct: number; total: number }[]
   /** Set while the deck is a draft ("Salvar rascunho"): the chosen words, not tied to it yet. */
   draft?: { entryIds: number[] }
+  /** For a 🛣️ Passeio deck: the text (`detours` row with `trip`) it was made from. */
+  tripId?: number
 }
 
 /** A song of the Rádio. Its lyrics stay on the device (and in the learner's own backup). */

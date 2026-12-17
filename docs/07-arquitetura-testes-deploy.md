@@ -12,7 +12,7 @@
 | `school/` | Autoescola: aulas, IPA das aulas, quiz e CNH, níveis do cadastro |
 | `numbers/`, `ipa/`, `directions/`, `grammar/`, `dictation/` | as trilhas: dados, geradores de perguntas, regras de abertura |
 | `workshop/` | Oficina e rival |
-| `favorites/`, `explorer/`, `detour/`, `dictionary/` | favoritos, Diário, desvios, WordNet |
+| `favorites/`, `explorer/`, `detour/`, `deck/`, `trip/`, `dictionary/` | favoritos, Diário (esqueleto do card), análise de texto, baralhos do Porta-luvas, Passeios, WordNet |
 | `duel/`, `share/`, `recordings/`, `voice/`, `audio/` | duelo e caravana, imagens para compartilhar, export de gravações (.zip), microfone, efeitos sonoros |
 | `shop/store.ts` | escritas da lojinha no banco (comprar, estepes, hotel) |
 | `sync/` | Google Drive: API (`drive.ts`), decisão (`plan.ts`), fluxo (`sync.ts`) |

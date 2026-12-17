@@ -21,15 +21,24 @@ export const DECK_SHELVES: Record<Shelf, { icon: string; name: string; base: str
 export const decksOf = (rows: Detour[]) => rows.filter((d) => d.deck && !d.deck.draft)
 export const draftsOf = (rows: Detour[]) => rows.filter((d) => d.deck?.draft)
 
-/** Words ready to go into a deck: completed, not in a deck, a song or a text. */
-export const looseEntries = (entries: ExplorerEntry[]) => entries.filter((e) => e.status === 'ready' && e.detourId === undefined)
+/** Words ready to go into a 🔖 Achados deck: completed, not in a deck or a song, and not from a 🛣️ Passeio. */
+export const looseEntries = (entries: ExplorerEntry[]) => entries.filter((e) => e.status === 'ready' && e.detourId === undefined && e.tripId === undefined)
+
+/** The 🛣️ Passeios (imported texts) among the rows, drafts included. */
+export const tripsOf = (rows: Detour[]) => rows.filter((d) => d.trip)
+/** The decks made from a Passeio. */
+export const tripDecks = (rows: Detour[], tripId: number) => decksOf(rows).filter((d) => d.deck?.tripId === tripId)
+/** A Passeio's set-up words out of its decks (they sit in its 📋 Sobras with the words never set up). */
+export const tripLooseEntries = (entries: ExplorerEntry[], tripId: number) => entries.filter((e) => e.tripId === tripId && e.detourId === undefined)
+/** How many words wait in a Passeio's 📋 Sobras. */
+export const leftoverCount = (trip: Detour, entries: ExplorerEntry[]) => (trip.trip?.leftovers.length ?? 0) + tripLooseEntries(entries, trip.id ?? -1).length
 
 /**
  * The name of a deck left without one: "Baralho N", N one more than the biggest number already
  * used by the shelf's default names (named decks don't count). "Baralho 1", "Cozinha" → "Baralho 2".
  */
 export function defaultDeckName(names: string[], base: string): string {
-  const re = new RegExp(`^${base} (\\d+)$`)
+  const re = new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (\\d+)$`)
   const used = names.map((n) => Number(re.exec(n.trim())?.[1] ?? 0))
   return `${base} ${Math.max(0, ...used) + 1}`
 }
