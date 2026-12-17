@@ -7,7 +7,10 @@ import { synonymPt } from '../content/wordPt.ts'
 import { pickLemma } from '../detour/analyze.ts'
 import { translateUrl, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
+import CardSkeleton from '../components/CardSkeleton.tsx'
 import { POS_FROM_DICT } from '../explorer/explorer.ts'
+import { newSkeleton, skeletonProblems, withMeaning, wordOfSkeleton, type Skeleton } from '../explorer/skeleton.ts'
+import { useAccent } from '../favorites/useAccent.ts'
 import { mayLeave, useExamGuard } from '../game/examGuard.ts'
 import {
   bestSuggestions, GENRES, gapOf, isCommonWord, parseSong, routeWords, SONG_MAX_CARDS, SONG_MIN_CARDS, splitInterleaved,
@@ -33,6 +36,8 @@ interface Span {
   /** The learner's own meaning in English, when the dictionary has none, and its translation. */
   definition: string
   meaningPt: string
+  /** The card's full skeleton, when the learner opened ✏️ to fill more than the quick fields. */
+  skeleton?: Skeleton
 }
 
 interface VerseState {
@@ -138,7 +143,7 @@ export default function RadioNew() {
             const repeatOf = first.get(f.lemma)
             if (repeatOf === undefined) first.set(f.lemma, v.verse.n)
             const own = !f.route || !!s.own
-            const missing = own && repeatOf === undefined && !f.meanings[s.meaning] && !s.definition.trim()
+            const missing = own && repeatOf === undefined && (s.skeleton ? !s.skeleton.definition.trim() : !f.meanings[s.meaning] && !s.definition.trim())
             return { v, s, f, own, repeatOf, missing }
           }),
     )
@@ -243,6 +248,21 @@ export default function RadioNew() {
 
   function picks(): SongPick[] {
     return cards.map(({ v, s, f, own }) => {
+      if (own && s.skeleton) {
+        const w = wordOfSkeleton(s.skeleton)
+        return {
+          verse: v.verse.en,
+          versePt: w.gap?.pt ?? v.verse.pt,
+          gap: gapOf(v.verse.en, v.tokens, s.from, s.to),
+          lemma: w.lemma || f.lemma,
+          pos: w.pos,
+          definition: w.definition,
+          synonyms: w.synonyms,
+          translationPt: w.translationPt,
+          meaningPt: w.meaningPt,
+          extra: { moreGaps: w.moreGaps, ipa: w.ipa, forms: w.forms, antonym: w.antonym, relatedPt: w.relatedPt },
+        }
+      }
       const meaning = f.meanings[s.meaning]
       return {
         verse: v.verse.en,
@@ -449,7 +469,19 @@ export default function RadioNew() {
 
 /** The chosen word's card: the route's card (📍) or the learner's own, with meaning and translation. */
 function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: VerseState; span: Span; dict: Dictionary; missing: boolean; onChange: (s: Span) => void }) {
+  const accent = useAccent()
   const f = spanFacts(v, span, dict)
+  /** Opens the card's skeleton with what the quick fields hold; the verse stays the first sentence. */
+  function openSkeleton() {
+    const meaning = f.meanings[span.meaning]
+    const base = withMeaning(newSkeleton(f.lemma, v.verse.en, f.meanings, accent, span.translation), meaning)
+    const skeleton: Skeleton = {
+      ...base,
+      sentences: [{ text: v.verse.en, pt: v.verse.pt ?? '', fixed: gapOf(v.verse.en, v.tokens, span.from, span.to) }],
+      ...(meaning ? {} : { definition: span.definition, meaningPt: span.meaningPt, pos: span.to > span.from ? 'expression' as const : base.pos }),
+    }
+    onChange({ ...span, skeleton })
+  }
   const city = f.route && getPhaseOfSense(f.route.id)?.city
   const pack = f.route || !f.known ? undefined : getPackOfSense(f.known.id)
   const meaning = f.meanings[span.meaning]
@@ -463,7 +495,14 @@ function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: Ve
         </label>
       )}
       {pack && <p className="muted">🏪 Também está no pacote {pack.name}.</p>}
-      {(!f.route || span.own) && (
+      {(!f.route || span.own) && span.skeleton && (
+        <>
+          <CardSkeleton value={span.skeleton} onChange={(skeleton) => onChange({ ...span, skeleton })} meanings={f.meanings} lockFirst />
+          {skeletonProblems(span.skeleton).length > 0 && <p className={missing ? 'warning' : 'muted small-note'}>Falta: {skeletonProblems(span.skeleton).join(' ')}</p>}
+          <button type="button" className="link-button small-note" onClick={() => onChange({ ...span, skeleton: undefined })}>Fechar o esqueleto (volta aos campos rápidos)</button>
+        </>
+      )}
+      {(!f.route || span.own) && !span.skeleton && (
         <>
           {meaning ? (
             <>
@@ -498,6 +537,7 @@ function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: Ve
             <a href={wiktionaryUrl(f.lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
             <a href={translateUrl(f.text)} target="_blank" rel="noreferrer">🌐 Google Tradutor ↗</a>
           </p>
+          <button type="button" className="link-button small-note" onClick={openSkeleton}>✏️ Montar o card completo (mais frases, IPA, verbo, sinônimo…)</button>
         </>
       )}
     </div>

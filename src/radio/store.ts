@@ -1,5 +1,5 @@
 import type { PartOfSpeech } from '../content/types.ts'
-import { db, type ExplorerEntry, type Song } from '../db/db.ts'
+import { db, type ExplorerEntry, type ExplorerWord, type Song } from '../db/db.ts'
 
 /** One card chosen in a song: a word or expression of a verse. */
 export interface SongPick {
@@ -17,6 +17,8 @@ export interface SongPick {
   synonyms: string[]
   translationPt?: string
   meaningPt?: string
+  /** What the learner filled in the card's skeleton beyond the basics (more sentences, IPA, forms, antonym…). */
+  extra?: Pick<ExplorerWord, 'moreGaps' | 'ipa' | 'forms' | 'antonym' | 'relatedPt'>
 }
 
 export interface NewSong {
@@ -46,6 +48,7 @@ export async function createSong({ title, song, picks }: NewSong): Promise<numbe
           translationPt: p.translationPt?.trim() || undefined,
           meaningPt: p.meaningPt?.trim() || undefined,
           synonyms: p.synonyms,
+          ...p.extra,
         },
       }
     })

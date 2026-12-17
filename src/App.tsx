@@ -3,7 +3,7 @@ import { migrateKm } from './game/kmMigration.ts'
 import { useEffect } from 'react'
 import { useLongText } from './longText.ts'
 import { setSecondRate, setVoiceGenders } from './study/speech.ts'
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { db, getSettings } from './db/db.ts'
 import ScrollToTop from './components/ScrollToTop.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
@@ -22,8 +22,8 @@ import CardView from './screens/CardView.tsx'
 import Favorites from './screens/Favorites.tsx'
 import Reviews from './screens/Reviews.tsx'
 import Dictionary from './screens/Dictionary.tsx'
-import DetourNew from './screens/DetourNew.tsx'
 import DetourView from './screens/DetourView.tsx'
+import TripNew from './screens/TripNew.tsx'
 import ExplorerForm from './screens/ExplorerForm.tsx'
 import Home from './screens/Home.tsx'
 import Ipa from './screens/Ipa.tsx'
@@ -121,7 +121,9 @@ export default function App() {
             <Route path="/diario/baralho/:id" element={<DeckBuilder />} />
             <Route path="/porta-luvas" element={<FeatureGate id="glovebox"><Glovebox /></FeatureGate>} />
             <Route path="/porta-luvas/:id" element={<FeatureGate id="glovebox"><DeckScreen /></FeatureGate>} />
-            <Route path="/diario/desvio/novo" element={<DetourNew />} />
+            <Route path="/diario/passeio/novo" element={<TripNew />} />
+            <Route path="/diario/passeio/:id" element={<TripNew />} />
+            <Route path="/diario/desvio/novo" element={<Navigate to="/diario/passeio/novo" replace />} />
             <Route path="/diario/desvio/:id" element={<DetourView />} />
             <Route path="/painel" element={<Dashboard />} />
             <Route path="/garagem" element={<Garage />} />

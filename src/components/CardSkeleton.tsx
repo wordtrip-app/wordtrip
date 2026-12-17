@@ -25,7 +25,13 @@ const FORM_ROWS: [keyof Omit<VerbForms, 'irregular'>, string][] = [
  * "Esqueleto do card": the learner's card in the study card's layout (word, NA FRASE, SIGNIFICADO,
  * Mais sobre a palavra), with blanks to fill. What the app knows comes filled in.
  */
-export default function CardSkeleton({ value, onChange, meanings }: { value: Skeleton; onChange: (s: Skeleton) => void; meanings: DictSense[] }) {
+export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
+  value: Skeleton
+  onChange: (s: Skeleton) => void
+  meanings: DictSense[]
+  /** The first sentence can't change (a Rádio verse): only its translation. */
+  lockFirst?: boolean
+}) {
   const accent = useAccent()
   const [meaningAt, setMeaningAt] = useState(() => Math.max(0, meanings.findIndex((m) => m.definition === value.definition)))
   const set = (patch: Partial<Skeleton>) => onChange({ ...value, ...patch })
@@ -57,12 +63,13 @@ export default function CardSkeleton({ value, onChange, meanings }: { value: Ske
     const sentence = value.sentences[i] ?? { text: '', pt: '' }
     const gap = gapOf(sentence, lemma)
     const words = sentenceWords(sentence.text.trim())
-    const needsTap = !!sentence.text.trim() && !!lemma && !gap
+    const locked = lockFirst && i === 0
+    const needsTap = !locked && !!sentence.text.trim() && !!lemma && !gap
     return (
       <div className="skeleton-sentence" key={i}>
-        <textarea className="skeleton-slot" rows={2} value={sentence.text} aria-label={`Frase ${i + 1}`}
+        {!locked && <textarea className="skeleton-slot" rows={2} value={sentence.text} aria-label={`Frase ${i + 1}`}
           placeholder={i === 0 ? 'Uma frase com a palavra' : 'Outra frase (pode ser outro tempo verbal ou o plural)'}
-          onChange={(e) => setSentence(i, { text: e.target.value, tapped: undefined })} />
+          onChange={(e) => setSentence(i, { text: e.target.value, tapped: undefined, fixed: undefined })} />}
         {gap && (
           <p className="skeleton-preview">
             {gap.text.split('____')[0]}<u className="skeleton-gap">{gap.answer}</u>{gap.text.split('____')[1]}
@@ -79,7 +86,7 @@ export default function CardSkeleton({ value, onChange, meanings }: { value: Ske
             </div>
           </div>
         )}
-        {gap && sentence.tapped === undefined && (
+        {gap && !locked && sentence.tapped === undefined && (
           <button type="button" className="link-button small-note" onClick={() => setSentence(i, { tapped: words.findIndex((w) => w.word === gap.answer) })}>↻ outra palavra na lacuna</button>
         )}
         <input className="skeleton-slot" value={sentence.pt} onChange={(e) => setSentence(i, { pt: e.target.value })}

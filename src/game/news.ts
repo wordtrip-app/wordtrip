@@ -22,6 +22,9 @@ export const NEWS: NewsItem[] = [
   { id: 'dashboard-grades-calendar', version: '1.131', icon: '📊', title: 'Dashboard mais completo',
     text: 'Em 🎯 Acertos, suas notas no histórico × nos últimos 30 dias de estudo. Em 🔥 Constância, o calendário das últimas 12 semanas, a maior sequência, os estepes e os dias de hotel.',
     action: { label: 'Ver o Dashboard', to: '/painel' } },
+  { id: 'glovebox-trips', version: '1.134', icon: '🧤', title: 'Diário em baralhos',
+    text: 'As palavras do Diário agora viram baralhos do 🧤 Porta-luvas, no Painel. Em 🛣️ Fazer um passeio, um texto ou PDF em inglês vira baralhos sobre o assunto.',
+    action: { label: 'Abrir o Diário', to: '/diario' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

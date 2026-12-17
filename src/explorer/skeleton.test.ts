@@ -64,3 +64,12 @@ describe('skeleton ↔ word', () => {
     expect(wordOfSkeleton({ ...base, pos: 'noun', sentences: [{ text: 'Take a leave.', pt: '' }] }).forms).toBeUndefined()
   })
 })
+
+describe('fixed blank', () => {
+  it('keeps a saved blank while the sentence stays the same', () => {
+    const fixed = { text: 'We ____ last night.', answer: 'struck a deal' }
+    const s = { text: 'We struck a deal last night.', pt: 'Fechamos', fixed }
+    expect(gapOf(s, 'strike a deal')).toEqual({ ...fixed, pt: 'Fechamos' })
+    expect(gapOf({ ...s, text: 'We struck a deal today.' }, 'strike')?.answer).toBe('struck')
+  })
+})

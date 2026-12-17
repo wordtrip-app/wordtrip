@@ -12,10 +12,10 @@ async function shelfNames(shelf: Shelf, except?: number): Promise<string[]> {
  * Creates (or, with `deckId`, changes) a deck with exactly these words. Words taken out go back
  * to the loose list with their history; a draft becomes the deck. Returns the deck's id.
  */
-export async function saveDeck(input: { deckId?: number; draftId?: number; name: string; entryIds: number[]; shelf: Shelf }): Promise<number> {
+export async function saveDeck(input: { deckId?: number; draftId?: number; name: string; entryIds: number[]; shelf: Shelf; base?: string }): Promise<number> {
   return db.transaction('rw', db.detours, db.explorer, async () => {
     const existing = input.deckId !== undefined ? await db.detours.get(input.deckId) : undefined
-    const name = deckName(input.name, await shelfNames(input.shelf, input.deckId), DECK_SHELVES[input.shelf].base)
+    const name = deckName(input.name, await shelfNames(input.shelf, input.deckId), input.base ?? DECK_SHELVES[input.shelf].base)
     let id: number
     if (existing?.deck) {
       id = input.deckId!
@@ -46,7 +46,7 @@ export async function saveDeckDraft(draftId: number | undefined, name: string, e
   return (await db.detours.add({ name: name.trim(), textWords: 0, deck, createdAt: new Date() })) as number
 }
 
-/** Deletes a deck: its words go back to the loose list with their history (a draft just goes away). */
+/** Deletes a deck: its words go back to the loose list (a Passeio's, to its 📋 Sobras) with their history (a draft just goes away). */
 export async function deleteDeck(id: number): Promise<void> {
   await db.transaction('rw', db.detours, db.explorer, async () => {
     await db.explorer.where('detourId').equals(id).modify((e) => { delete e.detourId })

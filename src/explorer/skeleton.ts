@@ -17,6 +17,8 @@ export interface SkeletonSentence {
   pt: string
   /** Index of the word the learner tapped to be the blank, when the app couldn't find it. */
   tapped?: number
+  /** A blank already set (a saved card, a Rádio verse with an expression): kept while the text stays the same. */
+  fixed?: GapSentence
 }
 
 /** Everything the skeleton screen holds. */
@@ -50,6 +52,9 @@ export function gapOf(sentence: SkeletonSentence, lemma: string): GapSentence | 
   const text = sentence.text.trim()
   if (!text || !lemma.trim()) return null
   const pt = sentence.pt.trim() || undefined
+  if (sentence.fixed && sentence.tapped === undefined && sentence.fixed.text.replace('____', sentence.fixed.answer) === text) {
+    return { text: sentence.fixed.text, answer: sentence.fixed.answer, pt }
+  }
   if (sentence.tapped !== undefined) {
     const w = sentenceWords(text)[sentence.tapped]
     if (w) return { text: text.slice(0, w.at) + '____' + text.slice(w.at + w.word.length), answer: w.word, pt }
@@ -140,7 +145,7 @@ export function wordOfSkeleton(s: Skeleton): ExplorerWord {
 
 /** The skeleton of a word already saved, to edit it. */
 export function skeletonOfWord(w: ExplorerWord): Skeleton {
-  const sentence = (g: GapSentence): SkeletonSentence => ({ text: g.text.replace('____', g.answer), pt: g.pt ?? '' })
+  const sentence = (g: GapSentence): SkeletonSentence => ({ text: g.text.replace('____', g.answer), pt: g.pt ?? '', fixed: g })
   const synonym = w.synonyms[0] ?? ''
   return {
     lemma: w.lemma,

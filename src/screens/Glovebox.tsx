@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { InfoIcon } from '../components/Info.tsx'
 import StackedBar from '../components/StackedBar.tsx'
 import { db, getSettings, type Detour, type ExplorerEntry, type StudyCard } from '../db/db.ts'
-import { DECK_MAX, DECK_SHELVES, decksOf, shelfGroups, type Shelf } from '../deck/deck.ts'
+import { DECK_MAX, DECK_SHELVES, decksOf, leftoverCount, shelfGroups, tripsOf, type Shelf } from '../deck/deck.ts'
 import { explorerSenseId } from '../explorer/explorer.ts'
 import { firmCounts } from '../game/stats.ts'
 import { songMedal } from '../radio/boss.ts'
@@ -14,13 +14,14 @@ import { localDate, packDailyLimit } from '../study/session.ts'
 export default function Glovebox() {
   const data = useLiveQuery(async () => {
     const [detours, entries, cards, settings, today] = await Promise.all([
-      db.detours.toArray(), db.explorer.where('detourId').above(0).toArray(), db.cards.toArray(), getSettings(), db.days.get(localDate(new Date())),
+      db.detours.toArray(), db.explorer.filter((e) => e.detourId !== undefined || e.tripId !== undefined).toArray(), db.cards.toArray(), getSettings(),
+      db.days.get(localDate(new Date())),
     ])
     const limit = packDailyLimit(settings.cardsPerDay)
-    return { decks: decksOf(detours), entries, cards, limit, left: Math.max(0, limit - (today?.packNewCards ?? 0)) }
+    return { decks: decksOf(detours), trips: tripsOf(detours), entries, cards, limit, left: Math.max(0, limit - (today?.packNewCards ?? 0)) }
   })
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const { decks, entries, cards, limit, left } = data
+  const { decks, trips, entries, cards, limit, left } = data
   const bySense = new Map(cards.map((c) => [c.senseId, c]))
   const shelves = (Object.keys(DECK_SHELVES) as Shelf[]).filter((s) => s === 'finds' || decks.some((d) => d.deck?.shelf === s))
 
@@ -37,6 +38,23 @@ export default function Glovebox() {
       {shelves.map((shelf) => {
         const list = decks.filter((d) => d.deck?.shelf === shelf)
         const info = DECK_SHELVES[shelf]
+        if (shelf === 'trips') {
+          const withDecks = trips.filter((t) => list.some((d) => d.deck?.tripId === t.id)).sort((a, b) => a.name.localeCompare(b.name, 'pt', { numeric: true }))
+          return (
+            <div className="card" key={shelf}>
+              <h2>{info.icon} {info.name}</h2>
+              {withDecks.map((t) => {
+                const own = list.filter((d) => d.deck?.tripId === t.id)
+                return (
+                  <details key={t.id} className="letter-group" open={withDecks.length === 1}>
+                    <summary>{t.name} <span className="muted topic-summary">{own.length} {own.length === 1 ? 'baralho' : 'baralhos'} · 📋 {leftoverCount(t, entries)} sobras</span></summary>
+                    {shelfGroups(own).flatMap((g) => g.decks).map((d) => <DeckRow key={d.id} deck={d} entries={entries} bySense={bySense} />)}
+                  </details>
+                )
+              })}
+            </div>
+          )
+        }
         return (
           <div className="card" key={shelf}>
             <h2>{info.icon} {info.name}</h2>
