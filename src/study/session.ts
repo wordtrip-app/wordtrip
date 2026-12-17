@@ -94,17 +94,12 @@ export interface NewSense {
 }
 
 /**
- * Senses not studied yet: the learner's own words from the Diário de bordo first (they have
- * priority within the daily limit), then the route in the order of the journey.
+ * Route senses not studied yet, in the order of the journey. The learner's own words (Diário) are
+ * not here: they are studied only in their deck, song or text, with the extra quota.
  */
 export async function unseenSenses(): Promise<NewSense[]> {
   const seen = new Set(await db.cards.toCollection().primaryKeys())
   const isUnseen = (s: Sense) => !seen.has(`${s.id}#meaning`)
-  // Words imported from a text ("Desvio") are trained in that detour's own sessions.
-  const explorer: NewSense[] = (await explorerSenses())
-    .filter(({ entry, sense }) => entry.detourId === undefined && isUnseen(sense))
-    .map(({ sense }) => ({ sense, source: 'explorer' }))
-  const early = new Set(explorer.map((e) => e.sense.id))
   // New route words come only from unlocked cities: the next one opens when a boss is beaten, and
   // up to two more ahead once the city before meets the study goals (intermediate and advanced
   // travelers have the whole A1 leg open from the start).
@@ -113,9 +108,9 @@ export async function unseenSenses(): Promise<NewSense[]> {
   const route: NewSense[] = phases
     .filter((p) => open.has(p.id))
     .flatMap(phaseCards)
-    .filter((s) => isUnseen(s) && !early.has(s.id))
+    .filter(isUnseen)
     .map((sense) => ({ sense, source: 'route' }))
-  return [...explorer, ...route]
+  return route
 }
 
 /** Content senses plus the learner's own words, by id. */
@@ -162,7 +157,7 @@ export async function dayPlan(now: Date): Promise<DayPlan> {
   const reviews = await dueReviews(now)
   const recovery = await updateRecovery(reviews.length)
   const today = await db.days.get(localDate(now))
-  // New pack words have their own quota (packDailyLimit): they don't use the route's.
+  // New words of extra study (packs, coringas, songs, decks) have their own quota (packDailyLimit): they don't use the route's.
   const newToday = (today?.newCards ?? 0) - (today?.packNewCards ?? 0)
   // Days saved before 1.61 don't know which answers used a review slot: every review counted then.
   const reviewsDone = today?.dueReviewsDone ?? Math.max(0, (today?.cardsReviewed ?? 0) - (today?.newCards ?? 0))
@@ -191,11 +186,11 @@ export const PACK_TASTING = 10
 export const PACK_MIN_PER_DAY = 5
 
 /**
- * Shop packs are extra study, with their own daily quota of new words, apart from the route's:
- * half of the route's new words (rounded up), at least PACK_MIN_PER_DAY. 15 cards → 5, 50 → 8.
- * It follows the goal set in Ajustes.
+ * The extra quota: shop packs, 🃏 Palavras-coringa, 📻 Rádio songs and 🧤 Porta-luvas decks are extra
+ * study and share one daily quota of new words, apart from the route's and as big as it (at least
+ * PACK_MIN_PER_DAY). It follows the goal set in Ajustes.
  */
-export const packDailyLimit = (goal: number) => Math.max(PACK_MIN_PER_DAY, Math.ceil(dailySplit(goal).fresh / 2))
+export const packDailyLimit = (goal: number) => Math.max(PACK_MIN_PER_DAY, dailySplit(goal).fresh)
 
 /** Why a pack session brings no new words: recovery mode, daily session not finished, or quota used. */
 export type PackBlock = 'recovery' | 'session' | 'quota'
@@ -224,7 +219,7 @@ export function packNewRoom(input: PackNewInput): { room: number; block?: PackBl
   return { room: Math.min(PACK_NEW_PER_SESSION, left) }
 }
 
-/** Today's pack quota for one pack: how many new words it may bring now, and why not when none. */
+/** Today's extra quota for one pack, deck or song: how many new words it may bring now, and why not when none. */
 export async function packPlan(pack: { senses: Sense[] }, now: Date): Promise<{ room: number; block?: PackBlock; limit: number; doneToday: number }> {
   const [settings, plan, today, seen] = await Promise.all([getSettings(), dayPlan(now), db.days.get(localDate(now)), db.cards.toCollection().primaryKeys()])
   const seenIds = new Set(seen)
@@ -238,7 +233,12 @@ export async function packPlan(pack: { senses: Sense[] }, now: Date): Promise<{ 
 /** Developer mode: how many new words a "study this city" session brings. */
 export const CITY_TEST_SESSION = 10
 
-/** A detour's session: its due reviews, then up to DETOUR_NEW_PER_SESSION new words. */
+/** The words of a deck, song or text (its Diário entries). */
+export async function detourSenses(detourId: number): Promise<Sense[]> {
+  return (await explorerSenses()).filter(({ entry }) => entry.detourId === detourId).map(({ sense }) => sense)
+}
+
+/** A deck's, song's or text's session: its due reviews, then new words from the extra quota (like a pack). */
 async function buildDetourQueue(detourId: number, now: Date): Promise<QueueItem[]> {
   const items = (await explorerSenses()).filter(({ entry }) => entry.detourId === detourId)
   const ids = new Set(items.map((i) => i.sense.id))
@@ -248,9 +248,10 @@ async function buildDetourQueue(detourId: number, now: Date): Promise<QueueItem[
     if (item) reviews.push({ card, sense: item.sense, isNew: false })
   }
   const seen = new Set((await db.cards.where('senseId').anyOf([...ids]).toArray()).map((c) => c.senseId))
+  const { room } = await packPlan({ senses: items.map((i) => i.sense) }, now)
   const fresh: QueueItem[] = items
     .filter((i) => !seen.has(i.sense.id))
-    .slice(0, DETOUR_NEW_PER_SESSION)
+    .slice(0, Math.min(room, DETOUR_NEW_PER_SESSION))
     .map(({ sense }) => ({ card: newStudyCard(sense.id, 'explorer', now), sense, isNew: true }))
   return [...reviews, ...fresh]
 }
@@ -371,9 +372,7 @@ export async function buildQueue(kind: SessionKind, now: Date, detourId?: number
   }
   // Which words are new today follows the city's order; the order they show up in is shuffled,
   // so a new profile doesn't meet them in the same sequence every time.
-  // Words the traveler added in the Explorer keep coming first.
-  const explorerFirst = [...newSenses.filter((n) => n.source === 'explorer'), ...shuffled(newSenses.filter((n) => n.source !== 'explorer'))]
-  const newItems: QueueItem[] = explorerFirst.map(({ sense, source }) => ({
+  const newItems: QueueItem[] = shuffled(newSenses).map(({ sense, source }) => ({
     card: newStudyCard(sense.id, source, now),
     sense,
     isNew: true,
@@ -397,7 +396,7 @@ export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'
       ...day,
       cardsReviewed: day.cardsReviewed + 1,
       newCards: day.newCards + (isNew ? 1 : 0),
-      packNewCards: (day.packNewCards ?? 0) + (isNew && card.source === 'pack' ? 1 : 0),
+      packNewCards: (day.packNewCards ?? 0) + (isNew && (card.source === 'pack' || card.source === 'explorer') ? 1 : 0),
       dueReviewsDone: (day.dueReviewsDone ?? Math.max(0, day.cardsReviewed - day.newCards)) + (usedSlot ? 1 : 0),
       xp: day.xp + xp,
     })

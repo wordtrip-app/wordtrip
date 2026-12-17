@@ -50,6 +50,9 @@ import Dashboard from './screens/Dashboard.tsx'
 import Garage from './screens/Garage.tsx'
 import AppInvite from './components/AppInvite.tsx'
 import FeatureGate from './components/FeatureGate.tsx'
+import DeckBuilder from './screens/DeckBuilder.tsx'
+import DeckScreen from './screens/DeckScreen.tsx'
+import Glovebox from './screens/Glovebox.tsx'
 import Settings from './screens/Settings.tsx'
 import Study from './screens/Study.tsx'
 import Shop from './screens/Shop.tsx'
@@ -114,6 +117,10 @@ export default function App() {
             <Route path="/revisitar/:phaseId" element={<Revisit />} />
             <Route path="/diario" element={<Journal />} />
             <Route path="/diario/completar/:id" element={<ExplorerForm />} />
+            <Route path="/diario/baralho/novo" element={<DeckBuilder />} />
+            <Route path="/diario/baralho/:id" element={<DeckBuilder />} />
+            <Route path="/porta-luvas" element={<FeatureGate id="glovebox"><Glovebox /></FeatureGate>} />
+            <Route path="/porta-luvas/:id" element={<FeatureGate id="glovebox"><DeckScreen /></FeatureGate>} />
             <Route path="/diario/desvio/novo" element={<DetourNew />} />
             <Route path="/diario/desvio/:id" element={<DetourView />} />
             <Route path="/painel" element={<Dashboard />} />

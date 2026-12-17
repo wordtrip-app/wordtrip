@@ -30,3 +30,13 @@ export function wordOrigin(senseId: string): WordOrigin | undefined {
 export function diaryOrigin(source?: string): WordOrigin {
   return { title: '📓 Diário de bordo', detail: source ? `achada em: ${source}` : undefined }
 }
+
+/** Where a word of the learner's own is studied: a 🧤 Porta-luvas deck, a 📻 Rádio song, or the Diário. */
+export function ownWordOrigin(source: string | undefined, home: { name: string; deck?: { shelf: 'finds' | 'trips' }; song?: unknown } | undefined): WordOrigin & { badge: string } {
+  if (home?.deck) {
+    const shelf = home.deck.shelf === 'trips' ? '🛣️ Passeios' : '🔖 Achados'
+    return { badge: '🧤 Porta-luvas', title: '🧤 Porta-luvas', detail: `${shelf} · ${home.name}` }
+  }
+  if (home?.song) return { badge: '📻 Rádio', title: '📻 Rádio', detail: home.name }
+  return { badge: '📓 Diário', ...diaryOrigin(source) }
+}

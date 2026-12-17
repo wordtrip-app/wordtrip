@@ -250,7 +250,7 @@ dentro do grupo, a ordem em que os motivos são montados.
   dá um **ímã de geladeira** (souvenir) colado no motorhome. Vencido, a tela do pacote mostra 🥇, a data da vitória e a
   melhor nota (`bestPct`), como as cidades do mapa, e o botão **🔁 Refazer a prova** (sem prêmio e
   sem espera; as refeitas ficam separadas no Dashboard e contam para o 💯). Palavras novas de pacote têm **cota própria**, liberada
-  depois da Sessão do dia (metade das novas da meta, mínimo 5; ver docs/02).
+  depois da Sessão do dia (a cota extra, do tamanho das novas da meta, dividida com Coringas, Rádio e Porta-luvas; ver docs/02).
 - **Ditados temáticos:** 400 ⛽ cada (20 frases; ver docs/04).
 - **🛞 Estepe:** 150 ⛽, no máximo 2 guardados.
 - **🎫 VIP** (`vouchers.ts`, componente `VipShelf` na `Shop`): retrátil depois da Premium e antes

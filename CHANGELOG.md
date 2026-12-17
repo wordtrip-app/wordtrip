@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.133 | 17/12 | #217 | Novidade | 🧤 Porta-luvas no Painel: baralhos de 10 a 30 palavras do Diário (🎴 Montar baralho, rascunho, completar baralho, 🗂️ Meus baralhos para editar e excluir), prateleira 🔖 Achados, página com semáforo e mini chefão (🥇🥈🥉, fora de ⛽/Provas/💎/💯); palavras do Diário só estudam no baralho; cota extra do tamanho das novas da meta, dividida por lojinha, Coringas, Rádio e Porta-luvas; aviso 🎴 no Quadro a cada 10 prontas |
 | 1.132 | 17/12 | #216 | Melhoria | 📓 Diário: Completar a palavra virou o esqueleto do card (mesmo layout do estudo, até 3 frases, toque para marcar a lacuna, IPA, ➕ Mais sobre a palavra opcional com formas do verbo, sinônimo e antônimo); captura com um campo só de frase; 📥 Para completar; letras de música apontam para o 📻 Rádio |
 | 1.131 | 17/12 | #215 | Melhoria | Dashboard: 🎯 Acertos com barras por nota (histórico × últimos 30 dias de estudo) e o total de cada nota; 🔥 Constância com calendário de 12 semanas, maior sequência, estepes e dias de hotel; recomeço após 14 dias parado; média do ⏱️ Tempo de estudo sólida, valor ao tocar; 💎 Platina abre os mini chefões por trilha |
 | 1.130 | 16/12 | #214 | Novidade | Lojinha: prateleira 🎫 VIP com vouchers para abrir antes da hora o 📻 Rádio (4.000 ⛽), o 🕵️ Who am I? (7.000 ⛽) e cada baralho do Who am I? (1.000 ⛽) |

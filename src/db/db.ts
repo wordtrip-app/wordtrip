@@ -199,7 +199,19 @@ export interface Detour {
   textWords: number
   /** Set when the text is a song pasted in the Rádio (then `name` is its title). */
   song?: Song
+  /** Set for a deck of the 🧤 Porta-luvas (then `name` is the deck's name; its words point here by `detourId`). */
+  deck?: Deck
   createdAt: Date
+}
+
+/** A deck of the 🧤 Porta-luvas, made in the Diário from the learner's own words. */
+export interface Deck {
+  /** 🔖 Achados (loose words) or 🛣️ Passeios (words of an imported text). */
+  shelf: 'finds' | 'trips'
+  /** Tries of the deck's mini-boss (kept here, outside the trip's tests: no ⛽, Provas, 💎 or 💯). */
+  bossTries?: { at: Date; correct: number; total: number }[]
+  /** Set while the deck is a draft ("Salvar rascunho"): the chosen words, not tied to it yet. */
+  draft?: { entryIds: number[] }
 }
 
 /** A song of the Rádio. Its lyrics stay on the device (and in the learner's own backup). */

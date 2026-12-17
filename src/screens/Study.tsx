@@ -22,7 +22,7 @@ import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.
 import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
-import { buildQueue, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
+import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
 import { getPackOfSense, getWildcardOfSense } from '../content/index.ts'
 import { canSpeak, speak, speakAll, secondIcon, secondLabel } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
@@ -39,7 +39,7 @@ import WordChips from '../components/WordChips.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import TappableText from '../components/TappableText.tsx'
 import { EXPLORER_PREFIX, sentenceWith } from '../explorer/explorer.ts'
-import { diaryOrigin, wordOrigin } from '../content/origin.ts'
+import { ownWordOrigin, wordOrigin } from '../content/origin.ts'
 import WordPopup from '../components/WordPopup.tsx'
 
 /** A card scheduled again within this window is repeated at the end of the session. */
@@ -57,12 +57,12 @@ const POS_PT: Record<Sense['pos'], string> = {
   expression: 'expressão',
 }
 
-/** Why a shop pack has no new words right now (its own quota opens after the daily session). */
-function packEmptyText(block: PackBlock | undefined, limit = 0, wildcard = false): string {
-  const none = `${wildcard ? 'Este desafio' : 'Este pacote'} não tem revisões para agora`
-  if (block === 'session') return `${none}. As palavras novas dos pacotes e das Palavras-coringa são um estudo extra: liberam ${limit} por dia depois que você termina a Sessão do dia.`
+/** Why a pack, deck or song has no new words right now (the extra quota opens after the daily session). */
+function packEmptyText(block: PackBlock | undefined, limit = 0, what = 'Este pacote'): string {
+  const none = `${what} não tem revisões para agora`
+  if (block === 'session') return `${none}. As palavras novas da lojinha, das Palavras-coringa, do Rádio e do Porta-luvas são um estudo extra: liberam ${limit} por dia depois que você termina a Sessão do dia.`
   if (block === 'recovery') return `${none}, e as palavras novas estão pausadas no modo recuperação. Coloque as revisões em dia e elas voltam.`
-  if (block === 'quota') return `${none}, e você já estudou as ${limit} palavras novas de pacotes e coringas de hoje. Amanhã chegam mais.`
+  if (block === 'quota') return `${none}, e você já usou as ${limit} palavras novas do estudo extra de hoje (lojinha, coringas, Rádio e Porta-luvas). Amanhã chegam mais.`
   return `${none}, e todas as palavras dele já foram estudadas.`
 }
 
@@ -78,7 +78,9 @@ export default function Study() {
   // "Revisões": the filters travel in the URL; the cards are drawn again on every start.
   const roundKey = kind === 'custom' ? params.toString() : ''
   // A shop pack's session goes back to the pack's page.
-  const back = packSlug ? { to: `/loja/${packSlug}`, label: 'Voltar ao pacote' }
+  const backParam = params.get('voltar')
+  const back = detourId !== undefined && backParam?.startsWith('/') ? { to: backParam, label: 'Voltar ao baralho' }
+    : packSlug ? { to: `/loja/${packSlug}`, label: 'Voltar ao pacote' }
     : wildcardVerb ? { to: '/coringas', label: 'Voltar à trilha' }
     : kind === 'revisit' && phaseId ? { to: `/revisitar/${phaseId}`, label: 'Voltar à cidade' }
     : kind === 'custom' ? { to: '/revisoes', label: 'Voltar às Revisões' }
@@ -102,6 +104,7 @@ export default function Study() {
       .then(setQueue)
     const senses = packWords(packId)
     if (senses) void packPlan({ senses }, new Date()).then(setPackBlock)
+    if (detourId !== undefined) void detourSenses(detourId).then((list) => packPlan({ senses: list }, new Date())).then(setPackBlock)
     void getSettings().then((s) => {
       setAccent(s.accent)
       setSoundEffects(s.soundEffects)
@@ -130,8 +133,8 @@ export default function Study() {
       <section className="screen">
         <h1>Tudo em dia! 🎉</h1>
         <div className="card">
-          <p>{packId ? packEmptyText(packBlock?.block, packBlock?.limit, !!wildcardVerb) : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
-          {packId && packBlock?.block === 'session' && <Link className="button" to="/estudar">Fazer a Sessão do dia</Link>}
+          <p>{packId || detourId !== undefined ? packEmptyText(packBlock?.block, packBlock?.limit, wildcardVerb ? 'Este desafio' : detourId !== undefined ? 'Este baralho' : 'Este pacote') : 'Não há revisões nem palavras novas para agora. Volte mais tarde.'}</p>
+          {(packId || detourId !== undefined) && packBlock?.block === 'session' && <Link className="button" to="/estudar">Fazer a Sessão do dia</Link>}
           {packId && kind === 'pack' && (packBlock?.block === undefined || packBlock.block === 'quota') && <Link className="button" to={`/estudar?tipo=revisit&${wildcardVerb ? `coringa=${wildcardVerb}` : `pacote=${packSlug}`}`}>🏋️ Treinar as palavras</Link>}
           <Link className="button primary" to={back.to}>{back.label}</Link>
         </div>
@@ -232,11 +235,14 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const mnemonic = useLiveQuery(() => db.mnemonics.get(sense.id), [sense.id])
   // Where the word comes from, first line of "➕ Mais sobre a palavra". The learner's own Diário
   // words say where they were found.
-  const diaryEntry = useLiveQuery(
-    () => (sense.id.startsWith(EXPLORER_PREFIX) ? db.explorer.get(Number(sense.id.slice(EXPLORER_PREFIX.length))) : undefined),
-    [sense.id],
-  )
-  const origin = wordOrigin(sense.id) ?? (sense.id.startsWith(EXPLORER_PREFIX) ? diaryOrigin(diaryEntry?.source) : undefined)
+  const diaryEntry = useLiveQuery(async () => {
+    const entry = sense.id.startsWith(EXPLORER_PREFIX)
+      ? await db.explorer.get(Number(sense.id.slice(EXPLORER_PREFIX.length)))
+      : card.source === 'explorer' ? await db.explorer.filter((e) => e.senseId === sense.id).first() : undefined
+    const home = entry?.detourId !== undefined ? await db.detours.get(entry.detourId) : undefined
+    return entry && { entry, own: ownWordOrigin(entry.source, home) }
+  }, [sense.id, card.source])
+  const origin = wordOrigin(sense.id) ?? (sense.id.startsWith(EXPLORER_PREFIX) ? diaryEntry?.own : undefined)
   const [mode, setMode] = useState(card.mode)
   const [knownAttempt, setKnownAttempt] = useState(false)
   const [usedTranslation, setUsedTranslation] = useState(false)
@@ -375,7 +381,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         <span className="badge">{sense.kind === 'phrase' ? '💬 frase do dia a dia' : POS_PT[sense.pos]}</span>
         {example.tense && <span className="badge">{example.tense}</span>}
         {isNew && <span className="badge badge-new">nova</span>}
-        {card.source === 'explorer' && <span className="badge">📓 Diário</span>}
+        {card.source === 'explorer' && <span className="badge">{diaryEntry?.own.badge ?? '📓 Diário'}</span>}
         {card.source === 'pack' && <span className="badge">{getWildcardOfSense(card.senseId) && !getPackOfSense(card.senseId) ? '🃏 Coringa' : '🏪 Lojinha'}</span>}
       </OneLine>
 

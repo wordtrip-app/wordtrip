@@ -190,7 +190,7 @@ export default function Home() {
 
       {trip && (
         <div className="card">
-          <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, a lojinha, 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças.</InfoIcon></h2>
+          <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, a lojinha, 🧤 Porta-luvas, 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças.</InfoIcon></h2>
           <MoreText>As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões.</MoreText>
           <ButtonBlock block="panel" panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />
           <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />

@@ -41,7 +41,9 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Zé Ferrugem** 🧰 | o rival da Oficina | — |
 | **Âncora** ⚓ | associação de memória escrita pelo aluno | "mnemônico" na interface |
 | **Peça** (do painel) | recurso que abre com a viagem | — |
-| **Diário de bordo** | palavras do Explorador e desvios | — |
+| **Diário de bordo** | onde o aluno anota, completa e junta as palavras dele em baralhos | — |
+| **🧤 Porta-luvas** | os baralhos do aluno, para estudar (prateleiras 🔖 Achados e 🛣️ Passeios) | — |
+| **Cota extra** | novas do estudo extra (lojinha, Coringas, Rádio, Porta-luvas) | — |
 | **Desvio** | texto importado para estudar | — |
 | **Caravana** | grupo de amigos, desafio da semana | — |
 | **Duelo por link** | desafio entre amigos | — |

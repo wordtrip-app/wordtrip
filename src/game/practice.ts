@@ -43,6 +43,8 @@ export const BLOCKS: Record<BlockId, PracticeButton[]> = {
     feature('workshop', 'Oficina'),
     { id: 'favorites', icon: '⭐', label: 'Favoritos', to: '/favoritos' },
     feature('shop', 'Lojinha'),
+    // Non-breaking hyphen: the label stays one word, on one line.
+    feature('glovebox', 'Porta‑luvas'),
     feature('hotel', 'Hotel'),
     feature('caravan', 'Caravana'),
     feature('radio', 'Rádio'),

@@ -11,7 +11,7 @@ as sequências que trocam o modo, a origem (`route`, `side-trip`, `explorer`, `p
 vistas na rodada (`seenExamples`).
 
 **Antes de responder:** selos (semáforo com o tom, "🟡 frágil" ou "🟢 firme"; o 🔴 fica só com o emoji; classe gramatical ou "💬 frase do dia a dia", tempo
-verbal da frase, "nova", "📓 Diário", "🏪 Lojinha"; sempre numa linha só: se não couberem, a letra diminui até caber), a definição em inglês com 🔊, a frase com
+verbal da frase, "nova", "🧤 Porta-luvas" / "📻 Rádio" / "📓 Diário" (palavra do aluno, pelo lugar onde ela está), "🏪 Lojinha"; sempre numa linha só: se não couberem, a letra diminui até caber), a definição em inglês com 🔊, a frase com
 lacuna e os botões **Traduzir** (abre a definição em português), **Dica** (mostra a primeira letra
 de cada palavra: `w____`) e, em card novo de múltipla escolha, **Já sei**. Cada palavra da frase e
 da definição pode ser tocada para abrir o Dicionário num popup.
@@ -19,7 +19,7 @@ da definição pode ser tocada para abrir o Dicionário num popup.
 **Depois de responder (tudo na mesma tela):** tarja de certo/quase/errado; 💡 dica gramatical se
 errou; âncora da Oficina (se houver); a palavra em destaque com IPA do sotaque, 🔊, 🐢/🐆, ☆
 favorito e 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04); tradução; a frase completa com tradução; o significado; o bloco retrátil **➕ Mais sobre
-a palavra** (primeiro a origem: "📍 Salvador · cidade 5 de 80 · A1", a prateleira e o pacote "🧃 Básicos · 👕 Roupas e moda", "🃏 Palavras-coringa · Desafio 2: take" ou "📓 Diário de bordo · achada em: …"; só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
+a palavra** (primeiro a origem: "📍 Salvador · cidade 5 de 80 · A1", a prateleira e o pacote "🧃 Básicos · 👕 Roupas e moda", "🃏 Palavras-coringa · Desafio 2: take" ou, nas palavras do aluno, "🧤 Porta-luvas · 🔖 Achados · <baralho>", "📻 Rádio · <música>" ou "📓 Diário de bordo · achada em: …" (`ownWordOrigin`); só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
 antônimo com tradução e IPA, 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
 com "Volta em…" e **Continuar** (a cor nova fica só no selo do topo). O app lembra se o aluno prefere o ➕ aberto
 (`localStorage`). O selo do semáforo no topo do card também passa a mostrar a cor e o tom novos
@@ -182,8 +182,9 @@ que a tela mostra.
 - Vaga de revisão sobrando vira palavra nova, até no máximo **metade da meta** (`newCap`).
 - **Modo recuperação:** liga quando as revisões vencidas passam da meta inteira; aí as novas pausam
   e a meta toda vai para revisões. Desliga quando as vencidas cabem nas vagas de revisão do dia.
-- Novas vêm primeiro das palavras do **Diário de bordo** (Explorador, prioridade), depois da rota
-  na ordem das cidades **desbloqueadas**. A ordem em que as novas aparecem é embaralhada. Quando
+- As novas da Sessão do dia são **só da rota**, na ordem das cidades **desbloqueadas**. As
+  palavras do Diário são estudadas só no baralho delas (🧤 Porta-luvas), na música (📻 Rádio) ou no
+  desvio, com a cota extra (abaixo). A ordem em que as novas aparecem é embaralhada. Quando
   as novas das cidades abertas acabam antes da cota, o Plano de hoje mostra menos novas e o ⓘ
   dele explica por quê ("As novas de X acabaram: a próxima cidade abre quando X tiver todas as palavras vistas e 80%
   delas amarelas ou verdes", ou "depois do chefão de Y" quando já há 2 cidades à frente; ver
@@ -200,18 +201,19 @@ que a tela mostra.
 | `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
 | `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`, ou do desafio coringa, com `coringa=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
-| `detour` · Desvio | revisões do desvio + até 10 novas, fora do limite diário |
+| `detour` · baralho do 🧤 Porta-luvas, música do 📻 Rádio ou Desvio (`desvio=<id>`, `voltar=` volta à página) | revisões do baralho + até 10 novas da **cota extra** (abaixo), com a degustação de 10 na 1ª sessão, como os pacotes |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
 
 Terminar a Sessão do dia marca `sessionDone`; terminar qualquer sessão com cards marca
 `exerciseDone` (ver sequência em docs/03). Sessão vazia mostra "Tudo em dia!" (no pacote, com o
 motivo: falta a Sessão do dia, cota usada ou modo recuperação).
 
-**Cota dos pacotes** (`packDailyLimit`, `packNewRoom`): os pacotes são estudo extra e têm cota
-própria de novas, separada da trilha: **metade das novas da meta, arredondada para cima, mínimo 5**
-(15 cards → 5; 50 → 8; 100 → 15). Só libera **depois da Sessão do dia** (`sessionDone`, ou nada
+**Cota extra** (`packDailyLimit`, `packNewRoom`): pacotes da lojinha, 🃏 Palavras-coringa, 📻
+Rádio e 🧤 Porta-luvas são estudo extra e dividem **uma** cota de novas, separada da trilha e **do
+mesmo tamanho das novas da meta**, mínimo 5 (15 cards → 5; 50 → 15; 100 → 30). O aluno gasta onde
+quiser (só no Rádio, só na lojinha…). Só libera **depois da Sessão do dia** (`sessionDone`, ou nada
 sobrando nela) e pausa no modo recuperação. A degustação conta na cota. O dia guarda
-`packNewCards`; as novas da trilha são `newCards − packNewCards`. Na tela do pacote, depois da
+`packNewCards` (cards novos de `source` `pack` ou `explorer`); as novas da trilha são `newCards − packNewCards`. Na tela do pacote, depois da
 primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o treino `revisit` do pacote
 (também oferecido no "Tudo em dia!" do pacote), que não gasta a meta. Os desafios das
 🃏 Palavras-coringa (docs/04) estudam do mesmo jeito: cards com `source: 'pack'`, a mesma cota
