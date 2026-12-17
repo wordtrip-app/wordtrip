@@ -4,7 +4,7 @@ import type { Card } from 'ts-fsrs'
 
 /** The stored FSRS card, plus whether its last answer was wrong (cards saved before 1.24 lack it). */
 export type FsrsCard = Card & { missed?: boolean }
-import type { GapSentence, PartOfSpeech } from '../content/types.ts'
+import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
 
 // Everything the learner produces lives here, in the browser's IndexedDB.
 // Content (words, senses, phases) is static and lives in src/content.
@@ -162,6 +162,15 @@ export interface ExplorerWord {
   /** Portuguese translation of the chosen meaning, shown under the definition and by Traduzir; optional. */
   meaningPt?: string
   synonyms: string[]
+  /** Up to two more sentences of the learner's own (the card shows one of the sentences at a time). */
+  moreGaps?: GapSentence[]
+  /** IPA (no slashes): the app's own when it knows the word, or typed by the learner; optional. */
+  ipa?: string
+  /** Only for verbs, from "Mais sobre a palavra". */
+  forms?: VerbForms
+  antonym?: string
+  /** The learner's Portuguese for the synonym and the antonym. */
+  relatedPt?: Record<string, string>
 }
 
 export interface ExplorerEntry {

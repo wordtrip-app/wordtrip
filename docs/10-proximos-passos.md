@@ -17,6 +17,20 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 ## Trilhas da Autoescola
 
 
+- ✅ **📓 Diário em baralhos (🧤 Porta-luvas)**, aprovado em maquete em 17/12
+  (`diario-baralhos/`). Feito: o esqueleto do card no Completar a palavra. Faltam, um PR cada:
+  (2) 🎴 Montar baralho (10 a 30 palavras prontas, nome até 40 letras, padrão "Baralho N" = maior
+  N + 1, rascunho, completar um baralho com vaga), 🗂️ Meus baralhos (editar/excluir; palavra
+  tirada volta solta com o histórico; uma palavra própria em um baralho só) e o botão 🧤
+  Porta-luvas no Painel com as prateleiras 🔖 Achados e 🛣️ Passeios, página do baralho como a de
+  um pacote e mini chefão (🥇70 🥈50 🥉30, fora de ⛽, Provas, 💎 e 💯). Junto, a **cota extra**:
+  a Sessão do dia traz só as novas do mapa; lojinha, Rádio, Porta-luvas e Coringas dividem uma
+  cota do mesmo tamanho da meta de novas (hoje é metade; o Rádio não tem cota); palavras soltas
+  deixam de entrar no estudo do dia e o 📢 Quadro avisa quando há 10 prontas fora de baralho.
+  (3) Desvio vira 🛣️ **Passeio**: título até 40 letras ("Passeio N"), texto até 1.500 palavras,
+  escolha como no Rádio (ordem por frequência no texto → o app já traduz → mais comum; ✏️ abre
+  o esqueleto), vários baralhos por texto e 📋 Sobras do texto (nunca nos Achados). (4) Rádio
+  usa o esqueleto do card para criar e editar as palavras.
 - 💭 **📻 Rádio:** editar uma música (versos, tradução e cards) sem precisar apagar e criar de
   novo.
 

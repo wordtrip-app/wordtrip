@@ -112,6 +112,9 @@ export async function downloadDictionary(): Promise<Dictionary> {
   return instance
 }
 
+/** Google Translate with the text already filled in, English to Portuguese (opens outside the app). */
+export const translateUrl = (text: string) => `https://translate.google.com/?sl=en&tl=pt&op=translate&text=${encodeURIComponent(text)}`
+
 export function wiktionaryUrl(lemma: string): string {
   return `https://en.wiktionary.org/wiki/${encodeURIComponent(normalizeWord(lemma).replace(/ /g, '_') || lemma)}`
 }

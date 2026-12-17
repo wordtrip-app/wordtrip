@@ -1129,3 +1129,30 @@ details.shelf > summary h2 { display: inline; }
 .cal-day.today { outline: 2px solid var(--text); outline-offset: 1px; }
 .cal-months { display: flex; justify-content: space-around; font-size: 0.7rem; color: var(--muted); margin: 4px 0 0 30px; }
 .cal-legend { font-size: 0.78rem; color: var(--muted); margin: 8px 0; }
+
+/* "Esqueleto do card" (Diário): the study card's layout with dashed blanks to fill. */
+.card-skeleton { gap: 12px; }
+.card-skeleton .word-hero { gap: 6px; }
+.card-skeleton .skeleton-slot { border-style: dashed; border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); }
+.card-skeleton .skeleton-lemma { font-size: 1.3rem; font-weight: 700; flex: 1; min-width: 0; }
+.card-skeleton .word-hero-line { display: flex; align-items: center; gap: 6px; }
+.skeleton-sentence { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.skeleton-sentence + .skeleton-sentence { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+.skeleton-preview { margin: 0; }
+.skeleton-gap { color: var(--primary); font-weight: 600; }
+.skeleton-tap .chips { gap: 6px; }
+.skeleton-tap .chip { min-height: 30px; padding: 3px 10px; }
+.skeleton-tap p { margin: 0 0 6px; }
+.skeleton-more { margin-top: 6px; }
+.skeleton-more summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.skeleton-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0; font-size: 0.85rem; }
+.skeleton-links a { color: var(--primary); }
+.link-button { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; cursor: pointer; text-align: left; }
+.skeleton-forms { margin: 6px 0; }
+.skeleton-forms > div { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.skeleton-forms dt { width: 7.5em; flex: none; color: var(--muted); font-size: 0.88rem; }
+.skeleton-forms dd { margin: 0; flex: 1; display: flex; align-items: center; min-width: 0; }
+.skeleton-forms input { padding: 6px 8px; }
+.skeleton-related { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.9rem; }
+.skeleton-related > span { width: 5.5em; flex: none; }
+.skeleton-related input { flex: 1; min-width: 0; padding: 6px 8px; }
