@@ -292,7 +292,7 @@ das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivel
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆), CNH,
-  mini chefões das trilhas, baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
+  mini chefões das trilhas (a CNH não entra aqui; tocar na linha abre a conta por trilha, `parts`), baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
   gastar ⛽) e mini chefões dos pacotes da lojinha (todos os publicados; pacote não comprado = sem
   ouro; pacote novo aumenta o total). Cidade e Aduana puladas pelo
   nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se

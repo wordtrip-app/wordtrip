@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.131 | 17/12 | #215 | Melhoria | Dashboard: 🎯 Acertos com barras por nota (histórico × últimos 30 dias de estudo) e o total de cada nota; 🔥 Constância com calendário de 12 semanas, maior sequência, estepes e dias de hotel; recomeço após 14 dias parado; média do ⏱️ Tempo de estudo sólida, valor ao tocar; 💎 Platina abre os mini chefões por trilha |
 | 1.130 | 16/12 | #214 | Novidade | Lojinha: prateleira 🎫 VIP com vouchers para abrir antes da hora o 📻 Rádio (4.000 ⛽), o 🕵️ Who am I? (7.000 ⛽) e cada baralho do Who am I? (1.000 ⛽) |
 | 1.129 | 16/12 | #213 | Melhoria | 🧳 Bagageiro com "🥇 melhor nota" no pacote vencido; 🧲 Ímãs retrátil no mapa; 📝 Provas com média geral (sem as 🚪) e pacote só pelo nome; 🔁 Refazer a prova no pacote vencido; mensagem de recorde no fim da prova refeita; ⏱️ Tempo de estudo com linha da média histórica |
 | 1.128 | 16/12 | #212 | Correção | 📻 Rádio: palavra sem significado no dicionário pede o significado em inglês (não mais só a tradução, que ia para o lugar dele), com links Wiktionary e Google Tradutor; 💾 rascunho; alerta só ao confirmar, com ✕; barra fina no lugar da legenda; editar card volta para a música |

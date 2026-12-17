@@ -19,6 +19,9 @@ export const NEWS: NewsItem[] = [
     text: 'Aqui aparece o que abriu na viagem, o que está esperando por você e as novidades do app. Toque em OK para tirar um aviso.' },
   { id: 'update-notice', version: '1.124', icon: '🆙', title: 'Atualizar na hora',
     text: 'Quando sair uma versão nova do app, o quadro avisa e um toque em Atualizar agora já coloca ela para funcionar, sem perder nada.' },
+  { id: 'dashboard-grades-calendar', version: '1.131', icon: '📊', title: 'Dashboard mais completo',
+    text: 'Em 🎯 Acertos, suas notas no histórico × nos últimos 30 dias de estudo. Em 🔥 Constância, o calendário das últimas 12 semanas, a maior sequência, os estepes e os dias de hotel.',
+    action: { label: 'Ver o Dashboard', to: '/painel' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

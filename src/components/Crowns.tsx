@@ -4,6 +4,7 @@ import { packs } from '../content/index.ts'
 import { db, getSettings } from '../db/db.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion } from '../game/crowns.ts'
 import { routeCities } from '../game/route.ts'
+import { TRAIL_ICON } from '../game/trailBosses.ts'
 import Fold from './Fold.tsx'
 
 // The last two crowns, in the Dashboard between 📝 Provas and the reports: 💎 Platina (gold in
@@ -42,7 +43,14 @@ export default function Crowns() {
         <p className="crown-total"><strong>{platinum.gold} de {platinum.total}</strong><span className="muted">{platinumPct}%</span></p>
         <div className="crown-bar"><div style={{ width: `${platinumPct}%` }} /></div>
         <ul className="crown-groups">
-          {groups.map((g) => <li key={g.id}><span>{g.icon} {g.name}</span><span>{g.gold} de {g.total}</span></li>)}
+          {groups.map((g) => g.parts ? (
+            <li key={g.id} className="crown-parts">
+              <details>
+                <summary><span>{g.icon} {g.name} <span className="muted crown-small">▾</span></span><span>{g.gold} de {g.total}</span></summary>
+                <ul>{g.parts.map((p) => <li key={p.name}><span>{TRAIL_ICON[p.name as keyof typeof TRAIL_ICON] ?? ''} {p.name}</span><span>{p.gold} de {p.total}</span></li>)}</ul>
+              </details>
+            </li>
+          ) : <li key={g.id}><span>{g.icon} {g.name}</span><span>{g.gold} de {g.total}</span></li>)}
         </ul>
         {settings.platinumAt && (
           <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">💎</span><span><strong>Platina conquistada!</strong><br /><span className="muted">em {date(settings.platinumAt)}</span></span></p>

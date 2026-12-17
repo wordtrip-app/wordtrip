@@ -45,10 +45,15 @@ describe('stats', () => {
   })
 
   it('averages minutes a day over the week and since the first study day, days off included', () => {
-    // 20 days of history: 10 min on day -19 and 30 min today; the rest without study.
-    const days = [day(-19, { activeSeconds: 600 }), day(0, { activeSeconds: 1800 })]
-    expect(studyAverages(days, now)).toEqual({ week: 4, history: 2 })
+    // 15 days of history: 10 min on day -14 and 30 min today; the 13 days between without study.
+    const days = [day(-14, { activeSeconds: 600 }), day(0, { activeSeconds: 1800 })]
+    expect(studyAverages(days, now)).toEqual({ week: 4, history: 3 })
     expect(studyAverages([], now)).toEqual({ week: 0, history: 0 })
+  })
+
+  it('starts the historical average again after a break of 14 days or more', () => {
+    const days = [day(-19, { activeSeconds: 600 }), day(-1, { activeSeconds: 600 }), day(0, { activeSeconds: 1800 })]
+    expect(studyAverages(days, now).history).toBe(20)
   })
 
   it('counts the firm yellow (back in 8 to 20 days) and green (60 days or more) words', () => {
