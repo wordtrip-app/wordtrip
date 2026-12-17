@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import EntryRow from '../components/EntryRow.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { db, type ExplorerEntry } from '../db/db.ts'
+import { useFeature } from '../game/useTrip.ts'
 import { captureWord, deleteEntry, explorerSenseId, groupByLetter, senseOfEntry } from '../explorer/explorer.ts'
 import { lightOf } from '../study/scheduler.ts'
 
@@ -23,14 +24,13 @@ export default function Journal() {
 
   const [word, setWord] = useState('')
   const [sentence, setSentence] = useState('')
-  const [source, setSource] = useState('')
+  const radio = useFeature('radio')
 
   async function save(chooseNow: boolean) {
     if (!word.trim()) return
-    const id = await captureWord(word, sentence, source)
+    const id = await captureWord(word, sentence)
     setWord('')
     setSentence('')
-    setSource('')
     if (chooseNow) navigate(`/diario/completar/${id}`)
   }
 
@@ -51,28 +51,28 @@ export default function Journal() {
     <section className="screen">
       <h1>Diário de bordo 📓 <InfoIcon>
         Anote palavras que encontrar por aí, ou toque numa palavra de um card e use 📓 Guardar no Diário.<br />
-        Na caixa de entrada, toque em Completar: escolha o sentido e dê uma frase (o app cria a lacuna).<br />
-        Dá para traduzir a palavra, o sentido e a frase; cada tradução aparece só no seu lugar do card.<br />
+        Em Para completar, toque em Completar: você monta o card no mesmo jeito do estudo (o esqueleto do card), com até 3
+        frases, o significado e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
         Minhas palavras ficam por letra, em ordem alfabética.<br />
         A palavra completa vira card e entra com prioridade nas novas do dia, dando km.<br />
-        Nos Desvios, cole um texto ou PDF e escolha palavras para treinar à parte.
+        Nos Desvios, cole um texto ou PDF e escolha palavras para treinar à parte. Para letras de música, use o 📻 Rádio.
       </InfoIcon></h1>
 
       <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
-        <h2>Encontrou uma palavra nova?</h2>
-        <MoreText>Num podcast, série ou leitura. Anote agora e escolha o sentido depois, se estiver com pressa.</MoreText>
+        <h2>✍️ Encontrou uma palavra nova?</h2>
+        <MoreText>Num podcast, série ou leitura. Anote agora e complete depois, se estiver com pressa.</MoreText>
         <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="Palavra em inglês" aria-label="Palavra em inglês" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
         <textarea value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Frase onde você viu (opcional)" aria-label="Frase onde você viu" rows={2} />
-        <input value={source} onChange={(e) => setSource(e.target.value)} placeholder="Onde: podcast, série, livro… (opcional)" aria-label="Onde você viu" />
+        <p className="muted small-note">Se a frase tiver a palavra, ela vira a lacuna do card.</p>
         <div className="row">
-          <button type="button" className="button" onClick={() => void save(false)} disabled={!word.trim()}>Guardar na caixa de entrada</button>
-          <button type="submit" className="primary inline" disabled={!word.trim()}>Escolher o sentido →</button>
+          <button type="button" className="button" onClick={() => void save(false)} disabled={!word.trim()}>Guardar para depois</button>
+          <button type="submit" className="primary inline" disabled={!word.trim()}>Completar agora ›</button>
         </div>
       </form>
 
       {inbox && inbox.length > 0 && (
         <div className="card">
-          <h2>Caixa de entrada ({inbox.length})</h2>
+          <h2>📥 Para completar ({inbox.length})</h2>
           <ul className="entry-list">
             {inbox.map((e) => (
               <li key={e.id}>
@@ -93,9 +93,10 @@ export default function Journal() {
       <div className="card">
         <h2>Desvios 🛣️</h2>
         <p className="muted">
-          Cole um texto (notícia, artigo, letra de música) ou um PDF de um assunto que você gosta. O app tira as palavras que você
+          Cole um texto (notícia, artigo) ou um PDF de um assunto que você gosta. O app tira as palavras que você
           já sabe e monta um treino só com as que faltam. Cada texto vira um lugar fora da rota.
         </p>
+        {radio === 'open' && <p className="muted small-note">🎵 Música? Use o <Link to="/radio">📻 Rádio</Link>, feito para letras.</p>}
         <ul className="entry-list">
           {detours?.map((d) => {
             const words = detourWords?.filter((w) => w.detourId === d.id) ?? []

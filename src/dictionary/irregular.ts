@@ -177,6 +177,9 @@ const OTHERS: Record<string, string> = {
 /** Irregular form → base forms (a form can have more than one base, e.g. "lay" → lie, lay). */
 export const IRREGULAR = new Map<string, string[]>()
 
+/** Irregular verbs: base form → [past, past participle] (the first spelling when there are two). */
+export const IRREGULAR_VERBS = new Map<string, [string, string]>()
+
 function add(form: string, base: string) {
   if (form === base) return
   const list = IRREGULAR.get(form) ?? []
@@ -186,6 +189,7 @@ function add(form: string, base: string) {
 
 for (const line of VERBS.trim().split('\n')) {
   const [base, past, participle] = line.split(' ')
+  IRREGULAR_VERBS.set(base, [past.split('/')[0], participle.split('/')[0]])
   for (const form of [...past.split('/'), ...participle.split('/')]) add(form, base)
 }
 for (const [form, base] of Object.entries(OTHERS)) add(form, base)

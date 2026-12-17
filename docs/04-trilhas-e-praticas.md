@@ -256,25 +256,29 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
 
 ## 📓 Diário de bordo, Desvios e Dicionário
 
-- **Explorador:** o aluno anota uma palavra achada por aí (caixa de entrada rápida). Se já existe
-  na rota, o sentido é estudado antes ("encontrada na estrada"). Se não, ele completa o card:
-  escolhe o sentido no WordNet ou escreve a definição, e dá uma frase sua (a lacuna é gerada,
-  `makeGap`). Sentido próprio tem id `ex:<id>`. Tem prioridade nas novas do dia, dá km e
-  estatística, mas não libera chefões. Três traduções opcionais, cada uma só no seu lugar do card:
-  da **palavra** (`translationPt`, logo abaixo do campo da palavra; mostrada sob a palavra), do
-  **sentido** (`meaningPt`, abaixo do sentido escolhido; vira `definitionPt`, sob a definição e no
-  Traduzir) e da **frase** (`gap.pt`, sob a frase). Ao escolher um sentido do dicionário, a
-  tradução da palavra vem sugerida quando o app conhece a palavra (`synonymPt`). O título da tela
-  tem ⓘ com o resumo.
+- **Explorador:** o aluno anota uma palavra achada por aí (campo da palavra + "Frase onde você viu",
+  opcional; vai para **📥 Para completar**). Se já existe na rota, o sentido é estudado antes
+  ("encontrada na estrada"). Se não, ele monta o card no **esqueleto do card** (`CardSkeleton`,
+  regras em `src/explorer/skeleton.ts`), no mesmo layout do estudo: palavra com IPA (a do app quando
+  conhece, senão campo opcional) e 🔊🐢, tradução da **palavra** (`translationPt`, sugerida por
+  `synonymPt`), **Na frase** com até 3 frases (`gap` + `moreGaps`; o card mostra uma por vez, como
+  os da rota) e tradução de cada uma (`gap.pt`), **Significado** em inglês (obrigatório; vem do
+  WordNet, ↻ troca o sentido) e a tradução do significado (`meaningPt`, vira `definitionPt`), com
+  links 🔎 Wiktionary e 🌐 Google Tradutor. A lacuna é achada com `makeGap`; se não achar (ou o
+  aluno quiser outra), ele toca na palavra da frase. **➕ Mais sobre a palavra** (opcional,
+  fechado): classe, formas do verbo (`guessVerbForms`: irregulares da lista do dicionário, as outras
+  pelas regras; editáveis), um sinônimo e um antônimo com tradução (`relatedPt`). Sentido próprio
+  tem id `ex:<id>`. Tem prioridade nas novas do dia, dá km e estatística, mas não libera chefões.
+  O título da tela tem ⓘ com o resumo.
 - **Minhas palavras:** um retrátil por letra (`groupByLetter`: só letras com palavra, sem acento,
   "#" no fim), todos fechados, palavras em ordem alfabética; ao lado, "N palavras · X% ✔️"
   (acertos das respostas, sem provas). Cada palavra mostra o semáforo com o tom (`ToneBadge`).
 - **Apagar:** some a entrada e o card do sentido próprio (`deleteEntry`); km, ⛽, totais do dia e
   respostas em `reviews` ficam. Recadastrar cria id novo: card do zero, conta de novo como nova.
 - **Guardar no Diário pelo dicionário:** palavra fora da rota e da lojinha que existe no WordNet
-  ganha o botão **📓 Guardar no Diário** (popup e aba do Dicionário). Vai para a caixa de entrada
+  ganha o botão **📓 Guardar no Diário** (popup e aba do Dicionário). Vai para Para completar
   com a frase do card onde foi tocada (`sentenceWith`: a frase, ou a definição se a palavra
-  estava nela) e a origem "Card de <palavra>". Depois o dicionário mostra "✓ Na caixa de entrada"
+  estava nela) e a origem "Card de <palavra>". Depois o dicionário mostra "✓ Em Para completar, no Diário"
   (na aba, com "Completar agora →"; no popup, sem link, para não sair da sessão) ou, já completa, o
   semáforo dela com "📓 Diário" (`journalEntryOf`). Palavra da rota mantém o link discreto
   "+ Diário de bordo (outro sentido)".

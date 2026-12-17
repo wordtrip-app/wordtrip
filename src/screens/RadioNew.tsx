@@ -5,7 +5,7 @@ import { InfoIcon } from '../components/Info.tsx'
 import { getPackOfSense, getPhaseOfSense, getRouteSensesByLemma, getSensesByLemma } from '../content/index.ts'
 import { synonymPt } from '../content/wordPt.ts'
 import { pickLemma } from '../detour/analyze.ts'
-import { wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
+import { translateUrl, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import { POS_FROM_DICT } from '../explorer/explorer.ts'
 import { mayLeave, useExamGuard } from '../game/examGuard.ts'
@@ -18,8 +18,6 @@ import { db } from '../db/db.ts'
 
 /** Suggested site to find lyrics with their translation (opens outside the app). */
 const LYRICS_SITE = 'https://www.letras.mus.br/'
-/** Google Translate with the text already filled in, English to Portuguese (opens outside the app). */
-const translateUrl = (text: string) => `https://translate.google.com/?sl=en&tl=pt&op=translate&text=${encodeURIComponent(text)}`
 
 const LEAVE_WARNING = 'Se você sair agora, as escolhas desta música se perdem (elas só ficam salvas quando você cria o baralho). Deseja sair mesmo assim?'
 

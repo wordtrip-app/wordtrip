@@ -1,0 +1,197 @@
+import { ipaOf } from '../content/pronounce.ts'
+import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
+import { synonymPt } from '../content/wordPt.ts'
+import type { Accent, ExplorerWord } from '../db/db.ts'
+import type { DictSense } from '../dictionary/dictionary.ts'
+import { IRREGULAR_VERBS } from '../dictionary/irregular.ts'
+import { makeGap, POS_FROM_DICT } from './explorer.ts'
+
+// The "esqueleto do card": the learner builds their own card in the same layout as the study
+// card (word, translation, sentences, meaning, more about the word). Pure helpers, no React.
+
+/** At most this many sentences per word (the first one is required). */
+export const MAX_SENTENCES = 3
+
+export interface SkeletonSentence {
+  text: string
+  pt: string
+  /** Index of the word the learner tapped to be the blank, when the app couldn't find it. */
+  tapped?: number
+}
+
+/** Everything the skeleton screen holds. */
+export interface Skeleton {
+  lemma: string
+  ipa: string
+  translationPt: string
+  sentences: SkeletonSentence[]
+  definition: string
+  meaningPt: string
+  pos: PartOfSpeech
+  /** Only for verbs; filled by `guessVerbForms` and editable. */
+  forms?: VerbForms
+  synonyms: string[]
+  synonym: string
+  synonymPt: string
+  antonym: string
+  antonymPt: string
+}
+
+/** The words of a sentence, with where each one starts (for tapping the blank). */
+export function sentenceWords(sentence: string): { word: string; at: number }[] {
+  const re = /[A-Za-z][A-Za-z'’-]*/g
+  const out: { word: string; at: number }[] = []
+  for (let m = re.exec(sentence); m; m = re.exec(sentence)) out.push({ word: m[0], at: m.index })
+  return out
+}
+
+/** The blank of a sentence: the word the learner tapped, or the word (or a form of it) found by the app. */
+export function gapOf(sentence: SkeletonSentence, lemma: string): GapSentence | null {
+  const text = sentence.text.trim()
+  if (!text || !lemma.trim()) return null
+  const pt = sentence.pt.trim() || undefined
+  if (sentence.tapped !== undefined) {
+    const w = sentenceWords(text)[sentence.tapped]
+    if (w) return { text: text.slice(0, w.at) + '____' + text.slice(w.at + w.word.length), answer: w.word, pt }
+  }
+  const gap = makeGap(text, lemma.trim())
+  return gap && { ...gap, pt }
+}
+
+const VOWEL = /[aeiou]/
+/** Short words ending consonant-vowel-consonant double the last letter (stop → stopped). */
+const doubles = (w: string) => w.length <= 4 && /[^aeiou][aeiou][^aeiouwxy]$/.test(w) && (w.match(/[aeiou]+/g) ?? []).length === 1
+
+function thirdPerson(w: string): string {
+  if (/(s|sh|ch|x|z|o)$/.test(w)) return `${w}es`
+  if (/[^aeiou]y$/.test(w)) return `${w.slice(0, -1)}ies`
+  return `${w}s`
+}
+
+function regularPast(w: string): string {
+  if (w.endsWith('e')) return `${w}d`
+  if (/[^aeiou]y$/.test(w)) return `${w.slice(0, -1)}ied`
+  if (doubles(w)) return `${w}${w.at(-1)}ed`
+  return `${w}ed`
+}
+
+function ing(w: string): string {
+  if (w.endsWith('ie')) return `${w.slice(0, -2)}ying`
+  if (w.endsWith('e') && !w.endsWith('ee') && w.length > 2 && VOWEL.test(w.slice(0, -1))) return `${w.slice(0, -1)}ing`
+  if (doubles(w)) return `${w}${w.at(-1)}ing`
+  return `${w}ing`
+}
+
+/**
+ * The forms of a verb, guessed for the skeleton: irregular ones from the app's list (leave → left),
+ * the rest (or all, with `regular`) by the spelling rules. Phrasal verbs ("give up") conjugate the first word.
+ */
+export function guessVerbForms(lemma: string, regular = false): VerbForms {
+  const [head, ...rest] = lemma.trim().toLowerCase().split(/\s+/)
+  const tail = rest.length ? ` ${rest.join(' ')}` : ''
+  const irregular = regular ? undefined : IRREGULAR_VERBS.get(head)
+  const past = irregular ? irregular[0] : regularPast(head)
+  const participle = irregular ? irregular[1] : past
+  return {
+    thirdPerson: (head === 'be' ? 'is' : head === 'have' ? 'has' : thirdPerson(head)) + tail,
+    past: past + tail,
+    pastParticiple: participle + tail,
+    ing: ing(head) + tail,
+    irregular: !!irregular,
+  }
+}
+
+/** What still blocks saving: the meaning in English and a first sentence with its blank. */
+export function skeletonProblems(s: Skeleton): string[] {
+  const problems: string[] = []
+  if (!s.lemma.trim()) problems.push('Escreva a palavra.')
+  if (!s.definition.trim()) problems.push('Escreva o significado em inglês.')
+  if (!s.sentences[0]?.text.trim()) problems.push('Escreva uma frase com a palavra.')
+  s.sentences.forEach((sentence, i) => {
+    if (sentence.text.trim() && !gapOf(sentence, s.lemma)) problems.push(`Frase ${i + 1}: toque na palavra que vira a lacuna.`)
+  })
+  return problems
+}
+
+/** The word saved in the Diário from a complete skeleton (call only when `skeletonProblems` is empty). */
+export function wordOfSkeleton(s: Skeleton): ExplorerWord {
+  const gaps = s.sentences.map((sentence) => gapOf(sentence, s.lemma)).filter((g): g is GapSentence => !!g)
+  const relatedPt: Record<string, string> = {}
+  const synonym = s.synonym.trim()
+  const antonym = s.antonym.trim()
+  if (synonym && s.synonymPt.trim()) relatedPt[synonym] = s.synonymPt.trim()
+  if (antonym && s.antonymPt.trim()) relatedPt[antonym] = s.antonymPt.trim()
+  const synonyms = synonym ? [synonym, ...s.synonyms.filter((w) => w !== synonym)] : s.synonyms
+  return {
+    lemma: s.lemma.trim(),
+    pos: s.pos,
+    definition: s.definition.trim(),
+    gap: gaps[0],
+    moreGaps: gaps.length > 1 ? gaps.slice(1) : undefined,
+    translationPt: s.translationPt.trim() || undefined,
+    meaningPt: s.meaningPt.trim() || undefined,
+    synonyms: synonyms.slice(0, 4),
+    ipa: s.ipa.trim().replace(/^\/|\/$/g, '') || undefined,
+    forms: s.pos === 'verb' ? s.forms : undefined,
+    antonym: antonym || undefined,
+    relatedPt: Object.keys(relatedPt).length ? relatedPt : undefined,
+  }
+}
+
+/** The skeleton of a word already saved, to edit it. */
+export function skeletonOfWord(w: ExplorerWord): Skeleton {
+  const sentence = (g: GapSentence): SkeletonSentence => ({ text: g.text.replace('____', g.answer), pt: g.pt ?? '' })
+  const synonym = w.synonyms[0] ?? ''
+  return {
+    lemma: w.lemma,
+    ipa: w.ipa ?? '',
+    translationPt: w.translationPt ?? '',
+    sentences: [w.gap, ...(w.moreGaps ?? [])].map(sentence),
+    definition: w.definition,
+    meaningPt: w.meaningPt ?? '',
+    pos: w.pos,
+    forms: w.forms ?? (w.pos === 'verb' ? guessVerbForms(w.lemma) : undefined),
+    synonyms: w.synonyms,
+    synonym,
+    synonymPt: w.relatedPt?.[synonym] ?? '',
+    antonym: w.antonym ?? '',
+    antonymPt: (w.antonym && w.relatedPt?.[w.antonym]) ?? '',
+  }
+}
+
+/** The skeleton with a dictionary meaning applied: definition, class, synonyms and their Portuguese. */
+export function withMeaning(s: Skeleton, meaning: DictSense | undefined): Skeleton {
+  if (!meaning) return s
+  const pos = POS_FROM_DICT[meaning.pos]
+  const synonym = meaning.synonyms[0] ?? ''
+  return {
+    ...s,
+    definition: meaning.definition,
+    pos,
+    forms: pos === 'verb' ? (s.forms ?? guessVerbForms(s.lemma)) : s.forms,
+    synonyms: meaning.synonyms,
+    synonym,
+    synonymPt: synonym ? (synonymPt(synonym, pos) ?? '') : '',
+  }
+}
+
+/** A new skeleton for a word: the app's IPA and translation when it knows them, the first meaning of the dictionary. */
+export function newSkeleton(lemma: string, sentence: string, meanings: DictSense[], accent: Accent, translation?: string): Skeleton {
+  const first = meanings[0]
+  const pos: PartOfSpeech = first ? POS_FROM_DICT[first.pos] : 'noun'
+  const base: Skeleton = {
+    lemma,
+    ipa: ipaOf(lemma, accent) ?? '',
+    translationPt: translation ?? synonymPt(lemma, pos) ?? '',
+    sentences: [{ text: sentence || first?.example || '', pt: '' }],
+    definition: '',
+    meaningPt: '',
+    pos,
+    synonyms: [],
+    synonym: '',
+    synonymPt: '',
+    antonym: '',
+    antonymPt: '',
+  }
+  return meanings.length ? withMeaning(base, first) : base
+}

@@ -107,6 +107,8 @@ export interface Sense {
   forms?: VerbForms
   synonyms: string[]
   antonym?: string
+  /** The learner's own Portuguese for the synonyms and the antonym (words of the Diário). */
+  relatedPt?: Record<string, string>
   topics: Topic[]
   area: Area
   /**

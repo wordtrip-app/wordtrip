@@ -497,8 +497,8 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
             <WordFormsTable sense={sense} accent={accent} />
             {(sense.synonyms.length > 0 || sense.antonym) && (
               <div className="word-related">
-                {sense.synonyms.length > 0 && <p><span className="muted">Sinônimos:</span> <WordChips words={sense.synonyms} accent={accent} pos={sense.pos} /></p>}
-                {sense.antonym && <p><span className="muted">Antônimo:</span> <WordChips words={[sense.antonym]} accent={accent} pos={sense.pos} /></p>}
+                {sense.synonyms.length > 0 && <p><span className="muted">Sinônimos:</span> <WordChips words={sense.synonyms} accent={accent} pos={sense.pos} ownPt={sense.relatedPt} /></p>}
+                {sense.antonym && <p><span className="muted">Antônimo:</span> <WordChips words={[sense.antonym]} accent={accent} pos={sense.pos} ownPt={sense.relatedPt} /></p>}
               </div>
             )}
             <details className="more-word">
