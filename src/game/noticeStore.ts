@@ -1,6 +1,7 @@
 // Reads the database and builds the 📢 Quadro de avisos notices of the trails, the panel parts, the
 // shop shelves, the Who am I? picks and the news. The rules themselves live in notices.ts.
 
+import { DECK_MAX, DECK_MIN, looseEntries, readyNoticeStep } from '../deck/deck.ts'
 import { deckVouchers } from './vouchers.ts'
 import { db, type PracticeAnswer, type PracticeSource, type SchoolLesson } from '../db/db.ts'
 import { FEATURES, featureStatus, grammarTopicOpens, ipaStageMilestone, milestoneText, reached, type TripState } from './features.ts'
@@ -127,6 +128,15 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
   for (const f of FEATURES) {
     if (f.opens === 'start' || !reached(f.opens, trip)) continue
     out.push({ id: `part:${f.id}`, group: 'opened', icon: f.icon, title: `Peça nova: ${f.name}`, text: f.about, action: { label: 'Abrir ›', to: f.to } })
+  }
+
+  // 🎉 Enough loose Diário words for a deck of the 🧤 Porta-luvas (again at every full ten).
+  const loose = looseEntries(await db.explorer.where('status').equals('ready').toArray()).length
+  const step = readyNoticeStep(loose)
+  if (step > 0) {
+    out.push({ id: `deck:ready:${step}`, group: 'opened', icon: '🎴', title: 'Dá para montar um baralho',
+      text: `Você tem ${loose} palavras prontas no Diário fora de baralho. Junte de ${DECK_MIN} a ${DECK_MAX} num baralho e estude no 🧤 Porta-luvas.`,
+      action: { label: 'Montar baralho ›', to: '/diario/baralho/novo' } })
   }
 
   // 🎉 Shop shelves that reached their recommended leg.

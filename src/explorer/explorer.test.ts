@@ -29,7 +29,7 @@ describe('explorer words in sessions', () => {
     await db.open()
   })
 
-  it('come before route words, and route words found early are not repeated', async () => {
+  it('stay out of the daily session, and are studied in their deck with the extra quota', async () => {
     const routeSense = phases[1].senses[10]
     const id = await db.explorer.add({
       word: 'soar',
@@ -47,11 +47,15 @@ describe('explorer words in sessions', () => {
     await db.explorer.add({ word: 'later', status: 'inbox', createdAt: now })
 
     const queue = await buildQueue('new', now)
-    expect(queue[0].sense.id).toBe(explorerSenseId(id as number))
-    expect(queue[0].card.source).toBe('explorer')
-    expect(queue[1].sense.id).toBe(routeSense.id)
-    expect(queue.filter((q) => q.sense.id === routeSense.id)).toHaveLength(1)
-    expect(queue).toHaveLength(7)
+    expect(queue.some((q) => q.sense.id === explorerSenseId(id as number))).toBe(false)
+    expect(queue.every((q) => q.card.source === 'route')).toBe(true)
+
+    // In a deck: its first session brings the tasting, as the Diário card.
+    const deckId = (await db.detours.add({ name: 'Baralho 1', textWords: 0, deck: { shelf: 'finds' }, createdAt: now })) as number
+    await db.explorer.update(id as number, { detourId: deckId })
+    const deck = await buildQueue('detour', now, deckId)
+    expect(deck.map((q) => q.sense.id)).toEqual([explorerSenseId(id as number)])
+    expect(deck[0].card.source).toBe('explorer')
   })
 })
 

@@ -144,10 +144,11 @@ describe('multiple choice', () => {
 
 describe('pack quota', () => {
   const base = { goal: 15, packNewToday: 0, sessionFinished: true, recovery: false, started: true }
-  it('is half of the route new words, rounded up, at least 5', () => {
+  it('is as big as the route new words, at least 5', () => {
+    expect(packDailyLimit(10)).toBe(5)
     expect(packDailyLimit(15)).toBe(5)
-    expect(packDailyLimit(50)).toBe(8)
-    expect(packDailyLimit(100)).toBe(15)
+    expect(packDailyLimit(50)).toBe(15)
+    expect(packDailyLimit(100)).toBe(30)
   })
   it('gives 10 new words the first time, even before the daily session or in recovery', () => {
     expect(packNewRoom({ ...base, started: false, sessionFinished: false })).toEqual({ room: 10 })
@@ -158,7 +159,7 @@ describe('pack quota', () => {
     expect(packNewRoom(base)).toEqual({ room: 5 })
   })
   it('stops when the quota is used, and in recovery mode', () => {
-    expect(packNewRoom({ ...base, goal: 50, packNewToday: 6 })).toEqual({ room: 2 })
+    expect(packNewRoom({ ...base, goal: 50, packNewToday: 6 })).toEqual({ room: 9 })
     expect(packNewRoom({ ...base, packNewToday: 5 })).toEqual({ room: 0, block: 'quota' })
     expect(packNewRoom({ ...base, recovery: true })).toEqual({ room: 0, block: 'recovery' })
   })

@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import EntryRow from '../components/EntryRow.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { db, type ExplorerEntry } from '../db/db.ts'
+import { DECK_MIN, DECK_SHELVES, decksOf, draftsOf, shelfGroups, type Shelf } from '../deck/deck.ts'
 import { useFeature } from '../game/useTrip.ts'
 import { captureWord, deleteEntry, explorerSenseId, groupByLetter, senseOfEntry } from '../explorer/explorer.ts'
 import { lightOf } from '../study/scheduler.ts'
@@ -16,7 +17,11 @@ export default function Journal() {
   const ready = useLiveQuery(async () =>
     (await db.explorer.where('status').equals('ready').reverse().sortBy('createdAt')).filter((e) => e.detourId === undefined),
   )
-  const detours = useLiveQuery(async () => (await db.detours.orderBy('createdAt').reverse().toArray()).filter((d) => !d.song))
+  const allDetours = useLiveQuery(() => db.detours.orderBy('createdAt').reverse().toArray())
+  // Old-style text imports (Desvios); decks and songs live elsewhere.
+  const detours = allDetours?.filter((d) => !d.song && !d.deck)
+  const decks = decksOf(allDetours ?? [])
+  const drafts = draftsOf(allDetours ?? [])
   const detourWords = useLiveQuery(() => db.explorer.where('detourId').above(0).toArray())
   const cards = useLiveQuery(() => db.cards.toArray())
   const readyIds = (ready ?? []).map((e) => e.senseId ?? (e.id !== undefined ? explorerSenseId(e.id) : '')).join(',')
@@ -53,8 +58,9 @@ export default function Journal() {
         Anote palavras que encontrar por aí, ou toque numa palavra de um card e use 📓 Guardar no Diário.<br />
         Em Para completar, toque em Completar: você monta o card no mesmo jeito do estudo (o esqueleto do card), com até 3
         frases, o significado e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
-        Minhas palavras ficam por letra, em ordem alfabética.<br />
-        A palavra completa vira card e entra com prioridade nas novas do dia, dando km.<br />
+        A palavra completa fica pronta. Junte de 10 a 30 prontas em 🎴 Montar baralho: o baralho vai para o 🧤 Porta-luvas, no Painel,
+        onde você estuda (as novas usam a cota extra do dia). Fora de um baralho, a palavra espera e não entra no estudo.<br />
+        Em 🗂️ Meus baralhos, edite, renomeie ou exclua um baralho; a palavra tirada volta para as prontas com o histórico.<br />
         Nos Desvios, cole um texto ou PDF e escolha palavras para treinar à parte. Para letras de música, use o 📻 Rádio.
       </InfoIcon></h1>
 
@@ -91,6 +97,21 @@ export default function Journal() {
       )}
 
       <div className="card">
+        <h2>🎴 Montar baralho</h2>
+        <p><strong>{ready?.length ?? 0}</strong> {ready?.length === 1 ? 'palavra pronta' : 'palavras prontas'} fora de baralho.{(ready?.length ?? 0) < DECK_MIN && ` Um baralho precisa de pelo menos ${DECK_MIN}.`}</p>
+        <Link className="button primary" to="/diario/baralho/novo">Montar um baralho ›</Link>
+        {letters.length > 0 && <p className="muted small-note">As prontas, por letra:</p>}
+        {letters.map(({ letter, items }) => (
+          <details key={letter} className="letter-group">
+            <summary>{letter} <span className="muted topic-summary">{letterSummary(items)}</span></summary>
+            <ul className="entry-list">
+              {items.map((e) => <EntryRow key={e.id} entry={e} card={cardOf(e)} />)}
+            </ul>
+          </details>
+        ))}
+      </div>
+
+      <div className="card">
         <h2>Desvios 🛣️</h2>
         <p className="muted">
           Cole um texto (notícia, artigo) ou um PDF de um assunto que você gosta. O app tira as palavras que você
@@ -121,16 +142,38 @@ export default function Journal() {
       </div>
 
       <div className="card">
-        <h2>Minhas palavras ({ready?.length ?? 0})</h2>
-        {ready && ready.length === 0 && <p className="muted">Ainda vazio. As palavras que você completar entram aqui e passam na frente das novas da rota, dentro do limite diário.</p>}
-        {letters.map(({ letter, items }) => (
-          <details key={letter} className="letter-group">
-            <summary>{letter} <span className="muted topic-summary">{letterSummary(items)}</span></summary>
+        <h2>🗂️ Meus baralhos</h2>
+        {decks.length === 0 && drafts.length === 0 && <p className="muted">Nenhum baralho ainda. Os que você montar ficam aqui para editar e no 🧤 Porta-luvas para estudar.</p>}
+        {(Object.keys(DECK_SHELVES) as Shelf[]).map((shelf) => {
+          const list = decks.filter((d) => d.deck?.shelf === shelf)
+          if (list.length === 0) return null
+          return (
+            <details key={shelf} className="letter-group">
+              <summary>{DECK_SHELVES[shelf].icon} {DECK_SHELVES[shelf].name} <span className="muted topic-summary">{list.length} {list.length === 1 ? 'baralho' : 'baralhos'}</span></summary>
+              <ul className="entry-list">
+                {shelfGroups(list).flatMap((g) => g.decks).map((d) => (
+                  <li key={d.id}>
+                    <div><strong>{d.name}</strong><p className="muted">{detourWords?.filter((w) => w.detourId === d.id).length ?? 0} palavras</p></div>
+                    <div className="entry-actions"><Link className="button small" to={`/diario/baralho/${d.id}`}>Editar</Link></div>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        })}
+        {drafts.length > 0 && (
+          <details className="letter-group">
+            <summary>📝 Rascunhos <span className="muted topic-summary">{drafts.length}</span></summary>
             <ul className="entry-list">
-              {items.map((e) => <EntryRow key={e.id} entry={e} card={cardOf(e)} />)}
+              {drafts.map((d) => (
+                <li key={d.id}>
+                  <div><strong>{d.name || 'Sem nome'}</strong><p className="muted">{d.deck?.draft?.entryIds.length ?? 0} palavras escolhidas</p></div>
+                  <div className="entry-actions"><Link className="button small" to={`/diario/baralho/novo?rascunho=${d.id}`}>Continuar</Link></div>
+                </li>
+              ))}
             </ul>
           </details>
-        ))}
+        )}
       </div>
     </section>
   )

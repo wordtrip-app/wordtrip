@@ -145,7 +145,7 @@ export default function PackScreen() {
             </div>
             <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
             <p className="muted">{progress.studied} de {progress.total} palavras estudadas · até {packDailyLimit(goal)} novas por dia, depois da Sessão do dia.{' '}
-              <InfoIcon>Os pacotes são um estudo extra: depois que você termina a Sessão do dia, liberam até {packDailyLimit(goal)} palavras novas por dia (metade das novas da sua meta, no mínimo 5), sem tirar vagas da trilha. As revisões do pacote entram também na Sessão do dia, com 🏪.{' '}Mais no <Link to="/manual?topico=lojinha">manual</Link>.</InfoIcon>
+              <InfoIcon>Os pacotes são um estudo extra: depois que você termina a Sessão do dia, liberam até {packDailyLimit(goal)} palavras novas por dia (a cota extra, do tamanho das novas da sua meta, dividida com Coringas, Rádio e Porta-luvas), sem tirar vagas da trilha. As revisões do pacote entram também na Sessão do dia, com 🏪.{' '}Mais no <Link to="/manual?topico=lojinha">manual</Link>.</InfoIcon>
             </p>
             <Link className="button primary" to={`/estudar?tipo=pack&pacote=${packSlug(pack)}`}>Estudar o pacote</Link>
             {progress.studied > 0 && (

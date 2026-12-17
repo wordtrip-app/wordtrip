@@ -12,7 +12,7 @@ export default function EntryRow({ entry, card, showSource = true, back }: { ent
     <li>
       <div>
         <div className="entry-title">
-          {card ? <ToneBadge fsrs={card.fsrs} /> : <span className="badge">na fila</span>}
+          {card ? <ToneBadge fsrs={card.fsrs} /> : <span className="badge">{entry.detourId === undefined ? 'sem baralho' : 'na fila'}</span>}
           <strong>{sense?.lemma ?? entry.word}</strong>
           {sense?.translationPt && <span className="muted">· {sense.translationPt}</span>}
         </div>

@@ -138,8 +138,8 @@ export default function RadioSong() {
       <p className="muted">{song.song.titlePt && `${song.song.titlePt} · `}{words.length} cards · {song.song.verses.length} versos</p>
       <div className="card">
         <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
-        <p className="muted">{seen} de {words.length} vistas · até {DETOUR_NEW_PER_SESSION} novas por treino; as revisões também entram no seu estudo do dia.</p>
-        <Link className="button primary" to={`/estudar?tipo=detour&desvio=${id}`}>📚 Estudar o baralho</Link>
+        <p className="muted">{seen} de {words.length} vistas · até {DETOUR_NEW_PER_SESSION} novas por treino, da cota extra do dia (dividida com lojinha, Coringas e Porta-luvas); as revisões também entram no seu estudo do dia.</p>
+        <Link className="button primary" to={`/estudar?tipo=detour&desvio=${id}&voltar=${encodeURIComponent(`/radio/${id}`)}`}>📚 Estudar o baralho</Link>
         <Link className="button" to={`/radio/${id}/letra`}>🎵 Complete a letra{song.song.lyricsBest !== undefined && ` · melhor ${Math.round(song.song.lyricsBest * 100)}%`}</Link>
         <Link className="button" to={`/radio/${id}/ditado`}>🎧 Ditado dos versos{song.song.dictationBest !== undefined && ` · melhor ${Math.round(song.song.dictationBest * 100)}%`}</Link>
       </div>

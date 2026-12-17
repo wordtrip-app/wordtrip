@@ -268,9 +268,31 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   aluno quiser outra), ele toca na palavra da frase. **➕ Mais sobre a palavra** (opcional,
   fechado): classe, formas do verbo (`guessVerbForms`: irregulares da lista do dicionário, as outras
   pelas regras; editáveis), um sinônimo e um antônimo com tradução (`relatedPt`). Sentido próprio
-  tem id `ex:<id>`. Tem prioridade nas novas do dia, dá km e estatística, mas não libera chefões.
+  tem id `ex:<id>`. A palavra completa fica **pronta**; ela só é estudada dentro de um baralho
+  (abaixo). Dá km e estatística, mas não libera chefões.
   O título da tela tem ⓘ com o resumo.
-- **Minhas palavras:** um retrátil por letra (`groupByLetter`: só letras com palavra, sem acento,
+- **🎴 Montar baralho** (`/diario/baralho/novo`, `DeckBuilder`; regras em `src/deck/`): de 10 a 30
+  palavras prontas fora de baralho (`looseEntries`), com atalhos Todas/nenhuma, 10 mais antigas e
+  10 mais recentes, ✏️ para editar a palavra (volta à tela), nome até 40 letras (em branco =
+  "Baralho N", N = maior número padrão + 1, `defaultDeckName`), **Colocar em** baralho novo ou
+  completar um baralho com vaga, 💾 Salvar rascunho (`deck.draft`, palavras ainda soltas) e ✔ Criar
+  baralho, que abre a página dele no Porta-luvas. Um baralho é uma linha de `detours` com `deck`
+  (prateleira `finds` = 🔖 Achados, `trips` = 🛣️ Passeios); as palavras apontam para ele por
+  `detourId`, então cada palavra do aluno fica em **um baralho só** (palavras 📍 da rota podem
+  estar também na rota e numa música: é o mesmo card). O 📢 Quadro avisa (🎉) a cada 10 prontas
+  fora de baralho (`readyNoticeStep`).
+- **🗂️ Meus baralhos:** por prateleira (retráteis fechados), com Editar (`/diario/baralho/:id`:
+  renomear, marcar e desmarcar palavras, 🗑️ Excluir baralho) e 📝 Rascunhos (Continuar). Palavra
+  tirada de um baralho, ou de um baralho excluído, volta para as prontas **com o histórico**.
+- **🧤 Porta-luvas** (`/porta-luvas`, botão do 🎛️ Painel, aberto desde o início): prateleiras 🔖
+  Achados e 🛣️ Passeios (esta só quando tiver baralho), baralhos em ordem alfabética (com mais de
+  15, retráteis por letra), cada um com nome, medalha, barra do semáforo e "N palavras · cabem mais
+  M". No topo, quanto sobra hoje da **cota extra** (docs/02). Página do baralho
+  (`/porta-luvas/:id`, `DeckScreen`): semáforo, 📚 Estudar o baralho (`/estudar?tipo=detour`),
+  ⚔️ mini chefão igual ao da música (até 20 perguntas, abre com 100% vistas, 80% amarelas ou
+  verdes e 30% verdes; 🥇 70%, 🥈 50%, 🥉 30%; tentativas em `deck.bossTries`, fora de ⛽, Provas, 💎
+  e 💯), "Ver as N palavras" e ✏️ Editar o baralho no Diário.
+- **Prontas, por letra** (no card 🎴 Montar baralho): um retrátil por letra (`groupByLetter`: só letras com palavra, sem acento,
   "#" no fim), todos fechados, palavras em ordem alfabética; ao lado, "N palavras · X% ✔️"
   (acertos das respostas, sem provas). Cada palavra mostra o semáforo com o tom (`ToneBadge`).
 - **Apagar:** some a entrada e o card do sentido próprio (`deleteEntry`); km, ⛽, totais do dia e
@@ -284,7 +306,7 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   "+ Diário de bordo (outro sentido)".
 - **Desvio:** colar um texto ou PDF (`pdfjs-dist`); o app tira palavras gramaticais e as que o
   aluno já sabe, e lista as candidatas. As escolhidas viram palavras do desvio, treinadas na sessão
-  própria (até 10 novas por sessão, fora do limite diário).
+  própria (até 10 novas por sessão, da cota extra; docs/02).
 - **Dicionário** (`src/dictionary/`): WordNet 3.1 offline, baixado sob demanda (~5 MB
   comprimido) e guardado no Cache Storage; lematização própria e lista de palavras gramaticais.
   Aba própria e popup ao tocar numa palavra; link ao Wiktionary (online). No topo: palavra, IPA
@@ -346,7 +368,7 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
     tradução do verso. Editar um card na página da música abre o Diário e volta para a música
     (`?voltar=`).
   - **Baralho:** de 10 a 30 cards; guardado como um desvio (`detours.song`) com os cards no
-    Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km e entra no estudo do dia, mas
+    Diário (`detourId`), treinado em `/estudar?tipo=detour`. Dá km, as novas usam a cota extra (docs/02) e as revisões entram no estudo do dia, mas
     não libera chefões e fica fora de Provas, 💎 e 💯. Apagar a música apaga os cards próprios; as
     palavras da rota continuam na rota.
   - **🎵 Complete a letra** (`/radio/:id/letra`, `src/radio/boss.ts`): os versos da música em

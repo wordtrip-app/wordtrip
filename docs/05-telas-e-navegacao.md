@@ -67,8 +67,8 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    da viagem): dois cards com botões em grade de 2 colunas, nomes curtos e a mesma altura
    (`src/game/practice.ts`). Autoescola: 📝 Gramática, 🃏 Coringas, 🔢 Números, 🧭 Direções,
    🎧 Ditado, 🏕️ IPA, 🕵️ Who am I? e 🪪 Habilitação (aulas e CNH: 1º botão antes da CNH, último
-   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🏨 Hotel,
-   🚐 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
+   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🧤 Porta-luvas
+   (rótulo com hífen que não quebra), 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
    "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.

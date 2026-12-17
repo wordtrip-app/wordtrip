@@ -1156,3 +1156,7 @@ details.shelf > summary h2 { display: inline; }
 .skeleton-related { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.9rem; }
 .skeleton-related > span { width: 5.5em; flex: none; }
 .skeleton-related input { flex: 1; min-width: 0; padding: 6px 8px; }
+
+/* 🧤 Porta-luvas: each deck is a link with its name, medal, bar and counts. */
+a.deck-row { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
+a.deck-row strong { color: var(--text); }
