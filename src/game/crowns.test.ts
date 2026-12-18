@@ -34,7 +34,7 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(byId.cities).toMatchObject({ gold: 1, total: cities.length })
     expect(byId.customs).toMatchObject({ gold: 1, total: 4 })
     expect(byId.final).toMatchObject({ gold: 0, total: 1 })
-    expect(byId.cnh).toMatchObject({ gold: 1, total: 1 })
+    expect(byId.school.parts![0]).toMatchObject({ name: 'CNH', gold: 1, total: 1 })
     // Shop packs count too, bought or not.
     expect(byId.packs).toMatchObject({ gold: 1, total: packs.length })
     expect(platinumScore(groups).gold).toBe(4)
@@ -72,7 +72,7 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(deck).toMatchObject({ block: 'school', size: 30, best: 0.7, gold: true })
     const groups = platinumGroups(tests, [])
     expect(groups.find((g) => g.id === 'whoami')).toMatchObject({ gold: 1, total: DECKS.filter((d) => d.cards.length).length })
-    expect(groups.find((g) => g.id === 'trails')!.total).toBe(tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:')).length - 1) // without the CNH and the decks
+    expect(groups.find((g) => g.id === 'school')!.total).toBe(tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:')).length) // the CNH and the trails, without the decks
   })
 
   it('reads the trail mini bosses from their saved rows', () => {
@@ -81,13 +81,12 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(tests.find((t) => t.id === boss.id)).toMatchObject({ size: 10, best: 0.9, gold: true, block: 'school' })
   })
 
-  it('counts the CNH once, apart from the trail mini bosses, and splits these by trail', () => {
+  it('counts the CNH once, as the first line of the Autoescola, and splits the trails', () => {
     const groups = platinumGroups(crownTests(input([run(EXAM_ID, 9, 10)])), [])
-    const cnh = groups.find((g) => g.id === 'cnh')!
-    const trails = groups.find((g) => g.id === 'trails')!
-    expect(cnh).toMatchObject({ gold: 1, total: 1 })
-    expect(trails.gold).toBe(0)
-    expect(trails.parts!.reduce((sum, p) => sum + p.total, 0)).toBe(trails.total)
-    expect(trails.parts!.map((p) => p.name)).toEqual([...new Set(TRAIL_BOSSES.map((b) => b.trail))])
+    const school = groups.find((g) => g.id === 'school')!
+    expect(groups.some((g) => g.id === 'cnh')).toBe(false)
+    expect(school.gold).toBe(1)
+    expect(school.parts!.reduce((sum, p) => sum + p.total, 0)).toBe(school.total)
+    expect(school.parts!.map((p) => p.name)).toEqual(['CNH', ...new Set(TRAIL_BOSSES.map((b) => b.trail))])
   })
 })

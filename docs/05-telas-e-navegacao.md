@@ -107,21 +107,22 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 Topo: **🧭 Acumulado histórico**. Depois, blocos retráteis. **Todos começam fechados**: o usuário abre o que quer ver.
 🚦 Suas palavras · 🔥 Constância (com botão de compartilhar o resumo da semana) · ⏱️ Tempo de
-estudo (7 dias, com a linha tracejada da média histórica e, embaixo, a média dos 7 dias × a
-histórica e a diferença em minutos; `studyAverages` em `game/stats.ts`, a histórica conta os dias
-sem estudo desde o primeiro estudo ou desde o recomeço) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
+estudo (7 dias, com a linha tracejada da média histórica e, embaixo, a média dos dias de estudo
+dos últimos 7 × a histórica e a diferença em minutos; `studyAverages` em `game/stats.ts`: as duas
+contam só os dias com estudo, para uma parada longa não puxar a média para baixo) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
 - ⏱️ Tempo de estudo: a linha da média é sólida (sem transparência) e sem rótulo; tocar no gráfico
   mostra "média N min" num selo sólido, e outro toque esconde.
 - 🔥 Constância (lógica em `game/constancy.ts`): dias seguidos, dias de estudo e tempo total; o
   calendário das **últimas 12 semanas** (segunda a domingo, uma coluna por semana: estudou, 🛞
-  estepe, 🏨 hotel, parado; dias antes do primeiro estudo e depois de hoje ficam vazios); **maior
+  estepe, 🏨 hotel, parado; dias antes do primeiro estudo e depois de hoje ficam vazios). O dia
+  estudado tem 4 tons pelos km do dia comparados ao melhor dia das 12 semanas (até ¼, até ½, até ¾,
+  mais), como o gráfico de contribuições do GitHub; **maior
   sequência**, **estepes usados** e **dias de hotel** (os três desde o primeiro dia); e "Nas últimas
   12 semanas: N de M dias com estudo (%)", contando a partir do primeiro estudo ou do recomeço, se
   forem depois do início da janela (hoje só entra depois de estudado).
 - **Recomeço** (`restartDate`): depois de **14 dias ou mais seguidos sem estudo** (sem estepe nem
-  hotel), o % de dias com estudo da 🔥 Constância e a média histórica do ⏱️ Tempo de estudo passam a
-  contar do dia da volta. Nada é apagado; maior sequência, estepes, hotel e os totais continuam do
+  hotel), o % de dias com estudo da 🔥 Constância passa a contar do dia da volta. Nada é apagado; maior sequência, estepes, hotel e os totais continuam do
   primeiro dia.
 - 🎯 Acertos (lógica em `game/grades.ts`): barras em pares por nota (Errei, Difícil, Bom, Fácil,
   ⭐ Super Fácil), histórico (tom claro) × **últimos 30 dias de estudo** (os 30 últimos dias com

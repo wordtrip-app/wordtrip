@@ -38,7 +38,7 @@ export default function Crowns() {
   return (
     <>
       <Fold title={<>💎 Platina <span className="muted crown-summary">· {settings.platinumAt ? 'conquistada' : `${platinum.gold} de ${platinum.total} ouros`}</span></>}
-        info="Ouro (70% ou mais) em todas as provas: chefões das cidades, Aduanas, Chefão Final, CNH, mini chefões das trilhas, baralhos do Who am I? e mini chefões dos pacotes da lojinha (todos os publicados, comprados ou não). Oficina, Zé Ferrugem e Rádio não contam. Conquistada, a Platina não se perde, mesmo quando entra prova nova.">
+        info="Ouro (70% ou mais) em todas as provas: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas), baralhos do Who am I? e mini chefões da lojinha (todos os publicados, comprados ou não). Oficina, Zé Ferrugem e Rádio não contam. Conquistada, a Platina não se perde, mesmo quando entra prova nova.">
         <p>Ouro em todas as provas da viagem e da Autoescola.</p>
         <p className="crown-total"><strong>{platinum.gold} de {platinum.total}</strong><span className="muted">{platinumPct}%</span></p>
         <div className="crown-bar"><div style={{ width: `${platinumPct}%` }} /></div>
@@ -47,7 +47,7 @@ export default function Crowns() {
             <li key={g.id} className="crown-parts">
               <details>
                 <summary><span>{g.icon} {g.name} <span className="muted crown-small">▾</span></span><span>{g.gold} de {g.total}</span></summary>
-                <ul>{g.parts.map((p) => <li key={p.name}><span>{TRAIL_ICON[p.name as keyof typeof TRAIL_ICON] ?? ''} {p.name}</span><span>{p.gold} de {p.total}</span></li>)}</ul>
+                <ul>{g.parts.map((p) => <li key={p.name}><span>{p.name === 'CNH' ? '🪪' : TRAIL_ICON[p.name as keyof typeof TRAIL_ICON] ?? ''} {p.name}</span><span>{p.gold} de {p.total}</span></li>)}</ul>
               </details>
             </li>
           ) : <li key={g.id}><span>{g.icon} {g.name}</span><span>{g.gold} de {g.total}</span></li>)}

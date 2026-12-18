@@ -101,7 +101,7 @@ export default function Dashboard() {
             <p className="muted">{cards.length} palavras estudadas até agora.</p>
           </Fold>
 
-          <Fold title="🔥 Constância" info="Quantos dias seguidos você estudou, quantos dias de estudo já somou e o tempo total. O calendário mostra as últimas 12 semanas: estudou, estepe, hotel ou parado. Um estepe ou um dia de hotel cobre um dia parado sem quebrar a sequência. Maior sequência, estepes e dias de hotel contam desde o primeiro dia. Se você ficar 14 dias ou mais parado, o percentual de dias com estudo recomeça a contar da sua volta.">
+          <Fold title="🔥 Constância" info="Quantos dias seguidos você estudou, quantos dias de estudo já somou e o tempo total. O calendário mostra as últimas 12 semanas: estudou, estepe, hotel ou parado. Quanto mais km você rodou no dia, mais escuro o quadrado (comparado ao seu melhor dia das 12 semanas). Um estepe ou um dia de hotel cobre um dia parado sem quebrar a sequência. Maior sequência, estepes e dias de hotel contam desde o primeiro dia. Se você ficar 14 dias ou mais parado, o percentual de dias com estudo recomeça a contar da sua volta.">
             <div className="stat-tiles">
               <div className="stat-tile"><span className="stat-number">{inARow}</span><span>dias seguidos</span></div>
               <div className="stat-tile"><span className="stat-number">{studiedDays}</span><span>dias de estudo</span></div>
@@ -122,8 +122,8 @@ export default function Dashboard() {
             />
           </Fold>
 
-          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias. A linha tracejada é a sua média histórica: o total de minutos dividido pelos dias desde o seu primeiro estudo, contando os dias sem estudo. Toque no gráfico para ver o valor da média. Se você ficar 14 dias ou mais parado, a média recomeça a contar da sua volta.">
-            <StudyTime bars={minutesPerDay(days, now)} averages={studyAverages(days, now, 7, covered)} />
+          <Fold title="⏱️ Tempo de estudo" info="Minutos estudados em cada um dos últimos 7 dias. A linha tracejada é a sua média histórica: o total de minutos dividido pelos dias em que você estudou. Embaixo, a média dos dias de estudo dos últimos 7 dias × a histórica. Dias parados ficam de fora das duas. Toque no gráfico para ver o valor da média.">
+            <StudyTime bars={minutesPerDay(days, now)} averages={studyAverages(days, now)} />
           </Fold>
 
           <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia.</>}>
@@ -399,11 +399,11 @@ function StudyTime({ bars, averages }: { bars: DayBar[]; averages: { week: numbe
       {averages.history > 0 && (
         <>
           <div className="stat-tiles">
-            <div className="stat-tile"><span className="stat-number">{averages.week} min</span><span>por dia nos últimos 7</span></div>
-            <div className="stat-tile"><span className="stat-number">{averages.history} min</span><span>por dia na média histórica</span></div>
+            <div className="stat-tile"><span className="stat-number">{averages.week} min</span><span>por dia de estudo nos últimos 7</span></div>
+            <div className="stat-tile"><span className="stat-number">{averages.history} min</span><span>por dia de estudo na média histórica</span></div>
           </div>
           <p className="muted">
-            {diff === 0 ? 'Nos últimos 7 dias você estudou na sua média.' : `Nos últimos 7 dias você estudou ${minutes(Math.abs(diff))} por dia a ${diff > 0 ? 'mais' : 'menos'} que a sua média.`}
+            {averages.week === 0 ? 'Nenhum dia de estudo nos últimos 7 dias.' : diff === 0 ? 'Nos últimos 7 dias, seus dias de estudo ficaram na sua média.' : `Nos últimos 7 dias, cada dia de estudo teve ${minutes(Math.abs(diff))} a ${diff > 0 ? 'mais' : 'menos'} que a sua média.`}
           </p>
         </>
       )}
@@ -507,14 +507,15 @@ function StudyCalendar({ calendar }: { calendar: CalendarDay[] }) {
         <div className="cal-days" aria-hidden="true"><span>seg</span><span /><span>qua</span><span /><span>sex</span><span /><span>dom</span></div>
         <div className="cal" aria-hidden="true">
           {calendar.map((d) => (
-            <span key={d.date} className={`cal-day ${d.kind}${d.today ? ' today' : ''}`} title={`${shortDate(d.date)}${CAL_KIND[d.kind] ? ` · ${CAL_KIND[d.kind]}` : ''}`}>
+            <span key={d.date} className={`cal-day ${d.kind}${d.shade ? ` shade-${d.shade}` : ''}${d.today ? ' today' : ''}`} title={`${shortDate(d.date)}${CAL_KIND[d.kind] ? ` · ${CAL_KIND[d.kind]}` : ''}${d.kind === 'studied' ? ` · ${d.km} km` : ''}`}>
               {d.kind === 'spare' ? '🛞' : d.kind === 'hotel' ? '🏨' : ''}
             </span>
           ))}
         </div>
       </div>
       <div className="cal-months" aria-hidden="true">{months.map((m) => <span key={m}>{m}</span>)}</div>
-      <p className="cal-legend"><span className="cal-day studied" /> estudou &nbsp; <span className="cal-day spare">🛞</span> estepe &nbsp; <span className="cal-day hotel">🏨</span> hotel &nbsp; <span className="cal-day missed" /> parado &nbsp; <span className="cal-day studied today" />&nbsp;hoje</p>
+      <p className="cal-legend">estudou: menos km <span className="cal-shades"><span className="cal-day shade-1" /><span className="cal-day shade-2" /><span className="cal-day shade-3" /><span className="cal-day shade-4" /></span> mais km</p>
+      <p className="cal-legend"><span className="cal-day spare">🛞</span> estepe &nbsp; <span className="cal-day hotel">🏨</span> hotel &nbsp; <span className="cal-day missed" /> parado &nbsp; <span className="cal-day shade-4 today" />&nbsp;hoje</p>
     </>
   )
 }

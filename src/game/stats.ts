@@ -4,7 +4,6 @@ import { addLight, type Light } from '../study/scheduler.ts'
 import { addFirm, type FirmCounts } from '../study/lights.ts'
 import { localDate } from '../study/session.ts'
 import { wordMiss } from '../workshop/workshop.ts'
-import { restartDate } from './constancy.ts'
 
 // Numbers for the Painel (stats screen). Pure functions over the local data, so they are easy to test.
 
@@ -83,19 +82,15 @@ export function minutesPerDay(days: StudyDay[], now: Date, count = 7): DayBar[] 
 }
 
 /**
- * Minutes a day on average: over the last `count` days, and over the whole history (every day from
- * the first study day until today, days without study included, so both compare fairly). After a
- * break of RESTART_GAP_DAYS or more, the history counts from the comeback (see restartDate).
+ * Minutes per study day on average: over the study days of the last `count` days, and over every
+ * study day of the history. Days without study stay out of both, so a long break does not pull them down.
  */
-export function studyAverages(days: StudyDay[], now: Date, count = 7, covered: Set<string> = new Set()): { week: number; history: number } {
-  const minutes = (list: StudyDay[]) => list.reduce((sum, d) => sum + d.activeSeconds, 0) / 60
-  const week = minutesPerDay(days, now, count).reduce((sum, b) => sum + b.value, 0) / count
+export function studyAverages(days: StudyDay[], now: Date, count = 7): { week: number; history: number } {
   const today = localDate(now)
-  const start = restartDate(days, covered, now)
-  if (!start) return { week: Math.round(week), history: 0 }
-  const counted = days.filter((d) => d.activeSeconds > 0 && d.date >= start && d.date <= today)
-  const span = Math.round((Date.parse(today) - Date.parse(start)) / DAY) + 1
-  return { week: Math.round(week), history: Math.round(minutes(counted) / span) }
+  const weekStart = localDate(new Date(+now - (count - 1) * DAY))
+  const studied = days.filter((d) => d.activeSeconds > 0 && d.date <= today)
+  const average = (list: StudyDay[]) => (list.length ? Math.round(list.reduce((sum, d) => sum + d.activeSeconds, 0) / 60 / list.length) : 0)
+  return { week: average(studied.filter((d) => d.date >= weekStart)), history: average(studied) }
 }
 
 /**
