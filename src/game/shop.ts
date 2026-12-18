@@ -68,11 +68,14 @@ export const shelfKm = (shelf: Shelf) => legStartKm(shelfInfo(shelf).opensAt, ci
  * ⛽ spent. A pack bought before the prices went down (word packs in v1.30, themed dictations in v1.32) counts at today's price, so the
  * difference comes back to the tank without touching the saved purchase.
  */
-export const spentFuel = (purchases: Purchase[]) => purchases.reduce((sum, p) => {
+export const spentFuel = (purchases: Purchase[]) => purchases.reduce((sum, p) => sum + purchaseCost(p), 0)
+
+/** What one purchase costs in ⛽: what was paid, or today's price if it went down since. */
+export function purchaseCost(p: Purchase): number {
   const pack = packs.find((x) => x.id === p.itemId)
   const now = pack ? packPrice(pack) : p.itemId.startsWith('en:dict:') ? DICTATION_PACK_PRICE : p.cost
-  return sum + Math.min(p.cost, now)
-}, 0)
+  return Math.min(p.cost, now)
+}
 
 /** ⛽ given back by the price cut (v1.30): what the packs cost then minus what they cost now. */
 export const packRefund = (purchases: Purchase[]) => purchases.reduce((sum, p) => sum + p.cost, 0) - spentFuel(purchases)

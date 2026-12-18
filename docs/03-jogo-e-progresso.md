@@ -27,6 +27,12 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   chefão de cidade **+50**, Aduana **+200** (só na 1ª vitória), 🏆 Chefão Final **+1.000** (só na 1ª vez com ouro nos dois rounds), gabarito na 1ª tentativa **+25**,
   vitória sobre o rival da Oficina **+75**, dia de hotel vencido sem uso **+100**, e os km do
   nivelamento (abaixo). Gastar ⛽ nunca reduz km ou nível.
+- **⛽ Extrato** (Dashboard, `fuelLedger.ts`): cada entrada e saída do tanque com data, refeita do
+  histórico (nada novo é gravado): km de cada dia, nivelamento, 1ª vitória de cada chefão e
+  Aduana, gabarito na 1ª tentativa (na data da 1ª tentativa), 🏆 Chefão Final, vitórias sobre o
+  rival, dia de hotel vencido (no dia seguinte ao fim dos 6 meses) e as compras com custo (pacote,
+  ditado, estepe, voucher; pelo preço de hoje se ele baixou). A soma de tudo é sempre igual ao ⛽
+  do Início (teste garante).
 - **Km estimado por cidade** (só referência no mapa e para recomendações): A1 500, A2 750,
   B1 1.200, B2 1.500 (`CITY_KM`). Início do A2 ≈ 6.000 km; do B1 ≈ 15.000 km.
 

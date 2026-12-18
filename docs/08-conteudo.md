@@ -27,6 +27,11 @@ Conteúdo das trilhas fica nas pastas delas: `school/lessons.ts`, `numbers/deck.
 `ipa/sounds.ts`, `directions/trail.ts`, `grammar/rules.ts`, `dictation/packs.ts`. Os níveis
 (`LEGS`) com as cidades por extenso ficam em `content/legs.ts` (usado no manual).
 
+Os totais do app (palavras = lemas distintos, cards = sentidos, frases = exemplos) são contados em
+`content/stats.ts` (`contentStats`) e aparecem na página ℹ️ Sobre e no 📚 Tamanho do vocabulário
+do Dashboard. Cidade ou pacote novo entra nas contas sozinho; trilha nova da Autoescola só muda o
+número de trilhas (lido de `BLOCKS.school`).
+
 Na IPA, cada explicação (`pt` e `tip`) precisa se sustentar sozinha, porque os cards vêm em
 ordem aleatória: nada de "o anterior" ou "o de cima". Ao comparar com outro som, cite o símbolo
 e uma palavra de exemplo (ex.: "a versão com voz do /θ/ de *think*"). Um teste confere.

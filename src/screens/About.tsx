@@ -1,0 +1,45 @@
+import type { ReactNode } from 'react'
+import cover from '../assets/cover.webp'
+import { contentStats, fmtCount, roughly } from '../content/stats.ts'
+
+// ℹ️ Sobre: what the app has to offer, told like an ad. Every number comes from the content
+// (contentStats), so the text grows with each new city or pack. It is the first screen of the
+// setup (with "Começar a viagem") and stays open from the Início and from Ajustes → Ajuda.
+
+const N = ({ children }: { children: number }) => <strong className="about-number">{fmtCount(children)}</strong>
+
+export default function About({ onStart }: { onStart?: () => void }) {
+  const s = contentStats()
+  const [first, ...others] = s.route.legs
+  const last = others[others.length - 1]
+  const middle = others.slice(0, -1)
+  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {leg.cefr === 'A2' ? 'da' : 'pela'} {leg.name}</span>)
+  return (
+    <section className="screen about">
+      <img className="about-cover" src={cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={655} />
+      <div>
+        <p className="eyebrow">Bem-vindo ao WordTrip</p>
+        <h1>Do Brasil a Nova York, palavra por palavra 🚐</h1>
+      </div>
+      <p>No WordTrip você aprende <N>{s.total.words}</N> palavras do inglês em <N>{s.total.cards}</N> cards, um para cada significado, com mais de <N>{roughly(s.total.sentences)}</N> frases para treinar. Tudo nos famosos baralhos de memorização, que trazem cada palavra de volta na hora certa, antes de você esquecer.</p>
+
+      <h2>🗺️ A viagem</h2>
+      {first && (
+        <p>A jornada começa na sua cidade e atravessa <N>{first.cities}</N> cidades do {first.name}, com <N>{first.cards}</N> cards.
+          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> pelo {last.name}.</>}
+          {' '}São <N>{s.route.cities}</N> cidades, <N>{s.route.bosses}</N> chefões e <N>{s.route.customs}</N> aduanas até o 🏆 Chefão Final.</p>
+      )}
+
+      <h2>🚗 Autoescola</h2>
+      <p><N>{s.school.trails}</N> trilhas para ir além das palavras: gramática, números, direções, pronúncia, ditado, palavras-coringa e o jogo Who am I?, com medalhas 🥇🥈🥉 em cada desafio.</p>
+
+      <h2>🎛️ Painel do motorhome</h2>
+      <p>Na lojinha do posto, <N>{s.shop.packs}</N> pacotes temáticos em <N>{s.shop.shelves.length}</N> prateleiras somam mais <N>{s.shop.cards}</N> cards. E ainda Revisões, Oficina para as palavras que travam, Hotel e Caravana para estudar com os amigos.</p>
+
+      <h2>🍒 A cereja do bolo</h2>
+      <p>No 🧤 Porta-luvas você monta baralhos com as palavras que encontra pela vida, e no 📻 Rádio estuda as letras das suas músicas favoritas. Aqui o vocabulário não tem fim: quem decide é você.</p>
+      <p className="muted">Funciona sem internet, de graça e sem anúncios.</p>
+      {onStart && <button className="button primary" onClick={onStart}>🚐 Começar a viagem</button>}
+    </section>
+  )
+}

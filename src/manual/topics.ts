@@ -250,7 +250,7 @@ export const MANUAL: ManualGroup[] = [
           'O calendário no Início mostra a semana. Toque para ver o mês e use as setas para os meses anteriores.',
           '🏁 estudou · 🛞 o estepe salvou · 🏨 hotel · 🚩 sem estudo.',
           'O dia vale com **10 minutos de estudo** e pelo menos **1 exercício inteiro**: uma sessão de cards, uma aula, uma rodada de trilha ou um chefão.',
-          'Embaixo do calendário aparece o que ainda falta para o dia valer.',
+          'Embaixo do calendário aparece o que ainda falta para o dia valer e, em letra pequena, quantos 🛞 estepes e 🏨 dias de hotel você tem guardados (só quando há algum).',
         ],
       },
       {
@@ -498,6 +498,7 @@ export const MANUAL: ManualGroup[] = [
           'Cada km vira 1 ⛽ para gastar na lojinha. Gastar ⛽ nunca tira km nem nível.',
           `Extras: chefão de cidade +${BOSS_FUEL.city}, aduana +${BOSS_FUEL.customs}, 🏆 Chefão Final +${fmt(FINAL_FUEL)}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
           'A prova de nivelamento dá os km (e o ⛽) do trecho pulado.',
+          'No Dashboard, o **⛽ Extrato do combustível** mostra cada entrada e cada gasto com a data, em qualquer período (últimos 30 dias, este mês, mês passado, este ano, tudo ou as datas que você escolher). A conta sempre fecha: saldo no início + entradas − saídas = saldo no fim.',
         ],
       },
       {
@@ -554,6 +555,8 @@ export const MANUAL: ManualGroup[] = [
           'Cada bloco tem um ⓘ com a explicação.',
           '**💎 Platina:** ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas; toque na linha para ver cada uma) e baralhos do 🕵️ Who am I? (🥇 = 210 de 300) e mini chefões da lojinha (todos os pacotes; toque na linha para ver cada prateleira) (pacote novo aumenta a conta). Oficina, Zé Ferrugem e Rádio não contam. Conquistada, não se perde mais.',
           '**💯 Zerar o app:** 100% em todas as provas do app, valendo a melhor nota de cada uma. Os blocos pesam 60% (Viagem), 25% (Autoescola e trilhas) e 15% (Lojinha); dentro de cada um, cada prova pesa pelo número de perguntas. Toque num bloco para ver as provas mais perto dos 100%. Chegando a 100%, você ganha o título 🌟 Lenda da Estrada, que fica para sempre.',
+          '**📚 Tamanho do vocabulário:** quantas palavras, cards e frases o app traz (mapa por trecho, lojinha por prateleira e Autoescola) e, se você tiver, os seus cards do 🧤 Porta-luvas e do 📻 Rádio. Os números crescem sozinhos com cada cidade ou pacote novo.',
+          '**⛽ Extrato do combustível:** entradas (km do estudo, chefões, aduanas, gabaritos, rival, hotel) e saídas (pacotes, ditados, estepes, vouchers) por tipo, com os lançamentos de cada dia. Escolha o período nos botões; o saldo no fim de um período que termina hoje é o mesmo ⛽ do Início.',
           '**🗓️ Relatório por período:** mensal e anual, comparando com o período anterior.',
         ],
       },
@@ -682,6 +685,14 @@ export const MANUAL: ManualGroup[] = [
           '**Planilha (CSV):** uma linha por palavra, para o Excel ou o Google Planilhas.',
           '**SQL:** todas as tabelas do app, para praticar consultas no DB Browser for SQLite.',
           'A exportação não substitui o seguro.',
+        ],
+      },
+      {
+        id: 'sobre',
+        title: 'ℹ️ Sobre o WordTrip',
+        bullets: [
+          'Uma página com tudo o que o app oferece: quantas palavras, cards e frases, as cidades de cada trecho, as trilhas da Autoescola, a lojinha, o Porta-luvas e o Rádio.',
+          'Ela abre o cadastro e fica sempre à mão: na pílula **ℹ️ Sobre** da capa do Início e em Ajustes → 📘 Ajuda.',
         ],
       },
       {

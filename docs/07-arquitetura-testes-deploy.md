@@ -69,7 +69,8 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
   prefixo em `examples/` e `phrases/` (`b2-*.ts`). Cidade nova segue essas regras e cai no arquivo
   certo sozinha. Os imports continuam estáticos: tudo é baixado e precacheado na instalação e
   funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, B1, tem ~1,5 MB).
-  O dicionário (`data/**`) e o pdf.js ficam fora do precache. Quando entrar um segundo idioma,
+  O dicionário (`data/**`) e o pdf.js ficam fora do precache. Imagens ficam em `src/assets/`
+  (WebP leve; a capa `cover.webp` tem ~80 KB) e entram no precache (`webp` em `globPatterns`). Quando entrar um segundo idioma,
   separar também por idioma.
 - **Quando algo quebra:** um `ErrorBoundary` (`components/ErrorBoundary.tsx`) envolve as telas
   (em `App.tsx`, zerado a cada troca de rota, com a barra de baixo funcionando) e o app inteiro

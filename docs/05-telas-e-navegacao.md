@@ -34,13 +34,14 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/radio/nova`, `/radio/:id`, `/radio/:id/letra`, `/radio/:id/ditado` | RadioNew, RadioSong, RadioLyrics, RadioDictation | nova música; página da música (com mini chefão); 🎵 Complete a letra; 🎧 Ditado dos versos |
 | `/autoescola`, `/nivelamento` | School, Placement | |
 | `/manual`, `/dicas` | Manual, Tips | manual do app e "Como estudar melhor" |
+| `/sobre` | About | ℹ️ Sobre: texto de propaganda com os números do conteúdo em negrito (ver abaixo) |
 | `/instalar` | Install | 📲 Instalar o app: passos por aparelho em retráteis (iPhone Safari, iPhone Chrome, Android, computador); o do aparelho atual abre sozinho com "seu aparelho" |
 
 Telas de peça usam `FeatureGate`: enquanto a peça está fechada, mostram o que ela é e o que a abre.
 
 ## Cadastro (`Onboarding`)
 
-Passos: apresentação (com "☁️ Já viajo em outro aparelho: trazer do Google Drive" e "🛡️ Tenho um
+Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem"). Depois, passos: apresentação (com "☁️ Já viajo em outro aparelho: trazer do Google Drive" e "🛡️ Tenho um
 seguro salvo: carregar o arquivo", que pulam o cadastro) → nome e cidade
 de partida (não pode ser um destino da rota: aviso e botão bloqueado, ver docs/01) → nível de inglês (5 opções, cada uma explica onde a viagem começa) e sotaque → quem
 dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome → cards por dia (10–100) e
@@ -49,17 +50,23 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 ## Início (`Home`), de cima para baixo
 
-1. Cabeçalho: "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1"), saudação e os
-   números da viagem em **blocos de mesma largura, sempre numa linha** (ícone, número e unidade
-   empilhados; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com ponto do milhar), ⛽, 📈 nível e
-   🛞 estepes (só se houver).
+1. Cabeçalho com **capa**: a imagem da viagem (`src/assets/cover.webp`, 1200×655, ~80 KB) de
+   ponta a ponta, 150 px de altura, cantos de baixo arredondados. Sobre o céu, em pílulas quase
+   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação; no
+   canto de baixo, as pílulas "🗺️ Ver no mapa" (só com cidade atual) e "ℹ️ Sobre". Embaixo, a
+   frase do motorhome e os números da viagem em **4 blocos de mesma largura, sempre numa linha**
+   (ícone ao lado do número, unidade embaixo; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com
+   ponto do milhar), ⛽ e 📈 nível. Número longo encolhe a letra até caber (`OneLine`). O Início
+   tem espaço menor entre os blocos (10 px) e cards com 12 px de margem, para os blocos principais
+   caberem na tela.
 2. **📢 Quadro de avisos** (só quando há aviso; regras em docs/03): o aviso mais urgente, com o
    botão da ação e **OK**; "▾ Mais N avisos" (com os ícones dos outros) abre a lista e "▴ Mostrar
    menos" fecha. Cada aviso: ícone, grupo (❗ Atenção, 🎉 Abriu, ⏰ Lembrete, 📰 Novidade · vN),
    título, uma linha de texto. O convite do chefão, a Aduana, o seguro, o Google Drive, a dica de
    instalar, a Oficina e o Zé Ferrugem vivem aqui (não têm mais card próprio).
 3. Duelo esperando (se veio de um link antes do cadastro).
-4. Calendário da sequência (semana; toca para abrir o mês).
+4. Calendário da sequência (semana; toca para abrir o mês). Embaixo, em letra pequena, a reserva:
+   "🛞 2 estepes · 🏨 1 dia de hotel" (cada item só com 1 ou mais; some sem nenhum).
 5. "Primeiro, a Autoescola" (só para quem precisa da CNH).
 6. **Plano de hoje** (ⓘ curto com link para o tópico do manual `/manual?topico=cards-sessao`, que avisa quando as novas da cidade acabam; revisões + novas, minutos estimados, aviso de recuperação, "Hoje: N cards ·
    X de Y min · Z km"), botões **Sessão do dia**, Só revisão, Só novas.
@@ -110,6 +117,7 @@ Topo: **🧭 Acumulado histórico**. Depois, blocos retráteis. **Todos começam
 estudo (7 dias, com a linha tracejada da média histórica e, embaixo, a média dos dias de estudo
 dos últimos 7 × a histórica e a diferença em minutos; `studyAverages` em `game/stats.ts`: as duas
 contam só os dias com estudo, para uma parada longa não puxar a média para baixo) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
+📚 Tamanho do vocabulário · ⛽ Extrato do combustível ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
 - ⏱️ Tempo de estudo: a linha da média é sólida (sem transparência) e sem rótulo; tocar no gráfico
   mostra "média N min" num selo sólido, e outro toque esconde.
@@ -149,6 +157,18 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 - 📝 Provas → ordem dos retráteis: ⚔️ Chefões das cidades, 🏆 Chefão Final, 📋 Autoescola e
   nivelamento, as trilhas (Gramática, IPA, Ditado, Números, Direções, Palavras-coringa) e, por
   último, 🏪 Lojinha (mini-chefões dos pacotes, ids `pack:`).
+- **📚 Tamanho do vocabulário** (aparece mesmo sem estudo): 3 quadros (palavras, cards, frases do
+  app inteiro: mapa, lojinha e 🃏 Palavras-coringa) e 3 sub-retráteis: 🗺️ Mapa (por trecho),
+  🏪 Lojinha (por prateleira + 🎧 Ditados temáticos) e 🚗 Autoescola (🃏 e 🕵️ Who am I?), cada
+  linha com cards e frases. "Seus cards" (🧤 Porta-luvas: baralhos e cards; 📻 Rádio: músicas e
+  cards) só aparece se houver algum. No fim, "Você já estudou N desses cards (x%)". Contagem em
+  `content/stats.ts` (`contentStats`), a mesma da página Sobre.
+- **⛽ Extrato do combustível**: botões de período (Últimos 30 dias, padrão · Este mês · Mês
+  passado · Este ano · Tudo · 📅 Datas com "De/Até"); a conta "Saldo no início + Entradas − Saídas
+  = Saldo no fim" e "✔️ Confere com o tanque" quando o período termina hoje e o saldo bate com o ⛽
+  do Início; depois Entradas e Saídas por tipo (retráteis com o total; aberto, os lançamentos do
+  mais recente ao mais antigo: "03/12 · Buenos Aires +50"). Tipo sem movimento no período não
+  aparece. Lógica em `game/fuelLedger.ts` (regras em docs/03).
 - Depois de 📝 Provas e antes dos relatórios por período, dois retráteis (`Crowns`): **💎 Platina**
   (fechado: "· 57 de 127 ouros" ou "· conquistada"; aberto: total, barra e a contagem por tipo, e
   o selo com a data quando conquistada) e **💯 Zerar o app** (fechado: "· 42%"; aberto: total,
@@ -193,7 +213,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
 lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações ·
-📘 Ajuda (manual, dicas, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
+📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
 graça.
@@ -238,3 +258,13 @@ graça.
 - Contagens de semáforo no formato `🔴 N 🟡 N 🟢 N` + "X de 30 vistos" em cinza claro.
 - Bandeiras BR/US/UK em SVG (`Flag.tsx`), porque emoji de bandeira vira letras no Windows.
 - Sons de acerto e erro sintetizados com Web Audio (sem arquivos), desligáveis.
+
+## ℹ️ Sobre (`About`)
+
+Primeira tela do cadastro e página `/sobre` (Início → pílula "ℹ️ Sobre"; Ajustes → 📘 Ajuda).
+A imagem da capa no topo, "Do Brasil a Nova York, palavra por palavra 🚐" e um texto de
+propaganda em blocos (abertura, 🗺️ A viagem, 🚗 Autoescola, 🎛️ Painel do motorhome, 🍒 A cereja do
+bolo: Porta-luvas e Rádio) com os **números em negrito** vindos de `contentStats` (palavras, cards,
+"mais de N" frases arredondado para baixo, cidades por trecho, chefões, aduanas, trilhas, pacotes,
+prateleiras). Os números crescem sozinhos com cada cidade ou pacote novo. No cadastro termina com
+"🚐 Começar a viagem"; fora dele, sem botão.
