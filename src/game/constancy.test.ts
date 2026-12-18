@@ -7,7 +7,7 @@ import { calendarShare, longestStreak, restartDate, studyCalendar } from './cons
 const now = new Date(2026, 11, 17, 12)
 const DAY = 86_400_000
 const date = (offset: number) => localDate(new Date(+now + offset * DAY))
-const day = (offset: number): StudyDay => ({ date: date(offset), activeSeconds: 600, cardsReviewed: 10, newCards: 2, xp: 20, exerciseDone: true } as StudyDay)
+const day = (offset: number, xp = 20): StudyDay => ({ date: date(offset), activeSeconds: 600, cardsReviewed: 10, newCards: 2, xp, exerciseDone: true } as StudyDay)
 const run = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => day(from + i))
 
 describe('constancy', () => {
@@ -38,5 +38,11 @@ describe('constancy', () => {
   it('counts the share of study days from the comeback, today only once studied', () => {
     expect(calendarShare([...run(-60, -58), ...run(-9, -1)], new Set(), now)).toEqual({ studied: 9, total: 9 })
     expect(calendarShare([day(-3), day(-1), day(0)], new Set(), now)).toEqual({ studied: 3, total: 4 })
+  })
+
+  it('shades the study days by km, against the best day of the calendar', () => {
+    const cal = studyCalendar([day(-4, 10), day(-3, 20), day(-2, 30), day(-1, 40), day(0, 40)], new Set(), new Set(), now)
+    const shade = (offset: number) => cal.find((c) => c.date === date(offset))?.shade
+    expect([shade(-5), shade(-4), shade(-3), shade(-2), shade(-1), shade(0)]).toEqual([0, 1, 2, 3, 4, 4])
   })
 })

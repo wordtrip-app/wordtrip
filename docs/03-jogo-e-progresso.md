@@ -291,9 +291,10 @@ mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os
 das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
-  (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆), CNH,
-  mini chefões das trilhas (a CNH não entra aqui; tocar na linha abre a conta por trilha, `parts`), baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
-  gastar ⛽) e mini chefões dos pacotes da lojinha (todos os publicados; pacote não comprado = sem
+  (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆),
+  **Mini chefões da Autoescola** (a CNH e os mini chefões das trilhas; tocar na linha abre a conta
+  da CNH e de cada trilha, `parts`), baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
+  gastar ⛽) e **Mini chefões da lojinha** (todos os publicados; pacote não comprado = sem
   ouro; pacote novo aumenta o total). Cidade e Aduana puladas pelo
   nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
   perde, mesmo quando entra prova nova.

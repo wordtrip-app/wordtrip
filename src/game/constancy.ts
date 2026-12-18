@@ -48,24 +48,36 @@ export function longestStreak(days: StudyDay[], covered: Set<string>): number {
 
 export type CalendarKind = 'studied' | 'spare' | 'hotel' | 'missed' | 'empty'
 
-export interface CalendarDay { date: string; kind: CalendarKind; today: boolean }
+export interface CalendarDay {
+  date: string
+  kind: CalendarKind
+  today: boolean
+  /** km driven that day. */
+  km: number
+  /** Shade of a study day by its km against the best day of the calendar: 1 (up to a quarter) to 4 (more than three quarters). */
+  shade: 0 | 1 | 2 | 3 | 4
+}
 
 /**
- * The last CALENDAR_WEEKS weeks, Monday to Sunday, one column a week. Days before the first study
+ * The last CALENDAR_WEEKS weeks, Monday to Sunday, one column a week; study days are shaded by the km
+ * driven, darker for more (like a contributions chart), against the calendar's best day. Days before the first study
  * and after today are empty; today counts as missed only once it is over, so it shows empty until studied.
  */
 export function studyCalendar(days: StudyDay[], spares: Set<string>, hotel: Set<string>, now: Date, weeks = CALENDAR_WEEKS): CalendarDay[] {
   const today = localDate(now)
   const studied = new Set(studiedDates(days))
   const first = studiedDates(days)[0]
+  const kmOf = new Map(days.map((d) => [d.date, d.xp]))
   const monday = plusDays(today, -((now.getDay() + 6) % 7) - (weeks - 1) * 7)
-  return Array.from({ length: weeks * 7 }, (_, i) => {
+  const cells = Array.from({ length: weeks * 7 }, (_, i) => {
     const date = plusDays(monday, i)
     const kind: CalendarKind = studied.has(date) ? 'studied'
       : !first || date < first || date >= today ? 'empty'
       : hotel.has(date) ? 'hotel' : spares.has(date) ? 'spare' : 'missed'
-    return { date, kind, today: date === today }
+    return { date, kind, today: date === today, km: kmOf.get(date) ?? 0 }
   })
+  const best = Math.max(1, ...cells.filter((c) => c.kind === 'studied').map((c) => c.km))
+  return cells.map((c) => ({ ...c, shade: c.kind !== 'studied' ? 0 : (Math.min(4, Math.max(1, Math.ceil((c.km / best) * 4))) as CalendarDay['shade']) }))
 }
 
 /**

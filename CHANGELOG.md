@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.135 | 18/12 | #219 | Melhoria | Dashboard: calendário da 🔥 Constância em tons pelos km do dia; ⏱️ Tempo de estudo com médias só dos dias estudados; 💎 Platina com Mini chefões da Autoescola (CNH dentro) e Mini chefões da lojinha |
 | 1.134 | 17/12 | #218 | Novidade | 🛣️ Passeio no lugar do Desvio: texto ou PDF de até 1.500 palavras vira baralhos "<título> N" do Porta-luvas (ordem por vezes no texto → o app traduz → mais comum, ✏️ esqueleto do card, rascunho), com 📋 Sobras do texto para o próximo baralho; 📻 Rádio ganha ✏️ Montar o card completo (esqueleto com o verso como 1ª frase, também ao editar); aviso de novidade no Quadro |
 | 1.133 | 17/12 | #217 | Novidade | 🧤 Porta-luvas no Painel: baralhos de 10 a 30 palavras do Diário (🎴 Montar baralho, rascunho, completar baralho, 🗂️ Meus baralhos para editar e excluir), prateleira 🔖 Achados, página com semáforo e mini chefão (🥇🥈🥉, fora de ⛽/Provas/💎/💯); palavras do Diário só estudam no baralho; cota extra do tamanho das novas da meta, dividida por lojinha, Coringas, Rádio e Porta-luvas; aviso 🎴 no Quadro a cada 10 prontas |
 | 1.132 | 17/12 | #216 | Melhoria | 📓 Diário: Completar a palavra virou o esqueleto do card (mesmo layout do estudo, até 3 frases, toque para marcar a lacuna, IPA, ➕ Mais sobre a palavra opcional com formas do verbo, sinônimo e antônimo); captura com um campo só de frase; 📥 Para completar; letras de música apontam para o 📻 Rádio |

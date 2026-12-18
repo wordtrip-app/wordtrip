@@ -97,30 +97,30 @@ function whoAmITests(lessons: SchoolLesson[]): CrownTest[] {
 /** 💎 Platina: gold in every test, shop packs included (bought or not). The Oficina and its rival stay out. */
 export interface PlatinumGroup {
   id: string; icon: string; name: string; gold: number; total: number
-  /** The trails one by one, so the mini bosses can be checked against each trail. */
+  /** The CNH and the trails one by one, so the Autoescola's mini bosses can be checked one by one. */
   parts?: { name: string; gold: number; total: number }[]
 }
 
 export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): PlatinumGroup[] {
   const count = (list: CrownTest[]) => ({ gold: list.filter((t) => t.gold).length, total: list.length })
-  const trails = tests.filter((t) => t.block === 'school' && t.id !== EXAM_ID && !t.id.startsWith('whoami-deck:'))
+  const school = tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:'))
   return [
     { id: 'cities', icon: '🏆', name: 'Chefões das cidades', ...count(tests.filter((t) => t.id.startsWith('en:'))) },
     { id: 'customs', icon: '🛂', name: 'Aduanas', ...count(tests.filter((t) => t.id.startsWith('customs:'))) },
     // The two rounds make one gold: the 🏆.
     { id: 'final', icon: '🏆', name: 'Chefão Final (os 2 rounds)', gold: finalTrophy(attempts) ? 1 : 0, total: 1 },
-    { id: 'cnh', icon: '🪪', name: 'CNH', ...count(tests.filter((t) => t.id === EXAM_ID)) },
-    { id: 'trails', icon: '🥇', name: 'Mini chefões das trilhas', ...count(trails), parts: trailParts(trails) },
+    // The CNH counts once, as the first line inside the Autoescola.
+    { id: 'school', icon: '🥇', name: 'Mini chefões da Autoescola', ...count(school), parts: schoolParts(school) },
     { id: 'whoami', icon: '🕵️', name: 'Baralhos do Who am I?', ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) },
-    { id: 'packs', icon: '🏪', name: 'Mini chefões dos pacotes', ...count(tests.filter((t) => t.block === 'shop')) },
+    { id: 'packs', icon: '🏪', name: 'Mini chefões da lojinha', ...count(tests.filter((t) => t.block === 'shop')) },
   ]
 }
 
-/** The trail mini bosses grouped by trail ("Gramática · Desafio 1…" → Gramática), in the order they come. */
-function trailParts(trails: CrownTest[]): { name: string; gold: number; total: number }[] {
+/** The Autoescola's mini bosses: the CNH, then each trail ("Gramática · Desafio 1…" → Gramática), in the order they come. */
+function schoolParts(tests: CrownTest[]): { name: string; gold: number; total: number }[] {
   const parts = new Map<string, { name: string; gold: number; total: number }>()
-  for (const t of trails) {
-    const name = t.name.split(' · ')[0]
+  for (const t of tests) {
+    const name = t.id === EXAM_ID ? 'CNH' : t.name.split(' · ')[0]
     const part = parts.get(name) ?? { name, gold: 0, total: 0 }
     part.total++
     if (t.gold) part.gold++
