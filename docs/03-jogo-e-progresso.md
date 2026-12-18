@@ -294,7 +294,7 @@ das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivel
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆),
   **Mini chefões da Autoescola** (a CNH e os mini chefões das trilhas; tocar na linha abre a conta
   da CNH e de cada trilha, `parts`), baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
-  gastar ⛽) e **Mini chefões da lojinha** (todos os publicados; pacote não comprado = sem
+  gastar ⛽) e **Mini chefões da lojinha** (tocar na linha abre a conta de cada prateleira: 🧃 Básicos, 🥨 Do dia a dia, ☕ Especiais, 🎁 Premium; todos os publicados; pacote não comprado = sem
   ouro; pacote novo aumenta o total). Cidade e Aduana puladas pelo
   nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
   perde, mesmo quando entra prova nova.

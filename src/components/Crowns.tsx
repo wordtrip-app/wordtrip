@@ -4,7 +4,6 @@ import { packs } from '../content/index.ts'
 import { db, getSettings } from '../db/db.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion } from '../game/crowns.ts'
 import { routeCities } from '../game/route.ts'
-import { TRAIL_ICON } from '../game/trailBosses.ts'
 import Fold from './Fold.tsx'
 
 // The last two crowns, in the Dashboard between 📝 Provas and the reports: 💎 Platina (gold in
@@ -47,7 +46,7 @@ export default function Crowns() {
             <li key={g.id} className="crown-parts">
               <details>
                 <summary><span>{g.icon} {g.name} <span className="muted crown-small">▾</span></span><span>{g.gold} de {g.total}</span></summary>
-                <ul>{g.parts.map((p) => <li key={p.name}><span>{p.name === 'CNH' ? '🪪' : TRAIL_ICON[p.name as keyof typeof TRAIL_ICON] ?? ''} {p.name}</span><span>{p.gold} de {p.total}</span></li>)}</ul>
+                <ul>{g.parts.map((p) => <li key={p.name}><span>{p.name}</span><span>{p.gold} de {p.total}</span></li>)}</ul>
               </details>
             </li>
           ) : <li key={g.id}><span>{g.icon} {g.name}</span><span>{g.gold} de {g.total}</span></li>)}
