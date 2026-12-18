@@ -5,8 +5,8 @@ import { EXAM_ID } from '../school/quiz.ts'
 import { customsId } from './customs.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type CrownTest } from './crowns.ts'
 import { finalRoundId } from './finalBoss.ts'
-import { packBossId } from './shop.ts'
-import { TRAIL_BOSSES } from './trailBosses.ts'
+import { packBossId, SHELVES } from './shop.ts'
+import { TRAIL_BOSSES, TRAIL_ICON } from './trailBosses.ts'
 import { PLACES } from '../content/en/whoami/places.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 
@@ -34,7 +34,7 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(byId.cities).toMatchObject({ gold: 1, total: cities.length })
     expect(byId.customs).toMatchObject({ gold: 1, total: 4 })
     expect(byId.final).toMatchObject({ gold: 0, total: 1 })
-    expect(byId.school.parts![0]).toMatchObject({ name: 'CNH', gold: 1, total: 1 })
+    expect(byId.school.parts![0]).toMatchObject({ name: '🪪 CNH', gold: 1, total: 1 })
     // Shop packs count too, bought or not.
     expect(byId.packs).toMatchObject({ gold: 1, total: packs.length })
     expect(platinumScore(groups).gold).toBe(4)
@@ -87,6 +87,9 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(groups.some((g) => g.id === 'cnh')).toBe(false)
     expect(school.gold).toBe(1)
     expect(school.parts!.reduce((sum, p) => sum + p.total, 0)).toBe(school.total)
-    expect(school.parts!.map((p) => p.name)).toEqual(['CNH', ...new Set(TRAIL_BOSSES.map((b) => b.trail))])
+    expect(school.parts!.map((p) => p.name)).toEqual(['🪪 CNH', ...new Set(TRAIL_BOSSES.map((b) => `${TRAIL_ICON[b.trail]} ${b.trail}`))])
+    const shop = groups.find((g) => g.id === 'packs')!
+    expect(shop.parts!.map((p) => p.name)).toEqual(SHELVES.filter((s) => packs.some((p) => p.shelf === s.shelf)).map((s) => `${s.icon} ${s.name}`))
+    expect(shop.parts!.reduce((sum, p) => sum + p.total, 0)).toBe(packs.length)
   })
 })

@@ -5,9 +5,10 @@ import { EXAM_ID, EXAM_QUESTIONS } from '../school/quiz.ts'
 import { CITY_BOSS_QUESTIONS } from './boss.ts'
 import { CUSTOMS_QUESTIONS, customsId } from './customs.ts'
 import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalRoundId, finalTrophy } from './finalBoss.ts'
-import { PACK_BOSS_QUESTIONS, packBossId } from './shop.ts'
+import { PACK_BOSS_QUESTIONS, packBossId, SHELVES, shelfInfo } from './shop.ts'
+import type { Shelf } from '../content/types.ts'
 import { bestPct } from './testStats.ts'
-import { TRAIL_BOSSES } from './trailBosses.ts'
+import { TRAIL_BOSSES, TRAIL_ICON } from './trailBosses.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { cardRecords, deckCeiling, deckScore, MEDALS } from '../whoami/game.ts'
 
@@ -38,13 +39,15 @@ export interface CrownTest {
   best: number
   /** Won with gold (70% or more); cities and customs skipped by placement count too. */
   gold: boolean
+  /** The line it counts in when its 💎 Platina group opens ("🪪 CNH", "📝 Gramática", "🧃 Básicos"). */
+  part?: string
 }
 
 export interface CrownInput {
   route: Pick<City, 'phaseId' | 'name'>[]
   attempts: BossAttempt[]
   lessons: SchoolLesson[]
-  packs: { id: string; name: string }[]
+  packs: { id: string; name: string; shelf?: Shelf }[]
 }
 
 const passed = (id: string, attempts: BossAttempt[]) => attempts.some((a) => a.passed && a.phaseId === id)
@@ -67,20 +70,24 @@ export function crownTests({ route, attempts, lessons, packs }: CrownInput): Cro
       const id = finalRoundId(r.n)
       return { id, name: `Chefão Final · Round ${r.n}`, block: 'trip' as const, size: FINAL_PER_LEVEL * 2, best: best(id, attempts), gold: passed(id, attempts) }
     }),
-    { id: EXAM_ID, name: 'Prova da CNH', block: 'school' as const, size: EXAM_QUESTIONS, best: best(EXAM_ID, attempts), gold: passed(EXAM_ID, attempts) },
+    { id: EXAM_ID, name: 'Prova da CNH', block: 'school' as const, size: EXAM_QUESTIONS, best: best(EXAM_ID, attempts), gold: passed(EXAM_ID, attempts), part: '🪪 CNH' },
     ...TRAIL_BOSSES.filter((b) => !soon.has(b.id)).map((b) => {
       const l = lessonById.get(b.id)
       const taken = !!l && l.total > 0
-      return { id: b.id, name: `${b.trail} · ${b.name}`, block: 'school' as const, size: taken ? l.total : TRAIL_DEFAULT_SIZE, best: taken ? Math.min(1, l.best / l.total) : 0, gold: !!l?.passedAt }
+      return { id: b.id, name: `${b.trail} · ${b.name}`, block: 'school' as const, size: taken ? l.total : TRAIL_DEFAULT_SIZE, best: taken ? Math.min(1, l.best / l.total) : 0, gold: !!l?.passedAt, part: `${TRAIL_ICON[b.trail]} ${b.trail}` }
     }),
     // 🕵️ Who am I?: each deck is a test of its cards; the score is the sum of the best marks.
     ...whoAmITests(lessons),
-    ...packs.map((p) => {
+    // Packs shelf by shelf, so the 💎 Platina lists the shelves in the shop's order.
+    ...[...packs].sort((a, b) => shelfOrder(a.shelf) - shelfOrder(b.shelf)).map((p) => {
       const id = packBossId(p.id)
-      return { id, name: `Pacote ${p.name}`, block: 'shop' as const, size: PACK_BOSS_QUESTIONS, best: best(id, attempts), gold: passed(id, attempts) }
+      const shelf = p.shelf && shelfInfo(p.shelf)
+      return { id, name: `Pacote ${p.name}`, block: 'shop' as const, size: PACK_BOSS_QUESTIONS, best: best(id, attempts), gold: passed(id, attempts), part: shelf ? `${shelf.icon} ${shelf.name}` : undefined }
     }),
   ]
 }
+
+const shelfOrder = (shelf?: Shelf) => (shelf ? SHELVES.findIndex((s) => s.shelf === shelf) : SHELVES.length)
 
 /** Id of a Who am I? deck as a crown test. */
 export const whoAmITestId = (deckId: string) => `whoami-deck:${deckId}`
@@ -97,30 +104,31 @@ function whoAmITests(lessons: SchoolLesson[]): CrownTest[] {
 /** 💎 Platina: gold in every test, shop packs included (bought or not). The Oficina and its rival stay out. */
 export interface PlatinumGroup {
   id: string; icon: string; name: string; gold: number; total: number
-  /** The CNH and the trails one by one, so the Autoescola's mini bosses can be checked one by one. */
+  /** The lines inside a group that opens: the CNH and each trail, or each shelf of the shop. */
   parts?: { name: string; gold: number; total: number }[]
 }
 
 export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): PlatinumGroup[] {
   const count = (list: CrownTest[]) => ({ gold: list.filter((t) => t.gold).length, total: list.length })
   const school = tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:'))
+  const shop = tests.filter((t) => t.block === 'shop')
   return [
     { id: 'cities', icon: '🏆', name: 'Chefões das cidades', ...count(tests.filter((t) => t.id.startsWith('en:'))) },
     { id: 'customs', icon: '🛂', name: 'Aduanas', ...count(tests.filter((t) => t.id.startsWith('customs:'))) },
     // The two rounds make one gold: the 🏆.
     { id: 'final', icon: '🏆', name: 'Chefão Final (os 2 rounds)', gold: finalTrophy(attempts) ? 1 : 0, total: 1 },
     // The CNH counts once, as the first line inside the Autoescola.
-    { id: 'school', icon: '🥇', name: 'Mini chefões da Autoescola', ...count(school), parts: schoolParts(school) },
+    { id: 'school', icon: '🥇', name: 'Mini chefões da Autoescola', ...count(school), parts: partsOf(school) },
     { id: 'whoami', icon: '🕵️', name: 'Baralhos do Who am I?', ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) },
-    { id: 'packs', icon: '🏪', name: 'Mini chefões da lojinha', ...count(tests.filter((t) => t.block === 'shop')) },
+    { id: 'packs', icon: '🏪', name: 'Mini chefões da lojinha', ...count(shop), parts: partsOf(shop) },
   ]
 }
 
-/** The Autoescola's mini bosses: the CNH, then each trail ("Gramática · Desafio 1…" → Gramática), in the order they come. */
-function schoolParts(tests: CrownTest[]): { name: string; gold: number; total: number }[] {
+/** The tests grouped by their `part` (CNH, each trail, each shelf), in the order they come. */
+function partsOf(tests: CrownTest[]): { name: string; gold: number; total: number }[] {
   const parts = new Map<string, { name: string; gold: number; total: number }>()
   for (const t of tests) {
-    const name = t.id === EXAM_ID ? 'CNH' : t.name.split(' · ')[0]
+    const name = t.part ?? 'Outros'
     const part = parts.get(name) ?? { name, gold: 0, total: 0 }
     part.total++
     if (t.gold) part.gold++
