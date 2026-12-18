@@ -31,6 +31,8 @@ export interface HotelLedger {
   balance: number
   /** Days that expired unused (each one became ⛽). */
   expired: number
+  /** The date each of those days expired, for the ⛽ Extrato. */
+  expiredOn: string[]
   /** Study days in a row still needed for the next day off. */
   nextIn: number
 }
@@ -46,11 +48,11 @@ export function hotelLedger(days: StudyDay[], purchases: Purchase[], covered: Se
   const first = [...studied].sort()[0]
   const uses = purchases.filter((p) => p.itemId === HOTEL.id).map((p) => localDate(p.at)).sort()
   const held: string[] = []
-  let expired = 0
+  const expiredOn: string[] = []
   let run = 0
   let u = 0
   const dropExpired = (date: string) => {
-    while (held.length && plusDays(held[0], HOTEL.expiresAfterDays) < date) { held.shift(); expired++ }
+    while (held.length && plusDays(held[0], HOTEL.expiresAfterDays) < date) expiredOn.push(plusDays(held.shift() as string, HOTEL.expiresAfterDays + 1))
   }
   const spendUntil = (date: string) => {
     for (; u < uses.length && uses[u] <= date; u++) { dropExpired(uses[u]); held.shift() }
@@ -64,7 +66,7 @@ export function hotelLedger(days: StudyDay[], purchases: Purchase[], covered: Se
   }
   spendUntil('9999-12-31')
   dropExpired(today)
-  return { balance: held.length, expired, nextIn: HOTEL.earnEveryDays - (run % HOTEL.earnEveryDays) }
+  return { balance: held.length, expired: expiredOn.length, expiredOn, nextIn: HOTEL.earnEveryDays - (run % HOTEL.earnEveryDays) }
 }
 
 /** ⛽ from days off that expired unused. */

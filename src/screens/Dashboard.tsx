@@ -7,6 +7,8 @@ import ShareButton from '../components/ShareButton.tsx'
 import Fold from '../components/Fold.tsx'
 import Crowns from '../components/Crowns.tsx'
 import PeriodReports, { TotalReport } from '../components/PeriodReports.tsx'
+import VocabularySize from '../components/VocabularySize.tsx'
+import FuelStatement from '../components/FuelStatement.tsx'
 import StackedBar from '../components/StackedBar.tsx'
 import { routeCities } from '../game/route.ts'
 import { weeklyCard } from '../share/cards.ts'
@@ -204,6 +206,8 @@ export default function Dashboard() {
           </Fold>
         </>
       )}
+      <VocabularySize />
+      <FuelStatement />
       {(tests.length > 0 || trails.length > 0) && <TestsCard tests={tests} trails={trails} route={route} />}
       <Crowns />
       <PeriodReports />

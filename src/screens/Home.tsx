@@ -26,10 +26,11 @@ import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE, OFFERS_PLACEMENT } from '../school/levels.ts'
 import { backupDue } from '../db/backup.ts'
 import { levelOf, routeProgress, studyOpening, totalKm, type StudyOpening } from '../game/progress.ts'
-import { fmt, fuelBonus, fuelLeft, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
+import { fmt, fuelBonus, fuelLeft } from '../game/shop.ts'
 import { pickWeakWords, workshopReason, type WorkshopReason } from '../workshop/workshop.ts'
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
+import cover from '../assets/cover.webp'
 
 /** Why the plan brings fewer new words than the goal allows: the current city is running out of them. */
 function newWordsLeft(left: number, city = 'a cidade atual'): string {
@@ -77,7 +78,7 @@ export default function Home() {
     // No current city: the motorhome waits at the customs (🛂 Aduana) of a leg.
     const customs = current ? null : pendingCustoms(route, bosses)
     const customsTryAt = customs ? nextTryAt(customsId(customs), bosses, now) : null
-    return { km, customs, frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), spares: sparesLeft(purchases), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
+    return { km, customs, frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
@@ -86,16 +87,22 @@ export default function Home() {
   useRememberOpenedBosses(trip?.current ? [trip.current] : undefined)
 
   return (
-    <section className="screen">
+    <section className="screen home">
       <header className="hero">
-        <p className="eyebrow">
-          {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : 'Fronteira à vista'}
-        </p>
-        <h1>{trip?.profile ? `Olá, ${trip.profile.name}! 🚐` : 'Bem-vindo ao WordTrip 🚐'}</h1>
-        <p>
-          {trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}
-          {trip?.current && <> <Link to="/mapa">Ver no mapa</Link></>}
-        </p>
+        <div className="home-cover">
+          <img src={cover} alt="" width={1200} height={655} />
+          <div className="home-cover-title">
+            <p className="eyebrow">
+              {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : 'Fronteira à vista'}
+            </p>
+            <h1>{trip?.profile ? `Olá, ${trip.profile.name}! 🚐` : 'Bem-vindo ao WordTrip 🚐'}</h1>
+          </div>
+          <div className="home-cover-links">
+            {trip?.current && <Link to="/mapa">🗺️ Ver no mapa</Link>}
+            <Link to="/sobre">ℹ️ Sobre</Link>
+          </div>
+        </div>
+        <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}</p>
         {trip && (
           <div className="trip-stats">
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
@@ -112,11 +119,6 @@ export default function Home() {
             <Info label={<StatTile icon="📈" value={String(trip.level)} unit="nível" />}>
               <strong>Nível do viajante.</strong> Sobe com os km rodados: o nível 2 pede 100 km, o 3 mais 200, o 4 mais 300, e assim por diante.
             </Info>
-            {trip.spares > 0 && (
-              <Info label={<StatTile icon="🛞" value={String(trip.spares)} unit={trip.spares === 1 ? 'estepe' : 'estepes'} />}>
-                <strong>Estepes.</strong> Você tem {trip.spares} de {SPARE_TIRE.max}. Se ficar um dia sem estudar, no dia seguinte o app troca o pneu sozinho e a sua sequência continua. Compre mais na <Link to="/loja">lojinha do posto</Link>.
-              </Info>
-            )}
           </div>
         )}
       </header>
@@ -258,9 +260,8 @@ function homeNotices(trip: {
 /** The figures at the top: icon, number and unit stacked, so all of them fit side by side on a phone. */
 function StatTile({ icon, value, unit }: { icon: string; value: string; unit: string }) {
   return (
-    <span className="stat-tile">
-      <span aria-hidden="true">{icon}</span>
-      <strong>{value}</strong>
+    <span className="trip-tile">
+      <OneLine className="trip-tile-top"><span aria-hidden="true">{icon}</span> <strong>{value}</strong></OneLine>
       <small>{unit}</small>
     </span>
   )

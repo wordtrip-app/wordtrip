@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { db, DEFAULT_SETTINGS, type Accent, getSettings, POMODORO_GOAL_MINUTES, type EnglishLevel, type Settings, type CharacterChoice, type PetChoice, type Profile } from '../db/db.ts'
 import HowItWorks from '../components/HowItWorks.tsx'
+import About from './About.tsx'
 import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
@@ -19,6 +20,8 @@ const ACCENTS: { value: Accent; icon: string; label: string; text: string }[] = 
 ]
 
 export default function Onboarding() {
+  // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
+  const [showAbout, setShowAbout] = useState(true)
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [homeCity, setHomeCity] = useState('')
@@ -71,6 +74,8 @@ export default function Onboarding() {
       await db.profile.put(profile)
     })
   }
+
+  if (showAbout) return <About onStart={() => { setShowAbout(false); window.scrollTo(0, 0) }} />
 
   return (
     <section className="screen onboarding">

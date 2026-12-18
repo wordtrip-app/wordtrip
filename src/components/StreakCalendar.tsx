@@ -4,7 +4,7 @@ import { InfoIcon } from './Info.tsx'
 import { db, isStudyDay, STREAK_BOTH_FROM, STREAK_MIN_SECONDS, STREAK_RULE_FROM } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
 import { coveredDates, sparesLeft } from '../game/shop.ts'
-import { hotelDates } from '../game/vacation.ts'
+import { hotelDates, hotelLedger } from '../game/vacation.ts'
 import { monthCalendar, streak, weekCalendar, type CalendarDay, type CalendarStatus } from '../game/stats.ts'
 
 // The streak calendar on the home screen: this week's days with a flag each. Tapping it opens
@@ -31,10 +31,12 @@ export default function StreakCalendar() {
   const [offset, setOffset] = useState(0)
   const data = useLiveQuery(async () => {
     const [days, purchases] = await Promise.all([db.days.toArray(), db.purchases.toArray()])
-    return { days, covered: coveredDates(purchases), camp: hotelDates(purchases), spares: sparesLeft(purchases), now: new Date() }
+    const now = new Date()
+    const covered = coveredDates(purchases)
+    return { days, covered, camp: hotelDates(purchases), spares: sparesLeft(purchases), hotel: hotelLedger(days, purchases, covered, now).balance, now }
   })
   if (!data) return null
-  const { days, covered, camp, spares, now } = data
+  const { days, covered, camp, spares, hotel, now } = data
   const inARow = streak(days, now, covered)
   const shown = new Date(now.getFullYear(), now.getMonth() + offset, 1)
   const longMonth = shown.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
@@ -71,6 +73,13 @@ export default function StreakCalendar() {
         : <p className="streak-today">⏳ Para garantir a ofensiva de hoje: {today < STREAK_BOTH_FROM
           ? <>termine a Sessão do dia ou estude mais <strong>{minutesLeft} min</strong>.</>
           : <>{todayRecord.activeSeconds < STREAK_MIN_SECONDS && <>estude mais <strong>{minutesLeft} min</strong>{!finished && ' e '}</>}{!finished && <>termine um exercício inteiro (uma sessão, uma aula, um treino…)</>}.</>}</p>)}
+      {(spares > 0 || hotel > 0) && (
+        <p className="streak-reserve">
+          {spares > 0 && <span>🛞 {spares} {spares === 1 ? 'estepe' : 'estepes'}</span>}
+          {spares > 0 && hotel > 0 && ' · '}
+          {hotel > 0 && <span>🏨 {hotel} {hotel === 1 ? 'dia de hotel' : 'dias de hotel'}</span>}
+        </p>
+      )}
       {open && <p className="muted calendar-legend">🏁 estudou · 🛞 salvo pelo estepe · 🏨 descanso no hotel · 🚩 sem estudo. Estepes guardados: {spares}. O dia vale quando você termina a Sessão do dia ou soma {STREAK_MIN_SECONDS / 60} minutos de estudo ativo (cards, Autoescola, IPA, gramática, ditado, Oficina e chefões).</p>}
     </div>
   )
