@@ -230,17 +230,28 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
 
 ## 🔁 Revisões (`/revisoes`, `study/customRound.ts`)
 
-- Treino sob medida na Autoescola; abre no chefão de Manaus (cidade 8). Só **cards da rota
-  já respondidos** (com cor); pacotes da lojinha, Diário de bordo e trilhas ficam de fora (as
-  trilhas já têm treino livre próprio).
-- 3 filtros retráteis, cada um com chave liga/desliga (desligado ou sem escolha = vale tudo;
+- Treino sob medida no Painel; abre no chefão de Manaus (cidade 8). Só **cards já respondidos**
+  (com cor) do 🗺️ mapa, da 🏪 lojinha, das 🃏 Coringas, do 🧤 Porta-luvas e do 📻 Rádio. As
+  outras trilhas da Autoescola ficam de fora (cards diferentes, com treino livre próprio); palavra
+  solta do Diário (sem baralho nem música) também.
+- 4 filtros retráteis, cada um com chave liga/desliga (desligado ou sem escolha = vale tudo;
   fechado, mostra o resumo ao lado do título): **nível** (trechos com cards vistos), **semáforo**
-  (🔴🟡🟢) e **tema** (`TOPIC_PT`). Cada opção mostra quantos cards passam com os outros filtros.
+  (🔴🟡🟢), **tema** (`TOPIC_PT`; palavras próprias não têm tema e saem com ele ligado) e
+  **🧭 Origem**: 🗺️ Mapa, 🏪 Lojinha por tema comprado (níveis juntos: Saúde 1–4 = "Saúde",
+  `packTheme`), 🃏 Coringas, 🧤 Porta-luvas (🔖 Achados, 🛣️ Passeios) e 📻 Rádio por gênero. Só
+  aparece o que tem card visto. Cada opção mostra quantos cards passam com os outros filtros.
+- O **nível** é o trecho do mapa: com ele ligado, cards de outras origens só entram se a origem
+  deles estiver escolhida. Uma palavra 📍 do mapa que está numa música ou nas Coringas tem as duas
+  origens (um card só na rodada).
+- **Cota por origem** (`splitQuota`): a quantidade é dividida por igual entre os grupos de origem
+  presentes (mapa, lojinha, Coringas, Porta-luvas, Rádio); grupo com menos cards que a sua parte
+  entra inteiro e a sobra vai para os outros (20 com 300 / 50 / 4 → 8 / 8 / 4). Card com várias
+  origens é sorteado no grupo menos comum (Rádio antes do mapa).
 - Chave **🔧 Só palavras consertadas na Oficina** (aparece quando há alguma; `?oficina=1` na URL,
   que a Oficina usa no botão de treino).
 - Quantidade de 10 a 50 (padrão 20, `RoundSize`). Os cards são **sorteados ao começar** e vêm
   embaralhados: os mesmos filtros nunca repetem a ordem. **🎯 Priorizar os mais fracos** (desligado
-  por padrão) pega os de menor retrievability do FSRS entre os filtrados e também embaralha.
+  por padrão) pega, dentro de cada grupo, os de menor retrievability do FSRS e também embaralha.
 - Vale como revisão (FSRS, semáforo, km), como o Revisitar a cidade. Repetir o mesmo card no
   mesmo dia não pinta 🟢 (regra do mesmo dia, docs/02).
 

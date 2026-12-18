@@ -200,7 +200,7 @@ que a tela mostra.
 | `new` · Só novas | novas dentro da meta (desligado no modo recuperação) |
 | `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
 | `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`, ou do desafio coringa, com `coringa=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
-| `custom` · 🔁 Revisões (Autoescola) | cards da rota já respondidos que passam nos filtros (nível, semáforo, tema), 10 a 50, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `n`, `fracos`) |
+| `custom` · 🔁 Revisões | cards já respondidos (mapa, lojinha, Coringas, Porta-luvas, Rádio) que passam nos filtros (nível, semáforo, tema, origem), 10 a 50 divididos por igual entre as origens, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `origem`, `oficina`, `n`, `fracos`) |
 | `detour` · baralho do 🧤 Porta-luvas (Achados ou Passeio), música do 📻 Rádio ou desvio antigo (`desvio=<id>`, `voltar=` volta à página) | revisões do baralho + até 10 novas da **cota extra** (abaixo), com a degustação de 10 na 1ª sessão, como os pacotes |
 | `city` · só no modo desenvolvedor | até 10 novas de uma cidade, mesmo trancada |
 
