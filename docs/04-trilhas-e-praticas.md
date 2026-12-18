@@ -268,7 +268,7 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
 ## 📓 Diário de bordo, Passeios e Dicionário
 
 - **Explorador:** o aluno anota uma palavra achada por aí (campo da palavra + "Frase onde você viu",
-  opcional; vai para **📥 Para completar**). Se já existe na rota, o sentido é estudado antes
+  opcional; vai para **📥 Para completar**, retrátil fechado com "N palavras" ao lado). Se já existe na rota, o sentido é estudado antes
   ("encontrada na estrada"). Se não, ele monta o card no **esqueleto do card** (`CardSkeleton`,
   regras em `src/explorer/skeleton.ts`), no mesmo layout do estudo: palavra com IPA (a do app quando
   conhece, senão campo opcional) e 🔊🐢, tradução da **palavra** (`translationPt`, sugerida por
