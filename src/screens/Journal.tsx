@@ -82,8 +82,8 @@ export default function Journal() {
       </form>
 
       {inbox && inbox.length > 0 && (
-        <div className="card">
-          <h2>📥 Para completar ({inbox.length})</h2>
+        <details className="card shelf">
+          <summary><h2>📥 Para completar <span className="muted topic-summary">{inbox.length} {inbox.length === 1 ? 'palavra' : 'palavras'}</span></h2></summary>
           <ul className="entry-list">
             {inbox.map((e) => (
               <li key={e.id}>
@@ -98,7 +98,7 @@ export default function Journal() {
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       )}
 
       <div className="card">
