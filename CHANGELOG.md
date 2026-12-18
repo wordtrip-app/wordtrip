@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.137 | 18/12 | #221 | Novidade | 🔁 Revisões: 4º filtro 🧭 Origem (mapa, temas da lojinha, Coringas, Porta-luvas, gêneros do Rádio) e quantidade dividida por igual entre as origens |
+| 1.137 | 18/12 | #222 | Novidade | 🔁 Revisões: 4º filtro 🧭 Origem (mapa, temas da lojinha, Coringas, Porta-luvas, gêneros do Rádio) e quantidade dividida por igual entre as origens |
 | 1.136 | 18/12 | #220 | Melhoria | 💎 Platina: Mini chefões da lojinha abrem a conta de cada prateleira (🧃 Básicos, 🥨 Do dia a dia, ☕ Especiais, 🎁 Premium) |
 | 1.135 | 18/12 | #219 | Melhoria | Dashboard: calendário da 🔥 Constância em tons pelos km do dia; ⏱️ Tempo de estudo com médias só dos dias estudados; 💎 Platina com Mini chefões da Autoescola (CNH dentro) e Mini chefões da lojinha |
 | 1.134 | 17/12 | #218 | Novidade | 🛣️ Passeio no lugar do Desvio: texto ou PDF de até 1.500 palavras vira baralhos "<título> N" do Porta-luvas (ordem por vezes no texto → o app traduz → mais comum, ✏️ esqueleto do card, rascunho), com 📋 Sobras do texto para o próximo baralho; 📻 Rádio ganha ✏️ Montar o card completo (esqueleto com o verso como 1ª frase, também ao editar); aviso de novidade no Quadro |
