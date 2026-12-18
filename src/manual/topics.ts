@@ -416,8 +416,10 @@ export const MANUAL: ManualGroup[] = [
         title: '🔁 Revisões',
         bullets: [
           'Abre ao vencer o chefão de Manaus.',
-          'Monte um treino com os cards da rota que você já respondeu.',
-          'Filtros: nível (trecho), semáforo (🔴🟡🟢) e tema. Cada filtro tem uma chave: desligado, vale tudo.',
+          'Monte um treino com os cards que você já respondeu: do mapa, da lojinha, das 🃏 Coringas, do 🧤 Porta-luvas e do 📻 Rádio.',
+          'Filtros: nível (trecho do mapa), semáforo (🔴🟡🟢), tema e 🧭 Origem (mapa, temas da lojinha, Coringas, 🔖 Achados, 🛣️ Passeios e gêneros do Rádio). Cada filtro tem uma chave: desligado, vale tudo.',
+          'Com o nível ligado, cards de fora do mapa só entram se você escolher a origem deles. Suas palavras não têm tema: com o tema ligado, ficam de fora.',
+          'A quantidade é dividida por igual entre as origens do treino, para o mapa não engolir o resto. Se uma origem tem poucos cards, entram todos e a sobra vai para as outras.',
           'Escolha a quantidade, de 10 a 50. A ordem é sorteada a cada vez. Com **🎯 Priorizar os mais fracos**, vêm primeiro os de maior risco.',
           'As respostas valem como revisão: mexem no semáforo e na próxima data.',
           'Repetir o mesmo card no mesmo dia não deixa a palavra 🟢: para aprender de verdade, o tempo precisa passar. Errar continua contando.',

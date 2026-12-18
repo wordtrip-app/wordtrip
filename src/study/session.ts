@@ -8,8 +8,8 @@ import { unlockedPhaseIds } from '../game/progress.ts'
 import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
 import { formSlot, inSlot } from './examples.ts'
 import { cardKmKind } from '../game/km.ts'
-import { lastRepairs } from '../workshop/workshop.ts'
-import { matchesFilters, pickRound, routeCandidates, type RoundRequest } from './customRound.ts'
+import { matchesFilters, pickRound, type RoundRequest } from './customRound.ts'
+import { loadRoundCandidates } from './customRoundStore.ts'
 import { kmNow } from '../game/kmStore.ts'
 
 /** Share of the daily goal that goes to reviews (rounded down); the rest is new words. */
@@ -300,9 +300,8 @@ async function buildRevisitQueue(phaseId: string | undefined, packId: string | u
  */
 async function buildCustomQueue(request: RoundRequest | undefined, now: Date): Promise<QueueItem[]> {
   if (!request) return []
-  const [cards, workshops] = await Promise.all([db.cards.toArray(), db.workshops.toArray()])
-  const pool = routeCandidates(cards, new Set(lastRepairs(workshops).keys())).filter((c) => matchesFilters(c, request.filters))
-  return pickRound(pool, request.size, request.weakestFirst, now).map(({ card, sense }) => ({ card, sense, isNew: false }))
+  const pool = (await loadRoundCandidates()).filter((c) => matchesFilters(c, request.filters))
+  return pickRound(pool, request.size, request.weakestFirst, now, Math.random, request.filters).map(({ card, sense }) => ({ card, sense, isNew: false }))
 }
 
 /**
