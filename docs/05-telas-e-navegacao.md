@@ -79,6 +79,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
+   Botões em 2 colunas; com número ímpar, o último ocupa a linha inteira (`.gym-grid`, só CSS).
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
@@ -223,13 +224,18 @@ graça.
 - Texto em `src/manual/topics.ts`: grupos (🗺️ A viagem, ♣️ Os cards, 🔥 Constância, 🚗 Autoescola,
   ⛽ Km, combustível e lojinha, 📊 Progresso e amigos, ⚙️ Ajustes), cada um com tópicos curtos em
   bullets. O grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
+- Tópico longo, cujos bullets se dividem em assuntos claros, ganha **sub-retráteis** (`sections`),
+  depois dos bullets gerais: 📊 Dashboard (um por bloco, na ordem da tela), 🏪 Lojinha (Pacotes,
+  Treinar, Ditados, Estepe, VIP), 📓 Diário, 📻 Rádio e 🔢 A nota de cada card. Tópico de um assunto
+  só fica em bullets, mesmo com 8–9 itens: nada de retrátil com uma linha solta.
 - Explica só como o app funciona hoje: nada de histórico nem "mudou na versão X".
 - Ao entrar, tudo fechado (inclusive 📌 Em resumo), com a frase "Toque num assunto para abrir, ou
   busque uma palavra". Exceção: um link com `?topico=<grupo>-<tópico>` (ex.: `cards-sessao`) já
   abre esse tópico e o grupo dele.
 - Busca no topo (`src/manual/search.ts`): sem diferenciar acento nem maiúscula, todas as palavras
   digitadas precisam aparecer no tópico. Cada resultado mostra o caminho (Grupo › Tópico) e um
-  trecho; o toque abre o grupo e o tópico e rola até ele.
+  trecho; o toque abre o grupo e o tópico e rola até ele. Cada sub-retrátil é um resultado próprio
+  (Grupo › Tópico › Sub-tópico) e abre direto.
 - Os números das regras vêm das constantes do código (`BOSS_PASS_SHARE`, `KM_SCALE`…).
 
 ## Padrão visual
@@ -245,7 +251,9 @@ graça.
 - **Textos de apresentação e explicação** (topo das telas e dos blocos, 💡 Recomendado) usam
   `MoreText`: 2 linhas e "… mais" para abrir; aberto, termina em "menos". Só aparece o "mais"
   quando o texto passa de 2 linhas, então no computador quase nunca aparece. Fecha de novo ao sair
-  da tela. Avisos (⚠, modo recuperação), resultados e perguntas dos cards nunca encolhem.
+  da tela. Vale também para as explicações de Ajustes (seguro, Drive, lembretes, meta, avaliação,
+  pomodoro, vozes, velocidade, gravações, exportar). Avisos (⚠, modo recuperação, Zerar tudo),
+  confirmações, resultados e perguntas dos cards nunca encolhem.
   Dicas longas viram tabelinha retrátil (fórmula, valores comuns, truque).
 - **Texto justificado só em parágrafos longos** (≥ 160 caracteres, marcados por `useLongText`);
   textos curtos alinhados à esquerda.

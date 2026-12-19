@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import MoreText from './MoreText.tsx'
 import { syncAvailable } from '../sync/drive.ts'
 import { disconnect, syncNow, syncResultText } from '../sync/sync.ts'
 import { useSyncState } from '../sync/useSync.ts'
@@ -38,7 +39,7 @@ export default function SyncCard() {
   return (
     <div className="card settings-group sync-card">
       <h2>☁️ Sincronizar com o Google Drive</h2>
-      <p className="muted">Guarda a sua viagem no seu próprio Google Drive, numa pasta escondida que só o WordTrip enxerga, e deixa o celular e o computador iguais. O app sincroniza sozinho ao abrir e ao sair; de vez em quando o Google pede para você tocar em sincronizar de novo.</p>
+      <MoreText>Guarda a sua viagem no seu próprio Google Drive, numa pasta escondida que só o WordTrip enxerga, e deixa o celular e o computador iguais. O app sincroniza sozinho ao abrir e ao sair; de vez em quando o Google pede para você tocar em sincronizar de novo.</MoreText>
       {sync.conflict ? (
         <div className="warning">
           <p>Este aparelho e o Drive mudaram desde a última sincronização. Qual viagem fica? A outra é substituída.</p>

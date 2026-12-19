@@ -3,16 +3,20 @@ import { Link, useSearchParams } from 'react-router-dom'
 import HowItWorks from '../components/HowItWorks.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
 import { LEGS } from '../content/legs.ts'
-import { MANUAL, manualEntries, SUMMARY_ID, topicId, type ManualTopic } from '../manual/topics.ts'
+import { MANUAL, manualEntries, sectionId, SUMMARY_ID, topicId, type ManualTopic } from '../manual/topics.ts'
 import { MIN_QUERY_LENGTH, searchManual } from '../manual/search.ts'
 
 // The instruction manual: groups of short topics, all closed on arrival, with a search on top
 // that lists every topic holding the typed words and opens the one you tap.
 
-/** A topic's id plus its group's, so opening the topic also opens the group around it. */
+/**
+ * An id plus the folds around it, so opening a topic also opens its group, and opening a
+ * sub-topic ("progresso-dashboard--2") also opens its topic and group.
+ */
 function withGroup(id: string): Set<string> {
   const group = MANUAL.find((g) => id.startsWith(`${g.id}-`))
-  return new Set([id, ...(group ? [group.id] : [])])
+  const topic = id.includes('--') ? id.slice(0, id.indexOf('--')) : null
+  return new Set([id, ...(topic ? [topic] : []), ...(group ? [group.id] : [])])
 }
 
 export default function Manual() {
@@ -83,7 +87,11 @@ export default function Manual() {
         {section(SUMMARY_ID, '📌 Em resumo', <HowItWorks />)}
         {MANUAL.map((group) => section(group.id, group.title, (
           <div className="manual-group">
-            {group.topics.map((topic) => section(topicId(group, topic), topic.title, <TopicBody topic={topic} />))}
+            {group.topics.map((topic) => {
+              const id = topicId(group, topic)
+              const subs = topic.sections?.map((sub, i) => section(sectionId(id, i), sub.title, <Bullets list={sub.bullets} />, 'manual-sub'))
+              return section(id, topic.title, <TopicBody topic={topic} sections={subs} />)
+            })}
           </div>
         )))}
       </div>
@@ -100,7 +108,11 @@ function Rich({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>))
 }
 
-function TopicBody({ topic }: { topic: ManualTopic }) {
+function Bullets({ list }: { list: string[] }) {
+  return <ul>{list.map((b) => <li key={b}><Rich text={b} /></li>)}</ul>
+}
+
+function TopicBody({ topic, sections }: { topic: ManualTopic; sections?: ReactNode }) {
   return (
     <>
       {topic.intro && <p><Rich text={topic.intro} /></p>}
@@ -121,9 +133,8 @@ function TopicBody({ topic }: { topic: ManualTopic }) {
           <tbody>{topic.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
         </table>
       )}
-      {topic.bullets.length > 0 && (
-        <ul>{topic.bullets.map((b) => <li key={b}><Rich text={b} /></li>)}</ul>
-      )}
+      {topic.bullets.length > 0 && <Bullets list={topic.bullets} />}
+      {sections && <div className="manual-subs">{sections}</div>}
       {topic.outro && <p><Rich text={topic.outro} /></p>}
     </>
   )

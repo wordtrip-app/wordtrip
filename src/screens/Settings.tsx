@@ -1,4 +1,5 @@
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
+import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../version.ts'
@@ -90,7 +91,7 @@ export default function Settings() {
               value={goal}
               onChange={(e) => update({ cardsPerDay: Number(e.target.value) })}
             />
-            <p className="muted">De 10 a 100; o padrão é 15. Até 70% são revisões (arredondado para baixo) e o resto são palavras novas. "Só revisão" continua livre.</p>
+            <MoreText>De 10 a 100; o padrão é 15. Até 70% são revisões (arredondado para baixo) e o resto são palavras novas. "Só revisão" continua livre.</MoreText>
           </div>
 
           <div className="settings-group">
@@ -103,7 +104,7 @@ export default function Settings() {
               />
               Tradução da definição já aberta em todo card
             </label>
-            <p className="muted">Ligado, a tradução aparece desde o início e não desconta na nota. Desligado, o botão Traduzir volta a descontar, o que deixa o agendamento das revisões mais preciso. Desligue quando já entender a maioria das definições em inglês.</p>
+            <MoreText>Ligado, a tradução aparece desde o início e não desconta na nota. Desligado, o botão Traduzir volta a descontar, o que deixa o agendamento das revisões mais preciso. Desligue quando já entender a maioria das definições em inglês.</MoreText>
           </div>
 
           <div className="settings-group">
@@ -116,13 +117,13 @@ export default function Settings() {
               />
               O app avalia cada resposta sozinho
             </label>
-            <p className="muted">Ligado, os botões Errei/Difícil/Bom/Fácil somem: você digita de memória ou abre as alternativas, e a nota vem do que você fez. Digitar sem ajuda vale Fácil (⭐ Super Fácil na primeira vez, direto para 🟢); alternativas valem Bom (Difícil na revisão de palavra já aprendida); cada ajuda (Traduzir, Dica, erro de letra) desce um degrau até Difícil; errar é Errei. Desligado, volta o jeito antigo.</p>
+            <MoreText>Ligado, os botões Errei/Difícil/Bom/Fácil somem: você digita de memória ou abre as alternativas, e a nota vem do que você fez. Digitar sem ajuda vale Fácil (⭐ Super Fácil na primeira vez, direto para 🟢); alternativas valem Bom (Difícil na revisão de palavra já aprendida); cada ajuda (Traduzir, Dica, erro de letra) desce um degrau até Difícil; errar é Errei. Desligado, volta o jeito antigo.</MoreText>
           </div>
 
           <div className="settings-group">
             <h3>🅿️ Parada para descanso (pomodoro)</h3>
             <PomodoroFields config={settings.pomodoro} onChange={(pomodoro) => update({ pomodoro })} />
-            <p className="muted">{POMODORO_PITCH}</p>
+            <MoreText>{POMODORO_PITCH}</MoreText>
           </div>
         </Block>
       )}
@@ -177,7 +178,7 @@ export default function Settings() {
                 <VoiceStatus accent={a} gender={(settings.voices ?? DEFAULT_VOICES)[a]} />
                 </div>
               ))}
-              <p className="muted">Troque quando quiser, para variar. As vozes vêm do seu celular ou computador: se o aparelho só tiver uma voz para o sotaque, ela é usada nas duas opções.</p>
+              <MoreText>Troque quando quiser, para variar. As vozes vêm do seu celular ou computador: se o aparelho só tiver uma voz para o sotaque, ela é usada nas duas opções.</MoreText>
             </div>
             <div className="settings-group">
               <h3>Velocidade da fala</h3>
@@ -405,7 +406,7 @@ function RecordingsCard() {
   return (
     <details className="card settings-block">
       <summary><h2>🎙️ Suas gravações</h2></summary>
-      <p>{recordings.length} gravações da sua pronúncia, ocupando {mb.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para guardar ou mandar para alguém, exporte:</p>
+      <MoreText className="">{recordings.length} gravações da sua pronúncia, ocupando {mb.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para guardar ou mandar para alguém, exporte:</MoreText>
       <div className="row">
         <button onClick={async () => {
           const blob = await recordingsZip(recordings)
@@ -459,7 +460,7 @@ function ExportCard() {
 
   return (
     <div className="settings-group">
-      <p className="muted">Leve seus dados para fora do app. A planilha tem uma linha por palavra (semáforo, revisões, esquecimentos e próxima revisão) e abre no Excel ou no Google Planilhas. O arquivo SQL traz todas as tabelas do app, para praticar consultas no DB Browser for SQLite.</p>
+      <MoreText>Leve seus dados para fora do app. A planilha tem uma linha por palavra (semáforo, revisões, esquecimentos e próxima revisão) e abre no Excel ou no Google Planilhas. O arquivo SQL traz todas as tabelas do app, para praticar consultas no DB Browser for SQLite.</MoreText>
       <button className="button" onClick={() => void csv()}>📄 Palavras em planilha (CSV)</button>
       <button className="button" onClick={() => void sql()}>🗄️ Todos os dados em SQL</button>
       <p className="muted">Isto não é o seguro: para guardar o progresso use o 🛡️ Seguro do motorhome, em Seguro e sincronização.</p>
@@ -499,7 +500,7 @@ function InsuranceCard() {
   return (
     <div className="settings-group">
       <h3>🛡️ Seguro do motorhome</h3>
-      <p className="muted">Salva toda a sua viagem (palavras, histórico, Diário, chefões e recompensas) num arquivo. Se trocar de celular, zerar o app ou algo der errado, é só carregar o arquivo.</p>
+      <MoreText>Salva toda a sua viagem (palavras, histórico, Diário, chefões e recompensas) num arquivo. Se trocar de celular, zerar o app ou algo der errado, é só carregar o arquivo.</MoreText>
       {settings && (
         <p className="muted">Último seguro: {settings.lastBackupAt ? settings.lastBackupAt.toLocaleDateString('pt-BR') : 'nenhum ainda'}</p>
       )}
@@ -602,7 +603,7 @@ function SecondSpeed({ rate, accent, onChange }: { rate: number; accent: Accent;
         <strong>{secondIcon(rate)} {secondLabel(rate)} · {shown}x</strong>{' '}
         <button type="button" className="icon" onClick={() => speak('Where is the train station?', accent, true)} aria-label="Ouvir nesta velocidade">🔊</button>
       </p>
-      <p className="muted">O 🔊 fala sempre no ritmo normal. Este controle ajusta o segundo botão: abaixo de 1 ele é o 🐢 (mais devagar, padrão 0,5); passando de 1 vira 🐆 (mais rápido), em todo o app.</p>
+      <MoreText>O 🔊 fala sempre no ritmo normal. Este controle ajusta o segundo botão: abaixo de 1 ele é o 🐢 (mais devagar, padrão 0,5); passando de 1 vira 🐆 (mais rápido), em todo o app.</MoreText>
     </div>
   )
 }

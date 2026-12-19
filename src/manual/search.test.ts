@@ -37,5 +37,9 @@ describe('manual search', () => {
     const paths = searchManual(all, 'chefão').map((h) => h.path.join(' › '))
     expect(paths).toContain('🗺️ A viagem › ⚔️ Chefões das cidades')
     expect(searchManual(all, 'velocidade da fala').some((h) => h.path[0] === '⚙️ Ajustes')).toBe(true)
+    // A sub-topic is a hit of its own, so the search opens the fold that holds the words.
+    const legend = searchManual(all, 'Lenda da Estrada').find((h) => h.path.length === 3)
+    expect(legend?.path.join(' › ')).toBe('📊 Progresso e amigos › 📊 Dashboard › 💯 Zerar o app')
+    expect(legend?.id).toBe('progresso-dashboard--12')
   })
 })

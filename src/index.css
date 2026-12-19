@@ -267,6 +267,8 @@ button.primary.inline { margin-top: 0; }
 .workshop-invite { border: 2px solid var(--primary); }
 .gym-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .gym-grid .button { display: flex; align-items: center; justify-content: center; min-height: 56px; }
+/* An odd number of buttons: the last one takes the whole row instead of leaving a hole beside it. */
+.gym-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* Nothing may make the page wider than the phone: a wide page lets the bottom bar slide away. */
 html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sticky Continuar button */
 .tabbar { z-index: 10; }
@@ -355,6 +357,10 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sti
 .manual-group details { padding: 8px 0; }
 .manual-group summary { font-weight: 500; }
 .manual-group details:first-of-type { border-top: 1px solid var(--border); }
+.manual-subs { margin: 6px 0 0 8px; }
+.manual-group .manual-sub { padding: 6px 0; }
+.manual-sub summary { font-weight: 500; font-size: 0.95rem; }
+.manual-sub ul { margin: 6px 0 0; }
 .manual-search p { margin: 0 0 8px; }
 .manual-hits { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .manual-hits button.link { text-align: left; font-weight: 600; }

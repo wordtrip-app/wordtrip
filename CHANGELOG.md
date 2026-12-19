@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.142 | 19/12 | #226 | Melhoria | Manual com sub-retráteis nos tópicos longos (Dashboard, Lojinha, Diário, Rádio, Nota); textos longos de Ajustes em 2 linhas + mais; botão ímpar ocupa a linha inteira |
 | 1.141 | 19/12 | #225 | Correção | Ícone do app menor dentro do quadrado: o alfinete e a linha tracejada não são mais cortados |
 | 1.140 | 19/12 | #224 | Melhoria | Ícone novo do app: alfinete de mapa com o motorhome, no estilo da capa |
 | 1.139 | 18/12 | #223 | Novidade | ℹ️ Sobre (1ª tela do cadastro, números do conteúdo em negrito), capa no Início, estepe e hotel embaixo do calendário, 📚 Tamanho do vocabulário e ⛽ Extrato do combustível no Dashboard |
