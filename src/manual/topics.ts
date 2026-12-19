@@ -26,6 +26,11 @@ export type ManualTopic = {
   /** A paragraph before the bullets. */
   intro?: string
   bullets: string[]
+  /**
+   * Sub-topics shown as smaller folds after the bullets. Only for long topics whose bullets split
+   * into clear subjects (each fold with at least a few lines), never for a short topic.
+   */
+  sections?: ManualSection[]
   /** A paragraph after the bullets. */
   outro?: string
   /** A small table after the bullets. */
@@ -33,6 +38,8 @@ export type ManualTopic = {
   /** A ready-made piece of the screen shown before the bullets. */
   widget?: 'legs' | 'trafficLight'
 }
+
+export type ManualSection = { title: string; bullets: string[] }
 
 export type ManualGroup = { id: string; title: string; topics: ManualTopic[] }
 
@@ -192,15 +199,32 @@ export const MANUAL: ManualGroup[] = [
         title: '🔢 A nota de cada card',
         bullets: [
           'Traduzir e pedir dica fazem parte do aprendizado: use sempre que precisar. A nota só decide quando a palavra volta.',
-          '**🧪 Avaliação automática** (teste, ligada em Ajustes): o app dá a nota pelo que você fez, sem botões. Digitou de memória: **Fácil**. Abriu as alternativas e acertou: **Bom** na palavra nova e nos passos de aprendizado, **Difícil** na revisão de palavra já aprendida (🟡 ou 🟢). Difícil numa revisão por causa de ajuda ou alternativas faz a palavra voltar em 1/4 do prazo anterior (entre 2 e 20 dias), para você reforçar logo. Cada ajuda (Traduzir, Dica, erro de letra) desce um degrau, até **Difícil**. Errou: **Errei**; errou só a forma: Difícil.',
-          '**⭐ Super Fácil:** só na primeira vez da palavra, digitada exata sem nenhuma ajuda. Vai direto para o 🟢 e volta em 3 a 4 semanas. Não existe no modo iniciante nem nas frases do dia a dia, porque lá o português já aparece.',
-          'Com a avaliação automática desligada, depois de responder você escolhe **Errei** (2), **Difícil** (5), **Bom** (8) ou **Fácil** (10). O botão do seu último acerto já vem marcado.',
-          `Nos botões, descontos: tradução −${PENALTY.translation}, dica −${PENALTY.hint} e, só em frases longas, erro pequeno de ortografia −${PENALTY.typo}. Resposta errada fica em no máximo ${WRONG_ANSWER_CAP}.`,
-          'A nota final cai numa faixa: 0–3 Errei, 4–6 Difícil, 7–8 Bom, 9–10 Fácil. Quanto melhor a faixa, mais tempo até a próxima revisão.',
-          'Resposta de **uma palavra** precisa ser exata: letra trocada é erro. Valem as alternativas do card (contrações, grafia britânica, sinônimos).',
-          'Em **frases longas**, uma letra trocada numa palavra comprida é perdoada, menos no verbo ou quando vira outra palavra (then × than).',
-          'Errou numa lição? Aparece uma 💡 dica sobre o tipo de erro (-s, -ed, -ing, plural, ortografia…). Nas provas não tem dica.',
-          '**Já sei** (só com a avaliação automática desligada): digitou certo sem tradução e sem dica, a palavra pula para uma revisão bem mais distante.',
+        ],
+        sections: [
+          {
+            title: '🧪 Avaliação automática',
+            bullets: [
+              'Ligada em Ajustes (em teste), o app dá a nota pelo que você fez, sem botões. Digitou de memória: **Fácil**. Abriu as alternativas e acertou: **Bom** na palavra nova e nos passos de aprendizado, **Difícil** na revisão de palavra já aprendida (🟡 ou 🟢). Difícil numa revisão por causa de ajuda ou alternativas faz a palavra voltar em 1/4 do prazo anterior (entre 2 e 20 dias), para você reforçar logo. Cada ajuda (Traduzir, Dica, erro de letra) desce um degrau, até **Difícil**. Errou: **Errei**; errou só a forma: Difícil.',
+              '**⭐ Super Fácil:** só na primeira vez da palavra, digitada exata sem nenhuma ajuda. Vai direto para o 🟢 e volta em 3 a 4 semanas. Não existe no modo iniciante nem nas frases do dia a dia, porque lá o português já aparece.',
+            ],
+          },
+          {
+            title: 'Nota pelos botões',
+            bullets: [
+              'Com a avaliação automática desligada, depois de responder você escolhe **Errei** (2), **Difícil** (5), **Bom** (8) ou **Fácil** (10). O botão do seu último acerto já vem marcado.',
+              `Nos botões, descontos: tradução −${PENALTY.translation}, dica −${PENALTY.hint} e, só em frases longas, erro pequeno de ortografia −${PENALTY.typo}. Resposta errada fica em no máximo ${WRONG_ANSWER_CAP}.`,
+              'A nota final cai numa faixa: 0–3 Errei, 4–6 Difícil, 7–8 Bom, 9–10 Fácil. Quanto melhor a faixa, mais tempo até a próxima revisão.',
+              '**Já sei** (só com a avaliação automática desligada): digitou certo sem tradução e sem dica, a palavra pula para uma revisão bem mais distante.',
+            ],
+          },
+          {
+            title: 'Respostas aceitas e dicas de erro',
+            bullets: [
+              'Resposta de **uma palavra** precisa ser exata: letra trocada é erro. Valem as alternativas do card (contrações, grafia britânica, sinônimos).',
+              'Em **frases longas**, uma letra trocada numa palavra comprida é perdoada, menos no verbo ou quando vira outra palavra (then × than).',
+              'Errou numa lição? Aparece uma 💡 dica sobre o tipo de erro (-s, -ed, -ing, plural, ortografia…). Nas provas não tem dica.',
+            ],
+          },
         ],
       },
       {
@@ -397,18 +421,30 @@ export const MANUAL: ManualGroup[] = [
         id: 'radio',
         title: '📻 Rádio',
         bullets: [
-          'Abre na Aduana do A2. Cole a letra de uma música com a tradução embaixo de cada verso (como no site Letras), ou desligue a chave e use dois campos.',
-          'Cada verso vira uma frase numerada. Os repetidos, como o refrão, aparecem uma vez só.',
-          'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
-          'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
-          'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
-          '💾 Salvar rascunho guarda tudo para continuar depois, em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
-          'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
-          '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
-          '**🎧 Ditado dos versos:** o app lê um verso que tem cards e você escreve o verso inteiro, com a mesma correção do Ditado. Rodadas de até 10 versos. É treino: não mexe nas revisões.',
-          '**🎤 Mini chefão:** até 20 perguntas com os cards da música. Abre como o dos pacotes (todas vistas, 80% amarelas ou verdes e 30% verdes). Vence com 70% (🥇); 🥈 a partir de 50% e 🥉 a partir de 30%. Não dá ⛽ e não entra nas Provas, na 💎 Platina nem no 💯.',
-          'Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
+          'Abre na Aduana do A2. Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
           'O app não traz letras prontas. A letra fica no seu aparelho e no seu backup.',
+        ],
+        sections: [
+          {
+            title: 'Montar o baralho de uma música',
+            bullets: [
+              'Cole a letra de uma música com a tradução embaixo de cada verso (como no site Letras), ou desligue a chave e use dois campos.',
+              'Cada verso vira uma frase numerada. Os repetidos, como o refrão, aparecem uma vez só.',
+              'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
+              'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
+              'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
+              '💾 Salvar rascunho guarda tudo para continuar depois, em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
+              'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
+            ],
+          },
+          {
+            title: 'Treinar e provar',
+            bullets: [
+              '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
+              '**🎧 Ditado dos versos:** o app lê um verso que tem cards e você escreve o verso inteiro, com a mesma correção do Ditado. Rodadas de até 10 versos. É treino: não mexe nas revisões.',
+              '**🎤 Mini chefão:** até 20 perguntas com os cards da música. Abre como o dos pacotes (todas vistas, 80% amarelas ou verdes e 30% verdes). Vence com 70% (🥇); 🥈 a partir de 50% e 🥉 a partir de 30%. Não dá ⛽ e não entra nas Provas, na 💎 Platina nem no 💯.',
+            ],
+          },
         ],
       },
       {
@@ -457,18 +493,40 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Achou uma palavra em inglês por aí? Anote no Diário.',
           'Se ela já está na rota, é estudada antes. Se não está, você cria o card.',
-          'No Dicionário, cada sentido que você já estuda mostra o semáforo com o tom e quando volta, a tradução da definição, quantos erros e acertos você teve e a cidade da palavra. Toque na ☆ para guardar o sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.',
-          'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Para completar** com a frase do card.',
-          'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
-          'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando você junta 10 prontas.',
-          'Os baralhos vão para o **🧤 Porta-luvas**, no 🎛️ Painel, na prateleira 🔖 Achados: cada um com semáforo, 📚 Estudar e mini chefão (🥇 70%, 🥈 50%, 🥉 30%), fora de ⛽, Provas, 💎 e 💯. As novas usam a cota extra do dia, a mesma da lojinha, do Rádio e das Palavras-coringa.',
-          'Em **🗂️ Meus baralhos**, no Diário, você renomeia, tira ou põe palavras e exclui um baralho. A palavra tirada volta para as prontas com todo o histórico e pode ir para outro baralho. Cada palavra sua fica em um baralho só.',
-          '**➕ Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
-          'No card 🎴 Montar baralho, as prontas fora de baralho ficam por letra, em ordem alfabética, com o semáforo e o tom (frágil ou firme). Ao lado da letra: quantas palavras e o % de acertos.',
-          'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
-          'Em **🛣️ Fazer um passeio**, cole um texto ou PDF em inglês (até 1.500 palavras) e dê um título (em branco, fica Passeio 1, Passeio 2…). O app tira as palavras que você já sabe ou estuda e mostra as novas: primeiro as que mais aparecem no texto, depois as que ele já traduz, depois as mais comuns. Escolha de 10 a 30; ✏️ abre o esqueleto do card para conferir. Elas viram o baralho "<título> 1" na prateleira 🛣️ Passeios do Porta-luvas.',
-          'As palavras do texto que você não escolher ficam nas **📋 Sobras** dele, para o próximo baralho do mesmo texto (nunca vão para os Achados). Palavra tirada de um baralho do Passeio também volta para as Sobras.',
           'Para letras de música, use o 📻 Rádio. Lá, **✏️ Montar o card completo** abre o mesmo esqueleto do card, com o verso como primeira frase.',
+        ],
+        sections: [
+          {
+            title: '📖 No Dicionário',
+            bullets: [
+              'No Dicionário, cada sentido que você já estuda mostra o semáforo com o tom e quando volta, a tradução da definição, quantos erros e acertos você teve e a cidade da palavra. Toque na ☆ para guardar o sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.',
+              'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Para completar** com a frase do card.',
+            ],
+          },
+          {
+            title: 'Completar o card',
+            bullets: [
+              'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
+              '**➕ Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
+              'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
+            ],
+          },
+          {
+            title: '🎴 Baralhos e 🧤 Porta-luvas',
+            bullets: [
+              'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando você junta 10 prontas.',
+              'No card 🎴 Montar baralho, as prontas fora de baralho ficam por letra, em ordem alfabética, com o semáforo e o tom (frágil ou firme). Ao lado da letra: quantas palavras e o % de acertos.',
+              'Os baralhos vão para o **🧤 Porta-luvas**, no 🎛️ Painel, na prateleira 🔖 Achados: cada um com semáforo, 📚 Estudar e mini chefão (🥇 70%, 🥈 50%, 🥉 30%), fora de ⛽, Provas, 💎 e 💯. As novas usam a cota extra do dia, a mesma da lojinha, do Rádio e das Palavras-coringa.',
+              'Em **🗂️ Meus baralhos**, no Diário, você renomeia, tira ou põe palavras e exclui um baralho. A palavra tirada volta para as prontas com todo o histórico e pode ir para outro baralho. Cada palavra sua fica em um baralho só.',
+            ],
+          },
+          {
+            title: '🛣️ Fazer um passeio',
+            bullets: [
+              'Em **🛣️ Fazer um passeio**, cole um texto ou PDF em inglês (até 1.500 palavras) e dê um título (em branco, fica Passeio 1, Passeio 2…). O app tira as palavras que você já sabe ou estuda e mostra as novas: primeiro as que mais aparecem no texto, depois as que ele já traduz, depois as mais comuns. Escolha de 10 a 30; ✏️ abre o esqueleto do card para conferir. Elas viram o baralho "<título> 1" na prateleira 🛣️ Passeios do Porta-luvas.',
+              'As palavras do texto que você não escolher ficam nas **📋 Sobras** dele, para o próximo baralho do mesmo texto (nunca vão para os Achados). Palavra tirada de um baralho do Passeio também volta para as Sobras.',
+            ],
+          },
         ],
       },
     ],
@@ -506,15 +564,42 @@ export const MANUAL: ManualGroup[] = [
         title: '🏪 Lojinha do posto',
         bullets: [
           'Fica no 🎛️ Painel do motorhome e no fim do Mapa. A rota é sempre de graça, e dicas e tradução nunca custam ⛽.',
-          `**Pacotes de palavras:** temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Temas grandes vêm em níveis (Saúde 1, Saúde 2…), cada um numa prateleira acima, e nenhuma palavra de pacote repete o mapa.`,
-          'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
-          'Os pacotes são um estudo extra, com a **cota extra** de palavras novas: do mesmo tamanho das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia e dividida com as 🃏 Palavras-coringa, o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
-          'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
-          '**🏋️ Treinar as palavras:** na tela do pacote, treina até 20 palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia; acertar de novo no mesmo dia não mexe na agenda, e errar volta o card para 🔴.',
-          `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
-          `**Ditados temáticos** (${fmt(DICTATION_PACK_PRICE)} ⛽): aeroporto, restaurante e hotel, com 20 frases cada.`,
-          `**🛞 Estepe** (${fmt(SPARE_TIRE.price)} ⛽): salva a sequência num dia sem estudo.`,
-          `**🎫 VIP** (aparece com a CNH): vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Lugares dos EUA) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
+        ],
+        sections: [
+          {
+            title: 'Pacotes de palavras',
+            bullets: [
+              `Temas extras de 30 palavras, em 4 prateleiras: 🧃 Básicos (${fmt(SHELVES[0].price)} ⛽), 🥨 Do dia a dia, ☕ Especiais e 🎁 Premium. Temas grandes vêm em níveis (Saúde 1, Saúde 2…), cada um numa prateleira acima, e nenhuma palavra de pacote repete o mapa.`,
+              'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
+              'Os pacotes são um estudo extra, com a **cota extra** de palavras novas: do mesmo tamanho das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia e dividida com as 🃏 Palavras-coringa, o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
+              'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
+              `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
+            ],
+          },
+          {
+            title: '🏋️ Treinar as palavras',
+            bullets: [
+              'Na tela do pacote, treina até 20 palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia; acertar de novo no mesmo dia não mexe na agenda, e errar volta o card para 🔴.',
+            ],
+          },
+          {
+            title: '🎧 Ditados temáticos',
+            bullets: [
+              `Custam ${fmt(DICTATION_PACK_PRICE)} ⛽ cada: aeroporto, restaurante e hotel, com 20 frases cada.`,
+            ],
+          },
+          {
+            title: '🛞 Estepe',
+            bullets: [
+              `Custa ${fmt(SPARE_TIRE.price)} ⛽ e salva a sequência num dia sem estudo.`,
+            ],
+          },
+          {
+            title: '🎫 VIP',
+            bullets: [
+              `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Lugares dos EUA) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
+            ],
+          },
         ],
       },
       {
@@ -538,26 +623,106 @@ export const MANUAL: ManualGroup[] = [
         id: 'dashboard',
         title: '📊 Dashboard',
         bullets: [
-          'Fica na barra de baixo: palavras por cor, dias seguidos, tempo de estudo, revisões dos próximos 7 dias, acertos, palavras mais difíceis e desempenho por tema.',
-          '**🧭 Acumulado histórico:** tudo desde o primeiro dia.',
-          '**⏱️ Tempo de estudo:** minutos dos últimos 7 dias, com uma linha tracejada na sua média histórica e as duas médias embaixo. As médias contam só os dias em que você estudou. Toque no gráfico para ver o valor da média.',
-          '**🔥 Constância:** dias seguidos, dias de estudo, tempo total e o calendário das últimas 12 semanas (estudou, 🛞 estepe, 🏨 hotel, parado). Quanto mais km no dia, mais escuro o quadrado. Embaixo, maior sequência, estepes usados e dias de hotel, desde o primeiro dia, e quantos dias das 12 semanas tiveram estudo.',
-          '**Recomeço:** se você ficar 14 dias ou mais sem estudar (sem estepe nem hotel), o percentual de dias com estudo da Constância volta a contar do dia da sua volta. Nada é apagado.',
-          '**🎯 Acertos:** suas notas (Errei, Difícil, Bom, Fácil e ⭐ Super Fácil) em barras: histórico × últimos 30 dias de estudo (dias parados ficam de fora). Embaixo, o total de cada nota desde o começo e os acertos, respostas e uso da tradução dos últimos 30 dias de estudo.',
-          '**📝 Provas:** cada prova, com tentativas, melhor nota, média geral (todas as tentativas terminadas; as que você deixou no meio ficam fora) e evolução.',
-          '**🔍 Padrões de erros:** os erros de gramática e de ortografia nas provas e no dia a dia, lado a lado em barras (em % dos erros de cada lado). Mostra o erro mais frequente para treinar antes da próxima prova e, em cada tipo, os últimos erros e o atalho para treinar.',
-          '**📝 Provas:** os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo. Os mini-chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
-          'Todos os blocos do Dashboard começam fechados: toque no que quiser ver.',
-          '**🧗 Palavras mais difíceis:** até 30, separadas por tema (primeiro os temas com mais palavras 🔴, depois os que somam mais erros, depois os com mais palavras, depois em ordem alfabética). Erros de forma ficam de fora.',
+          'Fica na barra de baixo. Todos os blocos começam fechados: toque no que quiser ver. Cada um tem um ⓘ com a explicação.',
           'As barras seguem a ordem do semáforo: vermelho, amarelo, verde.',
-          'Toque numa barra de 🚦 Suas palavras ou 🏷️ Por tema para ampliar: o amarelo e o verde se dividem em **frágil** (claro) e **firme** (escuro), com a legenda de quanto é frágil ou firme e quando essas palavras voltam. Toque de novo para voltar às três cores.',
-          '**📅 Revisões dos próximos dias:** a coluna de hoje mostra em tom claro as revisões que não cabem na meta. Elas somam, também em tom claro, na coluna de amanhã. Toque numa barra para ver quantas revisões do dia vêm de cada cidade, prateleira da lojinha ou trilha (sem mostrar as palavras).',
-          'Cada bloco tem um ⓘ com a explicação.',
-          '**💎 Platina:** ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas; toque na linha para ver cada uma) e baralhos do 🕵️ Who am I? (🥇 = 210 de 300) e mini chefões da lojinha (todos os pacotes; toque na linha para ver cada prateleira) (pacote novo aumenta a conta). Oficina, Zé Ferrugem e Rádio não contam. Conquistada, não se perde mais.',
-          '**💯 Zerar o app:** 100% em todas as provas do app, valendo a melhor nota de cada uma. Os blocos pesam 60% (Viagem), 25% (Autoescola e trilhas) e 15% (Lojinha); dentro de cada um, cada prova pesa pelo número de perguntas. Toque num bloco para ver as provas mais perto dos 100%. Chegando a 100%, você ganha o título 🌟 Lenda da Estrada, que fica para sempre.',
-          '**📚 Tamanho do vocabulário:** quantas palavras, cards e frases o app traz (mapa por trecho, lojinha por prateleira e Autoescola) e, se você tiver, os seus cards do 🧤 Porta-luvas e do 📻 Rádio. Os números crescem sozinhos com cada cidade ou pacote novo.',
-          '**⛽ Extrato do combustível:** entradas (km do estudo, chefões, aduanas, gabaritos, rival, hotel) e saídas (pacotes, ditados, estepes, vouchers) por tipo, com os lançamentos de cada dia. Escolha o período nos botões; o saldo no fim de um período que termina hoje é o mesmo ⛽ do Início.',
-          '**🗓️ Relatório por período:** mensal e anual, comparando com o período anterior.',
+        ],
+        sections: [
+          {
+            title: '🧭 Acumulado histórico',
+            bullets: ['No topo da tela: tudo desde o primeiro dia.'],
+          },
+          {
+            title: '🚦 Suas palavras e 🏷️ Por tema',
+            bullets: [
+              'Suas palavras por cor e, em Por tema, separadas por tema com o percentual de acertos (✔️).',
+              'Toque numa barra para ampliar: o amarelo e o verde se dividem em **frágil** (claro) e **firme** (escuro), com a legenda de quanto é frágil ou firme e quando essas palavras voltam. Toque de novo para voltar às três cores.',
+            ],
+          },
+          {
+            title: '🔥 Constância',
+            bullets: [
+              'Dias seguidos, dias de estudo, tempo total e o calendário das últimas 12 semanas (estudou, 🛞 estepe, 🏨 hotel, parado). Quanto mais km no dia, mais escuro o quadrado.',
+              'Embaixo, maior sequência, estepes usados e dias de hotel, desde o primeiro dia, e quantos dias das 12 semanas tiveram estudo.',
+              '**Recomeço:** se você ficar 14 dias ou mais sem estudar (sem estepe nem hotel), o percentual de dias com estudo volta a contar do dia da sua volta. Nada é apagado.',
+            ],
+          },
+          {
+            title: '⏱️ Tempo de estudo',
+            bullets: [
+              'Minutos dos últimos 7 dias, com uma linha tracejada na sua média histórica e as duas médias embaixo.',
+              'As médias contam só os dias em que você estudou. Toque no gráfico para ver o valor da média.',
+            ],
+          },
+          {
+            title: '📅 Revisões dos próximos dias',
+            bullets: [
+              'A coluna de hoje mostra em tom claro as revisões que não cabem na meta. Elas somam, também em tom claro, na coluna de amanhã.',
+              'Toque numa barra para ver quantas revisões do dia vêm de cada cidade, prateleira da lojinha ou trilha (sem mostrar as palavras).',
+            ],
+          },
+          {
+            title: '🎯 Acertos',
+            bullets: [
+              'Suas notas (Errei, Difícil, Bom, Fácil e ⭐ Super Fácil) em barras: histórico × últimos 30 dias de estudo (dias parados ficam de fora).',
+              'Embaixo, o total de cada nota desde o começo e os acertos, respostas e uso da tradução dos últimos 30 dias de estudo.',
+            ],
+          },
+          {
+            title: '🔍 Padrões de erros',
+            bullets: [
+              'Os erros de gramática e de ortografia nas provas e no dia a dia, lado a lado em barras (em % dos erros de cada lado).',
+              'Mostra o erro mais frequente para treinar antes da próxima prova e, em cada tipo, os últimos erros e o atalho para treinar.',
+            ],
+          },
+          {
+            title: '🧗 Palavras mais difíceis',
+            bullets: [
+              'Até 30, separadas por tema: primeiro os temas com mais palavras 🔴, depois os que somam mais erros, depois os com mais palavras, depois em ordem alfabética.',
+              'Erros de forma ficam de fora.',
+            ],
+          },
+          {
+            title: '📚 Tamanho do vocabulário',
+            bullets: [
+              'Quantas palavras, cards e frases o app traz (mapa por trecho, lojinha por prateleira e Autoescola) e, se você tiver, os seus cards do 🧤 Porta-luvas e do 📻 Rádio.',
+              'Os números crescem sozinhos com cada cidade ou pacote novo.',
+            ],
+          },
+          {
+            title: '⛽ Extrato do combustível',
+            bullets: [
+              'Entradas (km do estudo, chefões, aduanas, gabaritos, rival, hotel) e saídas (pacotes, ditados, estepes, vouchers) por tipo, com os lançamentos de cada dia.',
+              'Escolha o período nos botões; o saldo no fim de um período que termina hoje é o mesmo ⛽ do Início.',
+            ],
+          },
+          {
+            title: '📝 Provas',
+            bullets: [
+              'Cada prova, com tentativas, melhor nota, média geral (todas as tentativas terminadas; as que você deixou no meio ficam fora) e evolução.',
+              'Os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo.',
+              'Os mini chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
+            ],
+          },
+          {
+            title: '💎 Platina',
+            bullets: [
+              'Ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas), baralhos do 🕵️ Who am I? (🥇 = 210 de 300) e mini chefões da lojinha (todos os pacotes; pacote novo aumenta a conta).',
+              'Toque nas linhas das trilhas e da lojinha para ver cada prova. Oficina, Zé Ferrugem e Rádio não contam.',
+              'Conquistada, não se perde mais.',
+            ],
+          },
+          {
+            title: '💯 Zerar o app',
+            bullets: [
+              '100% em todas as provas do app, valendo a melhor nota de cada uma.',
+              'Os blocos pesam 60% (Viagem), 25% (Autoescola e trilhas) e 15% (Lojinha); dentro de cada um, cada prova pesa pelo número de perguntas. Toque num bloco para ver as provas mais perto dos 100%.',
+              'Chegando a 100%, você ganha o título 🌟 Lenda da Estrada, que fica para sempre.',
+            ],
+          },
+          {
+            title: '🗓️ Relatório por período',
+            bullets: ['Mensal e anual, comparando com o período anterior.'],
+          },
         ],
       },
       {
@@ -712,19 +877,35 @@ export const topicId = (group: ManualGroup, topic: ManualTopic) => `${group.id}-
 
 export const SUMMARY_ID = 'resumo'
 
-/** Everything the search can find: the summary and every topic, with its plain text. */
+/** The id of a topic's sub-topic fold: "progresso-dashboard--2". */
+export const sectionId = (topic: string, index: number) => `${topic}--${index}`
+
+/**
+ * Everything the search can find: the summary, every topic and every sub-topic, with its plain
+ * text. A topic's entry holds only its own text; each sub-topic is an entry of its own, so the
+ * search opens the fold that holds the words.
+ */
 export function manualEntries(): ManualEntry[] {
   const summary: ManualEntry = { id: SUMMARY_ID, path: ['📌 Em resumo'], text: INTRO.map((i) => i.text).join('\n') }
-  return [summary, ...MANUAL.flatMap((group) => group.topics.map((topic) => ({
-    id: topicId(group, topic),
-    path: [group.title, topic.title],
-    text: plain([
-      topic.title,
-      topic.intro,
-      topic.widget === 'legs' ? LEGS.map((l) => `${l.cefr} ${l.name}: ${l.places}`).join('\n') : '',
-      ...topic.bullets,
-      topic.outro,
-      topic.table?.rows.map((r) => r.join(' ')).join('\n'),
-    ].filter(Boolean).join('\n')),
-  })))]
+  return [summary, ...MANUAL.flatMap((group) => group.topics.flatMap((topic) => {
+    const id = topicId(group, topic)
+    const own: ManualEntry = {
+      id,
+      path: [group.title, topic.title],
+      text: plain([
+        topic.title,
+        topic.intro,
+        topic.widget === 'legs' ? LEGS.map((l) => `${l.cefr} ${l.name}: ${l.places}`).join('\n') : '',
+        ...topic.bullets,
+        topic.outro,
+        topic.table?.rows.map((r) => r.join(' ')).join('\n'),
+      ].filter(Boolean).join('\n')),
+    }
+    const sections = (topic.sections ?? []).map((section, i): ManualEntry => ({
+      id: sectionId(id, i),
+      path: [group.title, topic.title, section.title],
+      text: plain([section.title, ...section.bullets].join('\n')),
+    }))
+    return [own, ...sections]
+  }))]
 }
