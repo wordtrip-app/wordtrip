@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import MoreText from './MoreText.tsx'
 import { dailyReminders, DEFAULT_MORNING, DEFAULT_NIGHT, googleCalendarLink, isTime, remindersIcs } from '../reminders/calendar.ts'
 
 // Ajustes → ⏲️ Lembretes na agenda: puts two daily reminders in the phone's own calendar, since a
@@ -27,7 +28,7 @@ export default function CalendarReminders() {
 
   return (
     <div className="settings-group">
-      <p>O WordTrip funciona sem servidor e sem internet, por isso não consegue tocar o celular sozinho num horário marcado. A saída é colocar dois lembretes diários na agenda do próprio celular: um de manhã e um último aviso à noite.</p>
+      <MoreText className="">O WordTrip funciona sem servidor e sem internet, por isso não consegue tocar o celular sozinho num horário marcado. A saída é colocar dois lembretes diários na agenda do próprio celular: um de manhã e um último aviso à noite.</MoreText>
       <div className="reminder-times">
         <label>☀️ Manhã <input type="time" value={morning} onChange={(e) => setMorning(e.target.value)} /></label>
         <label>🌙 Noite <input type="time" value={night} onChange={(e) => setNight(e.target.value)} /></label>
