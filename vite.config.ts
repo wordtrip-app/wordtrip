@@ -39,7 +39,7 @@ export default defineConfig({
     VitePWA({
       // prompt: the new version waits for the next launch or the 📢 "Atualizar agora" (src/pwa/update.ts).
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'icons/icon.svg'],
+      includeAssets: ['favicon.png'],
       manifest: {
         name: 'WordTrip',
         short_name: 'WordTrip',

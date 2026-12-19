@@ -80,7 +80,7 @@ rodar à mão quando entrarem verbos ou sinônimos novos).
   dicionário). Se nada aparecer em 15 s (código do app que nem carregou, banco que não abre), o
   `index.html` mostra sozinho "🛠️ O WordTrip não abriu" com o mesmo botão, em JavaScript puro.
 - Manifesto em português, `start_url` e `scope` iguais ao `base` (`/wordtrip/`, ou a variável
-  `BASE_PATH`). Ícones em `public/icons/`.
+  `BASE_PATH`). Ícones em `public/icons/` (alfinete de mapa com o motorhome, gerados de uma imagem 2048 px) e `public/favicon.png`.
 - Links compartilhados usam a própria origem do app (`APP_URL` em `share/cards.ts`), então seguem o
   site se ele mudar de endereço.
 

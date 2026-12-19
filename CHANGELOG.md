@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.140 | 19/12 | #224 | Melhoria | Ícone novo do app: alfinete de mapa com o motorhome, no estilo da capa |
 | 1.139 | 18/12 | #223 | Novidade | ℹ️ Sobre (1ª tela do cadastro, números do conteúdo em negrito), capa no Início, estepe e hotel embaixo do calendário, 📚 Tamanho do vocabulário e ⛽ Extrato do combustível no Dashboard |
 | 1.138 | 18/12 | #222 | Novidade | 🔁 Revisões: 4º filtro 🧭 Origem (mapa, temas da lojinha, Coringas, Porta-luvas, gêneros do Rádio) e quantidade dividida por igual entre as origens |
 | 1.137 | 18/12 | #221 | Melhoria | Diário: 📥 Para completar virou retrátil, fechado, com "N palavras" ao lado |
