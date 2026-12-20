@@ -156,14 +156,14 @@ const luchaNight: Sense = dialogue('mexico-city-lucha-libre', 'A night of lucha 
 
 export const mexicoCityDialogues: Sense[] = [metro, tacoStand, luchaNight]
 
-const artGuide = { name: 'Rosa, a guia de arte', icon: '👩🏽‍🎨' }
+const artGuide = { name: 'Paloma, a guia de arte', icon: '👩🏽‍🎨' }
 
 const blueHouse: Dialogue = {
-  scene: 'Rosa, an art guide, shows you the Blue House, where the painter Frida Kahlo lived.',
-  scenePt: 'Rosa, uma guia de arte, mostra a Casa Azul, onde morou a pintora Frida Kahlo.',
+  scene: 'Paloma, an art guide, shows you the Blue House, where the painter Frida Kahlo lived.',
+  scenePt: 'Paloma, uma guia de arte, mostra a Casa Azul, onde morou a pintora Frida Kahlo.',
   partner: artGuide,
   turns: [
-    { speaker: 'them', text: 'Welcome to the Blue House, where Frida Kahlo was born and lived. I’m Rosa, your guide.', pt: 'Bem-vindo à Casa Azul, onde Frida Kahlo nasceu e morou. Sou a Rosa, sua guia.' },
+    { speaker: 'them', text: 'Welcome to the Blue House, where Frida Kahlo was born and lived. I’m Paloma, your guide.', pt: 'Bem-vindo à Casa Azul, onde Frida Kahlo nasceu e morou. Sou a Paloma, sua guia.' },
     { speaker: 'you', text: 'Wow! Frida’s house is painted a ____ blue.', answer: 'vivid', accepted: ['bright', 'beautiful', 'strong'], wrong: ['vivacious', 'vividly', 'alive'], choiceOnly: true, pt: 'Uau! A casa da Frida é pintada de um azul vibrante.' },
     { speaker: 'them', text: 'Yes. Inside you can see her paintings, her clothes and her bed.', pt: 'Sim. Lá dentro dá para ver os quadros, as roupas e a cama dela.' },
     { speaker: 'you', text: 'I read that Frida painted more than fifty ____ of herself.', answer: 'portraits', accepted: ['pictures', 'paintings'], wrong: ['portrait', 'portraiture', 'portrays'], pt: 'Eu li que Frida pintou mais de cinquenta retratos de si mesma.' },
@@ -182,13 +182,13 @@ const blueHouse: Dialogue = {
     { speaker: 'them', text: 'That’s true. She also fought for women’s rights.', pt: 'É verdade. Ela também lutou pelos direitos das mulheres.' },
     { speaker: 'you', text: 'Yes, Frida believed that women and men should be ____.', answer: 'equal', wrong: ['equality', 'equally', 'same of'], pt: 'Sim, Frida acreditava que mulheres e homens deviam ser iguais.' },
     { speaker: 'them', text: 'You know a lot about her! Let’s go to the garden.', pt: 'Você sabe muito sobre ela! Vamos ao jardim.' },
-    { speaker: 'you', text: 'Thank you, Rosa. This house is full of stories.', wrong: ['Thank you, Rosa. This house is full with stories.', 'Thank you, Rosa. This house is fully of stories.', 'Thanks you, Rosa. This house is full of histories.'], pt: 'Obrigado, Rosa. Esta casa é cheia de histórias.' },
+    { speaker: 'you', text: 'Thank you, Paloma. This house is full of stories.', wrong: ['Thank you, Paloma. This house is full with stories.', 'Thank you, Paloma. This house is fully of stories.', 'Thanks you, Paloma. This house is full of histories.'], pt: 'Obrigado, Paloma. Esta casa é cheia de histórias.' },
   ],
 }
 
 const historicCenter: Dialogue = {
-  scene: 'Rosa, the art guide, walks with you around the historic center and shows you the murals of Diego Rivera.',
-  scenePt: 'Rosa, a guia de arte, caminha com você pelo centro histórico e mostra os murais de Diego Rivera.',
+  scene: 'Paloma, the art guide, walks with you around the historic center and shows you the murals of Diego Rivera.',
+  scenePt: 'Paloma, a guia de arte, caminha com você pelo centro histórico e mostra os murais de Diego Rivera.',
   partner: artGuide,
   turns: [
     { speaker: 'them', text: 'Today we are in the Zócalo, the main square. Five hundred years ago, this was the Aztec capital.', pt: 'Hoje estamos no Zócalo, a praça principal. Quinhentos anos atrás, aqui era a capital asteca.' },
@@ -216,8 +216,8 @@ const historicCenter: Dialogue = {
 }
 
 const dayOfTheDead: Dialogue = {
-  scene: 'It is the Day of the Dead. Rosa, the art guide, takes you through Coyoacán and the big city at night.',
-  scenePt: 'É Dia dos Mortos. Rosa, a guia de arte, leva você por Coyoacán e pela cidade grande à noite.',
+  scene: 'It is the Day of the Dead. Paloma, the art guide, takes you through Coyoacán and the big city at night.',
+  scenePt: 'É Dia dos Mortos. Paloma, a guia de arte, leva você por Coyoacán e pela cidade grande à noite.',
   partner: artGuide,
   turns: [
     { speaker: 'them', text: 'Welcome to Coyoacán! Today is the Day of the Dead, the most important party of the year.', pt: 'Bem-vindo a Coyoacán! Hoje é o Dia dos Mortos, a festa mais importante do ano.' },

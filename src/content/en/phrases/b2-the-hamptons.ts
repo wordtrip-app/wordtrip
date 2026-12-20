@@ -159,11 +159,11 @@ const dlg1: Sense = dialogue("the-hamptons-charity-gala", "A charity gala in the
 
 export const hamptonsDialogues: Sense[] = [dlg1]
 
-const chad = { name: "Chad Whitmore, o corretor de imóveis de luxo", icon: "🏡" }
+const chad = { name: "Preston Whitmore, o corretor de imóveis de luxo", icon: "🏡" }
 
 const boss1: Dialogue = {
-  scene: "Chad sells and rents beach houses to very rich people. He thinks the beach in front of his clients’ houses should be private, without tourists. He wants to debate it with you.",
-  scenePt: "O Chad vende e aluga casas de praia para gente muito rica. Ele acha que a praia na frente das casas dos clientes dele devia ser particular, sem turistas. Ele quer debater isso com você.",
+  scene: "Preston sells and rents beach houses to very rich people. He thinks the beach in front of his clients’ houses should be private, without tourists. He wants to debate it with you.",
+  scenePt: "O Preston vende e aluga casas de praia para gente muito rica. Ele acha que a praia na frente das casas dos clientes dele devia ser particular, sem turistas. Ele quer debater isso com você.",
   partner: chad,
   turns: [
     { speaker: 'them', text: "See that beach? My clients pay twenty million dollars for a house there. The sand in front should be theirs, not for tourists.", pt: "Está vendo aquela praia? Os meus clientes pagam vinte milhões de dólares por uma casa ali. A areia da frente devia ser deles, não dos turistas." },
@@ -185,14 +185,14 @@ const boss1: Dialogue = {
     { speaker: 'them', text: "Hmm. So what do you suggest?", pt: "Hmm. Então o que você sugere?" },
     { speaker: 'you', text: "Easy: every house has a perfectly ____ lawn. Keep the lawns private and the beach public.", answer: "manicured", wrong: ["manicure", "manufactured", "mannered"], pt: "Fácil: toda casa tem um gramado perfeitamente aparado. O gramado fica particular, e a praia, pública." },
     { speaker: 'them', text: "You’re tough. Fine, I’ll talk to my clients. Some of them, anyway.", pt: "Você é durão. Tá bom, vou falar com os meus clientes. Com alguns, pelo menos." },
-    { speaker: 'you', text: "Thank you, Chad. And next time, don’t turn your ____ up at the tourists.", answer: "nose", wrong: ["noses", "noise", "knows"], pt: "Obrigado, Chad. E da próxima vez, não torça o nariz para os turistas." },
+    { speaker: 'you', text: "Thank you, Preston. And next time, don’t turn your ____ up at the tourists.", answer: "nose", wrong: ["noses", "noise", "knows"], pt: "Obrigado, Preston. E da próxima vez, não torça o nariz para os turistas." },
     { speaker: 'them', text: "Ha! Deal. Enjoy the beach. The public part.", pt: "Ha! Fechado. Aproveite a praia. A parte pública." },
   ],
 }
 
 const boss2: Dialogue = {
-  scene: "Chad rented you a “charming summer house with an ocean view” for one week. It was nothing like the photos. Today you go to his office to talk about the money.",
-  scenePt: "O Chad alugou para você uma “charmosa casa de veraneio com vista para o mar” por uma semana. Não era nada como nas fotos. Hoje você vai ao escritório dele conversar sobre o dinheiro.",
+  scene: "Preston rented you a “charming summer house with an ocean view” for one week. It was nothing like the photos. Today you go to his office to talk about the money.",
+  scenePt: "O Preston alugou para você uma “charmosa casa de veraneio com vista para o mar” por uma semana. Não era nada como nas fotos. Hoje você vai ao escritório dele conversar sobre o dinheiro.",
   partner: chad,
   turns: [
     { speaker: 'them', text: "So, did you enjoy the lovely house I found for you?", pt: "E aí, gostou da casa linda que eu encontrei para você?" },
@@ -210,7 +210,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "OK, it’s not the quietest place. What do you want?", pt: "Tá, não é o lugar mais silencioso. O que você quer?" },
     { speaker: 'you', text: "Look, I have champagne taste on a beer ____. I want half of my money back.", answer: "budget", wrong: ["budge", "budgets", "bucket"], pt: "Olha, eu tenho gosto de rico e bolso de pobre. Quero metade do meu dinheiro de volta." },
     { speaker: 'them', text: "Half? Impossible! The owner never gives money back.", pt: "Metade? Impossível! O dono nunca devolve dinheiro." },
-    { speaker: 'you', text: "Chad, we ____ on the first night and ate sandwiches all week. We need that money.", answer: "overspent", wrong: ["overspend", "overspended", "overslept"], pt: "Chad, a gente gastou demais na primeira noite e comeu sanduíche a semana inteira. Precisamos desse dinheiro." },
+    { speaker: 'you', text: "Preston, we ____ on the first night and ate sandwiches all week. We need that money.", answer: "overspent", wrong: ["overspend", "overspended", "overslept"], pt: "Preston, a gente gastou demais na primeira noite e comeu sanduíche a semana inteira. Precisamos desse dinheiro." },
     { speaker: 'them', text: "Sandwiches in the Hamptons? That’s terrible. OK, thirty percent.", pt: "Sanduíche nos Hamptons? Que horror. Tá, trinta por cento." },
     { speaker: 'you', text: "Forty percent. And we want to watch a ____ match on Sunday, as your guests.", answer: "polo", wrong: ["pole", "pollo", "polos"], pt: "Quarenta por cento. E queremos ver uma partida de polo no domingo, como seus convidados." },
     { speaker: 'them', text: "Deal! You negotiate like a billionaire.", pt: "Fechado! Você negocia como um bilionário." },

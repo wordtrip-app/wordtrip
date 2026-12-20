@@ -157,14 +157,14 @@ const frontDesk: Sense = dialogue('miami-front-desk', 'At the hotel front desk',
 
 export const miamiDialogues: Sense[] = [coffeeWindow, nightclub, frontDesk]
 
-const marisol = { name: 'Tía Marisol, a dona do café cubano', icon: '👵🏽' }
+const marisol = { name: 'Tía Mercedes, a dona do café cubano', icon: '👵🏽' }
 
 const littleHavana: Dialogue = {
-  scene: 'In Little Havana, Tía Marisol, the owner of an old Cuban café, tells you the story of her family.',
-  scenePt: 'Em Little Havana, Tía Marisol, a dona de um velho café cubano, conta a história da família dela.',
+  scene: 'In Little Havana, Tía Mercedes, the owner of an old Cuban café, tells you the story of her family.',
+  scenePt: 'Em Little Havana, Tía Mercedes, a dona de um velho café cubano, conta a história da família dela.',
   partner: marisol,
   turns: [
-    { speaker: 'them', text: '¡Hola, mi amor! Welcome to my café. I’m Marisol, but everybody calls me Tía.', pt: 'Olá, meu amor! Bem-vindo ao meu café. Sou a Marisol, mas todo mundo me chama de Tía.' },
+    { speaker: 'them', text: '¡Hola, mi amor! Welcome to my café. I’m Mercedes, but everybody calls me Tía.', pt: 'Olá, meu amor! Bem-vindo ao meu café. Sou a Mercedes, mas todo mundo me chama de Tía.' },
     { speaker: 'you', text: 'Nice to meet you! In Little Havana, people drink Cuban ____ with a lot of sugar, right?', answer: 'espresso', accepted: ['coffee'], wrong: ['express', 'espressos', 'expresso of'], pt: 'Prazer! Em Little Havana, o pessoal toma cafezinho cubano com muito açúcar, né?' },
     { speaker: 'them', text: 'Yes! Sweet and strong. My parents brought this recipe from Havana in 1961.', pt: 'Isso! Doce e forte. Os meus pais trouxeram esta receita de Havana em 1961.' },
     { speaker: 'you', text: 'I read that many Cuban families ____ to Miami in the 1960s.', answer: 'immigrated', accepted: ['moved', 'came'], wrong: ['immigrate', 'immigrant', 'migrating'], pt: 'Eu li que muitas famílias cubanas imigraram para Miami nos anos 1960.' },
@@ -187,8 +187,8 @@ const littleHavana: Dialogue = {
 }
 
 const oceanDrive: Dialogue = {
-  scene: 'Tía Marisol walks with you on Ocean Drive and tells you how the old hotels came back to life.',
-  scenePt: 'Tía Marisol passeia com você pela Ocean Drive e conta como os velhos hotéis voltaram à vida.',
+  scene: 'Tía Mercedes walks with you on Ocean Drive and tells you how the old hotels came back to life.',
+  scenePt: 'Tía Mercedes passeia com você pela Ocean Drive e conta como os velhos hotéis voltaram à vida.',
   partner: marisol,
   turns: [
     { speaker: 'them', text: 'Today I’ll show you Ocean Drive. When I was young, it was very different.', pt: 'Hoje vou mostrar a Ocean Drive. Quando eu era jovem, era bem diferente.' },
@@ -214,8 +214,8 @@ const oceanDrive: Dialogue = {
 }
 
 const theBay: Dialogue = {
-  scene: 'On your last night in Miami, Tía Marisol takes you on her nephew’s boat on Biscayne Bay, and then to a party.',
-  scenePt: 'Na sua última noite em Miami, Tía Marisol leva você ao barco do sobrinho dela na baía de Biscayne e depois a uma festa.',
+  scene: 'On your last night in Miami, Tía Mercedes takes you on her nephew’s boat on Biscayne Bay, and then to a party.',
+  scenePt: 'Na sua última noite em Miami, Tía Mercedes leva você ao barco do sobrinho dela na baía de Biscayne e depois a uma festa.',
   partner: marisol,
   turns: [
     { speaker: 'them', text: 'Tonight my nephew takes us on his boat on the bay. Come!', pt: 'Hoje à noite o meu sobrinho leva a gente no barco dele pela baía. Venha!' },
@@ -236,8 +236,8 @@ const theBay: Dialogue = {
     { speaker: 'you', text: 'You’re from Santo André too? What a ____ world!', answer: 'small', wrong: ['little of', 'short', 'tiny'], pt: 'Você também é de Santo André? Que mundo pequeno!' },
     { speaker: 'them', text: 'Ha! Now everybody, raise your glass. It’s your last night with us.', pt: 'Ha! Agora todo mundo levante o copo. É a sua última noite com a gente.' },
     { speaker: 'you', text: 'Raise your glasses and ____ to our trip!', answer: 'toast', accepted: ['drink'], wrong: ['toasts', 'taste', 'roast'], pt: 'Levantem os copos e brindem à nossa viagem!' },
-    { speaker: 'them', text: 'To your trip! And come back to visit Tía Marisol!', pt: 'À sua viagem! E volte para visitar a Tía Marisol!' },
-    { speaker: 'you', text: 'Thank you for everything, Marisol. I will miss you!', wrong: ['Thank you for everything, Marisol. I will miss of you!', 'Thanks you for everything, Marisol. I will miss you!', 'Thank you for all, Marisol. I will lose you!'], pt: 'Obrigado por tudo, Marisol. Vou sentir saudade!' },
+    { speaker: 'them', text: 'To your trip! And come back to visit Tía Mercedes!', pt: 'À sua viagem! E volte para visitar a Tía Mercedes!' },
+    { speaker: 'you', text: 'Thank you for everything, Mercedes. I will miss you!', wrong: ['Thank you for everything, Mercedes. I will miss of you!', 'Thanks you for everything, Mercedes. I will miss you!', 'Thank you for all, Mercedes. I will lose you!'], pt: 'Obrigado por tudo, Mercedes. Vou sentir saudade!' },
   ],
 }
 

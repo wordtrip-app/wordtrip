@@ -108,7 +108,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:a1:12': {
-    boss: { name: 'Capitã Iara, do barco das Cataratas', icon: '🚤', about: 'Pilota o barco que chega pertinho das quedas. Só leva quem responde em inglês no meio do barulho da água, e a última pergunta vem com banho de cachoeira.' },
+    boss: { name: 'Comandante Jaci, do barco das Cataratas', icon: '🚤', about: 'Pilota o barco que chega pertinho das quedas. Só leva quem responde em inglês no meio do barulho da água, e a última pergunta vem com banho de cachoeira.' },
     curiosity: {
       pt: 'As Cataratas do Iguaçu têm cerca de 275 quedas. A maior é a Garganta do Diabo. Foz do Iguaçu fica na Tríplice Fronteira, onde o Brasil encontra a Argentina e o Paraguai.',
       en: 'Iguazu Falls has about 275 waterfalls. The biggest one is the Devil’s Throat. Foz do Iguaçu is on the Triple Frontier, where Brazil meets Argentina and Paraguay.',
@@ -227,7 +227,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:05': {
-    boss: { name: 'Rosa, a guia de arte', icon: '👩🏽‍🎨', about: 'Ela conhece cada quadro de Frida Kahlo, cada mural de Diego Rivera e cada esquina do centro histórico. Só deixa seguir viagem quem conversa com ela em inglês sobre arte, história e a vida na cidade grande.' },
+    boss: { name: 'Paloma, a guia de arte', icon: '👩🏽‍🎨', about: 'Ela conhece cada quadro de Frida Kahlo, cada mural de Diego Rivera e cada esquina do centro histórico. Só deixa seguir viagem quem conversa com ela em inglês sobre arte, história e a vida na cidade grande.' },
     curiosity: {
       pt: 'A Cidade do México foi construída em cima de Tenochtitlán, a capital asteca, que ficava numa ilha no meio de um lago. Como o solo é mole, a cidade afunda alguns centímetros por ano, e dá para ver a catedral do Zócalo levemente torta. A casa de Frida Kahlo, a Casa Azul, virou museu em 1958.',
       en: 'Mexico City was built on top of Tenochtitlán, the Aztec capital, which stood on an island in the middle of a lake. Because the ground is soft, the city sinks a few centimeters every year, and you can see that the cathedral in the Zócalo leans a little. Frida Kahlo’s home, the Blue House, became a museum in 1958.',
@@ -241,7 +241,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:07': {
-    boss: { name: 'Grace, a astronauta', icon: '👩🏽‍🚀', about: 'Engenheira e ex-piloto, ela já foi à Estação Espacial e hoje treina os novos astronautas da NASA em Houston. Só deixa seguir viagem quem conversa com ela em inglês sobre o espaço, a ciência e o futuro.' },
+    boss: { name: 'Kendra, a astronauta', icon: '👩🏽‍🚀', about: 'Engenheira e ex-piloto, ela já foi à Estação Espacial e hoje treina os novos astronautas da NASA em Houston. Só deixa seguir viagem quem conversa com ela em inglês sobre o espaço, a ciência e o futuro.' },
     curiosity: {
       pt: 'A primeira palavra dita da Lua, em 1969, foi "Houston": Neil Armstrong avisou "Houston, Tranquility Base here. The Eagle has landed." O Centro Espacial Johnson, onde fica o Controle da Missão, treina os astronautas americanos desde os anos 1960. Houston também tem o maior complexo médico do mundo, o Texas Medical Center.',
       en: 'The first word spoken from the Moon, in 1969, was "Houston": Neil Armstrong said "Houston, Tranquility Base here. The Eagle has landed." The Johnson Space Center, home of Mission Control, has trained American astronauts since the 1960s. Houston also has the largest medical complex in the world, the Texas Medical Center.',
@@ -262,7 +262,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:10': {
-    boss: { name: 'Tía Marisol, a dona do café cubano', icon: '👵🏽', about: 'Ela chegou de Havana ainda criança e há cinquenta anos serve cafezinho na janelinha do seu café em Little Havana. Só deixa seguir viagem quem conversa com ela em inglês sobre a história da família, a Ocean Drive e a noite de Miami.' },
+    boss: { name: 'Tía Mercedes, a dona do café cubano', icon: '👵🏽', about: 'Ela chegou de Havana ainda criança e há cinquenta anos serve cafezinho na janelinha do seu café em Little Havana. Só deixa seguir viagem quem conversa com ela em inglês sobre a história da família, a Ocean Drive e a noite de Miami.' },
     curiosity: {
       pt: 'Miami Beach tem a maior coleção de prédios Art Deco do mundo: são centenas de hotéis dos anos 1930 pintados em tons pastel. Desde os anos 1960, milhares de cubanos chegaram à cidade, e o bairro de Little Havana virou o coração dessa comunidade. Hoje, mais da metade dos moradores de Miami fala espanhol em casa.',
       en: 'Miami Beach has the largest collection of Art Deco buildings in the world: hundreds of hotels from the 1930s painted in pastel colors. Since the 1960s, thousands of Cubans have arrived in the city, and the Little Havana neighborhood became the heart of that community. Today, more than half of the people in Miami speak Spanish at home.',
@@ -311,7 +311,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:17': {
-    boss: { name: "Grace, a tecelã navajo", icon: "🧶", about: "Ela tece tapetes como a mãe e a avó, cria ovelhas perto das grandes rochas e conhece todas as histórias do vale. Só deixa seguir viagem quem conversa com ela em inglês, com respeito, sobre a terra, as tradições e o cinema do Velho Oeste." },
+    boss: { name: "Nizhoni, a tecelã navajo", icon: "🧶", about: "Ela tece tapetes como a mãe e a avó, cria ovelhas perto das grandes rochas e conhece todas as histórias do vale. Só deixa seguir viagem quem conversa com ela em inglês, com respeito, sobre a terra, as tradições e o cinema do Velho Oeste." },
     curiosity: {
       pt: "Monument Valley fica dentro da Nação Navajo, na divisa entre Utah e Arizona, e o nome navajo quer dizer “vale entre as rochas”. O diretor John Ford filmou sete faroestes ali, a partir de No Tempo das Diligências (1939), e foi na estrada que leva ao vale que Forrest Gump decidiu parar de correr. Curiosidade: no verão, a Nação Navajo adianta o relógio e o resto do Arizona não, então o horário muda quando você entra na reserva.",
       en: "Monument Valley is inside the Navajo Nation, on the border between Utah and Arizona, and its Navajo name means “valley between the rocks”. Director John Ford filmed seven westerns there, starting with Stagecoach (1939), and it was on the road to the valley that Forrest Gump decided to stop running. Fun fact: in summer, the Navajo Nation moves its clocks forward and the rest of Arizona does not, so the time changes when you enter the reservation.",
@@ -430,7 +430,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:08': {
-    boss: { name: "Earl, o fazendeiro de Montana", icon: "🦬", about: "Ele cria gado na divisa do parque há cinquenta anos, não gosta nada dos lobos e ainda é dono do camping da entrada. Só deixa seguir viagem quem debate com ele em inglês sobre a natureza e defende a vaga reservada sem perder a calma." },
+    boss: { name: "Clyde, o fazendeiro de Montana", icon: "🦬", about: "Ele cria gado na divisa do parque há cinquenta anos, não gosta nada dos lobos e ainda é dono do camping da entrada. Só deixa seguir viagem quem debate com ele em inglês sobre a natureza e defende a vaga reservada sem perder a calma." },
     curiosity: {
       pt: "Yellowstone foi o primeiro parque nacional do mundo, criado em 1872. Ele fica em cima de um supervulcão e guarda cerca de metade dos gêiseres do planeta; o Old Faithful entra em erupção mais ou menos a cada hora e meia. Os lobos sumiram do parque nos anos 1920 e foram trazidos de volta em 1995: com eles, os alces mudaram de comportamento, e salgueiros e castores voltaram às margens dos rios.",
       en: "Yellowstone was the world’s first national park, created in 1872. It sits on a supervolcano and has about half of the planet’s geysers; Old Faithful erupts roughly every hour and a half. Wolves disappeared from the park in the 1920s and were brought back in 1995: with them, the elk changed their behavior, and willows and beavers returned to the riverbanks.",
@@ -458,7 +458,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:12': {
-    boss: { name: "Hank, o vendedor de carros usados", icon: "🚗", about: "Trabalhou vinte anos na linha de montagem e hoje vende carros usados. Tem opinião sobre tudo, de robôs a sindicatos. Só deixa seguir viagem quem discute com ele em inglês, sobre empregos e sobre a van que ele vendeu, sem perder a calma." },
+    boss: { name: "Duane, o vendedor de carros usados", icon: "🚗", about: "Trabalhou vinte anos na linha de montagem e hoje vende carros usados. Tem opinião sobre tudo, de robôs a sindicatos. Só deixa seguir viagem quem discute com ele em inglês, sobre empregos e sobre a van que ele vendeu, sem perder a calma." },
     curiosity: {
       pt: "Em 1913, Henry Ford criou perto de Detroit a linha de montagem móvel, e a cidade virou a capital mundial do automóvel. Em 1959, nasceu aqui a gravadora Motown, que lançou estrelas da música soul. Depois, a população caiu de quase 1,9 milhão para cerca de 640 mil e, em 2013, a cidade pediu a maior falência municipal da história dos Estados Unidos. Hoje dá a volta por cima, com hortas em terrenos vazios e um centro cheio de vida. Curiosidade: do outro lado do rio, a cidade canadense de Windsor fica ao sul de Detroit.",
       en: "In 1913, Henry Ford created the moving assembly line near Detroit, and the city became the car capital of the world. In 1959, the Motown record label was born here and made soul music stars famous. Later, the population fell from almost 1.9 million to about 640,000, and in 2013 the city filed for the largest city bankruptcy in American history. Today it is bouncing back, with gardens on empty lots and a lively downtown. Fun fact: across the river, the Canadian city of Windsor is south of Detroit.",
@@ -535,7 +535,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:23': {
-    boss: { name: "Chad Whitmore, o corretor de imóveis de luxo", icon: "🏡", about: "Vende e aluga mansões de praia para milionários e acha que a areia na frente delas devia ser só dos clientes. Só deixa seguir viagem quem debate com ele em inglês sobre quem é dono da praia e pechincha o aluguel de uma casa que não era nada como nas fotos." },
+    boss: { name: "Preston Whitmore, o corretor de imóveis de luxo", icon: "🏡", about: "Vende e aluga mansões de praia para milionários e acha que a areia na frente delas devia ser só dos clientes. Só deixa seguir viagem quem debate com ele em inglês sobre quem é dono da praia e pechincha o aluguel de uma casa que não era nada como nas fotos." },
     curiosity: {
       pt: "Os Hamptons são um conjunto de vilas na ponta leste de Long Island, a umas duas ou três horas de Nova York. Começaram como vilas de agricultores e pescadores no século 17 e, no fim do século 19, viraram o refúgio de verão das famílias ricas da cidade. Hoje, muitas casas custam dezenas de milhões de dólares e ficam escondidas atrás de cercas vivas de vários metros de altura. No verão, a estrada fica tão cheia que muita gente chega de helicóptero.",
       en: "The Hamptons are a group of villages at the eastern end of Long Island, about two or three hours from New York. They began as farming and fishing villages in the 1600s, and at the end of the 1800s they became the summer getaway of the city’s rich families. Today, many houses cost tens of millions of dollars and hide behind hedges several meters tall. In summer, the road gets so busy that many people arrive by helicopter.",
