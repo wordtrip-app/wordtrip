@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.144 | 20/12 | #PR | Novidade | 🖌️ Funilaria, parte 1: 🖌️ no card marca para personalizar; edição do card (tradução, frases do app com ↺ restaurar, até 2 frases suas com ↻ frases reais do app e do dicionário, significado, ⚓ âncora, sinônimos, antônimo, formas) guardada por cima do original (tabela `customizations`, entra no seguro e no sync) |
+| 1.144 | 20/12 | #228 | Novidade | 🖌️ Funilaria, parte 1: 🖌️ no card marca para personalizar; edição do card (tradução, frases do app com ↺ restaurar, até 2 frases suas com ↻ frases reais do app e do dicionário, significado, ⚓ âncora, sinônimos, antônimo, formas) guardada por cima do original (tabela `customizations`, entra no seguro e no sync) |
 | 1.143 | 20/12 | #227 | Correção | Chefões com nome repetido renomeados: Foz do Iguaçu (Comandante Jaci), Houston (Kendra), Cidade do México (Paloma), Miami (Tía Mercedes), Monument Valley (Nizhoni), Yellowstone (Clyde), Detroit (Duane), The Hamptons (Preston Whitmore) |
 | 1.142 | 19/12 | #226 | Melhoria | Manual com sub-retráteis nos tópicos longos (Dashboard, Lojinha, Diário, Rádio, Nota); textos longos de Ajustes em 2 linhas + mais; botão ímpar ocupa a linha inteira |
 | 1.141 | 19/12 | #225 | Correção | Ícone do app menor dentro do quadrado: o alfinete e a linha tracejada não são mais cortados |
