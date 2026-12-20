@@ -18,7 +18,7 @@ describe('Autoescola and Painel do motorhome buttons', () => {
   it('shows every button from day one, the locked ones at the end in the order they open', () => {
     const start = tripState([], 'zero')
     expect(labels('school', start)).toEqual(['Habilitação', 'Gramática', 'Coringas', 'Números', 'Direções', 'Ditado', 'IPA', 'Who am I?'])
-    expect(labels('panel', start)).toEqual(['Favoritos', 'Lojinha', 'Porta‑luvas', 'Caravana', 'Oficina', 'Hotel', 'Revisões', 'Rádio'])
+    expect(labels('panel', start)).toEqual(['Favoritos', 'Funilaria', 'Lojinha', 'Porta‑luvas', 'Caravana', 'Oficina', 'Hotel', 'Revisões', 'Rádio'])
     expect(blockButtons('panel', start).at(-1)?.status).toBe('locked')
   })
 
@@ -29,7 +29,7 @@ describe('Autoescola and Painel do motorhome buttons', () => {
 
   it('moves a feature up to its place once it opens', () => {
     const manaus = tripState(['school:cnh', 'en:a1:01', 'en:a1:02', 'en:a1:06', 'en:a1:08'].map(won), 'zero')
-    expect(labels('panel', manaus)).toEqual(['Revisões', 'Oficina', 'Favoritos', 'Lojinha', 'Porta‑luvas', 'Hotel', 'Caravana', 'Rádio'])
+    expect(labels('panel', manaus)).toEqual(['Revisões', 'Oficina', 'Favoritos', 'Funilaria', 'Lojinha', 'Porta‑luvas', 'Hotel', 'Caravana', 'Rádio'])
     expect(blockButtons('panel', manaus).at(-1)?.status).toBe('locked') // Rádio opens at Foz
   })
 })

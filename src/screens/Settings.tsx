@@ -22,6 +22,7 @@ import { dailySplit } from '../study/session.ts'
 import { recordingFiles, recordingsZip, zipFileName } from '../recordings/export.ts'
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
 import { routeDestination } from '../game/homeCity.ts'
+import { SUGGESTIONS_FORM } from '../suggestions.ts'
 
 const MIN_CARDS_PER_DAY = 10
 const MAX_CARDS_PER_DAY = 100
@@ -40,9 +41,6 @@ function Segmented<T extends string>({ value, options, onChange, label }: {
     </div>
   )
 }
-
-/** Google Form where testers send bugs and ideas. */
-const SUGGESTIONS_FORM = 'https://forms.gle/ozPqL1DLLANdmAUy8'
 
 export default function Settings() {
   const settings = useLiveQuery(getSettings)

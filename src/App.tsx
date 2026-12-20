@@ -20,6 +20,7 @@ import Placement from './screens/Placement.tsx'
 import Revisit from './screens/Revisit.tsx'
 import Onboarding from './screens/Onboarding.tsx'
 import CardView from './screens/CardView.tsx'
+import Bodyshop from './screens/Bodyshop.tsx'
 import BodyshopEdit from './screens/BodyshopEdit.tsx'
 import Favorites from './screens/Favorites.tsx'
 import Reviews from './screens/Reviews.tsx'
@@ -150,6 +151,7 @@ export default function App() {
             <Route path="/favoritos" element={<Favorites />} />
             <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />
             <Route path="/card/:id" element={<CardView />} />
+            <Route path="/funilaria" element={<Bodyshop />} />
             <Route path="/funilaria/:id" element={<BodyshopEdit />} />
             <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
             <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />

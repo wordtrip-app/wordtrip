@@ -208,3 +208,46 @@ export function draftProblems(original: Sense, draft: Draft): string[] {
   if (!draft.definition.trim()) problems.push('O significado não pode ficar vazio.')
   return problems
 }
+
+// ---- The Funilaria page and the correction sent to the app --------------------------------------
+
+/** The two lists of the page: marked and not changed yet (oldest first), and personalized. */
+export function bodyshopLists(rows: Customization[]): { toDo: Customization[]; done: Customization[] } {
+  const toDo = rows.filter((r) => !r.editedAt).sort((a, b) => +a.markedAt - +b.markedAt)
+  const done = rows.filter((r) => r.editedAt)
+  return { toDo, done }
+}
+
+/** What was changed, short, for the tag of a personalized word ("2 frases · tradução"). */
+export function changeTags(c: Customization): string {
+  const sentences = Object.keys(c.sentences ?? {}).length + (c.extra?.length ?? 0)
+  return [
+    sentences ? `${sentences} ${sentences === 1 ? 'frase' : 'frases'}` : '',
+    c.translationPt !== undefined ? 'tradução' : '',
+    c.definition !== undefined || c.definitionPt !== undefined ? 'significado' : '',
+    c.synonyms !== undefined || c.antonym !== undefined || c.forms !== undefined ? 'mais' : '',
+  ].filter(Boolean).join(' · ')
+}
+
+/**
+ * The text of "📤 Enviar correção para o app": the word and each change (app's version → the
+ * learner's), ready to paste in the suggestions form.
+ */
+export function correctionText(original: Sense, c: Customization): string {
+  const lines = [`🖌️ Funilaria: ${original.lemma} (${original.id})`]
+  const change = (label: string, before: string | undefined, after: string | undefined) => {
+    if (after !== undefined) lines.push(`${label}: "${before ?? ''}" → "${after}"`)
+  }
+  change('Tradução', original.translationPt, c.translationPt)
+  change('Significado', original.definition, c.definition)
+  change('Tradução do significado', original.definitionPt, c.definitionPt)
+  for (const [i, s] of Object.entries(c.sentences ?? {})) {
+    const e = original.examples[Number(i)]
+    lines.push(`Frase ${Number(i) + 1}: "${e ? full(e) : ''}" → "${s.text.replace('____', s.answer)}"${s.pt ? ` (${s.pt})` : ''}`)
+  }
+  for (const s of c.extra ?? []) lines.push(`Frase nova: "${s.text.replace('____', s.answer)}"${s.pt ? ` (${s.pt})` : ''}`)
+  change('Sinônimos', original.synonyms.join(', '), c.synonyms?.join(', '))
+  change('Antônimo', original.antonym, c.antonym)
+  if (c.forms) lines.push(`Formas do verbo: ${c.forms.thirdPerson}, ${c.forms.past}, ${c.forms.pastParticiple}, ${c.forms.ing}`)
+  return lines.join('\n')
+}

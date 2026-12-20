@@ -40,7 +40,7 @@ export default function BodyshopBrush({ senseId, inStudy }: { senseId: string; i
         <span className="bodyshop-toast" role="status">
           {note === 'edited' ? '🖌️ Card personalizado por você. Edite quando quiser na Funilaria.' : '🖌️ Foi para a Funilaria.'}
           {!inStudy && note === 'marked' && <> <Link to={edit}>Personalizar agora</Link></>}
-          {inStudy && note === 'marked' && ' Personalize quando quiser.'}
+          {inStudy && note === 'marked' && ' Personalize quando quiser no 🎛️ Painel.'}
         </span>
       )}
     </>
