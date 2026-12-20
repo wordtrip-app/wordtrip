@@ -11,8 +11,8 @@ export const BLOCK_VISIBLE = 4
 export type BlockId = 'school' | 'panel'
 
 export interface PracticeButton {
-  /** A panel feature, or one of the pages that are always open (Habilitação, Favoritos). */
-  id: FeatureId | 'license' | 'favorites'
+  /** A panel feature, or one of the pages that are always open (Habilitação, Favoritos, Funilaria). */
+  id: FeatureId | 'license' | 'favorites' | 'bodyshop'
   icon: string
   /** Short (one word when it can be): the full name stays on the page itself. */
   label: string
@@ -42,6 +42,7 @@ export const BLOCKS: Record<BlockId, PracticeButton[]> = {
     feature('reviews', 'Revisões'),
     feature('workshop', 'Oficina'),
     { id: 'favorites', icon: '⭐', label: 'Favoritos', to: '/favoritos' },
+    { id: 'bodyshop', icon: '🖌️', label: 'Funilaria', to: '/funilaria' },
     feature('shop', 'Lojinha'),
     // Non-breaking hyphen: the label stays one word, on one line.
     feature('glovebox', 'Porta‑luvas'),
@@ -67,7 +68,7 @@ export type PracticeEntry = PracticeButton & { status: Exclude<FeatureStatus, 'h
  */
 export function blockButtons(block: BlockId, trip: TripState, dev = false): PracticeEntry[] {
   const status = (b: PracticeButton): PracticeEntry['status'] =>
-    b.id === 'license' || b.id === 'favorites' ? 'open' : featureStatus(b.id, trip, dev) === 'open' ? 'open' : 'locked'
+    b.id === 'license' || b.id === 'favorites' || b.id === 'bodyshop' ? 'open' : featureStatus(b.id, trip, dev) === 'open' ? 'open' : 'locked'
   const entries = BLOCKS[block].map((b) => ({ ...b, status: status(b) }))
   const opens = (b: PracticeEntry) => milestoneOrder(FEATURES.find((f) => f.id === b.id)!.opens)
   const open = entries.filter((b) => b.status === 'open')

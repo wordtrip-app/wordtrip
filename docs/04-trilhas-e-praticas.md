@@ -228,16 +228,22 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   palavra; 70% → **75 ⛽** e conquista no Mural. Mesmas palavras até vencer; depois volta com outras
   10 (`schoolLessons` `rival:N`).
 
-## 🖌️ Funilaria (`src/bodyshop/`, tela `BodyshopEdit`, `/funilaria/:id`)
+## 🖌️ Funilaria (`src/bodyshop/`, telas `Bodyshop` em `/funilaria` e `BodyshopEdit` em `/funilaria/:id`)
 
 O aluno personaliza os cards do app (só cards de palavra; frases prontas, minidiálogos e as
 palavras próprias do Diário ficam de fora: estas se editam no Diário).
 
 - **🖌️ no card** (depois de responder, card aberto dos ⭐ Favoritos e Dicionário), ao lado da ☆ e da
   🚨: apagado; o toque **marca** o card para a Funilaria (acende, aviso "Foi para a Funilaria"
-  com "Personalizar agora"). Tocar de novo num card só marcado tira a marca. Card já personalizado:
+  com "Personalizar agora"; no estudo, "Personalize quando quiser no 🎛️ Painel"). Tocar de novo num card só marcado tira a marca. Card já personalizado:
   o toque abre a edição. No meio do estudo (e no Dicionário aberto do card) o 🖌️ só marca: nunca
   tira o aluno do card, porque a resposta só é salva no Continuar.
+- **Página 🖌️ Funilaria** (botão no 🎛️ Painel, sempre aberto, como os ⭐ Favoritos): busca de
+  qualquer palavra já vista (card do app; escolher abre a edição); retrátil **📌 Para
+  personalizar** (marcadas e ainda sem mudança, mais antigas primeiro, com a data; aberto quando
+  tem alguma) e **✅ Personalizadas** (fechado; sub-retráteis por tema, fechados, com "N 🔴1 🟡2";
+  dentro, ordem alfabética com etiqueta do que mudou: "2 frases · tradução · significado · mais",
+  `changeTags`). Tocar na palavra abre a edição.
 - **Edição** (esqueleto do card, já preenchido com o card como o aluno vê hoje): a palavra fica
   travada (🔒); tradução da palavra; as frases do app, cada uma com ✏️ Editar (texto, lacuna por
   toque quando o app não acha a palavra, tradução) e ↺ Restaurar original; até **2 frases do aluno**
@@ -251,6 +257,10 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   O conteúdo nunca muda: a versão do aluno é uma camada por cima (`overlay.ts`, aplicada na memória
   ao abrir o app e a cada mudança da tabela, inclusive seguro e sync). Correção futura do app num
   campo que o aluno não mexeu chega a ele. Salvar sem nenhuma diferença deixa o card só marcado.
+- **📤 Enviar correção para o app** (na edição de um card já personalizado; opcional): copia as
+  mudanças ("original" → "do aluno", `correctionText`) e abre o formulário de 💡 Sugestões para
+  colar; se o navegador não deixa copiar, mostra o texto para copiar à mão. O formulário não vem
+  preenchido (`SUGGESTIONS_FORM` em `src/suggestions.ts` é o link curto).
 - **Onde vale:** em todo lugar que mostra o card (estudo, 🔁 Revisões, provas, chefões). Frase
   editada fica na mesma posição; as do aluno entram depois e se revezam com as outras. O progresso
   (semáforo e agenda) não muda. Exceções: o **🎧 Ditado** usa só as frases do app (`own`), e o

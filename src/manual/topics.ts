@@ -169,7 +169,7 @@ export const MANUAL: ManualGroup[] = [
           '**➕ Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), nota de uso, o outro sotaque, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
           'Toque na ☆ ao lado da palavra para guardá-la nos ⭐ Favoritos.',
           'Toque na 🚨 quando tiver dificuldade com a palavra: ela acende e a palavra vai para a 🔧 Oficina, na frente da fila.',
-          'Toque no 🖌️ para levar o card à **🖌️ Funilaria** e personalizá-lo do seu jeito. No meio do estudo ele só marca; o card já personalizado abre a edição pelos ⭐ Favoritos ou pelo Dicionário.',
+          'Toque no 🖌️ para levar o card à **🖌️ Funilaria** e personalizá-lo do seu jeito. No meio do estudo ele só marca; depois, abra a 🖌️ Funilaria no 🎛️ Painel.',
           '**Erro de forma:** se você escreveu a palavra certa na forma errada (work no lugar de works), a resposta conta como Difícil, não pinta 🔴 e não vai para a Oficina.',
         ],
       },
@@ -314,7 +314,7 @@ export const MANUAL: ManualGroup[] = [
           'A **prova da CNH** tem 30 perguntas de todas as aulas. Com 70%, o mapa abre.',
           'Não passou? A 2ª tentativa é na hora. Depois de 2, espere 24 horas.',
           'No Início, fica no botão **🪪 Habilitação** do bloco 🚗 Autoescola: o primeiro antes da CNH, e no fim depois dela, para reciclagem.',
-          'O Início tem dois blocos: **🚗 Autoescola** (as trilhas) e **🎛️ Painel do motorhome** (Revisões, Oficina, Favoritos, lojinha, Hotel, Caravana e Rádio). Cada um mostra 4 botões, os mais importantes que já abriram; **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
+          'O Início tem dois blocos: **🚗 Autoescola** (as trilhas) e **🎛️ Painel do motorhome** (Revisões, Oficina, Favoritos, Funilaria, lojinha, Hotel, Caravana e Rádio). Cada um mostra 4 botões, os mais importantes que já abriram; **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
         ],
       },
       {
@@ -468,10 +468,12 @@ export const MANUAL: ManualGroup[] = [
         title: '🖌️ Funilaria',
         bullets: [
           'Personalize os cards do app: a tradução, as frases, o significado, a ⚓ âncora, os sinônimos, o antônimo e as formas do verbo.',
+          'Toque no 🖌️ ao lado da palavra no card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
           'Cada frase do app tem ✏️ Editar e ↺ Restaurar original. Você pode pôr até 2 frases suas, escritas por você ou trazidas pelo ↻, que sorteia frases de outros cards do app e do dicionário.',
           'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
           'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo, nas revisões, nas provas e nos chefões.',
           'O 🎧 Ditado usa só as frases do app, e o ⚔️ Duelo usa o card original, porque o seu amigo tem o card do app.',
+          'Achou um erro do app? Corrija no seu card e toque em **📤 Enviar correção para o app**: suas mudanças são copiadas e o formulário de 💡 Sugestões abre para você colar. Assim a correção chega a todos.',
         ],
       },
       {

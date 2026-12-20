@@ -60,11 +60,6 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 ## Estudo e jogo
 
-- ✅ **🖌️ Funilaria, parte 2** (maquete aprovada em 19/12): botão 🖌️ Funilaria no 🎛️ Painel com
-  busca, 📌 Para personalizar (marcadas e ainda sem mudança, mais antigas primeiro) e ✅
-  Personalizadas (sub-retráteis por tema, etiqueta do que mudou); **📤 Enviar correção para o app**
-  (abre o formulário de 💡 Sugestões preenchido com a palavra e o que mudou). A parte 1 (🖌️ no card
-  e a edição) já está no app (docs/04).
 - ✅ **🧪 Avaliação automática como único modo** (aprovada em 12/12): saem os botões de nota, o Já sei,
   a troca escolha → escrita e a chave em Ajustes (docs/02).
 - ✅ **Recalibrar o km estimado por cidade** (≈ 16/12): olhar o `practiceLog` do Ronaldo depois de

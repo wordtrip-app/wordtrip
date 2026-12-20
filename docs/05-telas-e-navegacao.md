@@ -29,7 +29,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/who-am-i` | WhoAmI | 🕵️ Who am I?: baralhos e rodada (`?baralho=places`) |
 | `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
-| `/funilaria/:id` | BodyshopEdit | edição do card na 🖌️ Funilaria (docs/04); aberta pelo 🖌️ do card |
+| `/funilaria`, `/funilaria/:id` | Bodyshop, BodyshopEdit | 🖌️ Funilaria (docs/04): busca, 📌 Para personalizar e ✅ Personalizadas; edição do card (aberta pela lista, pela busca ou pelo 🖌️ do card) |
 | `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Manaus) |
 | `/hotel`, `/radio` | Hotel, Radio | peças |
 | `/radio/nova`, `/radio/:id`, `/radio/:id/letra`, `/radio/:id/ditado` | RadioNew, RadioSong, RadioLyrics, RadioDictation | nova música; página da música (com mini chefão); 🎵 Complete a letra; 🎧 Ditado dos versos |
@@ -75,7 +75,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    da viagem): dois cards com botões em grade de 2 colunas, nomes curtos e a mesma altura
    (`src/game/practice.ts`). Autoescola: 📝 Gramática, 🃏 Coringas, 🔢 Números, 🧭 Direções,
    🎧 Ditado, 🏕️ IPA, 🕵️ Who am I? e 🪪 Habilitação (aulas e CNH: 1º botão antes da CNH, último
-   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🧤 Porta-luvas
+   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🖌️ Funilaria, 🏪 Lojinha, 🧤 Porta-luvas
    (rótulo com hífen que não quebra), 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
    "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros

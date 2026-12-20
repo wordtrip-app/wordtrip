@@ -4,7 +4,7 @@ import type { Sense } from '../content/types.ts'
 import { dictationSentences } from '../dictation/dictation.ts'
 import { makeDuelQuestions } from '../duel/duel.ts'
 import { phases } from '../content/index.ts'
-import { customizationFrom, customize, draftOf, draftProblems, hasChanges, suggestSentences, type Customization } from './bodyshop.ts'
+import { bodyshopLists, changeTags, correctionText, customizationFrom, customize, draftOf, draftProblems, hasChanges, suggestSentences, type Customization } from './bodyshop.ts'
 import { applyCustomizations, originalOf } from './overlay.ts'
 
 const leave = (): Sense => ({
@@ -106,5 +106,28 @@ describe('suggestSentences, another word', () => {
     const left: Sense = { ...leave(), id: 'en:left:adj:1', lemma: 'left', pos: 'adjective', examples: [{ text: 'She writes with her ____ hand.', answer: 'left' }] }
     const other: Sense = { ...leave(), id: 'en:door:n:1', lemma: 'door', pos: 'noun', examples: [{ text: 'Please leave the ____ open.', answer: 'door' }] }
     expect(suggestSentences(leave(), [left, other]).map((s) => s.text)).toEqual(['Please ____ the door open.'])
+  })
+})
+
+describe('Funilaria page', () => {
+  it('splits marked (oldest first) from personalized, with a short tag of the changes', () => {
+    const rows: Customization[] = [
+      { senseId: 'b', markedAt: new Date(2) },
+      { senseId: 'a', markedAt: new Date(1) },
+      { senseId: 'c', markedAt: new Date(0), editedAt: new Date(3), translationPt: 'x', extra: [{ text: '____ it.', answer: 'leave' }, { text: 'I ____.', answer: 'left' }] },
+    ]
+    const { toDo, done } = bodyshopLists(rows)
+    expect(toDo.map((r) => r.senseId)).toEqual(['a', 'b'])
+    expect(done.map((r) => r.senseId)).toEqual(['c'])
+    expect(changeTags(done[0])).toBe('2 frases · tradução')
+  })
+
+  it('writes the correction with the app version and the learner version', () => {
+    const text = correctionText(leave(), { ...base, translationPt: 'ir embora', sentences: { 1: { text: 'He ____ at six.', answer: 'left', pt: 'Ele saiu às seis.' } } })
+    expect(text).toBe([
+      '🖌️ Funilaria: leave (en:test:v:1)',
+      'Tradução: "sair, partir" → "ir embora"',
+      'Frase 2: "She left early." → "He left at six." (Ele saiu às seis.)',
+    ].join('\n'))
   })
 })
