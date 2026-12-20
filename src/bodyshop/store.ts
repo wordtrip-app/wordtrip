@@ -1,0 +1,32 @@
+import { liveQuery } from 'dexie'
+import { db } from '../db/db.ts'
+import { hasChanges, type Customization } from './bodyshop.ts'
+import { applyCustomizations } from './overlay.ts'
+
+// Saving the 🖌 Funilaria changes. The cards follow the table by themselves (startCustomizations),
+// so a backup or a Drive sync that brings other changes shows up on the cards too.
+
+/** Keeps the cards in step with the learner's changes; called once when the app starts. */
+export function startCustomizations() {
+  liveQuery(() => db.customizations.toArray()).subscribe({ next: applyCustomizations, error: () => {} })
+}
+
+/** 🖌 on an unchanged card: marks it for the Funilaria, or takes the mark off. Returns whether it is marked now. */
+export async function toggleMark(senseId: string, now = new Date()): Promise<boolean> {
+  return db.transaction('rw', db.customizations, async () => {
+    const row = await db.customizations.get(senseId)
+    if (row?.editedAt) return true
+    if (row) {
+      await db.customizations.delete(senseId)
+      return false
+    }
+    await db.customizations.put({ senseId, markedAt: now })
+    return true
+  })
+}
+
+/** Saves the learner's version of a card; with nothing changed, the card goes back to only marked. */
+export async function saveCustomization(c: Customization, now = new Date()) {
+  const { editedAt: _, ...rest } = c
+  await db.customizations.put(hasChanges(rest) ? { ...rest, editedAt: now } : { senseId: c.senseId, markedAt: c.markedAt })
+}

@@ -6,9 +6,11 @@ import App from './App.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
 import { applyTheme, getTheme } from './theme.ts'
 import { startUpdates } from './pwa/update.ts'
+import { startCustomizations } from './bodyshop/store.ts'
 
 applyTheme(getTheme())
 startUpdates()
+startCustomizations()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

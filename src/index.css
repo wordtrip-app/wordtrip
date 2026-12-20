@@ -1226,3 +1226,16 @@ a.deck-row strong { color: var(--text); }
 .fuel-ok { margin: 6px 0 0; font-size: 0.85rem; color: var(--green); }
 .fuel-entry { display: flex; justify-content: space-between; gap: 8px; font-size: 0.88rem; padding: 3px 0 3px 8px; }
 .fuel-entry span:first-child { color: var(--muted); }
+
+/* 🖌 Funilaria */
+.bodyshop-brush { font-size: 1.1rem; line-height: 1; filter: grayscale(1); opacity: 0.35; }
+.bodyshop-brush.on { filter: none; opacity: 1; }
+.bodyshop-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; width: max-content; max-width: calc(100vw - 32px); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; font-weight: 400; box-shadow: 0 4px 16px rgb(0 0 0 / 0.15); }
+.bodyshop-toast a { color: var(--primary); font-weight: 600; }
+.bodyshop-sentence { display: flex; flex-direction: column; gap: 6px; }
+.bodyshop-sentence + .bodyshop-sentence { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+.bodyshop-sentence p { margin: 0; }
+.bodyshop-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; }
+.bodyshop-row .link-button { white-space: nowrap; }
+.bodyshop-new { font-size: 0.7rem; background: var(--green); color: #fff; border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+.bodyshop-lock { font-size: 0.8rem; }

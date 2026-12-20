@@ -7,6 +7,7 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
 import ShareButton from '../components/ShareButton.tsx'
 import { getSense, phases } from '../content/index.ts'
+import { originalOf } from '../bodyshop/overlay.ts'
 import type { Sense } from '../content/types.ts'
 import { db, getSettings } from '../db/db.ts'
 import { decodeDuel, duelLink, makeDuelQuestions, newDuelId, outcomeOf, type Duel, type DuelQuestion } from '../duel/duel.ts'
@@ -21,7 +22,9 @@ interface Playable { question: DuelQuestion; sense: Sense }
 
 const playable = (questions: DuelQuestion[]): Playable[] =>
   questions.flatMap((question) => {
-    const sense = getSense(question.senseId)
+    // The app's own card (not the learner's 🖌 Funilaria version): the friend's app has that one.
+    const found = getSense(question.senseId)
+    const sense = found && originalOf(found)
     return sense?.examples[question.example] ? [{ question, sense }] : []
   })
 

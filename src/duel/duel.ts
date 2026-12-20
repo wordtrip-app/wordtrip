@@ -1,3 +1,4 @@
+import { originalOf } from '../bodyshop/overlay.ts'
 import type { Phase, Sense } from '../content/types.ts'
 
 // Duelo por link: a friendly challenge that needs no server. The challenger answers 10 questions;
@@ -52,7 +53,8 @@ export function wrongOptions(sense: Sense, pool: Sense[], rng: () => number): st
  * or null when there are fewer than DUEL_QUESTIONS of them.
  */
 export function makeDuelQuestions(studied: Set<string>, phases: Phase[], rng: () => number = Math.random): DuelQuestion[] | null {
-  const route = phases.flatMap((p) => p.senses)
+  // The app's own cards (not the learner's 🖌 Funilaria version): the friend's app has those.
+  const route = phases.flatMap((p) => p.senses).map(originalOf)
   const known = route.filter((s) => studied.has(s.id) && s.examples.length > 0).slice(0, DUEL_POOL)
   if (known.length < DUEL_QUESTIONS) return null
   return shuffle(known, rng).slice(0, DUEL_QUESTIONS).map((sense) => {

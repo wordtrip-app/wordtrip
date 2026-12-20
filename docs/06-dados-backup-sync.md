@@ -37,6 +37,7 @@
 | `dictations` | auto | ditados feitos (precisão, trilha) |
 | `favorites` | senseId | sentidos marcados com ⭐ |
 | `struggles` | senseId | palavras marcadas com 🚨 (vão para a Oficina; a marca sai no conserto) |
+| `customizations` | senseId | 🖌️ Funilaria: card marcado (`markedAt`) e o que o aluno mudou (`editedAt` e só os campos diferentes do app: tradução, significado, frases por posição, `extra`, sinônimos, antônimo, formas) |
 | `recordings` | `senseId#first/#latest` | áudios do aluno (**só no aparelho**) |
 
 Mudança de esquema: sempre uma nova `this.version(n).stores({...})` com só as tabelas/índices novos.

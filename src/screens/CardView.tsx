@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import FavoriteStar from '../components/FavoriteStar.tsx'
 import StruggleFlag from '../components/StruggleFlag.tsx'
+import BodyshopBrush from '../components/BodyshopBrush.tsx'
 import Flag from '../components/Flag.tsx'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import TappableText from '../components/TappableText.tsx'
@@ -62,6 +63,7 @@ export default function CardView() {
             {audio(sense.lemma, accent, 'Ouvir a palavra', ipa(accent))}
             <FavoriteStar senseId={sense.id} />
             {card && <StruggleFlag senseId={sense.id} />}
+            {card && <BodyshopBrush senseId={sense.id} />}
           </div>
           <p className="word-hero-pt">{sense.translationPt}</p>
         </div>
