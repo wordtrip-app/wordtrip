@@ -27,6 +27,12 @@ Conteúdo das trilhas fica nas pastas delas: `school/lessons.ts`, `numbers/deck.
 `ipa/sounds.ts`, `directions/trail.ts`, `grammar/rules.ts`, `dictation/packs.ts`. Os níveis
 (`LEGS`) com as cidades por extenso ficam em `content/legs.ts` (usado no manual).
 
+O 🗺️ Mapa ilustrado (docs/05) tem as posições em `content/illustratedMap.ts`, em % de cada
+imagem: monumento de cada cidade (`LANDMARKS`), ponto na rota (`ROUTE`) e ao lado (`SIDE`) quando
+o rascunho do Ronaldo muda o padrão, trechos de rota desenhados à mão (`HAND_ROUTE`), aduanas e
+botões entre mapas (`MAPS`). Imagem nova de cidade ou chefão: salvar em `public/mapa/cidades/NN.webp`
+ou `chefoes/NN.webp` (quadrado, 480 px) e pôr o número em `CITY_PICTURES` ou `BOSS_PICTURES`.
+
 Os totais do app (palavras = lemas distintos, cards = sentidos, frases = exemplos) são contados em
 `content/stats.ts` (`contentStats`) e aparecem na página ℹ️ Sobre e no 📚 Tamanho do vocabulário
 do Dashboard. Cidade ou pacote novo entra nas contas sozinho; trilha nova da Autoescola só muda o

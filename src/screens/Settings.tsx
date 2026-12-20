@@ -229,6 +229,8 @@ export default function Settings() {
         <ResetCard />
       </Block>
 
+      <IllustratedMapButton />
+
       <VersionLine />
     </section>
   )
@@ -532,6 +534,13 @@ function InsuranceCard() {
       )}
     </div>
   )
+}
+
+/** 🗺️ The illustrated map, still being built: only in developer mode, below "Zerar tudo". */
+function IllustratedMapButton() {
+  const dev = useDevMode()
+  if (!dev) return null
+  return <Link className="button" to="/mapa-ilustrado">🗺️ Mapa ilustrado (em construção)</Link>
 }
 
 /** The version line. Tapping it 5 times turns the developer mode on or off. */

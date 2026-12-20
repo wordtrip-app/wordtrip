@@ -1,0 +1,181 @@
+// Rules of the illustrated map (🗺️, developer mode while it is being built): what each picture shows,
+// where each pin stands and how the road curves between the cities. Pure: no React, no database.
+
+import type { Cefr } from '../content/types.ts'
+import type { CityStatus } from './progress.ts'
+import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
+
+export const LAST_CITY = 80
+
+/** Where the trip stands, in city numbers (1 = home city … 80 = Empire State Building). */
+export interface TripOnMap {
+  beaten: ReadonlySet<number>
+  /** The city where the motorhome is; null while it waits at a customs or after the last city. */
+  current: number | null
+  /** The leg whose customs the motorhome is waiting at. */
+  atCustoms: Cefr | null
+  customsDone: ReadonlySet<Cefr>
+  finalDone: boolean
+}
+
+/** Reads the map's view of the trip from the city statuses of routeProgress (in route order). */
+export function tripOnMap(statuses: readonly CityStatus[], customsDone: ReadonlySet<Cefr>, finalDone: boolean): TripOnMap {
+  const beaten = new Set<number>()
+  let current: number | null = null
+  statuses.forEach((s, i) => {
+    if (s === 'done') beaten.add(i + 1)
+    else if (s === 'current' && current === null) current = i + 1
+  })
+  let atCustoms: Cefr | null = null
+  if (current === null) {
+    const waiting = PANORAMA_LEGS.find((leg) => beaten.has(leg.last) && !customsDone.has(leg.cefr))
+    atCustoms = waiting?.cefr ?? null
+  }
+  return { beaten, current, atCustoms, customsDone, finalDone }
+}
+
+/** The first city not beaten yet: where the reveal window starts. */
+export function frontier(trip: TripOnMap): number {
+  if (trip.current !== null) return trip.current
+  for (let n = 1; n <= LAST_CITY; n++) if (!trip.beaten.has(n)) return n
+  return LAST_CITY + 1
+}
+
+export const legOfCity = (n: number): PanoramaLeg => PANORAMA_LEGS.find((l) => n >= l.first && n <= l.last) ?? PANORAMA_LEGS[PANORAMA_LEGS.length - 1]
+
+export type CityOnMap = 'beaten' | 'current' | 'ahead'
+export function cityOnMap(n: number, trip: TripOnMap): CityOnMap {
+  if (trip.beaten.has(n)) return 'beaten'
+  return n === trip.current ? 'current' : 'ahead'
+}
+
+export type LegOnMap = 'done' | 'now' | 'next'
+/** A leg is done when its last city is beaten; it is "now" (pulsing) while the motorhome is in it. */
+export function legOnMap(leg: PanoramaLeg, trip: TripOnMap): LegOnMap {
+  if (trip.beaten.has(leg.last)) return 'done'
+  return frontier(trip) >= leg.first ? 'now' : 'next'
+}
+
+export type Look = 'color' | 'grey' | 'locked'
+/**
+ * What a picture shows, so the map doesn't spoil the trip: a city in colour once reached, a boss once
+ * beaten; in grey for the whole current leg plus a window of about 12 cities ahead, which moves with
+ * every boss beaten; locked after that.
+ */
+export function pictureLook(n: number, kind: 'city' | 'boss', trip: TripOnMap): Look {
+  const here = Math.min(frontier(trip), LAST_CITY)
+  if (kind === 'city' ? n <= here || trip.beaten.has(n) : trip.beaten.has(n)) return 'color'
+  const lead = Math.max(legOfCity(here).last, here - 1 + (kind === 'city' ? 12 : 11))
+  return n <= lead ? 'grey' : 'locked'
+}
+
+// --- geometry, in pixels of the picture as drawn -------------------------------------------------
+
+/** Default distance (px) between a landmark and the pins beside it. */
+export const PIN_SIDE = 24
+
+export interface Size { width: number; height: number }
+const toPx = (p: Point, s: Size): Point => [p[0] * s.width / 100, p[1] * s.height / 100]
+
+/** The cities drawn on a map, in route order. */
+export const citiesOf = (view: LegView): number[] => Object.keys(LANDMARKS[view]).map(Number).sort((a, b) => a - b)
+
+export const landmarkPx = (view: LegView, n: number, s: Size): Point => toPx(LANDMARKS[view][n], s)
+
+/** The city's point on the road: its pin stands there until the boss is beaten, then the 📌. */
+export function roadPx(view: LegView, n: number, s: Size): Point {
+  const given = ROUTE[view]?.[n]
+  if (given) return toPx(given, s)
+  const m = landmarkPx(view, n, s)
+  return view === 'ny' ? m : [m[0] - PIN_SIDE, m[1] + 6]
+}
+
+/** Beside the landmark: the motorhome stands there, and the city pin once the boss is beaten. */
+export function sidePx(view: LegView, n: number, s: Size): Point {
+  const given = SIDE[view]?.[n]
+  if (given) return toPx(given, s)
+  const m = landmarkPx(view, n, s)
+  if (view === 'ny') return [m[0] + 30, m[1]]
+  const away = roadPx(view, n, s)[0] > m[0] ? -1 : 1 // across the landmark from the city pin
+  return [m[0] + away * PIN_SIDE, m[1] + 6]
+}
+
+const bezier = (a: Point, c1: Point, c2: Point, b: Point, t: number): Point => {
+  const u = 1 - t
+  return [0, 1].map((k) => u * u * u * a[k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t * t * t * b[k]) as Point
+}
+
+interface Curve { c1: Point; c2: Point; sign: number }
+/** A gentle S or C curve from a to b: of a few shapes, the one that passes farthest from the landmarks. */
+export function bestCurve(a: Point, b: Point, marks: readonly Point[], prevSign: number): Curve {
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1
+  const nx = -dy / len, ny = dx / len
+  let best: (Curve & { score: number }) | null = null
+  for (const shape of ['s', 'c'] as const) for (const sign of [1, -1]) for (const k of [0.1, 0.18, 0.26]) {
+    const amp = Math.min(len * k, 40) * sign
+    const f = shape === 's' ? -1 : 1
+    const c1: Point = [a[0] + dx * 0.33 + nx * amp, a[1] + dy * 0.33 + ny * amp]
+    const c2: Point = [a[0] + dx * 0.67 + nx * amp * f, a[1] + dy * 0.67 + ny * amp * f]
+    let near = Infinity
+    for (let t = 0.12; t <= 0.88; t += 0.08) {
+      const p = bezier(a, c1, c2, b, t)
+      for (const m of marks) near = Math.min(near, Math.hypot(p[0] - m[0], p[1] - m[1]))
+    }
+    const score = Math.min(near, 30) + (sign !== prevSign ? 3 : 0) + (shape === 's' ? 2 : 0) - k * 30
+    if (!best || score > best.score) best = { score, c1, c2, sign }
+  }
+  return best!
+}
+
+export interface Road {
+  /** Start point of every stretch (the cities' road points, then the end). */
+  points: Point[]
+  /** One SVG path piece (" C …") per stretch. */
+  stretches: string[]
+}
+
+/** The road of a map: through every city's road point, ending at the customs or at the next map's spot. */
+export function roadOf(view: LegView, s: Size): Road {
+  const nums = citiesOf(view)
+  const map = MAPS[view]
+  const points = nums.map((n) => roadPx(view, n, s))
+  const end = map.customs ?? (map.next?.spot ? map.next.at : null)
+  if (end) points.push(toPx(end, s))
+  const marks = nums.map((n) => landmarkPx(view, n, s))
+  const stretches: string[] = []
+  let prevSign = 0
+  for (let i = 0; i < points.length - 1; i++) {
+    const b = points[i + 1]
+    const hand = HAND_ROUTE[view]?.[`${nums[i]}-${nums[i + 1] ?? 'end'}`]
+    if (hand) {
+      const c = hand.map((p) => toPx(p, s))
+      let d = ''
+      for (let j = 0; j < c.length; j += 3) d += ' C' + [c[j], c[j + 1], c[j + 2] ?? b].map((p) => p.join(' ')).join(' ')
+      stretches.push(d)
+      continue
+    }
+    const curve = bestCurve(points[i], b, marks, prevSign)
+    prevSign = curve.sign
+    stretches.push(' C' + [curve.c1, curve.c2, b].map((p) => p.join(' ')).join(' '))
+  }
+  return { points, stretches }
+}
+
+/** The road as an SVG path from stretch `from` to stretch `to` (empty when there is nothing to draw). */
+export function roadPath(road: Road, from: number, to: number): string {
+  return to > from ? 'M' + road.points[from].join(' ') + road.stretches.slice(from, to).join('') : ''
+}
+
+/** How many stretches of this map's road the motorhome has already driven. */
+export function drivenStretches(view: LegView, trip: TripOnMap): number {
+  const nums = citiesOf(view)
+  const reached = nums.filter((n) => trip.beaten.has(n) || n === trip.current).length
+  const last = nums[nums.length - 1]
+  const toEnd = trip.beaten.has(last) ? 1 : 0
+  return Math.max(reached - 1 + toEnd, 0)
+}
+
+/** The map that shows a city (Nova York has its own map; B1 and B2 come in two parts). */
+export function mapOfCity(n: number): LegView {
+  return (Object.keys(LANDMARKS) as LegView[]).find((v) => LANDMARKS[v][n]) ?? 'a1'
+}

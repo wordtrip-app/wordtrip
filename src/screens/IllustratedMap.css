@@ -1,0 +1,74 @@
+/* 🗺️ Illustrated map: a full-height page with its own colours (the pictures don't change in the dark theme). */
+.imap { --imap-teal: #0f766e; --imap-cream: #fef6e8; --imap-ink: #1f2933; --imap-muted: #6b7280;
+  margin: -16px -16px -96px; height: calc(100dvh - 64px - env(safe-area-inset-bottom)); display: flex; flex-direction: column;
+  background: var(--imap-cream); color: var(--imap-ink); }
+.imap button { font: inherit; }
+.imap-head { padding: 10px 12px 8px; border-bottom: 1px solid #e6dcc8; flex: none; }
+.imap-top { display: flex; align-items: center; gap: 8px; }
+.imap-top h1 { font-size: 17px; margin: 0; flex: 1; line-height: 1.2; }
+.imap-back { border: 0; background: var(--imap-teal); color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; flex: none; text-decoration: none; }
+.imap-sim { margin-top: 8px; font-size: 13px; color: var(--imap-muted); display: flex; align-items: center; gap: 8px; }
+.imap-sim input { flex: 1; accent-color: var(--imap-teal); }
+.imap-reset { border: 1px solid #d8ccb4; background: #fff; border-radius: 999px; padding: 0 8px; cursor: pointer; }
+.imap-tools { display: flex; gap: 8px; margin-top: 8px; }
+.imap-tog { flex: 1; border: 1px solid #d8ccb4; background: #fff; color: var(--imap-ink); border-radius: 999px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+.imap-tog.off { background: #efe8da; color: var(--imap-muted); text-decoration: line-through; }
+
+.imap-viewport { flex: 1; min-height: 0; position: relative; overflow: auto; touch-action: pan-x pan-y; background: #5fb3b9; }
+.imap-stage { position: relative; margin: 0 auto; animation: imap-in .45s ease-out; }
+@keyframes imap-in { from { transform: scale(1.15); opacity: 0; } }
+.imap-picture { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.imap-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+
+.imap-region { fill: transparent; pointer-events: all; cursor: pointer; stroke-linejoin: round; }
+.imap-region.done { stroke: #3fbf5a; stroke-width: 3; }
+.imap-region.now { stroke: #ff5a36; stroke-width: 3.5; animation: imap-pulse 1.8s ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(255, 90, 54, .8)); }
+.imap-region.next { stroke: rgba(255, 255, 255, .75); stroke-width: 2; }
+@keyframes imap-pulse { 0%, 100% { stroke-opacity: .35; } 50% { stroke-opacity: 1; } }
+.imap-banner { position: absolute; left: 50%; top: 0.8%; width: 74%; transform: translateX(-50%); pointer-events: none; z-index: 3; }
+.imap-chip { position: absolute; transform: translate(-50%, -50%); background: rgba(255, 250, 240, .55); backdrop-filter: blur(3px); border: 1.5px solid rgba(255, 255, 255, .8); color: #0b4f4a; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+
+.imap-road-halo { fill: none; stroke: rgba(255, 250, 235, .55); stroke-width: 6; stroke-linecap: round; }
+.imap-road-done { fill: none; stroke: #7a3e1d; stroke-width: 3; stroke-linecap: round; }
+.imap-road-todo { fill: none; stroke: #7a3e1d; stroke-width: 3; stroke-dasharray: 1.5 7; stroke-linecap: round; opacity: .9; }
+.imap-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #7a3e1d; border: 2px solid #fff8ea; pointer-events: none; }
+
+/* Pins stand with their tip on the spot. */
+.imap-pin { position: absolute; width: 40px; height: 56px; transform: translate(-50%, -100%); border: 0; padding: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+.imap-drop { position: absolute; inset: 0; width: 100%; height: 100%; }
+.imap-face { position: absolute; left: 6px; top: 5px; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 16px; background: linear-gradient(160deg, #ffe3c2, #f7b98b); }
+.imap-face img { width: 100%; height: 100%; object-fit: cover; }
+.imap-pin.grey .imap-face { filter: grayscale(1); opacity: .8; }
+.imap-pin.locked .imap-face { background: linear-gradient(160deg, #e4e1dc, #cfcac2); font-size: 13px; }
+.imap-pin.big { width: 50px; height: 70px; z-index: 6; }
+.imap-pin.big .imap-face { left: 7.5px; top: 6px; width: 35px; height: 35px; font-size: 20px; }
+.imap-pin.van { z-index: 5; animation: imap-bob 1.6s ease-in-out infinite; }
+@keyframes imap-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -5px; } }
+.imap-tack { position: absolute; width: 22px; height: 28px; transform: translate(-50%, -100%); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+
+/* Ways to the neighbouring maps. */
+.imap-spot { position: absolute; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%; border: 3px dashed #fff; background: rgba(15, 118, 110, .32); color: #fff; font-weight: 800; font-size: 11px; line-height: 1.15; text-shadow: 0 1px 2px #000; cursor: pointer; animation: imap-ring 2s infinite; padding: 4px; }
+@keyframes imap-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .6); } 50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); } }
+.imap-link { position: absolute; transform: translate(-50%, -50%); border: 0; border-radius: 999px; padding: 5px 11px; background: rgba(15, 40, 45, .4); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; backdrop-filter: blur(2px); white-space: nowrap; z-index: 6; }
+
+/* The sheet opens at the top (picture first); its buttons stay side by side at the bottom. */
+.imap-sheet-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.imap-sheet { background: var(--imap-cream); color: var(--imap-ink); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; max-height: 90dvh; display: flex; flex-direction: column; animation: imap-up .25s ease-out; }
+@keyframes imap-up { from { transform: translateY(40px); opacity: 0; } }
+.imap-sheet-body { overflow: auto; padding: 14px 16px 8px; }
+.imap-sheet-body h2 { margin: 12px 0 2px; font-size: 20px; }
+.imap-sheet-foot { display: flex; gap: 10px; padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(0, 0, 0, .08); }
+.imap-btn { flex: 1; border: 0; background: var(--imap-teal); color: #fff; border-radius: 12px; padding: 12px; font-size: 15px; cursor: pointer; }
+.imap-btn.alt { background: #fff; color: var(--imap-teal); border: 1.5px solid var(--imap-teal); }
+.imap-photo { width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #ffe3c2, #f7b98b); display: grid; place-items: center; font-size: 90px; position: relative; }
+.imap-photo img { width: 100%; height: 100%; object-fit: cover; }
+.imap-photo.locked > :not(.imap-soon) { filter: grayscale(1); opacity: .6; }
+.imap-photo.locked { background: linear-gradient(160deg, #e4e1dc, #cfcac2); }
+.imap-soon { position: absolute; bottom: 8px; left: 8px; right: 8px; font-size: 12px; background: rgba(255, 255, 255, .85); border-radius: 8px; padding: 4px 8px; color: var(--imap-muted); text-align: center; }
+.imap-photo .imap-soon:empty { display: none; }
+.imap-meta { color: var(--imap-muted); margin: 0 0 8px; font-size: 14px; }
+.imap-status { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: #fff; border: 1px solid #e6dcc8; }
+.imap-note { margin-top: 12px; background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; border: 1px solid #eee3cf; }
+.imap-note b { display: block; margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .imap * { animation: none !important; } }
