@@ -8,6 +8,7 @@ import { captureWord, explorerSenseId, journalEntryOf } from '../explorer/explor
 import { ToneBadge } from './LightBadge.tsx'
 import FavoriteStar from './FavoriteStar.tsx'
 import StruggleFlag from './StruggleFlag.tsx'
+import BodyshopBrush from './BodyshopBrush.tsx'
 import { answerTally, tallyText } from '../game/stats.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
@@ -95,6 +96,8 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
                     <span className="route-sense-actions">
                       <FavoriteStar senseId={s.id} />
                       <StruggleFlag senseId={s.id} />
+                      {/* A context means the entry opened from a study card: the brush only marks there. */}
+                      <BodyshopBrush senseId={s.id} inStudy={!!context} />
                     </span>
                   )}
                 </div>

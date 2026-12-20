@@ -72,6 +72,8 @@ export interface GapSentence {
   accepted?: string[]
   /** Hand-written wrong options for multiple choice (everyday phrases). */
   wrong?: string[]
+  /** Written by the learner in the 🖌 Funilaria (left out of the dictations, which use only the app's sentences). */
+  own?: boolean
 }
 
 /** Main forms of a verb, shown after answering. */

@@ -13,6 +13,7 @@ import { usePomodoro } from '../study/usePomodoro.ts'
 import { markExerciseDone, markSessionDone } from '../study/practice.ts'
 import FavoriteStar from '../components/FavoriteStar.tsx'
 import StruggleFlag from '../components/StruggleFlag.tsx'
+import BodyshopBrush from '../components/BodyshopBrush.tsx'
 import { errorKind, isFormError } from '../study/errorKind.ts'
 import CheerPopup from '../components/CheerPopup.tsx'
 import { applyKnownShortcut, applyReview, applySuperEasy } from '../study/scheduler.ts'
@@ -467,6 +468,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
               )}
               <FavoriteStar senseId={sense.id} />
               <StruggleFlag senseId={sense.id} />
+              <BodyshopBrush senseId={sense.id} inStudy />
             </div>
             <p className="word-hero-pt">{sense.translationPt ?? <span className="muted">sem tradução ainda (dá para adicionar no Diário)</span>}</p>
           </div>

@@ -228,6 +228,34 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   palavra; 70% → **75 ⛽** e conquista no Mural. Mesmas palavras até vencer; depois volta com outras
   10 (`schoolLessons` `rival:N`).
 
+## 🖌️ Funilaria (`src/bodyshop/`, tela `BodyshopEdit`, `/funilaria/:id`)
+
+O aluno personaliza os cards do app (só cards de palavra; frases prontas, minidiálogos e as
+palavras próprias do Diário ficam de fora: estas se editam no Diário).
+
+- **🖌️ no card** (depois de responder, card aberto dos ⭐ Favoritos e Dicionário), ao lado da ☆ e da
+  🚨: apagado; o toque **marca** o card para a Funilaria (acende, aviso "Foi para a Funilaria"
+  com "Personalizar agora"). Tocar de novo num card só marcado tira a marca. Card já personalizado:
+  o toque abre a edição. No meio do estudo (e no Dicionário aberto do card) o 🖌️ só marca: nunca
+  tira o aluno do card, porque a resposta só é salva no Continuar.
+- **Edição** (esqueleto do card, já preenchido com o card como o aluno vê hoje): a palavra fica
+  travada (🔒); tradução da palavra; as frases do app, cada uma com ✏️ Editar (texto, lacuna por
+  toque quando o app não acha a palavra, tradução) e ↺ Restaurar original; até **2 frases do aluno**
+  além das do app (`MAX_OWN_SENTENCES`), com **↻ Outra frase do app**: frases reais de outros cards
+  que usam a palavra (outros sentidos dela primeiro, já com tradução) e exemplos do WordNet da mesma
+  classe (`suggestSentences`; pula a frase em que a forma é outra palavra, como left = esquerda);
+  significado e tradução dele, com 🔎 Wiktionary e 🌐 Google Tradutor; **⚓ âncora** (a mesma da
+  Oficina e da ⚓ Minhas âncoras, mostrada no card nas revisões); ➕ Mais sobre a palavra (formas do
+  verbo, sinônimos, antônimo). "↺ Voltar o card inteiro ao original" refaz o rascunho (falta salvar).
+- **Como guarda** (`customizations`, docs/06): só os campos que diferem do app (`customizationFrom`).
+  O conteúdo nunca muda: a versão do aluno é uma camada por cima (`overlay.ts`, aplicada na memória
+  ao abrir o app e a cada mudança da tabela, inclusive seguro e sync). Correção futura do app num
+  campo que o aluno não mexeu chega a ele. Salvar sem nenhuma diferença deixa o card só marcado.
+- **Onde vale:** em todo lugar que mostra o card (estudo, 🔁 Revisões, provas, chefões). Frase
+  editada fica na mesma posição; as do aluno entram depois e se revezam com as outras. O progresso
+  (semáforo e agenda) não muda. Exceções: o **🎧 Ditado** usa só as frases do app (`own`), e o
+  **⚔️ Duelo** usa o card original (`originalOf`), porque o amigo tem o card do app.
+
 ## 🔁 Revisões (`/revisoes`, `study/customRound.ts`)
 
 - Treino sob medida no Painel; abre no chefão de Manaus (cidade 8). Só **cards já respondidos**

@@ -38,7 +38,7 @@ export interface DictationItem {
 export function dictationSentences(sense: Sense): DictationItem[] {
   const all: DictationItem[] = sense.kind === 'dialogue'
     ? (sense.dialogue?.turns ?? []).map((t) => ({ senseId: sense.id, text: filled(t), pt: t.pt, fromDialogue: true }))
-    : sense.examples.map((e) => ({ senseId: sense.id, text: e.text.replace('____', e.answer), pt: e.pt, everyday: sense.kind === 'phrase' || undefined }))
+    : sense.examples.filter((e) => !e.own).map((e) => ({ senseId: sense.id, text: e.text.replace('____', e.answer), pt: e.pt, everyday: sense.kind === 'phrase' || undefined }))
   return all.filter((d) => !/[“”"0-9]/.test(d.text) && words(d.text).length >= 4)
 }
 

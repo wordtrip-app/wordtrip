@@ -29,6 +29,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/who-am-i` | WhoAmI | 🕵️ Who am I?: baralhos e rodada (`?baralho=places`) |
 | `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
+| `/funilaria/:id` | BodyshopEdit | edição do card na 🖌️ Funilaria (docs/04); aberta pelo 🖌️ do card |
 | `/revisoes` | Reviews | 🔁 Revisões: treino com filtros (abre no chefão de Manaus) |
 | `/hotel`, `/radio` | Hotel, Radio | peças |
 | `/radio/nova`, `/radio/:id`, `/radio/:id/letra`, `/radio/:id/ditado` | RadioNew, RadioSong, RadioLyrics, RadioDictation | nova música; página da música (com mini chefão); 🎵 Complete a letra; 🎧 Ditado dos versos |

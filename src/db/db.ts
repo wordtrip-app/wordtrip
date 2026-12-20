@@ -5,6 +5,7 @@ import type { Card } from 'ts-fsrs'
 /** The stored FSRS card, plus whether its last answer was wrong (cards saved before 1.24 lack it). */
 export type FsrsCard = Card & { missed?: boolean }
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
+import type { Customization } from '../bodyshop/bodyshop.ts'
 
 // Everything the learner produces lives here, in the browser's IndexedDB.
 // Content (words, senses, phases) is static and lives in src/content.
@@ -480,6 +481,7 @@ export class WordTripDB extends Dexie {
   practiceLog!: EntityTable<PracticeAnswer, 'id'>
   favorites!: EntityTable<Favorite, 'senseId'>
   struggles!: EntityTable<Struggle, 'senseId'>
+  customizations!: EntityTable<Customization, 'senseId'>
 
   constructor(name = 'wordtrip') {
     super(name)
@@ -531,6 +533,9 @@ export class WordTripDB extends Dexie {
     })
     this.version(13).stores({
       struggles: 'senseId, at',
+    })
+    this.version(14).stores({
+      customizations: 'senseId, markedAt',
     })
   }
 }

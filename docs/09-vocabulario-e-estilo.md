@@ -73,7 +73,7 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - ⛽ combustível; 🛣️ km; 📈 nível do viajante; ⭐/☆ favoritos; 🎓 trecho atual; 🔒 peça fechada.
 - 🧳 Bagageiro (pacotes comprados); ⏲️ lembretes na agenda; ⛺ Barraca no teto (upgrade do motorhome).
 - 🔊 ouvir; 🐢 devagar / 🐆 rápido (segunda velocidade); 🎙️ gravar.
-- 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
+- 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🖌️ Funilaria (personalizar um card do app); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
 - ♣️ os cards (grupo do manual e introdução); 🃏 Palavras-coringa (trilha e selo dos cards dela).
 - Cada trilha: 🔢 números, 🧭 direções, 🃏 Palavras-coringa, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
   ⭐ favoritos, 🎛️ Garagem e Painel do motorhome (a Garagem é a lista das peças do painel), 🪪 Habilitação, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
