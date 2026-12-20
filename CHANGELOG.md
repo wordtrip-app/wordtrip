@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.146 | 20/12 | #PR | Melhoria | 🖌️ Funilaria: 📤 Enviar correção abre o formulário de Sugestões já preenchido (tipo Conteúdo + as mudanças) |
 | 1.145 | 20/12 | #229 | Novidade | 🖌️ Funilaria, parte 2: botão no Painel com busca, 📌 Para personalizar e ✅ Personalizadas por tema; 📤 Enviar correção copia as mudanças e abre o formulário de Sugestões |
 | 1.144 | 20/12 | #228 | Novidade | 🖌️ Funilaria, parte 1: 🖌️ no card marca para personalizar; edição do card (tradução, frases do app com ↺ restaurar, até 2 frases suas com ↻ frases reais do app e do dicionário, significado, ⚓ âncora, sinônimos, antônimo, formas) guardada por cima do original (tabela `customizations`, entra no seguro e no sync) |
 | 1.143 | 20/12 | #227 | Correção | Chefões com nome repetido renomeados: Foz do Iguaçu (Comandante Jaci), Houston (Kendra), Cidade do México (Paloma), Miami (Tía Mercedes), Monument Valley (Nizhoni), Yellowstone (Clyde), Detroit (Duane), The Hamptons (Preston Whitmore) |
