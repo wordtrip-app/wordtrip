@@ -161,7 +161,7 @@ const dlg1: Sense = dialogue("yellowstone-geyser-basin", "A walk through the gey
 
 export const yellowstoneDialogues: Sense[] = [dlg1]
 
-const earl = { name: "Earl, o fazendeiro de Montana", icon: "🦬" }
+const earl = { name: "Clyde, o fazendeiro de Montana", icon: "🦬" }
 
 const boss1: Dialogue = {
   scene: "At a diner near the park, an old rancher sits next to you. When he sees your wolf T-shirt, he starts a discussion.",
@@ -195,8 +195,8 @@ const boss1: Dialogue = {
 }
 
 const boss2: Dialogue = {
-  scene: "It’s nine at night. You arrive at Earl’s campground near the park entrance with your motorhome, but someone else is in your spot.",
-  scenePt: "São nove da noite. Você chega de motorhome ao camping do Earl, perto da entrada do parque, mas tem outra pessoa na sua vaga.",
+  scene: "It’s nine at night. You arrive at Clyde’s campground near the park entrance with your motorhome, but someone else is in your spot.",
+  scenePt: "São nove da noite. Você chega de motorhome ao camping do Clyde, perto da entrada do parque, mas tem outra pessoa na sua vaga.",
   partner: earl,
   turns: [
     { speaker: 'them', text: "Evening! You again! The wolf fan. What can I do for you?", pt: "Boa noite! Você de novo! O fã dos lobos. Em que posso ajudar?" },
@@ -222,7 +222,7 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "Prorate? Hmm... the first night is the busiest.", pt: "Proporcional? Hmm... a primeira noite é a mais concorrida." },
     { speaker: 'you', text: "____, I want my spot back tomorrow, and I don’t want to pay for a field.", answer: "Naturally", accepted: ["naturally"], wrong: ["Nationally", "Natural", "Neutrally"], pt: "É claro que eu quero a minha vaga de volta amanhã, e não quero pagar por um terreno." },
     { speaker: 'them', text: "Alright. Two nights, and the first one is free. No hard feelings?", pt: "Tá certo. Duas noites, e a primeira é de graça. Sem ressentimentos?" },
-    { speaker: 'you', text: "No hard ____. See you tomorrow, Earl.", answer: "feelings", wrong: ["fillings", "feeling", "findings"], pt: "Sem ressentimentos. Até amanhã, Earl." },
+    { speaker: 'you', text: "No hard ____. See you tomorrow, Clyde.", answer: "feelings", wrong: ["fillings", "feeling", "findings"], pt: "Sem ressentimentos. Até amanhã, Clyde." },
   ],
 }
 

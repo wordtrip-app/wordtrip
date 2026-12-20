@@ -155,14 +155,14 @@ const spaceCenter: Sense = dialogue('houston-space-center', 'Buying tickets at S
 
 export const houstonDialogues: Sense[] = [texasBarbecue, hospitalVisit, spaceCenter]
 
-const astronaut = { name: 'Grace, a astronauta', icon: '👩🏽‍🚀' }
+const astronaut = { name: 'Kendra, a astronauta', icon: '👩🏽‍🚀' }
 
 const missionControl: Dialogue = {
-  scene: 'Grace, a NASA astronaut, shows you the historic Mission Control room in Houston.',
-  scenePt: 'Grace, uma astronauta da NASA, mostra a você a histórica sala do Controle da Missão em Houston.',
+  scene: 'Kendra, a NASA astronaut, shows you the historic Mission Control room in Houston.',
+  scenePt: 'Kendra, uma astronauta da NASA, mostra a você a histórica sala do Controle da Missão em Houston.',
   partner: astronaut,
   turns: [
-    { speaker: 'them', text: 'Welcome to Mission Control! I’m Grace, an astronaut. From this room, we talked to Apollo 11.', pt: 'Bem-vindo ao Controle da Missão! Sou a Grace, astronauta. Desta sala, falamos com a Apollo 11.' },
+    { speaker: 'them', text: 'Welcome to Mission Control! I’m Kendra, an astronaut. From this room, we talked to Apollo 11.', pt: 'Bem-vindo ao Controle da Missão! Sou a Kendra, astronauta. Desta sala, falamos com a Apollo 11.' },
     { speaker: 'you', text: 'Wow! The Apollo 11 ____ took the first people to the Moon.', answer: 'mission', wrong: ['missile', 'missions', 'commission'], pt: 'Uau! A missão Apollo 11 levou as primeiras pessoas à Lua.' },
     { speaker: 'them', text: 'Yes, in 1969. And millions of people watched it on TV.', pt: 'Sim, em 1969. E milhões de pessoas assistiram pela TV.' },
     { speaker: 'you', text: 'I know. The astronauts ____ live images from the Moon in 1969.', answer: 'transmitted', accepted: ['sent'], wrong: ['transmit', 'transmission', 'transmitting'], pt: 'Eu sei. Os astronautas transmitiram imagens ao vivo da Lua em 1969.' },
@@ -183,8 +183,8 @@ const missionControl: Dialogue = {
 }
 
 const training: Dialogue = {
-  scene: 'Grace, the astronaut, shows you how astronauts train for space in Houston.',
-  scenePt: 'Grace, a astronauta, mostra como os astronautas treinam para o espaço em Houston.',
+  scene: 'Kendra, the astronaut, shows you how astronauts train for space in Houston.',
+  scenePt: 'Kendra, a astronauta, mostra como os astronautas treinam para o espaço em Houston.',
   partner: astronaut,
   turns: [
     { speaker: 'them', text: 'Today I’ll show you how we train. Ready?', pt: 'Hoje vou mostrar como a gente treina. Pronto?' },
@@ -209,8 +209,8 @@ const training: Dialogue = {
 }
 
 const spaceFuture: Dialogue = {
-  scene: 'Grace, the astronaut, talks with you about the space station and the future of space travel.',
-  scenePt: 'Grace, a astronauta, conversa com você sobre a estação espacial e o futuro das viagens ao espaço.',
+  scene: 'Kendra, the astronaut, talks with you about the space station and the future of space travel.',
+  scenePt: 'Kendra, a astronauta, conversa com você sobre a estação espacial e o futuro das viagens ao espaço.',
   partner: astronaut,
   turns: [
     { speaker: 'them', text: 'Let’s talk about the future. Look at this model of the International Space Station.', pt: 'Vamos falar do futuro. Olhe esta maquete da Estação Espacial Internacional.' },

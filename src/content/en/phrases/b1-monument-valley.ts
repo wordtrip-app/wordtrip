@@ -164,9 +164,9 @@ const dlg3: Sense = dialogue("monument-valley-photo", "At Forrest Gump Point", {
 export const monumentValleyDialogues: Sense[] = [dlg1, dlg2, dlg3]
 
 const boss1: Dialogue = {
-  scene: "Grace invites you into her hogan, where she is weaving a rug.",
-  scenePt: "A Grace convida você para entrar no hogan dela, onde está tecendo um tapete.",
-  partner: { name: "Grace, a tecelã navajo", icon: "🧶" },
+  scene: "Nizhoni invites you into her hogan, where she is weaving a rug.",
+  scenePt: "A Nizhoni convida você para entrar no hogan dela, onde está tecendo um tapete.",
+  partner: { name: "Nizhoni, a tecelã navajo", icon: "🧶" },
   turns: [
     { speaker: 'them', text: "Come in, come in. Welcome to my home.", pt: "Entre, entre. Bem-vindo à minha casa." },
     { speaker: 'you', text: "Thank you! How do you say “thank you” in ____?", answer: "Navajo", wrong: ["Nevada", "Navajos", "Mexico"], pt: "Obrigado! Como se diz “obrigado” em navajo?" },
@@ -185,14 +185,14 @@ const boss1: Dialogue = {
     { speaker: 'them', text: "Exactly. One day my granddaughter will make rugs, too. Now, are you hungry?", pt: "Exatamente. Um dia a minha neta vai fazer tapetes também. Agora, está com fome?" },
     { speaker: 'you', text: "Yes! We ate ____ with beans at the market yesterday. It was delicious!", answer: "frybread", accepted: ["bread"], wrong: ["fryer", "freebie", "fried"], pt: "Sim! Ontem a gente comeu pão frito com feijão na feira. Estava uma delícia!" },
     { speaker: 'them', text: "Then try mine, with honey. In my family, we always share food with guests.", pt: "Então experimente o meu, com mel. Na minha família, a gente sempre divide a comida com as visitas." },
-    { speaker: 'you', text: "Thank you, Grace. This valley is the ____ land of the Navajo, and I feel welcome here.", answer: "ancestral", wrong: ["ancestor", "ancestors", "ancestry"], pt: "Obrigado, Grace. Este vale é a terra ancestral dos navajos, e eu me sinto bem-vindo aqui." },
+    { speaker: 'you', text: "Thank you, Nizhoni. This valley is the ____ land of the Navajo, and I feel welcome here.", answer: "ancestral", wrong: ["ancestor", "ancestors", "ancestry"], pt: "Obrigado, Nizhoni. Este vale é a terra ancestral dos navajos, e eu me sinto bem-vindo aqui." },
   ],
 }
 
 const boss2: Dialogue = {
-  scene: "At night, Grace’s family makes a fire outside the hogan, and her uncle tells old stories.",
-  scenePt: "À noite, a família da Grace faz uma fogueira do lado de fora do hogan, e o tio dela conta histórias antigas.",
-  partner: { name: "Grace, a tecelã navajo", icon: "🧶" },
+  scene: "At night, Nizhoni’s family makes a fire outside the hogan, and her uncle tells old stories.",
+  scenePt: "À noite, a família da Nizhoni faz uma fogueira do lado de fora do hogan, e o tio dela conta histórias antigas.",
+  partner: { name: "Nizhoni, a tecelã navajo", icon: "🧶" },
   turns: [
     { speaker: 'them', text: "Come, sit by the fire. My uncle is going to tell a story.", pt: "Venha, sente perto do fogo. O meu tio vai contar uma história." },
     { speaker: 'you', text: "Thank you. My grandfather is the best ____ in my family, too.", answer: "storyteller", wrong: ["storytellers", "storey", "stroller"], pt: "Obrigado. O meu avô também é o melhor contador de histórias da minha família." },
@@ -213,14 +213,14 @@ const boss2: Dialogue = {
     { speaker: 'them', text: "Ha! It’s cold, but OK. I will bring blankets. And tomorrow my grandmother will bless you before your trip.", pt: "Ha! Está frio, mas tudo bem. Vou trazer cobertores. E amanhã a minha avó vai abençoar você antes da viagem." },
     { speaker: 'you', text: "Thank you. In my family, my grandmother ____ us before every trip, too.", answer: "blesses", wrong: ["bless", "blesser", "blouses"], pt: "Obrigado. Na minha família, a minha avó também nos abençoa antes de toda viagem." },
     { speaker: 'them', text: "Then you are part of our family now. Good night.", pt: "Então agora você faz parte da nossa família. Boa noite." },
-    { speaker: 'you', text: "Good night, Grace. Now I know: you should speak ____ to the elders.", answer: "respectfully", accepted: ["politely"], wrong: ["respectively", "respectful", "respected"], pt: "Boa noite, Grace. Agora eu sei: você deve falar com respeito com os anciãos." },
+    { speaker: 'you', text: "Good night, Nizhoni. Now I know: you should speak ____ to the elders.", answer: "respectfully", accepted: ["politely"], wrong: ["respectively", "respectful", "respected"], pt: "Boa noite, Nizhoni. Agora eu sei: você deve falar com respeito com os anciãos." },
   ],
 }
 
 const boss3: Dialogue = {
-  scene: "At sunrise, Grace takes you to see the Mittens from a quiet place.",
-  scenePt: "Ao nascer do sol, a Grace leva você para ver os Mittens de um lugar tranquilo.",
-  partner: { name: "Grace, a tecelã navajo", icon: "🧶" },
+  scene: "At sunrise, Nizhoni takes you to see the Mittens from a quiet place.",
+  scenePt: "Ao nascer do sol, a Nizhoni leva você para ver os Mittens de um lugar tranquilo.",
+  partner: { name: "Nizhoni, a tecelã navajo", icon: "🧶" },
   turns: [
     { speaker: 'them', text: "Good morning. This is the best moment of the day. Watch.", pt: "Bom dia. Este é o melhor momento do dia. Observe." },
     { speaker: 'you', text: "Wow. In the morning, the rocks ____ in the sun.", answer: "shimmer", accepted: ["shine"], wrong: ["shimmy", "summer", "shimmers"], pt: "Uau. De manhã, as rochas cintilam no sol." },

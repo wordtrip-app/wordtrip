@@ -162,11 +162,11 @@ const dlg1: Sense = dialogue("detroit-motown-to-the-riverfront", "From Motown to
 
 export const detroitDialogues: Sense[] = [dlg1]
 
-const hank = { name: "Hank, o vendedor de carros usados", icon: "🚗" }
+const hank = { name: "Duane, o vendedor de carros usados", icon: "🚗" }
 
 const boss1: Dialogue = {
-  scene: "At Hank’s used car lot, the TV shows a new factory full of robots. Hank worked on an assembly line for twenty years, and he has strong opinions.",
-  scenePt: "Na revenda de carros usados do Hank, a TV mostra uma fábrica nova cheia de robôs. O Hank trabalhou numa linha de montagem por vinte anos e tem opiniões fortes.",
+  scene: "At Duane’s used car lot, the TV shows a new factory full of robots. Duane worked on an assembly line for twenty years, and he has strong opinions.",
+  scenePt: "Na revenda de carros usados do Duane, a TV mostra uma fábrica nova cheia de robôs. O Duane trabalhou numa linha de montagem por vinte anos e tem opiniões fortes.",
   partner: hank,
   turns: [
     { speaker: 'them', text: "Did you see the news? Another plant is replacing people with robots!", pt: "Viu o noticiário? Mais uma fábrica trocando gente por robô!" },
@@ -196,8 +196,8 @@ const boss1: Dialogue = {
 }
 
 const boss2: Dialogue = {
-  scene: "Last week, you bought a small used van from Hank for short trips. Today it broke down. You go back to his lot to complain.",
-  scenePt: "Na semana passada, você comprou uma vanzinha usada do Hank para passeios curtos. Hoje ela quebrou. Você volta à revenda dele para reclamar.",
+  scene: "Last week, you bought a small used van from Duane for short trips. Today it broke down. You go back to his lot to complain.",
+  scenePt: "Na semana passada, você comprou uma vanzinha usada do Duane para passeios curtos. Hoje ela quebrou. Você volta à revenda dele para reclamar.",
   partner: hank,
   turns: [
     { speaker: 'them', text: "Hey, my favorite customer! How’s the van?", pt: "Ei, o meu cliente favorito! Como está a van?" },
