@@ -218,7 +218,39 @@ lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até 
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
-graça.
+graça. Só no modo desenvolvedor aparece, abaixo do 🧨 Zerar tudo, o botão 🗺️ Mapa ilustrado (em
+construção).
+
+## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
+
+Em construção: fora do modo desenvolvedor a rota volta para Ajustes (`components/DevOnly.tsx`).
+Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`). Regras em
+`game/illustratedMap.ts`, posições em `content/illustratedMap.ts`.
+
+- **Panorama:** faixa "WordTrip" no alto, os 4 trechos contornados pela costa (vencido = verde
+  fixo, atual = vermelho pulsando, futuro = branco, com fronteiras em linhas paralelas), pílula
+  com o nome de cada trecho e o 🏆 Chefão Final (Tio Sam) num alfinete dourado na divisa do
+  Canadá com os EUA. Tocar num trecho abre o mapa dele.
+- **Mapas dos trechos:** A1, A2, B1 em duas partes (25–38 e 39–50), B2 em duas partes (51–60 e
+  61–73) e Nova York (74–80, aberto pelo círculo tracejado 🗽 NY do B2 parte 2; o botão do topo
+  volta para lá). Cada mapa tem botões discretos de ida e volta (⬅ A2, A1 ➡, ⬆ B1, A2 ⬇…) ou um
+  círculo tracejado para a parte seguinte. Mapas deitados abrem preenchendo a altura da tela.
+- **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
+  cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
+  visível. Termina no alfinete dourado 🛂 da aduana, na fronteira de saída do trecho.
+- **Alfinetes:** o da cidade (número dentro) fica na rota, à esquerda do monumento; o motorhome
+  🚐, à direita. Chefão vencido: o alfinete da cidade passa para o lugar do motorhome e o 📌 fica
+  na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada.
+- **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou; do chefão, só depois de
+  vencido. Em cinza: o resto do trecho atual e uma janela de 12 cidades à frente (11 chefões).
+  Depois disso, 🔒.
+- **Janela da cidade:** abre no topo (imagem inteira), com o cartão-postal, região e monumento,
+  situação e 💡 Curiosidade (depois de chegar). Botões lado a lado presos no rodapé: ⚔️ Chefão
+  (retrato, nome e descrição) e Fechar. A aduana e o Tio Sam abrem a mesma janela com o retrato.
+- **Zoom** só com dois dedos ou a roda do mouse (o mouse também arrasta). Os alfinetes mantêm o
+  tamanho e se afastam.
+- **🧪 Simular:** régua de 0 a 80 chefões vencidos para ver o mapa em qualquer ponto da viagem
+  (↺ volta para a viagem real).
 
 ## Manual (`Manual`)
 

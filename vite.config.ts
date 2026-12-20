@@ -59,11 +59,17 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,json,woff2}'],
         // The dictionary (~16 MB) is downloaded on demand and cached by the app itself.
-        globIgnores: ['data/**', '**/pdf*'],
+        globIgnores: ['data/**', 'mapa/**', '**/pdf*'],
         navigateFallback: 'index.html',
         // Every content chunk is precached so the course works offline. A level chunk can pass
         // Workbox's 2 MB default, so the limit per file is raised.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        // The illustrated map's pictures (several MB) are not precached: each one is kept after its first view.
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname.includes('/mapa/'),
+          handler: 'CacheFirst',
+          options: { cacheName: 'wordtrip-mapa', expiration: { maxEntries: 400 } },
+        }],
       },
     }),
   ],

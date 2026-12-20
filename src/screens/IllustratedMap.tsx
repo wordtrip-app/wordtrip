@@ -1,0 +1,438 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Link } from 'react-router-dom'
+import { db, getSettings } from '../db/db.ts'
+import { phases } from '../content/index.ts'
+import { routeCities } from '../game/route.ts'
+import { routeProgress } from '../game/progress.ts'
+import { customsId } from '../game/customs.ts'
+import { finalTrophy } from '../game/finalBoss.ts'
+import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
+import type { Cefr, City } from '../content/types.ts'
+import {
+  BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_AT, MAPS, PANORAMA_LEGS, PANORAMA_PAD, REGION_PATHS,
+  type LegView, type MapView, type Point,
+} from '../content/illustratedMap.ts'
+import {
+  LAST_CITY, citiesOf, cityOnMap, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
+  roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
+} from '../game/illustratedMap.ts'
+import './IllustratedMap.css'
+
+// 🗺️ The illustrated map (developer mode only while it is being built): a theme-park map of the
+// Americas. The panorama shows the four legs; a tap zooms into a leg's map, with its cities as pins
+// on a wavy road, 📌 on the cities whose boss was beaten and a postcard for each city.
+// Rules live in game/illustratedMap.ts and positions in content/illustratedMap.ts.
+
+const PICTURES = `${import.meta.env.BASE_URL}mapa/`
+const pad2 = (n: number) => String(n).padStart(2, '0')
+const MAX_ZOOM = 4
+
+type Sheet = { kind: 'city' | 'boss'; n: number } | { kind: 'customs'; cefr: Cefr } | { kind: 'final' }
+
+export default function IllustratedMap() {
+  const data = useLiveQuery(async () => {
+    const [cards, bosses, profile, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings()])
+    const route = routeCities(profile?.homeCity)
+    const statuses = routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses).map((p) => p.status)
+    const passed = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
+    const customsDone = new Set(PANORAMA_LEGS.map((l) => l.cefr).filter((cefr) => passed.has(customsId(cefr))))
+    return { route, trip: tripOnMap(statuses, customsDone, finalTrophy(bosses)) }
+  })
+  if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
+  return <MapBody route={data.route} realTrip={data.trip} />
+}
+
+/** A made-up trip with the first `beaten` bosses beaten, to try the map at any point (🧪 Simular). */
+function simulatedTrip(beaten: number): TripOnMap {
+  const done = new Set(Array.from({ length: beaten }, (_, i) => i + 1))
+  const legEnd = PANORAMA_LEGS.find((l) => l.last === beaten)
+  return {
+    beaten: done,
+    current: beaten < LAST_CITY && !legEnd ? beaten + 1 : null,
+    atCustoms: legEnd?.cefr ?? null,
+    customsDone: new Set(PANORAMA_LEGS.filter((l) => l.last < beaten).map((l) => l.cefr)),
+    finalDone: false,
+  }
+}
+
+function MapBody({ route, realTrip }: { route: City[]; realTrip: TripOnMap }) {
+  const [view, setView] = useState<MapView>('panorama')
+  const [zoom, setZoom] = useState(1)
+  const [showCities, setShowCities] = useState(true)
+  const [showTacks, setShowTacks] = useState(true)
+  const [sheet, setSheet] = useState<Sheet | null>(null)
+  const [simulated, setSimulated] = useState<number | null>(null)
+  const trip = useMemo(() => (simulated === null ? realTrip : simulatedTrip(simulated)), [simulated, realTrip])
+  const vp = useRef<HTMLDivElement>(null)
+  const [box, setBox] = useState({ width: 0, height: 0 })
+  const map = MAPS[view]
+
+  // The viewport's size: the picture is as wide as the screen times the zoom.
+  useLayoutEffect(() => {
+    const el = vp.current
+    if (!el) return
+    const measure = () => setBox({ width: el.clientWidth, height: el.clientHeight })
+    measure()
+    const watch = new ResizeObserver(measure)
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
+
+  // Landscape maps start zoomed so they fill the screen's height (drag sideways to see the rest).
+  const minZoom = box.width ? Math.max(1, box.height / (box.width * map.ratio)) : 1
+  const z = Math.max(zoom, minZoom)
+  const size = { width: box.width * z, height: box.width * z * map.ratio }
+
+  // Zooming keeps the point under the fingers (or the mouse) in place.
+  const anchor = useRef<{ x: number; y: number; cx: number; cy: number } | null>(null)
+  const zoomTo = (next: number, cx = box.width / 2, cy = box.height / 2) => {
+    const el = vp.current
+    if (!el) return
+    const clamped = Math.max(minZoom, Math.min(MAX_ZOOM * minZoom, next))
+    anchor.current = { x: (el.scrollLeft + cx) / z, y: (el.scrollTop + cy) / z, cx, cy }
+    setZoom(clamped)
+  }
+  useLayoutEffect(() => {
+    const el = vp.current, a = anchor.current
+    if (!el || !a) return
+    el.scrollLeft = a.x * z - a.cx
+    el.scrollTop = a.y * z - a.cy
+    anchor.current = null
+  }, [z])
+
+  // Opening a map centres it on the motorhome (or shows its top).
+  useLayoutEffect(() => {
+    const el = vp.current
+    if (!el || !box.width) return
+    const here = trip.current
+    if (view !== 'panorama' && here !== null && citiesOf(view).includes(here)) {
+      const p = landmarkPx(view, here, size)
+      el.scrollLeft = p[0] - box.width / 2
+      el.scrollTop = p[1] - box.height / 2
+    } else {
+      el.scrollLeft = 0
+      el.scrollTop = 0
+    }
+    // Only when the map changes, not on every zoom.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, box.width > 0])
+
+  usePinchAndDrag(vp, z, zoomTo)
+
+  const go = (next: MapView) => { setView(next); setZoom(1) }
+
+  return (
+    <section className="imap">
+      <header className="imap-head">
+        <div className="imap-top">
+          {view !== 'panorama' && (
+            <button className="imap-back" onClick={() => go(map.parent ?? 'panorama')}>{map.parent ? '🔍 B2' : '🔍 Geral'}</button>
+          )}
+          <h1>{map.title}</h1>
+          {view === 'panorama' && <Link className="imap-back" to="/ajustes">Sair</Link>}
+        </div>
+        <label className="imap-sim">
+          🧪 Simular:
+          <input type="range" min={0} max={LAST_CITY} value={simulated ?? trip.beaten.size}
+            onChange={(e) => setSimulated(Number(e.target.value))} aria-label="Chefões vencidos" />
+          <span>{simulated === null ? 'sua viagem' : `${simulated} chefões`}</span>
+          {simulated !== null && <button className="imap-reset" onClick={() => setSimulated(null)}>↺</button>}
+        </label>
+        {view !== 'panorama' && (
+          <div className="imap-tools">
+            <button className={`imap-tog ${showCities ? '' : 'off'}`} onClick={() => setShowCities(!showCities)}>📍 Cidades</button>
+            <button className={`imap-tog ${showTacks ? '' : 'off'}`} onClick={() => setShowTacks(!showTacks)}>📌 Alfinetes</button>
+          </div>
+        )}
+      </header>
+      <div className="imap-viewport" ref={vp}>
+        {box.width > 0 && (
+          <div key={view} className="imap-stage" style={{ width: size.width, height: size.height }}>
+            <img className="imap-picture" src={PICTURES + map.file} alt="" draggable={false} />
+            {view === 'panorama'
+              ? <Panorama size={size} trip={trip} onLeg={(v) => go(v)} onFinal={() => setSheet({ kind: 'final' })} />
+              : <LegMap view={view} size={size} trip={trip} route={route} showCities={showCities} showTacks={showTacks} go={go} open={setSheet} />}
+          </div>
+        )}
+      </div>
+      {sheet && <MapSheet sheet={sheet} trip={trip} route={route} open={setSheet} close={() => setSheet(null)} />}
+    </section>
+  )
+}
+
+/** Two fingers (or the mouse wheel) zoom; the mouse drags the picture around. One finger scrolls as usual. */
+function usePinchAndDrag(vp: React.RefObject<HTMLDivElement | null>, zoom: number, zoomTo: (z: number, cx?: number, cy?: number) => void) {
+  const latest = useRef({ zoom, zoomTo })
+  useLayoutEffect(() => { latest.current = { zoom, zoomTo } })
+  useEffect(() => {
+    const el = vp.current
+    if (!el) return
+    const touches = new Map<number, PointerEvent>()
+    let pinch: { zoom: number; distance: number } | null = null
+    let drag: { x: number; y: number; left: number; top: number } | null = null
+    let dragged = false
+    const local = (x: number, y: number) => { const r = el.getBoundingClientRect(); return [x - r.left, y - r.top] as const }
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const [cx, cy] = local(e.clientX, e.clientY)
+      latest.current.zoomTo(latest.current.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), cx, cy)
+    }
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') {
+        drag = { x: e.clientX, y: e.clientY, left: el.scrollLeft, top: el.scrollTop }
+        dragged = false
+        return
+      }
+      touches.set(e.pointerId, e)
+      if (touches.size === 2) {
+        const [a, b] = [...touches.values()]
+        pinch = { zoom: latest.current.zoom, distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1 }
+      }
+    }
+    const onMove = (e: PointerEvent) => {
+      if (drag && e.pointerType === 'mouse') {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y
+        if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true
+        el.scrollLeft = drag.left - dx
+        el.scrollTop = drag.top - dy
+        return
+      }
+      if (!touches.has(e.pointerId)) return
+      touches.set(e.pointerId, e)
+      if (pinch && touches.size === 2) {
+        const [a, b] = [...touches.values()]
+        const [cx, cy] = local((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2)
+        latest.current.zoomTo(pinch.zoom * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.distance, cx, cy)
+      }
+    }
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') drag = null
+      touches.delete(e.pointerId)
+      if (touches.size < 2) pinch = null
+    }
+    // A drag with the mouse is not a tap on a pin.
+    const onClick = (e: MouseEvent) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false } }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    el.addEventListener('pointerdown', onDown)
+    el.addEventListener('click', onClick, true)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('pointerdown', onDown)
+      el.removeEventListener('click', onClick, true)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+    }
+  }, [vp])
+}
+
+const at = (p: Point) => ({ left: p[0], top: p[1] })
+const atPct = (p: Point) => ({ left: `${p[0]}%`, top: `${p[1]}%` })
+/** Panorama positions were measured below the sea added for the title ribbon. */
+const panY = (y: number) => PANORAMA_PAD * 100 + y * (1 - PANORAMA_PAD)
+
+function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; height: number }; trip: TripOnMap; onLeg: (v: LegView) => void; onFinal: () => void }) {
+  const allCustoms = PANORAMA_LEGS.every((l) => trip.customsDone.has(l.cefr))
+  return (
+    <>
+      <svg className="imap-layer" viewBox={`0 0 ${size.width} ${size.height}`}>
+        <g transform={`translate(0,${size.height * PANORAMA_PAD}) scale(${size.width / 100},${size.height * (1 - PANORAMA_PAD) / 100})`}>
+          {PANORAMA_LEGS.map((leg) => (
+            <path key={leg.cefr} d={REGION_PATHS[leg.cefr]} className={`imap-region ${legOnMap(leg, trip)}`} vectorEffect="non-scaling-stroke" onClick={() => onLeg(leg.map)} />
+          ))}
+        </g>
+      </svg>
+      <img className="imap-banner" src={PICTURES + 'faixa.webp'} alt="WordTrip" draggable={false} />
+      {PANORAMA_LEGS.map((leg) => {
+        const state = legOnMap(leg, trip)
+        return (
+          <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(leg.map)}>
+            {state === 'done' ? '✅ ' : state === 'now' ? '🚐 ' : ''}{leg.label}
+          </button>
+        )
+      })}
+      <button className={`imap-pin big ${trip.finalDone || allCustoms ? 'color' : 'grey'}`} style={atPct([FINAL_BOSS_AT[0], panY(FINAL_BOSS_AT[1])])} onClick={onFinal} title="Chefão Final">
+        <Drop fill="#f2c14e" line="#a47712" />
+        <span className="imap-face"><img src={PICTURES + 'chefoes/tio-sam.webp'} alt="" /></span>
+      </button>
+    </>
+  )
+}
+
+interface LegMapProps {
+  view: LegView; size: { width: number; height: number }; trip: TripOnMap; route: City[]
+  showCities: boolean; showTacks: boolean; go: (v: MapView) => void; open: (s: Sheet) => void
+}
+
+function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: LegMapProps) {
+  const map = MAPS[view]
+  const nums = citiesOf(view)
+  const road = useMemo(() => roadOf(view, size), [view, size.width, size.height]) // eslint-disable-line react-hooks/exhaustive-deps
+  const driven = drivenStretches(view, trip)
+  const lastLeg = legOfCity(nums[nums.length - 1])
+  const customsLook = trip.customsDone.has(lastLeg.cefr) || trip.atCustoms === lastLeg.cefr ? 'color' : 'grey'
+  const customsPx: Point | null = map.customs ? [map.customs[0] * size.width / 100, map.customs[1] * size.height / 100] : null
+  return (
+    <>
+      <svg className="imap-layer" viewBox={`0 0 ${size.width} ${size.height}`}>
+        <path d={roadPath(road, 0, road.stretches.length)} className="imap-road-halo" />
+        <path d={roadPath(road, 0, driven)} className="imap-road-done" />
+        <path d={roadPath(road, driven, road.stretches.length)} className="imap-road-todo" />
+      </svg>
+      {customsPx && (
+        <button className={`imap-pin ${customsLook}`} style={at(customsPx)} onClick={() => open({ kind: 'customs', cefr: lastLeg.cefr })} title="Aduana">
+          <Drop fill="#f2c14e" line="#a47712" />
+          <span className="imap-face">{customsLook === 'color' ? <img src={`${PICTURES}chefoes/aduana-${lastLeg.cefr.toLowerCase()}.webp`} alt="" /> : '🛂'}</span>
+        </button>
+      )}
+      {customsPx && trip.atCustoms === lastLeg.cefr && <Van at={[customsPx[0] + 34, customsPx[1]]} />}
+      {[map.prev, map.next].map((link) => link && (
+        <button key={link.to} className={link.spot ? 'imap-spot' : 'imap-link'} style={atPct(link.at)} onClick={() => go(link.to)}>{link.label}</button>
+      ))}
+      {/* Every city's dot on the road stays visible, under the pins. */}
+      {nums.map((n) => <span key={`dot${n}`} className="imap-dot" style={at(roadPx(view, n, size))} />)}
+      {nums.map((n) => {
+        const state = cityOnMap(n, trip)
+        const city = route[n - 1]
+        return (
+          <CityPins key={n} n={n} state={state} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)}
+            showCity={showCities} showTack={showTacks} onOpen={() => open({ kind: 'city', n })} />
+        )
+      })}
+    </>
+  )
+}
+
+function CityPins({ n, state, city, look, road, side, showCity, showTack, onOpen }: {
+  n: number; state: ReturnType<typeof cityOnMap>; city: City; look: Look; road: Point; side: Point; showCity: boolean; showTack: boolean; onOpen: () => void
+}) {
+  return (
+    <>
+      {state === 'beaten' && showTack && <Tack at={road} />}
+      {state === 'current' && <Van at={side} onClick={onOpen} />}
+      {showCity && (
+        <button className={`imap-pin ${look}`} style={at(state === 'beaten' ? side : road)} onClick={onOpen} title={`${n} · ${city.name}`}>
+          <Drop fill="#fdf3e1" line="#b8875a" number={n} />
+          <span className="imap-face">
+            {look === 'locked' ? '🔒' : CITY_PICTURES.includes(n) ? <img src={`${PICTURES}cidades/${pad2(n)}.webp`} alt="" loading="lazy" /> : city.icon}
+          </span>
+        </button>
+      )}
+    </>
+  )
+}
+
+function Drop({ fill, line, number }: { fill: string; line: string; number?: number }) {
+  return (
+    <svg className="imap-drop" viewBox="0 0 40 56" aria-hidden="true">
+      <path d="M20 55 C16 47 3 38 3 20 A17 17 0 1 1 37 20 C37 38 24 47 20 55 Z" fill={fill} stroke={line} strokeWidth="2" />
+      {number !== undefined && <text x="20" y="44" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f766e">{number}</text>}
+    </svg>
+  )
+}
+
+function Van({ at: p, onClick }: { at: Point; onClick?: () => void }) {
+  return (
+    <button className="imap-pin van" style={at(p)} onClick={onClick} title="Você está aqui">
+      <Drop fill="#0f766e" line="#0b4f4a" />
+      <span className="imap-face"><img src={PICTURES + 'van.webp'} alt="" /></span>
+    </button>
+  )
+}
+
+function Tack({ at: p }: { at: Point }) {
+  return (
+    <svg className="imap-tack" style={at(p)} viewBox="0 0 24 30" aria-hidden="true">
+      <path d="M12 14 L12 29" stroke="#8a8a8a" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="12" cy="9" r="8" fill="#d94b3d" stroke="#8f2a20" strokeWidth="1.5" />
+      <circle cx="9.3" cy="6.4" r="2.6" fill="#ffb3a6" />
+    </svg>
+  )
+}
+
+// --- the sheet: postcard, boss, customs, Final Boss ---------------------------------------------
+
+function Photo({ look, src, fallback, lockedText }: { look: Look; src: string | null; fallback: string; lockedText: string }) {
+  if (look === 'locked') return <div className="imap-photo locked"><span>🔒</span><span className="imap-soon">{lockedText}</span></div>
+  return (
+    <div className={`imap-photo ${look === 'grey' ? 'locked' : ''}`}>
+      {src ? <img src={src} alt="" /> : <><span>{fallback}</span><span className="imap-soon">Imagem ainda não feita</span></>}
+    </div>
+  )
+}
+
+function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: TripOnMap; route: City[]; open: (s: Sheet) => void; close: () => void }) {
+  const body = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => { if (body.current) body.current.scrollTop = 0 }, [sheet])
+  let content: ReactNode
+  let buttons: ReactNode = <button className="imap-btn" onClick={close}>Fechar</button>
+
+  if (sheet.kind === 'city' || sheet.kind === 'boss') {
+    const { n } = sheet
+    const city = route[n - 1]
+    const story = STORIES[city.phaseId]
+    const state = cityOnMap(n, trip)
+    const reached = state !== 'ahead'
+    if (sheet.kind === 'city') {
+      content = (
+        <>
+          <Photo look={pictureLook(n, 'city', trip)} src={CITY_PICTURES.includes(n) ? `${PICTURES}cidades/${pad2(n)}.webp` : null} fallback={city.icon} lockedText="Vença mais chefões para avistar esta cidade" />
+          <h2>{n} · {city.name}</h2>
+          <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? '🚐 Você está aqui' : '🔒 Ainda não chegou'}</span>
+          <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
+        </>
+      )
+      buttons = <><button className="imap-btn alt" onClick={() => open({ kind: 'boss', n })}>⚔️ Chefão</button>{buttons}</>
+    } else {
+      const boss = story?.boss
+      content = (
+        <>
+          <Photo look={pictureLook(n, 'boss', trip)} src={BOSS_PICTURES.includes(n) ? `${PICTURES}chefoes/${pad2(n)}.webp` : null} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
+          <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
+          <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
+          <span className="imap-status">{state === 'beaten' ? '🏆 Vencido' : state === 'current' ? '⏳ Esperando você' : '🔒 Aparece quando o motorhome chegar'}</span>
+          {reached && <div className="imap-note">{boss?.about}</div>}
+        </>
+      )
+      buttons = <><button className="imap-btn alt" onClick={() => open({ kind: 'city', n })}>← Cartão-postal</button>{buttons}</>
+    }
+  } else if (sheet.kind === 'customs') {
+    const { cefr } = sheet
+    const officer = CUSTOMS_OFFICERS[cefr]
+    const done = trip.customsDone.has(cefr), waiting = trip.atCustoms === cefr
+    content = (
+      <>
+        <Photo look={done || waiting ? 'color' : 'grey'} src={CUSTOMS_PICTURES.includes(cefr) ? `${PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null} fallback="🛂" lockedText="" />
+        <h2>🛂 Aduana do trecho {cefr}</h2>
+        <p className="imap-meta">{officer.name}</p>
+        <span className="imap-status">{done ? '✅ Liberada' : waiting ? '⏳ Esperando você' : '🔒 Abre depois da última cidade do trecho'}</span>
+        <div className="imap-note">{officer.about}</div>
+      </>
+    )
+  } else {
+    const waiting = PANORAMA_LEGS.every((l) => trip.customsDone.has(l.cefr))
+    content = (
+      <>
+        <Photo look={trip.finalDone || waiting ? 'color' : 'grey'} src={`${PICTURES}chefoes/tio-sam.webp`} fallback={FINAL_BOSS.icon} lockedText="" />
+        <h2>🏆 Chefão Final · {FINAL_BOSS.name}</h2>
+        <p className="imap-meta">A prova da viagem inteira, do Brasil a Nova York</p>
+        <span className="imap-status">{trip.finalDone ? '🏆 Vencido' : waiting ? '⏳ Esperando você' : '🔒 Depois da aduana de Nova York'}</span>
+        <div className="imap-note">{FINAL_BOSS.about}</div>
+      </>
+    )
+  }
+
+  return (
+    <div className="imap-sheet-bg" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+      <div className="imap-sheet" role="dialog" aria-modal="true">
+        <div className="imap-sheet-body" ref={body}>{content}</div>
+        <div className="imap-sheet-foot">{buttons}</div>
+      </div>
+    </div>
+  )
+}
