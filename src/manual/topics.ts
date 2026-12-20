@@ -473,7 +473,7 @@ export const MANUAL: ManualGroup[] = [
           'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
           'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo, nas revisões, nas provas e nos chefões.',
           'O 🎧 Ditado usa só as frases do app, e o ⚔️ Duelo usa o card original, porque o seu amigo tem o card do app.',
-          'Achou um erro do app? Corrija no seu card e toque em **📤 Enviar correção para o app**: suas mudanças são copiadas e o formulário de 💡 Sugestões abre para você colar. Assim a correção chega a todos.',
+          'Achou um erro do app? Corrija no seu card e toque em **📤 Enviar correção para o app**: o formulário de 💡 Sugestões abre já preenchido com as suas mudanças, é só enviar. Assim a correção chega a todos.',
         ],
       },
       {

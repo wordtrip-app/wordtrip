@@ -16,7 +16,7 @@ import { useDictionary } from '../dictionary/useDictionary.ts'
 import { gapOf, sentenceWords, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, speak } from '../study/speech.ts'
-import { SUGGESTIONS_FORM } from '../suggestions.ts'
+import { correctionFormUrl } from '../suggestions.ts'
 
 // 🖌 Funilaria: the edit of one app card, in the study card's layout. It opens with the card as the
 // learner sees it now; every field can go back to the app's version (↺). The word itself is locked:
@@ -253,31 +253,14 @@ function SentenceFields({ sentence, lemma, onChange, placeholder }: {
 }
 
 /**
- * 📤 Enviar correção para o app: copies the changes (app's version → the learner's) and opens the
- * suggestions form, to paste them there. The learner's card is already fixed: this is for everyone.
+ * 📤 Enviar correção para o app: opens the suggestions form already filled in with the changes
+ * (app's version → the learner's). The learner's card is already fixed: this is for everyone.
  */
 function SendCorrection({ text }: { text: string }) {
-  const [copied, setCopied] = useState<boolean | null>(null)
-  async function send() {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-    window.open(SUGGESTIONS_FORM, '_blank', 'noreferrer')
-  }
   return (
     <div className="bodyshop-send">
-      <button type="button" className="button" onClick={() => void send()}>📤 Enviar correção para o app</button>
-      {copied === null && <p className="muted small-note">Opcional: o seu card já fica corrigido. Abre o formulário de 💡 Sugestões com as suas mudanças copiadas, para colar lá e a correção chegar a todos.</p>}
-      {copied === true && <p className="muted small-note">✓ Mudanças copiadas. Cole no formulário que abriu.</p>}
-      {copied === false && (
-        <>
-          <p className="muted small-note">Não deu para copiar sozinho. Copie o texto abaixo e cole no formulário:</p>
-          <textarea className="skeleton-slot" readOnly rows={5} value={text} aria-label="Texto da correção" />
-        </>
-      )}
+      <a className="button" href={correctionFormUrl(text)} target="_blank" rel="noreferrer">📤 Enviar correção para o app</a>
+      <p className="muted small-note">Opcional: o seu card já fica corrigido. Abre o formulário de 💡 Sugestões já preenchido com as suas mudanças: é só enviar, e a correção chega a todos.</p>
     </div>
   )
 }

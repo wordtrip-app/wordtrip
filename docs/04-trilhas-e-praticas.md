@@ -257,10 +257,10 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   O conteúdo nunca muda: a versão do aluno é uma camada por cima (`overlay.ts`, aplicada na memória
   ao abrir o app e a cada mudança da tabela, inclusive seguro e sync). Correção futura do app num
   campo que o aluno não mexeu chega a ele. Salvar sem nenhuma diferença deixa o card só marcado.
-- **📤 Enviar correção para o app** (na edição de um card já personalizado; opcional): copia as
-  mudanças ("original" → "do aluno", `correctionText`) e abre o formulário de 💡 Sugestões para
-  colar; se o navegador não deixa copiar, mostra o texto para copiar à mão. O formulário não vem
-  preenchido (`SUGGESTIONS_FORM` em `src/suggestions.ts` é o link curto).
+- **📤 Enviar correção para o app** (na edição de um card já personalizado; opcional): abre o
+  formulário de 💡 Sugestões já preenchido (`correctionFormUrl` em `src/suggestions.ts`): tipo
+  "Conteúdo (palavra, tradução ou áudio errado)" e as mudanças ("original" → "do aluno",
+  `correctionText`). O aluno só envia.
 - **Onde vale:** em todo lugar que mostra o card (estudo, 🔁 Revisões, provas, chefões). Frase
   editada fica na mesma posição; as do aluno entram depois e se revezam com as outras. O progresso
   (semáforo e agenda) não muda. Exceções: o **🎧 Ditado** usa só as frases do app (`own`), e o
