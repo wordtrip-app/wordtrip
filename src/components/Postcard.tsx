@@ -26,9 +26,19 @@ export default function Postcard({ icon, picture, number, name, landmark, date }
   icon: string; picture: string | null; number: number; name: string; landmark: string; date?: Date
 }) {
   const [big, setBig] = useState(false)
+  // Without a picture (outside developer mode, until the illustrated map is released): the classic card.
+  if (!picture) return (
+    <div className="postcard">
+      <span className="postcard-icon" aria-hidden="true">{icon}</span>
+      <div>
+        <strong>Cartão-postal de {name}</strong>
+        <p className="muted">{landmark}{date && ` · ${date.toLocaleDateString('pt-BR')}`}</p>
+      </div>
+    </div>
+  )
   const card = (
     <button type="button" className="postcard-real" onClick={() => setBig(true)} aria-label={`Cartão-postal de ${name}`}>
-      <span className="postcard-img" style={picture ? { backgroundImage: `url(${picture})` } : undefined}>{!picture && <span className="postcard-icon">{icon}</span>}</span>
+      <span className="postcard-img" style={{ backgroundImage: `url(${picture})` }} />
       <span className="postcard-back">
         <strong>{name}</strong>Cidade {number} · {landmark}
         <span className="postcard-lines" aria-hidden="true" />

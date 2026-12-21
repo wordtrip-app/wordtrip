@@ -11,7 +11,9 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 - ⏸️ **🗺️ Mapa ilustrado: sair do modo desenvolvedor** depois dos últimos retoques (todas as
   imagens já estão prontas). Ao liberar: tirar o
   `DevOnly`, mostrar as abas 🗺️ Mapa | 📋 Roteiro para todos (com os nomes definitivos), o aviso
-  de imagens novas para todos, e tirar a régua 🧪 Simular.
+  de imagens novas para todos, e tirar a régua 🧪 Simular. Junto com o mapa saem do modo
+  desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
+  cartões-postais com imagem) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
 - ✅ **🕵️ Who am I?: os 3 baralhos que faltam** (Objetos de casa, Filmes e séries,
   Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O

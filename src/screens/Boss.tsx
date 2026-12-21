@@ -199,7 +199,7 @@ export default function Boss() {
     <section className="screen">
       <p className="eyebrow">Fase {city.number} · {city.name}</p>
       <h1>⚔️ {title}</h1>
-      {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={bossPicture(city.number)} beaten={data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)} />}
+      {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={dev ? bossPicture(city.number) : null} beaten={data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)} />}
       <div className="card boss-intro">
         <p>{bossTalk
           ? `Uma conversa com ${bossTalk.partner.name}, numa das ${phase?.bossTalks?.length ?? 1} situações da cidade (cada tentativa sorteia uma). Você responde cerca de ${count} falas.`
@@ -315,6 +315,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
 }) {
   // The day on the postcard's postmark: the moment the result first shows.
   const [today] = useState(() => new Date())
+  const dev = useDevMode()
   const city = cities[cityIndex]
   const next = cities[cityIndex + 1]
   const nextPhase = next && phases.find((p) => p.id === next.phaseId)
@@ -355,7 +356,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
         <SaveNudge />
         {passed ? (
           <>
-            <Postcard icon={city.icon} picture={cityPicture(city.number)} number={city.number} name={city.name} landmark={city.landmark} date={today} />
+            <Postcard icon={city.icon} picture={dev ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} />
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
             <NewParts milestone={city.phaseId} />
@@ -399,7 +400,7 @@ export function BossCharacter({ story, icon, picture, beaten = false }: { story:
       {picture
         ? <button type="button" className={`round-photo big ${beaten ? '' : 'grey'}`} style={{ backgroundImage: `url(${picture})` }} aria-label={`Retrato de ${story.boss.name}`} onClick={() => setBig(true)} />
         : <span className="boss-character-icon" aria-hidden="true">{icon ?? story.boss.icon}</span>}
-      {big && picture && <ImagePopup src={picture} onClose={() => setBig(false)} />}
+      {big && picture && <ImagePopup src={picture} grey={!beaten} onClose={() => setBig(false)} />}
       <div>
         <p className="muted">Seu adversário</p>
         <strong>{story.boss.name}</strong>

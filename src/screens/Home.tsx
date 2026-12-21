@@ -95,9 +95,10 @@ export default function Home() {
             <p className="eyebrow">
               {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : 'Fronteira à vista'}
             </p>
-            <h1>{trip?.profile ? `Olá, ${trip.profile.name}!` : 'Bem-vindo ao WordTrip'}</h1>
+            <h1>{trip?.profile ? `Olá, ${trip.profile.name}!${dev ? '' : ' 🚐'}` : `Bem-vindo ao WordTrip${dev ? '' : ' 🚐'}`}</h1>
           </div>
           <div className="home-cover-links">
+            {!dev && trip?.current && <Link to="/mapa">🗺️ Ver no mapa</Link>}
             <Link to="/sobre">ℹ️ Sobre</Link>
           </div>
         </div>
