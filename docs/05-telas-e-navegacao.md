@@ -224,6 +224,8 @@ construção).
 ## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
 
 Em construção: fora do modo desenvolvedor a rota volta para Ajustes (`components/DevOnly.tsx`).
+No modo desenvolvedor, o topo desta página e da página 🗺️ Mapa da jornada ganha duas abas
+(`components/MapTabs.tsx`, nomes provisórios): 🗺️ Mapa (o ilustrado) e 📋 Roteiro (a lista atual).
 Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`). Regras em
 `game/illustratedMap.ts`, posições em `content/illustratedMap.ts`.
 
@@ -243,14 +245,20 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada.
 - **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou; do chefão, só depois de
   vencido. Em cinza: o resto do trecho atual e uma janela de 12 cidades à frente (11 chefões).
-  Depois disso, 🔒.
+  Depois disso, 🔒. Fiscal da aduana: cinza ao entrar no trecho, colorido ao chegar na aduana. Tio
+  Sam: cinza a partir da 1ª cidade do B1, colorido depois da última aduana. A cada chefão vencido
+  que tira imagens do cadeado, o 📢 Quadro de avisos mostra um 🎉 "Imagem nova no mapa" com as
+  cidades e chefões (só no modo desenvolvedor por enquanto; o aviso seguinte substitui o anterior).
 - **Janela da cidade:** abre no topo (imagem inteira), com o cartão-postal, região e monumento,
-  situação e 💡 Curiosidade (depois de chegar). Botões lado a lado presos no rodapé: ⚔️ Chefão
-  (retrato, nome e descrição) e Fechar. A aduana e o Tio Sam abrem a mesma janela com o retrato.
+  situação, 💡 Curiosidade (depois de chegar) e o link 📋 Ver esta cidade no roteiro (abre o
+  roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
+  (retrato, nome, descrição e, depois de chegar, o link para a página do chefão) e Fechar. A
+  aduana e o Tio Sam abrem a mesma janela com o retrato.
 - **Zoom** só com dois dedos ou a roda do mouse (o mouse também arrasta). Os alfinetes mantêm o
   tamanho e se afastam.
 - **🧪 Simular:** régua de 0 a 80 chefões vencidos para ver o mapa em qualquer ponto da viagem
-  (↺ volta para a viagem real).
+  (↺ volta para a viagem real). O 🧪 no canto do título esconde a régua, para ver a página como o
+  viajante vai ver.
 
 ## Manual (`Manual`)
 

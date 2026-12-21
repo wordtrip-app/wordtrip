@@ -9,9 +9,9 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 ## Rota principal (mapa)
 
 - ⏸️ **🗺️ Mapa ilustrado: sair do modo desenvolvedor** quando as imagens das 80 cidades e dos 80
-  chefões estiverem prontas (hoje: cidades 1–24 e 33, chefões 1–24, aduanas e Tio Sam). Proposta de
-  navegação aguardando o Ronaldo: a aba 🗺️ Mapa ganha duas abas no topo, 🗺️ Mapa (o ilustrado) e
-  📋 Roteiro (a página atual com a lista, CNH e Mural).
+  chefões estiverem prontas (hoje: cidades e chefões 1–65, aduanas e Tio Sam). Ao liberar: tirar o
+  `DevOnly`, mostrar as abas 🗺️ Mapa | 📋 Roteiro para todos (com os nomes definitivos), o aviso
+  de imagens novas para todos, e tirar a régua 🧪 Simular.
 
 - ✅ **🕵️ Who am I?: os 3 baralhos que faltam** (Objetos de casa, Filmes e séries,
   Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O

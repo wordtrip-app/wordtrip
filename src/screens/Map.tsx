@@ -7,7 +7,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { trailBadges } from '../game/trailBosses.ts'
 import { rivalBadges } from '../workshop/rival.ts'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import MapTabs from '../components/MapTabs.tsx'
 import MonthGroups from '../components/MonthGroups.tsx'
 import Postcard from '../components/Postcard.tsx'
 import { cities, packs, phases } from '../content/index.ts'
@@ -55,17 +56,22 @@ export default function JourneyMap() {
 }
 
 /** Opening the map scrolls to the current city, once, wherever the trip is. */
-function useScrollToCurrent() {
+function useScrollToCurrent(target?: string) {
   const done = useRef(false)
   useEffect(() => {
     if (done.current) return
     done.current = true
-    document.getElementById('current-city')?.scrollIntoView({ block: 'center' })
-  }, [])
+    const city = target && document.querySelector(`[data-city="${target}"]`)
+    ;(city || document.getElementById('current-city'))?.scrollIntoView({ block: 'center' })
+  }, [target])
 }
 
+/** A city the illustrated map asked to show (📋 Ver no roteiro): its leg and its stop start open. */
+const useTargetCity = () => (useLocation().state as { city?: string } | null)?.city
+
 function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> }) {
-  useScrollToCurrent()
+  const target = useTargetCity()
+  useScrollToCurrent(target)
   const { route, progress, bosses, profile, rewards, badges, now } = data
   const locked = Boolean(profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses))
   const license = bosses.find((b) => b.phaseId === EXAM_ID && b.passed)
@@ -83,6 +89,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
 
   return (
     <section className="screen">
+      <MapTabs />
       <p className="eyebrow">Trecho {LEGS.indexOf(currentLeg) + 1} · {currentLeg.cefr} · {currentLeg.name}</p>
       <h1>🗺️ Mapa da jornada</h1>
       {muralCount > 0 && (
@@ -123,7 +130,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         )
         const heading = <>Trecho {i + 1} · {leg.name} <span className="muted">· {leg.cefr} · {done} de {stops.length} cidades</span></>
         return (
-          <details key={leg.cefr} className="leg" open={leg === currentLeg}>
+          <details key={leg.cefr} className="leg" open={leg === currentLeg || stops.some((p) => p.city.phaseId === target)}>
             <summary className="leg-title"><span className="leg-arrow" aria-hidden="true">▾</span><span>{heading}</span></summary>
             {trail}
           </details>
@@ -191,9 +198,10 @@ function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome
   const story = STORIES[city.phaseId]
   const [showStory, setShowStory] = useState(false)
   // Each city folds to its name and landmark; only the current one starts open.
-  const [open, setOpen] = useState(status === 'current' || status === 'early')
+  const target = useTargetCity()
+  const [open, setOpen] = useState(status === 'current' || status === 'early' || city.phaseId === target)
   return (
-    <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
+    <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined} data-city={city.phaseId}>
       <span className="trail-icon" aria-hidden="true">{status === 'ahead' && !dev ? '🔒' : city.icon}</span>
       <div className="trail-body">
         <div className="trail-head">

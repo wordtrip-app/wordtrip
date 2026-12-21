@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
-import { citiesOf, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
+import { citiesOf, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
 
 /** A trip with the first `beaten` bosses beaten and the motorhome at the next city. */
 function tripAfter(beaten: number) {
@@ -90,6 +90,34 @@ describe('reveal without spoilers', () => {
     expect(pictureLook(5, 'boss', trip)).toBe('color')
     expect(pictureLook(6, 'boss', trip)).toBe('grey')
     expect(pictureLook(17, 'boss', trip)).toBe('locked')
+  })
+})
+
+describe('customs, Tio Sam and the 📢 notice', () => {
+  it('shows a customs officer in grey once the trip enters the leg', () => {
+    expect(customsLook('A2', tripAfter(11))).toBe('locked')
+    expect(customsLook('A2', tripAfter(12))).toBe('grey')
+    expect(customsLook('A1', tripAfter(5))).toBe('grey')
+  })
+
+  it('shows Tio Sam in grey from the first city of B1', () => {
+    expect(finalLook(tripAfter(23))).toBe('locked')
+    expect(finalLook(tripAfter(24))).toBe('grey')
+  })
+
+  it('tells which pictures left the padlock with each boss', () => {
+    expect(newlyRevealed(1)).toEqual({ cities: [], bosses: [] })
+    expect(newlyRevealed(6)).toEqual({ cities: [17], bosses: [16] })
+    // Entering B1 opens the whole leg in grey.
+    expect(newlyRevealed(25).cities).toEqual(Array.from({ length: 15 }, (_, i) => 36 + i))
+  })
+
+  it('writes one notice with the names', () => {
+    const notice = mapRevealNotice(6, (n) => `Cidade ${n}`)
+    expect(notice?.id).toBe('map-reveal:6')
+    expect(notice?.text).toContain('da cidade Cidade 17 e do chefão de Cidade 16')
+    expect(mapRevealNotice(25, (n) => `C${n}`)?.text).toContain('das cidades C36 a C50')
+    expect(mapRevealNotice(1, String)).toBeNull()
   })
 })
 
