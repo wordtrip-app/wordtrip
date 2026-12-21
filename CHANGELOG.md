@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.149 | 21/12 | #233 | Melhoria | 🗺️ Mapa ilustrado (modo desenvolvedor): todas as 80 imagens, ‹ › entre cidades, alfinetes de aduana/Tio Sam vermelho→verde com o nível, B1 parte 2 corrigido, curiosidade só em cidade alcançada ou aberta (mapa e roteiro iguais), abas presas no Roteiro, 12 descrições de chefão de acordo com o retrato |
 | 1.148 | 21/12 | #232 | Melhoria | 🗺️ Mapa ilustrado (modo desenvolvedor): abas Mapa \| Roteiro, imagens até a cidade 65, aduanas e Tio Sam em cinza antes, aviso de imagens novas, links para o roteiro e o chefão, 🧪 escondível, B1 parte 2 com mais mar |
 | 1.147 | 20/12 | #231 | Novidade | 🗺️ Mapa ilustrado (só no modo desenvolvedor, em Ajustes abaixo do Zerar tudo): panorama dos 4 trechos, mapas com rota, alfinetes, aduanas, cartões-postais e chefões sem spoiler |
 | 1.146 | 20/12 | #230 | Melhoria | 🖌️ Funilaria: 📤 Enviar correção abre o formulário de Sugestões já preenchido (tipo Conteúdo + as mudanças) |

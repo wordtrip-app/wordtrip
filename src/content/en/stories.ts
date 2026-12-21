@@ -87,7 +87,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:a1:09': {
-    boss: { name: 'Tião da Comitiva', icon: '🤠', about: 'Peão pantaneiro, atravessa o gado pelos campos alagados. Você vai junto, mas só se responder certo no caminho.' },
+    boss: { name: 'Tião da Comitiva', icon: '🤠', about: 'Peão pantaneiro de poucas palavras e cara fechada, atravessa o gado pelos campos alagados. Você vai junto, mas só se responder certo no caminho.' },
     curiosity: {
       pt: 'O Pantanal é a maior planície alagável do mundo. O tuiuiú, uma ave de pescoço preto e vermelho, é o símbolo da região.',
       en: 'The Pantanal is the largest tropical wetland in the world. The jabiru, a bird with a black and red neck, is the symbol of the region.',
@@ -164,7 +164,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:a2:08': {
-    boss: { name: 'Chef Rosa do ceviche', icon: '👩‍🍳', about: 'O desafio é na cozinha dela: limão, peixe fresco, pimenta e perguntas rápidas como uma faca afiada.' },
+    boss: { name: 'Chef Rosa do ceviche', icon: '👩‍🍳', about: 'O desafio é na cozinha dela, que tem pavio curto: limão, peixe fresco, pimenta e perguntas rápidas como uma faca afiada.' },
     curiosity: {
       pt: 'Quase nunca chove em Lima, apesar da neblina frequente. O ceviche é tão importante que é patrimônio cultural do Peru e tem até um dia nacional.',
       en: 'It almost never rains in Lima, even with the frequent fog. Ceviche is so important that it is part of Peru’s cultural heritage and even has a national day.',
@@ -213,7 +213,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:03': {
-    boss: { name: 'Marisol, a bióloga marinha', icon: '👩🏽‍🔬', about: 'Ela cuida das tartarugas marinhas e dos recifes do Caribe mexicano. Só deixa seguir viagem quem conversa com ela em inglês sobre o mar que ela protege.' },
+    boss: { name: 'Marisol, a bióloga marinha', icon: '👩🏽‍🔬', about: 'Ela cuida das tartarugas marinhas e dos recifes do Caribe mexicano e fica furiosa com quem deixa lixo na areia. Só deixa seguir viagem quem conversa com ela em inglês sobre o mar que ela protege.' },
     curiosity: {
       pt: 'Até 1970, Cancún era uma ilha quase vazia, com poucas famílias de pescadores. O governo mexicano escolheu o lugar para criar um polo turístico, e hoje a cidade recebe milhões de visitantes por ano. No litoral fica o Sistema Recifal Mesoamericano, a segunda maior barreira de corais do mundo.',
       en: 'Until 1970, Cancún was an almost empty island with a few fishing families. The Mexican government chose it to build a tourist center, and today the city gets millions of visitors a year. Along the coast is the Mesoamerican Reef, the second largest barrier reef in the world.',
@@ -325,14 +325,14 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:19': {
-    boss: { name: "Sargento Bill, o veterano da Marinha", icon: "🎖️", about: "Ele passou trinta anos nos navios da Marinha e hoje mostra a baía de San Diego aos turistas. Só deixa seguir viagem quem conversa com ele em inglês sobre navios, focas, baleias e a vida tranquila da cidade, sem enjoar no mar." },
+    boss: { name: "Sargento Bill, o veterano da Marinha", icon: "🎖️", about: "Ele passou trinta anos nos navios da Marinha e hoje mostra a baía de San Diego aos turistas, ainda falando aos berros, como se desse ordens no convés. Só deixa seguir viagem quem conversa com ele em inglês sobre navios, focas, baleias e a vida tranquila da cidade, sem enjoar no mar." },
     curiosity: {
       pt: "San Diego é considerada o lugar onde a Califórnia começou: em 1769, frades espanhóis fundaram ali a primeira das 21 missões do estado. Todo inverno, as baleias-cinzentas passam pela costa da cidade numa migração de mais de 15 mil quilômetros, ida e volta, entre o Alasca e o México. E as manhãs de maio e junho são tão nubladas que ganharam apelido: “May Gray” e “June Gloom”.",
       en: "San Diego is known as the place where California began: in 1769, Spanish friars founded the first of the state’s 21 missions there. Every winter, gray whales pass the city’s coast on a migration of more than 15,000 kilometers, there and back, between Alaska and Mexico. And the mornings of May and June are so cloudy that they have nicknames: “May Gray” and “June Gloom”.",
     },
   },
   'en:b1:20': {
-    boss: { name: "Stella, a diretora de Hollywood", icon: "🎬", about: "Ela dirige filmes desde os 25 anos e já levou atores desconhecidos ao tapete vermelho. Só deixa seguir viagem quem conversa com ela em inglês sobre cinema, fama e o trânsito de Los Angeles, como um ator de verdade." },
+    boss: { name: "Stella, a diretora de Hollywood", icon: "🎬", about: "Exigente até o último detalhe, ela dirige filmes desde os 25 anos e já levou atores desconhecidos ao tapete vermelho. Só deixa seguir viagem quem conversa com ela em inglês sobre cinema, fama e o trânsito de Los Angeles, como um ator de verdade." },
     curiosity: {
       pt: "O famoso letreiro de Hollywood nasceu em 1923 como propaganda de um loteamento e dizia “HOLLYWOODLAND”; as quatro últimas letras saíram em 1949. Cada letra tem cerca de 14 metros de altura. E a Calçada da Fama, no Hollywood Boulevard, já tem mais de 2.700 estrelas com nomes de artistas.",
       en: "The famous Hollywood sign was born in 1923 as an advertisement for new houses, and it said “HOLLYWOODLAND”; the last four letters came down in 1949. Each letter is about 14 meters tall. And the Walk of Fame, on Hollywood Boulevard, has more than 2,700 stars with the names of artists.",
@@ -360,7 +360,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:24': {
-    boss: { name: "June, a dona da livraria", icon: "📚", about: "Ela passa os dias entre estantes e cafés e conhece cada food truck da cidade. Só deixa seguir viagem quem conversa com ela em inglês sobre livros, café e bicicletas na garoa." },
+    boss: { name: "June, a dona da livraria", icon: "📚", about: "Ela passa os dias entre estantes e cafés, olha feio para quem faz barulho e conhece cada food truck da cidade. Só deixa seguir viagem quem conversa com ela em inglês sobre livros, café e bicicletas na garoa." },
     curiosity: {
       pt: "O nome da cidade foi decidido no cara ou coroa, em 1845: os dois fundadores queriam homenagear as suas cidades natais, Portland (no Maine) e Boston, e Portland ganhou. A Powell’s City of Books ocupa um quarteirão inteiro e tem cerca de um milhão de livros, novos e usados. E o International Rose Test Garden tem mais de 10 mil roseiras de mais de 600 tipos, por isso Portland é a City of Roses.",
       en: "The city’s name was chosen with a coin toss in 1845: the two founders wanted to name it after their hometowns, Portland (in Maine) and Boston, and Portland won. Powell’s City of Books fills a whole city block and has about a million new and used books. And the International Rose Test Garden has more than 10,000 rose bushes of over 600 kinds, which is why Portland is the City of Roses.",
@@ -374,7 +374,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b1:26': {
-    boss: { name: "Agente Claire, da fronteira canadense", icon: "🍁", about: "Ela confere passaportes na fronteira há quinze anos, sempre séria e sempre educada. Só carimba o passaporte de quem conversa com ela em inglês sobre documentos, a vida canadense e a viagem inteira desde a Costa Rica." },
+    boss: { name: "Agente Claire, da fronteira canadense", icon: "🍁", about: "Ela confere passaportes na fronteira há quinze anos, sempre simpática e sempre rigorosa. Só carimba o passaporte de quem conversa com ela em inglês sobre documentos, a vida canadense e a viagem inteira desde a Costa Rica." },
     curiosity: {
       pt: "O Stanley Park é maior que o Central Park de Nova York, e o calçadão em volta dele tem uns 9 quilômetros. Em 2010, Vancouver recebeu as Olimpíadas de Inverno, e o Canadá ganhou o ouro no hóquei masculino e no feminino. E a moeda de um dólar canadense tem um mergulhão (loon, em inglês), por isso o povo a chama de loonie.",
       en: "Stanley Park is bigger than New York’s Central Park, and the seawall around it is about 9 kilometers long. In 2010, Vancouver hosted the Winter Olympics, and Canada won gold in both men’s and women’s hockey. And the Canadian one-dollar coin has a loon on it, so people call it the loonie.",
@@ -451,7 +451,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:11': {
-    boss: { name: "Sal, o pizzaiolo e candidato a vereador", icon: "🍕", about: "Ele faz a pizza de massa alta mais famosa do bairro e agora quer ser vereador. Defende as duas coisas com paixão. Só deixa seguir viagem quem debate com ele em inglês, de pizza a transporte público, sem perder o bom humor." },
+    boss: { name: "Sal, o pizzaiolo e candidato a vereador", icon: "🍕", about: "Ele faz a pizza de massa alta mais famosa do bairro e agora quer ser vereador. Esquentado, defende as duas coisas aos gritos e com as mãos no ar. Só deixa seguir viagem quem debate com ele em inglês, de pizza a transporte público, sem se assustar com o temperamento dele." },
     curiosity: {
       pt: "Em 1871, um grande incêndio destruiu boa parte de Chicago, e a cidade se reconstruiu com aço: em 1885, ergueu o que muitos consideram o primeiro arranha-céu do mundo, com dez andares. Em 1900, engenheiros inverteram o curso do rio para ele correr para longe do lago, e desde 1962 o rio é tingido de verde no Dia de São Patrício. A pizza de massa alta nasceu aqui nos anos 1940.",
       en: "In 1871, a great fire destroyed much of Chicago, and the city rebuilt itself with steel: in 1885, it put up what many people consider the world’s first skyscraper, ten floors tall. In 1900, engineers reversed the river so it flows away from the lake, and since 1962 the river has been dyed green on St. Patrick’s Day. Deep-dish pizza was born here in the 1940s.",
@@ -465,7 +465,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:13': {
-    boss: { name: "Mike, o fã de hóquei e dono do apartamento", icon: "🏒", about: "Torce pelo time de hóquei da cidade há quarenta anos e aluga um quarto do apartamento dele para viajantes. Só deixa seguir viagem quem debate hóquei com ele em inglês e reclama do quarto com educação, sem perder a calma." },
+    boss: { name: "Mike, o fã de hóquei e dono do apartamento", icon: "🏒", about: "Torce pelo time de hóquei da cidade há quarenta anos, aos berros, no estádio e fora dele, e aluga um quarto do apartamento dele para viajantes. Só deixa seguir viagem quem debate hóquei com ele em inglês e reclama do quarto com educação, mesmo quando ele grita." },
     curiosity: {
       pt: "Concluída em 1976, a CN Tower tem 553 metros e foi por décadas a estrutura mais alta do mundo. No EdgeWalk, os visitantes andam do lado de fora, a 356 metros do chão, presos por cordas. Quase metade dos moradores de Toronto nasceu em outro país, e no inverno dá para andar quilômetros por passagens subterrâneas cheias de lojas. O time de hóquei da cidade não ganha a taça desde 1967.",
       en: "Finished in 1976, the CN Tower is 553 meters tall and was the tallest structure in the world for decades. On the EdgeWalk, visitors walk outside, 356 meters above the ground, tied to ropes. Almost half of Toronto’s people were born in another country, and in winter you can walk for kilometers through underground walkways full of shops. The city’s hockey team hasn’t won the cup since 1967.",
@@ -514,7 +514,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:20': {
-    boss: { name: "Capitão Ed, o pescador de lagosta", icon: "⚓", about: "Pesca lagosta há quarenta anos e acha que as focas que voltaram às praias estão acabando com o peixe. Só deixa seguir viagem quem debate com ele em inglês sobre pesca e proteção dos animais e reclama do passeio de baleias sem afundar a conversa." },
+    boss: { name: "Capitão Ed, o pescador de lagosta", icon: "⚓", about: "Pesca lagosta há quarenta anos e fica vermelho de raiva quando fala das focas que voltaram às praias: acha que elas estão acabando com o peixe. Só deixa seguir viagem quem debate com ele em inglês sobre pesca e proteção dos animais e reclama do passeio de baleias sem afundar a conversa." },
     curiosity: {
       pt: "Cape Cod é um braço de areia em forma de anzol que entra uns cem quilômetros no Atlântico. Em 1620, os peregrinos do navio Mayflower desembarcaram primeiro na ponta do cabo, antes de seguir para Plymouth. O mar come as falésias sem parar, e um dos faróis teve de ser arrastado para trás para não cair. As focas, quase extintas na região, voltaram aos milhares depois de serem protegidas em 1972, e com elas vieram os tubarões-brancos.",
       en: "Cape Cod is a hook-shaped arm of sand that reaches about a hundred kilometers into the Atlantic. In 1620, the Pilgrims on the Mayflower landed first at the tip of the cape, before going on to Plymouth. The sea eats the cliffs without stopping, and one of the lighthouses had to be moved back so it wouldn’t fall. Seals, almost gone from the region, came back in the thousands after they were protected in 1972, and great white sharks came with them.",
@@ -563,14 +563,14 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'en:b2:27': {
-    boss: { name: "Vivienne, a gerente da bilheteria", icon: "🎟️", about: "Foi atriz da Broadway por trinta anos e hoje cuida da bilheteria, onde acha que cada ingresso vale cada centavo. Só deixa seguir viagem quem debate com ela em inglês sobre o preço do teatro e negocia um lugar melhor numa noite de pilastra na frente e estrela substituída." },
+    boss: { name: "Vivienne, a gerente da bilheteria", icon: "🎟️", about: "Foi atriz da Broadway por trinta anos e continua dramática como no palco. Hoje cuida da bilheteria, onde acha que cada ingresso vale cada centavo. Só deixa seguir viagem quem debate com ela em inglês sobre o preço do teatro e negocia um lugar melhor numa noite de pilastra na frente e estrela substituída." },
     curiosity: {
       pt: "A Broadway é uma avenida que atravessa Manhattan inteira, mas “ir à Broadway” quer dizer ver um dos 41 teatros grandes do Theater District, perto da Times Square, todos com 500 lugares ou mais. A rua ganhou o apelido de Great White Way por ter sido uma das primeiras dos Estados Unidos iluminadas com luz elétrica. O espetáculo há mais tempo em cartaz é O Fantasma da Ópera, com mais de 13 mil apresentações entre 1988 e 2023. Para ver um ensaio de verdade, os teatros vendem ingressos baratos em sorteios no dia.",
       en: "Broadway is an avenue that crosses all of Manhattan, but “going to Broadway” means seeing a show in one of the 41 big theaters of the Theater District, near Times Square, each with 500 seats or more. The street got the nickname Great White Way because it was one of the first in the United States lit by electric light. The longest-running show is The Phantom of the Opera, with more than 13,000 performances between 1988 and 2023. Many theaters sell cheap tickets in lotteries on the day of the show.",
     },
   },
   'en:b2:28': {
-    boss: { name: "Gordon Price, o corretor da bolsa", icon: "💼", about: "Corretor de terno brilhante que jura ter sempre uma ação que não tem como perder. Só deixa seguir viagem quem debate com ele em inglês sobre arriscar tudo numa ação só e negocia o dinheiro de volta quando a ação “garantida” despenca." },
+    boss: { name: "Gordon Price, o corretor da bolsa", icon: "💼", about: "Corretor de terno brilhante, vive com dois telefones na orelha e entra em pânico a cada queda da bolsa, mas jura ter sempre uma ação que não tem como perder. Só deixa seguir viagem quem debate com ele em inglês sobre arriscar tudo numa ação só e negocia o dinheiro de volta quando a ação “garantida” despenca." },
     curiosity: {
       pt: "Wall Street tem esse nome por causa de um muro de madeira que os colonos holandeses ergueram ali nos anos 1600, quando Nova York ainda se chamava Nova Amsterdã. Em 1792, 24 corretores assinaram um acordo debaixo de uma árvore na rua, o começo da Bolsa de Valores de Nova York. O famoso touro de bronze, o Charging Bull, foi deixado ali sem permissão por um artista em 1989, como presente à cidade, e acabou ficando. O touro simboliza o mercado em alta.",
       en: "Wall Street got its name from a wooden wall that Dutch settlers built there in the 1600s, when New York was still called New Amsterdam. In 1792, 24 brokers signed an agreement under a tree on the street, the beginning of the New York Stock Exchange. The famous bronze bull, the Charging Bull, was left there without permission by an artist in 1989, as a gift to the city, and it stayed. The bull is a symbol of a rising market.",

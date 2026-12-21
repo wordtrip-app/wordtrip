@@ -31,7 +31,8 @@ O 🗺️ Mapa ilustrado (docs/05) tem as posições em `content/illustratedMap.
 imagem: monumento de cada cidade (`LANDMARKS`), ponto na rota (`ROUTE`) e ao lado (`SIDE`) quando
 o rascunho do Ronaldo muda o padrão, trechos de rota desenhados à mão (`HAND_ROUTE`), aduanas e
 botões entre mapas (`MAPS`). Imagem nova de cidade ou chefão: salvar em `public/mapa/cidades/NN.webp`
-ou `chefoes/NN.webp` (quadrado, 480 px) e pôr o número em `CITY_PICTURES` ou `BOSS_PICTURES`.
+ou `chefoes/NN.webp` (quadrado, 480 px) e pôr o número em `CITY_PICTURES` ou `BOSS_PICTURES` (hoje as 80). Imagem trocada precisa de nome
+novo (docs/07). A descrição do chefão (`about` em `content/en/stories.ts`) acompanha o retrato.
 
 Os totais do app (palavras = lemas distintos, cards = sentidos, frases = exemplos) são contados em
 `content/stats.ts` (`contentStats`) e aparecem na página ℹ️ Sobre e no 📚 Tamanho do vocabulário

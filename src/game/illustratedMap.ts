@@ -17,14 +17,18 @@ export interface TripOnMap {
   atCustoms: Cefr | null
   customsDone: ReadonlySet<Cefr>
   finalDone: boolean
+  /** Cities ahead of the motorhome already open for study (status open or early in the roteiro). */
+  studyOpen: ReadonlySet<number>
 }
 
 /** Reads the map's view of the trip from the city statuses of routeProgress (in route order). */
 export function tripOnMap(statuses: readonly CityStatus[], customsDone: ReadonlySet<Cefr>, finalDone: boolean): TripOnMap {
   const beaten = new Set<number>()
+  const studyOpen = new Set<number>()
   let current: number | null = null
   statuses.forEach((s, i) => {
     if (s === 'done') beaten.add(i + 1)
+    else if (s === 'open' || s === 'early') studyOpen.add(i + 1)
     else if (s === 'current' && current === null) current = i + 1
   })
   let atCustoms: Cefr | null = null
@@ -32,7 +36,7 @@ export function tripOnMap(statuses: readonly CityStatus[], customsDone: Readonly
     const waiting = PANORAMA_LEGS.find((leg) => beaten.has(leg.last) && !customsDone.has(leg.cefr))
     atCustoms = waiting?.cefr ?? null
   }
-  return { beaten, current, atCustoms, customsDone, finalDone }
+  return { beaten, current, atCustoms, customsDone, finalDone, studyOpen }
 }
 
 /** The first city not beaten yet: where the reveal window starts. */
@@ -43,6 +47,9 @@ export function frontier(trip: TripOnMap): number {
 }
 
 export const legOfCity = (n: number): PanoramaLeg => PANORAMA_LEGS.find((l) => n >= l.first && n <= l.last) ?? PANORAMA_LEGS[PANORAMA_LEGS.length - 1]
+
+/** Same rule as the roteiro: a city shows its curiosity and boss once reached or open for study. */
+export const cityRevealed = (n: number, trip: TripOnMap): boolean => trip.beaten.has(n) || n === trip.current || trip.studyOpen.has(n)
 
 export type CityOnMap = 'beaten' | 'current' | 'ahead'
 export function cityOnMap(n: number, trip: TripOnMap): CityOnMap {
@@ -65,7 +72,7 @@ export type Look = 'color' | 'grey' | 'locked'
  */
 export function pictureLook(n: number, kind: 'city' | 'boss', trip: TripOnMap): Look {
   const here = Math.min(frontier(trip), LAST_CITY)
-  if (kind === 'city' ? n <= here || trip.beaten.has(n) : trip.beaten.has(n)) return 'color'
+  if (kind === 'city' ? n <= here || trip.beaten.has(n) || trip.studyOpen.has(n) : trip.beaten.has(n)) return 'color'
   return n <= revealLead(here, kind) ? 'grey' : 'locked'
 }
 

@@ -91,8 +91,10 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   fechada" e cidades com cadeado.
 - Os 4 trechos são **retráteis**; o trecho atual começa aberto. Cada cidade também é retrátil
   (nome, estado com bandeira, ponto turístico); a **atual vem aberta e a tela rola até ela**.
-- Cidade: ícone próprio quando alcançada (cadeado antes), km estimados, contagem 🔴🟡🟢, % para o
-  chefão, nome do chefão, ⓘ com a curiosidade (PT/EN), prévia de temas e palavras, campo
+- Cidade: ícone próprio quando alcançada ou aberta para estudo (cadeado antes, também no modo
+  desenvolvedor), km estimados, contagem 🔴🟡🟢, % para o
+  chefão, nome do chefão, ⓘ com a curiosidade (PT/EN; some nas cidades 🔒, a mesma regra do mapa
+  ilustrado), prévia de temas e palavras, campo
   "🎁 Definir uma recompensa" (cidade atual), 🏆 com a melhor nota e "🗺️ Revisitar a cidade"
   (vencidas). Cidades sem conteúdo aparecem "em preparação".
 - Cidades abertas para estudo à frente do motorhome (`early`, docs/03) vêm abertas, com
@@ -226,33 +228,36 @@ construção).
 Em construção: fora do modo desenvolvedor a rota volta para Ajustes (`components/DevOnly.tsx`).
 No modo desenvolvedor, o topo desta página e da página 🗺️ Mapa da jornada ganha duas abas
 (`components/MapTabs.tsx`, nomes provisórios): 🗺️ Mapa (o ilustrado) e 📋 Roteiro (a lista atual).
+No Roteiro as abas ficam presas no topo ao rolar.
 Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`). Regras em
 `game/illustratedMap.ts`, posições em `content/illustratedMap.ts`.
 
 - **Panorama:** faixa "WordTrip" no alto, os 4 trechos contornados pela costa (vencido = verde
   fixo, atual = vermelho pulsando, futuro = branco, com fronteiras em linhas paralelas), pílula
   com o nome de cada trecho e o 🏆 Chefão Final (Tio Sam) num alfinete dourado na divisa do
-  Canadá com os EUA. Tocar num trecho abre o mapa dele.
+  Canadá com os EUA. Alfinetes do Tio Sam e das aduanas: vermelhos até vencer, verdes depois; o da
+  aduana leva o nível (A1, A2, B1, B2) dentro. Tocar num trecho abre o mapa dele.
 - **Mapas dos trechos:** A1, A2, B1 em duas partes (25–38 e 39–50), B2 em duas partes (51–60 e
   61–73) e Nova York (74–80, aberto pelo círculo tracejado 🗽 NY do B2 parte 2; o botão do topo
   volta para lá). Cada mapa tem botões discretos de ida e volta (⬅ A2, A1 ➡, ⬆ B1, A2 ⬇…) ou um
   círculo tracejado para a parte seguinte. Mapas deitados abrem preenchendo a altura da tela.
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
-  visível. Termina no alfinete dourado 🛂 da aduana, na fronteira de saída do trecho.
+  visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.
 - **Alfinetes:** o da cidade (número dentro) fica na rota, à esquerda do monumento; o motorhome
   🚐, à direita. Chefão vencido: o alfinete da cidade passa para o lugar do motorhome e o 📌 fica
   na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada.
-- **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou; do chefão, só depois de
+- **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou ou aberta para estudo; do chefão, só depois de
   vencido. Em cinza: o resto do trecho atual e uma janela de 12 cidades à frente (11 chefões).
   Depois disso, 🔒. Fiscal da aduana: cinza ao entrar no trecho, colorido ao chegar na aduana. Tio
   Sam: cinza a partir da 1ª cidade do B1, colorido depois da última aduana. A cada chefão vencido
   que tira imagens do cadeado, o 📢 Quadro de avisos mostra um 🎉 "Imagem nova no mapa" com as
   cidades e chefões (só no modo desenvolvedor por enquanto; o aviso seguinte substitui o anterior).
 - **Janela da cidade:** abre no topo (imagem inteira), com o cartão-postal, região e monumento,
-  situação, 💡 Curiosidade (depois de chegar) e o link 📋 Ver esta cidade no roteiro (abre o
+  situação, 💡 Curiosidade (depois de chegar ou de abrir para estudo, como no roteiro), botões ‹ ›
+  ao lado do nome para a cidade anterior e a seguinte, e o link 📋 Ver esta cidade no roteiro (abre o
   roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
-  (retrato, nome, descrição e, depois de chegar, o link para a página do chefão) e Fechar. A
+  (retrato, nome, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
   aduana e o Tio Sam abrem a mesma janela com o retrato.
 - **Zoom** só com dois dedos ou a roda do mouse (o mouse também arrasta). Os alfinetes mantêm o
   tamanho e se afastam.

@@ -89,7 +89,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
 
   return (
     <section className="screen">
-      <MapTabs />
+      <MapTabs sticky />
       <p className="eyebrow">Trecho {LEGS.indexOf(currentLeg) + 1} · {currentLeg.cefr} · {currentLeg.name}</p>
       <h1>🗺️ Mapa da jornada</h1>
       {muralCount > 0 && (
@@ -202,13 +202,13 @@ function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome
   const [open, setOpen] = useState(status === 'current' || status === 'early' || city.phaseId === target)
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined} data-city={city.phaseId}>
-      <span className="trail-icon" aria-hidden="true">{status === 'ahead' && !dev ? '🔒' : city.icon}</span>
+      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : city.icon}</span>
       <div className="trail-body">
         <div className="trail-head">
           <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
             <strong>{city.number}. {city.name}</strong> <span className="muted trail-region"><Flag country={countryOf(city)} />{city.region && ` ${city.region}`}</span>
           </button>
-          {story && (status !== 'ahead' || dev) && (
+          {story && status !== 'ahead' && (
             <button className="info-button" aria-expanded={showStory} aria-label={`Curiosidade sobre ${city.name}`} onClick={() => setShowStory((v) => !v)}>ⓘ</button>
           )}
           <button className="trail-toggle trail-chevron" aria-hidden="true" tabIndex={-1} onClick={() => setOpen((v) => !v)}>{open ? '▾' : '▸'}</button>

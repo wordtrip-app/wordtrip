@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
-import { citiesOf, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
+import { citiesOf, cityRevealed, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
 
 /** A trip with the first `beaten` bosses beaten and the motorhome at the next city. */
 function tripAfter(beaten: number) {
@@ -145,5 +145,16 @@ describe('road', () => {
     expect(sidePx('b2b', 73, SIZE)[0]).toBeLessThan(roadPx('b2b', 73, SIZE)[0])
     // Default: city pin left, motorhome right.
     expect(sidePx('b2a', 51, SIZE)[0]).toBeGreaterThan(roadPx('b2a', 51, SIZE)[0])
+  })
+})
+
+describe('cities open for study ahead of the motorhome', () => {
+  it('shows their curiosity, boss text and colour picture, like the roteiro', () => {
+    const statuses: CityStatus[] = Array.from({ length: 80 }, (_, i) => (i < 5 ? 'done' : i === 5 ? 'current' : i === 6 ? 'early' : 'ahead'))
+    const trip = tripOnMap(statuses, new Set(), false)
+    expect(cityRevealed(7, trip)).toBe(true)
+    expect(cityRevealed(8, trip)).toBe(false)
+    expect(pictureLook(7, 'city', trip)).toBe('color')
+    expect(pictureLook(7, 'boss', trip)).toBe('grey')
   })
 })
