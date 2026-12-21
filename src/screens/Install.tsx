@@ -74,7 +74,7 @@ export default function Install() {
       ))}
       <div className="card">
         <h2>✅ Deu certo?</h2>
-        <p>Abra pelo ícone 🚐 na tela inicial. Seu progresso continua o mesmo: nada se perde ao instalar.</p>
+        <p>Abra pelo ícone <img className="motorhome-icon" src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" /> do WordTrip na tela inicial. Seu progresso continua o mesmo: nada se perde ao instalar.</p>
       </div>
     </section>
   )

@@ -1,35 +1,87 @@
 import MoreText from '../components/MoreText.tsx'
+import BossGoals from '../components/BossGoals.tsx'
+import ImagePopup from '../components/ImagePopup.tsx'
+import { bossPicture, cityPicture } from '../components/pictures.ts'
+import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useParams } from 'react-router-dom'
-import { db } from '../db/db.ts'
+import { db, getSettings } from '../db/db.ts'
+import { phases } from '../content/index.ts'
+import { STORIES } from '../content/en/stories.ts'
 import { routeCities } from '../game/route.ts'
+import { routeProgress } from '../game/progress.ts'
+import { nextTryAt } from '../game/boss.ts'
 import { bestPct } from '../game/testStats.ts'
+import { timeUntil } from '../study/when.ts'
 import { REVISIT_SESSION } from '../study/session.ts'
 
-/** "Revisitar a cidade": a city whose boss was beaten, to train its words again or retake the boss. */
+/**
+ * A city's own page: "🏙️ Visitar a cidade" while it is open for study (the current one, or ahead of
+ * the motorhome) and "🗺️ Revisitar a cidade" after its boss is beaten. First the words already
+ * studied, then the boss: its portrait (grey until beaten), what still opens it, or the retake.
+ */
 export default function Revisit() {
   const { phaseId } = useParams()
-  const profile = useLiveQuery(() => db.profile.get('me'))
-  const attempts = useLiveQuery(() => db.bossAttempts.toArray())
-  const city = routeCities(profile?.homeCity).find((c) => c.phaseId === phaseId)
-  const best = city && attempts ? bestPct(city.phaseId, attempts) : undefined
-  if (!city) return <section className="screen"><p className="muted">Cidade não encontrada.</p><Link className="button" to="/mapa">Voltar ao mapa</Link></section>
+  const data = useLiveQuery(async () => {
+    const [cards, bosses, profile, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings()])
+    const route = routeCities(profile?.homeCity)
+    return { bosses, progress: routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses), now: new Date() }
+  })
+  const [big, setBig] = useState<string | null>(null)
+  if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
+  const p = data.progress.find((x) => x.city.phaseId === phaseId)
+  if (!p || p.status === 'ahead') return <section className="screen"><p className="muted">Cidade não encontrada.</p><Link className="button" to="/mapa">Voltar ao roteiro</Link></section>
+  const { city, status } = p
+  const done = status === 'done'
+  const story = STORIES[city.phaseId]
+  const best = done ? bestPct(city.phaseId, data.bosses) : undefined
+  const studied = p.discovering + p.learning + p.learned
+  const reached = status === 'current' || status === 'open'
+  const tryAt = reached && p.bossReady ? nextTryAt(city.phaseId, data.bosses, data.now) : null
+  const photo = cityPicture(city.number)
+  const face = bossPicture(city.number)
   return (
     <section className="screen">
-      <p className="eyebrow">🗺️ Revisitar a cidade</p>
-      <h1>{city.icon} {city.name}</h1>
+      <p className="eyebrow">{done ? '🗺️ Revisitar a cidade' : '🏙️ Visitar a cidade'}</p>
+      <div className="city-hero">
+        {photo
+          ? <button type="button" className="round-photo big" style={{ backgroundImage: `url(${photo})` }} aria-label={`Cartão-postal de ${city.name}`} onClick={() => setBig(photo)} />
+          : <span className="trail-icon" aria-hidden="true">{city.icon}</span>}
+        <h1>{city.number} · {city.name}</h1>
+      </div>
       <div className="card">
         <h2>📚 Treinar as palavras de {city.name}</h2>
         <MoreText className="">Até {REVISIT_SESSION} palavras da cidade que você já estudou, primeiro as que estão mais perto de serem esquecidas. Vale como uma revisão normal: rende km, muda a cor do semáforo e, se errar, a palavra volta para a fila de revisão calculada pelo app.</MoreText>
-        <Link className="button primary" to={`/estudar?tipo=revisit&cidade=${city.phaseId}`}>Treinar as palavras</Link>
+        {studied > 0
+          ? <Link className="button primary" to={`/estudar?tipo=revisit&cidade=${city.phaseId}`}>Treinar as palavras</Link>
+          : <p className="muted">Você ainda não estudou palavras daqui: elas chegam na Sessão do dia.</p>}
       </div>
       <div className="card">
-        <h2>🏆 Refazer a prova do chefão</h2>
-        <MoreText className="">A prova do chefão com perguntas novas, para ver como você está. As refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</MoreText>
-        {best !== undefined && <p>Seu melhor aproveitamento nesta prova: <strong>{best}%</strong></p>}
-        <Link className="button" to={`/chefao/${city.phaseId}`}>🔁 Refazer a prova do chefão</Link>
+        <h2>{done ? '🏆 Refazer a prova do chefão' : `⚔️ Chefão de ${city.name}`}</h2>
+        {story && (
+          <div className="boss-row">
+            {face && <button type="button" className={`round-photo ${done ? '' : 'grey'}`} style={{ backgroundImage: `url(${face})` }} aria-label={`Retrato de ${story.boss.name}`} onClick={() => setBig(face)} />}
+            <div><strong>{story.boss.name}</strong><p className="muted">{story.boss.about}</p></div>
+          </div>
+        )}
+        {done ? (
+          <>
+            <MoreText className="">A prova do chefão com perguntas novas, para ver como você está. As refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</MoreText>
+            {best !== undefined && <p>Seu melhor aproveitamento nesta prova: <strong>{best}%</strong></p>}
+            <Link className="button" to={`/chefao/${city.phaseId}`}>🔁 Refazer a prova do chefão</Link>
+          </>
+        ) : !reached ? (
+          <p className="muted">⏳ Os chefões seguem em ordem: este abre depois que o motorhome chegar aqui.</p>
+        ) : !p.bossReady ? (
+          <BossGoals progress={p} showNow />
+        ) : tryAt && tryAt > data.now ? (
+          <p className="trail-boss">⏳ Revanche contra o chefão {timeUntil(tryAt, data.now)}.</p>
+        ) : (
+          <Link className="button primary" to={`/chefao/${city.phaseId}`}>⚔️ Enfrentar o chefão</Link>
+        )}
       </div>
-      <Link className="button" to="/mapa">Voltar ao mapa</Link>
+      <Link className="button" to="/mapa" state={{ city: city.phaseId }}>Voltar ao roteiro</Link>
+      {big && <ImagePopup src={big} onClose={() => setBig(null)} />}
     </section>
   )
 }

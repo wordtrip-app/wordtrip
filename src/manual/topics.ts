@@ -89,6 +89,7 @@ export const MANUAL: ManualGroup[] = [
           `**Perdendo:** tente de novo na hora, com perguntas novas. Depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, espere ${BOSS_RETRY_HOURS} horas.`,
           'A última cidade de cada trecho tem um chefão igual ao das outras. Vencendo, abre a 🛂 Aduana do trecho.',
           'Toque no ⓘ ao lado de uma cidade aberta para ler uma curiosidade sobre o lugar.',
+          'A bolinha de cada cidade mostra o cartão-postal dela: colorido quando você chega ou abre a cidade para estudo, cinza com 🔒 nas próximas. Toque para ver a imagem. O botão 🏙️ Visitar a cidade abre a página da cidade: treinar as palavras já estudadas e o chefão, com o retrato e o que falta para enfrentá-lo.',
         ],
       },
       {
@@ -770,7 +771,7 @@ export const MANUAL: ManualGroup[] = [
       },
       {
         id: 'caravana',
-        title: '🚐 Caravana e duelo',
+        title: '🚌 Caravana e duelo',
         bullets: [
           'A **Caravana** fica no Início, para estudar com os amigos.',
           '**📲 Convide um amigo para o WordTrip:** uma mensagem com um resumo do app e o link para instalar. Funciona desde o primeiro dia; o resto da Caravana abre no chefão da cidade 1.',

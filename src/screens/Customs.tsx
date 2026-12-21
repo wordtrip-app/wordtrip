@@ -26,6 +26,7 @@ import { mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { timeUntil } from '../study/when.ts'
 import { BossCharacter, BossQuestionCard, TestPatterns, type Answer, type Missed } from './Boss.tsx'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // 🛂 Aduana: the written test of a whole leg, after the boss of its last city. Passing it crosses
 // into the next leg, upgrades the motorhome and pays the customs ⛽. Same rules as a city boss:
@@ -82,7 +83,7 @@ export default function Customs() {
               <div className="row share-row">
                 <ShareButton card={achievementCard('leg', leg.name)} label="🛣️ Compartilhar o trecho" />
               </div>
-              {next ? <p>🚐 Próxima parada: <strong>{next.icon} {next.name}</strong>. {phases.find((p) => p.id === next.phaseId)?.arrival}</p>
+              {next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {phases.find((p) => p.id === next.phaseId)?.arrival}</p>
                 : <p>🗽 Você chegou a Nova York! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o inglês da viagem inteira.</p>}
             </>
           )}

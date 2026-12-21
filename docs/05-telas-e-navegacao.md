@@ -15,10 +15,10 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | Rota | Tela | Observação |
 |---|---|---|
 | `/estudar?tipo=…` | Study | sessões (ver docs/02); params `cidade`, `pacote`, `desvio` |
-| `/chefao/:phaseId` | Boss | chefão da cidade |
+| `/chefao/:phaseId` | Boss | chefão da cidade (retrato redondo, cinza até vencer, tocar mostra inteiro) |
 | `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
 | `/chefao-final` | FinalBoss | 🏆 Chefão Final: os 2 rounds, a pausa na metade e o resultado do round |
-| `/revisitar/:phaseId` | Revisit | treinar palavras da cidade ou refazer a prova |
+| `/revisitar/:phaseId` | Revisit | página da cidade: 🏙️ Visitar (atual ou aberta para estudo) ou 🗺️ Revisitar (vencida); foto da cidade e nº no topo, treinar as palavras já estudadas, chefão com retrato (cinza até vencer), metas, enfrentar ou refazer |
 | `/diario`, `/diario/completar/:id`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
@@ -53,8 +53,8 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 1. Cabeçalho com **capa**: a imagem da viagem (`src/assets/cover.webp`, 1200×655, ~80 KB) de
    ponta a ponta, 150 px de altura, cantos de baixo arredondados. Sobre o céu, em pílulas quase
-   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação; no
-   canto de baixo, as pílulas "🗺️ Ver no mapa" (só com cidade atual) e "ℹ️ Sobre". Embaixo, a
+   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação (só o
+   nome, sem emoji: a capa já mostra o motorhome); no canto de baixo, a pílula "ℹ️ Sobre". Embaixo, a
    frase do motorhome e os números da viagem em **4 blocos de mesma largura, sempre numa linha**
    (ícone ao lado do número, unidade embaixo; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com
    ponto do milhar), ⛽ e 📈 nível. Número longo encolhe a letra até caber (`OneLine`). O Início
@@ -76,7 +76,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    (`src/game/practice.ts`). Autoescola: 📝 Gramática, 🃏 Coringas, 🔢 Números, 🧭 Direções,
    🎧 Ditado, 🏕️ IPA, 🕵️ Who am I? e 🪪 Habilitação (aulas e CNH: 1º botão antes da CNH, último
    dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🖌️ Funilaria, 🏪 Lojinha, 🧤 Porta-luvas
-   (rótulo com hífen que não quebra), 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
+   (rótulo com hífen que não quebra), 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
    "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
@@ -91,12 +91,13 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   fechada" e cidades com cadeado.
 - Os 4 trechos são **retráteis**; o trecho atual começa aberto. Cada cidade também é retrátil
   (nome, estado com bandeira, ponto turístico); a **atual vem aberta e a tela rola até ela**.
-- Cidade: ícone próprio quando alcançada ou aberta para estudo (cadeado antes, também no modo
-  desenvolvedor), km estimados, contagem 🔴🟡🟢, % para o
+- Cidade: a bolinha mostra o cartão-postal da cidade com a regra do mapa ilustrado (colorido quando
+  alcançada ou aberta para estudo, cinza com 🔒 nas próximas, só 🔒 nas distantes; tocar abre só a
+  imagem no meio da tela), km estimados, contagem 🔴🟡🟢, % para o
   chefão, nome do chefão, ⓘ com a curiosidade (PT/EN; some nas cidades 🔒, a mesma regra do mapa
-  ilustrado), prévia de temas e palavras, campo
-  "🎁 Definir uma recompensa" (cidade atual), 🏆 com a melhor nota e "🗺️ Revisitar a cidade"
-  (vencidas). Cidades sem conteúdo aparecem "em preparação".
+  ilustrado), prévia de temas e palavras e texto de chegada (2 linhas + "… mais"), campo
+  "🎁 Definir uma recompensa" (cidade atual), "🏙️ Visitar a cidade" (atual e abertas para
+  estudo), 🏆 com a melhor nota e "🗺️ Revisitar a cidade" (vencidas). Cidades sem conteúdo aparecem "em preparação".
 - Cidades abertas para estudo à frente do motorhome (`early`, docs/03) vêm abertas, com
   "📖 Aberta para estudo…" e o semáforo (sem botão de chefão); a 1ª trancada depois delas diz o que
   a abre ("🔒 Abre para estudo quando…").
@@ -110,7 +111,8 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   que abre com a Aduana do B2 e qual é o prêmio; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
   🔁 Refazer os rounds.
-- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês) e 🧲 ímãs de
+- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; cada um com a
+  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data do chefão; tocar amplia) e 🧲 ímãs de
   geladeira, os dois retráteis fechados com a contagem no título, botão
   da lojinha e 🏆 Mural de conquistas (retrátil).
 
@@ -241,6 +243,13 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   61–73) e Nova York (74–80, aberto pelo círculo tracejado 🗽 NY do B2 parte 2; o botão do topo
   volta para lá). Cada mapa tem botões discretos de ida e volta (⬅ A2, A1 ➡, ⬆ B1, A2 ⬇…) ou um
   círculo tracejado para a parte seguinte. Mapas deitados abrem preenchendo a altura da tela.
+  Onde o mapa abre: no motorhome (cidade ou aduana) quando ele está nesse mapa; senão na primeira
+  cidade indo para a frente (ou vindo do panorama) e na última voltando. O panorama abre no topo.
+- **Mapa cinza** até a primeira cidade dele ser alcançada ou abrir para estudo, com uma linha
+  discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
+- **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
+  mapas abrem uma janela com todos os botões do bloco (os mesmos do Início, 🔒 abre a espiada) e
+  um botão para trocar de bloco.
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.
@@ -257,7 +266,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   situação, 💡 Curiosidade (depois de chegar ou de abrir para estudo, como no roteiro), botões ‹ ›
   ao lado do nome para a cidade anterior e a seguinte, e o link 📋 Ver esta cidade no roteiro (abre o
   roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
-  (retrato, nome, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
+  (retrato, nome, "🏆 Vencido · dd/mm/aa" com a data da primeira vitória, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
   aduana e o Tio Sam abrem a mesma janela com o retrato.
 - **Zoom** só com dois dedos ou a roda do mouse (o mouse também arrasta). Os alfinetes mantêm o
   tamanho e se afastam.

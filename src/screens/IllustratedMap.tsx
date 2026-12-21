@@ -2,6 +2,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
+import { useDevMode } from '../dev.ts'
+import { useTripState } from '../game/useTrip.ts'
+import { BLOCK_TITLE, blockButtons, type BlockId } from '../game/practice.ts'
 import { db, getSettings } from '../db/db.ts'
 import { phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
@@ -15,7 +19,7 @@ import {
   type LegView, type MapView, type Point,
 } from '../content/illustratedMap.ts'
 import {
-  LAST_CITY, citiesOf, cityOnMap, cityRevealed, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
+  LAST_CITY, citiesOf, cityOnMap, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
   roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
 } from '../game/illustratedMap.ts'
 import './IllustratedMap.css'
@@ -29,7 +33,10 @@ const PICTURES = `${import.meta.env.BASE_URL}mapa/`
 const pad2 = (n: number) => String(n).padStart(2, '0')
 const MAX_ZOOM = 4
 
-type Sheet = { kind: 'city' | 'boss'; n: number } | { kind: 'customs'; cefr: Cefr } | { kind: 'final' }
+type Sheet = { kind: 'city' | 'boss'; n: number } | { kind: 'customs'; cefr: Cefr } | { kind: 'final' } | { kind: 'block'; block: BlockId }
+
+/** dd/mm/aa, as in "🏆 Vencido · 01/12/26". */
+const shortDate = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })
 
 export default function IllustratedMap() {
   const data = useLiveQuery(async () => {
@@ -38,10 +45,16 @@ export default function IllustratedMap() {
     const statuses = routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses).map((p) => p.status)
     const passed = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const customsDone = new Set(PANORAMA_LEGS.map((l) => l.cefr).filter((cefr) => passed.has(customsId(cefr))))
-    return { route, trip: tripOnMap(statuses, customsDone, finalTrophy(bosses)) }
+    // The day each boss was first beaten, by city number (retakes don't move it).
+    const beatenOn = new Map<number, Date>()
+    route.forEach((c, i) => {
+      const first = bosses.filter((b) => b.passed && b.phaseId === c.phaseId).map((b) => b.at).sort((a, b) => a.getTime() - b.getTime())[0]
+      if (first) beatenOn.set(i + 1, first)
+    })
+    return { route, beatenOn, trip: tripOnMap(statuses, customsDone, finalTrophy(bosses)) }
   })
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  return <MapBody route={data.route} realTrip={data.trip} />
+  return <MapBody route={data.route} realTrip={data.trip} beatenOn={data.beatenOn} />
 }
 
 /** A made-up trip with the first `beaten` bosses beaten, to try the map at any point (🧪 Simular). */
@@ -58,8 +71,10 @@ function simulatedTrip(beaten: number): TripOnMap {
   }
 }
 
-function MapBody({ route, realTrip }: { route: City[]; realTrip: TripOnMap }) {
+function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripOnMap; beatenOn: ReadonlyMap<number, Date> }) {
   const [view, setView] = useState<MapView>('panorama')
+  // The map we came from: going forward opens on the first city, going back on the last.
+  const [from, setFrom] = useState<MapView>('panorama')
   const [zoom, setZoom] = useState(1)
   const [showCities, setShowCities] = useState(true)
   const [showTacks, setShowTacks] = useState(true)
@@ -105,13 +120,15 @@ function MapBody({ route, realTrip }: { route: City[]; realTrip: TripOnMap }) {
     anchor.current = null
   }, [z])
 
-  // Opening a map centres it on the motorhome (or shows its top).
+  // Opening a map centres it on the motorhome, or on the first (forward) or last (back) city.
+  // The panorama opens at the top, where its title is.
   useLayoutEffect(() => {
     const el = vp.current
     if (!el || !box.width) return
-    const here = trip.current
-    if (view !== 'panorama' && here !== null && citiesOf(view).includes(here)) {
-      const p = landmarkPx(view, here, size)
+    if (view !== 'panorama') {
+      const spot = openingSpot(view, from, trip)
+      const c = map.customs
+      const p = spot === 'customs' && c ? [c[0] * size.width / 100, c[1] * size.height / 100] : landmarkPx(view, spot === 'customs' ? citiesOf(view)[0] : spot, size)
       el.scrollLeft = p[0] - box.width / 2
       el.scrollTop = p[1] - box.height / 2
     } else {
@@ -124,7 +141,8 @@ function MapBody({ route, realTrip }: { route: City[]; realTrip: TripOnMap }) {
 
   usePinchAndDrag(vp, z, zoomTo)
 
-  const go = (next: MapView) => { setView(next); setZoom(1) }
+  const go = (next: MapView) => { setFrom(view); setView(next); setZoom(1) }
+  const grey = view !== 'panorama' && !mapInColor(view, trip)
 
   return (
     <section className="imap">
@@ -151,17 +169,25 @@ function MapBody({ route, realTrip }: { route: City[]; realTrip: TripOnMap }) {
           </div>
         )}
       </header>
+      <div className="imap-frame">
       <div className="imap-viewport" ref={vp}>
         {box.width > 0 && (
           <div key={view} className="imap-stage" style={{ width: size.width, height: size.height }}>
-            <img className="imap-picture" src={PICTURES + map.file} alt="" draggable={false} />
+            <img className={`imap-picture ${grey ? 'grey' : ''}`} src={PICTURES + map.file} alt="" draggable={false} />
             {view === 'panorama'
               ? <Panorama size={size} trip={trip} onLeg={(v) => go(v)} onFinal={() => setSheet({ kind: 'final' })} />
               : <LegMap view={view} size={size} trip={trip} route={route} showCities={showCities} showTacks={showTacks} go={go} open={setSheet} />}
           </div>
         )}
       </div>
-      {sheet && <MapSheet sheet={sheet} trip={trip} route={route} open={setSheet} close={() => setSheet(null)} />}
+      {/* 🚗 Autoescola and the motorhome's 🎛️ Painel, on every map: the map leads to the whole app. */}
+      <div className="imap-corner">
+        <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'school' })} aria-label="Autoescola"><span>🚗</span><small>Autoescola</small></button>
+        <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'panel' })} aria-label="Painel do motorhome"><span><MotorhomeIcon /></span><small>Painel</small></button>
+      </div>
+      </div>
+      {grey && <p className="imap-grey-note">🔒 Este mapa ganha cor quando a cidade {citiesOf(view as LegView)[0]} abrir para estudo.</p>}
+      {sheet && <MapSheet sheet={sheet} trip={trip} route={route} beatenOn={simulated === null ? beatenOn : new Map()} open={setSheet} close={() => setSheet(null)} />}
     </section>
   )
 }
@@ -259,7 +285,7 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
         const state = legOnMap(leg, trip)
         return (
           <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(leg.map)}>
-            {state === 'done' ? '✅ ' : state === 'now' ? '🚐 ' : ''}{leg.label}
+            {state === 'done' ? '✅ ' : state === 'now' ? <><MotorhomeIcon /> </> : ''}{leg.label}
           </button>
         )
       })}
@@ -373,13 +399,17 @@ function Photo({ look, src, fallback, lockedText }: { look: Look; src: string | 
   )
 }
 
-function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: TripOnMap; route: City[]; open: (s: Sheet) => void; close: () => void }) {
+function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet; trip: TripOnMap; route: City[]; beatenOn: ReadonlyMap<number, Date>; open: (s: Sheet) => void; close: () => void }) {
   const body = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => { if (body.current) body.current.scrollTop = 0 }, [sheet])
   let content: ReactNode
   let buttons: ReactNode = <button className="imap-btn" onClick={close}>Fechar</button>
 
-  if (sheet.kind === 'city' || sheet.kind === 'boss') {
+  if (sheet.kind === 'block') {
+    content = <BlockSheet block={sheet.block} />
+    const other: BlockId = sheet.block === 'school' ? 'panel' : 'school'
+    buttons = <><button className="imap-btn alt" onClick={() => open({ kind: 'block', block: other })}>{other === 'school' ? '🚗 Autoescola' : <><MotorhomeIcon /> Painel</>}</button>{buttons}</>
+  } else if (sheet.kind === 'city' || sheet.kind === 'boss') {
     const { n } = sheet
     const city = route[n - 1]
     const story = STORIES[city.phaseId]
@@ -397,7 +427,7 @@ function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: Tri
             </span>
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? '🚐 Você está aqui' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><MotorhomeIcon /> Você está aqui</> : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>
@@ -410,7 +440,7 @@ function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: Tri
           <Photo look={pictureLook(n, 'boss', trip)} src={BOSS_PICTURES.includes(n) ? `${PICTURES}chefoes/${pad2(n)}.webp` : null} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
           <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
           <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
-          <span className="imap-status">{state === 'beaten' ? '🏆 Vencido' : state === 'current' ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
+          <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
           {reached && <div className="imap-note">{boss?.about}</div>}
           {reached && <Link className="imap-go" to={`/chefao/${city.phaseId}`}>⚔️ Ir para a página do chefão ›</Link>}
         </>
@@ -450,5 +480,27 @@ function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: Tri
         <div className="imap-sheet-foot">{buttons}</div>
       </div>
     </div>
+  )
+}
+
+/** The buttons of 🚗 Autoescola or 🎛️ Painel do motorhome, all of them: a locked one opens its peek. */
+function BlockSheet({ block }: { block: BlockId }) {
+  const state = useTripState()
+  const dev = useDevMode()
+  if (!state) return <p>Carregando…</p>
+  const buttons = blockButtons(block, state.trip, dev)
+  return (
+    <>
+      <h2>{block === 'panel' ? <><MotorhomeIcon /> Painel do motorhome</> : BLOCK_TITLE[block]}</h2>
+      <p className="imap-meta">{block === 'school' ? 'As trilhas com medalha. Toque para ir direto.' : 'As ferramentas da viagem. Toque para ir direto.'}</p>
+      <div className="imap-block-grid">
+        {buttons.map((b) => (
+          <Link key={b.id} className={`imap-block-tile ${b.status}`} to={b.to}>
+            <span className="imap-block-circle">{b.icon}{b.status === 'locked' && <i>🔒</i>}</span>
+            {b.label}
+          </Link>
+        ))}
+      </div>
+    </>
   )
 }

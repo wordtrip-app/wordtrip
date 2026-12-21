@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // ℹ️ Sobre: what the app has to offer, told like an ad. Every number comes from the content
 // (contentStats), so the text grows with each new city or pack. It is the first screen of the
@@ -19,7 +20,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
       <img className="about-cover" src={cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={655} />
       <div>
         <p className="eyebrow">Bem-vindo ao WordTrip</p>
-        <h1>Do Brasil a Nova York, palavra por palavra 🚐</h1>
+        <h1>Do Brasil a Nova York, palavra por palavra <MotorhomeIcon /></h1>
       </div>
       <p>No WordTrip você aprende <N>{s.total.words}</N> palavras do inglês em <N>{s.total.cards}</N> cards, um para cada significado, com mais de <N>{roughly(s.total.sentences)}</N> frases para treinar. Tudo nos famosos baralhos de memorização, que trazem cada palavra de volta na hora certa, antes de você esquecer.</p>
 
@@ -39,7 +40,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
       <h2>🍒 A cereja do bolo</h2>
       <p>No 🧤 Porta-luvas você monta baralhos com as palavras que encontra pela vida, e no 📻 Rádio estuda as letras das suas músicas favoritas. Aqui o vocabulário não tem fim: quem decide é você.</p>
       <p className="muted">Funciona sem internet, de graça e sem anúncios.</p>
-      {onStart && <button className="button primary" onClick={onStart}>🚐 Começar a viagem</button>}
+      {onStart && <button className="button primary" onClick={onStart}><MotorhomeIcon /> Começar a viagem</button>}
     </section>
   )
 }

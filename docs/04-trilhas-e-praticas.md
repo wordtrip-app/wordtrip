@@ -385,7 +385,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   as respostas contam; 🏪 + pacote nos da lojinha); ainda não visto mostra "na rota · cidade",
   sem ☆ e 🚨. O ⓘ do título explica a página e a ☆/🚨.
 
-## 🎙️ Gravações, 🚐 Caravana e ⚔️ Duelo
+## 🎙️ Gravações, 🚌 Caravana e ⚔️ Duelo
 
 - **Treinar a pronúncia:** grava até 8 s com o microfone; guarda a **primeira** e a **mais
   recente** de cada sentido (`recordings`), só no aparelho (fora do backup e do sync). Ajustes

@@ -23,6 +23,7 @@ import { recordingFiles, recordingsZip, zipFileName } from '../recordings/export
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
 import { routeDestination } from '../game/homeCity.ts'
 import { SUGGESTIONS_FORM } from '../suggestions.ts'
+import { MotorhomeText } from '../components/MotorhomeIcon.tsx'
 
 const MIN_CARDS_PER_DAY = 10
 const MAX_CARDS_PER_DAY = 100
@@ -240,7 +241,7 @@ export default function Settings() {
 function Block({ title, children, danger = false }: { title: string; children: ReactNode; danger?: boolean }) {
   return (
     <details className={`card settings-block ${danger ? 'danger' : ''}`}>
-      <summary><h2>{title}</h2></summary>
+      <summary><h2><MotorhomeText text={title} /></h2></summary>
       {children}
     </details>
   )

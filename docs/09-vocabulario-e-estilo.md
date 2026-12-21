@@ -76,7 +76,10 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - 🔁 Revisões; 🔙 palavra que voltou para a Oficina; 🚨 "tenho dificuldade" (marca a palavra para a Oficina); 🖌️ Funilaria (personalizar um card do app); 🩺 Reforço sob medida (regra de gramática que o aluno vive errando); ⚓ âncora; 🧰 Zé Ferrugem; ✏️ editar; 🗑️ apagar.
 - ♣️ os cards (grupo do manual e introdução); 🃏 Palavras-coringa (trilha e selo dos cards dela).
 - Cada trilha: 🔢 números, 🧭 direções, 🃏 Palavras-coringa, 📝 gramática, 🏕️ IPA, 🎧 ditado, 🔧 Oficina, 🏪 lojinha,
-  ⭐ favoritos, 🎛️ Garagem e Painel do motorhome (a Garagem é a lista das peças do painel), 🪪 Habilitação, 🏨 Hotel, 📻 Rádio, 🚐 Caravana.
+  ⭐ favoritos, 🎛️ Garagem e Painel do motorhome (a Garagem é a lista das peças do painel), 🪪 Habilitação, 🏨 Hotel, 📻 Rádio, 🚌 Caravana.
+- 🚐 é o motorhome do viajante. Nas telas ele aparece como o ícone 3D do motorhome
+  (`components/MotorhomeIcon.tsx`, do tamanho do emoji; `MotorhomeText` troca o 🚐 dentro de um
+  texto). Textos que saem do app (mensagens compartilhadas, eventos da agenda) ficam com o emoji.
 
 ## Tom e escrita
 

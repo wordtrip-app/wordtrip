@@ -61,7 +61,7 @@ function NewDuel() {
   const ready = makeDuelQuestions(data.studied, phases)
   return (
     <section className="screen">
-      <p className="eyebrow">🚐 Caravana</p>
+      <p className="eyebrow">🚌 Caravana</p>
       <h1>⚔️ Desafiar um amigo</h1>
       <div className="card">
         {ready ? (

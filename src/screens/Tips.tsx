@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // "Como estudar melhor": best practices, shown once right after the first-launch setup and
 // always available from Ajustes and the manual.
@@ -72,7 +73,7 @@ export default function Tips() {
           ))}
         </ul>
       </div>
-      <Link className="button primary" to="/">Pegar a estrada! 🚐</Link>
+      <Link className="button primary" to="/">Pegar a estrada! <MotorhomeIcon /></Link>
     </section>
   )
 }

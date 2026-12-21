@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
-import { citiesOf, cityRevealed, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
+import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
 
 /** A trip with the first `beaten` bosses beaten and the motorhome at the next city. */
 function tripAfter(beaten: number) {
@@ -156,5 +156,23 @@ describe('cities open for study ahead of the motorhome', () => {
     expect(cityRevealed(8, trip)).toBe(false)
     expect(pictureLook(7, 'city', trip)).toBe('color')
     expect(pictureLook(7, 'boss', trip)).toBe('grey')
+  })
+})
+
+describe('grey maps and where a map opens', () => {
+  it('keeps a map grey until its first city is reached or open for study', () => {
+    expect(mapInColor('a1', tripAfter(0))).toBe(true)
+    expect(mapInColor('a2', tripAfter(5))).toBe(false)
+    expect(mapInColor('a2', tripAfter(12))).toBe(true)
+    const statuses: CityStatus[] = Array.from({ length: 80 }, (_, i) => (i < 11 ? 'done' : i === 11 ? 'current' : i === 12 ? 'early' : 'ahead'))
+    expect(mapInColor('a2', tripOnMap(statuses, new Set(), false))).toBe(true)
+  })
+  it('opens on the motorhome, else on the first city going forward and the last going back', () => {
+    const trip = tripAfter(5) // at city 6, map A1
+    expect(openingSpot('a1', 'a2', trip)).toBe(6)
+    expect(openingSpot('a2', 'a1', trip)).toBe(citiesOf('a2')[0])
+    expect(openingSpot('a2', 'panorama', trip)).toBe(citiesOf('a2')[0])
+    const later = tripAfter(30)
+    expect(openingSpot('a2', 'b1a', later)).toBe(citiesOf('a2').at(-1))
   })
 })

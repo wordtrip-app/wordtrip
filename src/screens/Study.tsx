@@ -42,6 +42,7 @@ import TappableText from '../components/TappableText.tsx'
 import { EXPLORER_PREFIX, sentenceWith } from '../explorer/explorer.ts'
 import { ownWordOrigin, wordOrigin } from '../content/origin.ts'
 import WordPopup from '../components/WordPopup.tsx'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 /** A card scheduled again within this window is repeated at the end of the session. */
 const AGAIN_IN_SESSION_MS = 15 * 60 * 1000
@@ -145,11 +146,11 @@ export default function Study() {
   if (done)
     return (
       <section className="screen">
-        <h1>Sessão concluída! 🚐</h1>
+        <h1>Sessão concluída! <MotorhomeIcon /></h1>
         <CheerPopup />
         <div className="card">
           <p><strong>{queue.length}</strong> cards estudados</p>
-          <p><strong>+{xp} km</strong> rodados nesta sessão 🚐</p>
+          <p><strong>+{xp} km</strong> rodados nesta sessão <MotorhomeIcon /></p>
           <SaveNudge />
           <Link className="button primary" to={back.to}>{back.label}</Link>
         </div>

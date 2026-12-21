@@ -1248,6 +1248,41 @@ a.deck-row strong { color: var(--text); }
 
 /* 🗺️ Mapa | 📋 Roteiro (developer mode while the illustrated map is being built). */
 .map-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--border); }
+/* The 3D motorhome where the 🚐 emoji used to be: same size as the text around it. */
+.motorhome-icon { height: 1.2em; width: auto; vertical-align: -0.25em; }
 .map-tabs-sticky { position: sticky; top: 6px; z-index: 6; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
 .map-tab { flex: 1; text-align: center; padding: 6px 10px; border-radius: 999px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
 .map-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); }
+
+/* A picture alone in the middle of the screen (postcard, portrait). */
+.image-popup { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.image-popup-box { position: relative; width: min(88vw, 420px); }
+.image-popup-box > img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.5); }
+.image-popup-close { position: absolute; top: -12px; right: -12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: var(--primary); font-weight: 700; font-size: 1rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); cursor: pointer; }
+
+/* The city's postcard in the roteiro dot, and round portraits (profile style). */
+.trail-photo { flex: 0 0 48px; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 3px solid var(--border); background: var(--surface) center / cover; position: relative; cursor: pointer; }
+.trail-stop.done .trail-photo { border-color: var(--green); }
+.trail-stop.current .trail-photo { border-color: var(--primary); animation: pulse 1.6s ease-in-out infinite; }
+.trail-photo.grey { filter: grayscale(1); }
+.trail-photo .trail-lock { position: absolute; right: -5px; bottom: -5px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .trail-stop.current .trail-photo { animation: none; } }
+.round-photo { flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 50%; border: 3px solid var(--border); background: var(--surface) center 20% / cover; cursor: pointer; }
+.round-photo.big { width: 80px; height: 80px; border-color: var(--primary); }
+.round-photo.grey { filter: grayscale(1); }
+.city-hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+.city-hero h1 { margin: 0; }
+.boss-row { display: flex; gap: 12px; align-items: center; }
+.boss-row p { margin: 2px 0; }
+
+/* City postcards: the picture on one side, the back with the postmark on the other. */
+.postcard-real { display: grid; grid-template-columns: 1.25fr 1fr; width: 100%; height: 112px; margin: 8px 0; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #fffaf0; color: #3b2f22; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); text-align: left; font: inherit; cursor: pointer; }
+.postcard-real .postcard-img { background: center / cover; }
+.postcard-real .postcard-back { position: relative; padding: 8px 10px; border-left: 1px dashed #c9b48a; font-size: 12px; }
+.postcard-real .postcard-back strong { display: block; font-size: 13px; }
+.postcard-real .postcard-lines { margin-top: 8px; height: 8px; border-top: 1px solid #d8c7a5; border-bottom: 1px solid #d8c7a5; }
+.postcard-mark { position: absolute; right: 6px; bottom: 6px; width: 50px; transform: rotate(-12deg); }
+.image-popup-box .postcard-real { height: auto; aspect-ratio: 1.6; cursor: default; }
+.image-popup-box .postcard-real .postcard-back { font-size: 15px; padding: 14px; }
+.image-popup-box .postcard-real .postcard-back strong { font-size: 17px; }
+.image-popup-box .postcard-mark { width: 92px; }
