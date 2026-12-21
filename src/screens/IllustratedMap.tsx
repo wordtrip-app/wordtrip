@@ -285,7 +285,7 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
         const state = legOnMap(leg, trip)
         return (
           <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(leg.map)}>
-            {state === 'done' ? '✅ ' : state === 'now' ? '🚐 ' : ''}{leg.label}
+            {state === 'done' ? '✅ ' : state === 'now' ? <><MotorhomeIcon /> </> : ''}{leg.label}
           </button>
         )
       })}
@@ -427,7 +427,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
             </span>
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? '🚐 Você está aqui' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><MotorhomeIcon /> Você está aqui</> : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>

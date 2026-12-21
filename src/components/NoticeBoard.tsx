@@ -11,6 +11,7 @@ import { useSyncState } from '../sync/useSync.ts'
 import { appInstalled, installTipClosedBefore, syncNeedsTap } from './deviceChecks.ts'
 import { APP_VERSION } from '../version.ts'
 import { applyUpdate, subscribeUpdate, updateReady } from '../pwa/update.ts'
+import { MotorhomeText } from './MotorhomeIcon.tsx'
 
 // 📢 Quadro de avisos, at the top of Home: the most urgent notice, and the others behind
 // "Mais N avisos". OK (or the notice's button) takes it off the board; see game/notices.ts.
@@ -89,7 +90,7 @@ export default function NoticeBoard({ base, context }: { base: Notice[]; context
 function NoticeRow({ notice: n, onRead }: { notice: Notice; onRead: (id: string) => void }) {
   return (
     <div className="notice">
-      <div className="notice-icon" aria-hidden="true">{n.icon}</div>
+      <div className="notice-icon" aria-hidden="true"><MotorhomeText text={n.icon} /></div>
       <div className="notice-body">
         <p className={`notice-tag ${n.group}`}>{GROUP_LABEL[n.group]}{n.tag && ` · ${n.tag}`}</p>
         <h3>{n.title}</h3>

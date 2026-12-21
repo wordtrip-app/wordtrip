@@ -183,7 +183,7 @@ ela); senão, o chefão da cidade indicada.
 | Peça | Aparece | Abre |
 |---|---|---|
 | 🔢 Números, horas e cores · 🧭 Direções · 🃏 Palavras-coringa · 🏕️ IPA · 🎧 Ditado · 📝 Gramática · 🏪 Lojinha | início | início |
-| 🚐 Caravana | CNH | chefão da cidade 1 (o 📲 convite do app funciona desde o começo) |
+| 🚌 Caravana | CNH | chefão da cidade 1 (o 📲 convite do app funciona desde o começo) |
 | ☁️ Sincronizar pelo Google Drive | CNH | chefão do Rio (cidade 3) |
 | 🔧 Oficina | chefão da cidade 1 | chefão de São Paulo (cidade 2) |
 | 🏨 Hotel | CNH | chefão dos Lençóis (cidade 6) |

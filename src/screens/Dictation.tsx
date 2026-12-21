@@ -23,6 +23,7 @@ import { markExerciseDone } from '../study/practice.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // 🎧 Ditado: a trail of eight stages with mini bosses that follows the trip (like the IPA trail),
 // free practice that grows with it (mixed, by topic, the hardest ones) and the themed dictation
@@ -195,7 +196,7 @@ function StageRun({ stage, boss }: { stage: DictationStage; boss: boolean }) {
         <h1>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 🎧'}</h1>
         <div className="card">
           <p><strong>{Math.round(accuracy * 100)}%</strong> das palavras certas em {end.checks.length} frases{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
-          <p><strong>+{end.xp} km</strong> rodados 🚐</p>
+          <p><strong>+{end.xp} km</strong> rodados <MotorhomeIcon /></p>
           {boss && end.won && next && <p>O próximo desafio, <strong>{next.icon} {next.name}</strong>, abre assim que a viagem chegar lá.</p>}
           {boss && end.won && FREE_MODES.filter((m) => m.afterStage === stage.id).map((m) => <p key={m.id}>🆕 Abriu no treino livre: <strong>{m.icon} {m.name}</strong>.</p>)}
           {boss && !end.won && <p>Treine mais um pouco neste desafio e tente de novo quando quiser.</p>}
@@ -276,7 +277,7 @@ function FreeRun({ mode, topic }: { mode: FreeMode; topic?: Topic }) {
         <h1>Ditado concluído! 🎧</h1>
         <div className="card">
           <p>{title}: <strong>{Math.round(bossAccuracy(end.checks) * 100)}%</strong> das palavras certas em {end.checks.length} frases.</p>
-          <p><strong>+{end.xp} km</strong> rodados 🚐</p>
+          <p><strong>+{end.xp} km</strong> rodados <MotorhomeIcon /></p>
           <button className="button primary" onClick={() => { setEnd(null); setItems(null); setPool(null); setRound((r) => r + 1) }}>Mais um ditado</button>
           <Link className="button" to="/ditado">Voltar à trilha</Link>
         </div>
@@ -324,7 +325,7 @@ function PackDictation({ slug }: { slug: string }) {
         <div className="card">
           <p><strong>{items.length}</strong> frases escritas</p>
           {mastered !== null && <p>{pack.icon} {pack.name}: frases dominadas antes desta rodada: <strong>{mastered} de {pack.sentences.length}</strong> (90% das palavras certas ou mais).</p>}
-          <p><strong>+{end.xp} km</strong> rodados 🚐</p>
+          <p><strong>+{end.xp} km</strong> rodados <MotorhomeIcon /></p>
           <button className="button primary" onClick={() => { setEnd(null); setItems(null); setRound((r) => r + 1) }}>Mais um ditado</button>
           <Link className="button" to="/loja">Voltar à lojinha</Link>
         </div>

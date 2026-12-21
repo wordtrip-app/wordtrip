@@ -39,6 +39,7 @@ import { featuresOpenedBy } from '../game/features.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // City boss: written questions (B1 on, a conversation) with no translation and no hint. Win with
 // 70% to unlock the next city and earn its postcard. At the leg's last city, winning opens the
@@ -368,7 +369,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
                 <Link className="button" to={`/aduana/${city.cefr}`}>🛂 Ir para a Aduana</Link>
               </>
             ) : next && nextPhase ? (
-              <p>🚐 Próxima parada: <strong>{next.icon} {next.name}</strong>. {nextPhase.arrival}</p>
+              <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {nextPhase.arrival}</p>
             ) : next ? (
               <p>🚧 Próxima parada: <strong>{next.icon} {next.name}</strong>. As palavras dessa cidade chegam numa próxima versão do app.</p>
             ) : (

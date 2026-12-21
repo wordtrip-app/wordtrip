@@ -39,6 +39,7 @@ import { CUSTOMS_QUESTIONS, customsId, customsStatus, pendingCustoms } from '../
 import { bossFuelFor } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
 import type { Cefr, City } from '../content/types.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // The journey map: a trail (not geographic) from the traveler's home city to New York, in four legs.
 // Every leg folds; the current one starts open.
@@ -144,7 +145,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       <ol className="trail final-trail"><FinalStop bosses={bosses} locked={locked} motorhome={profile?.motorhomeName} /></ol>
 
       <div className="card">
-        <h2>🚐 {profile?.motorhomeName ?? 'Seu motorhome'}</h2>
+        <h2><MotorhomeIcon /> {profile?.motorhomeName ?? 'Seu motorhome'}</h2>
         {upgrades.length > 0 && <p>{upgrades.map((u) => `${u.icon} ${u.name}`).join(' · ')}</p>}
         {postcards.length === 0 ? (
           <p className="muted">Cada chefão vencido dá um cartão-postal, que fica colado aqui no motorhome.</p>
@@ -251,7 +252,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
         {!city.available && <p className="muted">🚧 As palavras desta cidade chegam numa próxima versão do app.</p>}
         {status === 'current' && (
           <>
-            <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está aqui {traveler}</p>
+            <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está aqui {traveler}</p>
             {story && <p className="trail-boss-name">⚔️ Chefão: {story.boss.icon} {story.boss.name}</p>}
             {arrival && <MoreText className="arrival">{arrival}</MoreText>}
           </>
@@ -332,7 +333,7 @@ function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorh
         {status === 'ahead' && <p className="muted">🔒 Abre quando você vencer o chefão de {last.name}.</p>}
         {status === 'current' && (
           <>
-            <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está na fila da aduana {traveler}</p>
+            <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está na fila da aduana {traveler}</p>
             <p>📝 {CUSTOMS_QUESTIONS} perguntas com as palavras das {cities.length} cidades do trecho. Passa com 70%.</p>
             <p className="muted">Passando: +{fmt(bossFuelFor(id))} ⛽{upgrade && `, ${upgrade.icon} ${upgrade.name}`}{next ? ` e a estrada para ${next.name}` : ''}.</p>
             {tryAt && tryAt > now
@@ -368,7 +369,7 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
         {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ Chave das Américas.</p>}
         {open && status !== 'ahead' && (
           <>
-            {status === 'current' && <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está estacionado na Times Square</p>}
+            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado na Times Square</p>}
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)

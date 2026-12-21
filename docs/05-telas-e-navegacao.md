@@ -53,8 +53,8 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 
 1. Cabeçalho com **capa**: a imagem da viagem (`src/assets/cover.webp`, 1200×655, ~80 KB) de
    ponta a ponta, 150 px de altura, cantos de baixo arredondados. Sobre o céu, em pílulas quase
-   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação; no
-   canto de baixo, as pílulas "🗺️ Ver no mapa" (só com cidade atual) e "ℹ️ Sobre". Embaixo, a
+   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação (só o
+   nome, sem emoji: a capa já mostra o motorhome); no canto de baixo, a pílula "ℹ️ Sobre". Embaixo, a
    frase do motorhome e os números da viagem em **4 blocos de mesma largura, sempre numa linha**
    (ícone ao lado do número, unidade embaixo; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com
    ponto do milhar), ⛽ e 📈 nível. Número longo encolhe a letra até caber (`OneLine`). O Início
@@ -76,7 +76,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    (`src/game/practice.ts`). Autoescola: 📝 Gramática, 🃏 Coringas, 🔢 Números, 🧭 Direções,
    🎧 Ditado, 🏕️ IPA, 🕵️ Who am I? e 🪪 Habilitação (aulas e CNH: 1º botão antes da CNH, último
    dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🖌️ Funilaria, 🏪 Lojinha, 🧤 Porta-luvas
-   (rótulo com hífen que não quebra), 🏨 Hotel, 🚐 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
+   (rótulo com hífen que não quebra), 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
    "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.

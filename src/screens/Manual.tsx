@@ -5,6 +5,7 @@ import TrafficLight from '../components/TrafficLight.tsx'
 import { LEGS } from '../content/legs.ts'
 import { MANUAL, manualEntries, sectionId, SUMMARY_ID, topicId, type ManualTopic } from '../manual/topics.ts'
 import { MIN_QUERY_LENGTH, searchManual } from '../manual/search.ts'
+import { MotorhomeText } from '../components/MotorhomeIcon.tsx'
 
 // The instruction manual: groups of short topics, all closed on arrival, with a search on top
 // that lists every topic holding the typed words and opens the one you tap.
@@ -48,7 +49,7 @@ export default function Manual() {
 
   const section = (id: string, title: string, body: ReactNode, className?: string) => (
     <details key={id} id={id} className={className} open={open.has(id)} onToggle={(e) => toggle(id, e.currentTarget.open)}>
-      <summary>{title}</summary>
+      <summary><MotorhomeText text={title} /></summary>
       {body}
     </details>
   )

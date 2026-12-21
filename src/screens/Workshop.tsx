@@ -17,6 +17,7 @@ import { usesWord, workshopQueue, WORKSHOP_SIZE, type WorkshopWord } from '../wo
 import { RivalBanner } from './Rival.tsx'
 import GrammarBoosts from '../components/GrammarBoosts.tsx'
 import { clearStruggles } from '../workshop/struggles.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // "Oficina" 🔧: reinforcement for the words the learner really struggles with (workshop.ts). Each word goes through
 // four stations, each a different memory technique:
@@ -112,7 +113,7 @@ export default function Workshop() {
       <RivalBanner />
         <GrammarBoosts />
         <div className="card">
-          <h2>Conserto completo! 🚐✨</h2>
+          <h2>Conserto completo! <MotorhomeIcon />✨</h2>
           <p>Você consertou <strong>{words.length}</strong> {words.length === 1 ? 'palavra' : 'palavras'} e lembrou de <strong>{produced.length}</strong> só pelo português.</p>
           <p className="muted">Elas saíram da Oficina e seguem nas revisões normais, com a sua âncora no card. Só voltam para cá (🔙) se travarem de novo (a mesma regra de entrada, contando os erros depois do conserto). Agora o 🧰 Zé Ferrugem pode cobrar essas palavras.</p>
           <AnchorsLink />

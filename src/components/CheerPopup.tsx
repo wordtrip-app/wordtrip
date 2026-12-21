@@ -7,6 +7,7 @@ import { totalKm } from '../game/progress.ts'
 import { lastMonthWithStudy } from '../game/reports.ts'
 import { coveredDates } from '../game/shop.ts'
 import { lightCounts, streak } from '../game/stats.ts'
+import { MotorhomeText } from './MotorhomeIcon.tsx'
 
 // At the end of a study session: at most one motivational pop-up, only for something new.
 
@@ -35,7 +36,7 @@ export default function CheerPopup() {
     <div className="sheet-backdrop" onClick={close}>
       <div className="sheet cheer" role="dialog" aria-label={cheer.title} onClick={(e) => e.stopPropagation()}>
         <button className="sheet-close icon" onClick={close} aria-label="Fechar">✕</button>
-        <p className="cheer-icon" aria-hidden="true">{cheer.icon}</p>
+        <p className="cheer-icon" aria-hidden="true"><MotorhomeText text={cheer.icon} /></p>
         <h2>{cheer.title}</h2>
         <p>{cheer.text}</p>
         <div className="row">

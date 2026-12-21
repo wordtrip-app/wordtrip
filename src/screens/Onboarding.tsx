@@ -11,6 +11,7 @@ import { LEVELS, STARTS_AS_BEGINNER } from '../school/levels.ts'
 import { dailySplit } from '../study/session.ts'
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
 import { routeDestination } from '../game/homeCity.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // First launch: who is traveling. Everything can be changed later in Ajustes.
 
@@ -82,7 +83,7 @@ export default function Onboarding() {
       <p className="eyebrow">WordTrip · Configuração da viagem</p>
       {step === 0 && (
         <div className="card">
-          <h1>Bem-vindo a bordo! 🚐</h1>
+          <h1>Bem-vindo a bordo! <MotorhomeIcon /></h1>
           <p>O WordTrip ensina vocabulário de inglês com cards e uma viagem de motorhome. Funciona assim:</p>
           <HowItWorks />
           <p className="muted">Dá para rever tudo isso depois em Ajustes → Abrir o manual.</p>
@@ -194,7 +195,7 @@ export default function Onboarding() {
           )}
           <div className="row">
             <button className="button" onClick={() => setStep(3)}>Voltar</button>
-            <button className="button primary" onClick={() => void finish()}>Pegar a estrada! 🚐</button>
+            <button className="button primary" onClick={() => void finish()}>Pegar a estrada! <MotorhomeIcon /></button>
           </div>
         </div>
       )}
