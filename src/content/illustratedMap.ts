@@ -30,7 +30,7 @@ export const MAPS: Record<MapView, MapPicture> = {
   a1: { title: '🇧🇷 A1 · Brasil', file: 'a1.webp', ratio: 16 / 9, customs: [21.4, 78.3], next: { to: 'a2', at: [15, 88], label: '⬅ A2' } },
   a2: { title: '🏔️ A2 · Dos Andes ao Panamá', file: 'a2.webp', ratio: 16 / 9, customs: [12.1, 9], prev: { to: 'a1', at: [86, 85], label: 'A1 ➡' }, next: { to: 'b1a', at: [12, 14], label: '⬆ B1' } },
   b1a: { title: '🌵 B1 · parte 1 · México e sul dos EUA', file: 'b1a.webp', ratio: 1.5564, prev: { to: 'a2', at: [53.8, 94.9], label: 'A2 ⬇' }, next: { to: 'b1b', at: [12, 9], label: 'B1 · parte 2', spot: true } },
-  b1b: { title: '🌵 B1 · parte 2 · Oeste dos EUA', file: 'b1b.webp', ratio: 1.707, customs: [70, 13], prev: { to: 'b1a', at: [86, 95], label: 'B1 · parte 1 ⬇' }, next: { to: 'b2a', at: [88, 5], label: '⬆ B2' } },
+  b1b: { title: '🌵 B1 · parte 2 · Oeste dos EUA', file: 'b1b-v2.webp', ratio: 1.707, customs: [70, 13], prev: { to: 'b1a', at: [86, 95], label: 'B1 · parte 1 ⬇' }, next: { to: 'b2a', at: [88, 5], label: '⬆ B2' } },
   b2a: { title: '🍁 B2 · parte 1 · Alasca e Rochosas', file: 'b2a.webp', ratio: 0.9591, prev: { to: 'b1b', at: [17.8, 89.8], label: 'B1 · parte 2 ⬇' }, next: { to: 'b2b', at: [92, 62], label: 'B2 · parte 2', spot: true } },
   b2b: { title: '🍁 B2 · parte 2 · Grandes Lagos e costa leste', file: 'b2b.webp', ratio: 0.7805, prev: { to: 'b2a', at: [13.4, 13.7], label: '⬅ B2 · parte 1' }, next: { to: 'ny', at: [60, 67], label: '🗽 NY', spot: true } },
   ny: { title: '🗽 Nova York', file: 'ny.webp', ratio: 16 / 9, customs: [87.1, 23.2], parent: 'b2b' },
@@ -50,8 +50,8 @@ export const PANORAMA_PAD = 0.0577
 export const FINAL_BOSS_AT: Point = [82.4, 30.7]
 
 /** Cities and bosses that already have a picture (public/mapa/cidades/NN.webp, chefoes/NN.webp). */
-export const CITY_PICTURES: readonly number[] = Array.from({ length: 65 }, (_, i) => i + 1)
-export const BOSS_PICTURES: readonly number[] = Array.from({ length: 65 }, (_, i) => i + 1)
+export const CITY_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i) => i + 1)
+export const BOSS_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i) => i + 1)
 /** Portraits of the customs officers (chefoes/aduana-a1.webp…) and of Tio Sam (chefoes/tio-sam.webp). */
 export const CUSTOMS_PICTURES: readonly Cefr[] = ['A1', 'A2', 'B1', 'B2']
 
@@ -70,7 +70,7 @@ export const SIDE: Partial<Record<LegView, Record<number, Point>>> = {
   b1a: { 25: [85.8, 86.1], 26: [42.9, 74], 27: [75.1, 66.1], 28: [45.2, 60.8], 29: [8.2, 60.8], 30: [24.2, 77.2], 31: [34.9, 26.6], 32: [13.6, 31], 33: [51.1, 27.2], 34: [80, 43.1], 35: [69.6, 54.1], 36: [81.9, 26.8], 37: [76.2, 10.2], 38: [45.2, 12.3] },
   b1b: { 39: [90.2, 84.1], 40: [63.1, 65.1], 41: [69.9, 50.9], 42: [37.3, 71], 43: [16.8, 89.4], 44: [48.9, 85], 45: [25.7, 71.3], 46: [18.1, 56.3], 47: [42.6, 50.8], 48: [51.6, 34.1], 49: [50.8, 24.2], 50: [35, 11.5] },
   b2a: { 55: [57.3, 65.9], 56: [60.2, 47.8], 57: [77.1, 57.3], 58: [60.9, 77.7], 59: [86.4, 77.3], 60: [84.9, 97.6] },
-  b2b: { 61: [19.7, 77.6], 62: [30.5, 71.1], 63: [37.4, 60.4], 64: [54.3, 75.3], 65: [44, 51.5], 66: [60.8, 48.4] },
+  b2b: { 61: [19.7, 77.6], 62: [30.5, 71.1], 63: [37.4, 60.4], 64: [52.8, 73.8], 65: [44, 51.5], 66: [60.8, 48.4] },
   ny: { 75: [46.3, 85.9] },
 };
 /** Stretches of road drawn by hand: Bezier control points ("N-end" goes from the last city to the customs). */

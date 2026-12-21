@@ -8,8 +8,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ⏸️ **🗺️ Mapa ilustrado: sair do modo desenvolvedor** quando as imagens das 80 cidades e dos 80
-  chefões estiverem prontas (hoje: cidades e chefões 1–65, aduanas e Tio Sam). Ao liberar: tirar o
+- ⏸️ **🗺️ Mapa ilustrado: sair do modo desenvolvedor** depois dos últimos retoques (todas as
+  imagens já estão prontas). Ao liberar: tirar o
   `DevOnly`, mostrar as abas 🗺️ Mapa | 📋 Roteiro para todos (com os nomes definitivos), o aviso
   de imagens novas para todos, e tirar a régua 🧪 Simular.
 

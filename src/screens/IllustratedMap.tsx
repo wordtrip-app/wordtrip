@@ -15,7 +15,7 @@ import {
   type LegView, type MapView, type Point,
 } from '../content/illustratedMap.ts'
 import {
-  LAST_CITY, citiesOf, cityOnMap, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
+  LAST_CITY, citiesOf, cityOnMap, cityRevealed, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
   roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
 } from '../game/illustratedMap.ts'
 import './IllustratedMap.css'
@@ -54,6 +54,7 @@ function simulatedTrip(beaten: number): TripOnMap {
     atCustoms: legEnd?.cefr ?? null,
     customsDone: new Set(PANORAMA_LEGS.filter((l) => l.last < beaten).map((l) => l.cefr)),
     finalDone: false,
+    studyOpen: new Set(),
   }
 }
 
@@ -234,6 +235,9 @@ function usePinchAndDrag(vp: React.RefObject<HTMLDivElement | null>, zoom: numbe
   }, [vp])
 }
 
+/** Customs and the Final Boss follow the outlines of the legs: red until beaten, green after. */
+const BOSS_PIN = { todo: { fill: '#e8553e', line: '#9c2b1a' }, done: { fill: '#3fbf5a', line: '#1f7a33' } }
+
 const at = (p: Point) => ({ left: p[0], top: p[1] })
 const atPct = (p: Point) => ({ left: `${p[0]}%`, top: `${p[1]}%` })
 /** Panorama positions were measured below the sea added for the title ribbon. */
@@ -260,7 +264,7 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
         )
       })}
       <button className={`imap-pin big ${final}`} style={atPct([FINAL_BOSS_AT[0], panY(FINAL_BOSS_AT[1])])} onClick={onFinal} title="Chefão Final">
-        <Drop fill="#f2c14e" line="#a47712" />
+        <Drop {...BOSS_PIN[trip.finalDone ? 'done' : 'todo']} />
         <span className="imap-face">{final === 'locked' ? '🔒' : <img src={PICTURES + 'chefoes/tio-sam.webp'} alt="" />}</span>
       </button>
     </>
@@ -289,7 +293,7 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
       </svg>
       {customsPx && (
         <button className={`imap-pin ${officer}`} style={at(customsPx)} onClick={() => open({ kind: 'customs', cefr: lastLeg.cefr })} title="Aduana">
-          <Drop fill="#f2c14e" line="#a47712" />
+          <Drop {...BOSS_PIN[trip.customsDone.has(lastLeg.cefr) ? 'done' : 'todo']} number={lastLeg.cefr} color="#fff" />
           <span className="imap-face">{officer === 'locked' ? '🔒' : <img src={`${PICTURES}chefoes/aduana-${lastLeg.cefr.toLowerCase()}.webp`} alt="" />}</span>
         </button>
       )}
@@ -330,11 +334,11 @@ function CityPins({ n, state, city, look, road, side, showCity, showTack, onOpen
   )
 }
 
-function Drop({ fill, line, number }: { fill: string; line: string; number?: number }) {
+function Drop({ fill, line, number, color = '#0f766e' }: { fill: string; line: string; number?: number | string; color?: string }) {
   return (
     <svg className="imap-drop" viewBox="0 0 40 56" aria-hidden="true">
       <path d="M20 55 C16 47 3 38 3 20 A17 17 0 1 1 37 20 C37 38 24 47 20 55 Z" fill={fill} stroke={line} strokeWidth="2" />
-      {number !== undefined && <text x="20" y="44" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f766e">{number}</text>}
+      {number !== undefined && <text x="20" y="44" textAnchor="middle" fontSize="10" fontWeight="700" fill={color}>{number}</text>}
     </svg>
   )
 }
@@ -380,14 +384,20 @@ function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: Tri
     const city = route[n - 1]
     const story = STORIES[city.phaseId]
     const state = cityOnMap(n, trip)
-    const reached = state !== 'ahead'
+    const reached = cityRevealed(n, trip)
     if (sheet.kind === 'city') {
       content = (
         <>
           <Photo look={pictureLook(n, 'city', trip)} src={CITY_PICTURES.includes(n) ? `${PICTURES}cidades/${pad2(n)}.webp` : null} fallback={city.icon} lockedText="Vença mais chefões para avistar esta cidade" />
-          <h2>{n} · {city.name}</h2>
+          <div className="imap-title-row">
+            <h2>{n} · {city.name}</h2>
+            <span className="imap-step">
+              <button aria-label="Cidade anterior" disabled={n <= 1} onClick={() => open({ kind: 'city', n: n - 1 })}>‹</button>
+              <button aria-label="Próxima cidade" disabled={n >= LAST_CITY} onClick={() => open({ kind: 'city', n: n + 1 })}>›</button>
+            </span>
+          </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? '🚐 Você está aqui' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? '🚐 Você está aqui' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>
@@ -400,7 +410,7 @@ function MapSheet({ sheet, trip, route, open, close }: { sheet: Sheet; trip: Tri
           <Photo look={pictureLook(n, 'boss', trip)} src={BOSS_PICTURES.includes(n) ? `${PICTURES}chefoes/${pad2(n)}.webp` : null} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
           <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
           <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
-          <span className="imap-status">{state === 'beaten' ? '🏆 Vencido' : state === 'current' ? '⏳ Esperando você' : '🔒 Aparece quando o motorhome chegar'}</span>
+          <span className="imap-status">{state === 'beaten' ? '🏆 Vencido' : state === 'current' ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
           {reached && <div className="imap-note">{boss?.about}</div>}
           {reached && <Link className="imap-go" to={`/chefao/${city.phaseId}`}>⚔️ Ir para a página do chefão ›</Link>}
         </>
