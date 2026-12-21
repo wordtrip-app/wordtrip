@@ -20,6 +20,7 @@
 .imap-tog { flex: 1; border: 1px solid #d8ccb4; background: #fff; color: var(--imap-ink); border-radius: 999px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
 .imap-tog.off { background: #efe8da; color: var(--imap-muted); text-decoration: line-through; }
 
+.imap-frame { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
 .imap-viewport { flex: 1; min-height: 0; position: relative; overflow: auto; touch-action: pan-x pan-y; background: #5fb3b9; }
 .imap-stage { position: relative; margin: 0 auto; animation: imap-in .45s ease-out; }
 @keyframes imap-in { from { transform: scale(1.15); opacity: 0; } }
@@ -85,3 +86,16 @@
 .imap-step { display: flex; gap: 4px; margin-top: 10px; }
 .imap-step button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e6dcc8; background: #fff; color: var(--imap-teal); font-size: 20px; line-height: 1; cursor: pointer; }
 .imap-step button:disabled { opacity: .3; cursor: default; }
+
+/* Grey until the map's first city opens for study; the note sits under the map, not over it. */
+.imap-picture.grey { filter: grayscale(1) brightness(1.05); }
+.imap-grey-note { flex: none; margin: 0; padding: 6px 12px; font-size: 12.5px; color: var(--imap-muted); background: var(--imap-cream); border-top: 1px solid #e6dcc8; text-align: center; }
+/* 🚗 Autoescola and Painel: round buttons fixed in the top right corner of every map. */
+.imap-corner { position: absolute; top: 10px; right: 10px; z-index: 8; display: flex; flex-direction: column; gap: 22px; }
+.imap-round { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--imap-teal); background: #fffaf0; box-shadow: 0 3px 10px rgba(0, 0, 0, .35); cursor: pointer; padding: 0; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.imap-round small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 10.5px; font-weight: 700; white-space: nowrap; background: rgba(255, 250, 240, .85); color: var(--imap-ink); border-radius: 999px; padding: 0 6px; }
+.imap-block-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; margin-top: 12px; }
+.imap-block-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--imap-ink); text-decoration: none; }
+.imap-block-circle { position: relative; width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--imap-teal); background: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.imap-block-tile.locked .imap-block-circle { border-color: #c9c2b4; background: #f1ece2; }
+.imap-block-circle i { position: absolute; right: -4px; bottom: -4px; font-style: normal; font-size: 12px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; }

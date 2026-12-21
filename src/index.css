@@ -1248,6 +1248,8 @@ a.deck-row strong { color: var(--text); }
 
 /* 🗺️ Mapa | 📋 Roteiro (developer mode while the illustrated map is being built). */
 .map-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--border); }
+/* The 3D motorhome where the 🚐 emoji used to be: same size as the text around it. */
+.motorhome-icon { height: 1.2em; width: auto; vertical-align: -0.25em; }
 .map-tabs-sticky { position: sticky; top: 6px; z-index: 6; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
 .map-tab { flex: 1; text-align: center; padding: 6px 10px; border-radius: 999px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
 .map-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); }

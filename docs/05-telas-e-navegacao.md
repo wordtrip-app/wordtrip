@@ -241,6 +241,13 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   61–73) e Nova York (74–80, aberto pelo círculo tracejado 🗽 NY do B2 parte 2; o botão do topo
   volta para lá). Cada mapa tem botões discretos de ida e volta (⬅ A2, A1 ➡, ⬆ B1, A2 ⬇…) ou um
   círculo tracejado para a parte seguinte. Mapas deitados abrem preenchendo a altura da tela.
+  Onde o mapa abre: no motorhome (cidade ou aduana) quando ele está nesse mapa; senão na primeira
+  cidade indo para a frente (ou vindo do panorama) e na última voltando. O panorama abre no topo.
+- **Mapa cinza** até a primeira cidade dele ser alcançada ou abrir para estudo, com uma linha
+  discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
+- **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
+  mapas abrem uma janela com todos os botões do bloco (os mesmos do Início, 🔒 abre a espiada) e
+  um botão para trocar de bloco.
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.
@@ -257,7 +264,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   situação, 💡 Curiosidade (depois de chegar ou de abrir para estudo, como no roteiro), botões ‹ ›
   ao lado do nome para a cidade anterior e a seguinte, e o link 📋 Ver esta cidade no roteiro (abre o
   roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
-  (retrato, nome, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
+  (retrato, nome, "🏆 Vencido · dd/mm/aa" com a data da primeira vitória, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
   aduana e o Tio Sam abrem a mesma janela com o retrato.
 - **Zoom** só com dois dedos ou a roda do mouse (o mouse também arrasta). Os alfinetes mantêm o
   tamanho e se afastam.

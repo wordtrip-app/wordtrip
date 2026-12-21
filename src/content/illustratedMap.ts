@@ -30,7 +30,7 @@ export const MAPS: Record<MapView, MapPicture> = {
   a1: { title: '🇧🇷 A1 · Brasil', file: 'a1.webp', ratio: 16 / 9, customs: [21.4, 78.3], next: { to: 'a2', at: [15, 88], label: '⬅ A2' } },
   a2: { title: '🏔️ A2 · Dos Andes ao Panamá', file: 'a2.webp', ratio: 16 / 9, customs: [12.1, 9], prev: { to: 'a1', at: [86, 85], label: 'A1 ➡' }, next: { to: 'b1a', at: [12, 14], label: '⬆ B1' } },
   b1a: { title: '🌵 B1 · parte 1 · México e sul dos EUA', file: 'b1a.webp', ratio: 1.5564, prev: { to: 'a2', at: [53.8, 94.9], label: 'A2 ⬇' }, next: { to: 'b1b', at: [12, 9], label: 'B1 · parte 2', spot: true } },
-  b1b: { title: '🌵 B1 · parte 2 · Oeste dos EUA', file: 'b1b-v2.webp', ratio: 1.707, customs: [70, 13], prev: { to: 'b1a', at: [86, 95], label: 'B1 · parte 1 ⬇' }, next: { to: 'b2a', at: [88, 5], label: '⬆ B2' } },
+  b1b: { title: '🌵 B1 · parte 2 · Oeste dos EUA', file: 'b1b-v2.webp', ratio: 1.707, customs: [70, 13], prev: { to: 'b1a', at: [86, 95], label: 'B1 · parte 1 ⬇' }, next: { to: 'b2a', at: [12, 5], label: '⬆ B2' } },
   b2a: { title: '🍁 B2 · parte 1 · Alasca e Rochosas', file: 'b2a.webp', ratio: 0.9591, prev: { to: 'b1b', at: [17.8, 89.8], label: 'B1 · parte 2 ⬇' }, next: { to: 'b2b', at: [92, 62], label: 'B2 · parte 2', spot: true } },
   b2b: { title: '🍁 B2 · parte 2 · Grandes Lagos e costa leste', file: 'b2b.webp', ratio: 0.7805, prev: { to: 'b2a', at: [13.4, 13.7], label: '⬅ B2 · parte 1' }, next: { to: 'ny', at: [60, 67], label: '🗽 NY', spot: true } },
   ny: { title: '🗽 Nova York', file: 'ny.webp', ratio: 16 / 9, customs: [87.1, 23.2], parent: 'b2b' },

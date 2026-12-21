@@ -215,6 +215,27 @@ export function drivenStretches(view: LegView, trip: TripOnMap): number {
   return Math.max(reached - 1 + toEnd, 0)
 }
 
+/** The leg maps in travel order, for "going forward" or "going back" between them. */
+export const MAP_ORDER: readonly LegView[] = ['a1', 'a2', 'b1a', 'b1b', 'b2a', 'b2b', 'ny']
+
+/** A map is in colour once its first city is reached or open for study; before that, grey. */
+export function mapInColor(view: LegView, trip: TripOnMap): boolean {
+  const first = citiesOf(view)[0]
+  return cityRevealed(first, trip) || first < frontier(trip)
+}
+
+/**
+ * Where a map opens: on the motorhome when it is on this map (a city or the customs); otherwise on
+ * the first city when moving forward (or coming from the panorama) and on the last when going back.
+ */
+export function openingSpot(view: LegView, from: LegView | 'panorama', trip: TripOnMap): number | 'customs' {
+  const nums = citiesOf(view)
+  if (trip.current !== null && nums.includes(trip.current)) return trip.current
+  if (trip.atCustoms && MAPS[view].customs && legOfCity(nums[nums.length - 1]).cefr === trip.atCustoms) return 'customs'
+  const back = from !== 'panorama' && MAP_ORDER.indexOf(from) > MAP_ORDER.indexOf(view)
+  return back ? nums[nums.length - 1] : nums[0]
+}
+
 /** The map that shows a city (Nova York has its own map; B1 and B2 come in two parts). */
 export function mapOfCity(n: number): LegView {
   return (Object.keys(LANDMARKS) as LegView[]).find((v) => LANDMARKS[v][n]) ?? 'a1'
