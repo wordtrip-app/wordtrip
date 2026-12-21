@@ -3,6 +3,7 @@
 
 import type { Cefr } from '../content/types.ts'
 import type { CityStatus } from './progress.ts'
+import type { Notice } from './notices.ts'
 import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
 
 export const LAST_CITY = 80
@@ -65,8 +66,40 @@ export type Look = 'color' | 'grey' | 'locked'
 export function pictureLook(n: number, kind: 'city' | 'boss', trip: TripOnMap): Look {
   const here = Math.min(frontier(trip), LAST_CITY)
   if (kind === 'city' ? n <= here || trip.beaten.has(n) : trip.beaten.has(n)) return 'color'
-  const lead = Math.max(legOfCity(here).last, here - 1 + (kind === 'city' ? 12 : 11))
-  return n <= lead ? 'grey' : 'locked'
+  return n <= revealLead(here, kind) ? 'grey' : 'locked'
+}
+
+/** The last city (or boss) shown in grey while the motorhome is at city `here`. */
+export function revealLead(here: number, kind: 'city' | 'boss'): number {
+  return Math.min(LAST_CITY, Math.max(legOfCity(here).last, here - 1 + (kind === 'city' ? 12 : 11)))
+}
+
+/** A customs officer: in grey once the motorhome enters the leg, in colour when it reaches the customs. */
+export function customsLook(cefr: Cefr, trip: TripOnMap): Look {
+  if (trip.customsDone.has(cefr) || trip.atCustoms === cefr) return 'color'
+  const leg = PANORAMA_LEGS.find((l) => l.cefr === cefr)!
+  return frontier(trip) >= leg.first ? 'grey' : 'locked'
+}
+
+/** Tio Sam: in grey once the trip reaches the first city of B1, in colour after the last customs. */
+export const FINAL_BOSS_GREY_FROM = PANORAMA_LEGS.find((l) => l.cefr === 'B1')!.first
+export function finalLook(trip: TripOnMap): Look {
+  if (trip.finalDone || PANORAMA_LEGS.every((l) => trip.customsDone.has(l.cefr))) return 'color'
+  return frontier(trip) >= FINAL_BOSS_GREY_FROM ? 'grey' : 'locked'
+}
+
+/**
+ * The cities and bosses whose pictures left the padlock (🔒 → grey) when the motorhome reached city
+ * `here`, for the 📢 notice. Empty at the start of the trip.
+ */
+export function newlyRevealed(here: number): { cities: number[]; bosses: number[] } {
+  if (here <= 1 || here > LAST_CITY) return { cities: [], bosses: [] }
+  const range = (kind: 'city' | 'boss') => {
+    const out: number[] = []
+    for (let n = revealLead(here - 1, kind) + 1; n <= revealLead(here, kind); n++) out.push(n)
+    return out
+  }
+  return { cities: range('city'), bosses: range('boss') }
 }
 
 // --- geometry, in pixels of the picture as drawn -------------------------------------------------
@@ -178,4 +211,26 @@ export function drivenStretches(view: LegView, trip: TripOnMap): number {
 /** The map that shows a city (Nova York has its own map; B1 and B2 come in two parts). */
 export function mapOfCity(n: number): LegView {
   return (Object.keys(LANDMARKS) as LegView[]).find((v) => LANDMARKS[v][n]) ?? 'a1'
+}
+
+/**
+ * 📢 🎉 Pictures of the map that left the padlock with the last boss beaten. One notice at a time:
+ * the next boss replaces it. `nameOf(n)` gives a city's name.
+ */
+export function mapRevealNotice(here: number, nameOf: (n: number) => string): Notice | null {
+  const { cities, bosses } = newlyRevealed(here)
+  if (!cities.length && !bosses.length) return null
+  const list = (ns: number[]) => (ns.length === 1 ? nameOf(ns[0]) : `${nameOf(ns[0])} a ${nameOf(ns[ns.length - 1])}`)
+  const parts: string[] = []
+  if (cities.length) parts.push(cities.length === 1 ? `da cidade ${list(cities)}` : `das cidades ${list(cities)}`)
+  if (bosses.length) parts.push(bosses.length === 1 ? `do chefão de ${list(bosses)}` : `dos chefões de ${list(bosses)}`)
+  const many = cities.length + bosses.length > 1
+  return {
+    id: `map-reveal:${here}`,
+    group: 'opened',
+    icon: '🗺️',
+    title: many ? 'Imagens novas no mapa' : 'Imagem nova no mapa',
+    text: `${many ? 'As imagens' : 'A imagem'} ${parts.join(' e ')} ${many ? 'saíram' : 'saiu'} do cadeado: já dá para dar uma espiada no que vem pela frente.`,
+    action: { label: 'Espiar no mapa ›', to: '/mapa-ilustrado' },
+  }
 }

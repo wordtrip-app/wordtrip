@@ -1245,3 +1245,8 @@ a.deck-row strong { color: var(--text); }
 .bodyshop-group .favorite-list { margin: 0 0 8px 10px; padding-left: 10px; border-left: 2px solid var(--border); }
 .bodyshop-tag { font-size: 0.72rem; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .bodyshop-send { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+
+/* 🗺️ Mapa | 📋 Roteiro (developer mode while the illustrated map is being built). */
+.map-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--border); }
+.map-tab { flex: 1; text-align: center; padding: 6px 10px; border-radius: 999px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.map-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); }

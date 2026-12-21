@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.148 | 21/12 | #232 | Melhoria | 🗺️ Mapa ilustrado (modo desenvolvedor): abas Mapa \| Roteiro, imagens até a cidade 65, aduanas e Tio Sam em cinza antes, aviso de imagens novas, links para o roteiro e o chefão, 🧪 escondível, B1 parte 2 com mais mar |
 | 1.147 | 20/12 | #231 | Novidade | 🗺️ Mapa ilustrado (só no modo desenvolvedor, em Ajustes abaixo do Zerar tudo): panorama dos 4 trechos, mapas com rota, alfinetes, aduanas, cartões-postais e chefões sem spoiler |
 | 1.146 | 20/12 | #230 | Melhoria | 🖌️ Funilaria: 📤 Enviar correção abre o formulário de Sugestões já preenchido (tipo Conteúdo + as mudanças) |
 | 1.145 | 20/12 | #229 | Novidade | 🖌️ Funilaria, parte 2: botão no Painel com busca, 📌 Para personalizar e ✅ Personalizadas por tema; 📤 Enviar correção copia as mudanças e abre o formulário de Sugestões |

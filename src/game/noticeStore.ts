@@ -7,6 +7,9 @@ import { db, type PracticeAnswer, type PracticeSource, type SchoolLesson } from 
 import { FEATURES, featureStatus, grammarTopicOpens, ipaStageMilestone, milestoneText, reached, type TripState } from './features.ts'
 import { idleNotice, milestoneDates, onTimeNotices, stalledNotice, type Notice, type TrailStep } from './notices.ts'
 import { newsNotices } from './news.ts'
+import { mapRevealNotice } from './illustratedMap.ts'
+import { cities } from '../content/index.ts'
+import { isDevMode } from '../dev.ts'
 import { SHELVES, shelfOnTime } from './shop.ts'
 import type { Cefr } from '../content/types.ts'
 import { EXAM_ID } from '../school/quiz.ts'
@@ -163,5 +166,12 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
   }
 
   out.push(...newsNotices(ctx.newsFrom))
+  // 🗺️ Pictures of the illustrated map that left the padlock (developer mode while the map is being built).
+  if (isDevMode()) {
+    const here = cities.findIndex((c) => !trip.beaten.has(c.phaseId)) + 1
+    const notice = here > 0 ? mapRevealNotice(here, (n) => (n === 1 ? ctx.homeCity?.trim() || cities[0].name : cities[n - 1].name)) : null
+    if (notice) out.push(notice)
+  }
+
   return out
 }
