@@ -250,8 +250,13 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
 - **Mapa cinza** até a primeira cidade dele ser alcançada ou abrir para estudo, com uma linha
   discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
 - **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
-  mapas abrem uma janela com todos os botões do bloco (os mesmos do Início, 🔒 abre a espiada) e
-  um botão para trocar de bloco.
+  mapas abrem uma janela com a capa do bloco no topo e todos os botões do bloco em círculos com o
+  recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada) e um botão
+  para trocar de bloco.
+- **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel
+  ganha no topo uma capa ilustrada larga (3:1) com o nome numa pílula translúcida
+  (`components/PageCover.tsx`, imagens em `public/mapa/capas/<nome>.webp` e o recorte redondo
+  `<nome>-c.webp`, lista em `components/pictures.ts`).
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.

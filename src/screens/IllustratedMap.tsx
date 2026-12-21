@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
+import { coverCircle, coverPicture } from '../components/pictures.ts'
 import { useDevMode } from '../dev.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { BLOCK_TITLE, blockButtons, type BlockId } from '../game/practice.ts'
@@ -491,13 +492,16 @@ function BlockSheet({ block }: { block: BlockId }) {
   const buttons = blockButtons(block, state.trip, dev)
   return (
     <>
+      <img className="imap-block-cover" src={coverPicture(block) ?? undefined} alt="" />
       <h2>{block === 'panel' ? <><MotorhomeIcon /> Painel do motorhome</> : BLOCK_TITLE[block]}</h2>
       <p className="imap-meta">{block === 'school' ? 'As trilhas com medalha. Toque para ir direto.' : 'As ferramentas da viagem. Toque para ir direto.'}</p>
       <div className="imap-block-grid">
         {buttons.map((b) => (
           <Link key={b.id} className={`imap-block-tile ${b.status}`} to={b.to}>
-            <span className="imap-block-circle">{b.icon}{b.status === 'locked' && <i>🔒</i>}</span>
-            {b.label}
+            <span className="imap-block-circle" style={coverCircle(b.id) ? { backgroundImage: `url(${coverCircle(b.id)})` } : undefined}>
+              {!coverCircle(b.id) && b.icon}{b.status === 'locked' && <i>🔒</i>}
+            </span>
+            <span className="imap-block-name">{b.icon} {b.label}</span>
           </Link>
         ))}
       </div>

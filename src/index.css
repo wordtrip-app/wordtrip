@@ -1287,3 +1287,8 @@ a.deck-row strong { color: var(--text); }
 .image-popup-box .postcard-real .postcard-back { font-size: 15px; padding: 14px; }
 .image-popup-box .postcard-real .postcard-back strong { font-size: 17px; }
 .image-popup-box .postcard-mark { width: 92px; }
+
+/* The illustrated cover of an Autoescola or Painel page (developer mode until the map is released). */
+.page-cover { position: relative; margin: -16px -16px 12px; }
+.page-cover img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
+.page-cover-title { position: absolute; left: 12px; bottom: 10px; background: rgba(255, 250, 240, 0.62); color: #0f3d39; backdrop-filter: blur(3px); border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 1.05rem; }
