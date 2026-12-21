@@ -15,10 +15,10 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | Rota | Tela | Observação |
 |---|---|---|
 | `/estudar?tipo=…` | Study | sessões (ver docs/02); params `cidade`, `pacote`, `desvio` |
-| `/chefao/:phaseId` | Boss | chefão da cidade |
+| `/chefao/:phaseId` | Boss | chefão da cidade (retrato redondo, cinza até vencer, tocar mostra inteiro) |
 | `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
 | `/chefao-final` | FinalBoss | 🏆 Chefão Final: os 2 rounds, a pausa na metade e o resultado do round |
-| `/revisitar/:phaseId` | Revisit | treinar palavras da cidade ou refazer a prova |
+| `/revisitar/:phaseId` | Revisit | página da cidade: 🏙️ Visitar (atual ou aberta para estudo) ou 🗺️ Revisitar (vencida); foto da cidade e nº no topo, treinar as palavras já estudadas, chefão com retrato (cinza até vencer), metas, enfrentar ou refazer |
 | `/diario`, `/diario/completar/:id`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
@@ -91,12 +91,13 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   fechada" e cidades com cadeado.
 - Os 4 trechos são **retráteis**; o trecho atual começa aberto. Cada cidade também é retrátil
   (nome, estado com bandeira, ponto turístico); a **atual vem aberta e a tela rola até ela**.
-- Cidade: ícone próprio quando alcançada ou aberta para estudo (cadeado antes, também no modo
-  desenvolvedor), km estimados, contagem 🔴🟡🟢, % para o
+- Cidade: a bolinha mostra o cartão-postal da cidade com a regra do mapa ilustrado (colorido quando
+  alcançada ou aberta para estudo, cinza com 🔒 nas próximas, só 🔒 nas distantes; tocar abre só a
+  imagem no meio da tela), km estimados, contagem 🔴🟡🟢, % para o
   chefão, nome do chefão, ⓘ com a curiosidade (PT/EN; some nas cidades 🔒, a mesma regra do mapa
-  ilustrado), prévia de temas e palavras, campo
-  "🎁 Definir uma recompensa" (cidade atual), 🏆 com a melhor nota e "🗺️ Revisitar a cidade"
-  (vencidas). Cidades sem conteúdo aparecem "em preparação".
+  ilustrado), prévia de temas e palavras e texto de chegada (2 linhas + "… mais"), campo
+  "🎁 Definir uma recompensa" (cidade atual), "🏙️ Visitar a cidade" (atual e abertas para
+  estudo), 🏆 com a melhor nota e "🗺️ Revisitar a cidade" (vencidas). Cidades sem conteúdo aparecem "em preparação".
 - Cidades abertas para estudo à frente do motorhome (`early`, docs/03) vêm abertas, com
   "📖 Aberta para estudo…" e o semáforo (sem botão de chefão); a 1ª trancada depois delas diz o que
   a abre ("🔒 Abre para estudo quando…").
@@ -110,7 +111,8 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
   que abre com a Aduana do B2 e qual é o prêmio; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
   🔁 Refazer os rounds.
-- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês) e 🧲 ímãs de
+- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; cada um com a
+  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data do chefão; tocar amplia) e 🧲 ímãs de
   geladeira, os dois retráteis fechados com a contagem no título, botão
   da lojinha e 🏆 Mural de conquistas (retrátil).
 

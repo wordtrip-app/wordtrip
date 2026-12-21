@@ -11,6 +11,8 @@ import Flag from '../components/Flag.tsx'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import SaveNudge from '../components/SaveNudge.tsx'
 import Postcard from '../components/Postcard.tsx'
+import ImagePopup from '../components/ImagePopup.tsx'
+import { bossPicture, cityPicture } from '../components/pictures.ts'
 import NewParts from '../components/NewParts.tsx'
 import { phases } from '../content/index.ts'
 import { isLegEnd } from '../game/customs.ts'
@@ -196,7 +198,7 @@ export default function Boss() {
     <section className="screen">
       <p className="eyebrow">Fase {city.number} · {city.name}</p>
       <h1>⚔️ {title}</h1>
-      {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} />}
+      {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={bossPicture(city.number)} beaten={data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)} />}
       <div className="card boss-intro">
         <p>{bossTalk
           ? `Uma conversa com ${bossTalk.partner.name}, numa das ${phase?.bossTalks?.length ?? 1} situações da cidade (cada tentativa sorteia uma). Você responde cerca de ${count} falas.`
@@ -310,6 +312,8 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   retryNow: boolean; onRetry: () => void; retake: boolean; previousBest?: number; perfectFirst: boolean; mistakes: ExamMistake[]
   cities: City[]; cityIndex: number; legEnd: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
 }) {
+  // The day on the postcard's postmark: the moment the result first shows.
+  const [today] = useState(() => new Date())
   const city = cities[cityIndex]
   const next = cities[cityIndex + 1]
   const nextPhase = next && phases.find((p) => p.id === next.phaseId)
@@ -350,7 +354,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
         <SaveNudge />
         {passed ? (
           <>
-            <Postcard icon={city.icon} name={city.name} landmark={city.landmark} />
+            <Postcard icon={city.icon} picture={cityPicture(city.number)} number={city.number} name={city.name} landmark={city.landmark} date={today} />
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
             <NewParts milestone={city.phaseId} />
@@ -386,10 +390,15 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   )
 }
 
-export function BossCharacter({ story, icon }: { story: Pick<CityStory, 'boss'>; icon?: ReactNode }) {
+/** The boss card: its round portrait (grey until beaten, a tap shows it whole) or its emoji. */
+export function BossCharacter({ story, icon, picture, beaten = false }: { story: Pick<CityStory, 'boss'>; icon?: ReactNode; picture?: string | null; beaten?: boolean }) {
+  const [big, setBig] = useState(false)
   return (
-    <div className="card boss-character">
-      <span className="boss-character-icon" aria-hidden="true">{icon ?? story.boss.icon}</span>
+    <div className="card boss-character" style={picture ? { alignItems: 'center' } : undefined}>
+      {picture
+        ? <button type="button" className={`round-photo big ${beaten ? '' : 'grey'}`} style={{ backgroundImage: `url(${picture})` }} aria-label={`Retrato de ${story.boss.name}`} onClick={() => setBig(true)} />
+        : <span className="boss-character-icon" aria-hidden="true">{icon ?? story.boss.icon}</span>}
+      {big && picture && <ImagePopup src={picture} onClose={() => setBig(false)} />}
       <div>
         <p className="muted">Seu adversário</p>
         <strong>{story.boss.name}</strong>

@@ -31,6 +31,9 @@ import { LEGS } from '../content/legs.ts'
 import { countryOf } from '../content/countries.ts'
 import Flag from '../components/Flag.tsx'
 import BossGoals from '../components/BossGoals.tsx'
+import ImagePopup from '../components/ImagePopup.tsx'
+import { cityPicture } from '../components/pictures.ts'
+import { pictureLook, tripOnMap, type Look } from '../game/illustratedMap.ts'
 import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
 import { CUSTOMS_QUESTIONS, customsId, customsStatus, pendingCustoms } from '../game/customs.ts'
 import { bossFuelFor } from '../game/bossBonus.ts'
@@ -77,6 +80,8 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const license = bosses.find((b) => b.phaseId === EXAM_ID && b.passed)
   const beatenAt = new Map(bosses.filter((b) => b.passed).map((b) => [b.phaseId, b.at]))
   const postcards = route.filter((c) => beatenAt.has(c.phaseId))
+  // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
+  const mapTrip = tripOnMap(progress.map((p) => p.status), new Set(), false)
   const magnets = packs.filter((p) => beatenAt.has(packBossId(p.id)))
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
   const upgrades = upgradesEarned(legs.map((l) => l.stops.map((p) => p.city)), bosses)
@@ -118,7 +123,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         const trail = (
           <ol className="trail">
             {stops.map((p) => (
-              <CityStop key={p.city.phaseId} p={showAsLocked(p)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
+              <CityStop key={p.city.phaseId} p={showAsLocked(p)} look={locked ? 'locked' : pictureLook(route.indexOf(p.city) + 1, 'city', mapTrip)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
                 before={route[route.indexOf(p.city) - 1]} opening={locked ? null : studyOpening(progress, progress.indexOf(p))}
                 traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
             ))}
@@ -147,7 +152,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           <details className="collection">
             <summary><h3>📮 Cartões-postais ({postcards.length})</h3></summary>
             <MonthGroups items={postcards} dateOf={(c) => beatenAt.get(c.phaseId)}
-              render={(c) => <Postcard key={c.phaseId} icon={c.icon} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
+              render={(c) => <Postcard key={c.phaseId} icon={c.icon} picture={cityPicture(c.number)} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
           </details>
         )}
         {magnets.length > 0 && (
@@ -183,8 +188,28 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   )
 }
 
-function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome }: {
-  p: CityProgress; bosses: BossAttempt[]; now: Date; reward?: Reward; before?: City; opening: StudyOpening | null; traveler: string; motorhome?: string
+/**
+ * The city's dot on the trail: its postcard picture (a tap shows it alone), in grey with a 🔒 while
+ * the motorhome hasn't got there, and only a 🔒 when it's still far (the rule of the illustrated map).
+ */
+function CityDot({ city, look, ahead }: { city: City; look: Look; ahead: boolean }) {
+  const [big, setBig] = useState(false)
+  const picture = cityPicture(city.number)
+  if (look === 'locked' || (!picture && ahead)) return <span className="trail-icon" aria-hidden="true">🔒</span>
+  if (!picture) return <span className="trail-icon" aria-hidden="true">{city.icon}</span>
+  const grey = look === 'grey' || ahead
+  return (
+    <>
+      <button type="button" className={`trail-photo ${grey ? 'grey' : ''}`} style={{ backgroundImage: `url(${picture})` }} aria-label={`Cartão-postal de ${city.name}`} onClick={() => setBig(true)}>
+        {grey && <span className="trail-lock" aria-hidden="true">🔒</span>}
+      </button>
+      {big && <ImagePopup src={picture} onClose={() => setBig(false)} />}
+    </>
+  )
+}
+
+function CityStop({ p, look, bosses, now, reward, before, opening, traveler, motorhome }: {
+  p: CityProgress; look: Look; bosses: BossAttempt[]; now: Date; reward?: Reward; before?: City; opening: StudyOpening | null; traveler: string; motorhome?: string
 }) {
   const { city, status } = p
   const pct = Math.round(p.share * 100)
@@ -202,7 +227,7 @@ function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome
   const [open, setOpen] = useState(status === 'current' || status === 'early' || city.phaseId === target)
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined} data-city={city.phaseId}>
-      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : city.icon}</span>
+      <CityDot city={city} look={look} ahead={status === 'ahead'} />
       <div className="trail-body">
         <div className="trail-head">
           <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -218,17 +243,17 @@ function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome
         {open && <>
         {city.number > 1 && <p className="muted trail-km">🛣️ ≈ {kmToReach(city, cities).toLocaleString('pt-BR')} km para chegar aqui</p>}
         {preview && (
-          <p className="preview">
+          <MoreText className="preview">
             📚 {status === 'done' ? 'Você aprendeu' : 'Você vai aprender'}: <em>{preview.topics.join(', ')}</em>
             <span className="muted"> · {preview.sample.join(', ')}…</span>
-          </p>
+          </MoreText>
         )}
         {!city.available && <p className="muted">🚧 As palavras desta cidade chegam numa próxima versão do app.</p>}
         {status === 'current' && (
           <>
             <p className="trail-here">🚐 {motorhome ?? 'Seu motorhome'} está aqui {traveler}</p>
             {story && <p className="trail-boss-name">⚔️ Chefão: {story.boss.icon} {story.boss.name}</p>}
-            {arrival && <p className="arrival">{arrival}</p>}
+            {arrival && <MoreText className="arrival">{arrival}</MoreText>}
           </>
         )}
         {status === 'early' && city.available && (
@@ -266,6 +291,11 @@ function CityStop({ p, bosses, now, reward, before, opening, traveler, motorhome
             <p className="muted">🏆 Cidade concluída · cartão-postal conquistado{best !== undefined && <> · melhor nota no chefão: <strong>{best}%</strong></>}</p>
             {reward && <p className="reward">🎁 Recompensa conquistada: <strong>{reward.text}</strong></p>}
             {city.available && <Link className="button" to={`/revisitar/${city.phaseId}`}>🗺️ Revisitar a cidade</Link>}
+          </>
+        )}
+        {(status === 'current' || status === 'early' || status === 'open') && city.available && (
+          <>
+            <Link className="button trail-visit" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>
           </>
         )}
         {dev && city.available && (
