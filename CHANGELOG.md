@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.153 | 21/12 | #236 | Melhoria | Capas ilustradas nas páginas da Autoescola e do Painel e nos botões da janela do mapa (só no modo desenvolvedor) |
 | 1.152 | 21/12 | #235 | Correção | Imagens do roteiro, retratos, cartões-postais com imagem e ícone 3D voltam a aparecer só no modo desenvolvedor (saem junto com o mapa ilustrado); imagem de cidade cinza abre em cinza |
 | 1.151 | 21/12 | #234 | Melhoria | Ícone 3D do motorhome no lugar do 🚐 em todo o app (Caravana vira 🚌; capa sem emoji e sem "Ver no mapa"). Roteiro com o cartão-postal de cada cidade na bolinha (sem spoiler), 🏙️ Visitar a cidade, retrato do chefão, cartões-postais com imagem e carimbo, textos longos com "… mais" |
 | 1.150 | 21/12 | #234 | Melhoria | 🗺️ Mapa ilustrado (modo desenvolvedor): botões 🚗 Autoescola e Painel em todos os mapas, mapa cinza até abrir a 1ª cidade, abre no motorhome ou na cidade de entrada, data no chefão vencido |

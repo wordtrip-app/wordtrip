@@ -69,6 +69,7 @@ import PackScreen from './screens/PackScreen.tsx'
 import { applySpareTires } from './shop/store.ts'
 import { autoSync } from './sync/sync.ts'
 import { resetOldNumbersTrail } from './numbers/store.ts'
+import PageCover from './components/PageCover.tsx'
 
 const tabs = [
   { to: '/', label: 'Início', icon: '🏠' },
@@ -111,6 +112,7 @@ export default function App() {
       <ScrollToTop />
       <main className="content">
         {/* A screen that breaks shows a way back; the tab bar below keeps working. */}
+        <PageCover />
         <ErrorBoundary resetKey={pathname}>
           <Routes>
             <Route path="/" element={<Home />} />

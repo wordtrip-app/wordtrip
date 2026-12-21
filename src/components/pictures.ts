@@ -10,3 +10,16 @@ const pad2 = (n: number) => String(n).padStart(2, '0')
 export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${MAP_PICTURES}cidades/${pad2(n)}.webp` : null)
 /** The boss's portrait of city n, or null while it isn't drawn. */
 export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${MAP_PICTURES}chefoes/${pad2(n)}.webp` : null)
+
+/** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/capas/. */
+const COVERS: Record<string, string> = {
+  school: 'autoescola', panel: 'painel-do-motorhome',
+  license: 'habilitacao', grammar: 'gramatica', wildcards: 'coringas', numbers: 'numeros', directions: 'direcoes',
+  dictation: 'ditado', ipa: 'ipa', whoami: 'who-am-i',
+  reviews: 'revisoes', workshop: 'oficina', favorites: 'favoritos', bodyshop: 'funilaria', shop: 'lojinha',
+  glovebox: 'porta-luvas', hotel: 'hotel', caravan: 'caravana', radio: 'radio',
+}
+/** The wide cover (3:1) of a page or block, or null if it has none. */
+export const coverPicture = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id]}.webp` : null)
+/** The round cut of the same cover, for its button. */
+export const coverCircle = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id]}-c.webp` : null)

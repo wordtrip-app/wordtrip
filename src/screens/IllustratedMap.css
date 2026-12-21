@@ -96,6 +96,9 @@
 .imap-round small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 10.5px; font-weight: 700; white-space: nowrap; background: rgba(255, 250, 240, .85); color: var(--imap-ink); border-radius: 999px; padding: 0 6px; }
 .imap-block-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; margin-top: 12px; }
 .imap-block-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--imap-ink); text-decoration: none; }
-.imap-block-circle { position: relative; width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--imap-teal); background: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; }
-.imap-block-tile.locked .imap-block-circle { border-color: #c9c2b4; background: #f1ece2; }
+.imap-block-circle { position: relative; width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--imap-teal); background: #fff center / cover; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.imap-block-tile.locked .imap-block-circle { border-color: #c9c2b4; background-color: #f1ece2; filter: grayscale(1); }
+.imap-block-circle i { filter: none; }
+.imap-block-cover { display: block; width: calc(100% + 32px); margin: -14px -16px 10px; aspect-ratio: 3; object-fit: cover; }
+.imap-block-name { line-height: 1.2; }
 .imap-block-circle i { position: absolute; right: -4px; bottom: -4px; font-style: normal; font-size: 12px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; }
