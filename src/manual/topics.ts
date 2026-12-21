@@ -89,7 +89,6 @@ export const MANUAL: ManualGroup[] = [
           `**Perdendo:** tente de novo na hora, com perguntas novas. Depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, espere ${BOSS_RETRY_HOURS} horas.`,
           'A última cidade de cada trecho tem um chefão igual ao das outras. Vencendo, abre a 🛂 Aduana do trecho.',
           'Toque no ⓘ ao lado de uma cidade aberta para ler uma curiosidade sobre o lugar.',
-          'A bolinha de cada cidade mostra o cartão-postal dela: colorido quando você chega ou abre a cidade para estudo, cinza com 🔒 nas próximas. Toque para ver a imagem. O botão 🏙️ Visitar a cidade abre a página da cidade: treinar as palavras já estudadas e o chefão, com o retrato e o que falta para enfrentá-lo.',
         ],
       },
       {

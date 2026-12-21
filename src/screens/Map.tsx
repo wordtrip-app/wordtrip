@@ -82,6 +82,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const beatenAt = new Map(bosses.filter((b) => b.passed).map((b) => [b.phaseId, b.at]))
   const postcards = route.filter((c) => beatenAt.has(c.phaseId))
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
+  const dev = useDevMode()
   const mapTrip = tripOnMap(progress.map((p) => p.status), new Set(), false)
   const magnets = packs.filter((p) => beatenAt.has(packBossId(p.id)))
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
@@ -153,7 +154,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           <details className="collection">
             <summary><h3>📮 Cartões-postais ({postcards.length})</h3></summary>
             <MonthGroups items={postcards} dateOf={(c) => beatenAt.get(c.phaseId)}
-              render={(c) => <Postcard key={c.phaseId} icon={c.icon} picture={cityPicture(c.number)} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
+              render={(c) => <Postcard key={c.phaseId} icon={c.icon} picture={dev ? cityPicture(c.number) : null} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
           </details>
         )}
         {magnets.length > 0 && (
@@ -195,7 +196,9 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
  */
 function CityDot({ city, look, ahead }: { city: City; look: Look; ahead: boolean }) {
   const [big, setBig] = useState(false)
-  const picture = cityPicture(city.number)
+  const dev = useDevMode()
+  // The pictures stay in developer mode until the illustrated map is released.
+  const picture = dev ? cityPicture(city.number) : null
   if (look === 'locked' || (!picture && ahead)) return <span className="trail-icon" aria-hidden="true">🔒</span>
   if (!picture) return <span className="trail-icon" aria-hidden="true">{city.icon}</span>
   const grey = look === 'grey' || ahead
@@ -204,7 +207,7 @@ function CityDot({ city, look, ahead }: { city: City; look: Look; ahead: boolean
       <button type="button" className={`trail-photo ${grey ? 'grey' : ''}`} style={{ backgroundImage: `url(${picture})` }} aria-label={`Cartão-postal de ${city.name}`} onClick={() => setBig(true)}>
         {grey && <span className="trail-lock" aria-hidden="true">🔒</span>}
       </button>
-      {big && <ImagePopup src={picture} onClose={() => setBig(false)} />}
+      {big && <ImagePopup src={picture} grey={grey} onClose={() => setBig(false)} />}
     </>
   )
 }
@@ -294,7 +297,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
             {city.available && <Link className="button" to={`/revisitar/${city.phaseId}`}>🗺️ Revisitar a cidade</Link>}
           </>
         )}
-        {(status === 'current' || status === 'early' || status === 'open') && city.available && (
+        {dev && (status === 'current' || status === 'early' || status === 'open') && city.available && (
           <>
             <Link className="button trail-visit" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>
           </>

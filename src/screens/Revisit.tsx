@@ -14,6 +14,7 @@ import { nextTryAt } from '../game/boss.ts'
 import { bestPct } from '../game/testStats.ts'
 import { timeUntil } from '../study/when.ts'
 import { REVISIT_SESSION } from '../study/session.ts'
+import { useDevMode } from '../dev.ts'
 
 /**
  * A city's own page: "🏙️ Visitar a cidade" while it is open for study (the current one, or ahead of
@@ -27,7 +28,9 @@ export default function Revisit() {
     const route = routeCities(profile?.homeCity)
     return { bosses, progress: routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses), now: new Date() }
   })
-  const [big, setBig] = useState<string | null>(null)
+  const [big, setBig] = useState<{ src: string; grey: boolean } | null>(null)
+  // The pictures stay in developer mode until the illustrated map is released.
+  const dev = useDevMode()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const p = data.progress.find((x) => x.city.phaseId === phaseId)
   if (!p || p.status === 'ahead') return <section className="screen"><p className="muted">Cidade não encontrada.</p><Link className="button" to="/mapa">Voltar ao roteiro</Link></section>
@@ -38,16 +41,16 @@ export default function Revisit() {
   const studied = p.discovering + p.learning + p.learned
   const reached = status === 'current' || status === 'open'
   const tryAt = reached && p.bossReady ? nextTryAt(city.phaseId, data.bosses, data.now) : null
-  const photo = cityPicture(city.number)
-  const face = bossPicture(city.number)
+  const photo = dev ? cityPicture(city.number) : null
+  const face = dev ? bossPicture(city.number) : null
   return (
     <section className="screen">
       <p className="eyebrow">{done ? '🗺️ Revisitar a cidade' : '🏙️ Visitar a cidade'}</p>
       <div className="city-hero">
         {photo
-          ? <button type="button" className="round-photo big" style={{ backgroundImage: `url(${photo})` }} aria-label={`Cartão-postal de ${city.name}`} onClick={() => setBig(photo)} />
-          : <span className="trail-icon" aria-hidden="true">{city.icon}</span>}
-        <h1>{city.number} · {city.name}</h1>
+          ? <button type="button" className="round-photo big" style={{ backgroundImage: `url(${photo})` }} aria-label={`Cartão-postal de ${city.name}`} onClick={() => setBig({ src: photo, grey: false })} />
+          : null}
+        <h1>{photo ? `${city.number} · ${city.name}` : `${city.icon} ${city.name}`}</h1>
       </div>
       <div className="card">
         <h2>📚 Treinar as palavras de {city.name}</h2>
@@ -60,7 +63,7 @@ export default function Revisit() {
         <h2>{done ? '🏆 Refazer a prova do chefão' : `⚔️ Chefão de ${city.name}`}</h2>
         {story && (
           <div className="boss-row">
-            {face && <button type="button" className={`round-photo ${done ? '' : 'grey'}`} style={{ backgroundImage: `url(${face})` }} aria-label={`Retrato de ${story.boss.name}`} onClick={() => setBig(face)} />}
+            {face && <button type="button" className={`round-photo ${done ? '' : 'grey'}`} style={{ backgroundImage: `url(${face})` }} aria-label={`Retrato de ${story.boss.name}`} onClick={() => setBig({ src: face, grey: !done })} />}
             <div><strong>{story.boss.name}</strong><p className="muted">{story.boss.about}</p></div>
           </div>
         )}
@@ -81,7 +84,7 @@ export default function Revisit() {
         )}
       </div>
       <Link className="button" to="/mapa" state={{ city: city.phaseId }}>Voltar ao roteiro</Link>
-      {big && <ImagePopup src={big} onClose={() => setBig(null)} />}
+      {big && <ImagePopup src={big.src} grey={big.grey} onClose={() => setBig(null)} />}
     </section>
   )
 }
