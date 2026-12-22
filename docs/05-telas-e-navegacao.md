@@ -62,7 +62,8 @@ com a frase do motorhome ao lado numa linha só. Tocar na foto mostra, numa pola
 fundo), o viajante e o pet ao lado do
 motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `personagens/cenario-v2.webp` e `cenario-noite-v2.webp`) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
 foto sua e uma do pet (cortadas em quadrado de 256 px, guardadas no perfil e no seguro). Essas fotos
-aparecem só no Início.
+aparecem só no Início. No Roteiro, "Braddock está aqui" mostra o viajante e o pet em
+dois circulinhos no lugar dos emojis.
 
 ## Início (`Home`), de cima para baixo
 
@@ -280,7 +281,8 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
 - **Mapa cinza** até a primeira cidade dele ser alcançada ou abrir para estudo, com uma linha
   discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
 - **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
-  mapas abrem uma janela com a capa do bloco no topo e todos os botões do bloco em círculos com o
+  mapas (translúcidos com contorno branco e o nome numa pílula embaixo, no mesmo tom das pílulas dos
+  trechos; o motorhome ocupa o círculo) abrem uma janela com a capa do bloco no topo e todos os botões do bloco em círculos com o
   recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada; nomes longos, como Habilitação e Porta-luvas, em letra menor para caber numa linha) e um botão
   para trocar de bloco.
 - **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel

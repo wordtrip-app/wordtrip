@@ -92,8 +92,10 @@
 .imap-grey-note { flex: none; margin: 0; padding: 6px 12px; font-size: 12.5px; color: var(--imap-muted); background: var(--imap-cream); border-top: 1px solid #e6dcc8; text-align: center; }
 /* 🚗 Autoescola and Painel: round buttons fixed in the top right corner of every map. */
 .imap-corner { position: absolute; top: 10px; right: 10px; z-index: 8; display: flex; flex-direction: column; gap: 22px; }
-.imap-round { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--imap-teal); background: #fffaf0; box-shadow: 0 3px 10px rgba(0, 0, 0, .35); cursor: pointer; padding: 0; font-size: 24px; display: flex; align-items: center; justify-content: center; }
-.imap-round small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 10.5px; font-weight: 700; white-space: nowrap; background: rgba(255, 250, 240, .85); color: var(--imap-ink); border-radius: 999px; padding: 0 6px; }
+.imap-round { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); background: rgba(255, 250, 240, .55); backdrop-filter: blur(3px); box-shadow: 0 2px 6px rgba(0, 0, 0, .15); cursor: pointer; padding: 0; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+/* The motorhome fills its round button (the circle keeps its size). */
+.imap-round .motorhome-icon { width: 38px; height: 38px; }
+.imap-round small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: 10.5px; font-weight: 700; white-space: nowrap; background: rgba(255, 250, 240, .55); backdrop-filter: blur(3px); border: 1.5px solid rgba(255, 255, 255, .8); color: #0b4f4a; border-radius: 999px; padding: 0 7px; }
 .imap-block-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; margin-top: 12px; }
 .imap-block-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--imap-ink); text-decoration: none; }
 .imap-block-circle { position: relative; width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--imap-teal); background: #fff center / cover; display: flex; align-items: center; justify-content: center; font-size: 26px; }
