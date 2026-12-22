@@ -1410,3 +1410,12 @@ a.deck-row strong { color: var(--text); }
 .pack-stamp-emoji::before { content: none; }
 .pack-stamps a:nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
 .pack-stamp-name { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 👥 Os personagens: whole bodies on a soft floor, name below. */
+.character-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 18px; }
+.character-grid.pets { grid-template-columns: repeat(3, 1fr); }
+.character { margin: 0; padding: 10px 6px 8px; border-radius: 14px; background: linear-gradient(#fffaf0, #f3e7cf); text-align: center; color: #3b2f22; }
+.character img { display: block; height: 150px; width: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.18)); }
+.character-grid.pets .character img { height: 96px; }
+.character figcaption { margin-top: 6px; font-weight: 700; font-size: 0.9rem; }
+.character figcaption small { display: block; font-weight: 400; font-size: 0.72rem; color: #7a6a55; }

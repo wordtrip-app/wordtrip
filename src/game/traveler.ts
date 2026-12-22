@@ -30,6 +30,36 @@ export const TRAVELERS: { id: number; name: string; character: CharacterChoice }
   { id: 6, name: 'Zélia', character: 'female' },
   { id: 7, name: 'Mei', character: 'female' },
   { id: 8, name: 'Cida', character: 'female' },
+  { id: 9, name: 'Lucas', character: 'male' },
+  { id: 10, name: 'Paulo', character: 'male' },
+  { id: 11, name: 'Gabriel', character: 'male' },
+  { id: 12, name: 'Antônio', character: 'male' },
+  { id: 13, name: 'Seu Tião', character: 'male' },
+  { id: 14, name: 'Júnior', character: 'male' },
+  { id: 15, name: 'Luana', character: 'female' },
+  { id: 16, name: 'Bia', character: 'female' },
+  { id: 17, name: 'Dona Rosa', character: 'female' },
+  { id: 18, name: 'Jéssica', character: 'female' },
+  { id: 19, name: 'Samira', character: 'female' },
+  { id: 20, name: 'Dona Tereza', character: 'female' },
+]
+
+/**
+ * The illustrated pets, with a default name each (developer mode until the map is released). The
+ * first two are the dog and the cat of the pet choice; the others come with the travel companions.
+ * Ids are stable: the profile will save them. `file` is the picture in public/mapa/personagens/.
+ */
+export const PET_BREEDS: { id: string; kind: 'dog' | 'cat'; breed: string; name: string; file: string }[] = [
+  { id: 'dog', kind: 'dog', breed: 'Vira-lata caramelo', name: 'Caramelo', file: 'cachorro' },
+  { id: 'cat', kind: 'cat', breed: 'Gato malhado', name: 'Mia', file: 'gato' },
+  { id: 'golden', kind: 'dog', breed: 'Golden retriever', name: 'Thor', file: 'cachorro-golden' },
+  { id: 'yorkshire', kind: 'dog', breed: 'Yorkshire', name: 'Margot', file: 'cachorro-yorkshire' },
+  { id: 'dalmatian', kind: 'dog', breed: 'Dálmata', name: 'Pingo', file: 'cachorro-dalmata' },
+  { id: 'border-collie', kind: 'dog', breed: 'Border collie', name: 'Luna', file: 'cachorro-border-collie' },
+  { id: 'persian', kind: 'cat', breed: 'Persa', name: 'Mel', file: 'gato-persa' },
+  { id: 'maine-coon', kind: 'cat', breed: 'Maine coon', name: 'Simba', file: 'gato-maine-coon' },
+  { id: 'bengal', kind: 'cat', breed: 'Bengal', name: 'Pipoca', file: 'gato-bengal' },
+  { id: 'british-shorthair', kind: 'cat', breed: 'British shorthair', name: 'Tim Maia', file: 'gato-british-shorthair' },
 ]
 
 /** Default pet names, used when the pet's name is left blank. */

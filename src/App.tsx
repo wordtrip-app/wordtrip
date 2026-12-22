@@ -12,6 +12,7 @@ import Customs from './screens/Customs.tsx'
 import FinalBoss from './screens/FinalBoss.tsx'
 import JourneyMap from './screens/Map.tsx'
 import IllustratedMap from './screens/IllustratedMap.tsx'
+import Characters from './screens/Characters.tsx'
 import DevOnly from './components/DevOnly.tsx'
 import Manual from './screens/Manual.tsx'
 import Tips from './screens/Tips.tsx'
@@ -119,6 +120,7 @@ export default function App() {
             <Route path="/estudar" element={<Study />} />
             <Route path="/mapa" element={<JourneyMap />} />
             <Route path="/mapa-ilustrado" element={<DevOnly><IllustratedMap /></DevOnly>} />
+            <Route path="/personagens" element={<DevOnly><Characters /></DevOnly>} />
             <Route path="/chefao/:phaseId" element={<Boss />} />
             <Route path="/aduana/:cefr" element={<Customs />} />
             <Route path="/chefao-final" element={<FinalBoss />} />

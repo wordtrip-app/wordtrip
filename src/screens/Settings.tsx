@@ -331,6 +331,7 @@ function TravelerCard() {
           <TravelerPicker value={travelerOf(profile)} onChange={(id) => update({ traveler: id, character: TRAVELERS.find((t) => t.id === id)?.character ?? profile.character })} />
           <p className="field-label">Pet</p>
           <PetPicker value={profile.pet} onChange={(pet) => update({ pet, petName: defaultPetName(profile.petName, pet) })} />
+          <Link className="button" to="/personagens">👥 Conhecer os personagens</Link>
         </>
       ) : (
         <>
