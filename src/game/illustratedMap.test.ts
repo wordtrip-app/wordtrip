@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
+import { packs } from '../content/index.ts'
+import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, PACK_PICTURES, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
 import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
 
@@ -174,5 +175,17 @@ describe('grey maps and where a map opens', () => {
     expect(openingSpot('a2', 'panorama', trip)).toBe(citiesOf('a2')[0])
     const later = tripAfter(30)
     expect(openingSpot('a2', 'b1a', later)).toBe(citiesOf('a2').at(-1))
+  })
+})
+
+describe('shop pack pictures', () => {
+  it('lists exactly the packs drawn in public/mapa/pacotes, each with its mini-boss portrait', () => {
+    const files = Object.keys(import.meta.glob('../../public/mapa/pacotes/*.webp')).map((path) => path.split('/').pop()!)
+    const drawn = files.filter((f) => f.endsWith('.webp') && !f.endsWith('-chefao.webp')).map((f) => f.replace('.webp', '')).sort()
+    expect([...PACK_PICTURES].sort()).toEqual(drawn)
+    for (const p of drawn) expect(files).toContain(`${p}-chefao.webp`)
+    // Every listed picture belongs to a published pack.
+    const slugs = packs.map((p) => p.id.replace(/^[a-z]+:pack:/, ''))
+    for (const p of PACK_PICTURES) expect(slugs).toContain(p)
   })
 })

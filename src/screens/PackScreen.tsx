@@ -169,7 +169,7 @@ export default function PackScreen() {
           <div className="card">
             <h2>⚔️ {title}</h2>
             <div className="boss-character">
-              {dev ? <PackBossPortrait packId={pack.id} name={pack.boss.name} beaten={!!beaten} /> : <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>}
+              {dev ? <PackBossPortrait packId={pack.id} name={pack.boss.name} icon={pack.boss.icon} beaten={!!beaten} /> : <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>}
               <div>
                 <p className="muted">Seu adversário</p>
                 <strong>{pack.boss.name}</strong>

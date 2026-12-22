@@ -257,7 +257,9 @@ dentro do grupo, a ordem em que os motivos são montados.
   mapa ilustrado), cada pacote tem imagem (`public/mapa/pacotes/<id>.webp` e `<id>-chefao.webp`,
   `PackPicture.tsx`): círculo cinza na prateleira, colorido no Bagageiro e com borda verde depois do
   mini chefão; a tela do pacote mostra o círculo ao lado do nome e o retrato do mini chefão (cinza até
-  vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote. Vencido, a tela do pacote mostra 🥇, a data da vitória e a
+  vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote. Pacote ainda sem desenho (fora de
+  `PACK_PICTURES`, que um teste confere com a pasta) fica só com o emoji: sem círculo, retrato = emoji
+  do chefão, selo = emoji do pacote. Vencido, a tela do pacote mostra 🥇, a data da vitória e a
   melhor nota (`bestPct`), como as cidades do mapa, e o botão **🔁 Refazer a prova** (sem prêmio e
   sem espera; as refeitas ficam separadas no Dashboard e contam para o 💯). Palavras novas de pacote têm **cota própria**, liberada
   depois da Sessão do dia (a cota extra, do tamanho das novas da meta, dividida com Coringas, Rádio e Porta-luvas; ver docs/02).
