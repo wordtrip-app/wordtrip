@@ -4,6 +4,10 @@ import { COUNTRIES_1 } from './countries1.ts'
 import { COUNTRIES_2 } from './countries2.ts'
 import { COUNTRIES_3 } from './countries3.ts'
 import { COUNTRIES_4 } from './countries4.ts'
+import { COUNTRIES_1_PT } from './countries1.pt.ts'
+import { COUNTRIES_2_PT } from './countries2.pt.ts'
+import { COUNTRIES_3_PT } from './countries3.pt.ts'
+import { COUNTRIES_4_PT } from './countries4.pt.ts'
 import { countryFlag } from './flags.ts'
 
 // 🕵️ Who am I? decks sold on the shelves of the shop (🏪 Lojinha): bought with ⛽ at the shelf's
@@ -20,17 +24,31 @@ export interface ShopDeck extends WhoAmIDeck {
 
 const COUNTRY = 'I am a country.'
 
-/** Country cards with their flag, shown beside the answer once the card is turned. */
-const withFlags = (cards: WhoAmICard[]): WhoAmICard[] => cards.map((c) => ({ ...c, flag: countryFlag(c.id) }))
+/** A country in Portuguese: its name and the 10 clues translated, in the order of the English ones. */
+export interface CountryPt {
+  name: string
+  clues: string[]
+}
+
+/**
+ * Country cards with their flag (beside the answer once the card is turned) and the Portuguese
+ * translation behind the Traduzir button (on by default in beginner mode). Keyed by the slug after
+ * the colon in the card id.
+ */
+const countryCards = (cards: WhoAmICard[], pt: Record<string, CountryPt>): WhoAmICard[] =>
+  cards.map((c) => {
+    const tr = pt[c.id.slice(c.id.indexOf(':') + 1)]
+    return { ...c, flag: countryFlag(c.id), answerPt: tr?.name, cluesPt: tr?.clues }
+  })
 
 export const SHOP_DECKS: ShopDeck[] = [
-  { id: 'countries-1', shelf: 'basic', devOnly: true, icon: '🌍', name: 'Países 1: os mais famosos', kind: COUNTRY, cards: withFlags(COUNTRIES_1),
+  { id: 'countries-1', shelf: 'basic', devOnly: true, icon: '🌍', name: 'Países 1: os mais famosos', kind: COUNTRY, cards: countryCards(COUNTRIES_1, COUNTRIES_1_PT),
     about: 'Os 30 países que todo mundo conhece, com pistas em inglês bem simples: bandeira, capital, comida e futebol.' },
-  { id: 'countries-2', shelf: 'daily', devOnly: true, icon: '🌏', name: 'Países 2: pelo mundo', kind: COUNTRY, cards: withFlags(COUNTRIES_2),
+  { id: 'countries-2', shelf: 'daily', devOnly: true, icon: '🌏', name: 'Países 2: pelo mundo', kind: COUNTRY, cards: countryCards(COUNTRIES_2, COUNTRIES_2_PT),
     about: 'Vizinhos da América do Sul, nórdicos, Oriente Médio e Ásia: 30 países que aparecem no noticiário e nas viagens.' },
-  { id: 'countries-3', shelf: 'special', devOnly: true, icon: '🎌', name: 'Países 3: rotas e notícias', kind: COUNTRY, cards: withFlags(COUNTRIES_3),
+  { id: 'countries-3', shelf: 'special', devOnly: true, icon: '🎌', name: 'Países 3: rotas e notícias', kind: COUNTRY, cards: countryCards(COUNTRIES_3, COUNTRIES_3_PT),
     about: 'África, Bálcãs, Ásia Central e do Sul: 30 países com pistas de história, guerra, cultura e geografia.' },
-  { id: 'countries-4', shelf: 'premium', devOnly: true, icon: '🇺🇳', name: 'Países 4: para especialistas', kind: COUNTRY, cards: withFlags(COUNTRIES_4),
+  { id: 'countries-4', shelf: 'premium', devOnly: true, icon: '🇺🇳', name: 'Países 4: para especialistas', kind: COUNTRY, cards: countryCards(COUNTRIES_4, COUNTRIES_4_PT),
     about: 'Os países que quase ninguém acerta: ilhas do Caribe e do Pacífico, Cáucaso, Bálcãs e África Austral.' },
 ]
 
