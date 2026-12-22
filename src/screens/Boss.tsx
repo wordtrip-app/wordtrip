@@ -2,6 +2,7 @@ import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
 import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCard } from '../share/cards.ts'
+import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import { STORIES, type CityStory } from '../content/en/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
@@ -309,6 +310,18 @@ export function BossQuestionCard({ title, icon = '⚔️', question, number, tot
   )
 }
 
+/** The postcard to share; with a traveler (developer mode), the illustrated one with the city and the boss. */
+function postcardCardOf(city: City, nextName: string | undefined, date: Date, traveler: ReturnType<typeof useShareTraveler>) {
+  const boss = STORIES[city.phaseId]?.boss
+  const card = postcardCard(city, boss?.name, nextName)
+  const picture = cityPicture(city.number)
+  const face = bossPicture(city.number)
+  return withArt(card, traveler && picture ? {
+    kind: 'postcard', picture, city: city.name, number: city.number, date, traveler,
+    boss: boss && face ? { picture: face, name: boss.name } : undefined,
+  } : null)
+}
+
 function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes }: {
   retryNow: boolean; onRetry: () => void; retake: boolean; previousBest?: number; perfectFirst: boolean; mistakes: ExamMistake[]
   cities: City[]; cityIndex: number; legEnd: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
@@ -316,6 +329,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   // The day on the postcard's postmark: the moment the result first shows.
   const [today] = useState(() => new Date())
   const dev = useDevMode()
+  const traveler = useShareTraveler()
   const city = cities[cityIndex]
   const next = cities[cityIndex + 1]
   const nextPhase = next && phases.find((p) => p.id === next.phaseId)
@@ -362,7 +376,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             <NewParts milestone={city.phaseId} />
             {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou uma escolha no <Link to="/who-am-i">Who am I?</Link>: abra o baralho que quiser.</p>}
             <div className="row share-row">
-              <ShareButton card={postcardCard(city, STORIES[city.phaseId]?.boss.name, next?.name)} label="📤 Compartilhar o postal" />
+              <ShareButton card={postcardCardOf(city, next?.name, today, traveler)} label="📤 Compartilhar o postal" />
             </div>
             {legEnd ? (
               <>

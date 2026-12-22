@@ -426,7 +426,15 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   perguntas e o placar; o amigo responde as mesmas e recebe o placar com botão de revanche. Se o
   amigo ainda não tem perfil, o duelo espera o cadastro. Não dá km nem mexe nas revisões.
 - **Compartilhar:** imagens desenhadas em canvas (`src/share/`) para WhatsApp/Instagram com o
-  link do app: cartão-postal, resumo da semana, conquistas.
+  link do app: cartão-postal, resumo da semana, conquistas, duelo e placar.
+  No modo desenvolvedor (até sair com o mapa), as imagens são **ilustradas** (`drawArt.ts`, 1080×1350,
+  fundo creme, faixa verde com o link): postal = imagem da cidade + carimbo do correio (cidade, data,
+  nº) + retrato do chefão com 🏆; CNH = carteira com o rosto do viajante; trecho = mapa do trecho com
+  carimbo 🛂 da Aduana; semana = polaroide do viajante no cenário + 4 números; duelo = rosto do
+  viajante ⚔️ "?"; placar = os dois rostos com 🏆 no vencedor; os dois convites da Caravana também
+  ganham imagem (polaroide no cenário; capa da Caravana com o rosto e um "+"), com a mesma mensagem
+  junto. A imagem é montada ao abrir a tela (o celular só abre o compartilhar logo depois do toque);
+  se uma imagem falhar, sai o cartão simples.
 - **📻 Rádio** (`src/radio/`, telas `Radio`, `RadioNew`, `RadioSong`): abre na **Aduana do A2**
   (escolher sentido e tradução pede mais que o básico); quem já criou uma música fica com ele
   aberto, e o voucher 📻 da prateleira 🎫 VIP abre antes (docs/03). O aluno cola a letra de uma música e a tradução: por padrão num campo só, com a tradução

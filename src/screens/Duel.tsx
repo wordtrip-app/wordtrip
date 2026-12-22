@@ -13,6 +13,7 @@ import { db, getSettings } from '../db/db.ts'
 import { decodeDuel, duelLink, makeDuelQuestions, newDuelId, outcomeOf, type Duel, type DuelQuestion } from '../duel/duel.ts'
 import { APP_URL, duelInviteCard, duelResultCard } from '../share/cards.ts'
 import { clearPendingDuel } from '../duel/pending.ts'
+import { useShareTraveler, withArt } from '../components/shareArt.ts'
 
 // Duelo por link. Without `d`: the learner answers 10 questions and sends the link with the score.
 // With `d` (a link from a friend): the same questions, then the score card to send back.
@@ -80,6 +81,7 @@ function NewDuel() {
 }
 
 function SendDuel({ duel }: { duel: Duel }) {
+  const traveler = useShareTraveler()
   const link = duelLink(APP_URL, duel)
   const [copied, setCopied] = useState(false)
   const copy = async () => {
@@ -96,7 +98,7 @@ function SendDuel({ duel }: { duel: Duel }) {
       <div className="card">
         <p>Você acertou <strong>{duel.score} de {duel.questions.length}</strong>. Agora mande o desafio para um amigo ou para o grupo da caravana: quem abrir o link responde às mesmas perguntas.</p>
         <div className="row share-row">
-          <ShareButton card={duelInviteCard(duel.from, duel.score, duel.questions.length, link)} label="📤 Enviar o desafio" />
+          <ShareButton card={withArt(duelInviteCard(duel.from, duel.score, duel.questions.length, link), traveler && { kind: 'duel', traveler })} label="📤 Enviar o desafio" />
           <button onClick={() => void copy()}>{copied ? '✔ Link copiado' : '🔗 Copiar o link'}</button>
         </div>
         <Link className="button" to="/caravana">Voltar à caravana</Link>
@@ -106,6 +108,7 @@ function SendDuel({ duel }: { duel: Duel }) {
 }
 
 function ReceivedDuel({ code }: { code: string }) {
+  const traveler = useShareTraveler()
   const duel = decodeDuel(code)
   const [playing, setPlaying] = useState(false)
   const data = useLiveQuery(async () => {
@@ -139,7 +142,7 @@ function ReceivedDuel({ code }: { code: string }) {
           <p className="duel-scoreline"><span>{data.name} <strong>{answered.mine}</strong></span> × <span><strong>{duel.score}</strong> {duel.from}</span></p>
           <p className="muted">Mande o placar de volta e chame para a revanche.</p>
           <div className="row share-row">
-            <ShareButton card={duelResultCard(data.name, answered.mine, duel.from, duel.score)} label="📤 Enviar o placar" />
+            <ShareButton card={withArt(duelResultCard(data.name, answered.mine, duel.from, duel.score), traveler && { kind: 'result', traveler, mine: answered.mine, theirs: duel.score, them: duel.from })} label="📤 Enviar o placar" />
             <Link className="button primary" to="/duelo/novo">⚔️ Revanche</Link>
           </div>
           <Link className="button" to="/caravana">Ir para a caravana</Link>

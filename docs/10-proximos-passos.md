@@ -13,7 +13,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   `DevOnly`, mostrar as abas 🗺️ Mapa | 📋 Roteiro para todos (com os nomes definitivos), o aviso
   de imagens novas para todos, e tirar a régua 🧪 Simular. Junto com o mapa saem do modo
   desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
-  cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
+  cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
 - ✅ **🕵️ Who am I?: os 3 baralhos que faltam** (Objetos de casa, Filmes e séries,
   Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O

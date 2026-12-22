@@ -1,3 +1,5 @@
+import { scenePicture } from '../components/pictures.ts'
+import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import { Fragment, useState, type ReactNode } from 'react'
 import { studyTime } from '../game/duration.ts'
 import ErrorCompare from '../components/ErrorCompare.tsx'
@@ -49,6 +51,7 @@ const duration = (seconds: number) => studyTime(seconds / 60)
 
 export default function Dashboard() {
   const day = useToday()
+  const traveler = useShareTraveler()
   const data = useLiveQuery(async () => {
     const now = new Date()
     const plan = await dayPlan(now)
@@ -119,7 +122,7 @@ export default function Dashboard() {
             {share.total > 0 && <p className="muted">Nas últimas 12 semanas: {share.studied} de {share.total} {share.total === 1 ? 'dia' : 'dias'} com estudo ({pct(share.studied, share.total)}%).</p>}
             <p className="muted">🛣️ {km} km rodados · nível {level} · 🛞 {spares} {spares === 1 ? 'estepe' : 'estepes'} no motorhome</p>
             <ShareButton
-              card={weeklyCard({ city: city.name, streak: inARow, learned: counts.learned, ...lastWeek(days, now) })}
+              card={withArt(weeklyCard({ city: city.name, streak: inARow, learned: counts.learned, ...lastWeek(days, now) }), traveler && { kind: 'week', scene: scenePicture(now.getHours()).src, traveler, city: city.name })}
               label="📤 Compartilhar o resumo da semana"
             />
           </Fold>

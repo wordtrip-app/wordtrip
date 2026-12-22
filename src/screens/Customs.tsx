@@ -21,6 +21,7 @@ import { fmt } from '../game/shop.ts'
 import { bestPct, tryPct } from '../game/testStats.ts'
 import RecordNote from '../components/RecordNote.tsx'
 import { achievementCard } from '../share/cards.ts'
+import { legMapPicture, useShareTraveler, withArt } from '../components/shareArt.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import { markExamMisses } from '../study/examMiss.ts'
@@ -47,6 +48,7 @@ export default function Customs() {
   const [retake, setRetake] = useState(false)
   useExamGuard(attemptId !== null && result === null)
   const dev = useDevMode()
+  const traveler = useShareTraveler()
   const data = useLiveQuery(async () => ({ cards: await db.cards.toArray(), attempts: await db.bossAttempts.toArray(), now: new Date() }))
 
   if (!leg) return <section className="screen"><p>Aduana não encontrada.</p><Link to="/mapa">Voltar ao mapa</Link></section>
@@ -81,7 +83,7 @@ export default function Customs() {
               {upgrade && <p>{upgrade.icon} Upgrade no motorhome: <strong>{upgrade.name}</strong>. {upgrade.text}</p>}
               <NewParts milestone={id} />
               <div className="row share-row">
-                <ShareButton card={achievementCard('leg', leg.name)} label="🛣️ Compartilhar o trecho" />
+                <ShareButton card={withArt(achievementCard('leg', leg.name), traveler && { kind: 'leg', map: legMapPicture(leg.cefr), cefr: leg.cefr })} label="🛣️ Compartilhar o trecho" />
               </div>
               {next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {phases.find((p) => p.id === next.phaseId)?.arrival}</p>
                 : <p>🗽 Você chegou a Nova York! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o inglês da viagem inteira.</p>}
