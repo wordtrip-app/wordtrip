@@ -70,7 +70,7 @@ ligado). Se aprovada, vira o único modo e os botões saem. Ligada:
   prazo: o FSRS puro ainda esticaria (🟢 de 60 dias voltaria em ~4 meses), então a palavra volta em
   **1/4 do prazo anterior, entre 2 e 20 dias** (🟡), e a estabilidade cai para esse prazo
   (`shrinkAfterHardReview`, `HARD_REVIEW` em `scheduler.ts`; não vale no mesmo dia). Notas gravadas: Super Fácil 10, Fácil 9, Bom 8, Difícil 5, Errei 2.
-- **⭐ Super Fácil:** só card novo, digitado exato sem nenhuma ajuda, e nunca no modo iniciante nem
+- **Super Fácil:** só card novo, digitado exato sem nenhuma ajuda, e nunca no modo iniciante nem
   em frase do dia a dia (o português já aparece). `applySuperEasy`: estado Review com intervalo
   sorteado de **21 a 30 dias** (🟢) e estabilidade igual ao intervalo; conta como digitado certo.
 - **Mini-diálogo:** começa em Fácil se as lacunas eram digitadas, Bom se eram de escolher; ajudas e

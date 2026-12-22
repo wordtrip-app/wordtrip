@@ -182,7 +182,7 @@ export function applyKnownShortcut(card: StudyCard, now: Date): StudyCard {
 export const SUPER_EASY_DAYS = { min: 21, max: 30 } as const
 
 /**
- * "⭐ Super Fácil" (automatic grading): a new card typed exactly from the English definition, with no
+ * "Super Fácil" (automatic grading): a new card typed exactly from the English definition, with no
  * help at all, goes straight to green, back in 21–30 days. The stability is raised to match, so the
  * first review is due when FSRS expects about 90% recall; a miss there sends it to red as usual.
  */

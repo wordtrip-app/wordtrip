@@ -122,7 +122,7 @@ export default function Settings() {
               />
               O app avalia cada resposta sozinho
             </label>
-            <MoreText>Ligado, os botões Errei/Difícil/Bom/Fácil somem: você digita de memória ou abre as alternativas, e a nota vem do que você fez. Digitar sem ajuda vale Fácil (⭐ Super Fácil na primeira vez, direto para 🟢); alternativas valem Bom (Difícil na revisão de palavra já aprendida); cada ajuda (Traduzir, Dica, erro de letra) desce um degrau até Difícil; errar é Errei. Desligado, volta o jeito antigo.</MoreText>
+            <MoreText>Ligado, os botões Errei/Difícil/Bom/Fácil somem: você digita de memória ou abre as alternativas, e a nota vem do que você fez. Digitar sem ajuda vale Fácil (Super Fácil na primeira vez, direto para 🟢); alternativas valem Bom (Difícil na revisão de palavra já aprendida); cada ajuda (Traduzir, Dica, erro de letra) desce um degrau até Difícil; errar é Errei. Desligado, volta o jeito antigo.</MoreText>
           </div>
 
           <div className="settings-group">
