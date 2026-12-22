@@ -232,7 +232,7 @@ export const MANUAL: ManualGroup[] = [
             title: '🧪 Avaliação automática',
             bullets: [
               'Ligada em Ajustes (em teste), o app dá a nota pelo que você fez, sem botões. Digitou de memória: **Fácil**. Abriu as alternativas e acertou: **Bom** na palavra nova e nos passos de aprendizado, **Difícil** na revisão de palavra já aprendida (🟡 ou 🟢). Difícil numa revisão por causa de ajuda ou alternativas faz a palavra voltar em 1/4 do prazo anterior (entre 2 e 20 dias), para você reforçar logo. Cada ajuda (Traduzir, Dica, erro de letra) desce um degrau, até **Difícil**. Errou: **Errei**; errou só a forma: Difícil.',
-              '**⭐ Super Fácil:** só na primeira vez da palavra, digitada exata sem nenhuma ajuda. Vai direto para o 🟢 e volta em 3 a 4 semanas. Não existe no modo iniciante nem nas frases do dia a dia, porque lá o português já aparece.',
+              '**Super Fácil:** só na primeira vez da palavra, digitada exata sem nenhuma ajuda. Vai direto para o 🟢 e volta em 3 a 4 semanas. Não existe no modo iniciante nem nas frases do dia a dia, porque lá o português já aparece.',
             ],
           },
           {
@@ -723,7 +723,7 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '🎯 Acertos',
             bullets: [
-              'Suas notas (Errei, Difícil, Bom, Fácil e ⭐ Super Fácil) em barras: histórico × últimos 30 dias de estudo (dias parados ficam de fora).',
+              'Suas notas (Errei, Difícil, Bom, Fácil e Super Fácil) em barras: histórico × últimos 30 dias de estudo (dias parados ficam de fora).',
               'Embaixo, o total de cada nota desde o começo e os acertos, respostas e uso da tradução dos últimos 30 dias de estudo.',
             ],
           },

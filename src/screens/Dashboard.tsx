@@ -484,7 +484,7 @@ function Grades({ report }: { report: GradeReport }) {
       <ul className="grade-rows">
         {rows.map((r) => (
           <li key={r.id} className="grade-row" aria-label={`${r.label}: ${r.history}% no histórico, ${r.recent}% nos últimos 30 dias de estudo`}>
-            <span className="grade-name">{r.id === 'superEasy' ? '⭐ ' : ''}{r.label}</span>
+            <span className="grade-name">{r.label}</span>
             <span className="grade-bars" aria-hidden="true">
               <span className="grade-line"><span className="grade-bar history" style={{ width: `${(r.history / max) * 78}%` }} /><span className="grade-pct muted">{r.history}%</span></span>
               <span className="grade-line"><span className="grade-bar recent" style={{ width: `${(r.recent / max) * 78}%` }} /><span className="grade-pct"><strong>{r.recent}%</strong></span></span>

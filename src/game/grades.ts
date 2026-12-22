@@ -22,7 +22,7 @@ export const RECENT_STUDY_DAYS = 30
 const BAND_GRADE: GradeId[] = ['again', 'hard', 'good', 'easy']
 
 /**
- * The grade an answer got. ⭐ Super Fácil is the automatic grade of a new card typed with no help
+ * The grade an answer got. Super Fácil is the automatic grade of a new card typed with no help
  * (saved as knownShortcut); the rest come from the final score, in the bands of the old buttons.
  * A word caught in a test is not an answer of the study and has no grade.
  */

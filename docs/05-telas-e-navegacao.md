@@ -170,7 +170,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
   hotel), o % de dias com estudo da 🔥 Constância passa a contar do dia da volta. Nada é apagado; maior sequência, estepes, hotel e os totais continuam do
   primeiro dia.
 - 🎯 Acertos (lógica em `game/grades.ts`): barras em pares por nota (Errei, Difícil, Bom, Fácil,
-  ⭐ Super Fácil), histórico (tom claro) × **últimos 30 dias de estudo** (os 30 últimos dias com
+  Super Fácil), histórico (tom claro) × **últimos 30 dias de estudo** (os 30 últimos dias com
   respostas; dias parados ficam de fora), em % das respostas de cada lado; a frase compara o Errei
   dos dois lados; os 5 quadros com o total de cada nota desde o começo (número em negrito, % menor e
   cinza); e os 3 indicadores (acertos, respostas, com tradução) dos mesmos 30 dias de estudo. A nota
