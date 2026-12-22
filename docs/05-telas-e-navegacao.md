@@ -330,6 +330,9 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   depois dos bullets gerais: 📊 Dashboard (um por bloco, na ordem da tela), 🏪 Lojinha (Pacotes,
   Treinar, Ditados, Estepe, VIP), 📻 Rádio e 🔢 A nota de cada card. Tópico de um assunto
   só fica em bullets, mesmo com 8–9 itens: nada de retrátil com uma linha solta.
+- O que abre dentro de um grupo tem linha-guia à esquerda e setas na cor do app; os sub-retráteis
+  ficam em caixinhas, depois da chamada "N assuntos para abrir:", para não parecerem texto do
+  tópico. Nada de setas vermelhas ou verdes: essas cores são do semáforo.
 - Explica só como o app funciona hoje: nada de histórico nem "mudou na versão X".
 - Ao entrar, tudo fechado (inclusive 📌 Em resumo), com a frase "Toque num assunto para abrir, ou
   busque uma palavra". Exceção: um link com `?topico=<grupo>-<tópico>` (ex.: `cards-sessao`) já

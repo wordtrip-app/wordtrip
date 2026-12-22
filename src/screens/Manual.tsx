@@ -113,7 +113,7 @@ function Bullets({ list }: { list: string[] }) {
   return <ul>{list.map((b) => <li key={b}><Rich text={b} /></li>)}</ul>
 }
 
-function TopicBody({ topic, sections }: { topic: ManualTopic; sections?: ReactNode }) {
+function TopicBody({ topic, sections }: { topic: ManualTopic; sections?: ReactNode[] }) {
   return (
     <>
       {topic.intro && <p><Rich text={topic.intro} /></p>}
@@ -135,7 +135,12 @@ function TopicBody({ topic, sections }: { topic: ManualTopic; sections?: ReactNo
         </table>
       )}
       {topic.bullets.length > 0 && <Bullets list={topic.bullets} />}
-      {sections && <div className="manual-subs">{sections}</div>}
+      {sections && (
+        <div className="manual-subs">
+          <p className="muted">{sections.length} assuntos para abrir:</p>
+          {sections}
+        </div>
+      )}
       {topic.outro && <p><Rich text={topic.outro} /></p>}
     </>
   )
