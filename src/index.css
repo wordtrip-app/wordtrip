@@ -1323,3 +1323,34 @@ a.deck-row strong { color: var(--text); }
 .page-cover-picture img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
 .page-cover-block { position: absolute; left: 12px; top: 10px; background: rgba(255, 250, 240, 0.38); color: #0f6e63; border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
 .page-cover-title { margin: 0; padding: 8px 16px; font-weight: 700; font-size: 1.15rem; }
+
+/* The illustrated traveler (developer mode until the map is released): pickers, Home profile
+   picture over the cover, the scene by the motorhome and the Home photos. */
+.avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.avatar-grid.three { grid-template-columns: repeat(3, 1fr); }
+.avatar-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; }
+.avatar-choice[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary) inset; }
+.avatar-choice img, .avatar-none { width: 58px; height: 58px; border-radius: 50%; background: #ffe3c2; object-fit: cover; }
+.avatar-none { display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; background: var(--surface); border: 1px dashed var(--border); box-sizing: border-box; }
+.home-cover.mirror img { transform: scaleX(-1); object-position: 50% 80%; }
+.home-cover.mirror .home-cover-links a { border-radius: 50%; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.home-cover.mirror .home-cover-links { top: 10px; bottom: auto; }
+.home-profile { display: flex; align-items: flex-end; gap: 10px; margin-top: -38px; position: relative; padding-left: 4px; }
+.home-profile-text { flex: 1; min-width: 0; margin: 0 0 8px; white-space: nowrap; overflow: hidden; }
+.home-avatar { position: relative; flex: none; width: 78px; height: 78px; border-radius: 50%; border: 4px solid var(--bg); background: #ffe3c2 center / cover; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); padding: 0; cursor: pointer; }
+.home-avatar-pet { position: absolute; right: -6px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--bg); background: #ffe3c2 center / cover; }
+.traveler-scene-box { display: flex; flex-direction: column; gap: 12px; }
+.traveler-scene { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 30px rgb(0 0 0 / 0.5); background: #ffe3c2; }
+.traveler-scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 84% 70%; }
+.traveler-scene-person { position: absolute; left: 6%; bottom: 4%; height: 58%; }
+.traveler-scene-pet { position: absolute; left: 44%; bottom: 4%; height: 20%; }
+.traveler-scene-pet.cat { height: 17%; }
+.traveler-scene-names { position: absolute; left: 10px; top: 10px; background: rgba(255, 250, 240, 0.7); color: #173a36; border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: 0.9rem; }
+.home-photos { width: min(92vw, 420px); max-height: 90vh; overflow: auto; }
+.home-photos h3 { margin: 10px 0 0; }
+.photo-row { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+.photo-row-picture { position: relative; flex: none; width: 84px; height: 84px; border-radius: 50%; background: #ffe3c2 center / cover; }
+.photo-row-picture i { position: absolute; right: -4px; bottom: -2px; font-style: normal; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 0.7rem; padding: 1px 6px; }
+.photo-row-buttons { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.photo-row-buttons .button { padding: 8px 10px; font-size: 0.9rem; text-align: center; }
+.field-label { margin: 6px 0 0; font-weight: 600; }

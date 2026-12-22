@@ -816,7 +816,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'viajante',
         title: '🚐 Viajante e motorhome',
         bullets: [
-          'Seu nome, a cidade de partida, o nome do motorhome, o personagem e o pet.',
+          'Seu nome, a cidade de partida, o nome do motorhome, o personagem e o pet. Nome do viajante ou do pet em branco volta para o nome padrão.',
           'A cidade de partida não pode ser um destino da rota: se for, o app pede um bairro dela ou outra cidade.',
         ],
       },
