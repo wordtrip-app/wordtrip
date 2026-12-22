@@ -243,6 +243,18 @@ dentro do grupo, a ordem em que os motivos são montados.
   breve" (`COMING_SOON`). Tema grande vira **níveis** (até 4, do mais frequente ao menos
   frequente), cada nível uma prateleira acima do anterior (ex.: Saúde 1 nos Básicos, Saúde 2 no
   Dia a dia). Palavra de pacote nunca repete uma palavra da rota nem de outro pacote.
+- **Pacote em preparo (`devOnly`):** pacote novo nasce só no **modo desenvolvedor** e é liberado
+  junto com o mapa ilustrado, quando as imagens dele estiverem na pasta. Hoje: Música 2 e 3,
+  Família 2, Namoro 2 e os 4 baralhos de Países. Fora do modo desenvolvedor ele não aparece na
+  prateleira, não conta na 💎 Platina, no 💯 nem nas contagens de conteúdo (`releasedPacks`,
+  `releasedShopDecks`); quem já comprou continua com ele no Bagageiro.
+- **Baralhos do 🕵️ Who am I? na prateleira** (`content/en/whoami/shop.ts`, `SHOP_DECKS`): Países 1
+  a 4, um em cada prateleira, pelo preço dela (🌍 1 nos Básicos, 🌏 2 no Do dia a dia, 🎌 3 nos
+  Especiais, 🇺🇳 4 na Premium; 30 países cada, pistas cada vez mais difíceis). Comprou, jogou: abre
+  na hora, mesmo antes do Who am I? abrir pelo mapa, e não gasta escolha nem voucher. Jogo em
+  `/baralho/<id>` (regras do Who am I?, docs/04); no Bagageiro, com o placar e "🕵️ Jogar o baralho";
+  com o jogo aberto, aparecem também no fim da página do Who am I?, em "🏪 Baralhos da lojinha".
+  Id em `purchases`: `en:whoami:<baralho>`.
 - Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro** (`/bagageiro`, botão no topo da
   lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado). Cada
   pacote mostra ícone e nome; com o mini chefão vencido, a linha "🥇 melhor nota 85%"; depois a
@@ -300,7 +312,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
 salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
 mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
-das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
+das melhores marcas, sobre 300; os baralhos de Países da lojinha também, quando saírem do modo desenvolvedor) e os mini chefões dos pacotes da lojinha (só os liberados, sem `devOnly`). Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆),

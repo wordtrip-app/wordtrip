@@ -8,6 +8,7 @@ import { word } from './helpers.ts'
 export const music3Pack: Pack = {
   id: 'en:pack:music-3',
   shelf: 'special',
+  devOnly: true,
   icon: '🎼',
   name: 'Música 3: expressões',
   about: 'Expressões que nasceram na música e aparecem no trabalho e nas conversas: música para os meus ouvidos, mudar o tom, tocar o segundo violino.',

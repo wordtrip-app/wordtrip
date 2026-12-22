@@ -89,6 +89,9 @@ export const phases: Phase[] = [phase01, phase02, phase03, phase04, phase05, pha
 export const cities = allCities
 export { packs, wildcards }
 
+/** Packs out for everyone (not `devOnly`): what the 💎/💯 totals and the content counts read. */
+export const releasedPacks = packs.filter((p) => !p.devOnly)
+
 /** The cities of one leg (same level), in order: the last one is the border. */
 export const legOf = (city: City, route: City[] = cities) => route.filter((c) => c.cefr === city.cefr)
 

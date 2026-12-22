@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { contentStats, roughly } from './stats.ts'
-import { phases, packs } from './index.ts'
+import { phases, releasedPacks } from './index.ts'
 
 describe('contentStats', () => {
   const stats = contentStats()
@@ -13,8 +13,8 @@ describe('contentStats', () => {
     expect(stats.route.customs).toBe(stats.route.legs.length - 1)
   })
 
-  it('counts every pack of the shop, shelf by shelf', () => {
-    expect(stats.shop.packs).toBe(packs.length)
+  it('counts every pack out for everyone (not the developer-only ones), shelf by shelf', () => {
+    expect(stats.shop.packs).toBe(releasedPacks.length)
     expect(stats.shop.shelves.reduce((sum, s) => sum + s.cards, 0)).toBe(stats.shop.cards)
   })
 

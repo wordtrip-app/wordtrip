@@ -27,6 +27,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/dicionario`, `/dicionario/:word` | Dictionary | palavra com IPA (sotaque de Ajustes) e 🔊 + 2ª velocidade na mesma linha; sentidos da rota/lojinha com semáforo, ☆, 🚨, tradução da definição e estatística (docs/04); sentidos do WordNet; ⓘ no título. Aberta também pelas 🧗 Palavras mais difíceis |
 | `/numeros`, `/direcoes`, `/coringas`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado` | trilhas | |
 | `/who-am-i` | WhoAmI | 🕵️ Who am I?: baralhos e rodada (`?baralho=places`) |
+| `/baralho/:id` | ShopDeckRound | rodada de um baralho do Who am I? comprado na lojinha (Países), sem a trava da peça |
 | `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
 | `/funilaria`, `/funilaria/:id` | Bodyshop, BodyshopEdit | 🖌️ Funilaria (docs/04): busca, 📌 Para personalizar e ✅ Personalizadas; edição do card (aberta pela lista, pela busca ou pelo 🖌️ do card) |

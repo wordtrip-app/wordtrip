@@ -7,6 +7,7 @@ import { word } from './helpers.ts'
 export const family2Pack: Pack = {
   id: 'en:pack:family-2',
   shelf: 'daily',
+  devOnly: true,
   icon: '👪',
   name: 'Família 2: in-laws, step- e fases da vida',
   about: 'Cunhados, genros, enteados e meios-irmãos, e as fases da vida: do recém-nascido à aposentadoria.',

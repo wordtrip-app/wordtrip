@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DECKS } from '../content/en/whoami/index.ts'
+import { DECKS, deckById } from '../content/en/whoami/index.ts'
+import { ownedShopDecks, SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { canonical } from '../study/answer.ts'
 import {
   canScore, CHOICE_MILESTONES, CLUES_PER_CARD, deckAccess, deckCeiling, deckMedal, deckScore, isLost, isRightGuess, kmGain, milestoneCityNumber,
@@ -25,8 +26,34 @@ describe('Who am I? content', () => {
     }
   })
 
+  it('sells four Países decks on the four shelves, with 30 cards each and ids that never clash with the map decks', () => {
+    expect(SHOP_DECKS.map((d) => d.shelf)).toEqual(['basic', 'daily', 'special', 'premium'])
+    const all = [...DECKS, ...SHOP_DECKS]
+    expect(new Set(all.map((d) => d.id)).size).toBe(all.length)
+    const ids = all.flatMap((d) => d.cards.map((c) => c.id))
+    expect(new Set(ids).size).toBe(ids.length)
+    const answers = SHOP_DECKS.flatMap((d) => d.cards.map((c) => c.answer))
+    expect(new Set(answers).size).toBe(answers.length)
+    for (const d of SHOP_DECKS) {
+      expect(deckById(d.id)).toBe(d)
+      expect(d.cards).toHaveLength(30)
+      for (const c of d.cards) {
+        expect(c.id.startsWith(`${d.id}:`)).toBe(true)
+        expect(c.clues).toHaveLength(CLUES_PER_CARD)
+        expect(new Set(c.clues).size).toBe(CLUES_PER_CARD)
+        expect(isRightGuess(c.answer, c), c.id).toBe(true)
+      }
+    }
+  })
+
+  it('opens a shop deck only once bought (or in developer mode)', () => {
+    expect(ownedShopDecks([])).toEqual([])
+    expect(ownedShopDecks([shopDeckItemId('countries-2')]).map((d) => d.id)).toEqual(['countries-2'])
+    expect(ownedShopDecks([], true)).toHaveLength(SHOP_DECKS.length)
+  })
+
   it('never gives the whole answer away in a clue', () => {
-    for (const c of DECKS.flatMap((d) => d.cards)) {
+    for (const c of [...DECKS, ...SHOP_DECKS].flatMap((d) => d.cards)) {
       for (const clue of c.clues) {
         for (const a of [c.answer, ...c.accepted]) expect(canonical(clue), `${c.id}: ${clue}`).not.toContain(canonical(a).replace(/^the /, ''))
       }

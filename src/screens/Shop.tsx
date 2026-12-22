@@ -12,8 +12,9 @@ import { routeProgress, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { routeCities } from '../game/route.ts'
 import { COMING_SOON, fmt, fuelBonus, fuelLeft, ownsPack, packSlug, SHELVES, shelfKm, shelfOnTime, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
-import { buyDictationPack, buyPack, buySpareTire, buyVoucher, type BuyResult } from '../shop/store.ts'
+import { buyDictationPack, buyPack, buyShopDeck, buySpareTire, buyVoucher, type BuyResult } from '../shop/store.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
+import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { featureStatus, FEATURES, type TripState } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS } from '../game/vouchers.ts'
@@ -41,7 +42,7 @@ export default function Shop() {
   const { fuel, km, purchases, leg } = data
   const spares = sparesLeft(purchases)
   const dictationsLeft = dictationPacks.filter((p) => !ownsPack(p.id, purchases)).length
-  const ownedCount = [...packs, ...dictationPacks].filter((p) => ownsPack(p.id, purchases)).length
+  const ownedCount = [...packs, ...dictationPacks].filter((p) => ownsPack(p.id, purchases)).length + SHOP_DECKS.filter((d) => ownsPack(shopDeckItemId(d.id), purchases)).length
 
   const explain = (result: BuyResult) =>
     result === 'no-fuel' ? 'Combustível insuficiente.' : result === 'full' ? `Você já tem ${SPARE_TIRE.max} estepes.` : result === 'owned' ? 'Você já tem este pacote.' : null
@@ -78,9 +79,12 @@ export default function Shop() {
 
       {SHELVES.map((shelf, index) => {
         const early = !dev && !shelfOnTime(shelf.shelf, leg, km)
-        const all = packs.filter((p) => p.shelf === shelf.shelf)
+        // Packs still being prepared (devOnly) only show in developer mode.
+        const all = packs.filter((p) => p.shelf === shelf.shelf && (dev || !p.devOnly))
         // Bought packs leave the shelf and go to the Bagageiro.
         const onShelf = all.filter((p) => !ownsPack(p.id, purchases)).sort((a, b) => a.name.localeCompare(b.name, 'pt'))
+        const allDecks = SHOP_DECKS.filter((d) => d.shelf === shelf.shelf && (dev || !d.devOnly))
+        const decksOnShelf = allDecks.filter((d) => !ownsPack(shopDeckItemId(d.id), purchases))
         const legInfo = LEGS.find((l) => l.cefr === shelf.opensAt)
         return (
           <details key={shelf.shelf} className="card shelf">
@@ -105,7 +109,25 @@ export default function Shop() {
                 ))}
               </ul>
             )}
-            {all.length > 0 && onShelf.length === 0 && <p className="muted">Você já tem todos os pacotes desta prateleira. Eles estão no 🧳 Bagageiro.</p>}
+            {decksOnShelf.length > 0 && (
+              <ul className="packs">
+                {decksOnShelf.map((deck) => (
+                  <li key={deck.id} className="pack">
+                    <p className="pack-title"><span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong> <span className="muted">· 🕵️ Who am I? · {deck.cards.length} cartas</span></p>
+                    <p>{deck.about}</p>
+                    <div className="pack-actions">
+                      <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
+                        onBuy={async () => {
+                          const result = await buyShopDeck(deck.id, shelf.price, dev)
+                          if (result === 'ok') navigate(`/baralho/${deck.id}`)
+                          else setMessage(explain(result))
+                        }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {all.length + allDecks.length > 0 && onShelf.length + decksOnShelf.length === 0 && <p className="muted">Você já tem todos os pacotes desta prateleira. Eles estão no 🧳 Bagageiro.</p>}
             {COMING_SOON[shelf.shelf].length > 0 && <p className="muted">Em breve: {[...COMING_SOON[shelf.shelf]].sort((a, b) => a.localeCompare(b, 'pt')).join(', ')}.</p>}
           </details>
         )

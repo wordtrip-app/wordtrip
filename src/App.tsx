@@ -47,7 +47,7 @@ import RadioNew from './screens/RadioNew.tsx'
 import RadioSong from './screens/RadioSong.tsx'
 import RadioLyrics from './screens/RadioLyrics.tsx'
 import RadioDictation from './screens/RadioDictation.tsx'
-import WhoAmI from './screens/WhoAmI.tsx'
+import WhoAmI, { ShopDeckRound } from './screens/WhoAmI.tsx'
 import Dictation from './screens/Dictation.tsx'
 import Journal from './screens/Journal.tsx'
 import Numbers from './screens/Numbers.tsx'
@@ -160,6 +160,7 @@ export default function App() {
             <Route path="/funilaria/:id" element={<BodyshopEdit />} />
             <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
             <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />
+            <Route path="/baralho/:id" element={<ShopDeckRound />} />
             <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
             <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
             <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />

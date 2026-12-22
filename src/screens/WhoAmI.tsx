@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import MoreText from '../components/MoreText.tsx'
 import { db, getSettings } from '../db/db.ts'
@@ -8,6 +8,8 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { DECKS, deckById } from '../content/en/whoami/index.ts'
+import { ownedShopDecks, SHOP_DECKS, type ShopDeck } from '../content/en/whoami/shop.ts'
+import { SHELVES } from '../game/shop.ts'
 import {
   CARD_POINTS, cardRecords, CLUE_COST, deckAccess, deckCeiling, deckMedal, deckScore, isLost, isRightGuess, MAX_WRONG, medalLine,
   milestoneCityNumber, REPLAY_DAYS, roundCards, scoresAgainAt, shuffledOrder, winPoints, WRONG_COST, type CardRecord, type WhoAmICard, type WhoAmIDeck,
@@ -15,7 +17,8 @@ import {
 import { finishCard, pickDeck } from '../whoami/store.ts'
 import { deckVouchers } from '../game/vouchers.ts'
 
-// 🕵️ Who am I?: the decks page and a round of cards. URLs: /who-am-i · ?baralho=places
+// 🕵️ Who am I?: the decks page and a round of cards. URLs: /who-am-i · ?baralho=places.
+// Decks bought at the shop play at /baralho/<id>, outside the gate of the game (they open at once).
 
 export default function WhoAmI() {
   useActiveTime(true)
@@ -23,16 +26,45 @@ export default function WhoAmI() {
   const deck = deckById(params.get('baralho') ?? '')
   const data = useLiveQuery(async () => {
     const [lessons, attempts, settings, purchases] = await Promise.all([db.schoolLessons.toArray(), db.bossAttempts.toArray(), getSettings(), db.purchases.toArray()])
-    return { records: cardRecords(lessons), beaten: new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId)), picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases) }
+    return { records: cardRecords(lessons), beaten: new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId)), picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases), bought: purchases.map((p) => p.itemId) }
   })
   const dev = useDevMode()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const access = deckAccess(data.beaten, data.picked, dev, DECKS, data.vouchers)
   if (deck && deck.cards.length && access.open.has(deck.id)) return <Round key={deck.id} deck={deck} records={data.records} />
-  return <Decks records={data.records} access={access} />
+  return <Decks records={data.records} access={access} shopDecks={ownedShopDecks(data.bought, dev)} />
 }
 
-function Decks({ records, access }: { records: Map<string, CardRecord>; access: ReturnType<typeof deckAccess> }) {
+/** A deck bought at the shop: /baralho/countries-1. */
+export function ShopDeckRound() {
+  useActiveTime(true)
+  const { id } = useParams()
+  const dev = useDevMode()
+  const deck = SHOP_DECKS.find((d) => d.id === id)
+  const data = useLiveQuery(async () => {
+    const [lessons, purchases] = await Promise.all([db.schoolLessons.toArray(), db.purchases.toArray()])
+    return { records: cardRecords(lessons), bought: purchases.map((p) => p.itemId) }
+  })
+  if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
+  if (!deck || !ownedShopDecks(data.bought, dev).includes(deck)) {
+    return (
+      <section className="screen">
+        <h1>🕵️ Baralho da lojinha</h1>
+        <p className="muted">Este baralho ainda não está no seu bagageiro. Ele fica à venda na lojinha do posto.</p>
+        <Link className="button primary" to="/loja">🏪 Ir à lojinha</Link>
+      </section>
+    )
+  }
+  return <Round key={deck.id} deck={deck} records={data.records} back="/bagageiro" />
+}
+
+/** "🧃 Básicos" for the shelf of a shop deck. */
+const shelfLabel = (deck: ShopDeck) => {
+  const shelf = SHELVES.find((s) => s.shelf === deck.shelf)
+  return shelf ? `${shelf.icon} ${shelf.name}` : ''
+}
+
+function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord>; access: ReturnType<typeof deckAccess>; shopDecks: ShopDeck[] }) {
   const [confirm, setConfirm] = useState<string | null>(null)
   const choosable = (d: WhoAmIDeck) => access.choices > 0 && !access.open.has(d.id) && d.cards.length > 0
   const next = access.nextChoiceAt ? `na cidade ${milestoneCityNumber(access.nextChoiceAt)}` : undefined
@@ -82,6 +114,22 @@ function Decks({ records, access }: { records: Map<string, CardRecord>; access: 
         }
         return <div key={d.id} className="whoami-deck locked">{body}</div>
       })}
+      {shopDecks.length > 0 && (
+        <>
+          <h2>🏪 Baralhos da lojinha</h2>
+          {shopDecks.map((d) => {
+            const score = deckScore(d, records)
+            const played = d.cards.filter((c) => records.has(c.id)).length
+            const medal = deckMedal(score, d)
+            return (
+              <Link key={d.id} className="whoami-deck" to={`/baralho/${d.id}`}>
+                <span className="whoami-deck-icon" aria-hidden="true">{d.icon}</span>
+                <span className="whoami-deck-text"><strong>{d.name}</strong><span className="muted">{shelfLabel(d)} · {medal ? `${medal} ` : ''}{score} de {deckCeiling(d)} · {played} de {d.cards.length} cartas jogadas</span></span>
+              </Link>
+            )
+          })}
+        </>
+      )}
       <p className="muted whoami-note">
         {medalLine({ cards: DECKS[0].cards }).map((m) => `${m.medal} ${m.points}`).join(' · ')} pontos num baralho de 30 cartas. Carta já jogada só melhora a
         marca depois de {REPLAY_DAYS} dias; antes disso é treino, sem km. Baralhos novos: um a cada 6 cidades do B2 (56, 62, 68, 74 e 80), você escolhe qual.
@@ -94,7 +142,7 @@ type Play = { order: number[]; opened: number[]; wrong: string[]; status: 'playi
 
 const newPlay = (): Play => ({ order: shuffledOrder(), opened: [], wrong: [], status: 'playing', km: 0 })
 
-function Round({ deck, records }: { deck: WhoAmIDeck; records: Map<string, CardRecord> }) {
+function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; records: Map<string, CardRecord>; back?: string }) {
   // The round is drawn once, when it starts, so saving a card does not reshuffle it.
   const [round] = useState(() => roundCards(deck, records, new Date()))
   const [index, setIndex] = useState(0)
@@ -106,7 +154,7 @@ function Round({ deck, records }: { deck: WhoAmIDeck; records: Map<string, CardR
   useEffect(() => { void getSettings().then((s) => setSoundEffects(s.soundEffects)) }, [])
 
   const card = round.cards[index]
-  if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} />
+  if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} back={back} />
 
   const points = winPoints(play.opened.length, play.wrong.length)
   const last = play.opened.at(-1)
@@ -219,7 +267,7 @@ function CardResult({ card, play, record, training, onNext }: { card: WhoAmICard
   )
 }
 
-function RoundEnd({ deck, km, training }: { deck: WhoAmIDeck; km: number; training: boolean }) {
+function RoundEnd({ deck, km, training, back }: { deck: WhoAmIDeck; km: number; training: boolean; back: string }) {
   const records = useLiveQuery(async () => cardRecords(await db.schoolLessons.toArray()))
   if (!records) return null
   const score = deckScore(deck, records)
@@ -231,7 +279,7 @@ function RoundEnd({ deck, km, training }: { deck: WhoAmIDeck; km: number; traini
       <div className="card">
         {!training && <p>Esta rodada: <strong>+{km} km · +{km} ⛽</strong></p>}
         <p>Placar do baralho: <strong>{score} de {deckCeiling(deck)}</strong>{medal && ` ${medal}`}{nextMedal && ` · faltam ${nextMedal.points - score} para o ${nextMedal.medal}`}</p>
-        <Link className="button primary" to="/who-am-i">Voltar aos baralhos</Link>
+        <Link className="button primary" to={back}>{back === '/who-am-i' ? 'Voltar aos baralhos' : 'Voltar ao bagageiro'}</Link>
       </div>
     </section>
   )

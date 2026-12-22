@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
-import { packs } from '../content/index.ts'
+import { releasedPacks } from '../content/index.ts'
 import { db, getSettings } from '../db/db.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion } from '../game/crowns.ts'
 import { routeCities } from '../game/route.ts'
@@ -15,7 +15,7 @@ const date = (d: Date) => d.toLocaleDateString('pt-BR')
 export default function Crowns() {
   const data = useLiveQuery(async () => {
     const [attempts, lessons, profile, settings] = await Promise.all([db.bossAttempts.toArray(), db.schoolLessons.toArray(), db.profile.get('me'), getSettings()])
-    const tests = crownTests({ route: routeCities(profile?.homeCity), attempts, lessons, packs })
+    const tests = crownTests({ route: routeCities(profile?.homeCity), attempts, lessons, packs: releasedPacks })
     const groups = platinumGroups(tests, attempts)
     return { groups, platinum: platinumScore(groups), done: completion(tests), settings }
   })
