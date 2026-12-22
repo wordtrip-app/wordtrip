@@ -38,7 +38,7 @@ export const SHELVES: ShelfInfo[] = [
 export const COMING_SOON: Record<Shelf, string[]> = {
   basic: [],
   daily: ['Igreja e fé', 'Aeroporto', 'Cozinha', 'Casa'],
-  special: ['Inglês das ruas', 'Chat e internet', 'Trabalho e entrevista', 'Dinheiro e banco', 'Cinema e séries'],
+  special: ['Inglês das ruas', 'Chat e internet', 'Dinheiro e banco', 'Cinema e séries'],
   premium: ['Negócios', 'Tecnologia', 'Ciência', 'Política', 'Direito'],
 }
 

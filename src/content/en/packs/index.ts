@@ -18,6 +18,9 @@ import { music2Pack } from './music2.ts'
 import { music3Pack } from './music3.ts'
 import { family2Pack } from './family2.ts'
 import { dating2Pack } from './dating2.ts'
+import { work1Pack } from './work1.ts'
+import { work2Pack } from './work2.ts'
+import { work3Pack } from './work3.ts'
 
 /** Themed packs sold at the shop ("Parada no posto"), in shelf order. */
-export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack]
+export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack]

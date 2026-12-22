@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.178 | 22/12 | #PRNUM | Conteúdo | Lojinha (só no modo desenvolvedor): pacotes Trabalho 1 (profissões e escritório, Do dia a dia), 2 (entrevista e carreira, Especiais) e 3 (RH e contratos, Premium); 30 palavras cada |
 | 1.177 | 22/12 | #263 | Melhoria | Who am I? Países: a carta virada mostra a bandeira do país ao lado da resposta |
 | 1.176 | 22/12 | #262 | Conteúdo | Lojinha: baralhos do 🕵️ Who am I? Países 1 a 4 (120 países, um por prateleira; comprou, jogou, mesmo antes do jogo abrir) e pacotes novos só no modo desenvolvedor até saírem com o mapa (Música 2 e 3, Família 2 e Namoro 2 escondidos) |
 | 1.175 | 22/12 | #261 | Conteúdo | Lojinha: pacotes Música 2 (instrumentos e estúdio), Família 2 (in-laws, step- e fases da vida) e Namoro 2 (expressões), no Do dia a dia, e Música 3 (expressões), nos Especiais; 30 palavras cada |
