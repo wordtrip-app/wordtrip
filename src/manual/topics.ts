@@ -191,8 +191,8 @@ export const MANUAL: ManualGroup[] = [
           'Com ela desligada: no começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, a nota (automática ou nos botões) e quando a palavra volta.',
-          '**➕ Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), nota de uso, o outro sotaque, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
-          'Toque na ☆ ao lado da palavra para guardá-la nos ⭐ Favoritos.',
+          '**Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), nota de uso, o outro sotaque, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
+          'Toque na ☆ no quadro da palavra para guardá-la nos ⭐ Favoritos.',
           'Toque na 🚨 quando tiver dificuldade com a palavra: ela acende e a palavra vai para a 🔧 Oficina, na frente da fila.',
           'Toque no 🖌️ para levar o card à **🖌️ Funilaria** e personalizá-lo do seu jeito. No meio do estudo ele só marca; depois, abra a 🖌️ Funilaria no 🎛️ Painel.',
           '**Erro de forma:** se você escreveu a palavra certa na forma errada (work no lugar de works), a resposta conta como Difícil, não pinta 🔴 e não vai para a Oficina.',
@@ -283,7 +283,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'pronuncia',
         title: '🎙️ Treinar a pronúncia',
         bullets: [
-          'Em ➕ Mais sobre a palavra → 🎙️ Treinar a pronúncia: ouça o modelo, toque em Gravar e fale. A gravação para sozinha em 8 segundos.',
+          'Em Mais sobre a palavra → 🎙️ Treinar a pronúncia: ouça o modelo, toque em Gravar e fale. A gravação para sozinha em 8 segundos.',
           'O app guarda a primeira gravação de cada palavra e a mais recente, para você comparar e ouvir quanto evoluiu.',
           'As gravações ficam só neste aparelho: não vão para o seguro nem para o Drive.',
         ],
@@ -516,7 +516,7 @@ export const MANUAL: ManualGroup[] = [
         title: '🖌️ Funilaria',
         bullets: [
           'Personalize os cards do app: a tradução, as frases, o significado, a ⚓ âncora, os sinônimos, o antônimo e as formas do verbo.',
-          'Toque no 🖌️ ao lado da palavra no card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
+          'Toque no 🖌️ no quadro da palavra do card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
           'Cada frase do app tem ✏️ Editar e ↺ Restaurar original. Você pode pôr até 2 frases suas, escritas por você ou trazidas pelo ↻, que sorteia frases de outros cards do app e do dicionário.',
           'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
           'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo e nos treinos.',
@@ -607,7 +607,7 @@ export const MANUAL: ManualGroup[] = [
         title: '📥 Completar o card',
         bullets: [
           'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
-          '**➕ Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
+          '**Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
           'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
         ],
       },

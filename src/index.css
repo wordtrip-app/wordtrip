@@ -441,11 +441,6 @@ details.leg[open] > summary { margin-bottom: 12px; }
 .ipa-options-pair .choice { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; padding: 16px 4px; }
 .verb-form-say { border: none; background: none; color: var(--text); font: inherit; font-weight: 600; padding: 4px 0; min-height: 32px; cursor: pointer; text-align: left; }
 .verb-form-ipa { font-weight: 400; color: var(--muted); font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; font-size: 0.9rem; }
-.word-related p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; text-align: left; }
-.word-chip { display: inline-flex; align-items: center; gap: 4px; }
-.word-chip-ipa { font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; }
-.word-chip { flex-wrap: wrap; margin-right: 8px; }
-.word-chip-pt { font-size: 0.9em; color: var(--muted, inherit); }
 
 /* Painel */
 .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
@@ -977,7 +972,25 @@ details.shelf > summary h2 { display: inline; }
 .crown-block-head { display: flex; justify-content: space-between; gap: 8px; }
 .crown-closest { font-size: 0.85rem; margin-top: 4px; }
 .crown-small { font-size: 0.85rem; }
-.word-origin .muted { font-size: 0.85rem; }
+.study .word-origin .badge { overflow: hidden; text-overflow: ellipsis; }
+.word-origin .badge strong { color: var(--text); }
+/* v1.161: icons of the study card in fixed places. The padding keeps the tap area bigger than the emoji. */
+.audio-pair { white-space: nowrap; display: inline-flex; vertical-align: middle; letter-spacing: 0; }
+.audio-pair button.icon, .word-hero-marks button.icon { font-size: 1rem; line-height: 1.4; padding: 6px 5px; margin: -6px 0; }
+.sentence .audio-pair, .definition .audio-pair { margin: 0 4px 0 -5px; }
+.block-label .audio-pair { margin-left: 2px; }
+.word-hero-icons { display: flex; justify-content: space-between; align-items: center; margin: 0 -5px; min-height: 1.6rem; }
+.word-hero-marks { display: inline-flex; gap: 2px; margin-left: auto; }
+.word-hero-fit { white-space: nowrap; overflow: hidden; }
+.word-hero-fit.wrapped { white-space: normal; line-height: 1.3; }
+.word-hero-fit .lemma { font-size: 1.7em; }
+.word-hero-fit .word-hero-pt { font-size: 1.2em; }
+.related-group + .related-group { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+.related-title { margin: 0 0 2px; font-size: 0.8rem; font-weight: 600; color: var(--primary); }
+.related-word { display: flex; gap: 6px; align-items: flex-start; padding: 2px 0; }
+.related-word > .audio-pair { margin-left: -5px; }
+.related-word > div { display: flex; flex-direction: column; line-height: 1.35; }
+.related-word .muted { font-size: 0.85rem; }
 
 /* Long explanations: two lines and a "mais" (MoreText). The fade covers the end of line 2. */
 .more-text { position: relative; --more-bg: var(--bg); }

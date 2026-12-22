@@ -11,17 +11,18 @@ as sequências que trocam o modo, a origem (`route`, `side-trip`, `explorer`, `p
 vistas na rodada (`seenExamples`).
 
 **Antes de responder:** selos (semáforo com o tom, "🟡 frágil" ou "🟢 firme"; o 🔴 fica só com o emoji; classe gramatical ou "💬 frase do dia a dia", tempo
-verbal da frase, "nova", "🧤 Porta-luvas" / "📻 Rádio" / "📓 Diário" (palavra do aluno, pelo lugar onde ela está), "🏪 Lojinha"; sempre numa linha só: se não couberem, a letra diminui até caber), a definição em inglês com 🔊, a frase com
+verbal da frase, "nova", "🧤 Porta-luvas" / "📻 Rádio" / "📓 Diário" (palavra do aluno, pelo lugar onde ela está), "🏪 Lojinha"; sempre numa linha só: se não couberem, a letra diminui até caber), a definição em inglês com 🔊 e 🐢/🐆 na frente, a frase com
 lacuna e os botões **Traduzir** (abre a definição em português), **Dica** (mostra a primeira letra
 de cada palavra: `w____`) e, em card novo de múltipla escolha, **Já sei**. Cada palavra da frase e
 da definição pode ser tocada para abrir o Dicionário num popup.
 
 **Depois de responder (tudo na mesma tela):** tarja de certo/quase/errado; 💡 dica gramatical se
-errou; âncora da Oficina (se houver); a palavra em destaque com IPA do sotaque, 🔊, 🐢/🐆, ☆
-favorito, 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04) e 🖌️ (apagado; aceso = card na 🖌️ Funilaria para personalizar, docs/04; no meio do estudo ele só marca, nunca tira o aluno do card); tradução; a frase completa com tradução; o significado; o bloco retrátil **➕ Mais sobre
-a palavra** (primeiro a origem: "📍 Salvador · cidade 5 de 80 · A1", a prateleira e o pacote "🧃 Básicos · 👕 Roupas e moda", "🃏 Palavras-coringa · Desafio 2: take" ou, nas palavras do aluno, "🧤 Porta-luvas · 🔖 Achados · <baralho>", "📻 Rádio · <música>" ou "📓 Diário de bordo · achada em: …" (`ownWordOrigin`); só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
-antônimo com tradução e IPA, 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
-com "Volta em…" e **Continuar** (a cor nova fica só no selo do topo). O app lembra se o aluno prefere o ➕ aberto
+errou; âncora da Oficina (se houver); o quadro da palavra (`WordHero`), com uma
+faixa de ícones sempre no mesmo lugar (🔊 e 🐢/🐆 à esquerda; ☆ 🚨 🖌️ à direita) e, embaixo, a palavra, o IPA do sotaque e a
+tradução, cada um numa linha: a letra diminui até caber e só um texto longo demais usa 2 linhas (`OneLine` com `wrap`). ☆ favorito, 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04) e 🖌️ (apagado; aceso = card na 🖌️ Funilaria para personalizar, docs/04; no meio do estudo ele só marca, nunca tira o aluno do card). Depois, a frase completa com tradução e o significado, com 🔊 e 🐢/🐆 ao lado de cada título; o bloco retrátil **Mais sobre
+a palavra** (primeiro a origem em pílulas, numa linha só: "📍 Salvador · A1 · 5/80", a prateleira e o pacote "🧃 Básicos · 👕 Roupas e moda", "🃏 Palavras-coringa · Desafio 2: take" ou, nas palavras do aluno, "🧤 Porta-luvas · 🔖 Achados · <baralho>", "📻 Rádio · <música>" ou "📓 Diário de bordo · achada em: …" (`ownWordOrigin`); só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
+antônimo num bloco com 🔊, 🐢/🐆, IPA e tradução (`RelatedWords`), 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
+com "Volta em…" e **Continuar** (a cor nova fica só no selo do topo). O app lembra se o aluno prefere esse bloco aberto
 (`localStorage`). O selo do semáforo no topo do card também passa a mostrar a cor e o tom novos
 (ex.: de "🟡 firme" para "🟢 frágil"), acompanhando a nota escolhida.
 
@@ -74,7 +75,7 @@ ligado). Se aprovada, vira o único modo e os botões saem. Ligada:
   sorteado de **21 a 30 dias** (🟢) e estabilidade igual ao intervalo; conta como digitado certo.
 - **Mini-diálogo:** começa em Fácil se as lacunas eram digitadas, Bom se eram de escolher; ajudas e
   typo descem; qualquer fala errada = Errei. Sem Super Fácil.
-- Depois de responder aparece "Nota automática: X · motivo" no lugar dos botões.
+- Depois de responder aparece "Nota: X · motivo" no lugar dos botões.
 - **Trilha dos 🔢 Números:** a mesma chave vale nos treinos dos desafios (ver docs/04).
 - O `ReviewEntry` grava `autoGraded` e `openedOptions`; `knownShortcut` marca o Super Fácil.
 - Tudo o mais segue igual: 🟢 só com acerto digitado (`capUntyped`), regra do mesmo dia, Oficina,
@@ -245,7 +246,7 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
 - Voz feminina/masculina por sotaque (padrão: americano feminino, britânico masculino). O gênero é
   adivinhado pelo nome da voz (inclui códigos de vozes Android); sem voz do gênero, usa a primeira
   do idioma e Ajustes avisa.
-- Sotaque principal (US ou UK) decide o áudio e o IPA principal; o outro fica no ➕.
+- Sotaque principal (US ou UK) decide o áudio e o IPA principal; o outro fica em "Mais sobre a palavra".
 
 ## Tempo ativo e pomodoro
 

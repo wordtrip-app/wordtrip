@@ -11,9 +11,10 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { PomodoroChip, RestStop } from '../components/Pomodoro.tsx'
 import { usePomodoro } from '../study/usePomodoro.ts'
 import { markExerciseDone, markSessionDone } from '../study/practice.ts'
-import FavoriteStar from '../components/FavoriteStar.tsx'
-import StruggleFlag from '../components/StruggleFlag.tsx'
-import BodyshopBrush from '../components/BodyshopBrush.tsx'
+import AudioPair from '../components/AudioPair.tsx'
+import MoreText from '../components/MoreText.tsx'
+import RelatedWords from '../components/RelatedWords.tsx'
+import WordHero from '../components/WordHero.tsx'
 import { errorKind, isFormError } from '../study/errorKind.ts'
 import BlankAnswerPopup from '../components/BlankAnswerPopup.tsx'
 import CheerPopup from '../components/CheerPopup.tsx'
@@ -26,7 +27,7 @@ import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
 import { getPackOfSense, getWildcardOfSense } from '../content/index.ts'
-import { canSpeak, speak, speakAll, secondIcon, secondLabel } from '../study/speech.ts'
+import { canSpeak, speak, speakAll } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import DictationCard from '../components/DictationCard.tsx'
@@ -37,7 +38,6 @@ import { ToneBadge } from '../components/LightBadge.tsx'
 import { OneLine } from '../components/OneLine.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
-import WordChips from '../components/WordChips.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import TappableText from '../components/TappableText.tsx'
 import { EXPLORER_PREFIX, sentenceWith } from '../explorer/explorer.ts'
@@ -234,9 +234,10 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const [exampleIndex] = useState(() => pickExample(sense.examples.length, card.seenExamples))
   const example = sense.examples[exampleIndex] ?? sense.examples[0]
   const lemmaIpa = (a: Accent) => (a === 'US' ? sense.ipaUS : sense.ipaUK)
+  const other: Accent = accent === 'US' ? 'UK' : 'US'
   // The memory hook written in the Oficina, shown after answering.
   const mnemonic = useLiveQuery(() => db.mnemonics.get(sense.id), [sense.id])
-  // Where the word comes from, first line of "➕ Mais sobre a palavra". The learner's own Diário
+  // Where the word comes from, first line of "Mais sobre a palavra". The learner's own Diário
   // words say where they were found.
   const diaryEntry = useLiveQuery(async () => {
     const entry = sense.id.startsWith(EXPLORER_PREFIX)
@@ -357,8 +358,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const [before, after] = example.text.split('____')
   const fullSentence = example.text.replace('____', example.answer)
 
-  const speakSentence = (slow = false) => speak(fullSentence, accent, slow)
-  const definitionAudio = canSpeak() && <span className="inline-audio"><button className="icon" onClick={() => speak(sense.definition, accent)} aria-label="Ouvir o significado">🔊</button></span>
+  const definitionAudio = <AudioPair text={sense.definition} accent={accent} label="Ouvir o significado" />
   const definitionPt = sense.definitionPt && <p className="pt-line">{sense.definitionPt}</p>
   const tip = check === 'wrong' && typed.trim() ? grammarTip(sense.lemma, typed, example.answer) : null
 
@@ -369,12 +369,6 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         {answered ? example.answer : usedHint ? hintFor(example.answer) : '____'}
       </span>
       <TappableText text={after ?? ''} onWord={setLookup} />
-      {answered && canSpeak() && (
-        <span className="inline-audio">
-          <button className="icon" onClick={() => speakSentence()} aria-label="Ouvir a frase">🔊</button>
-          <button className="icon" onClick={() => speakSentence(true)} aria-label={`Ouvir a frase ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-        </span>
-      )}
     </p>
   )
 
@@ -394,7 +388,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
       {!answered && (
         <>
           <div className="study-block">
-            <p className="definition"><TappableText text={sense.definition || sense.translationPt} onWord={setLookup} />{sense.definition && definitionAudio}</p>
+            <p className="definition">{sense.definition && definitionAudio}<TappableText text={sense.definition || sense.translationPt} onWord={setLookup} /></p>
             {(usedTranslation || beginnerMode || isPhrase) && definitionPt}
           </div>
           {sentence}
@@ -409,13 +403,13 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
           {knownAttempt && <p className="muted">Digite a palavra sem ajuda. Se acertar, ela vai direto para uma revisão bem mais distante.</p>}
 
           {auto && !openedOptions && (
-            <p className="muted">
+            <MoreText>
               {isNew
                 ? 'Palavra nova: se não souber, use as ajudas. O app avalia sozinho quando ela volta para revisão.'
                 : autoInput.isReview
                   ? 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Difícil, e a palavra volta em 1/4 do prazo.'
                   : 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Bom.'}
-            </p>
+            </MoreText>
           )}
 
           {answerMode === 'choice' ? (
@@ -469,61 +463,39 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
           {formError && <p className="muted">Você sabia a palavra e errou só a forma: conta como Difícil e não vai para a Oficina.</p>}
           {mnemonic && <p className="mnemonic">⚓ Sua âncora: {mnemonic.text}</p>}
 
-          <div className="word-hero">
-            <div className="word-hero-line">
-              {sense.kind === 'phrase' ? <strong className="lemma">{sense.lemma}</strong> : (
-                <strong className="lemma tappable" role="button" tabIndex={0} onClick={() => setLookup(sense.lemma)} onKeyDown={(e) => e.key === 'Enter' && setLookup(sense.lemma)} title="Ver no dicionário">{sense.lemma}</strong>
-              )}
-              {sense.ipaUS && <span className="ipa">/{accent === 'US' ? sense.ipaUS : sense.ipaUK}/</span>}
-              {canSpeak() && (
-                <span className="inline-audio">
-                  <button className="icon" onClick={() => speak(sense.lemma, accent, false, lemmaIpa(accent))} aria-label="Ouvir a palavra">🔊</button>
-                  <button className="icon" onClick={() => speak(sense.lemma, accent, true, lemmaIpa(accent))} aria-label={`Ouvir a palavra ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-                </span>
-              )}
-              <FavoriteStar senseId={sense.id} />
-              <StruggleFlag senseId={sense.id} />
-              <BodyshopBrush senseId={sense.id} inStudy />
-            </div>
-            <p className="word-hero-pt">{sense.translationPt ?? <span className="muted">sem tradução ainda (dá para adicionar no Diário)</span>}</p>
-          </div>
+          <WordHero sense={sense} accent={accent} onWord={isPhrase ? undefined : setLookup} inStudy />
 
           <div className="study-block">
-            <span className="block-label">Na frase</span>
+            <span className="block-label">Na frase <AudioPair text={fullSentence} accent={accent} label="Ouvir a frase" /></span>
             {sentence}
             {example.pt && <p className="pt-line">{example.pt}</p>}
           </div>
           <div className="study-block">
-            <span className="block-label">Significado</span>
-            <p className="definition-after"><TappableText text={sense.definition} onWord={setLookup} />{definitionAudio}</p>
+            <span className="block-label">Significado {definitionAudio}</span>
+            <p className="definition-after"><TappableText text={sense.definition} onWord={setLookup} /></p>
             {definitionPt}
           </div>
 
           <details className="more-word" open={moreOpen} onToggle={(e) => rememberMore((e.target as HTMLDetailsElement).open)}>
-            <summary>➕ Mais sobre a palavra</summary>
-            {origin && <p className="word-origin"><strong>{origin.title}</strong>{origin.detail && <span className="muted"> · {origin.detail}</span>}</p>}
+            <summary>Mais sobre a palavra</summary>
+            {origin && (
+              <OneLine className="study-meta word-origin">
+                <span className="badge"><strong>{origin.title}</strong>{origin.place && ` · ${origin.place}`}</span>
+                {origin.detail && <span className="badge">{origin.detail}</span>}
+              </OneLine>
+            )}
             {sense.ipaUS && (
               <div className="ipa-row muted">
-                <Flag country={accent === 'US' ? 'UK' : 'US'} />
-                <span className="ipa">/{accent === 'US' ? sense.ipaUK : sense.ipaUS}/</span>
-                {canSpeak() && (
-                  <>
-                    <button className="icon" onClick={() => speak(sense.lemma, accent === 'US' ? 'UK' : 'US', false, lemmaIpa(accent === 'US' ? 'UK' : 'US'))} aria-label="Ouvir a outra pronúncia">🔊</button>
-                    <button className="icon" onClick={() => speak(sense.lemma, accent === 'US' ? 'UK' : 'US', true, lemmaIpa(accent === 'US' ? 'UK' : 'US'))} aria-label={`Ouvir a outra pronúncia ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-                  </>
-                )}
+                <Flag country={other} />
+                <span className="ipa">/{lemmaIpa(other)}/</span>
+                <AudioPair text={sense.lemma} accent={other} ipa={lemmaIpa(other)} label="Ouvir a outra pronúncia" />
               </div>
             )}
             {sense.note && <p className="muted">💬 {sense.note}</p>}
             {check === 'correct' && example.accepted?.length ? <p className="muted">Também valem: {[example.answer, ...example.accepted].filter((a) => a !== typed.trim()).join(', ')}.</p> : null}
             {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}
             <WordFormsTable sense={sense} accent={accent} />
-            {(sense.synonyms.length > 0 || sense.antonym) && (
-              <div className="word-related">
-                {sense.synonyms.length > 0 && <p><span className="muted">Sinônimos:</span> <WordChips words={sense.synonyms} accent={accent} pos={sense.pos} ownPt={sense.relatedPt} /></p>}
-                {sense.antonym && <p><span className="muted">Antônimo:</span> <WordChips words={[sense.antonym]} accent={accent} pos={sense.pos} ownPt={sense.relatedPt} /></p>}
-              </div>
-            )}
+            <RelatedWords sense={sense} accent={accent} />
             <details className="more-word">
               <summary>🎙️ Treinar a pronúncia</summary>
               <VoiceRecorder senseId={sense.id} text={sense.lemma} accent={accent} />
@@ -558,7 +530,7 @@ function LetterDiff({ typed, expected }: { typed: string; expected: string }) {
 
 const MORE_KEY = 'wordtrip:more-word-open'
 
-/** Whether the "➕ Mais" section starts open: the learner's last choice, closed by default. */
+/** Whether the "Mais" section starts open: the learner's last choice, closed by default. */
 function moreStartsOpen(): boolean {
   try {
     return localStorage.getItem(MORE_KEY) === '1'
@@ -615,8 +587,7 @@ function AutoGradeNote({ grade, input }: { grade: AutoGrade; input: AutoGradeInp
   const reason = autoReason(input)
   return (
     <div className="rating" role="note">
-      <p><span className="muted">Nota automática:</span> <strong>{AUTO_LABEL[grade]}</strong> <span className="muted">· {reason}</span></p>
-      {grade === 'superEasy' && <p className="muted">Primeira vez, digitada sem nenhuma ajuda: vai direto para 🟢 e só volta daqui a 3 ou 4 semanas.</p>}
+      <p><span className="muted">Nota:</span> <strong>{AUTO_LABEL[grade]}</strong> <span className="muted">· {reason}</span></p>
     </div>
   )
 }

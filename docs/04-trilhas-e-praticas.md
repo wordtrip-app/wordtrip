@@ -251,7 +251,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   que usam a palavra (outros sentidos dela primeiro, já com tradução) e exemplos do WordNet da mesma
   classe (`suggestSentences`; pula a frase em que a forma é outra palavra, como left = esquerda);
   significado e tradução dele, com 🔎 Wiktionary e 🌐 Google Tradutor; **⚓ âncora** (a mesma da
-  Oficina e da ⚓ Minhas âncoras, mostrada no card nas revisões); ➕ Mais sobre a palavra (formas do
+  Oficina e da ⚓ Minhas âncoras, mostrada no card nas revisões); Mais sobre a palavra (formas do
   verbo, sinônimos, antônimo). "↺ Voltar o card inteiro ao original" refaz o rascunho (falta salvar).
 - **Como guarda** (`customizations`, docs/06): só os campos que diferem do app (`customizationFrom`).
   O conteúdo nunca muda: a versão do aluno é uma camada por cima (`overlay.ts`, aplicada na memória
@@ -317,7 +317,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   os da rota) e tradução de cada uma (`gap.pt`), **Significado** em inglês (obrigatório; vem do
   WordNet, ↻ troca o sentido) e a tradução do significado (`meaningPt`, vira `definitionPt`), com
   links 🔎 Wiktionary e 🌐 Google Tradutor. A lacuna é achada com `makeGap`; se não achar (ou o
-  aluno quiser outra), ele toca na palavra da frase. **➕ Mais sobre a palavra** (opcional,
+  aluno quiser outra), ele toca na palavra da frase. **Mais sobre a palavra** (opcional,
   fechado): classe, formas do verbo (`guessVerbForms`: irregulares da lista do dicionário, as outras
   pelas regras; editáveis), um sinônimo e um antônimo com tradução (`relatedPt`). Sentido próprio
   tem id `ex:<id>`. A palavra completa fica **pronta**; ela só é estudada dentro de um baralho

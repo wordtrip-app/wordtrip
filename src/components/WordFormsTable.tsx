@@ -6,7 +6,7 @@ import { canSpeak, speak } from '../study/speech.ts'
 
 type Row = { label: string; shown: string; said: string; ipa?: string }
 
-/** "➕ Mais sobre a palavra": the plural of a noun that breaks the rule, or an adjective's comparison. */
+/** "Mais sobre a palavra": the plural of a noun that breaks the rule, or an adjective's comparison. */
 export default function WordFormsTable({ sense, accent }: { sense: Sense; accent: Accent }) {
   const pick = (pair: IpaPair) => (accent === 'US' ? pair[0] : pair[1])
   const lemmaIpa = accent === 'US' ? sense.ipaUS : sense.ipaUK

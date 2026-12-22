@@ -1,11 +1,13 @@
 import { shelfInfo } from '../game/shop.ts'
 import { getPackOfSense, getPhaseOfSense, getWildcardOfSense, phases, wildcards } from './index.ts'
 
-/** Where a word comes from, shown first in "➕ Mais sobre a palavra" (e.g. "📍 Salvador · cidade 5 de 80 · A1"). */
+/** Where a word comes from, shown first in "Mais sobre a palavra" (e.g. "📍 Salvador · A1 · 5/80"). */
 export interface WordOrigin {
   /** Bold part, with its emoji. */
   title: string
-  /** Muted part after it. */
+  /** Where it is on the map, in the same pill as the city: "A1 · 5/80". */
+  place?: string
+  /** The second pill: the pack, the challenge, the deck… */
   detail?: string
 }
 
@@ -22,7 +24,7 @@ export function wordOrigin(senseId: string): WordOrigin | undefined {
     return { title: `${shelf.icon} ${shelf.name}`, detail: `${pack.icon} ${pack.name}` }
   }
   const phase = getPhaseOfSense(senseId)
-  if (phase) return { title: `📍 ${phase.city}`, detail: `cidade ${phase.number} de ${phases.length} · ${phase.cefr}` }
+  if (phase) return { title: `📍 ${phase.city}`, place: `${phase.cefr} · ${phase.number}/${phases.length}` }
   return undefined
 }
 
