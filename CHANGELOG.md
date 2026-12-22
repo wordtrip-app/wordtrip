@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.179 | 22/12 | #PR | Novidade | Modo desenvolvedor com perfil de teste próprio (outro banco, nasce como cópia da viagem, Drive desligado): nada se mistura com a viagem de verdade |
+| 1.179 | 22/12 | #265 | Novidade | Modo desenvolvedor com perfil de teste próprio (outro banco, nasce como cópia da viagem, Drive desligado): nada se mistura com a viagem de verdade |
 | 1.178 | 22/12 | #264 | Conteúdo | Lojinha (só no modo desenvolvedor): pacotes Trabalho 1 (profissões e escritório, Do dia a dia), 2 (entrevista e carreira, Especiais) e 3 (RH e contratos, Premium); 30 palavras cada |
 | 1.177 | 22/12 | #263 | Melhoria | Who am I? Países: a carta virada mostra a bandeira do país ao lado da resposta |
 | 1.176 | 22/12 | #262 | Conteúdo | Lojinha: baralhos do 🕵️ Who am I? Países 1 a 4 (120 países, um por prateleira; comprou, jogou, mesmo antes do jogo abrir) e pacotes novos só no modo desenvolvedor até saírem com o mapa (Música 2 e 3, Família 2 e Namoro 2 escondidos) |
