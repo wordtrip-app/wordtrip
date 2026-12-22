@@ -1,6 +1,7 @@
 import type { BossAttempt, Purchase, SchoolLesson, StudyDay } from '../db/db.ts'
 import { packs, phases } from '../content/index.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
+import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { dictationPacks } from '../dictation/packs.ts'
 import { localDate } from '../study/session.ts'
 import { bossFuelFor, perfectFirstTry, PERFECT_FIRST_TRY_FUEL } from './bossBonus.ts'
@@ -60,6 +61,8 @@ function purchaseEntry(p: Purchase): FuelEntry | null {
   if (p.itemId === SPARE_TIRE.id) return { date, kind: 'spare', label: `${SPARE_TIRE.icon} Estepe`, amount }
   const feature = FEATURE_VOUCHERS.find((v) => v.id === p.itemId)
   if (feature) return { date, kind: 'voucher', label: `${feature.icon} ${feature.name}`, amount }
+  const shopDeck = SHOP_DECKS.find((d) => p.itemId === shopDeckItemId(d.id))
+  if (shopDeck) return { date, kind: 'pack', label: `${shopDeck.icon} ${shopDeck.name}`, amount }
   const deck = DECKS.find((d) => p.itemId === deckVoucherId(d.id))
   if (deck) return { date, kind: 'voucher', label: `${deck.icon} Baralho ${deck.name}`, amount }
   return { date, kind: p.itemId.startsWith('voucher:') ? 'voucher' : 'pack', label: p.itemId, amount }

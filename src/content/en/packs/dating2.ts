@@ -8,6 +8,7 @@ import { word } from './helpers.ts'
 export const dating2Pack: Pack = {
   id: 'en:pack:dating-2',
   shelf: 'daily',
+  devOnly: true,
   icon: '💑',
   name: 'Namoro 2: expressões',
   about: 'As expressões do namoro em inglês: caidinho de amor, amor à primeira vista, segurar vela, rachar a conta e voltar com o ex.',

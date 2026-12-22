@@ -5,6 +5,7 @@ import { HOME } from './home.ts'
 import { JOBS } from './jobs.ts'
 import { PLACES } from './places.ts'
 import { SCREEN } from './screen.ts'
+import { SHOP_DECKS } from './shop.ts'
 
 // 🕵️ Who am I?: the six decks, in the order shown.
 // Ids are stable: the saved records and the traveler's picks point to them.
@@ -18,4 +19,5 @@ export const DECKS: WhoAmIDeck[] = [
   { id: 'business', icon: '💼', name: 'Negócios e finanças', kind: 'I am a business word.', cards: BUSINESS },
 ]
 
-export const deckById = (id: string) => DECKS.find((d) => d.id === id)
+/** A deck of the map or of the shop, by id. */
+export const deckById = (id: string) => DECKS.find((d) => d.id === id) ?? SHOP_DECKS.find((d) => d.id === id)

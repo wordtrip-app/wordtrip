@@ -212,6 +212,11 @@ export interface Pack {
   souvenir: { icon: string; name: string }
   boss: { icon: string; name: string; about: string }
   senses: Sense[]
+  /**
+   * Still being prepared (pictures, release with the illustrated map): only developer mode sees it on
+   * the shelf, and it stays out of the 💎/💯 totals and the content counts. Whoever bought it keeps it.
+   */
+  devOnly?: boolean
 }
 
 export interface City {

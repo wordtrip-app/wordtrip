@@ -10,6 +10,7 @@ import type { Shelf } from '../content/types.ts'
 import { bestPct } from './testStats.ts'
 import { TRAIL_BOSSES, TRAIL_ICON } from './trailBosses.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
+import { releasedShopDecks } from '../content/en/whoami/shop.ts'
 import { cardRecords, deckCeiling, deckScore, MEDALS } from '../whoami/game.ts'
 
 // The last two crowns of the trip, for the Dashboard: 💎 Platina (gold in every test of the base
@@ -92,10 +93,10 @@ const shelfOrder = (shelf?: Shelf) => (shelf ? SHELVES.findIndex((s) => s.shelf 
 /** Id of a Who am I? deck as a crown test. */
 export const whoAmITestId = (deckId: string) => `whoami-deck:${deckId}`
 
-/** The Who am I? decks that have cards, with their score as a share of the ceiling. */
+/** The Who am I? decks that have cards (the shop's too, once out for everyone), with their score as a share of the ceiling. */
 function whoAmITests(lessons: SchoolLesson[]): CrownTest[] {
   const records = cardRecords(lessons)
-  return DECKS.filter((d) => d.cards.length).map((d) => {
+  return [...DECKS, ...releasedShopDecks].filter((d) => d.cards.length).map((d) => {
     const best = deckScore(d, records) / deckCeiling(d)
     return { id: whoAmITestId(d.id), name: `Who am I? · ${d.name}`, block: 'school' as const, size: d.cards.length, best, gold: best >= MEDALS[0].share }
   })

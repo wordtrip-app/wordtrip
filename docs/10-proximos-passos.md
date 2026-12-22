@@ -13,7 +13,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   `DevOnly`, mostrar as abas 🗺️ Mapa | 📋 Roteiro para todos (com os nomes definitivos), o aviso
   de imagens novas para todos, e tirar a régua 🧪 Simular. Junto com o mapa saem do modo
   desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
-  cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
+  cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os pacotes e baralhos
+  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países na prateleira), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
@@ -29,7 +30,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 Plano aprovado em 13/12. Regras: 30 palavras por frequência; tema grande em até 4 níveis, cada
 nível uma prateleira acima do anterior; nenhuma palavra repete a rota ou outro pacote (teste);
 nível "Expressões" (idiomáticas do tema) fica uma prateleira acima do vocabulário do tema.
-Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens.
+Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens, Países 1 a 4.
+Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai junto com o mapa ilustrado, com as imagens prontas.
 
 | Tema | 🧃 Básicos | 🥨 Do dia a dia | ☕ Especiais | 🎁 Premium |
 |---|---|---|---|---|
@@ -37,7 +39,7 @@ Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Es
 | Esportes | feito | feito | feito | feito |
 | Música | feito | feito | feito | |
 | Família / Namoro | feitos | feitos | | |
-| Países ("Who am I?") | ✅ 1 | ✅ 2 | ✅ 3 | ✅ 4 |
+| Países ("Who am I?") | feito | feito | feito | feito |
 | Trabalho | | ✅ 1 Profissões e escritório | ✅ 2 Entrevista e carreira | ✅ 3 RH e contratos |
 | Casa e reparos | | ✅ 1 Cômodos e objetos | ✅ 2 Ferramentas e consertos | |
 | Escola | | 💭 1 Sala e material | 💭 2 Sistema escolar dos EUA | |
@@ -49,11 +51,11 @@ Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Es
 | Política e notícias · Ciência | | | | ✅ 1 cada |
 | Comida e Clima (só expressões) | | | 💭 1 | |
 
-Países e Capitais usam o motor do jogo "Who am I?" (já pronto). Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
+Países e Capitais usam o motor do jogo "Who am I?" (baralho comprado na prateleira, docs/03). Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
 e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras deles.
 
-- ✅ Formatos novos na lojinha: pacotes de diálogos (6 cenas de um tema) e baralhos extras do
-  "Who am I?". Preços a definir na escala atual.
+- ✅ Formato novo na lojinha: pacotes de diálogos (6 cenas de um tema). Preço a definir na escala
+  atual. (Os baralhos do "Who am I?" na prateleira já existem: Países.)
 - ⏸️ **Personalização com ⛽** (cor do motorhome, adesivos, personagem e pet): em espera desde
   13/12. Só faz sentido com trabalho gráfico próprio; o app segue simples, com emojis.
 

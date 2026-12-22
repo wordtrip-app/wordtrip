@@ -1,4 +1,4 @@
-import { phases, packs, wildcards } from './index.ts'
+import { phases, packs as allPacks, releasedPacks as packs, wildcards } from './index.ts'
 import { LEGS } from './legs.ts'
 import type { Cefr, Phase, Sense, Shelf } from './types.ts'
 import { DECKS } from './en/whoami/index.ts'
@@ -38,7 +38,7 @@ let ids: Set<string> | undefined
 
 /** Ids of every card the app brings (map, shop and 🃏 trail), to tell how many the learner has studied. */
 export function contentSenseIds(): Set<string> {
-  ids ??= new Set([...phases.flatMap(phaseSenses), ...packs.flatMap((p) => p.senses), ...wildcards.flatMap((w) => w.senses)].map((s) => s.id))
+  ids ??= new Set([...phases.flatMap(phaseSenses), ...allPacks.flatMap((p) => p.senses), ...wildcards.flatMap((w) => w.senses)].map((s) => s.id))
   return ids
 }
 

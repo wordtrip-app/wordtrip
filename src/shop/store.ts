@@ -4,6 +4,7 @@ import { db, type Purchase } from '../db/db.ts'
 import { checkHotel, HOTEL, hotelLedger, hotelRange, type HotelCheck } from '../game/vacation.ts'
 import { localDate } from '../study/session.ts'
 import { featureStatus, tripState } from '../game/features.ts'
+import { shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { fuelBonus, coveredDates, daysToCover, fuelLeft, ownsPack, packPrice, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
 
 // The shop's writes to the database: buying with ⛽ and using spare tires.
@@ -52,6 +53,10 @@ export async function applySpareTires(now = new Date()): Promise<string[]> {
 /** Buys a 🎫 VIP voucher (a panel part or a Who am I? deck); each one only once. */
 export const buyVoucher = (itemId: string, price: number, free = false) =>
   buy(itemId, price, (purchases) => (ownsPack(itemId, purchases) ? 'owned' : 'ok'), free)
+
+/** Buys a 🕵️ Who am I? deck from a shelf (Países…): it opens at once, even before the game. */
+export const buyShopDeck = (deckId: string, price: number, free = false) =>
+  buy(shopDeckItemId(deckId), price, (purchases) => (ownsPack(shopDeckItemId(deckId), purchases) ? 'owned' : 'ok'), free)
 
 export const buyDictationPack = (pack: DictationPack, free = false) =>
   buy(pack.id, DICTATION_PACK_PRICE, (purchases) => (ownsPack(pack.id, purchases) ? 'owned' : 'ok'), free)

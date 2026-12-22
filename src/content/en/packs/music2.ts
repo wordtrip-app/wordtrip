@@ -7,6 +7,7 @@ import { word } from './helpers.ts'
 export const music2Pack: Pack = {
   id: 'en:pack:music-2',
   shelf: 'daily',
+  devOnly: true,
   icon: '🎚️',
   name: 'Música 2: instrumentos e estúdio',
   about: 'Os instrumentos da orquestra e da banda, quem toca o quê e o vocabulário do estúdio de gravação e da passagem de som.',
