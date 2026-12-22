@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { packs } from '../content/index.ts'
 import { SHOP_DECKS } from '../content/en/whoami/shop.ts'
+import { DECKS } from '../content/en/whoami/index.ts'
 import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, PACK_PICTURES, DECK_PICTURES, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
 import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
@@ -193,6 +194,6 @@ describe('shop pack pictures', () => {
   it('lists exactly the shop decks drawn in public/mapa/baralhos', () => {
     const drawn = Object.keys(import.meta.glob('../../public/mapa/baralhos/*.webp')).map((path) => path.split('/').pop()!.replace('.webp', '')).sort()
     expect([...DECK_PICTURES].sort()).toEqual(drawn)
-    for (const d of DECK_PICTURES) expect(SHOP_DECKS.map((s) => s.id)).toContain(d)
+    for (const d of DECK_PICTURES) expect([...DECKS, ...SHOP_DECKS].map((s) => s.id)).toContain(d)
   })
 })

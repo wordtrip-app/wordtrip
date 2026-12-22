@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import MoreText from '../components/MoreText.tsx'
+import { deckPicture } from '../components/pictures.ts'
 import { db, getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { useActiveTime } from '../study/activeTime.ts'
@@ -91,7 +92,7 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
           : `🔒 ${next ? `Próxima escolha ${next}` : 'Sem escolhas no mapa por enquanto'}`
         const body = (
           <>
-            <span className="whoami-deck-icon" aria-hidden="true">{d.icon}</span>
+            <DeckIcon id={d.id} icon={d.icon} look={open && d.cards.length ? (medal ? 'beaten' : 'owned') : 'shelf'} />
             <span className="whoami-deck-text"><strong>{d.name}</strong><span className="muted">{detail}</span></span>
           </>
         )
@@ -123,7 +124,7 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
             const medal = deckMedal(score, d)
             return (
               <Link key={d.id} className="whoami-deck" to={`/baralho/${d.id}`}>
-                <span className="whoami-deck-icon" aria-hidden="true">{d.icon}</span>
+                <DeckIcon id={d.id} icon={d.icon} look={medal ? 'beaten' : 'owned'} />
                 <span className="whoami-deck-text"><strong>{d.name}</strong><span className="muted">{shelfLabel(d)} · {medal ? `${medal} ` : ''}{score} de {deckCeiling(d)} · {played} de {d.cards.length} cartas jogadas</span></span>
               </Link>
             )
@@ -283,4 +284,15 @@ function RoundEnd({ deck, km, training, back }: { deck: WhoAmIDeck; km: number; 
       </div>
     </section>
   )
+}
+
+/**
+ * The deck's emoji, or (developer mode, with the illustrated map) its picture in a circle like the
+ * shop packs: grey while closed, a green ring with a medal.
+ */
+function DeckIcon({ id, icon, look }: { id: string; icon: string; look: 'shelf' | 'owned' | 'beaten' }) {
+  const dev = useDevMode()
+  const src = dev ? deckPicture(id) : null
+  if (!src) return <span className="whoami-deck-icon" aria-hidden="true">{icon}</span>
+  return <span className={`round-photo pack-circle ${look}`} style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />
 }
