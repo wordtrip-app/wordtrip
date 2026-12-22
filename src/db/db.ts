@@ -470,6 +470,16 @@ export interface Recording {
   at: Date
 }
 
+/**
+ * The learner's own picture for a card (a memory hook), one per sense, already cut to a small square.
+ * Kept only on this device, like the recordings; a .zip in Ajustes takes the pictures to another one.
+ */
+export interface CardPicture {
+  senseId: string
+  image: Blob
+  at: Date
+}
+
 export class WordTripDB extends Dexie {
   profile!: EntityTable<Profile, 'id'>
   settings!: EntityTable<Settings, 'id'>
@@ -489,6 +499,7 @@ export class WordTripDB extends Dexie {
   duels!: EntityTable<DuelRecord, 'id'>
   dictations!: EntityTable<DictationRecord, 'id'>
   recordings!: EntityTable<Recording, 'id'>
+  cardPictures!: EntityTable<CardPicture, 'senseId'>
   numberCards!: EntityTable<NumberCard, 'id'>
   practiceLog!: EntityTable<PracticeAnswer, 'id'>
   favorites!: EntityTable<Favorite, 'senseId'>
@@ -548,6 +559,9 @@ export class WordTripDB extends Dexie {
     })
     this.version(14).stores({
       customizations: 'senseId, markedAt',
+    })
+    this.version(15).stores({
+      cardPictures: 'senseId, at',
     })
   }
 }

@@ -249,7 +249,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
-lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações ·
+lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações · 📷 Suas imagens (.zip para levar a outro aparelho) ·
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
@@ -350,7 +350,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   `MoreText`: 2 linhas e "… mais" para abrir; aberto, termina em "menos". Só aparece o "mais"
   quando o texto passa de 2 linhas, então no computador quase nunca aparece. Fecha de novo ao sair
   da tela. Vale também para as explicações de Ajustes (seguro, Drive, lembretes, meta, avaliação,
-  pomodoro, vozes, velocidade, gravações, exportar). Avisos (⚠, modo recuperação, Zerar tudo),
+  pomodoro, vozes, velocidade, gravações, imagens, exportar). Avisos (⚠, modo recuperação, Zerar tudo),
   confirmações, resultados e perguntas dos cards nunca encolhem.
   Dicas longas viram tabelinha retrátil (fórmula, valores comuns, truque).
 - **Texto justificado só em parágrafos longos** (≥ 160 caracteres, marcados por `useLongText`);

@@ -1172,6 +1172,13 @@ details.shelf > summary h2 { display: inline; }
 .cal-months { display: flex; justify-content: space-around; font-size: 0.7rem; color: var(--muted); margin: 4px 0 0 30px; }
 .cal-legend { font-size: 0.78rem; color: var(--muted); margin: 8px 0; }
 
+/* The learner's own picture on the card: beside the word after answering, and its field in the edits. */
+.word-hero-body { display: flex; align-items: center; gap: 10px; }
+.word-hero-texts { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.card-picture { flex: none; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--surface); cursor: pointer; }
+.card-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-picture-field { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+
 /* "Esqueleto do card" (Diário): the study card's layout with dashed blanks to fill. */
 .card-skeleton { gap: 12px; }
 .card-skeleton .word-hero { gap: 6px; }
