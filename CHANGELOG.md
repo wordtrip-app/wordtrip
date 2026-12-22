@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.169 | 22/12 | #255 | Melhoria | Roteiro mostra o viajante e o pet desenhados em "está aqui"; botões Autoescola/Painel do mapa translúcidos como as pílulas dos trechos (só no modo desenvolvedor) |
 | 1.168 | 22/12 | #254 | Melhoria | 🎙️ O .zip das gravações leva o id do card no nome de cada áudio e pode ser carregado de volta em Ajustes; as gravações voltam para os seus cards. Manual ganhou 📱 Levar tudo para outro celular |
 | 1.167 | 22/12 | #253 | Melhoria | Viajante ao lado do motorhome vira uma polaroide: cenário 3:4, tamanhos proporcionais e filtro vintage (só no modo desenvolvedor) |
 | 1.166 | 22/12 | #252 | Novidade | 📷 Imagem sua no card (Funilaria, palavras suas e Oficina): miniatura ao lado da palavra depois de responder; até 500, só no aparelho, com .zip em Ajustes para levar a outro |

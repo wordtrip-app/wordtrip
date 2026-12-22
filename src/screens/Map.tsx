@@ -6,7 +6,8 @@ import { achievementCard } from '../share/cards.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { trailBadges } from '../game/trailBosses.ts'
 import { rivalBadges } from '../workshop/rival.ts'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { TravelerBadge } from '../components/Traveler.tsx'
 import { Link, useLocation } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
 import MonthGroups from '../components/MonthGroups.tsx'
@@ -93,6 +94,8 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const claimed = rewards.filter((r) => r.claimedAt)
   const trophyAt = finalTrophyAt(bosses)
   const muralCount = claimed.length + badges.length + (trophyAt ? 1 : 0)
+  // The traveler beside "está aqui": the drawings in developer mode, the emojis otherwise.
+  const travelerMark = !profile ? '' : dev ? <TravelerBadge profile={profile} /> : `${characterIcon(profile.character)}${petIcon(profile.pet)}`
 
   return (
     <section className="screen">
@@ -127,11 +130,11 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
             {stops.map((p) => (
               <CityStop key={p.city.phaseId} p={showAsLocked(p)} look={locked ? 'locked' : pictureLook(route.indexOf(p.city) + 1, 'city', mapTrip)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
                 before={route[route.indexOf(p.city) - 1]} opening={locked ? null : studyOpening(progress, progress.indexOf(p))}
-                traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
+                traveler={travelerMark} motorhome={profile?.motorhomeName} />
             ))}
             {stops.length > 0 && (
               <CustomsStop cefr={leg.cefr} cities={stops.map((p) => p.city)} next={route[route.indexOf(stops[stops.length - 1].city) + 1]} bosses={bosses} now={now} locked={locked}
-                traveler={profile ? `${characterIcon(profile.character)}${petIcon(profile.pet)}` : ''} motorhome={profile?.motorhomeName} />
+                traveler={travelerMark} motorhome={profile?.motorhomeName} />
             )}
           </ol>
         )
@@ -213,7 +216,7 @@ function CityDot({ city, look, ahead }: { city: City; look: Look; ahead: boolean
 }
 
 function CityStop({ p, look, bosses, now, reward, before, opening, traveler, motorhome }: {
-  p: CityProgress; look: Look; bosses: BossAttempt[]; now: Date; reward?: Reward; before?: City; opening: StudyOpening | null; traveler: string; motorhome?: string
+  p: CityProgress; look: Look; bosses: BossAttempt[]; now: Date; reward?: Reward; before?: City; opening: StudyOpening | null; traveler: ReactNode; motorhome?: string
 }) {
   const { city, status } = p
   const pct = Math.round(p.share * 100)
@@ -319,7 +322,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
  * of the city counts; it shows a padlock until the last city's boss is beaten.
  */
 function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorhome }: {
-  cefr: Cefr; cities: City[]; next?: City; bosses: BossAttempt[]; now: Date; locked: boolean; traveler: string; motorhome?: string
+  cefr: Cefr; cities: City[]; next?: City; bosses: BossAttempt[]; now: Date; locked: boolean; traveler: ReactNode; motorhome?: string
 }) {
   const id = customsId(cefr)
   const status = locked ? 'ahead' : customsStatus(cities, bosses)

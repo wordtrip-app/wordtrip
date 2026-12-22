@@ -36,6 +36,17 @@ export function PetPicker({ value, onChange }: { value: PetChoice; onChange: (pe
   )
 }
 
+/** The traveler and the pet in two tiny circles, for a line of text (the roteiro's "está aqui"). */
+export function TravelerBadge({ profile }: { profile: Profile }) {
+  const pet = profile.pet === 'none' ? null : profile.pet
+  return (
+    <span className="traveler-badge" aria-hidden="true">
+      <img src={travelerPicture(travelerOf(profile), true)} alt="" />
+      {pet && <img src={petPicture(pet, true)} alt="" />}
+    </span>
+  )
+}
+
 /** The round profile picture of the Home, overlapping the cover, with the pet in a small circle. Tapping it opens the scene. */
 export function HomeAvatar({ profile }: { profile: Profile }) {
   const [open, setOpen] = useState<'scene' | 'photos' | null>(null)
