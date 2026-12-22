@@ -270,7 +270,7 @@ dentro do grupo, a ordem em que os motivos são montados.
   `PackPicture.tsx`): círculo cinza na prateleira, colorido no Bagageiro e com borda verde depois do
   mini chefão; a tela do pacote mostra o círculo ao lado do nome e o retrato do mini chefão (cinza até
   vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote. Os baralhos do Who am I? vendidos na
-  lojinha (Países 1 a 4) também têm círculo (`public/mapa/baralhos/`, lista `DECK_PICTURES`), com borda verde quando têm medalha. Pacote ainda sem desenho (fora de
+  lojinha (Países 1 a 4) também têm círculo (`public/mapa/baralhos/`, lista `DECK_PICTURES`), com borda verde quando têm medalha; a página do Who am I? mostra o mesmo círculo no lugar do emoji, nos 6 baralhos do jogo e nos da lojinha (cinza enquanto fechado). Pacote ainda sem desenho (fora de
   `PACK_PICTURES`, que um teste confere com a pasta) fica só com o emoji: sem círculo, retrato = emoji
   do chefão, selo = emoji do pacote. Vencido, a tela do pacote mostra 🥇, a data da vitória e a
   melhor nota (`bestPct`), como as cidades do mapa, e o botão **🔁 Refazer a prova** (sem prêmio e
