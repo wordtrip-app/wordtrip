@@ -15,6 +15,8 @@ export interface WhoAmICard {
   accepted: string[]
   /** Exactly 10 clues, hardest first. */
   clues: string[]
+  /** Shown beside the answer once the card is turned (the flag of a country), never in a clue. */
+  flag?: string
 }
 
 export interface WhoAmIDeck {

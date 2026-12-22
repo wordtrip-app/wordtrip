@@ -92,7 +92,7 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
   (`settings.whoAmIDecks`), sem poder trocar depois. Atalhos na prateleira 🎫 VIP da lojinha (docs/03): o voucher do jogo abre a peça com Lugares dos EUA, e cada voucher de baralho abre um baralho sem gastar escolha (`deckAccess` lê `deckVouchers`).
 - **Baralhos da lojinha:** Países 1 a 4 (`SHOP_DECKS`, "I am a country.") são vendidos nas
   prateleiras (docs/03) e abrem na compra, mesmo com o jogo ainda trancado: jogam em
-  `/baralho/<id>`, fora da trava da peça, com as mesmas regras, pontos e medalhas.
+  `/baralho/<id>`, fora da trava da peça, com as mesmas regras, pontos e medalhas. Na carta virada, a resposta vem com a bandeira do país ("✔️ 🇧🇷 Brazil", `flags.ts`); nunca numa pista, porque entregaria a resposta.
 - **Carta:** "I am a place." e 10 botões numerados. Por trás deles estão as 10 pistas (escritas da
   mais difícil para a mais fácil), **embaralhadas a cada vez**. O aluno toca num número, lê a pista e
   digita o palpite ou abre outra.

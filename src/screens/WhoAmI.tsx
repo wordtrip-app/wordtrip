@@ -250,8 +250,8 @@ function CardResult({ card, play, record, training, onNext }: { card: WhoAmICard
   const clues = won ? card.clues : play.opened.map((b) => card.clues[play.order[b]])
   return (
     <div className="card whoami-card">
-      <div className={`verdict ${won ? 'ok' : 'wrong'}`}>{won ? `✔️ ${card.answer}` : '✖️ Carta perdida'}</div>
-      {!won && <p className="whoami-big">Era: {card.answer}</p>}
+      <div className={`verdict ${won ? 'ok' : 'wrong'}`}>{won ? `✔️ ${card.flag ? `${card.flag} ` : ''}${card.answer}` : '✖️ Carta perdida'}</div>
+      {!won && <p className="whoami-big">Era: {card.flag && `${card.flag} `}{card.answer}</p>}
       {training
         ? <p className="muted whoami-center">Treino, sem km.{again && ` Esta carta volta a valer pontos em ${again.toLocaleDateString('pt-BR')}.`}</p>
         : <p className="whoami-big">{play.km > 0 ? `+${play.km} km · +${play.km} ⛽` : '0 km nesta carta'}</p>}
