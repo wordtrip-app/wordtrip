@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.167 | 22/12 | #253 | Melhoria | Viajante ao lado do motorhome vira uma polaroide: cenário 3:4, tamanhos proporcionais e filtro vintage (só no modo desenvolvedor) |
 | 1.166 | 22/12 | #252 | Novidade | 📷 Imagem sua no card (Funilaria, palavras suas e Oficina): miniatura ao lado da palavra depois de responder; até 500, só no aparelho, com .zip em Ajustes para levar a outro |
 | 1.165 | 22/12 | #251 | Melhoria | Cenário do viajante ao lado do motorhome, de dia e de noite (só no modo desenvolvedor) |
 | 1.164 | 22/12 | #249 | Melhoria | Responder um sinônimo que está no card (também na forma da frase) vale Difícil no treino, com mensagem própria, volta em 1/4 do prazo e fica fora da Oficina; provas iguais |
