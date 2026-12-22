@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from './traveler.ts'
+import { PET_BREEDS, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from './traveler.ts'
 
 describe('illustrated traveler', () => {
   it('maps profiles from before the drawings by their emoji', () => {
@@ -20,5 +20,17 @@ describe('illustrated traveler', () => {
 
   it('keeps ids unique and has a picture for each', () => {
     expect(new Set(TRAVELERS.map((t) => t.id)).size).toBe(TRAVELERS.length)
+  })
+})
+
+describe('character pictures', () => {
+  const files = Object.keys(import.meta.glob('../../public/mapa/personagens/*.webp')).map((p) => p.split('/').pop()!)
+  it('has the whole body and the round face of every traveler and pet', () => {
+    for (const t of TRAVELERS) expect(files).toEqual(expect.arrayContaining([`viajante-${t.id}.webp`, `viajante-${t.id}-c.webp`]))
+    for (const p of PET_BREEDS) expect(files).toEqual(expect.arrayContaining([`${p.file}.webp`, `${p.file}-c.webp`]))
+  })
+  it('never repeats a pet id or name', () => {
+    expect(new Set(PET_BREEDS.map((p) => p.id)).size).toBe(PET_BREEDS.length)
+    expect(new Set(PET_BREEDS.map((p) => p.name)).size).toBe(PET_BREEDS.length)
   })
 })
