@@ -1331,11 +1331,16 @@ a.deck-row strong { color: var(--text); }
 
 /* The illustrated cover of an Autoescola or Painel page (developer mode until the map is released):
    frozen at the top with the page's name; the pages' own sticky bars go below it (--cover-h). */
-.page-cover { position: sticky; top: 0; z-index: 7; margin: -16px -16px 12px; background: var(--bg); box-shadow: 0 4px 8px -6px rgb(0 0 0 / 0.25); }
-.page-cover-picture { position: relative; }
-.page-cover-picture img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
-.page-cover-block { position: absolute; left: 12px; top: 10px; background: rgba(255, 250, 240, 0.38); color: #0f6e63; border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
-.page-cover-title { margin: 0; padding: 8px 16px; font-weight: 700; font-size: 1.15rem; }
+.page-cover { position: sticky; top: 0; z-index: 7; margin: -16px -16px 12px; background: var(--bg); box-shadow: 0 6px 10px -10px rgb(0 0 0 / 0.18); }
+.page-cover > img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
+.page-cover-title { display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 8px 16px 10px; white-space: nowrap; overflow: hidden; }
+.page-cover-title small { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.page-cover-title strong { font-size: 1.2rem; }
+/* The page's own title gives way to the cover's line; only its ⓘ stays, after the page's name. */
+.has-page-cover .eyebrow.page-title { display: none; }
+.has-page-cover h1.page-title { position: fixed; z-index: 8; left: var(--cover-info-x); top: calc(var(--cover-info-y) - 0.65rem); margin: 0; font-size: 0; line-height: 0; }
+.has-page-cover h1.page-title .info-icon { font-size: 1.1rem; line-height: 1; }
+.has-page-cover h1.page-title .info-bubble { position: fixed; left: 16px; right: 16px; top: calc(var(--cover-info-y) + 16px); width: auto; max-width: 480px; font-size: 0.88rem; line-height: 1.35; }
 
 /* The illustrated traveler (developer mode until the map is released): pickers, Home profile
    picture over the cover, the scene by the motorhome and the Home photos. */

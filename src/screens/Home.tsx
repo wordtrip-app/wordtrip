@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { SchoolIcon } from '../components/MotorhomeIcon.tsx'
 import { HomeAvatar } from '../components/Traveler.tsx'
 import { Link } from 'react-router-dom'
 import Info, { InfoIcon } from '../components/Info.tsx'
@@ -144,7 +145,7 @@ export default function Home() {
 
       {trip?.needsLicense && (
         <div className="card school-gate">
-          <h2>🚗 Primeiro, a Autoescola <InfoIcon>Todo viajante começa aqui. A prova da CNH confirma que você tem o básico para entender os cards; passando, o mapa e as cidades abrem.</InfoIcon></h2>
+          <h2><SchoolIcon /> Primeiro, a Autoescola <InfoIcon>Todo viajante começa aqui. A prova da CNH confirma que você tem o básico para entender os cards; passando, o mapa e as cidades abrem.</InfoIcon></h2>
           <MoreText className="">Antes de pegar a estrada, tire a sua carteira de motorista: faça as aulas iniciais (alfabeto, cumprimentos, números…) e passe na prova da CNH. Aí o mapa e a primeira cidade abrem.</MoreText>
           <Link className="button primary" to="/autoescola">Ir para a Autoescola</Link>
         </div>
@@ -191,7 +192,7 @@ export default function Home() {
 
       {trip && (
         <div className="card">
-          <h2>🚗 Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e Who am I?, cada uma com desafios, mini chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem.</InfoIcon></h2>
+          <h2><SchoolIcon /> Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e Who am I?, cada uma com desafios, mini chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem.</InfoIcon></h2>
           <ButtonBlock block="school" text="Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={dev} />
         </div>
       )}

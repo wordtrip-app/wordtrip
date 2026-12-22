@@ -55,8 +55,8 @@ function Trail() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola</p>
-      <h1>📝 Gramática</h1>
+      <p className="eyebrow page-title">🚗 Autoescola</p>
+      <h1 className="page-title">📝 Gramática</h1>
       <MoreText>Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente o mini chefão ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</MoreText>
       {GROUPS.map((group) => {
         const wonCount = group.challenges.filter((ch) => grammarBeaten(ch.topic, lessons)).length

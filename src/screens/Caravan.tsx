@@ -28,8 +28,8 @@ export default function Caravan() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚌 Caravana</p>
-      <h1>Viajar junto é melhor</h1>
+      <p className="eyebrow page-title">🚌 Caravana</p>
+      <h1 className="page-title">Viajar junto é melhor</h1>
       <MoreText className="">Chame os amigos que também estão aprendendo inglês para uma caravana: um grupo no WhatsApp onde cada um posta o seu progresso, cumpre o desafio da semana e manda duelos por link.</MoreText>
 
       <AppInvite />

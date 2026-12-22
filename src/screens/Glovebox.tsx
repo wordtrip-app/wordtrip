@@ -27,8 +27,8 @@ export default function Glovebox() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🎛️ Painel do motorhome</p>
-      <h1>🧤 Porta-luvas <InfoIcon>
+      <p className="eyebrow page-title">🎛️ Painel do motorhome</p>
+      <h1 className="page-title">🧤 Porta-luvas <InfoIcon>
         Os baralhos que você montou no 📓 Diário com as suas palavras. Cada um tem semáforo, sessão de estudo e mini chefão (🥇 70%, 🥈 50%,
         🥉 30%), fora de ⛽, Provas, 💎 e 💯. As palavras novas usam a cota extra do dia, a mesma da lojinha, do Rádio e das Palavras-coringa,
         liberada depois da Sessão do dia; a primeira sessão de cada baralho traz 10 para começar.

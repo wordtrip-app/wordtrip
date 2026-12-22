@@ -42,8 +42,8 @@ export default function Favorites() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🎛️ Painel do motorhome</p>
-      <h1>⭐ Favoritos</h1>
+      <p className="eyebrow page-title">🎛️ Painel do motorhome</p>
+      <h1 className="page-title">⭐ Favoritos</h1>
       <MoreText>As palavras que você marcou com a ☆ no card (depois de responder) ou no Dicionário. Busque qualquer palavra que você já viu, da viagem ou das trilhas da Autoescola, para marcar ou desmarcar. Toque na palavra para abrir o card dela.</MoreText>
       <Search seen={seen} accent={accent} />
       {mine.length === 0 ? (

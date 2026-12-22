@@ -41,8 +41,8 @@ export default function Bodyshop() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🎛️ Painel do motorhome</p>
-      <h1>🖌️ Funilaria</h1>
+      <p className="eyebrow page-title">🎛️ Painel do motorhome</p>
+      <h1 className="page-title">🖌️ Funilaria</h1>
       <MoreText>Personalize seus cards: frases, significado, traduções, âncora e uma imagem sua. Toque no 🖌️ ao lado da palavra no card (depois de responder, nos ⭐ Favoritos ou no Dicionário) para trazê-lo para cá, ou busque abaixo qualquer palavra que você já viu. O original do app fica guardado e o seu progresso não muda.</MoreText>
       <Search />
       <Fold open={marked.length > 0} title={<>📌 Para personalizar <span className="muted">· {marked.length}</span></>}>

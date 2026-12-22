@@ -47,8 +47,8 @@ export default function Shop() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">⛽ Parada no posto</p>
-      <h1>🏪 Lojinha do posto</h1>
+      <p className="eyebrow page-title">⛽ Parada no posto</p>
+      <h1 className="page-title">🏪 Lojinha do posto</h1>
       <MoreText className="">Toda parada para abastecer tem uma lojinha de conveniência. Aqui o combustível que você ganha rodando vira pacotes de palavras de temas que ficam fora da rota, e estepes para não perder a sequência. A rota em si é sempre de graça, e dicas e tradução nunca custam ⛽.</MoreText>
 
       <div className="card shop-balance">

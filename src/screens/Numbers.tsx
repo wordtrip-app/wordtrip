@@ -87,8 +87,8 @@ function Trail() {
   const finalReady = dev || finalOpen(lessons)
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola</p>
-      <h1>🔢 Trilha dos números</h1>
+      <p className="eyebrow page-title">🚗 Autoescola</p>
+      <h1 className="page-title">🔢 Trilha dos números</h1>
       <MoreText>Números, horas, datas, preços, medidas e contas em inglês, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o mini chefão ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
       {NUMBER_CHALLENGES.map((c) => <ChallengeBlock key={c.number} challenge={c} isOpen={isOpen} early={early} lessons={lessons} cards={cards} dev={dev} />)}
       <div className={`card ipa-stage ${finalReady ? '' : 'locked'}`}>

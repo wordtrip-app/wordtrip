@@ -22,8 +22,8 @@ export default function Radio() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">📻 Rádio</p>
-      <h1>
+      <p className="eyebrow page-title">📻 Rádio</p>
+      <h1 className="page-title">
         Rádio do motorhome{' '}
         <InfoIcon>
           Cole a letra de uma música de que você gosta, escolha os versos e as palavras que quer aprender e o app monta um

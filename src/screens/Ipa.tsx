@@ -89,8 +89,8 @@ export default function Ipa() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola</p>
-      <h1>🏕️ Trilha de IPA no camping</h1>
+      <p className="eyebrow page-title">🚗 Autoescola</p>
+      <h1 className="page-title">🏕️ Trilha de IPA no camping</h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
         como /ʃɪp/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o

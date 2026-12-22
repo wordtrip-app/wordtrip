@@ -38,8 +38,8 @@ function Decks({ records, access }: { records: Map<string, CardRecord>; access: 
   const next = access.nextChoiceAt ? `na cidade ${milestoneCityNumber(access.nextChoiceAt)}` : undefined
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola</p>
-      <h1>🕵️ Who am I?</h1>
+      <p className="eyebrow page-title">🚗 Autoescola</p>
+      <h1 className="page-title">🕵️ Who am I?</h1>
       <MoreText>
         Descubra quem é a carta com o mínimo de pistas em inglês. São 10 pistas escondidas atrás de números, embaralhadas a cada vez:
         toque num número, leia a pista e tente responder ou abra outra. Cada carta vale até {CARD_POINTS} km e {CARD_POINTS} ⛽: a 1ª

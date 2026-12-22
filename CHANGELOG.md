@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.171 | 22/12 | #257 | Melhoria | Cabeçalho das páginas da Autoescola e do Painel numa linha só abaixo da capa (sem título repetido) e placa 3D no lugar do 🚗 (só no modo desenvolvedor) |
 | 1.170 | 22/12 | #256 | Melhoria | Ajuda: retráteis de dentro com linha-guia, setas na cor do app e subtópicos em caixinhas, com "N assuntos para abrir" |
 | 1.169 | 22/12 | #255 | Melhoria | Roteiro mostra o viajante e o pet desenhados em "está aqui"; botões Autoescola/Painel do mapa translúcidos como as pílulas dos trechos (só no modo desenvolvedor) |
 | 1.168 | 22/12 | #254 | Melhoria | 🎙️ O .zip das gravações leva o id do card no nome de cada áudio e pode ser carregado de volta em Ajustes; as gravações voltam para os seus cards. Manual ganhou 📱 Levar tudo para outro celular |
