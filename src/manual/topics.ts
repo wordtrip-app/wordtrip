@@ -408,7 +408,7 @@ export const MANUAL: ManualGroup[] = [
           'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
           '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
           '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
-          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. 👩‍⚕️ Profissões, 🍔 Comida e 🛋️ Objetos de casa já estão prontos, e os outros (Filmes e séries, Negócios e finanças) chegam aos poucos; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
+          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. 👩‍⚕️ Profissões, 🍔 Comida, 🛋️ Objetos de casa e 🎬 Filmes e séries já estão prontos, e 💼 Negócios e finanças chega em breve; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
         ],
       },
     ],

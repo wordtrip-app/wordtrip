@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.174 | 22/12 | #260 | Conteúdo | 🕵️ Who am I?: baralho 🛋️ Objetos de casa (30 cartas de 10 pistas) |
+| 1.174 | 22/12 | #260 | Conteúdo | 🕵️ Who am I?: baralhos 🛋️ Objetos de casa e 🎬 Filmes e séries (30 cartas de 10 pistas cada) |
 | 1.173 | 22/12 | #259 | Novidade | Imagens dos 15 pacotes da lojinha: círculo cinza → colorido → borda verde, retrato do mini chefão e ✉️ Selos no lugar dos ímãs (só no modo desenvolvedor) |
 | 1.172 | 22/12 | #258 | Novidade | Imagens de compartilhar ilustradas (postal, CNH, trecho, semana, duelo, placar e convites da Caravana com o viajante; só no modo desenvolvedor) |
 | 1.171 | 22/12 | #257 | Melhoria | Cabeçalho das páginas da Autoescola e do Painel numa linha só abaixo da capa (sem título repetido) e placa 3D no lugar do 🚗 (só no modo desenvolvedor) |
