@@ -1,4 +1,5 @@
 import type { ErrorKind, ExamMistake } from '../study/errorKind.ts'
+import { isDevMode } from '../dev.ts'
 import Dexie, { type EntityTable } from 'dexie'
 import type { Card } from 'ts-fsrs'
 
@@ -566,7 +567,12 @@ export class WordTripDB extends Dexie {
   }
 }
 
-export const db = new WordTripDB()
+/** The learner's trip. */
+export const MAIN_DB_NAME = 'wordtrip'
+/** The developer mode's own test profile: nothing done there touches the real trip (docs/06). */
+export const DEV_DB_NAME = 'wordtrip-dev'
+
+export const db = new WordTripDB(isDevMode() ? DEV_DB_NAME : MAIN_DB_NAME)
 
 /** Daily goals above this many minutes get the pomodoro offered (and on by default). */
 export const POMODORO_GOAL_MINUTES = 30

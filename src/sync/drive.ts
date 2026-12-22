@@ -2,10 +2,13 @@
 // The trip is one JSON file in the app's hidden folder (appDataFolder): only WordTrip sees it,
 // and the app never sees the learner's other files.
 
+import { isDevMode } from '../dev.ts'
+
 /** OAuth client id from the Google Cloud project (public by design, not a secret). */
 export const GOOGLE_CLIENT_ID: string = '562298356498-jtsob1b0nambfpebuunphmbbn3nh2lp1.apps.googleusercontent.com'
 
-export const syncAvailable = () => GOOGLE_CLIENT_ID !== ''
+/** Drive sync, off in developer mode so the test profile never reaches the real trip in Drive. */
+export const syncAvailable = () => GOOGLE_CLIENT_ID !== '' && !isDevMode()
 
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata'
 const FILE_NAME = 'wordtrip-viagem.json'
