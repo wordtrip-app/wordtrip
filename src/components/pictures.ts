@@ -29,3 +29,5 @@ export const coverCircle = (id: string): string | null => (COVERS[id] ? `${MAP_P
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
 /** The illustrated dog or cat, whole body or round face. */
 export const petPicture = (pet: 'dog' | 'cat', round = false): string => `${MAP_PICTURES}personagens/${pet === 'dog' ? 'cachorro' : 'gato'}${round ? '-c' : ''}.webp`
+/** The scene where the traveler stands by the motorhome: sunset by day, moonlight from 18h to 6h. */
+export const scenePicture = (hour: number): string => `${MAP_PICTURES}personagens/cenario${hour >= 18 || hour < 6 ? '-noite' : ''}.webp`
