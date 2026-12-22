@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../version.ts'
 import { Link } from 'react-router-dom'
-import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
+import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type CardPicture, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from '../game/traveler.ts'
 import { PetPicker, TravelerPicker } from '../components/Traveler.tsx'
@@ -21,6 +21,8 @@ import { useTripState } from '../game/useTrip.ts'
 import { getSyncState } from '../sync/sync.ts'
 import { dailySplit } from '../study/session.ts'
 import { recordingFiles, recordingsZip, zipFileName } from '../recordings/export.ts'
+import { picturesZipName } from '../pictures/names.ts'
+import { importPictures, MAX_PICTURES, picturesZip, type ImportResult } from '../pictures/store.ts'
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
 import { routeDestination } from '../game/homeCity.ts'
 import { SUGGESTIONS_FORM } from '../suggestions.ts'
@@ -209,6 +211,8 @@ export default function Settings() {
 
       <RecordingsCard />
 
+      <PicturesCard />
+
       <Block title="📘 Ajuda">
         <p className="muted">Como funcionam a nota de cada card, os chefões, os km e o resto do app, e dicas para estudar melhor.</p>
         <div className="row">
@@ -391,9 +395,9 @@ const REMINDER_OPTIONS = [
   { value: '30', label: 'Mensal' },
 ]
 
-/** Hands a text file to the browser's download. */
-function download(text: string, name: string, type: string) {
-  const file = new File([text], name, { type })
+/** Hands a file to the browser's download. */
+function download(content: string | Blob, name: string, type: string) {
+  const file = new File([content], name, { type })
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url
@@ -451,6 +455,66 @@ function RecordingsCard() {
           <button onClick={() => setConfirm(false)}>Cancelar</button>
         </div>
       ) : <button onClick={() => setConfirm(true)}>Apagar todas as gravações</button>}
+    </details>
+  )
+}
+
+const count = (n: number) => `${n} ${n === 1 ? 'imagem' : 'imagens'}`
+
+/** What happened to a loaded .zip of pictures, in one message. */
+function importMessage({ saved, noCard, unreadable, overLimit }: ImportResult): string {
+  if (!saved && !noCard && !unreadable && !overLimit) return 'Este arquivo não tem imagens de cards do WordTrip.'
+  return [
+    saved ? `✅ ${count(saved)} de volta nos cards.` : 'Nenhuma imagem foi carregada.',
+    noCard ? `${count(noCard)} sem o card neste aparelho. Se for de palavra sua, carregue antes o seu seguro e tente de novo.` : '',
+    overLimit ? `${count(overLimit)} de fora, por causa do limite de ${MAX_PICTURES}.` : '',
+    unreadable ? `${count(unreadable)} com defeito.` : '',
+  ].filter(Boolean).join(' ')
+}
+
+/** 📷 The learner's card pictures: how many, and the .zip that takes them to another device. Always there, to load on a new one. */
+function PicturesCard() {
+  const pictures = useLiveQuery(() => db.cardPictures.toArray())
+  const [confirm, setConfirm] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [message, setMessage] = useState<string | null>(null)
+  if (!pictures) return null
+  const mb = pictures.reduce((sum: number, p: CardPicture) => sum + p.image.size, 0) / 1_000_000
+
+  async function load(input: HTMLInputElement) {
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    setMessage(null)
+    setLoading(true)
+    try {
+      setMessage(importMessage(await importPictures(file)))
+    } catch {
+      setMessage('Não deu para abrir o arquivo. Escolha o .zip que o app salvou.')
+    }
+    setLoading(false)
+  }
+
+  return (
+    <details className="card settings-block">
+      <summary><h2>📷 Suas imagens</h2></summary>
+      <MoreText className="">{pictures.length} de {MAX_PICTURES} imagens nos seus cards, ocupando {mb.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para trocar de aparelho, baixe o .zip aqui e carregue-o no aparelho novo, depois do seguro. Cada imagem leva o código do card no nome e volta sozinha para o lugar: não mude os nomes.</MoreText>
+      <div className="row">
+        <button className="button" disabled={!pictures.length} onClick={async () => {
+          const file = download(await picturesZip(pictures), picturesZipName(new Date()), 'application/zip')
+          setMessage(`📦 ${file.name} salvo nos downloads. Guarde o arquivo no Google Drive ou mande para o outro aparelho.`)
+        }}>📦 Baixar tudo em .zip</button>
+        <label className="button">{loading ? 'Carregando…' : 'Carregar um .zip'}
+          <input type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden disabled={loading} onChange={(e) => void load(e.target)} />
+        </label>
+      </div>
+      {message && <p className="muted" role="status">{message}</p>}
+      {pictures.length > 0 && (confirm ? (
+        <div className="row">
+          <button className="button danger" onClick={() => { void db.cardPictures.clear(); setConfirm(false) }}>Sim, apagar todas</button>
+          <button className="button" onClick={() => setConfirm(false)}>Cancelar</button>
+        </div>
+      ) : <button className="button" onClick={() => setConfirm(true)}>Apagar todas as imagens</button>)}
     </details>
   )
 }

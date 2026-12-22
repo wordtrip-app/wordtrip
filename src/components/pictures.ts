@@ -32,5 +32,5 @@ export const petPicture = (pet: 'dog' | 'cat', round = false): string => `${MAP_
 /** The scene where the traveler stands by the motorhome: sunset by day, moonlight from 18h to 6h. */
 export function scenePicture(hour: number): { src: string; night: boolean } {
   const night = hour >= 18 || hour < 6
-  return { src: `${MAP_PICTURES}personagens/cenario${night ? '-noite' : ''}.webp`, night }
+  return { src: `${MAP_PICTURES}personagens/cenario${night ? '-noite' : ''}-v2.webp`, night }
 }

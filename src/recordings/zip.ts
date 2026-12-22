@@ -1,5 +1,5 @@
-// A tiny .zip writer (files stored without compression: audio is already compressed), so the
-// app needs no extra library. Kept free of the DOM so it is easy to test.
+// A tiny .zip writer (files stored without compression: audio and pictures are already compressed)
+// and reader, so the app needs no extra library. Kept free of the DOM so it is easy to test.
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256)
@@ -87,4 +87,50 @@ export function buildZip(entries: ZipEntry[]): Uint8Array {
     at += part.length
   }
   return out
+}
+
+/** Bigger entries are skipped when reading: no picture of ours comes close. */
+const MAX_ENTRY_BYTES = 20_000_000
+
+async function inflate(data: Uint8Array): Promise<Uint8Array> {
+  const stream = new Blob([data as Uint8Array<ArrayBuffer>]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+  return new Uint8Array(await new Response(stream).arrayBuffer())
+}
+
+/**
+ * Reads the files of a .zip: ours (stored) or one zipped again by the phone or the computer
+ * (deflated). Folders, hidden files and damaged entries are left out; throws when it is not a .zip.
+ */
+export async function readZip(zip: Uint8Array): Promise<ZipEntry[]> {
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength)
+  // The end record sits after everything, before an optional comment (up to 64 KB).
+  let end = zip.length - 22
+  const lowest = Math.max(0, end - 0xffff)
+  while (end >= lowest && view.getUint32(end, true) !== 0x06054b50) end--
+  if (end < lowest) throw new Error('Not a zip')
+  const count = view.getUint16(end + 10, true)
+  const decoder = new TextDecoder()
+  const entries: ZipEntry[] = []
+  let at = view.getUint32(end + 16, true)
+  for (let i = 0; i < count && at + 46 <= zip.length && view.getUint32(at, true) === 0x02014b50; i++) {
+    const method = view.getUint16(at + 10, true)
+    const crc = view.getUint32(at + 16, true)
+    const packed = view.getUint32(at + 20, true)
+    const size = view.getUint32(at + 24, true)
+    const nameLength = view.getUint16(at + 28, true)
+    const local = view.getUint32(at + 42, true)
+    const name = decoder.decode(zip.subarray(at + 46, at + 46 + nameLength))
+    at += 46 + nameLength + view.getUint16(at + 30, true) + view.getUint16(at + 32, true)
+    const hidden = name.startsWith('__MACOSX/') || (name.split('/').pop() ?? '').startsWith('.')
+    if (name.endsWith('/') || hidden || size > MAX_ENTRY_BYTES || local + 30 > zip.length) continue
+    const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true)
+    const raw = zip.slice(start, start + packed)
+    try {
+      const data = method === 0 ? raw : method === 8 ? await inflate(raw) : null
+      if (data && data.length === size && crc32(data) === crc) entries.push({ name, data })
+    } catch {
+      // A damaged entry: the others still load.
+    }
+  }
+  return entries
 }

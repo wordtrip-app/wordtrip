@@ -269,6 +269,24 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   o Zé Ferrugem), para ninguém se enganar com a resposta no enunciado; o **⚔️ Duelo**, porque o
   amigo tem o card do app; e o **🎧 Ditado**, que usa só as frases do app (`own`).
 
+### 📷 Sua imagem (`src/pictures/`)
+
+- Uma imagem por card, escolhida pelo aluno como gancho de memória. O campo **📷 Sua imagem**
+  (`CardPictureField`) fica na edição da 🖌️ Funilaria (cards do app), em Completar a palavra
+  (palavras do aluno: Diário, Porta-luvas e Rádio) e na estação ⚓ da 🔧 Oficina. Escolher, trocar e
+  tirar **salvam na hora**, sem depender do Salvar da tela.
+- **Padrão automático** (`toCardPicture`): quadrado do centro, 512×512, WebP (JPEG no Safari), cerca
+  de 30 a 50 KB. Limite de **500 imagens** (`MAX_PICTURES`, uns 25 MB).
+- **Onde aparece:** no quadro da palavra (`WordHero`), só depois de responder e no card aberto dos
+  ⭐ Favoritos. Nunca nas provas.
+- Na página da Funilaria, card com imagem conta como **✅ Personalizada** (etiqueta "imagem"), mesmo
+  sem outra mudança. Apagar uma palavra do aluno apaga a imagem dela.
+- **Só no aparelho** (docs/06). Ajustes → **📷 Suas imagens** baixa todas num .zip e carrega de volta.
+  O nome de cada arquivo leva a palavra e o id do card (`serve__en_serve_v_1.webp`, com `_` no lugar
+  de `:`), e é por ele que a imagem volta ao card certo (`names.ts`). Carregar troca a imagem que já
+  estiver no card. Nas palavras do aluno, numeradas em cada aparelho, a palavra também precisa bater:
+  no aparelho novo, primeiro o seguro, depois as imagens.
+
 ## 🔁 Revisões (`/revisoes`, `study/customRound.ts`)
 
 - Treino sob medida no Painel; abre no chefão de Manaus (cidade 8). Só **cards já respondidos**

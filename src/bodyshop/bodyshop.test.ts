@@ -137,6 +137,13 @@ describe('Funilaria page', () => {
     expect(done.map((r) => r.senseId)).toEqual(['c'])
     expect(changeTags(done[0])).toBe('2 frases · tradução')
   })
+  it('counts a card with the learner’s picture as personalized', () => {
+    const rows: Customization[] = [{ senseId: 'a', markedAt: new Date() }, { senseId: 'b', markedAt: new Date() }]
+    const { toDo, done } = bodyshopLists(rows, ['b', 'c'])
+    expect(toDo.map((r) => r.senseId)).toEqual(['a'])
+    expect(done.map((r) => r.senseId)).toEqual(['b', 'c'])
+    expect(changeTags(done[0], true)).toBe('imagem')
+  })
 
   it('writes the correction with the app version and the learner version', () => {
     const text = correctionText(leave(), { ...base, translationPt: 'ir embora', sentences: { 1: { text: 'He ____ at six.', answer: 'left', pt: 'Ele saiu às seis.' } } })

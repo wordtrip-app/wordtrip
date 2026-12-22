@@ -7,6 +7,7 @@ import {
 } from '../bodyshop/bodyshop.ts'
 import { originalOf } from '../bodyshop/overlay.ts'
 import { saveCustomization } from '../bodyshop/store.ts'
+import CardPictureField from '../components/CardPictureField.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { allSenses, getSense } from '../content/index.ts'
 import type { GapSentence, Sense, VerbForms } from '../content/types.ts'
@@ -99,7 +100,7 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
   return (
     <section className="screen">
       <p className="eyebrow">🖌️ Funilaria</p>
-      <MoreText>Personalize o card: frases, significado, traduções e âncora. O original do app fica guardado e cada parte pode voltar a ele. Seu progresso não muda.</MoreText>
+      <MoreText>Personalize o card: frases, significado, traduções, âncora e imagem. O original do app fica guardado e cada parte pode voltar a ele. Seu progresso não muda.</MoreText>
 
       <div className="card study card-skeleton capture">
         <div className="word-hero">
@@ -183,6 +184,8 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
             aria-label="Âncora" placeholder="Uma associação, um truque ou uma anotação sobre a palavra" />
           <p className="muted small-note">Aparece no card nas revisões, como a âncora da Oficina (é a mesma da ⚓ Minhas âncoras).</p>
         </div>
+
+        <CardPictureField senseId={sense.id} />
 
         <details className="more-word skeleton-more">
           <summary>Mais sobre a palavra</summary>

@@ -11,7 +11,9 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.165 | 22/12 | #251 | Melhoria | Polaroide do viajante ao lado do motorhome (cenário 3:4, filtro vintage), de dia e de noite (só no modo desenvolvedor) |
+| 1.167 | 22/12 | #253 | Melhoria | Viajante ao lado do motorhome vira uma polaroide: cenário 3:4, tamanhos proporcionais e filtro vintage (só no modo desenvolvedor) |
+| 1.166 | 22/12 | #252 | Novidade | 📷 Imagem sua no card (Funilaria, palavras suas e Oficina): miniatura ao lado da palavra depois de responder; até 500, só no aparelho, com .zip em Ajustes para levar a outro |
+| 1.165 | 22/12 | #251 | Melhoria | Cenário do viajante ao lado do motorhome, de dia e de noite (só no modo desenvolvedor) |
 | 1.164 | 22/12 | #249 | Melhoria | Responder um sinônimo que está no card (também na forma da frase) vale Difícil no treino, com mensagem própria, volta em 1/4 do prazo e fica fora da Oficina; provas iguais |
 | 1.163 | 22/12 | #248 | Correção | Peça aberta por voucher da lojinha some do "Próxima" no rodapé do Painel e não é anunciada de novo como peça nova na Aduana |
 | 1.162 | 22/12 | #247 | Novidade | Viajantes desenhados no cadastro e em Ajustes, foto de perfil no Início com o viajante ao lado do motorhome e fotos próprias (só no modo desenvolvedor); nomes padrão quando o nome fica em branco |
