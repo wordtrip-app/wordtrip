@@ -127,9 +127,10 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
     if (notice) out.push(notice)
   }
 
-  // 🎉 Panel and Autoescola parts that opened (the ones open at the start never make news).
+  // 🎉 Panel and Autoescola parts that opened (the ones open at the start, or already opened by a
+  // 🎫 voucher, never make news).
   for (const f of FEATURES) {
-    if (f.opens === 'start' || !reached(f.opens, trip)) continue
+    if (f.opens === 'start' || trip.kept?.has(f.id) || !reached(f.opens, trip)) continue
     out.push({ id: `part:${f.id}`, group: 'opened', icon: f.icon, title: `Peça nova: ${f.name}`, text: f.about, action: { label: 'Abrir ›', to: f.to } })
   }
 

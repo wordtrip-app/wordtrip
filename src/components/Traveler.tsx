@@ -1,0 +1,117 @@
+import { useState } from 'react'
+import { db, type PetChoice, type Profile } from '../db/db.ts'
+import { PET_NAMES, TRAVELERS, travelerOf } from '../game/traveler.ts'
+import cover from '../assets/cover.webp'
+import { petPicture, travelerPicture } from './pictures.ts'
+import { photoToDataUrl } from './photo.ts'
+
+// The illustrated traveler and pet (developer mode until the illustrated map is released): the
+// pickers of the setup and Ajustes, the Home profile picture, the scene it opens and the sheet
+// where the traveler puts their own photos (shown only on the Home).
+
+/** The eight travelers in round pictures; one is always chosen. */
+export function TravelerPicker({ value, onChange }: { value: number; onChange: (id: number) => void }) {
+  return (
+    <div className="avatar-grid">
+      {TRAVELERS.map((t) => (
+        <button key={t.id} type="button" className="choice avatar-choice" aria-pressed={value === t.id} aria-label={t.name} onClick={() => onChange(t.id)}>
+          <img src={travelerPicture(t.id, true)} alt="" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Dog, cat or no pet, in round pictures. */
+export function PetPicker({ value, onChange }: { value: PetChoice; onChange: (pet: PetChoice) => void }) {
+  const options: { value: PetChoice; label: string }[] = [{ value: 'dog', label: 'Cachorro' }, { value: 'cat', label: 'Gato' }, { value: 'none', label: 'Sem pet' }]
+  return (
+    <div className="avatar-grid three">
+      {options.map((o) => (
+        <button key={o.value} type="button" className="choice avatar-choice" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
+          {o.value === 'none' ? <span className="avatar-none">🚫</span> : <img src={petPicture(o.value, true)} alt="" />}
+          <small>{o.label}</small>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** The round profile picture of the Home, overlapping the cover, with the pet in a small circle. Tapping it opens the scene. */
+export function HomeAvatar({ profile }: { profile: Profile }) {
+  const [open, setOpen] = useState<'scene' | 'photos' | null>(null)
+  const traveler = travelerOf(profile)
+  const pet = profile.pet === 'none' ? null : profile.pet
+  return (
+    <>
+      <button type="button" className="home-avatar" aria-label="Ver o seu viajante" onClick={() => setOpen('scene')}
+        style={{ backgroundImage: `url(${profile.photo ?? travelerPicture(traveler, true)})` }}>
+        {pet && <span className="home-avatar-pet" style={{ backgroundImage: `url(${profile.petPhoto ?? petPicture(pet, true)})` }} />}
+      </button>
+      {open === 'scene' && <TravelerScene profile={profile} onPhotos={() => setOpen('photos')} onClose={() => setOpen(null)} />}
+      {open === 'photos' && <HomePhotos profile={profile} onClose={() => setOpen(null)} />}
+    </>
+  )
+}
+
+/** The traveler (and the pet) standing by the motorhome. */
+function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPhotos: () => void; onClose: () => void }) {
+  const pet = profile.pet === 'none' ? null : profile.pet
+  const names = pet ? `${profile.name} e ${profile.petName ?? PET_NAMES[pet]}` : profile.name
+  return (
+    <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="image-popup-box traveler-scene-box" onClick={(e) => e.stopPropagation()}>
+        <div className="traveler-scene">
+          <img className="traveler-scene-bg" src={cover} alt="" />
+          <img className="traveler-scene-person" src={travelerPicture(travelerOf(profile))} alt="" />
+          {pet && <img className={`traveler-scene-pet ${pet}`} src={petPicture(pet)} alt="" />}
+          <span className="traveler-scene-names">{names} · {profile.motorhomeName}</span>
+        </div>
+        <div className="row">
+          <button type="button" className="button" onClick={onPhotos}>📷 Fotos do Início</button>
+          <button type="button" className="button primary" onClick={onClose}>Fechar</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** The traveler's own photo and the pet's, for the Home profile picture only. */
+function HomePhotos({ profile, onClose }: { profile: Profile; onClose: () => void }) {
+  const [error, setError] = useState('')
+  const pet = profile.pet === 'none' ? null : profile.pet
+  const pick = async (file: File | undefined, field: 'photo' | 'petPhoto') => {
+    if (!file) return
+    try {
+      setError('')
+      await db.profile.update('me', { [field]: await photoToDataUrl(file) })
+    } catch {
+      setError('Não deu para abrir essa foto. Tente outra.')
+    }
+  }
+  const row = (field: 'photo' | 'petPhoto', drawing: string, back: string) => (
+    <div className="photo-row">
+      <span className="photo-row-picture" style={{ backgroundImage: `url(${profile[field] ?? drawing})` }}><i>{profile[field] ? 'foto' : 'desenho'}</i></span>
+      <span className="photo-row-buttons">
+        <label className="button primary">📷 Escolher foto
+          <input type="file" accept="image/*" hidden onChange={(e) => void pick(e.target.files?.[0], field)} />
+        </label>
+        <button type="button" className="button" disabled={!profile[field]} onClick={() => void db.profile.update('me', { [field]: undefined })}>{back}</button>
+      </span>
+    </div>
+  )
+  return (
+    <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="card home-photos" onClick={(e) => e.stopPropagation()}>
+        <h2>Fotos do Início</h2>
+        <p className="muted">Só aparecem aqui no Início. No resto do app aparece o seu viajante.</p>
+        <h3>👤 Sua foto</h3>
+        {row('photo', travelerPicture(travelerOf(profile), true), 'Usar o viajante')}
+        {pet && <><h3>🐾 Foto do pet</h3>{row('petPhoto', petPicture(pet, true), 'Usar o desenho')}</>}
+        {error && <p role="alert">{error}</p>}
+        <p className="muted">A foto é cortada em círculo e fica só no aparelho e no seu seguro. Para trocar o viajante ou o pet: Ajustes → Viajante.</p>
+        <button type="button" className="button" onClick={onClose}>Fechar</button>
+      </div>
+    </div>
+  )
+}

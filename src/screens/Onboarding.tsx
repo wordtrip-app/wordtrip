@@ -6,7 +6,9 @@ import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS } from '../game/traveler.ts'
+import { CHARACTERS, PETS, PET_NAMES, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from '../game/traveler.ts'
+import { useDevMode } from '../dev.ts'
+import { PetPicker, TravelerPicker } from '../components/Traveler.tsx'
 import { LEVELS, STARTS_AS_BEGINNER } from '../school/levels.ts'
 import { dailySplit } from '../study/session.ts'
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
@@ -28,6 +30,9 @@ export default function Onboarding() {
   const [homeCity, setHomeCity] = useState('')
   const [level, setLevel] = useState<EnglishLevel>('zero')
   const [character, setCharacter] = useState<CharacterChoice>('male')
+  // The illustrated traveler (developer mode); its emoji character goes along for the rest of the app.
+  const [traveler, setTraveler] = useState(1)
+  const dev = useDevMode()
   const [pet, setPet] = useState<PetChoice>('dog')
   const [petName, setPetName] = useState('')
   const [motorhomeName, setMotorhomeName] = useState('')
@@ -64,7 +69,8 @@ export default function Onboarding() {
 
   async function finish() {
     const profile: Profile = {
-      id: 'me', name: name.trim(), homeCity: homeCity.trim() || undefined, level, character, pet, petName: pet === 'none' ? undefined : petName.trim() || undefined,
+      id: 'me', name: defaultTravelerName(name, dev ? traveler : travelerOf({ character })), homeCity: homeCity.trim() || undefined, level, character, pet, petName: defaultPetName(petName, pet),
+      traveler: dev ? traveler : undefined,
       motorhomeName: motorhomeName.trim() || 'Motorhome', language: 'en', createdAt: new Date(),
     }
     const settings = await getSettings()
@@ -103,7 +109,7 @@ export default function Onboarding() {
           <h2>Quem é você?</h2>
           <label className="field">
             Como você se chama?
-            <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Seu nome" />
+            <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Opcional" />
           </label>
           <label className="field">
             De qual cidade você parte?
@@ -111,7 +117,7 @@ export default function Onboarding() {
           </label>
           <HomeCityWarning name={homeCity} />
           <p className="muted">É a primeira parada da viagem. Depois a rota segue por São Paulo, Rio de Janeiro e outras cidades até Nova York.</p>
-          <button className="button primary" disabled={!name.trim() || !!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
+          <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}
       {step === 2 && (
@@ -146,27 +152,37 @@ export default function Onboarding() {
       {step === 3 && (
         <div className="card">
           <h2>Quem vai dirigir?</h2>
-          <div className="choice-grid">
-            {CHARACTERS.map((c) => (
-              <button key={c.value} className="choice big-choice" aria-pressed={character === c.value} onClick={() => setCharacter(c.value)}>
-                <span className="big-emoji">{c.icon}</span>{c.label}
-              </button>
-            ))}
-          </div>
+          {dev ? (
+            <>
+              <p className="muted">Escolha o seu viajante. Ele aparece no mapa, na Caravana e no resto do app.</p>
+              <TravelerPicker value={traveler} onChange={(id) => { setTraveler(id); setCharacter(TRAVELERS.find((t) => t.id === id)?.character ?? 'male') }} />
+            </>
+          ) : (
+            <div className="choice-grid">
+              {CHARACTERS.map((c) => (
+                <button key={c.value} className="choice big-choice" aria-pressed={character === c.value} onClick={() => setCharacter(c.value)}>
+                  <span className="big-emoji">{c.icon}</span>{c.label}
+                </button>
+              ))}
+            </div>
+          )}
           <h2>Vai levar um pet?</h2>
-          <div className="choice-grid three">
-            {PETS.map((p) => (
-              <button key={p.value} className="choice big-choice" aria-pressed={pet === p.value} onClick={() => setPet(p.value)}>
-                <span className="big-emoji">{p.icon}</span>{p.label}
-              </button>
-            ))}
-          </div>
+          {dev ? <PetPicker value={pet} onChange={setPet} /> : (
+            <div className="choice-grid three">
+              {PETS.map((p) => (
+                <button key={p.value} className="choice big-choice" aria-pressed={pet === p.value} onClick={() => setPet(p.value)}>
+                  <span className="big-emoji">{p.icon}</span>{p.label}
+                </button>
+              ))}
+            </div>
+          )}
           {pet !== 'none' && (
             <label className="field">
               Nome do {pet === 'dog' ? 'cachorro' : 'gato'}
-              <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder="Opcional" />
+              <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={PET_NAMES[pet]} />
             </label>
           )}
+          {dev && <p className="muted">📷 Quer usar uma foto sua ou do seu pet? Depois, toque na sua foto no Início.</p>}
           <div className="row">
             <button className="button" onClick={() => setStep(2)}>Voltar</button>
             <button className="button primary" onClick={() => setStep(4)}>Continuar</button>

@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { featuresOpenedBy, type Milestone } from '../game/features.ts'
+import { useTripState } from '../game/useTrip.ts'
 
 // "🆕 Peças novas no painel": what a milestone (the CNH or a boss) just installed in the motorhome.
-// The Autoescola trails no longer wait for the trip, so only the panel parts are listed here.
+// A part already opened by a 🎫 voucher is not new. The Autoescola trails no longer wait for the trip, so only the panel parts are listed here.
 
 export default function NewParts({ milestone }: { milestone: Milestone }) {
-  const features = featuresOpenedBy(milestone)
+  const state = useTripState()
+  if (!state) return null
+  const features = featuresOpenedBy(milestone).filter((f) => !state.trip.kept?.has(f.id))
   if (!features.length) return null
   return (
     <div className="card new-parts">

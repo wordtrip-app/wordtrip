@@ -48,6 +48,20 @@ de partida (não pode ser um destino da rota: aviso e botão bloqueado, ver docs
 dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome → cards por dia (10–100) e
 minutos por dia (com explicação do pomodoro acima de 30 min). Níveis do zero, pré e iniciante ligam
 o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
+O nome do viajante e o do pet são opcionais: em branco, valem os nomes padrão (cada viajante
+desenhado tem o seu, 🧔 = Beto, 👩 = Lara; cachorro Caramelo, gato Mia; `game/traveler.ts`), e
+Ajustes também volta ao padrão se o campo ficar vazio.
+
+**Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro e em Ajustes, os
+emojis viram 8 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
+resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imagens em
+`public/mapa/personagens/`, com o corpo inteiro e o círculo `-c`). Perfil antigo: 🧔 = viajante 2,
+👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
+canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
+com a frase do motorhome ao lado numa linha só. Tocar na foto mostra o viajante e o pet ao lado do
+motorhome (cenário provisório: a capa) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
+foto sua e uma do pet (cortadas em quadrado de 256 px, guardadas no perfil e no seguro). Essas fotos
+aparecem só no Início.
 
 ## Início (`Home`), de cima para baixo
 
@@ -88,7 +102,9 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
    aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
    dos blocos no mapa ilustrado segue a mesma ordem.
-   O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
+   O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›". A
+   peça aberta por 🎫 voucher conta como instalada e sai da "Próxima"; na Aduana e no 📢 Quadro ela
+   não aparece de novo como peça nova.
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
 

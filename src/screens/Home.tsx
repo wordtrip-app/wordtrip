@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { HomeAvatar } from '../components/Traveler.tsx'
 import { Link } from 'react-router-dom'
 import Info, { InfoIcon } from '../components/Info.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
@@ -11,7 +12,7 @@ import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
-import { featuresByVoucher } from '../game/vouchers.ts'
+import { partsKeptOpen } from '../game/vouchers.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
 import { phases } from '../content/index.ts'
 import { db, getSettings, type BossAttempt, type EnglishLevel } from '../db/db.ts'
@@ -63,7 +64,7 @@ export default function Home() {
   })
 
   const trip = useLiveQuery(async () => {
-    const [days, cards, bosses, profile, settings, purchases, lessons] = await Promise.all([db.days.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings(), db.purchases.toArray(), db.schoolLessons.toArray()])
+    const [days, cards, bosses, profile, settings, purchases, lessons, songs] = await Promise.all([db.days.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings(), db.purchases.toArray(), db.schoolLessons.toArray(), db.detours.filter((d) => !!d.song).count()])
     const bonus = bonusKm(bosses)
     const km = totalKm(days, bonus)
     const route = routeCities(profile?.homeCity)
@@ -81,14 +82,14 @@ export default function Home() {
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
-      panel: keepOpen(tripState(bosses, profile?.level), featuresByVoucher(purchases)) }
+      panel: keepOpen(tripState(bosses, profile?.level), partsKeptOpen(purchases, songs)) }
   })
   useRememberOpenedBosses(trip?.current ? [trip.current] : undefined)
 
   return (
     <section className="screen home">
       <header className="hero">
-        <div className="home-cover">
+        <div className={`home-cover${dev ? ' mirror' : ''}`}>
           <img src={cover} alt="" width={1200} height={655} />
           <div className="home-cover-title">
             <p className="eyebrow">
@@ -98,10 +99,17 @@ export default function Home() {
           </div>
           <div className="home-cover-links">
             {!dev && trip?.current && <Link to="/mapa">🗺️ Ver no mapa</Link>}
-            <Link to="/sobre">ℹ️ Sobre</Link>
+            <Link to="/sobre" aria-label="Sobre">{dev ? 'ℹ️' : 'ℹ️ Sobre'}</Link>
           </div>
         </div>
-        <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}</p>
+        {dev && trip?.profile ? (
+          <div className="home-profile">
+            <HomeAvatar profile={trip.profile} />
+            <OneLine className="home-profile-text">O {trip.profile.motorhomeName} está pronto para mais um trecho.</OneLine>
+          </div>
+        ) : (
+          <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}</p>
+        )}
         {trip && (
           <div className="trip-stats">
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
