@@ -881,8 +881,11 @@ export const MANUAL: ManualGroup[] = [
         id: 'gravacoes',
         title: '🎙️ Suas gravações',
         bullets: [
-          'Mostra quanto espaço as gravações ocupam e deixa apagar todas.',
-          'Baixe tudo em .zip ou, no celular, compartilhe os áudios direto para o WhatsApp.',
+          'Mostra quantas gravações você tem e o espaço que ocupam, e deixa apagar todas.',
+          'No celular, dá para compartilhar os áudios direto para o WhatsApp.',
+          '**Vai trocar de aparelho?** Baixe tudo em .zip. No aparelho novo, carregue primeiro o seguro (ou sincronize com o Drive) e depois o .zip das gravações.',
+          'O nome de cada gravação leva o código do card, e assim ela volta sozinha para o lugar certo. Não mude os nomes dos arquivos.',
+          'Se já houver gravações no card, o app junta: a mais antiga fica como primeira e a mais nova como a mais recente.',
         ],
       },
       {

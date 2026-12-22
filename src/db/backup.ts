@@ -62,10 +62,11 @@ export async function restoreBackup(db: WordTripDB, backup: BackupFile): Promise
       const rows = backup.tables[table.name]
       if (Array.isArray(rows) && rows.length) await table.bulkPut(rows)
     }
-    // Own words are numbered on each device: a picture stays only if its number is still the same word.
+    // Own words are numbered on each device: a picture or a recording stays only if its number is still the same word.
     const kept = new Map((await db.explorer.toArray()).map((e) => [e.id, +e.createdAt]))
     const gone = ownWordsBefore.filter((e) => kept.get(e.id) !== +e.createdAt).map((e) => explorerSenseId(e.id!))
     await db.cardPictures.bulkDelete(gone)
+    await db.recordings.where('senseId').anyOf(gone).delete()
     // The restored file counts as the latest backup, so the reminder does not fire right away.
     const settings = await db.settings.get('app')
     if (settings) await db.settings.put({ ...settings, lastBackupAt: backup.exportedAt })

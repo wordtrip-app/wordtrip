@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../version.ts'
 import { Link } from 'react-router-dom'
-import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type CardPicture, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
+import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from '../game/traveler.ts'
 import { PetPicker, TravelerPicker } from '../components/Traveler.tsx'
@@ -20,9 +20,11 @@ import { FEATURES, featureStatus, milestoneText } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { getSyncState } from '../sync/sync.ts'
 import { dailySplit } from '../study/session.ts'
-import { recordingFiles, recordingsZip, zipFileName } from '../recordings/export.ts'
+import { cardWords, type ImportResult } from '../cardFiles.ts'
+import LoadZipButton from '../components/LoadZipButton.tsx'
+import { importRecordings, recordingFiles, recordingsZip, zipFileName } from '../recordings/export.ts'
 import { picturesZipName } from '../pictures/names.ts'
-import { importPictures, MAX_PICTURES, picturesZip, type ImportResult } from '../pictures/store.ts'
+import { importPictures, MAX_PICTURES, picturesZip } from '../pictures/store.ts'
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
 import { routeDestination } from '../game/homeCity.ts'
 import { SUGGESTIONS_FORM } from '../suggestions.ts'
@@ -410,111 +412,89 @@ function download(content: string | Blob, name: string, type: string) {
 /** Whether the share sheet takes the recordings as audio files (phones do; most computers don't). */
 const canShareAudio = (recordings: Recording[]) => {
   try {
-    return !!navigator.canShare?.({ files: recordingFiles(recordings.slice(0, 1)) })
+    return recordings.length > 0 && !!navigator.canShare?.({ files: recordingFiles(recordings.slice(0, 1), () => undefined) })
   } catch {
     return false
   }
 }
 
-/** The learner's voice recordings: how many there are and how to clear them. They stay on this device. */
-function RecordingsCard() {
-  const recordings = useLiveQuery(() => db.recordings.toArray())
-  const [confirm, setConfirm] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
-  if (!recordings?.length) return null
-  const mb = recordings.reduce((sum, r) => sum + r.audio.size, 0) / 1_000_000
-  return (
-    <details className="card settings-block">
-      <summary><h2>🎙️ Suas gravações</h2></summary>
-      <MoreText className="">{recordings.length} gravações da sua pronúncia, ocupando {mb.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para guardar ou mandar para alguém, exporte:</MoreText>
-      <div className="row">
-        <button onClick={async () => {
-          const blob = await recordingsZip(recordings)
-          const url = URL.createObjectURL(blob)
-          const link = document.createElement('a')
-          link.href = url
-          link.download = zipFileName(new Date())
-          link.click()
-          setTimeout(() => URL.revokeObjectURL(url), 10_000)
-          setMessage('📦 Arquivo .zip salvo nos downloads. Dá para subir no Google Drive ou mandar pelo WhatsApp como documento.')
-        }}>📦 Baixar tudo em .zip</button>
-        {canShareAudio(recordings) && (
-          <button onClick={async () => {
-            try {
-              await navigator.share({ files: recordingFiles(recordings), title: 'Minhas gravações do WordTrip' })
-            } catch {
-              // Cancelled: nothing to do.
-            }
-          }}>📤 Compartilhar os áudios</button>
-        )}
-      </div>
-      {message && <p className="muted" role="status">{message}</p>}
-      {confirm ? (
-        <div className="row">
-          <button className="button danger" onClick={() => { void db.recordings.clear(); setConfirm(false) }}>Sim, apagar todas</button>
-          <button onClick={() => setConfirm(false)}>Cancelar</button>
-        </div>
-      ) : <button onClick={() => setConfirm(true)}>Apagar todas as gravações</button>}
-    </details>
-  )
-}
+const megabytes = (blobs: Blob[]) =>
+  (blobs.reduce((sum, b) => sum + b.size, 0) / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })
 
-const count = (n: number) => `${n} ${n === 1 ? 'imagem' : 'imagens'}`
-
-/** What happened to a loaded .zip of pictures, in one message. */
-function importMessage({ saved, noCard, unreadable, overLimit }: ImportResult): string {
-  if (!saved && !noCard && !unreadable && !overLimit) return 'Este arquivo não tem imagens de cards do WordTrip.'
+/** What happened to a loaded .zip, in one message ("gravação"/"gravações", "imagem"/"imagens"). */
+const importMessage = (one: string, many: string) => ({ saved, noCard, unreadable, overLimit }: ImportResult): string => {
+  const count = (n: number) => `${n} ${n === 1 ? one : many}`
+  if (!saved && !noCard && !unreadable && !overLimit) return `Este arquivo não tem ${many} com o código do card.`
   return [
-    saved ? `✅ ${count(saved)} de volta nos cards.` : 'Nenhuma imagem foi carregada.',
+    saved ? `✅ ${count(saved)} de volta nos cards.` : `Nenhuma ${one} foi carregada.`,
     noCard ? `${count(noCard)} sem o card neste aparelho. Se for de palavra sua, carregue antes o seu seguro e tente de novo.` : '',
     overLimit ? `${count(overLimit)} de fora, por causa do limite de ${MAX_PICTURES}.` : '',
     unreadable ? `${count(unreadable)} com defeito.` : '',
   ].filter(Boolean).join(' ')
 }
 
-/** 📷 The learner's card pictures: how many, and the .zip that takes them to another device. Always there, to load on a new one. */
+/** Erases all the recordings or pictures, after a second tap. */
+function ClearAll({ label, onClear }: { label: string; onClear: () => void }) {
+  const [confirm, setConfirm] = useState(false)
+  if (!confirm) return <button className="button" onClick={() => setConfirm(true)}>{label}</button>
+  return (
+    <div className="row">
+      <button className="button danger" onClick={() => { onClear(); setConfirm(false) }}>Sim, apagar todas</button>
+      <button className="button" onClick={() => setConfirm(false)}>Cancelar</button>
+    </div>
+  )
+}
+
+/** 🎙️ The learner's voice recordings: how many, and the .zip that takes them to another device. Always there, to load on a new one. */
+function RecordingsCard() {
+  const recordings = useLiveQuery(() => db.recordings.toArray())
+  const [message, setMessage] = useState<string | null>(null)
+  if (!recordings) return null
+  return (
+    <details className="card settings-block">
+      <summary><h2>🎙️ Suas gravações</h2></summary>
+      <MoreText className="">{recordings.length} {recordings.length === 1 ? 'gravação' : 'gravações'} da sua pronúncia, ocupando {megabytes(recordings.map((r) => r.audio))} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para trocar de aparelho, baixe o .zip aqui e carregue-o no aparelho novo, depois do seguro. Cada gravação leva o código do card no nome e volta sozinha para o lugar: não mude os nomes.</MoreText>
+      <div className="row">
+        <button className="button" disabled={!recordings.length} onClick={async () => {
+          const file = download(await recordingsZip(recordings), zipFileName(new Date()), 'application/zip')
+          setMessage(`📦 ${file.name} salvo nos downloads. Dá para subir no Google Drive ou mandar pelo WhatsApp como documento.`)
+        }}>📦 Baixar tudo em .zip</button>
+        <LoadZipButton load={importRecordings} onLoad={setMessage} messageOf={importMessage('gravação', 'gravações')} />
+      </div>
+      {canShareAudio(recordings) && (
+        <button className="button" onClick={async () => {
+          try {
+            const { wordOf } = await cardWords()
+            await navigator.share({ files: recordingFiles(recordings, wordOf), title: 'Minhas gravações do WordTrip' })
+          } catch {
+            // Cancelled: nothing to do.
+          }
+        }}>📤 Compartilhar os áudios</button>
+      )}
+      {message && <p className="muted" role="status">{message}</p>}
+      {recordings.length > 0 && <ClearAll label="Apagar todas as gravações" onClear={() => void db.recordings.clear()} />}
+    </details>
+  )
+}
+
+/** 📷 The learner's card pictures: the same as the recordings. */
 function PicturesCard() {
   const pictures = useLiveQuery(() => db.cardPictures.toArray())
-  const [confirm, setConfirm] = useState(false)
-  const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   if (!pictures) return null
-  const mb = pictures.reduce((sum: number, p: CardPicture) => sum + p.image.size, 0) / 1_000_000
-
-  async function load(input: HTMLInputElement) {
-    const file = input.files?.[0]
-    input.value = ''
-    if (!file) return
-    setMessage(null)
-    setLoading(true)
-    try {
-      setMessage(importMessage(await importPictures(file)))
-    } catch {
-      setMessage('Não deu para abrir o arquivo. Escolha o .zip que o app salvou.')
-    }
-    setLoading(false)
-  }
-
   return (
     <details className="card settings-block">
       <summary><h2>📷 Suas imagens</h2></summary>
-      <MoreText className="">{pictures.length} de {MAX_PICTURES} imagens nos seus cards, ocupando {mb.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para trocar de aparelho, baixe o .zip aqui e carregue-o no aparelho novo, depois do seguro. Cada imagem leva o código do card no nome e volta sozinha para o lugar: não mude os nomes.</MoreText>
+      <MoreText className="">{pictures.length} de {MAX_PICTURES} imagens nos seus cards, ocupando {megabytes(pictures.map((p) => p.image))} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para trocar de aparelho, baixe o .zip aqui e carregue-o no aparelho novo, depois do seguro. Cada imagem leva o código do card no nome e volta sozinha para o lugar: não mude os nomes.</MoreText>
       <div className="row">
         <button className="button" disabled={!pictures.length} onClick={async () => {
           const file = download(await picturesZip(pictures), picturesZipName(new Date()), 'application/zip')
           setMessage(`📦 ${file.name} salvo nos downloads. Guarde o arquivo no Google Drive ou mande para o outro aparelho.`)
         }}>📦 Baixar tudo em .zip</button>
-        <label className="button">{loading ? 'Carregando…' : 'Carregar um .zip'}
-          <input type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden disabled={loading} onChange={(e) => void load(e.target)} />
-        </label>
+        <LoadZipButton load={importPictures} onLoad={setMessage} messageOf={importMessage('imagem', 'imagens')} />
       </div>
       {message && <p className="muted" role="status">{message}</p>}
-      {pictures.length > 0 && (confirm ? (
-        <div className="row">
-          <button className="button danger" onClick={() => { void db.cardPictures.clear(); setConfirm(false) }}>Sim, apagar todas</button>
-          <button className="button" onClick={() => setConfirm(false)}>Cancelar</button>
-        </div>
-      ) : <button className="button" onClick={() => setConfirm(true)}>Apagar todas as imagens</button>)}
+      {pictures.length > 0 && <ClearAll label="Apagar todas as imagens" onClear={() => void db.cardPictures.clear()} />}
     </details>
   )
 }

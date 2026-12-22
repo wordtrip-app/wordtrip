@@ -22,11 +22,13 @@ describe('zip', () => {
   })
 
   it('reads its own files back, and skips folders, hidden files and damaged entries', async () => {
+    const when = new Date(2026, 11, 2, 14, 35, 8)
     const data = new TextEncoder().encode('hello')
-    const zip = buildZip([{ name: 'fotos/a.txt', data }, { name: 'fotos/', data: new Uint8Array() }, { name: '__MACOSX/fotos/._a.txt', data }, { name: 'bad.txt', data }])
+    const zip = buildZip([{ name: 'fotos/a.txt', data, date: when }, { name: 'fotos/', data: new Uint8Array() }, { name: '__MACOSX/fotos/._a.txt', data }, { name: 'bad.txt', data }])
     const text = new TextDecoder('latin1').decode(zip)
     zip[text.indexOf('bad.txt') + 7] ^= 0xff
     const entries = await readZip(zip)
+    expect(+entries[0].date!).toBe(+when)
     expect(entries.map((e) => e.name)).toEqual(['fotos/a.txt'])
     expect(entries[0].data).toEqual(data)
   })
@@ -53,7 +55,7 @@ describe('zip', () => {
 describe('recording names', () => {
   it('names files by word, slot and day', () => {
     const r = { id: 'x', senseId: 'x', slot: 'first', audio: new Blob([], { type: 'audio/webm;codecs=opus' }), at: new Date(2026, 11, 2) } as Recording
-    expect(recordingFileName(r, 'Good morning!')).toBe('good-morning-primeira-2026-12-02.webm')
+    expect(recordingFileName({ ...r, senseId: 'en:phr:good-morning' }, 'Good morning!')).toBe('good-morning-primeira-2026-12-02__en_phr_good-morning.webm')
     expect(audioExtension('audio/mp4')).toBe('m4a')
   })
 })

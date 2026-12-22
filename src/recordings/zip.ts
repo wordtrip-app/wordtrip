@@ -30,6 +30,10 @@ function dosDateTime(d: Date): [number, number] {
   return [time, date]
 }
 
+/** The date back from its two DOS numbers. */
+const fromDos = (time: number, date: number) =>
+  new Date((date >> 9) + 1980, ((date >> 5) & 15) - 1, date & 31, time >> 11, (time >> 5) & 63, (time & 31) * 2)
+
 /** Builds a .zip file with the given entries. Names are stored as UTF-8. */
 export function buildZip(entries: ZipEntry[]): Uint8Array {
   const encoder = new TextEncoder()
@@ -114,6 +118,7 @@ export async function readZip(zip: Uint8Array): Promise<ZipEntry[]> {
   let at = view.getUint32(end + 16, true)
   for (let i = 0; i < count && at + 46 <= zip.length && view.getUint32(at, true) === 0x02014b50; i++) {
     const method = view.getUint16(at + 10, true)
+    const date = fromDos(view.getUint16(at + 12, true), view.getUint16(at + 14, true))
     const crc = view.getUint32(at + 16, true)
     const packed = view.getUint32(at + 20, true)
     const size = view.getUint32(at + 24, true)
@@ -127,7 +132,7 @@ export async function readZip(zip: Uint8Array): Promise<ZipEntry[]> {
     const raw = zip.slice(start, start + packed)
     try {
       const data = method === 0 ? raw : method === 8 ? await inflate(raw) : null
-      if (data && data.length === size && crc32(data) === crc) entries.push({ name, data })
+      if (data && data.length === size && crc32(data) === crc) entries.push({ name, data, date })
     } catch {
       // A damaged entry: the others still load.
     }

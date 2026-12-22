@@ -56,7 +56,7 @@ baixar do Drive.
 - "Seguro" é o **backup**: um arquivo JSON `wordtrip-seguro-AAAA-MM-DD.json` com todas as tabelas
   exceto `recordings` e `cardPictures` (`LOCAL_ONLY_TABLES`; valem também para o Drive e a exportação). Datas gravadas como `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo
   de versão mais nova é recusado com aviso.
-- **Carregar** substitui tudo (tabelas desconhecidas são ignoradas; gravações e imagens ficam, menos a imagem de uma palavra do aluno cujo número virou outra palavra) e conta como
+- **Carregar** substitui tudo (tabelas desconhecidas são ignoradas; gravações e imagens ficam, menos as de uma palavra do aluno cujo número virou outra palavra) e conta como
   backup em dia. Dá para carregar em Ajustes ou na primeira tela do cadastro (pula a configuração);
   os dois usam `loadBackupText` (`db/loadBackup.ts`), que também atualiza dados antigos (km, trilha
   de números).
