@@ -10,7 +10,7 @@ export const sportsPack: Pack = {
   name: 'Esportes',
   about: 'Futebol, academia, campeonatos e o vocabulário de quem torce e de quem joga.',
   souvenir: { icon: '🏆', name: 'Ímã da taça' },
-  boss: { icon: '🧑‍⚖️', name: 'O Juiz Apitador', about: 'Um árbitro que apita tudo e só deixa o jogo seguir quando você acerta as palavras do esporte.' },
+  boss: { icon: '👦🏽', name: 'Pedrinho, o craque do campinho', about: 'Tem 10 anos, joga bola no campinho do posto todo fim de tarde e nunca perdeu uma embaixadinha. Só passa a bola para quem acerta as palavras do esporte.' },
   senses: [
     word('soccer', 'noun', 'ˈsɑːkɚ', 'ˈsɒkə', 'futebol', 'a game in which two teams kick a ball and try to get it into a goal', 'jogo em que dois times chutam uma bola e tentam colocá-la no gol',
       ['In Brazil, ____ is the most popular sport.', 'soccer', 'No Brasil, o futebol é o esporte mais popular.', 'present simple'], ['sports'], ['football']),
