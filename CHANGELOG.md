@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.181 | 22/12 | #PRNUM | Melhoria | Baralhos de Países (só no modo desenvolvedor): botão Traduzir mostra cada pista e o nome do país em português, e no modo iniciante a tradução já vem aberta |
+| 1.181 | 22/12 | #268 | Melhoria | Baralhos de Países (só no modo desenvolvedor): botão Traduzir mostra cada pista e o nome do país em português, e no modo iniciante a tradução já vem aberta |
 | 1.180 | 22/12 | #266 | Melhoria | Mapa: Autoescola e Painel saem de cima do mapa e vão para a barra de abas (Mapa, Roteiro, Autoescola, Painel); imagens de mais 7 pacotes e dos 4 baralhos de Países (só no modo desenvolvedor) |
 | 1.179 | 22/12 | #265 | Novidade | Modo desenvolvedor com perfil de teste próprio (outro banco, nasce como cópia da viagem, Drive desligado): nada se mistura com a viagem de verdade |
 | 1.178 | 22/12 | #264 | Conteúdo | Lojinha (só no modo desenvolvedor): pacotes Trabalho 1 (profissões e escritório, Do dia a dia), 2 (entrevista e carreira, Especiais) e 3 (RH e contratos, Premium); 30 palavras cada |
