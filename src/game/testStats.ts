@@ -24,7 +24,9 @@ export interface TestStats {
   retakes: TestTry[]
   passed: boolean
   best: number
-  /** Average of every finished try (until passing and retakes), 1 decimal; tries left in the middle stay out. */
+  /** The finished try with the best score (the first one to reach it); undefined if every try was left in the middle. */
+  bestTry?: TestTry
+  /** Average of every finished try (until passing and retakes), rounded; tries left in the middle stay out. */
   average?: number
   last: Date
 }
@@ -48,26 +50,39 @@ export function testStats(attempts: BossAttempt[]): TestStats[] {
       const firstPass = all.findIndex((t) => t.passed)
       const tries = firstPass < 0 ? all : all.slice(0, firstPass + 1)
       const retakes = firstPass < 0 ? [] : all.slice(firstPass + 1)
+      const finished = all.filter((t) => !t.unfinished)
       return {
         id,
         tries,
         retakes,
         passed: firstPass >= 0,
         best: Math.max(...all.map((t) => t.pct)),
-        average: averageOf(all.filter((t) => !t.unfinished).map((t) => t.pct)),
+        bestTry: finished.reduce<TestTry | undefined>((best, t) => (!best || t.pct > best.pct ? t : best), undefined),
+        average: averageOf(finished.map((t) => t.pct)),
         last: sorted[sorted.length - 1].at,
       }
     })
     .sort((a, b) => b.last.getTime() - a.last.getTime())
 }
 
-/** Average of the scores with 1 decimal (87.5); undefined when there is none. */
+/** Average of the scores, rounded; undefined when there is none. */
 function averageOf(scores: number[]): number | undefined {
-  return scores.length ? Math.round((scores.reduce((sum, p) => sum + p, 0) / scores.length) * 10) / 10 : undefined
+  return scores.length ? Math.round(scores.reduce((sum, p) => sum + p, 0) / scores.length) : undefined
 }
 
-/** A score in the Brazilian way, with at most 1 decimal: "87,5%", "100%". */
-export const pctText = (pct: number) => `${pct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`
+/**
+ * The date lines of a test. The best score only gets its own line when it came on another day:
+ * beaten and best on the same day say just "Vencido em"; while not beaten, a best score on the
+ * day of the last try says just "Melhor nota em".
+ */
+export function testDates({ tries, passed, bestTry, last }: TestStats): { label: string; date: string }[] {
+  const text = (d: Date) => d.toLocaleDateString('pt-BR')
+  const main = passed ? { label: 'Vencido em', date: text(tries[tries.length - 1].at) } : { label: 'Última prova em', date: text(last) }
+  if (!bestTry) return [main]
+  const best = { label: 'Melhor nota em', date: text(bestTry.at) }
+  if (best.date !== main.date) return [main, best]
+  return [passed ? main : best]
+}
 
 /** The message at the end of a retake, comparing the new score with the best one before it. */
 export interface RecordNote {

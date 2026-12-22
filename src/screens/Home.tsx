@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import Info, { InfoIcon } from '../components/Info.tsx'
@@ -8,10 +7,10 @@ import NoticeBoard from '../components/NoticeBoard.tsx'
 import type { Notice } from '../game/notices.ts'
 import MoreText from '../components/MoreText.tsx'
 import { OneLine } from '../components/OneLine.tsx'
-import { BLOCK_VISIBLE, blockButtons, type BlockId } from '../game/practice.ts'
+import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
-import { FEATURES, featureStatus, type FeatureId, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
+import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { featuresByVoucher } from '../game/vouchers.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
 import { phases } from '../content/index.ts'
@@ -78,7 +77,7 @@ export default function Home() {
     // No current city: the motorhome waits at the customs (🛂 Aduana) of a leg.
     const customs = current ? null : pendingCustoms(route, bosses)
     const customsTryAt = customs ? nextTryAt(customsId(customs), bosses, now) : null
-    return { km, customs, frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
+    return { km, customs, frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, blockOrders: settings.blockOrders, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
@@ -185,16 +184,14 @@ export default function Home() {
       {trip && (
         <div className="card">
           <h2>🚗 Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e Who am I?, cada uma com desafios, mini chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem.</InfoIcon></h2>
-          <MoreText>Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser.</MoreText>
-          <ButtonBlock block="school" panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />
+          <ButtonBlock block="school" text="Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={dev} />
         </div>
       )}
 
       {trip && (
         <div className="card">
           <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🖌️ Funilaria, 🧤 Porta-luvas, 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças.</InfoIcon></h2>
-          <MoreText>As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões.</MoreText>
-          <ButtonBlock block="panel" panel={trip.panel} homeCity={trip.profile?.homeCity} dev={dev} />
+          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={dev} />
           <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />
         </div>
       )}
@@ -265,38 +262,6 @@ function StatTile({ icon, value, unit }: { icon: string; value: string; unit: st
       <small>{unit}</small>
     </span>
   )
-}
-
-/** A block of buttons (Autoescola or Painel): the first ones, and the rest behind "Ver todas". */
-function ButtonBlock({ block, panel, homeCity, dev }: { block: BlockId; panel: ReturnType<typeof tripState>; homeCity?: string; dev: boolean }) {
-  const [all, setAll] = useState(false)
-  const buttons = blockButtons(block, panel, dev)
-  const shown = all ? buttons : buttons.slice(0, BLOCK_VISIBLE)
-  return (
-    <>
-      <div className="gym-grid">
-        {shown.map((b) => b.status === 'open'
-          ? <Link key={b.id} className="button" to={b.to}>{b.icon} {b.label}</Link>
-          : (
-            // Locked, but it still opens: the page shows a peek of what is coming.
-            <Link key={b.id} className="button feature-locked" to={b.to}>
-              <span>🔒 {b.icon} {b.label}</span>
-              <OneLine className="lock-when">{lockWhen(b.id as FeatureId, homeCity)}</OneLine>
-            </Link>
-          ))}
-      </div>
-      {buttons.length > BLOCK_VISIBLE && (
-        <button type="button" className="practice-toggle" onClick={() => setAll(!all)} aria-expanded={all}>
-          {all ? '▴ Mostrar menos' : `▾ Ver todas (${buttons.length})`}
-        </button>
-      )}
-    </>
-  )
-}
-
-/** "chefão de Foz do Iguaçu" or "Aduana do B1", under a 🔒 button. */
-function lockWhen(id: FeatureId, homeCity?: string): string {
-  return milestoneText(FEATURES.find((f) => f.id === id)!.opens, homeCity).replace(/^(vencer|passar na) (o |a )?/, '')
 }
 
 /** "4 de 11 peças · Próxima: Oficina, ao vencer o chefão de São Paulo". */

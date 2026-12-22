@@ -300,6 +300,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'As trilhas ficam no bloco **🚗 Autoescola** do Início: Gramática, Coringas, Números, Direções, Ditado, IPA, Who am I? e 🪪 Habilitação.',
           'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
+          '**Mude a ordem do seu jeito:** segure um botão, arraste para o lugar que quiser e toque em ✔ Pronto. Os 4 de cima aparecem sempre. **↺ Ordem do app** volta ao padrão. Os botões com 🔒 ficam no fim e, quando abrem, entram depois dos seus.',
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',
@@ -420,6 +421,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'As ferramentas da viagem ficam no bloco **🎛️ Painel do motorhome** do Início: Revisões, Oficina, Favoritos, Lojinha, Funilaria, Porta-luvas, Hotel, Caravana e Rádio.',
           'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim.',
+          '**Mude a ordem do seu jeito:** segure um botão, arraste para o lugar que quiser e toque em ✔ Pronto. Os 4 de cima aparecem sempre. **↺ Ordem do app** volta ao padrão. Os botões com 🔒 ficam no fim e, quando abrem, entram depois dos seus.',
           'O painel começa simples e ganha uma peça nova a cada conquista. A lojinha, os Favoritos, a Funilaria e o Porta-luvas ficam abertos desde o começo.',
           'O botão com 🔒 mostra o que o abre e, tocando, você dá uma espiada: o que a peça faz, um exemplo e quantas cidades faltam.',
           'Ao vencer um chefão, aparece o cartão 🆕 Peças novas.',
@@ -732,7 +734,8 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '🧗 Palavras mais difíceis',
             bullets: [
-              'Até 30, separadas por tema: primeiro os temas com mais palavras 🔴, depois os que somam mais erros, depois os com mais palavras, depois em ordem alfabética.',
+              'Até 30, separadas por tema. No topo fica o tema com a palavra 🔴 de mais erros, tenha ele uma palavra ou várias; no empate, vale a segunda palavra, depois o tema com mais palavras e a ordem alfabética.',
+              'Dentro do tema, as 🔴 vêm primeiro e depois as com mais erros.',
               'Erros de forma ficam de fora.',
             ],
           },
@@ -753,7 +756,9 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '📝 Provas',
             bullets: [
-              'Cada prova, com tentativas, melhor nota, média geral (todas as tentativas terminadas; as que você deixou no meio ficam fora) e evolução.',
+              'Cada prova mostra as notas até passar, as refeitas, as datas e a média geral. A prova que você deixou no meio (🚪) conta como tentativa, mas fica fora da média.',
+              'Só a melhor nota ganha cor: verde se passou, vermelha se ainda não. A data da melhor nota só aparece quando é diferente da data da vitória (ou da última prova).',
+              'Nas trilhas aparecem a melhor nota e a data em que você venceu.',
               'Os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo.',
               'Os mini chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
             ],

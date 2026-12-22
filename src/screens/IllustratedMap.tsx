@@ -486,10 +486,11 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
 
 /** The buttons of 🚗 Autoescola or 🎛️ Painel do motorhome, all of them: a locked one opens its peek. */
 function BlockSheet({ block }: { block: BlockId }) {
+  const orders = useLiveQuery(async () => (await getSettings()).blockOrders)
   const state = useTripState()
   const dev = useDevMode()
   if (!state) return <p>Carregando…</p>
-  const buttons = blockButtons(block, state.trip, dev)
+  const buttons = blockButtons(block, state.trip, dev, orders?.[block])
   return (
     <>
       <img className="imap-block-cover" src={coverPicture(block) ?? undefined} alt="" />

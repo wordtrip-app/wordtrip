@@ -82,6 +82,12 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
    Botões em 2 colunas; com número ímpar, o último ocupa a linha inteira (`.gym-grid`, só CSS).
+   **Ordem do aluno** (`components/ButtonBlock.tsx`, `settings.blockOrders`): segurar um botão
+   aberto (0,45 s) abre o bloco inteiro e deixa arrastar; "solte aqui" marca o lugar e uma linha
+   mostra os 4 que aparecem sempre. Cada soltura já salva; **✔ Pronto** sai e **↺ Ordem do app**
+   volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
+   aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
+   dos blocos no mapa ilustrado segue a mesma ordem.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
@@ -184,8 +190,13 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
   100%; o selo 🌟 Lenda da Estrada com a data quando completo).
 - 📝 Provas: cada prova no mesmo molde (`TestRow`): medalha ou 🏆 numa coluna fixa à esquerda;
   título em negrito com o resto do nome em cinza na mesma linha (o corte é no primeiro " · ", ex.:
-  **Tempos verbais** · Desafio 1 · Presente simples); embaixo, menor e em cinza, tentativas/melhor/
-  média geral ou a data em que venceu; nos chefões e provas, a linha "Até passar (N): ✘ 50% ✔ 80%".
+  **Tempos verbais** · Desafio 1 · Presente simples). Embaixo, uma informação por linha: "Até passar (3): 50% · 60% · 75%",
+  "Refeitas (2): 60% · 65%", "Vencido em", "Melhor nota em" e "Média geral: 62%". Só a melhor nota
+  da prova inteira (`bestTry`, a primeira a chegar nela) tem pílula: verde se passou, vermelha se não.
+  Datas (`testDates`): vitória e melhor nota no mesmo dia = só "Vencido em"; em dias diferentes, as
+  duas. Ainda não vencida: só "Melhor nota em" se foi no dia da última prova; senão "Última prova
+  em" e "Melhor nota em". 🚪 = saiu no meio. As trilhas (`schoolLessons`) só guardam a melhor nota e
+  a data da vitória, então mostram "Melhor nota" (com pílula) e "Vencido em".
   No retrátil 🏪 Lojinha, o título é só o nome do pacote (sem "Mini-chefão").
   Uma linha fina separa as provas.
 - Todo bloco do Dashboard tem um ⓘ no título (`Fold` com `info`) com a explicação; o texto
@@ -208,9 +219,11 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
   Palavras-coringa, 📓 Diário de bordo), da maior para a menor, **sem nomear palavras** (a revisão
   continua surpresa). Hoje inclui as atrasadas e a linha "35 no plano de hoje · 13 ficam para
   amanhã"; amanhã ganha "➕ Que não couberam hoje". Tocar de novo fecha.
-- 🧗 Palavras mais difíceis: até **30** (esquecimentos + erros, sem erros de forma), em sub-retráteis
-  por tema (primeiro tema da palavra; ordem: temas com mais palavras 🔴 primeiro, depois os que somam
-  mais erros, depois os com mais palavras, depois alfabética; "Outras" perde os empates), todos fechados, com o título "Tema · N" e o
+- 🧗 Palavras mais difíceis: até **30** (respostas erradas do histórico, provas incluídas, sem erros de forma; cada erro
+  conta uma vez), em sub-retráteis por tema (primeiro tema da palavra). Dentro do tema: 🔴 primeiro,
+  depois mais erros (`worstFirst`). O tema fica no lugar da sua primeira palavra; no empate, vale a
+  segunda, depois o tema com mais palavras, depois a ordem alfabética ("Outras" perde os empates).
+  Assim o tamanho do tema não muda a posição. Todos fechados, com o título "Tema · N" e o
   resumo do semáforo à direita; cada palavra no padrão dos favoritos: `🟡 1. look · olhar` e os
   erros alinhados à direita.
 
