@@ -8,7 +8,7 @@ import { formSlot } from './examples.ts'
 
 export type ErrorKind =
   | 'third-person' | 'extra-s' | 'past' | 'irregular-past' | 'participle' | 'ing' | 'plural' | 'singular' | 'base-form'
-  | 'spelling' | 'word' | 'choice'
+  | 'spelling' | 'word' | 'choice' | 'synonym'
 
 /** One wrong answer of a test, saved with the try. */
 export interface ExamMistake {
@@ -39,6 +39,7 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
   'base-form': { icon: '🔤', label: 'Forma base do verbo', topic: 'future-will', advice: 'Depois de will, can, to e do/does, o verbo fica na forma base.' },
   spelling: { icon: '✏️', label: 'Ortografia', advice: 'A palavra certa, com letras trocadas ou faltando.' },
   word: { icon: '🔄', label: 'Palavra trocada', advice: 'Outra palavra no lugar: vale reforçar o vocabulário.' },
+  synonym: { icon: '🪞', label: 'Sinônimo', advice: 'Uma palavra parecida com a do card: vale fixar a que ele pede.' },
   choice: { icon: '💬', label: 'Fala escolhida errada', advice: 'Na conversa, a fala menos natural: vale rever as frases da cidade.' },
 }
 
@@ -48,6 +49,12 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
  * Oficina; the Oficina suggests a Gramática round for the rule instead (grammarBoost.ts).
  */
 export const isFormError = (kind: ErrorKind | undefined): boolean => !!kind && !!ERROR_KINDS[kind].topic
+
+/**
+ * The learner knew the word: a form mistake, or (only in lessons, see synonym.ts) a synonym written
+ * on the card. Counts as "Difícil", never as a missed word.
+ */
+export const knewTheWord = (kind: ErrorKind | undefined): boolean => kind === 'synonym' || isFormError(kind)
 
 /** The kind of a wrong typed answer, compared with the lemma of the card. */
 export function errorKind(lemma: string, typedRaw: string, expectedRaw: string): ErrorKind {

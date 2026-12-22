@@ -23,8 +23,8 @@ export interface AnswerOutcome {
   typo: boolean
   usedTranslation: boolean
   usedHint: boolean
-  /** A wrong answer that was the right word in the wrong form (see isFormError). */
-  formError?: boolean
+  /** A wrong answer that was the right word in the wrong form, or a synonym of the card (see knewTheWord). */
+  knewTheWord?: boolean
 }
 
 export function finalScore(o: AnswerOutcome): number {
@@ -32,7 +32,7 @@ export function finalScore(o: AnswerOutcome): number {
   if (o.typo) score -= PENALTY.typo
   if (o.usedTranslation) score -= PENALTY.translation
   if (o.usedHint) score -= PENALTY.hint
-  if (!o.correct) score = Math.min(score, o.formError ? FORM_ERROR_CAP : WRONG_ANSWER_CAP)
+  if (!o.correct) score = Math.min(score, o.knewTheWord ? FORM_ERROR_CAP : WRONG_ANSWER_CAP)
   return clamp(score, 0, 10)
 }
 

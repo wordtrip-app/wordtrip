@@ -130,6 +130,20 @@ lugar de *does*), é erro real. Nas lições, erro de forma:
 Nas provas o erro de forma continua valendo como erro (nota, FSRS Again), mas também fica fora da
 Oficina.
 
+## Sinônimo do card (`synonym.ts`, `isCardSynonym`)
+
+Só nas lições (cards de estudo). Se a resposta errada é um dos **sinônimos cadastrados no card**
+(*client* no card de *customer*), escrito exatamente como está lá ou na forma que a frase pede
+(*clients* no lugar de *customers*, *asked* no lugar de *invited*), a pessoa sabia a ideia:
+- tarja amarela, sem som de erro: "Quase! … é um sinônimo. O card pede …";
+- conta como **Difícil**; numa revisão, volta em **1/4 do prazo anterior** (2 a 20 dias), como o
+  Difícil por ajuda;
+- não vai para a Oficina nem para as Palavras mais difíceis, e não conta como "digitou certo" para o
+  🟢. Grava `errorKind: 'synonym'` e `correct: false` (nos relatórios de acertos segue como não acerto).
+
+Sinônimo com letra trocada é erro. Nas **provas** nada muda: só vale a palavra do card e as
+alternativas cadastradas (`accepted`).
+
 ## Nota e FSRS (`scoring.ts`, `scheduler.ts`)
 
 - Quatro botões: **Errei (2) · Difícil (5) · Bom (8) · Fácil (10)**. Sem números visíveis.

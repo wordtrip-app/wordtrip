@@ -15,7 +15,8 @@ import AudioPair from '../components/AudioPair.tsx'
 import MoreText from '../components/MoreText.tsx'
 import RelatedWords from '../components/RelatedWords.tsx'
 import WordHero from '../components/WordHero.tsx'
-import { errorKind, isFormError } from '../study/errorKind.ts'
+import { errorKind, isFormError, knewTheWord, type ErrorKind } from '../study/errorKind.ts'
+import { isCardSynonym } from '../study/synonym.ts'
 import BlankAnswerPopup from '../components/BlankAnswerPopup.tsx'
 import CheerPopup from '../components/CheerPopup.tsx'
 import { applyKnownShortcut, applyReview, applySuperEasy } from '../study/scheduler.ts'
@@ -278,20 +279,24 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const isPhrase = sense.kind === 'phrase'
   const correct = check === 'correct' || check === 'typo'
   const shortcutConfirmed = knownAttempt && check === 'correct' && !usedTranslation && !usedHint
-  // What kind of mistake a wrong answer was; the right word in the wrong form counts as "Difícil".
-  const kind = check === 'wrong' && typed.trim() ? errorKind(sense.lemma, typed, example.answer) : undefined
+  // What kind of mistake a wrong answer was; the right word in the wrong form, or a synonym written
+  // on the card, counts as "Difícil".
+  const kindOf = (answer: string): ErrorKind | undefined => !answer.trim() ? undefined
+    : isCardSynonym(sense, answer, example.answer) ? 'synonym' : errorKind(sense.lemma, answer, example.answer)
+  const kind = check === 'wrong' ? kindOf(typed) : undefined
+  const synonym = kind === 'synonym'
   const formError = isFormError(kind)
   // How the card is answered: with automatic grading, typing unless the options were opened.
   const answerMode = auto ? (openedOptions ? 'choice' : 'typing') : mode
   const autoInput = {
-    correct, typed: !openedOptions, typo: check === 'typo', usedTranslation, usedHint, formError, isNew,
+    correct, typed: !openedOptions, typo: check === 'typo', usedTranslation, usedHint, formError, synonym, isNew,
     // On a review (already learned) the options are at most Difícil: the goal there is to recall alone.
     isReview: card.fsrs.state === State.Review,
     // With the Portuguese shown from the start, typing the word is a translation, not a recall.
     superEasyAllowed: !beginnerMode && !isPhrase,
   }
   const grade: AutoGrade | null = auto && answered ? autoGrade(autoInput) : null
-  const score = grade ? AUTO_SCORE[grade] : finalScore({ selfScore, correct, typo: check === 'typo', usedTranslation, usedHint, formError })
+  const score = grade ? AUTO_SCORE[grade] : finalScore({ selfScore, correct, typo: check === 'typo', usedTranslation, usedHint, knewTheWord: knewTheWord(kind) })
   // The card as it will be saved, recomputed while the slider moves, so the learner sees
   // the new traffic-light color and when the word comes back before pressing "Continuar".
   const updated = useMemo(() => {
@@ -300,14 +305,14 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
       ? applySuperEasy(card, answeredAt, () => superEasyRoll)
       : grade
         ? applyReview({ ...card, mode: answerMode }, autoRating(grade), score, correct, answeredAt, {
-          // Help or options on a review: the word comes back in a quarter of its interval (not a form slip).
+          // Help, options or a synonym on a review: the word comes back in a quarter of its interval (not a form slip).
           shrinkHard: autoInput.isReview && !formError,
         })
         : shortcutConfirmed
           ? applyKnownShortcut(card, answeredAt)
-          : applyReview({ ...card, mode }, toRating(score), score, correct, answeredAt)
+          : applyReview({ ...card, mode }, toRating(score), score, correct, answeredAt, { shrinkHard: autoInput.isReview && synonym })
     return { ...reviewed, seenExamples: nextSeen(sense.examples.length, card.seenExamples, exampleIndex) }
-  }, [answeredAt, grade, superEasyRoll, answerMode, shortcutConfirmed, card, mode, score, correct, formError, autoInput.isReview, sense.examples.length, exampleIndex])
+  }, [answeredAt, grade, superEasyRoll, answerMode, shortcutConfirmed, card, mode, score, correct, formError, synonym, autoInput.isReview, sense.examples.length, exampleIndex])
 
   function submit(answer: string) {
     setTyped(answer)
@@ -317,11 +322,12 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
     setCheck(result)
     setAnsweredAt(new Date())
     // A wrong answer is capped at 3 anyway, so start the slider in the "Errei" band; a form
-    // mistake (right word, wrong -s/-ed…) starts in "Difícil".
-    if (result === 'wrong') setSelfScore(answer.trim() && isFormError(errorKind(sense.lemma, answer, example.answer)) ? FORM_ERROR_START : 2)
+    // mistake (right word, wrong -s/-ed…) or a synonym starts in "Difícil".
+    if (result === 'wrong') setSelfScore(knewTheWord(kindOf(answer)) ? FORM_ERROR_START : 2)
     if (soundEffects) {
-      if (result === 'wrong') playWrong()
-      else playCorrect()
+      // A synonym is neither: no sound.
+      if (result !== 'wrong') playCorrect()
+      else if (kindOf(answer) !== 'synonym') playWrong()
     }
     // Let the effect finish before the word is read aloud.
     if (canSpeak()) window.setTimeout(() => speak(example.answer, accent, false, answerIpa(sense, example.answer, accent)), soundEffects ? 450 : 0)
@@ -360,12 +366,12 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
 
   const definitionAudio = <AudioPair text={sense.definition} accent={accent} label="Ouvir o significado" />
   const definitionPt = sense.definitionPt && <p className="pt-line">{sense.definitionPt}</p>
-  const tip = check === 'wrong' && typed.trim() ? grammarTip(sense.lemma, typed, example.answer) : null
+  const tip = check === 'wrong' && typed.trim() && !synonym ? grammarTip(sense.lemma, typed, example.answer) : null
 
   const sentence = (
     <p className="sentence">
       <TappableText text={before} onWord={setLookup} />
-      <span className={`gap ${answered ? (correct ? 'gap-ok' : 'gap-wrong') : ''}`}>
+      <span className={`gap ${answered ? (correct ? 'gap-ok' : synonym ? '' : 'gap-wrong') : ''}`}>
         {answered ? example.answer : usedHint ? hintFor(example.answer) : '____'}
       </span>
       <TappableText text={after ?? ''} onWord={setLookup} />
@@ -448,10 +454,11 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
 
       {answered && (
         <>
-          <p className={`verdict ${correct ? 'ok' : 'wrong'}`}>
+          <p className={`verdict ${correct ? 'ok' : synonym ? 'almost' : 'wrong'}`}>
             {check === 'correct' && '✔ Correto!'}
             {check === 'typo' && `✔ Quase! Você escreveu "${typed}"`}
-            {check === 'wrong' && (typed.trim() ? `✘ Você respondeu "${typed}". A resposta era "${example.answer}"` : `✘ A resposta era "${example.answer}"`)}
+            {synonym && `Quase! "${typed.trim()}" é um sinônimo. O card pede "${example.answer}"`}
+            {check === 'wrong' && !synonym && (typed.trim() ? `✘ Você respondeu "${typed}". A resposta era "${example.answer}"` : `✘ A resposta era "${example.answer}"`)}
           </p>
           {tip && (
             <div className="grammar-tip" role="note">
@@ -460,6 +467,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
               {tip.note && <p className="muted">{tip.note}</p>}
             </div>
           )}
+          {synonym && <p className="muted">Sua resposta não está errada, só não é a palavra que este card ensina. Conta como Difícil e não vai para a Oficina.</p>}
           {formError && <p className="muted">Você sabia a palavra e errou só a forma: conta como Difícil e não vai para a Oficina.</p>}
           {mnemonic && <p className="mnemonic">⚓ Sua âncora: {mnemonic.text}</p>}
 
