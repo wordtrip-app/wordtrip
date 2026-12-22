@@ -1,6 +1,6 @@
 import type { Sense, Topic } from '../content/types.ts'
 import { type ReviewEntry, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
-import { addLight, type Light } from '../study/scheduler.ts'
+import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 import { addFirm, type FirmCounts } from '../study/lights.ts'
 import { localDate } from '../study/session.ts'
 import { wordMiss } from '../workshop/workshop.ts'
@@ -172,53 +172,53 @@ export interface HardWord {
 export const HARDEST_LIMIT = 30
 
 /**
- * The words the learner gets wrong most often: forgotten (lapses) plus wrong answers. Form mistakes
- * (-s, -ed… on the right word) are left out: the word was known, the rule was missed.
+ * The words the learner gets wrong most often. Every miss, forgotten words and exams included, is
+ * one wrong answer in the history (FSRS lapses would count it twice). Form mistakes (-s, -ed… on
+ * the right word) are left out: the word was known, the rule was missed.
  */
 export function hardestWords(cards: StudyCard[], reviews: ReviewEntry[], senses: Map<string, Sense>, limit = HARDEST_LIMIT): HardWord[] {
   const wrong = new Map<string, number>()
   for (const r of reviews) if (wordMiss(r)) wrong.set(r.cardId, (wrong.get(r.cardId) ?? 0) + 1)
   return cards
-    .map((card) => ({ card, sense: senses.get(card.senseId), mistakes: (wrong.get(card.id) ?? 0) + card.fsrs.lapses }))
+    .map((card) => ({ card, sense: senses.get(card.senseId), mistakes: wrong.get(card.id) ?? 0 }))
     .filter((w): w is HardWord => !!w.sense && w.mistakes > 0)
     .sort((a, b) => b.mistakes - a.mistakes || a.card.fsrs.stability - b.card.fsrs.stability)
     .slice(0, limit)
 }
 
-/** How groupByTopic orders the themes; with neither option, alphabetical order of their names. */
-export interface TopicOrder<T> {
-  /** Themes with the most items first. */
-  biggestFirst?: boolean
-  /** Themes with urgent items come before all others, the most urgent items first. */
-  urgent?: (item: T) => boolean
-  /** Next, themes whose items weigh the most in total (e.g. the most mistakes), before size. */
-  weight?: (item: T) => number
+/** Which hard word needs attention first: the red ones, then the ones with the most mistakes. */
+export function worstFirst(a: HardWord, b: HardWord): number {
+  const red = (w: HardWord) => Number(lightOf(w.card.fsrs) === 'discovering')
+  return red(b) - red(a) || b.mistakes - a.mistakes
+}
+
+/** Compares two sorted lists by their first items, then the second ones…; if all tie, the longer list comes first. */
+function compareLists<T>(a: T[], b: T[], compare: (a: T, b: T) => number): number {
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    const order = compare(a[i], b[i])
+    if (order) return order
+  }
+  return b.length - a.length
 }
 
 /**
- * Items grouped by the first theme of their word; inside a group the order is kept. Themes are
- * sorted by `order` (urgent items, then total weight, then size), then by name; the words without
- * a theme ("Outras") lose every tie.
+ * Items grouped by the first theme of their word. Without `compare`, the items keep their order
+ * and the themes are alphabetical. With it, the items of each theme are sorted and each theme
+ * takes the place of its first item (ties: the second item…, then the bigger theme, then the
+ * name), so the size of a theme never pushes it up or down. "Outras" (no theme) loses every tie.
  */
-export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>, order: TopicOrder<T> = {}): { key: string; name: string; items: T[] }[] {
+export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: Record<Topic, string>, compare?: (a: T, b: T) => number): { key: string; name: string; items: T[] }[] {
   const groups = new Map<string, T[]>()
-  for (const item of items) {
+  for (const item of compare ? [...items].sort(compare) : items) {
     const key = senseOf(item).topics?.[0] ?? 'other'
     groups.set(key, [...(groups.get(key) ?? []), item])
   }
-  const nameOf = (key: string) => (key === 'other' ? 'Outras' : names[key as Topic])
-  const urgentCount = (list: T[]) => (order.urgent ? list.filter(order.urgent).length : 0)
-  const { weight } = order
-  const weightOf = (list: T[]) => (weight ? list.reduce((sum, item) => sum + weight(item), 0) : 0)
   return [...groups.entries()]
-    .map(([key, list]) => ({ key, name: nameOf(key), items: list, urgent: urgentCount(list), weight: weightOf(list) }))
+    .map(([key, list]) => ({ key, name: key === 'other' ? 'Outras' : names[key as Topic], items: list }))
     .sort((a, b) =>
-      b.urgent - a.urgent ||
-      b.weight - a.weight ||
-      (order.biggestFirst ? b.items.length - a.items.length : 0) ||
+      (compare ? compareLists(a.items, b.items, compare) : 0) ||
       Number(a.key === 'other') - Number(b.key === 'other') ||
       a.name.localeCompare(b.name, 'pt'))
-    .map(({ key, name, items }) => ({ key, name, items }))
 }
 
 export interface TopicStats {

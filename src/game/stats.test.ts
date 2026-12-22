@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats } from './stats.ts'
+import { accuracy, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type HardWord } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -75,9 +75,13 @@ describe('stats', () => {
   })
 
   it('ranks the hardest words by mistakes', () => {
-    const hard = hardestWords([card('a'), card('b', { lapses: 1 })], [review('a', false), review('a', false), review('b', true)], senses)
-    expect(hard.map((h) => h.sense.lemma)).toEqual(['apple', 'bus'])
-    expect(hard[0].mistakes).toBe(2)
+    const hard = hardestWords([card('b'), card('a')], [review('a', false), review('a', false), review('b', true), review('b', false)], senses)
+    expect(hard.map((h) => [h.sense.lemma, h.mistakes])).toEqual([['apple', 2], ['bus', 1]])
+  })
+
+  it('counts a forgotten word once, not as a wrong answer plus a lapse', () => {
+    expect(hardestWords([card('a', { lapses: 1 })], [review('a', false)], senses)[0].mistakes).toBe(1)
+    expect(hardestWords([card('a', { lapses: 1 })], [{ ...review('a', false), errorKind: 'third-person' }], senses)).toEqual([])
   })
 
   it('leaves form mistakes (-s, -ed) out of the hardest words', () => {
@@ -92,29 +96,34 @@ describe('stats', () => {
     expect(groups.flatMap((g) => g.items)).toHaveLength(items.length + 1)
   })
 
-  it('can put the biggest themes first, ties in alphabetical order', () => {
+  describe('hard words by theme', () => {
     const base = [...senses.values()][0]
-    const s = (id: string, topic: Sense['topics'][number]) => ({ ...base, id, topics: [topic] })
-    const list = [s('a', 'food'), s('b', 'home'), s('c', 'home'), s('d', 'work'), s('e', 'work'), s('f', 'work'), s('g', 'animals')]
-    const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true })
-    expect(groups.map((g) => g.name)).toEqual(['trabalho', 'casa', 'animais', 'comida'])
-  })
+    const red = { state: State.Relearning, missed: true } as Partial<StudyCard['fsrs']>
+    const yellow = { state: State.Review, scheduled_days: 5 }
+    const hard = (topic: Sense['topics'][number] | undefined, mistakes: number, fsrs = yellow as Partial<StudyCard['fsrs']>): HardWord => ({ sense: { ...base, topics: topic ? [topic] : [] }, card: card('x', fsrs), mistakes })
+    const order = (list: HardWord[]) => groupByTopic(list, (w) => w.sense, TOPIC_PT, worstFirst).map((g) => g.name)
 
-  it('puts the themes with the most urgent (red) items first, then the biggest, then by name', () => {
-    const base = [...senses.values()][0]
-    const s = (id: string, topic: Sense['topics'][number] | undefined) => ({ ...base, id, topics: topic ? [topic] : [] })
-    const red = new Set(['b', 'c', 'g', 'h'])
-    const list = [s('a', 'food'), s('b', 'home'), s('c', 'home'), s('d', 'work'), s('e', 'work'), s('f', 'work'), s('g', 'animals'), s('h', undefined), s('i', 'health')]
-    const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true, urgent: (x) => red.has(x.id) })
-    expect(groups.map((g) => g.name)).toEqual(['casa', 'animais', 'Outras', 'trabalho', 'comida', 'saúde'])
-  })
-
-  it('puts the themes with the most mistakes second, after the red ones', () => {
-    const base = [...senses.values()][0]
-    const s = (id: string, topic: Sense['topics'][number], mistakes: number, red = false) => ({ ...base, id, topics: [topic], mistakes, red })
-    const list = [s('a', 'work', 1), s('b', 'work', 1), s('c', 'work', 1), s('d', 'food', 10), s('e', 'home', 1, true)]
-    const groups = groupByTopic(list, (x) => x, TOPIC_PT, { biggestFirst: true, urgent: (x) => x.red, weight: (x) => x.mistakes })
-    expect(groups.map((g) => g.name)).toEqual(['casa', 'comida', 'trabalho'])
+    it('puts one word with many mistakes above a theme with many easier words', () => {
+      expect(order([hard('food', 4), hard('food', 4), hard('food', 2), hard('food', 2), hard('home', 8)])).toEqual(['casa', 'comida'])
+    })
+    it('does not let the easy words of a theme pull its hardest one down', () => {
+      expect(order([hard('animals', 3), hard('work', 8), hard('work', 1), hard('work', 1), hard('work', 1)])).toEqual(['trabalho', 'animais'])
+    })
+    it('puts themes with red words first, by the mistakes of the red word and not by how many are red', () => {
+      expect(order([hard('health', 9), hard('food', 1, red), hard('food', 1, red), hard('home', 5, red)])).toEqual(['casa', 'comida', 'saúde'])
+    })
+    it('ignores the mistakes of a word that is no longer red when the theme has a red one', () => {
+      expect(order([hard('food', 9), hard('food', 1, red), hard('home', 5, red)])).toEqual(['casa', 'comida'])
+    })
+    it('breaks ties by the next word, then size, then name, "Outras" last', () => {
+      expect(order([hard('food', 3), hard('food', 1), hard('home', 3), hard('home', 2)])).toEqual(['casa', 'comida'])
+      expect(order([hard('food', 3), hard('home', 3), hard('home', 2)])).toEqual(['casa', 'comida'])
+      expect(order([hard(undefined, 3), hard('work', 3), hard('food', 3)])).toEqual(['comida', 'trabalho', 'Outras'])
+    })
+    it('lists the red words first inside the theme', () => {
+      const [group] = groupByTopic([hard('food', 9), hard('food', 1, red), hard('food', 2, red)], (w) => w.sense, TOPIC_PT, worstFirst)
+      expect(group.items.map((w) => w.mistakes)).toEqual([2, 1, 9])
+    })
   })
 
   it('sums a forecast day by where the words come from, overdue ones today', () => {

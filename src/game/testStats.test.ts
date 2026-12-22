@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cityTestsByLeg, pctText, realTries, recordNote, testStats, trailBossSummary } from './testStats.ts'
+import { cityTestsByLeg, realTries, recordNote, testDates, testStats, trailBossSummary } from './testStats.ts'
 
 const day = (n: number) => new Date(2026, 10, n, 12)
 
@@ -66,6 +66,30 @@ describe('city bosses by level', () => {
   })
 })
 
+describe('best try and dates', () => {
+  /** One test from [day, score] pairs; it is beaten at 70, and a null score was left in the middle. */
+  const test = (...tries: [number, number | null][]) => testStats(tries.map(([d, pct]) => ({ phaseId: 'en:a1:01', at: day(d), correct: pct ?? 0, total: 100, passed: (pct ?? 0) >= 70, unfinished: pct === null })))[0]
+  const lines = (...tries: [number, number | null][]) => testDates(test(...tries)).map((l) => `${l.label}: ${l.date}`)
+
+  it('marks a single best try, the first one with the best score', () => {
+    const beaten = test([1, 50], [2, 60], [6, 75], [7, 60], [8, 65])
+    expect(beaten.bestTry).toBe(beaten.tries[2])
+    expect(beaten.average).toBe(62)
+    const improved = test([1, 60], [2, 90], [3, 100], [4, 100])
+    expect(improved.bestTry).toBe(improved.retakes[0])
+    expect(test([1, null]).bestTry).toBeUndefined()
+  })
+  it('writes one date when the best score came on the same day', () => {
+    expect(lines([1, 50], [6, 75], [7, 65])).toEqual(['Vencido em: 06/11/2026'])
+    expect(lines([1, 60])).toEqual(['Melhor nota em: 01/11/2026'])
+  })
+  it('writes both dates when the days differ', () => {
+    expect(lines([13, 90], [15, 100])).toEqual(['Vencido em: 13/11/2026', 'Melhor nota em: 15/11/2026'])
+    expect(lines([1, 60], [3, 50])).toEqual(['Última prova em: 03/11/2026', 'Melhor nota em: 01/11/2026'])
+    expect(lines([1, null])).toEqual(['Última prova em: 01/11/2026'])
+  })
+})
+
 describe('average and record note', () => {
   it('averages every finished try, retakes included, leaving out the ones left in the middle', () => {
     const [stats] = testStats([
@@ -74,9 +98,7 @@ describe('average and record note', () => {
       { phaseId: 'en:a1:01', at: day(3), correct: 16, total: 20, passed: true },
       { phaseId: 'en:a1:01', at: day(4), correct: 18, total: 20, passed: true },
     ])
-    expect(stats.average).toBe(76.7)
-    expect(pctText(76.7)).toBe('76,7%')
-    expect(pctText(100)).toBe('100%')
+    expect(stats.average).toBe(77)
   })
   it('has no average when every try was left in the middle', () => {
     const [stats] = testStats([{ phaseId: 'school:cnh', at: day(1), correct: 0, total: 30, passed: false, unfinished: true }])

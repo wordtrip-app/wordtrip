@@ -701,11 +701,11 @@ a.button.feature-locked { cursor: pointer; }
 .test-medal { flex: 0 0 1.6em; text-align: center; font-size: 1.15rem; line-height: 1.3; }
 .test-body { flex: 1; min-width: 0; }
 .test-title { margin: 0; }
-.test-detail { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
-.test-tries { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.test-try { font-size: 0.85rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
-.test-try.ok { border-color: var(--green); }
-.test-try.wrong { border-color: var(--red); }
+.test-line { margin: 3px 0 0; font-size: 0.9rem; line-height: 1.75; }
+.test-label { color: var(--muted); }
+.test-best { padding: 1px 8px; border-radius: 999px; border: 1.5px solid; font-weight: 600; white-space: nowrap; }
+.test-best.ok { border-color: var(--green); }
+.test-best.wrong { border-color: var(--red); }
 
 /* Short map captions (city name, region, landmark) read better left-aligned: justifying a two-line
    caption spreads its few words across the line. */

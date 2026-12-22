@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { studyTime } from '../game/duration.ts'
 import ErrorCompare from '../components/ErrorCompare.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -13,7 +13,7 @@ import StackedBar from '../components/StackedBar.tsx'
 import { routeCities } from '../game/route.ts'
 import { weeklyCard } from '../share/cards.ts'
 import { allSenses, packs } from '../content/index.ts'
-import { cityTestsByLeg, medalFor, pctText, testStats, type TestStats } from '../game/testStats.ts'
+import { cityTestsByLeg, medalFor, testDates, testStats, type TestStats, type TestTry } from '../game/testStats.ts'
 import { grammarMisses } from '../game/errorCompare.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 import { BOSS_PASS_SHARE } from '../game/boss.ts'
@@ -35,7 +35,7 @@ import { useToday } from './useToday.ts'
 import { wordOrigin } from '../content/origin.ts'
 import { EXPLORER_PREFIX } from '../explorer/explorer.ts'
 import type { StudyCard } from '../db/db.ts'
-import { firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, type DayBar } from '../game/stats.ts'
+import { firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -148,13 +148,13 @@ export default function Dashboard() {
             )}
           </Fold>
 
-          <Fold title="🧗 Palavras mais difíceis" info="As palavras com mais erros, separadas por tema. Erros de forma (como -s ou -ed) ficam de fora. Toque numa palavra para abrir no dicionário.">
+          <Fold title="🧗 Palavras mais difíceis" info="As palavras com mais erros, separadas por tema. No topo fica o tema com a palavra vermelha de mais erros. Erros de forma (como -s ou -ed) ficam de fora. Toque numa palavra para abrir no dicionário.">
             {hard.length === 0 ? (
               <p className="muted">Nenhuma palavra difícil por enquanto. Quando você errar ou esquecer alguma, ela aparece aqui.</p>
             ) : (
               <>
                 <p className="muted">As {hard.length} palavras com mais erros (fora erros de forma, como -s ou -ed), por tema.</p>
-                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, { biggestFirst: true, urgent: (h) => lightOf(h.card.fsrs) === 'discovering', weight: (h) => h.mistakes }).map((group) => (
+                {groupByTopic(hard, (h) => h.sense, TOPIC_PT, worstFirst).map((group) => (
                   <details key={group.key} className="more-word hard-group">
                     <summary><span className="summary-line"><span>{capitalize(group.name)} · {group.items.length}</span> <span aria-hidden="true">{lightSummary(group.items.map((h) => lightOf(h.card.fsrs)))}</span></span></summary>
                     <ol className="hard-words">
@@ -232,9 +232,9 @@ function testName(id: string, route: City[]): string {
 /**
  * One test, always in the same shape so it reads well on a narrow phone: the medal (or 🏆) in its
  * own column; the title in bold with the rest of the name in grey on the same line ("**Tempos
- * verbais** · Desafio 1 · Presente simples"); the numbers below, smaller and grey; then the tries.
+ * verbais** · Desafio 1 · Presente simples"); the lines with scores and dates below.
  */
-function TestRow({ medal, name, detail, children }: { medal: string; name: string; detail: string; children?: ReactNode }) {
+function TestRow({ medal, name, children }: { medal: string; name: string; children: ReactNode }) {
   const cut = name.indexOf(' · ')
   const title = cut < 0 ? name : name.slice(0, cut)
   const rest = cut < 0 ? '' : name.slice(cut)
@@ -243,24 +243,33 @@ function TestRow({ medal, name, detail, children }: { medal: string; name: strin
       <span className="test-medal" aria-hidden="true">{medal}</span>
       <div className="test-body">
         <p className="test-title"><strong>{title}</strong>{rest && <span className="muted">{rest}</span>}</p>
-        <p className="test-detail">{detail}</p>
         {children}
       </div>
     </li>
   )
 }
 
-/** One line of tries, oldest first: ✔ passed, ✘ failed, 🚪 left in the middle. */
-function TryRow({ label, tries }: { label: string; tries: TestStats['tries'] }) {
+/** One line of a test: a grey label and its value ("Vencido em: 06/12/2026"). */
+function TestLine({ label, children }: { label: string; children: ReactNode }) {
+  return <p className="test-line"><span className="test-label">{label}:</span> {children}</p>
+}
+
+/** The best score of a test, the only one in color: green when it passes, red when it does not. */
+function BestScore({ pct, passed }: { pct: number; passed: boolean }) {
+  return <span className={`test-best ${passed ? 'ok' : 'wrong'}`}>{pct}%</span>
+}
+
+/** One line of tries, oldest first ("50% · 60% · 75%"); 🚪 was left in the middle. */
+function TryLine({ label, tries, best }: { label: string; tries: TestTry[]; best?: TestTry }) {
   return (
-    <span className="test-tries" aria-label={label}>
-      <span className="muted">{label}:</span>
+    <TestLine label={`${label} (${tries.length})`}>
       {tries.map((x, i) => (
-        <span key={i} className={`test-try ${x.passed ? 'ok' : 'wrong'}`} title={x.at.toLocaleDateString('pt-BR')}>
-          {x.unfinished ? '🚪' : x.passed ? '✔' : '✘'} {x.pct}%
-        </span>
+        <Fragment key={i}>
+          {i > 0 && ' · '}
+          {x.unfinished ? <span role="img" aria-label="saiu no meio">🚪</span> : x === best ? <BestScore pct={x.pct} passed={x.passed} /> : `${x.pct}%`}
+        </Fragment>
       ))}
-    </span>
+    </TestLine>
   )
 }
 
@@ -270,7 +279,7 @@ const scorePct = (right: number, total: number) => (total > 0 ? Math.floor((righ
 
 function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: ReturnType<typeof trailBossRecords>; route: City[] }) {
   return (
-    <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · ✔ aprovado · ✘ não passou · 🚪 saiu no meio.">
+    <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · só a melhor nota de cada prova fica colorida: verde se passou, vermelha se ainda não · 🚪 saiu no meio (fica fora da média).">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
       <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
       <TestGroup title="🏆 Chefão Final" tests={tests.filter((t) => isFinalId(t.id))} route={route} />
@@ -282,8 +291,10 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
             <summary>{TRAIL_ICON[trail]} Trilha {trail === 'IPA' ? 'de IPA' : trail === 'Ditado' ? 'do ditado' : trail === 'Direções' ? 'de Direções' : trail === 'Gramática' ? 'de Gramática' : trail === 'Palavras-coringa' ? 'de Palavras-coringa' : 'dos números'} <span className="muted">({list.length})</span></summary>
             <ul className="test-stats">
               {list.map((t) => (
-                <TestRow key={t.id} medal={medalFor(scorePct(t.best, t.total))} name={t.name}
-                  detail={`melhor ${scorePct(t.best, t.total)}%${t.passedAt ? ` · vencido em ${t.passedAt.toLocaleDateString('pt-BR')}` : ' · ainda não vencido'}`} />
+                <TestRow key={t.id} medal={medalFor(scorePct(t.best, t.total))} name={t.name}>
+                  <TestLine label="Melhor nota"><BestScore pct={scorePct(t.best, t.total)} passed={!!t.passedAt} /></TestLine>
+                  {t.passedAt && <TestLine label="Vencido em">{t.passedAt.toLocaleDateString('pt-BR')}</TestLine>}
+                </TestRow>
               ))}
             </ul>
           </details>
@@ -305,10 +316,11 @@ function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
   return (
     <ul className="test-stats">
       {tests.map((t) => (
-        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={isPackTest(t.id) ? packName(t.id) : testName(t.id, route)}
-          detail={`${t.passed ? `passou na ${t.tries.length}ª tentativa` : `${t.tries.length} ${t.tries.length === 1 ? 'tentativa' : 'tentativas'}`} · melhor ${t.best}%${t.average === undefined ? '' : ` · média geral ${pctText(t.average)}`}`}>
-          <TryRow label={t.passed ? `Até passar (${t.tries.length})` : 'Tentativas'} tries={t.tries} />
-          {t.retakes.length > 0 && <TryRow label={`Refeitas depois de aprovado (${t.retakes.length})`} tries={t.retakes} />}
+        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={isPackTest(t.id) ? packName(t.id) : testName(t.id, route)}>
+          <TryLine label="Até passar" tries={t.tries} best={t.bestTry} />
+          {t.retakes.length > 0 && <TryLine label="Refeitas" tries={t.retakes} best={t.bestTry} />}
+          {testDates(t).map((d) => <TestLine key={d.label} label={d.label}>{d.date}</TestLine>)}
+          {t.average !== undefined && <TestLine label="Média geral">{t.average}%</TestLine>}
         </TestRow>
       ))}
     </ul>

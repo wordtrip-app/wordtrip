@@ -323,6 +323,6 @@ das melhores marcas, sobre 300) e os mini chefões dos pacotes da lojinha. Nivel
   (comparado ao ano anterior), calculados do histórico: dias de estudo, dias cobertos, maior
   sequência, tempo, km, palavras novas, acertos (sem os de prova), cidades, provas e mini chefões
   das trilhas. Tempo: `33 min` → `2h05min` → `73 horas` (a partir de 24 h, `studyTime`).
-- **Prova (Dashboard → Provas):** por prova, tentativas até passar, refeitas à parte, melhor nota,
+- **Prova (Dashboard → Provas):** por prova, tentativas até passar, refeitas à parte, melhor nota e sua data,
   **média geral** (todas as tentativas terminadas, até passar e refeitas; as deixadas no meio 🚪
-  ficam fora; 1 casa decimal, "87,5%") e evolução; deixadas no meio aparecem como tal.
+  ficam fora; arredondada, "86%"). Formato das linhas em docs/05.
