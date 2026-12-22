@@ -88,10 +88,11 @@ export async function discardTripDraft(tripId: number): Promise<void> {
 
 /** Deletes a Passeio: its decks, its own words and their cards (📍 route words stay on the route). */
 export async function deleteTrip(tripId: number): Promise<void> {
-  await db.transaction('rw', db.detours, db.explorer, db.cards, async () => {
+  await db.transaction('rw', db.detours, db.explorer, db.cards, db.cardPictures, async () => {
     const entries = await db.explorer.filter((e) => e.tripId === tripId).toArray()
     const ownIds = entries.filter((e) => e.custom && e.id !== undefined).map((e) => explorerSenseId(e.id!))
     await db.cards.where('senseId').anyOf(ownIds).delete()
+    await db.cardPictures.bulkDelete(ownIds)
     await db.explorer.bulkDelete(entries.map((e) => e.id!))
     const decks = (await db.detours.toArray()).filter((d) => d.deck?.tripId === tripId)
     await db.detours.bulkDelete([tripId, ...decks.map((d) => d.id!)])

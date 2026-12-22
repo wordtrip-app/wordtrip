@@ -211,21 +211,28 @@ export function draftProblems(original: Sense, draft: Draft): string[] {
 
 // ---- The Funilaria page and the correction sent to the app --------------------------------------
 
-/** The two lists of the page: marked and not changed yet (oldest first), and personalized. */
-export function bodyshopLists(rows: Customization[]): { toDo: Customization[]; done: Customization[] } {
-  const toDo = rows.filter((r) => !r.editedAt).sort((a, b) => +a.markedAt - +b.markedAt)
-  const done = rows.filter((r) => r.editedAt)
-  return { toDo, done }
+/**
+ * The two lists of the page: marked and not changed yet (oldest first), and personalized. A card
+ * with the learner's picture counts as personalized, even with nothing else changed.
+ */
+export function bodyshopLists(rows: Customization[], pictures: string[] = []): { toDo: Customization[]; done: Customization[] } {
+  const pictured = new Set(pictures)
+  const known = new Set(rows.map((r) => r.senseId))
+  const toDo = rows.filter((r) => !r.editedAt && !pictured.has(r.senseId)).sort((a, b) => +a.markedAt - +b.markedAt)
+  const done = rows.filter((r) => r.editedAt || pictured.has(r.senseId))
+  const onlyPicture = pictures.filter((id) => !known.has(id)).map((senseId) => ({ senseId, markedAt: new Date(0) }))
+  return { toDo, done: [...done, ...onlyPicture] }
 }
 
 /** What was changed, short, for the tag of a personalized word ("2 frases · tradução"). */
-export function changeTags(c: Customization): string {
+export function changeTags(c: Customization, picture = false): string {
   const sentences = Object.keys(c.sentences ?? {}).length + (c.extra?.length ?? 0)
   return [
     sentences ? `${sentences} ${sentences === 1 ? 'frase' : 'frases'}` : '',
     c.translationPt !== undefined ? 'tradução' : '',
     c.definition !== undefined || c.definitionPt !== undefined ? 'significado' : '',
     c.synonyms !== undefined || c.antonym !== undefined || c.forms !== undefined ? 'mais' : '',
+    picture ? 'imagem' : '',
   ].filter(Boolean).join(' · ')
 }
 

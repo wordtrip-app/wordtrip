@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import CardPictureField from '../components/CardPictureField.tsx'
 import CardSkeleton from '../components/CardSkeleton.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -9,7 +10,9 @@ import { getPhaseOfSense, getRouteSensesByLemma } from '../content/index.ts'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import { normalizeWord } from '../dictionary/lemmatize.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
+import { explorerSenseId } from '../explorer/explorer.ts'
 import { newSkeleton, skeletonOfWord, skeletonProblems, wordOfSkeleton, type Skeleton } from '../explorer/skeleton.ts'
+import { deletePicture } from '../pictures/store.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 
 /** Completes an inbox word (or edits one) in the "esqueleto do card", or picks the route's sense. */
@@ -56,7 +59,10 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
   async function save() {
     if (!canSave || entry.id === undefined) return
     const base = { ...entry, status: 'ready' as const }
-    if (routeChoice) await db.explorer.put({ ...base, senseId: routeChoice, custom: undefined })
+    if (routeChoice) {
+      await db.explorer.put({ ...base, senseId: routeChoice, custom: undefined })
+      await deletePicture(explorerSenseId(entry.id))
+    }
     else await db.explorer.put({ ...base, word: skeleton.lemma.trim(), senseId: undefined, custom: wordOfSkeleton(skeleton) })
     onDone()
   }
@@ -108,6 +114,8 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
       )}
 
       {routeChoice === null && <CardSkeleton key={current} value={skeleton} onChange={setSkeleton} meanings={meanings} lockFirst={lockFirst && !!entry.custom} />}
+
+      {routeChoice === null && entry.id !== undefined && <div className="card study"><CardPictureField senseId={explorerSenseId(entry.id)} /></div>}
 
       {routeChoice === null && problems.length > 0 && <p className="muted small-note">Falta: {problems.join(' ')}</p>}
       <button className="primary" onClick={() => void save()} disabled={!canSave}>✔ Salvar palavra</button>

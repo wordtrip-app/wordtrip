@@ -26,15 +26,16 @@ interface Row { sense: Sense; row: Customization }
 export default function Bodyshop() {
   const rows = useLiveQuery(() => db.customizations.toArray())
   const cards = useLiveQuery(() => db.cards.toArray())
+  const pictures = useLiveQuery(() => db.cardPictures.toCollection().primaryKeys())
   const lights = useMemo(() => new Map((cards ?? []).map((c) => [c.senseId, lightOf(c.fsrs)])), [cards])
-  if (!rows || !cards) return <section className="screen"><p className="muted">Carregando…</p></section>
+  if (!rows || !cards || !pictures) return <section className="screen"><p className="muted">Carregando…</p></section>
 
   const withSense = (list: Customization[]): Row[] =>
     list.flatMap((row) => {
       const sense = getSense(row.senseId)
       return sense ? [{ sense, row }] : []
     })
-  const { toDo, done } = bodyshopLists(rows)
+  const { toDo, done } = bodyshopLists(rows, pictures)
   const marked = withSense(toDo)
   const edited = withSense(done)
 
@@ -42,7 +43,7 @@ export default function Bodyshop() {
     <section className="screen">
       <p className="eyebrow">🎛️ Painel do motorhome</p>
       <h1>🖌️ Funilaria</h1>
-      <MoreText>Personalize seus cards: frases, significado, traduções e âncora. Toque no 🖌️ ao lado da palavra no card (depois de responder, nos ⭐ Favoritos ou no Dicionário) para trazê-lo para cá, ou busque abaixo qualquer palavra que você já viu. O original do app fica guardado e o seu progresso não muda.</MoreText>
+      <MoreText>Personalize seus cards: frases, significado, traduções, âncora e uma imagem sua. Toque no 🖌️ ao lado da palavra no card (depois de responder, nos ⭐ Favoritos ou no Dicionário) para trazê-lo para cá, ou busque abaixo qualquer palavra que você já viu. O original do app fica guardado e o seu progresso não muda.</MoreText>
       <Search />
       <Fold open={marked.length > 0} title={<>📌 Para personalizar <span className="muted">· {marked.length}</span></>}>
         {marked.length === 0
@@ -66,7 +67,7 @@ export default function Bodyshop() {
             </summary>
             <ul className="favorite-list">
               {[...group.items].sort((a, b) => a.sense.lemma.localeCompare(b.sense.lemma, 'en')).map(({ sense, row }) => (
-                <WordRow key={sense.id} sense={sense} light={lights.get(sense.id)} side={<span className="bodyshop-tag">{changeTags(row)}</span>} />
+                <WordRow key={sense.id} sense={sense} light={lights.get(sense.id)} side={<span className="bodyshop-tag">{changeTags(row, pictures.includes(row.senseId))}</span>} />
               ))}
             </ul>
           </details>

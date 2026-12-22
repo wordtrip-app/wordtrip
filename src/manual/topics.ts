@@ -194,6 +194,7 @@ export const MANUAL: ManualGroup[] = [
           '**Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), nota de uso, o outro sotaque, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
           'Toque na ☆ no quadro da palavra para guardá-la nos ⭐ Favoritos.',
           'Toque na 🚨 quando tiver dificuldade com a palavra: ela acende e a palavra vai para a 🔧 Oficina, na frente da fila.',
+          'Pôs uma **📷 imagem sua** no card? Ela aparece ao lado da palavra depois que você responde. Toque para ampliar. Nas provas ela não aparece.',
           'Toque no 🖌️ para levar o card à **🖌️ Funilaria** e personalizá-lo do seu jeito. No meio do estudo ele só marca; depois, abra a 🖌️ Funilaria no 🎛️ Painel.',
           '**Erro de forma:** se você escreveu a palavra certa na forma errada (work no lugar de works), a resposta conta como Difícil, não pinta 🔴 e não vai para a Oficina.',
         ],
@@ -519,6 +520,7 @@ export const MANUAL: ManualGroup[] = [
           'Personalize os cards do app: a tradução, as frases, o significado, a ⚓ âncora, os sinônimos, o antônimo e as formas do verbo.',
           'Toque no 🖌️ no quadro da palavra do card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
           'Cada frase do app tem ✏️ Editar e ↺ Restaurar original. Você pode pôr até 2 frases suas, escritas por você ou trazidas pelo ↻, que sorteia frases de outros cards do app e do dicionário.',
+          '**📷 Sua imagem:** escolha uma foto ou figura que ajude a lembrar da palavra. O app corta um quadrado do centro, reduz e salva na hora. É 1 por card, até 500 no total. Dá para pôr também nas palavras suas (ao editar a palavra) e na estação ⚓ da 🔧 Oficina.',
           'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
           'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo e nos treinos.',
           '**Nas provas vale sempre o card original do app:** chefões, mini chefões, Aduana, Chefão Final, nivelamento e Zé Ferrugem não usam as suas frases nem as suas mudanças. O 🎧 Ditado e o ⚔️ Duelo também usam só o original.',
@@ -881,6 +883,16 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Mostra quanto espaço as gravações ocupam e deixa apagar todas.',
           'Baixe tudo em .zip ou, no celular, compartilhe os áudios direto para o WhatsApp.',
+        ],
+      },
+      {
+        id: 'imagens',
+        title: '📷 Suas imagens',
+        bullets: [
+          'Mostra quantas imagens você pôs nos cards e o espaço que ocupam, e deixa apagar todas.',
+          'Elas ficam só neste aparelho: não vão para o seguro nem para o Drive.',
+          '**Vai trocar de aparelho?** Baixe tudo em .zip. No aparelho novo, carregue primeiro o seguro (ou sincronize com o Drive) e depois o .zip das imagens.',
+          'O nome de cada imagem leva o código do card, e assim ela volta sozinha para o lugar certo. Não mude os nomes dos arquivos.',
         ],
       },
       {

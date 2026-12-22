@@ -27,6 +27,9 @@ export const NEWS: NewsItem[] = [
     action: { label: 'Abrir o Diário', to: '/diario' } },
   { id: 'button-order', version: '1.159', icon: '🎛️', title: 'Botões na sua ordem',
     text: 'Na 🚗 Autoescola e no 🎛️ Painel, segure um botão e arraste para deixar no topo o que você mais usa.' },
+  { id: 'card-picture', version: '1.166', icon: '📷', title: 'Sua imagem no card',
+    text: 'Palavra difícil de memorizar? Ponha uma imagem sua no card, na 🖌️ Funilaria ou na 🔧 Oficina. Ela aparece ao lado da palavra depois que você responde.',
+    action: { label: 'Abrir a Funilaria', to: '/funilaria' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

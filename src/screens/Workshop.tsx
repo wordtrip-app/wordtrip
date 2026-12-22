@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { SUGGESTED_ANCHORS } from '../content/en/anchorsA1.ts'
+import CardPictureField from '../components/CardPictureField.tsx'
 import Flag from '../components/Flag.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -212,6 +213,7 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
         rows={3}
         aria-label="Sua âncora"
       />
+      <CardPictureField senseId={sense.id} />
       <button className="button primary" onClick={() => void save()}>{value.trim() ? 'Salvar âncora' : 'Pular'}</button>
     </div>
   )

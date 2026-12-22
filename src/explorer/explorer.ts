@@ -126,7 +126,8 @@ export function groupByLetter<T>(items: T[], wordOf: (item: T) => string): { let
 export async function deleteEntry(entry: ExplorerEntry): Promise<void> {
   if (entry.id === undefined) return
   const id = entry.id
-  await db.transaction('rw', db.explorer, db.cards, async () => {
+  await db.transaction('rw', db.explorer, db.cards, db.cardPictures, async () => {
+    await db.cardPictures.delete(explorerSenseId(id))
     if (entry.custom) await db.cards.where('senseId').equals(explorerSenseId(id)).delete()
     await db.explorer.delete(id)
   })

@@ -39,6 +39,7 @@
 | `struggles` | senseId | palavras marcadas com 🚨 (vão para a Oficina; a marca sai no conserto) |
 | `customizations` | senseId | 🖌️ Funilaria: card marcado (`markedAt`) e o que o aluno mudou (`editedAt` e só os campos diferentes do app: tradução, significado, frases por posição, `extra`, sinônimos, antônimo, formas) |
 | `recordings` | `senseId#first/#latest` | áudios do aluno (**só no aparelho**) |
+| `cardPictures` | senseId | 📷 imagem do aluno no card, 512×512 (**só no aparelho**) |
 
 Mudança de esquema: sempre uma nova `this.version(n).stores({...})` com só as tabelas/índices novos.
 Nunca altere versões antigas. `getSettings()` espalha os padrões por cima do salvo, então campos
@@ -53,9 +54,9 @@ baixar do Drive.
 ## Seguro do motorhome (backup) — `src/db/backup.ts`
 
 - "Seguro" é o **backup**: um arquivo JSON `wordtrip-seguro-AAAA-MM-DD.json` com todas as tabelas
-  exceto `recordings`. Datas gravadas como `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo
+  exceto `recordings` e `cardPictures` (`LOCAL_ONLY_TABLES`; valem também para o Drive e a exportação). Datas gravadas como `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo
   de versão mais nova é recusado com aviso.
-- **Carregar** substitui tudo (tabelas desconhecidas são ignoradas; gravações ficam) e conta como
+- **Carregar** substitui tudo (tabelas desconhecidas são ignoradas; gravações e imagens ficam, menos a imagem de uma palavra do aluno cujo número virou outra palavra) e conta como
   backup em dia. Dá para carregar em Ajustes ou na primeira tela do cadastro (pula a configuração);
   os dois usam `loadBackupText` (`db/loadBackup.ts`), que também atualiza dados antigos (km, trilha
   de números).

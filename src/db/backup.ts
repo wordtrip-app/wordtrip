@@ -1,3 +1,4 @@
+import { explorerSenseId } from '../explorer/explorer.ts'
 import type { WordTripDB } from './db.ts'
 
 // "Seguro do motorhome": the whole progress saved to a JSON file and loaded back later.
@@ -39,8 +40,8 @@ export function decodeBackup(text: string): BackupFile {
   return file as BackupFile
 }
 
-/** Tables that stay on this device: the learner's voice recordings (audio would make the file huge). */
-export const LOCAL_ONLY_TABLES = new Set(['recordings'])
+/** Tables that stay on this device: the learner's voice recordings and card pictures (they would make the file huge). */
+export const LOCAL_ONLY_TABLES = new Set(['recordings', 'cardPictures'])
 
 /** The tables that go into a backup, the Drive sync and the data export. */
 export const backedUpTables = (db: WordTripDB) => db.tables.filter((t) => !LOCAL_ONLY_TABLES.has(t.name))
@@ -52,14 +53,19 @@ export async function createBackup(db: WordTripDB, now = new Date()): Promise<Ba
   return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now, tables }
 }
 
-/** Replaces everything in the database with the backup's contents. Unknown tables are ignored; recordings stay. */
+/** Replaces everything in the database with the backup's contents. Unknown tables are ignored; recordings and pictures stay. */
 export async function restoreBackup(db: WordTripDB, backup: BackupFile): Promise<void> {
   await db.transaction('rw', db.tables, async () => {
+    const ownWordsBefore = await db.explorer.toArray()
     for (const table of backedUpTables(db)) {
       await table.clear()
       const rows = backup.tables[table.name]
       if (Array.isArray(rows) && rows.length) await table.bulkPut(rows)
     }
+    // Own words are numbered on each device: a picture stays only if its number is still the same word.
+    const kept = new Map((await db.explorer.toArray()).map((e) => [e.id, +e.createdAt]))
+    const gone = ownWordsBefore.filter((e) => kept.get(e.id) !== +e.createdAt).map((e) => explorerSenseId(e.id!))
+    await db.cardPictures.bulkDelete(gone)
     // The restored file counts as the latest backup, so the reminder does not fire right away.
     const settings = await db.settings.get('app')
     if (settings) await db.settings.put({ ...settings, lastBackupAt: backup.exportedAt })
