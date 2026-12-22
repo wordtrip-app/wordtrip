@@ -18,10 +18,10 @@ describe('weighted score', () => {
     expect(finalScore({ ...base, correct: false })).toBe(3)
   })
   it('caps a form mistake (right word, wrong -s) at "Difícil" instead', () => {
-    expect(toRating(finalScore({ ...base, correct: false, formError: true }))).toBe(Rating.Hard)
-    expect(toRating(finalScore({ ...base, selfScore: 5, correct: false, formError: true }))).toBe(Rating.Hard)
+    expect(toRating(finalScore({ ...base, correct: false, knewTheWord: true }))).toBe(Rating.Hard)
+    expect(toRating(finalScore({ ...base, selfScore: 5, correct: false, knewTheWord: true }))).toBe(Rating.Hard)
     // The learner can still say they did not know it.
-    expect(toRating(finalScore({ ...base, selfScore: 2, correct: false, formError: true }))).toBe(Rating.Again)
+    expect(toRating(finalScore({ ...base, selfScore: 2, correct: false, knewTheWord: true }))).toBe(Rating.Again)
   })
   it('never goes below 0', () => {
     expect(finalScore({ ...base, selfScore: 2, typo: true, usedTranslation: true, usedHint: true })).toBe(0)

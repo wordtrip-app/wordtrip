@@ -174,7 +174,7 @@ export const HARDEST_LIMIT = 30
 /**
  * The words the learner gets wrong most often. Every miss, forgotten words and exams included, is
  * one wrong answer in the history (FSRS lapses would count it twice). Form mistakes (-s, -ed… on
- * the right word) are left out: the word was known, the rule was missed.
+ * the right word) and synonyms of the card are left out: the word was known.
  */
 export function hardestWords(cards: StudyCard[], reviews: ReviewEntry[], senses: Map<string, Sense>, limit = HARDEST_LIMIT): HardWord[] {
   const wrong = new Map<string, number>()

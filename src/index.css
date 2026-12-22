@@ -772,6 +772,7 @@ a.button.feature-locked { cursor: pointer; }
   --diff-bg: rgba(22, 163, 74, 0.25); --diff-text: #86efac;
 }
 .verdict.ok { background: var(--ok-bg); color: var(--ok-text); }
+.verdict.almost { background: color-mix(in srgb, var(--yellow) 22%, transparent); color: var(--text); }
 .verdict.wrong { background: var(--bad-bg); color: var(--bad-text); }
 .light-compact { padding: 0; background: none !important; }
 .study-meta .badge { background: transparent; border: 1px solid var(--border); color: var(--muted); }

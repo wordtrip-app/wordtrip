@@ -1,5 +1,5 @@
 import type { BossAttempt, ReviewEntry, Struggle, StudyCard, WorkshopSession } from '../db/db.ts'
-import { isFormError } from '../study/errorKind.ts'
+import { knewTheWord } from '../study/errorKind.ts'
 
 // "Oficina" 🔧: a reinforcement session for the words the learner really struggles with, using other
 // memory techniques (a memory hook, producing the word from Portuguese, dictation and writing
@@ -18,7 +18,7 @@ const DAY = 24 * 60 * 60 * 1000
  * - stubborn: missed on 3 different days in the last 30 days, or
  * - forgotten: known (right answer on an earlier day) and then missed, on 2 days in the last 60.
  * Only word mistakes count: a typo is a right answer, and a form mistake (-s, -ed…) means the word
- * was known (isFormError). Many misses on the same day count once. Words marked with 🚨 always go.
+ * was known (knewTheWord). Many misses on the same day count once. Words marked with 🚨 always go.
  */
 export const STUBBORN_DAYS = 3
 export const STUBBORN_WINDOW = 30
@@ -28,7 +28,7 @@ export const FORGOTTEN_WINDOW = 60
 type Answer = Pick<ReviewEntry, 'cardId' | 'at' | 'correct' | 'errorKind'>
 
 /** A miss that says the word itself is hard (not a form mistake). */
-export const wordMiss = (r: Pick<ReviewEntry, 'correct' | 'errorKind'>): boolean => !r.correct && !isFormError(r.errorKind)
+export const wordMiss = (r: Pick<ReviewEntry, 'correct' | 'errorKind'>): boolean => !r.correct && !knewTheWord(r.errorKind)
 
 const localDay = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
