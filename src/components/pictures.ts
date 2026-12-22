@@ -24,3 +24,8 @@ const COVERS: Record<string, string> = {
 export const coverPicture = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id]}.webp` : null)
 /** The round cut of the same cover, for its button (re-cut covers keep their first circle). */
 export const coverCircle = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id].replace(/-v\d+$/, '')}-c.webp` : null)
+
+/** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
+export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
+/** The illustrated dog or cat, whole body or round face. */
+export const petPicture = (pet: 'dog' | 'cat', round = false): string => `${MAP_PICTURES}personagens/${pet === 'dog' ? 'cachorro' : 'gato'}${round ? '-c' : ''}.webp`

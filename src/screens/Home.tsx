@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { HomeAvatar } from '../components/Traveler.tsx'
 import { Link } from 'react-router-dom'
 import Info, { InfoIcon } from '../components/Info.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
@@ -88,7 +89,7 @@ export default function Home() {
   return (
     <section className="screen home">
       <header className="hero">
-        <div className="home-cover">
+        <div className={`home-cover${dev ? ' mirror' : ''}`}>
           <img src={cover} alt="" width={1200} height={655} />
           <div className="home-cover-title">
             <p className="eyebrow">
@@ -98,10 +99,17 @@ export default function Home() {
           </div>
           <div className="home-cover-links">
             {!dev && trip?.current && <Link to="/mapa">🗺️ Ver no mapa</Link>}
-            <Link to="/sobre">ℹ️ Sobre</Link>
+            <Link to="/sobre" aria-label="Sobre">{dev ? 'ℹ️' : 'ℹ️ Sobre'}</Link>
           </div>
         </div>
-        <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}</p>
+        {dev && trip?.profile ? (
+          <div className="home-profile">
+            <HomeAvatar profile={trip.profile} />
+            <OneLine className="home-profile-text">O {trip.profile.motorhomeName} está pronto para mais um trecho.</OneLine>
+          </div>
+        ) : (
+          <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}</p>
+        )}
         {trip && (
           <div className="trip-stats">
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>

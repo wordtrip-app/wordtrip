@@ -24,6 +24,12 @@ export interface Profile {
   character: CharacterChoice
   pet: PetChoice
   petName?: string
+  /** The illustrated traveler (TRAVELERS id in game/traveler.ts); undefined = the one matching `character`. */
+  traveler?: number
+  /** The traveler's own photo for the Home profile picture (small round data URL), if they chose one. */
+  photo?: string
+  /** A photo of the traveler's own pet for the Home profile picture, if they chose one. */
+  petPhoto?: string
   motorhomeName: string
   /** Where the trip starts (phase 1), chosen on first launch. */
   homeCity?: string

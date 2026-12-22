@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.162 | 22/12 | #247 | Novidade | Viajantes desenhados no cadastro e em Ajustes, foto de perfil no Início com o viajante ao lado do motorhome e fotos próprias (só no modo desenvolvedor); nomes padrão quando o nome fica em branco |
 | 1.161 | 22/12 | #246 | Melhoria | Card com ícones em lugar fixo: faixa 🔊 🐢 ☆ 🚨 🖌️ no quadro da palavra, 🔊 🐢 nos títulos da frase e do significado; palavra, IPA e tradução encolhem para caber; origem em pílulas, sinônimos e antônimo em bloco, "Nota" mais curta |
 | 1.160 | 22/12 | #243 | Melhoria | Dashboard: Palavras mais difíceis ordena os temas pela palavra 🔴 com mais erros e não conta mais o mesmo erro duas vezes; Provas com o mesmo formato em todos os chefões, só a melhor nota colorida e datas de vitória e melhor nota |
 | 1.159 | 22/12 | #242 | Novidade | Botões da Autoescola e do Painel na ordem do aluno: segurar, arrastar e soltar, com ↺ Ordem do app |

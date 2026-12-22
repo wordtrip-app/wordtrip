@@ -6,7 +6,8 @@ import { APP_VERSION } from '../version.ts'
 import { Link } from 'react-router-dom'
 import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS } from '../game/traveler.ts'
+import { CHARACTERS, PETS, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from '../game/traveler.ts'
+import { PetPicker, TravelerPicker } from '../components/Traveler.tsx'
 import { backedUpTables, backupFileName, createBackup, encodeBackup } from '../db/backup.ts'
 import { loadBackupText } from '../db/loadBackup.ts'
 import { buildSqlExport, csvFileName, sqlFileName, toCsv, wordRows } from '../db/dataExport.ts'
@@ -302,35 +303,49 @@ function HomeCityField({ saved, onSave }: { saved: string; onSave: (name: string
 /** The traveler set up on first launch: name, character, pet and the motorhome's name. */
 function TravelerCard() {
   const profile = useLiveQuery(() => db.profile.get('me'))
+  const dev = useDevMode()
   if (!profile) return null
   const update = (patch: Partial<Profile>) => void db.profile.put({ ...profile, ...patch })
   return (
     <div className="settings-group">
       <label className="field">
         Seu nome
-        <input value={profile.name} onChange={(e) => update({ name: e.target.value })} />
+        <input value={profile.name} onChange={(e) => update({ name: e.target.value })}
+          onBlur={() => { if (!profile.name.trim()) update({ name: defaultTravelerName('', travelerOf(profile)) }) }} />
       </label>
       <HomeCityField saved={profile.homeCity ?? ''} onSave={(homeCity) => update({ homeCity })} />
       <label className="field">
         Nome do motorhome
         <input value={profile.motorhomeName} onChange={(e) => update({ motorhomeName: e.target.value })} />
       </label>
-      <Segmented
-        label="Personagem"
-        value={profile.character}
-        options={CHARACTERS.map((c) => ({ value: c.value, label: `${c.icon} ${c.label}` }))}
-        onChange={(character) => update({ character })}
-      />
-      <Segmented
-        label="Pet"
-        value={profile.pet}
-        options={PETS.map((p) => ({ value: p.value, label: `${p.icon} ${p.label}` }))}
-        onChange={(pet) => update({ pet })}
-      />
+      {dev ? (
+        <>
+          <p className="field-label">Personagem</p>
+          <TravelerPicker value={travelerOf(profile)} onChange={(id) => update({ traveler: id, character: TRAVELERS.find((t) => t.id === id)?.character ?? profile.character })} />
+          <p className="field-label">Pet</p>
+          <PetPicker value={profile.pet} onChange={(pet) => update({ pet, petName: defaultPetName(profile.petName, pet) })} />
+        </>
+      ) : (
+        <>
+          <Segmented
+            label="Personagem"
+            value={profile.character}
+            options={CHARACTERS.map((c) => ({ value: c.value, label: `${c.icon} ${c.label}` }))}
+            onChange={(character) => update({ character })}
+          />
+          <Segmented
+            label="Pet"
+            value={profile.pet}
+            options={PETS.map((p) => ({ value: p.value, label: `${p.icon} ${p.label}` }))}
+            onChange={(pet) => update({ pet })}
+          />
+        </>
+      )}
       {profile.pet !== 'none' && (
         <label className="field">
           Nome do pet
-          <input value={profile.petName ?? ''} onChange={(e) => update({ petName: e.target.value })} />
+          <input value={profile.petName ?? ''} onChange={(e) => update({ petName: e.target.value })}
+            onBlur={() => { if (!profile.petName?.trim()) update({ petName: defaultPetName('', profile.pet) }) }} />
         </label>
       )}
     </div>
