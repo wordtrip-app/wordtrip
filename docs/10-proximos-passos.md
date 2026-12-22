@@ -14,7 +14,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   de imagens novas para todos, e tirar a régua 🧪 Simular. Junto com o mapa saem do modo
   desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
   cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os pacotes e baralhos
-  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Trabalho 1 a 3, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países na prateleira), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
+  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países na prateleira), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
@@ -30,7 +30,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 Plano aprovado em 13/12. Regras: 30 palavras por frequência; tema grande em até 4 níveis, cada
 nível uma prateleira acima do anterior; nenhuma palavra repete a rota ou outro pacote (teste);
 nível "Expressões" (idiomáticas do tema) fica uma prateleira acima do vocabulário do tema.
-Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens, Países 1 a 4, Trabalho 1 a 3.
+Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens, Países 1 a 4, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2.
 Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai junto com o mapa ilustrado, com as imagens prontas.
 
 | Tema | 🧃 Básicos | 🥨 Do dia a dia | ☕ Especiais | 🎁 Premium |
@@ -41,9 +41,9 @@ Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai j
 | Família / Namoro | feitos | feitos | | |
 | Países ("Who am I?") | feito | feito | feito | feito |
 | Trabalho | | feito | feito | feito |
-| Casa e reparos | | ✅ 1 Cômodos e objetos | ✅ 2 Ferramentas e consertos | |
-| Escola | | 💭 1 Sala e material | 💭 2 Sistema escolar dos EUA | |
-| Feriados | | ✅ 1 Natal, Ano Novo, Páscoa… | ✅ 2 Feriados dos EUA | |
+| Casa e reparos | | feito | feito | |
+| Escola | | feito | feito | |
+| Feriados | | feito | feito | |
 | Mercado e compras · Aeroporto · Igreja e fé · Salão | | ✅ 1 cada | | |
 | Negócios (com dinheiro e banco) · Tecnologia · Polícia e justiça · Inglês das ruas | | | ✅ 1 cada | ✅ 2 cada |
 | Capitais ("Who am I?") | | | ✅ 1 | ✅ 2 |
