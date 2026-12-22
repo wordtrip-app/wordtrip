@@ -17,6 +17,12 @@ export interface WhoAmICard {
   clues: string[]
   /** Shown beside the answer once the card is turned (the flag of a country), never in a clue. */
   flag?: string
+  /**
+   * Shop decks (below B1) follow the rule of every deck: each clue has its Portuguese translation,
+   * behind the Traduzir button (on by default in beginner mode), and the answer its Portuguese name.
+   */
+  cluesPt?: string[]
+  answerPt?: string
 }
 
 export interface WhoAmIDeck {

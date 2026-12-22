@@ -51,7 +51,7 @@ Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai j
 | Política e notícias · Ciência | | | | ✅ 1 cada |
 | Comida e Clima (só expressões) | | | 💭 1 | |
 
-Países e Capitais usam o motor do jogo "Who am I?" (baralho comprado na prateleira, docs/03). Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
+Países e Capitais usam o motor do jogo "Who am I?" (baralho comprado na prateleira, docs/03), com tradução das pistas e do nome (botão Traduzir; aberta no modo iniciante; docs/04). Cozinha, Camping, Clima, Shopping, Dinheiro, Festas
 e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras deles.
 
 - ✅ Formato novo na lojinha: pacotes de diálogos (6 cenas de um tema). Preço a definir na escala
