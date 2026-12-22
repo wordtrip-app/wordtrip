@@ -25,6 +25,8 @@ export const NEWS: NewsItem[] = [
   { id: 'glovebox-trips', version: '1.134', icon: '🧤', title: 'Diário em baralhos',
     text: 'As palavras do Diário agora viram baralhos do 🧤 Porta-luvas, no Painel. Em 🛣️ Fazer um passeio, um texto ou PDF em inglês vira baralhos sobre o assunto.',
     action: { label: 'Abrir o Diário', to: '/diario' } },
+  { id: 'button-order', version: '1.159', icon: '🎛️', title: 'Botões na sua ordem',
+    text: 'Na 🚗 Autoescola e no 🎛️ Painel, segure um botão e arraste para deixar no topo o que você mais usa.' },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

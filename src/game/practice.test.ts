@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BossAttempt } from '../db/db.ts'
 import { FEATURES, tripState } from './features.ts'
-import { BLOCKS, blockButtons, blockOf } from './practice.ts'
+import { BLOCKS, blockButtons, blockOf, moveTo } from './practice.ts'
 
 const won = (phaseId: string): BossAttempt => ({ phaseId, at: new Date(), correct: 10, total: 10, passed: true })
 const labels = (block: 'school' | 'panel', trip: ReturnType<typeof tripState>) => blockButtons(block, trip).map((b) => b.label)
@@ -31,5 +31,20 @@ describe('Autoescola and Painel do motorhome buttons', () => {
     const manaus = tripState(['school:cnh', 'en:a1:01', 'en:a1:02', 'en:a1:06', 'en:a1:08'].map(won), 'zero')
     expect(labels('panel', manaus)).toEqual(['Revisões', 'Oficina', 'Favoritos', 'Lojinha', 'Funilaria', 'Porta‑luvas', 'Hotel', 'Caravana', 'Rádio'])
     expect(blockButtons('panel', manaus).at(-1)?.status).toBe('locked') // Rádio opens at Foz
+  })
+
+  it('follows the order of the traveler; a part that opens later comes after it, the locked ones stay last', () => {
+    const start = tripState([], 'zero')
+    const order = ['glovebox', 'shop', 'favorites', 'bodyshop']
+    const ids = (trip: ReturnType<typeof tripState>) => blockButtons('panel', trip, false, order).map((b) => b.id)
+    expect(ids(start)).toEqual([...order, 'caravan', 'workshop', 'hotel', 'reviews', 'radio'])
+    const saoPaulo = tripState(['school:cnh', 'en:a1:01', 'en:a1:02'].map(won), 'zero')
+    expect(ids(saoPaulo)).toEqual([...order, 'workshop', 'caravan', 'hotel', 'reviews', 'radio'])
+  })
+
+  it('moves a button to the place of another, both ways', () => {
+    expect(moveTo(['a', 'b', 'c', 'd'], 'd', 'b')).toEqual(['a', 'd', 'b', 'c'])
+    expect(moveTo(['a', 'b', 'c', 'd'], 'a', 'c')).toEqual(['b', 'c', 'a', 'd'])
+    expect(moveTo(['a', 'b'], 'a', 'x')).toEqual(['a', 'b'])
   })
 })

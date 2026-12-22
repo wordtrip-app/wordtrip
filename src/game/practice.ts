@@ -10,6 +10,9 @@ export const BLOCK_VISIBLE = 4
 
 export type BlockId = 'school' | 'panel'
 
+/** The order the traveler gave the open buttons of each block, by dragging them. */
+export type BlockOrders = Partial<Record<BlockId, string[]>>
+
 export interface PracticeButton {
   /** A panel feature, or one of the pages that are always open (Habilitação, Favoritos, Funilaria). */
   id: FeatureId | 'license' | 'favorites' | 'bodyshop'
@@ -64,9 +67,10 @@ export type PracticeEntry = PracticeButton & { status: Exclude<FeatureStatus, 'h
 /**
  * The buttons of a block, in order: open ones by importance, then locked ones by when they open.
  * Habilitação comes first while the traveler still needs the CNH; after it, it is just a refresher
- * and goes to the end of the open ones.
+ * and goes to the end of the open ones. With the traveler's own `order`, the open buttons follow it,
+ * and one that opened later comes right after them; the locked ones stay at the end.
  */
-export function blockButtons(block: BlockId, trip: TripState, dev = false): PracticeEntry[] {
+export function blockButtons(block: BlockId, trip: TripState, dev = false, order?: string[]): PracticeEntry[] {
   const status = (b: PracticeButton): PracticeEntry['status'] =>
     b.id === 'license' || b.id === 'favorites' || b.id === 'bodyshop' ? 'open' : featureStatus(b.id, trip, dev) === 'open' ? 'open' : 'locked'
   const entries = BLOCKS[block].map((b) => ({ ...b, status: status(b) }))
@@ -75,7 +79,22 @@ export function blockButtons(block: BlockId, trip: TripState, dev = false): Prac
   const license = open.filter((b) => b.id === 'license')
   const rest = open.filter((b) => b.id !== 'license')
   return [
-    ...(trip.license ? [...rest, ...license] : [...license, ...rest]),
+    ...inOrder(trip.license ? [...rest, ...license] : [...license, ...rest], order),
     ...entries.filter((b) => b.status === 'locked').sort((a, b) => opens(a) - opens(b)),
   ]
+}
+
+/** Puts the buttons in the traveler's order; the ones not in it keep the app's order, at the end. */
+function inOrder<T extends { id: string }>(buttons: T[], order: string[] = []): T[] {
+  const place = (b: T) => (order.includes(b.id) ? order.indexOf(b.id) : order.length)
+  return [...buttons].sort((a, b) => place(a) - place(b))
+}
+
+/** The ids with `id` moved to the place where `target` is; the ones between them shift by one. */
+export function moveTo(ids: string[], id: string, target: string): string[] {
+  const to = ids.indexOf(target)
+  if (to < 0 || !ids.includes(id)) return ids
+  const out = ids.filter((x) => x !== id)
+  out.splice(to, 0, id)
+  return out
 }

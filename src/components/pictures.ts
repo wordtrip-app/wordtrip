@@ -17,7 +17,7 @@ const COVERS: Record<string, string> = {
   school: 'autoescola', panel: 'painel-do-motorhome',
   license: 'habilitacao', grammar: 'gramatica-v2', wildcards: 'coringas-v2', numbers: 'numeros', directions: 'direcoes',
   dictation: 'ditado-v2', ipa: 'ipa', whoami: 'who-am-i',
-  reviews: 'revisoes-v2', workshop: 'oficina-v2', favorites: 'favoritos', bodyshop: 'funilaria', shop: 'lojinha',
+  reviews: 'revisoes-v2', workshop: 'oficina-v3', favorites: 'favoritos', bodyshop: 'funilaria', shop: 'lojinha',
   glovebox: 'porta-luvas', hotel: 'hotel-v2', caravan: 'caravana', radio: 'radio',
 }
 /** The wide cover (3:1) of a page or block, or null if it has none. */

@@ -300,6 +300,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'As trilhas ficam no bloco **🚗 Autoescola** do Início: Gramática, Coringas, Números, Direções, Ditado, IPA, Who am I? e 🪪 Habilitação.',
           'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
+          '**Mude a ordem do seu jeito:** segure um botão, arraste para o lugar que quiser e toque em ✔ Pronto. Os 4 de cima aparecem sempre. **↺ Ordem do app** volta ao padrão. Os botões com 🔒 ficam no fim e, quando abrem, entram depois dos seus.',
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',
@@ -420,6 +421,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'As ferramentas da viagem ficam no bloco **🎛️ Painel do motorhome** do Início: Revisões, Oficina, Favoritos, Lojinha, Funilaria, Porta-luvas, Hotel, Caravana e Rádio.',
           'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim.',
+          '**Mude a ordem do seu jeito:** segure um botão, arraste para o lugar que quiser e toque em ✔ Pronto. Os 4 de cima aparecem sempre. **↺ Ordem do app** volta ao padrão. Os botões com 🔒 ficam no fim e, quando abrem, entram depois dos seus.',
           'O painel começa simples e ganha uma peça nova a cada conquista. A lojinha, os Favoritos, a Funilaria e o Porta-luvas ficam abertos desde o começo.',
           'O botão com 🔒 mostra o que o abre e, tocando, você dá uma espiada: o que a peça faz, um exemplo e quantas cidades faltam.',
           'Ao vencer um chefão, aparece o cartão 🆕 Peças novas.',

@@ -82,6 +82,12 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
    Botões em 2 colunas; com número ímpar, o último ocupa a linha inteira (`.gym-grid`, só CSS).
+   **Ordem do aluno** (`components/ButtonBlock.tsx`, `settings.blockOrders`): segurar um botão
+   aberto (0,45 s) abre o bloco inteiro e deixa arrastar; "solte aqui" marca o lugar e uma linha
+   mostra os 4 que aparecem sempre. Cada soltura já salva; **✔ Pronto** sai e **↺ Ordem do app**
+   volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
+   aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
+   dos blocos no mapa ilustrado segue a mesma ordem.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
@@ -251,7 +257,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
 - **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
   mapas abrem uma janela com a capa do bloco no topo e todos os botões do bloco em círculos com o
-  recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada) e um botão
+  recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada; nomes longos, como Habilitação e Porta-luvas, em letra menor para caber numa linha) e um botão
   para trocar de bloco.
 - **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel
   ganha no topo uma capa ilustrada larga (3:1), com o bloco ("🚗 Autoescola" ou "🎛️ Painel do
