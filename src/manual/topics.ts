@@ -910,7 +910,7 @@ export const MANUAL: ManualGroup[] = [
           '**5. Depois, carregue os .zip:** Ajustes → 🎙️ Suas gravações → Carregar um .zip, e o mesmo em 📷 Suas imagens. Cada arquivo leva o código do card no nome e volta sozinho para o lugar.',
           'O seguro vem antes porque as palavras que você criou precisam já estar no app para receber a gravação e a imagem.',
           'Só apague o app do celular antigo depois de conferir tudo no novo.',
-          'O .zip de gravações baixado antes da versão 1.167 não tem o código do card. Baixe outro.',
+          'O .zip de gravações baixado antes da versão 1.168 não tem o código do card. Baixe outro.',
         ],
       },
       {

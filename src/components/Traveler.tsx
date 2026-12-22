@@ -61,12 +61,15 @@ function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPho
   return (
     <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="image-popup-box traveler-scene-box" onClick={(e) => e.stopPropagation()}>
-        <div className="traveler-scene">
-          <img className="traveler-scene-bg" src={scene} alt="" />
-          <img className="traveler-scene-person" src={travelerPicture(travelerOf(profile))} alt="" />
-          {pet && <img className={`traveler-scene-pet ${pet}`} src={petPicture(pet)} alt="" />}
-          <span className="traveler-scene-names">{names} · {profile.motorhomeName}</span>
-        </div>
+        <figure className="traveler-polaroid">
+          <div className={`traveler-scene${scene.night ? ' night' : ''}`}>
+            <img className="traveler-scene-bg" src={scene.src} alt="" />
+            <span className="traveler-scene-shadow person" />
+            <img className="traveler-scene-person" src={travelerPicture(travelerOf(profile))} alt="" />
+            {pet && <><span className={`traveler-scene-shadow ${pet}`} /><img className={`traveler-scene-pet ${pet}`} src={petPicture(pet)} alt="" /></>}
+          </div>
+          <figcaption>{names} · {profile.motorhomeName}</figcaption>
+        </figure>
         <div className="row">
           <button type="button" className="button" onClick={onPhotos}>📷 Fotos do Início</button>
           <button type="button" className="button primary" onClick={onClose}>Fechar</button>

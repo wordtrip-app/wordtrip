@@ -414,7 +414,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   O nome leva a palavra, qual gravação é, o dia e o id do card
   (`serve-primeira-2026-12-02__en_serve_v_1.webm`; regras de nome em `src/cardFiles.ts`, as mesmas
   das 📷 imagens). Ao carregar, junta com as que já estão no card: a mais antiga fica como primeira e
-  a mais nova como recente (`mergeClips`). Arquivos de antes da 1.167 não têm o id e não voltam.
+  a mais nova como recente (`mergeClips`). Arquivos de antes da 1.168 não têm o id e não voltam.
 - **Caravana:** no topo, **📲 Convide um amigo para o WordTrip** (`appInvite`): mensagem com um
   resumo do app, o nome do cadastro e o link para instalar. Esse card funciona **desde o primeiro
   dia**, também na espiada 🔒 (`FeatureGate` com `openPart`); o resto abre no chefão da cidade 1:
