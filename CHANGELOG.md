@@ -11,6 +11,8 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.183 | 22/12 | #269 | Conteúdo | Lojinha (só no modo desenvolvedor): Casa 1 (cômodos e objetos) e 2 (ferramentas e consertos), Escola 1 (sala e material) e 2 (sistema escolar dos EUA), Feriados 1 (Natal, Ano Novo, Páscoa…) e 2 (feriados dos EUA); 30 palavras cada |
+| 1.182 | 22/12 | #268, #269 | Melhoria | Baralhos de Países (só no modo desenvolvedor): botão Traduzir mostra cada pista e o nome do país em português, e no modo iniciante a tradução já vem aberta |
 | 1.181 | 22/12 | #267 | Melhoria | Who am I?: os 6 baralhos do jogo e os da lojinha com imagem em círculo no lugar do emoji (só no modo desenvolvedor) |
 | 1.180 | 22/12 | #266 | Melhoria | Mapa: Autoescola e Painel saem de cima do mapa e vão para a barra de abas (Mapa, Roteiro, Autoescola, Painel); imagens de mais 7 pacotes e dos 4 baralhos de Países (só no modo desenvolvedor) |
 | 1.179 | 22/12 | #265 | Novidade | Modo desenvolvedor com perfil de teste próprio (outro banco, nasce como cópia da viagem, Drive desligado): nada se mistura com a viagem de verdade |

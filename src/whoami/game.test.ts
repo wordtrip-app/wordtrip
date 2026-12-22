@@ -47,6 +47,24 @@ describe('Who am I? content', () => {
     }
   })
 
+  it('translates every clue and answer of the shop decks into Portuguese', () => {
+    for (const d of SHOP_DECKS) {
+      for (const c of d.cards) {
+        expect(c.answerPt, c.id).toBeTruthy()
+        expect(c.cluesPt, c.id).toHaveLength(CLUES_PER_CARD)
+        for (const pt of c.cluesPt ?? []) expect(pt.trim(), c.id).not.toBe('')
+        expect(new Set(c.cluesPt).size, c.id).toBe(CLUES_PER_CARD)
+      }
+    }
+    const germany = SHOP_DECKS[0].cards.find((c) => c.id === 'countries-1:germany')
+    expect(germany?.answerPt).toBe('Alemanha')
+    expect(germany?.cluesPt?.[1]).toBe('As feiras de Natal começaram aqui.')
+  })
+
+  it('keeps the map decks without translation (B1)', () => {
+    for (const d of DECKS) expect(d.cards.every((c) => !c.cluesPt), d.id).toBe(true)
+  })
+
   it('turns a country code into its flag', () => {
     expect(SHOP_DECKS[0].cards.find((c) => c.id === 'countries-1:brazil')?.flag).toBe('🇧🇷')
     expect(SHOP_DECKS[0].cards.find((c) => c.id === 'countries-1:united-kingdom')?.flag).toBe('🇬🇧')
