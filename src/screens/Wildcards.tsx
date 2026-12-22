@@ -54,7 +54,7 @@ function Trail() {
       <p className="eyebrow">🚗 Autoescola</p>
       <h1>🃏 Palavras-coringa</h1>
       <MoreText>Oito verbos que servem para quase tudo. Cada desafio traz os outros sentidos do verbo e os phrasal verbs mais comuns. As palavras entram na sua revisão, como as dos pacotes, e o mini chefão abre quando você já viu todas.{' '}
-        <InfoIcon>É grátis. As palavras novas usam a cota extra, dividida com a lojinha, o Rádio e o Porta-luvas: até {packDailyLimit(goal)} por dia, liberadas depois da Sessão do dia (a primeira vez de cada desafio traz 10 para começar). As revisões entram na Sessão do dia com o selo 🃏. Mais no <Link to="/manual?topico=coringas">manual</Link>.</InfoIcon>
+        <InfoIcon>É grátis. As palavras novas usam a cota extra, dividida com a lojinha, o Rádio e o Porta-luvas: até {packDailyLimit(goal)} por dia, liberadas depois da Sessão do dia (a primeira vez de cada desafio traz 10 para começar). As revisões entram na Sessão do dia com o selo 🃏. Mais no <Link to="/manual?topico=autoescola-coringas">manual</Link>.</InfoIcon>
       </MoreText>
       {wildcards.map((c, i) => {
         const open = challengeOpen(i, beaten)

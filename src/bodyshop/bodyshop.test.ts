@@ -3,6 +3,7 @@ import { allSenses, getSense } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { dictationSentences } from '../dictation/dictation.ts'
 import { makeDuelQuestions } from '../duel/duel.ts'
+import { makeBossQuestions } from '../game/boss.ts'
 import { phases } from '../content/index.ts'
 import { bodyshopLists, changeTags, correctionText, customizationFrom, customize, draftOf, draftProblems, hasChanges, suggestSentences, type Customization } from './bodyshop.ts'
 import { applyCustomizations, originalOf } from './overlay.ts'
@@ -89,6 +90,21 @@ describe('overlay', () => {
     applyCustomizations([])
     expect(getSense(s.id)!.translationPt).toBe(before)
     expect(getSense(s.id)!.examples.some((e) => e.own)).toBe(false)
+  })
+
+  it('every test asks the app cards, never the learner version', () => {
+    const route = phases[0].senses
+    applyCustomizations(route.map((s) => ({ senseId: s.id, markedAt: new Date(0), definition: `${s.lemma}!`, sentences: { 0: { text: `${s.lemma}: ____`, answer: s.lemma } }, extra: [{ text: 'Mine ____.', answer: s.lemma }] })))
+    const questions = [0, 0.5, 0.99].flatMap((r) => makeBossQuestions(route, route.length, () => r))
+    expect(questions.length).toBeGreaterThan(0)
+    for (const q of questions) {
+      const original = originalOf(getSense(q.sense.id)!)
+      expect(q.sense.definition).toBe(original.definition)
+      expect(original.examples.map((e) => e.text)).toContain(q.sentence)
+    }
+    // Studying still shows the learner's version.
+    expect(route[0].definition).toBe(`${route[0].lemma}!`)
+    applyCustomizations([])
   })
 
   it('the duel uses the app cards, so both friends see the same sentence', () => {

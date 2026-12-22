@@ -247,7 +247,7 @@ function Block({ title, children, danger = false }: { title: string; children: R
   )
 }
 
-/** Google Drive sync: hidden before the CNH, locked until the first boss (unless already in use). */
+/** Google Drive sync: hidden before the CNH, locked until the boss of Rio (unless already in use). */
 function SyncBlock() {
   const state = useTripState()
   const dev = useDevMode()
@@ -265,7 +265,7 @@ function SyncBlock() {
   return <SyncCard />
 }
 
-/** Excel and SQL export: shows up locked after the first boss and opens after Rio de Janeiro. */
+/** Excel and SQL export: shows up locked after the first boss and opens after Noronha. */
 function ExportBlock() {
   const state = useTripState()
   const dev = useDevMode()

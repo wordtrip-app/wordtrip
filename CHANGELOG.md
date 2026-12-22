@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.156 | 22/12 | #239 | Melhoria | Ajuda reorganizada como o app (grupos Autoescola, Painel do motorhome, Diário e Dicionário; km e ⛽ em A viagem); provas usam só o card original, nunca o da Funilaria; Lojinha no lugar da Funilaria no Painel |
 | 1.155 | 22/12 | #238 | Melhoria | Responder em branco, sem ter pedido ajuda, pergunta antes de avaliar como Errei (cards, mini-diálogos e ditados; nas provas não) |
 | 1.154 | 22/12 | #237 | Melhoria | Capas das páginas: nome abaixo da capa, bloco numa pílula no canto, capa presa no topo e 6 capas com novo corte (só no modo desenvolvedor) |
 | 1.153 | 21/12 | #236 | Melhoria | Capas ilustradas nas páginas da Autoescola e do Painel e nos botões da janela do mapa (só no modo desenvolvedor) |

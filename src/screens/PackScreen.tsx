@@ -145,14 +145,14 @@ export default function PackScreen() {
             </div>
             <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
             <p className="muted">{progress.studied} de {progress.total} palavras estudadas · até {packDailyLimit(goal)} novas por dia, depois da Sessão do dia.{' '}
-              <InfoIcon>Os pacotes são um estudo extra: depois que você termina a Sessão do dia, liberam até {packDailyLimit(goal)} palavras novas por dia (a cota extra, do tamanho das novas da sua meta, dividida com Coringas, Rádio e Porta-luvas), sem tirar vagas da trilha. As revisões do pacote entram também na Sessão do dia, com 🏪.{' '}Mais no <Link to="/manual?topico=lojinha">manual</Link>.</InfoIcon>
+              <InfoIcon>Os pacotes são um estudo extra: depois que você termina a Sessão do dia, liberam até {packDailyLimit(goal)} palavras novas por dia (a cota extra, do tamanho das novas da sua meta, dividida com Coringas, Rádio e Porta-luvas), sem tirar vagas da trilha. As revisões do pacote entram também na Sessão do dia, com 🏪.{' '}Mais no <Link to="/manual?topico=painel-lojinha--0">manual</Link>.</InfoIcon>
             </p>
             <Link className="button primary" to={`/estudar?tipo=pack&pacote=${packSlug(pack)}`}>Estudar o pacote</Link>
             {progress.studied > 0 && (
               <>
                 <Link className="button" to={`/estudar?tipo=revisit&pacote=${packSlug(pack)}`}>🏋️ Treinar as palavras</Link>
                 <p className="muted">Treino livre, sem gastar a meta do dia.{' '}
-                  <InfoIcon>Até {REVISIT_SESSION} palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia. Acertar de novo no mesmo dia não mexe na agenda; errar volta o card para 🔴.{' '}Mais no <Link to="/manual?topico=lojinha">manual</Link>.</InfoIcon>
+                  <InfoIcon>Até {REVISIT_SESSION} palavras já estudadas, as mais fracas primeiro, mesmo sem revisão vencida. Não gasta a meta do dia. Acertar de novo no mesmo dia não mexe na agenda; errar volta o card para 🔴.{' '}Mais no <Link to="/manual?topico=painel-lojinha--1">manual</Link>.</InfoIcon>
                 </p>
               </>
             )}

@@ -76,7 +76,7 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    da viagem): dois cards com botões em grade de 2 colunas, nomes curtos e a mesma altura
    (`src/game/practice.ts`). Autoescola: 📝 Gramática, 🃏 Coringas, 🔢 Números, 🧭 Direções,
    🎧 Ditado, 🏕️ IPA, 🕵️ Who am I? e 🪪 Habilitação (aulas e CNH: 1º botão antes da CNH, último
-   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🖌️ Funilaria, 🏪 Lojinha, 🧤 Porta-luvas
+   dos abertos depois). Painel: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🖌️ Funilaria, 🧤 Porta-luvas
    (rótulo com hífen que não quebra), 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Em cada card, os abertos por importância e os trancados (🔒 + ícone +
    "chefão de …" numa linha) no fim, na ordem em que abrem. **Todos aparecem desde o começo** e
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
@@ -287,17 +287,20 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
 
 ## Manual (`Manual`)
 
-- Texto em `src/manual/topics.ts`: grupos (🗺️ A viagem, ♣️ Os cards, 🔥 Constância, 🚗 Autoescola,
-  ⛽ Km, combustível e lojinha, 📊 Progresso e amigos, ⚙️ Ajustes), cada um com tópicos curtos em
-  bullets. O grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
+- Texto em `src/manual/topics.ts`: grupos (🗺️ A viagem, ♣️ Os cards, 🚗 Autoescola, 🎛️ Painel do
+  motorhome, 📓 Diário e Dicionário, 🔥 Constância, 📊 Dashboard e avisos, ⚙️ Ajustes), cada um com
+  tópicos curtos em bullets. **A Ajuda segue o app:** cada botão da Autoescola e do Painel tem o seu
+  tópico no grupo do bloco onde ele está, com o mesmo ícone e na mesma ordem (um teste confere o
+  grupo e o ícone); a Habilitação vem primeiro na Autoescola. Km e combustível ficam em A viagem. O
+  grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
 - Tópico longo, cujos bullets se dividem em assuntos claros, ganha **sub-retráteis** (`sections`),
   depois dos bullets gerais: 📊 Dashboard (um por bloco, na ordem da tela), 🏪 Lojinha (Pacotes,
-  Treinar, Ditados, Estepe, VIP), 📓 Diário, 📻 Rádio e 🔢 A nota de cada card. Tópico de um assunto
+  Treinar, Ditados, Estepe, VIP), 📻 Rádio e 🔢 A nota de cada card. Tópico de um assunto
   só fica em bullets, mesmo com 8–9 itens: nada de retrátil com uma linha solta.
 - Explica só como o app funciona hoje: nada de histórico nem "mudou na versão X".
 - Ao entrar, tudo fechado (inclusive 📌 Em resumo), com a frase "Toque num assunto para abrir, ou
   busque uma palavra". Exceção: um link com `?topico=<grupo>-<tópico>` (ex.: `cards-sessao`) já
-  abre esse tópico e o grupo dele.
+  abre esse tópico e o grupo dele (um teste confere que todo link aponta para um tópico que existe).
 - Busca no topo (`src/manual/search.ts`): sem diferenciar acento nem maiúscula, todas as palavras
   digitadas precisam aparecer no tópico. Cada resultado mostra o caminho (Grupo › Tópico) e um
   trecho; o toque abre o grupo e o tópico e rola até ele. Cada sub-retrátil é um resultado próprio
