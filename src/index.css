@@ -1031,6 +1031,15 @@ details.shelf > summary h2 { display: inline; }
 .whoami-deck-icon { font-size: 1.6rem; }
 .whoami-deck-text { display: flex; flex-direction: column; }
 .whoami-deck-text .muted { font-size: 0.85rem; }
+.whoami-deck { position: relative; }
+.whoami-deck-text { flex: 1; color: inherit; text-decoration: none; }
+button.whoami-deck-text { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; }
+/* The whole row opens the deck; the picture on top of it opens the picture. */
+a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.whoami-deck .pack-circle { position: relative; z-index: 1; }
+.whoami-played { list-style: none; margin: 8px 0 0; padding: 0; }
+.whoami-played li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.whoami-played li:last-child { border-bottom: 0; }
 .whoami-note { font-size: 0.85rem; }
 .whoami-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; }
 .whoami-card { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
