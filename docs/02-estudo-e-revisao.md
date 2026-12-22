@@ -98,6 +98,10 @@ Desligada, vale o resto desta página (botões, Já sei, escolha → escrita).
   letras, marcando como **typo** ("Quase!"), mas **nunca** quando: a palavra é verbo (qualquer
   forma de `VERB_FORMS`), o erro só tira/põe um -s ou -d final, ou o erro vira outra palavra real
   (*then/than*, *were/where*… lista `REAL_WORDS`).
+- **Responder em branco** (`looksLikeSlip`, `BlankAnswerPopup`): se nada foi escrito e nenhuma ajuda
+  (Traduzir, Dica) foi pedida, o app pergunta antes de avaliar como Errei: "Voltar ao card" ou
+  "Continuar como Errei". Vale nos cards, nos mini-diálogos e nos ditados (no ditado, sempre que
+  estiver em branco). Com alguma ajuda pedida, conta direto como Errei. Nas provas não pergunta.
 - Na múltipla escolha não existe typo: opção diferente é erro.
 - Quando o aluno acerta, "Também valem" lista as outras respostas aceitas.
 

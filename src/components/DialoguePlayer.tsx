@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import type { Dialogue, DialogueTurn } from '../content/types.ts'
-import { hintFor } from '../study/answer.ts'
+import { hintFor, looksLikeSlip } from '../study/answer.ts'
 import { checkTurn, filled, hasGap, isTyped, turnOptions, type TurnResult } from '../study/dialogue.ts'
 import { canSpeak, speak } from '../study/speech.ts'
+import BlankAnswerPopup from './BlankAnswerPopup.tsx'
 import Flag from './Flag.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Accent } from '../db/db.ts'
@@ -31,6 +32,9 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
   const [translated, setTranslated] = useState(false)
   const [hinted, setHinted] = useState<number | null>(null)
   const [typed, setTyped] = useState('')
+  // Study mode only: a blank "Responder" asks before counting the line as wrong.
+  const [askBlank, setAskBlank] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
   const bottom = useRef<HTMLDivElement>(null)
   // Options shuffled once per conversation.
   const [options] = useState(() => dialogue.turns.map((t) => (t.speaker === 'you' ? turnOptions(t) : [])))
@@ -79,8 +83,12 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
           {dev && <p className="dev-note">🛠️ Resposta: {hasGap(turn) ? turn.answer : turn.text}</p>}
           {!hasGap(turn) && <p className="muted">Escolha a fala mais natural:</p>}
           {typedNow ? (
-            <form className="typing" onSubmit={(e) => { e.preventDefault(); answer(typed) }}>
-              <input autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
+            <form className="typing" onSubmit={(e) => {
+              e.preventDefault()
+              if (helpers && looksLikeSlip(typed, translated || hinted === current)) setAskBlank(true)
+              else answer(typed)
+            }}>
+              <input ref={input} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
                 onChange={(e) => setTyped(e.target.value)} placeholder="Digite a palavra que falta" aria-label="Sua resposta" />
               <button className="primary" type="submit">Responder</button>
             </form>
@@ -88,6 +96,11 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
             <div className={hasGap(turn) ? 'choices' : 'choices choices-lines'}>
               {options[current].map((o) => <button key={o} className="choice" onClick={() => answer(o)}>{o}</button>)}
             </div>
+          )}
+          {askBlank && (
+            <BlankAnswerPopup text='Você não escreveu nada. Se continuar, esta fala conta como errada e a conversa será avaliada como "Errei".' confirmLabel="Continuar como Errei"
+              onConfirm={() => { setAskBlank(false); answer('') }}
+              onBack={() => { setAskBlank(false); input.current?.focus() }} />
           )}
         </div>
       )}

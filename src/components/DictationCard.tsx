@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import type { Accent } from '../db/db.ts'
 import { checkDictation, type DictationCheck, type DictationItem } from '../dictation/dictation.ts'
 import { saveDictation } from '../dictation/store.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
+import { looksLikeSlip } from '../study/answer.ts'
+import BlankAnswerPopup from './BlankAnswerPopup.tsx'
 import Flag from './Flag.tsx'
 
 // A dictation: hear a sentence (normal or slow, as many times as needed), type all of it and see,
@@ -26,6 +28,9 @@ export default function DictationCard({ item, accent, soundEffects, onDone, slow
 }) {
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<DictationCheck | null>(null)
+  // "Responder" pressed with nothing written: asks before counting it.
+  const [askBlank, setAskBlank] = useState(false)
+  const input = useRef<HTMLTextAreaElement>(null)
   // The first reading, when the card opens, already counts.
   const [plays, setPlays] = useState(() => (canSpeak() ? 1 : 0))
   const playsLeft = maxPlays === undefined ? Infinity : maxPlays - plays
@@ -68,10 +73,15 @@ export default function DictationCard({ item, accent, soundEffects, onDone, slow
       {maxPlays !== undefined && !check && <p className="muted">Neste desafio cada frase toca no máximo {maxPlays} vezes, como numa conversa de verdade.</p>}
 
       {!check ? (
-        <form className="typing dictation-form" onSubmit={(e) => { e.preventDefault(); submit() }}>
-          <textarea autoCapitalize="sentences" autoCorrect="off" spellCheck={false} rows={3} value={typed}
+        <form className="typing dictation-form" onSubmit={(e) => { e.preventDefault(); if (looksLikeSlip(typed, false)) setAskBlank(true); else submit() }}>
+          <textarea ref={input} autoCapitalize="sentences" autoCorrect="off" spellCheck={false} rows={3} value={typed}
             onChange={(e) => setTyped(e.target.value)} placeholder="Escreva a frase que você ouviu" aria-label="Sua resposta" />
           <button className="primary" type="submit">Responder</button>
+          {askBlank && (
+            <BlankAnswerPopup text="Você não escreveu nada. Se continuar, o ditado conta com 0 palavras certas." confirmLabel="Continuar sem escrever"
+              onConfirm={() => { setAskBlank(false); submit() }}
+              onBack={() => { setAskBlank(false); input.current?.focus() }} />
+          )}
         </form>
       ) : (
         <div className="reveal">

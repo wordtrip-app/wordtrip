@@ -1256,6 +1256,8 @@ a.deck-row strong { color: var(--text); }
 
 /* A picture alone in the middle of the screen (postcard, portrait). */
 .image-popup { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.blank-popup { width: min(88vw, 360px); text-align: center; }
+.blank-popup .button { width: 100%; margin-top: 8px; }
 .image-popup-box { position: relative; width: min(88vw, 420px); }
 .image-popup-box > img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.5); }
 .image-popup-box > img.grey { filter: grayscale(1); }
