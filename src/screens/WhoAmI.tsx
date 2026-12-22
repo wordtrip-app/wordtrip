@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import MoreText from '../components/MoreText.tsx'
@@ -152,7 +152,10 @@ function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; record
   const [roundKm, setRoundKm] = useState(0)
   const [ended, setEnded] = useState(false)
   const [soundEffects, setSoundEffects] = useState(true)
-  useEffect(() => { void getSettings().then((s) => setSoundEffects(s.soundEffects)) }, [])
+  const [beginner, setBeginner] = useState(false)
+  // Translation of the clues (shop decks only): on for the rest of the card once asked, always on in beginner mode.
+  const [translated, setTranslated] = useState(false)
+  useEffect(() => { void getSettings().then((s) => { setSoundEffects(s.soundEffects); setBeginner(s.beginnerMode) }) }, [])
 
   const card = round.cards[index]
   if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} back={back} />
@@ -192,11 +195,15 @@ function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; record
     setIndex((i) => i + 1)
     setPlay(newPlay())
     setGuess('')
+    setTranslated(false)
     if (index + 1 >= round.cards.length) void markExerciseDone()
   }
 
   const clueOf = (button: number) => card.clues[play.order[button]]
+  const clueOfPt = (button: number) => card.cluesPt?.[play.order[button]]
   const record = records.get(card.id)
+  const showPt = !!card.cluesPt && (translated || beginner)
+  const translate = card.cluesPt && !beginner && !translated && <div className="tools"><button onClick={() => setTranslated(true)}>Traduzir</button></div>
 
   return (
     <section className="screen">
@@ -224,8 +231,9 @@ function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; record
           </div>
           {play.opened.length === 0 && <p className="muted">Toque num número para ver a primeira pista (ela é grátis).</p>}
           <ul className="whoami-clues">
-            {play.opened.map((b) => <li key={b} className={b === last ? 'last' : ''}><span>{b + 1}</span>{clueOf(b)}</li>)}
+            {play.opened.map((b) => <li key={b} className={b === last ? 'last' : ''}><span>{b + 1}</span>{clueOf(b)}{showPt && <em className="pt-line">{clueOfPt(b)}</em>}</li>)}
           </ul>
+          {play.opened.length > 0 && translate}
           {play.opened.length > 0 && (
             <form onSubmit={(e) => { e.preventDefault(); answer() }}>
               <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Your guess…" autoCapitalize="off" autoComplete="off" spellCheck={false} />
@@ -237,22 +245,25 @@ function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; record
           <button className="button" onClick={() => setEnded(true)}>Parar a rodada</button>
         </div>
       ) : (
-        <CardResult card={card} play={play} record={record} training={round.training} onNext={nextCard} />
+        <CardResult card={card} play={play} record={record} training={round.training} showPt={showPt} translate={translate} onNext={nextCard} />
       )}
     </section>
   )
 }
 
-function CardResult({ card, play, record, training, onNext }: { card: WhoAmICard; play: Play; record?: CardRecord; training: boolean; onNext: () => void }) {
+function CardResult({ card, play, record, training, showPt, translate, onNext }: {
+  card: WhoAmICard; play: Play; record?: CardRecord; training: boolean; showPt: boolean; translate: ReactNode; onNext: () => void
+}) {
   const won = play.status === 'won'
   const value = won ? winPoints(play.opened.length, play.wrong.length) : 0
   const best = Math.max(value, record?.best ?? 0)
   const again = training ? scoresAgainAt(record) : undefined
-  const clues = won ? card.clues : play.opened.map((b) => card.clues[play.order[b]])
+  const shown = won ? card.clues.map((_, i) => i) : play.opened.map((b) => play.order[b])
   return (
     <div className="card whoami-card">
       <div className={`verdict ${won ? 'ok' : 'wrong'}`}>{won ? `✔️ ${card.flag ? `${card.flag} ` : ''}${card.answer}` : '✖️ Carta perdida'}</div>
       {!won && <p className="whoami-big">Era: {card.flag && `${card.flag} `}{card.answer}</p>}
+      {card.answerPt && <p className="pt-line whoami-center">{card.answerPt}</p>}
       {training
         ? <p className="muted whoami-center">Treino, sem km.{again && ` Esta carta volta a valer pontos em ${again.toLocaleDateString('pt-BR')}.`}</p>
         : <p className="whoami-big">{play.km > 0 ? `+${play.km} km · +${play.km} ⛽` : '0 km nesta carta'}</p>}
@@ -262,7 +273,8 @@ function CardResult({ card, play, record, training, onNext }: { card: WhoAmICard
         {!training && best < CARD_POINTS && ` Ela pode melhorar daqui a ${REPLAY_DAYS} dias.`}
       </p>
       <strong>{won ? 'As 10 pistas, da mais difícil à mais fácil' : 'As pistas que você abriu'}</strong>
-      <ul className="whoami-clues">{clues.map((c) => <li key={c}>{c}</li>)}</ul>
+      <ul className="whoami-clues">{shown.map((i) => <li key={i}>{card.clues[i]}{showPt && <em className="pt-line">{card.cluesPt?.[i]}</em>}</li>)}</ul>
+      {translate}
       <button className="primary" onClick={onNext}>Próxima carta</button>
     </div>
   )
