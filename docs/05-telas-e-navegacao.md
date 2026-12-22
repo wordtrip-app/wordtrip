@@ -82,6 +82,12 @@ o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
    o trancado também abre: a página mostra a espiada (`FeatureGate`). Só os 4 primeiros
    aparecem; "▾ Ver todas (N)" mostra o resto e "▴ Mostrar menos" fecha. Começa sempre fechado.
    Botões em 2 colunas; com número ímpar, o último ocupa a linha inteira (`.gym-grid`, só CSS).
+   **Ordem do aluno** (`components/ButtonBlock.tsx`, `settings.blockOrders`): segurar um botão
+   aberto (0,45 s) abre o bloco inteiro e deixa arrastar; "solte aqui" marca o lugar e uma linha
+   mostra os 4 que aparecem sempre. Cada soltura já salva; **✔ Pronto** sai e **↺ Ordem do app**
+   volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
+   aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
+   dos blocos no mapa ilustrado segue a mesma ordem.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.

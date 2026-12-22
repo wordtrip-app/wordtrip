@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.159 | 22/12 | #242 | Novidade | Botões da Autoescola e do Painel na ordem do aluno: segurar, arrastar e soltar, com ↺ Ordem do app |
 | 1.158 | 22/12 | #241 | Melhoria | Capa da Oficina mostra o chão e o elevador, Habilitação e Porta-luvas numa linha na janela do mapa, pílula das capas na mesma cor nos dois temas (só no modo desenvolvedor) |
 | 1.157 | 22/12 | #240 | Melhoria | Chefão do pacote Esportes agora é Pedrinho, o craque do campinho (uma criança no lugar do juiz) |
 | 1.156 | 22/12 | #239 | Melhoria | Ajuda reorganizada como o app (grupos Autoescola, Painel do motorhome, Diário e Dicionário; km e ⛽ em A viagem); provas usam só o card original, nunca o da Funilaria; Lojinha no lugar da Funilaria no Painel |

@@ -5,6 +5,7 @@ import type { Card } from 'ts-fsrs'
 /** The stored FSRS card, plus whether its last answer was wrong (cards saved before 1.24 lack it). */
 export type FsrsCard = Card & { missed?: boolean }
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
+import type { BlockOrders } from '../game/practice.ts'
 import type { Customization } from '../bodyshop/bodyshop.ts'
 
 // Everything the learner produces lives here, in the browser's IndexedDB.
@@ -63,6 +64,11 @@ export interface Settings {
   openedBosses?: string[]
   /** 🕵️ Who am I?: decks the traveler picked with the choices earned on the map (the first deck is not listed). */
   whoAmIDecks?: string[]
+  /**
+   * The traveler's own order of the 🚗 Autoescola and 🎛️ Painel buttons (button ids). A block left
+   * out follows the app's order; undefined = never changed, so Home still teaches the gesture.
+   */
+  blockOrders?: BlockOrders
   /** When the 💎 Platina was won (it is never lost, even when new tests arrive). */
   platinumAt?: Date
   /** When 💯 reached 100% and the title 🌟 Lenda da Estrada was won (kept for good). */
