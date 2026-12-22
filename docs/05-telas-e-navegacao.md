@@ -286,13 +286,15 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada; nomes longos, como Habilitação e Porta-luvas, em letra menor para caber numa linha) e um botão
   para trocar de bloco.
 - **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel
-  ganha no topo uma capa ilustrada larga (3:1), com o bloco ("🚗 Autoescola" ou "🎛️ Painel do
-  motorhome") numa pílula translúcida no canto superior esquerdo, como a da capa do Início, e o
-  nome da página logo abaixo da capa. Capa e nome ficam presos no topo enquanto a página rola; as
-  barras presas da própria página (legendas da Gramática e do Rádio) ficam logo abaixo
-  (`--cover-h`). Arquivos: `components/PageCover.tsx`, imagens em `public/mapa/capas/<nome>.webp`
-  e o recorte redondo `<nome>-c.webp`, lista em `components/pictures.ts` (capa recortada de novo
-  ganha nome novo, `-v2`, e mantém o recorte redondo original).
+  ganha no topo uma capa ilustrada larga (3:1) e, logo abaixo, uma linha só com o bloco em letra
+  menor e cinza e o nome curto da página ("🚗 Autoescola · 📝 Gramática ⓘ"). O título próprio da
+  página (marcado `page-title`) some e o ⓘ dele vai para o fim dessa linha. Capa e linha ficam presas
+  no topo, com sombra suave; as barras presas da própria página (legendas da Gramática e do Rádio)
+  ficam logo abaixo (`--cover-h`). Arquivos: `components/PageCover.tsx`, imagens em
+  `public/mapa/capas/<nome>.webp` e o recorte redondo `<nome>-c.webp`, lista em
+  `components/pictures.ts` (capa recortada de novo ganha nome novo, `-v2`, e mantém o recorte
+  redondo original). No modo desenvolvedor, o 🚗 da Autoescola vira uma placa amarela 3D de
+  bifurcação (`SchoolIcon`, `src/assets/school-sign-3d.webp`), no Início, no mapa e nas capas.
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.

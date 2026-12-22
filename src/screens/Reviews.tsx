@@ -116,8 +116,8 @@ export default function Reviews() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🎛️ Painel do motorhome</p>
-      <h1>🔁 Revisões <InfoIcon>Monte um treino com os cards que você já respondeu: do mapa, da lojinha, das Coringas, do Porta-luvas e do Rádio. Cada filtro tem uma chave: desligado, vale tudo. O Nível é o trecho do mapa: com ele ligado, cards de outras origens só entram se você escolher a origem deles. A quantidade é dividida por igual entre as origens do treino. Os cards são sorteados na hora de começar, então a ordem nunca se repete. As respostas valem como revisão: mexem no semáforo e na próxima data de cada card.</InfoIcon></h1>
+      <p className="eyebrow page-title">🎛️ Painel do motorhome</p>
+      <h1 className="page-title">🔁 Revisões <InfoIcon>Monte um treino com os cards que você já respondeu: do mapa, da lojinha, das Coringas, do Porta-luvas e do Rádio. Cada filtro tem uma chave: desligado, vale tudo. O Nível é o trecho do mapa: com ele ligado, cards de outras origens só entram se você escolher a origem deles. A quantidade é dividida por igual entre as origens do treino. Os cards são sorteados na hora de começar, então a ordem nunca se repete. As respostas valem como revisão: mexem no semáforo e na próxima data de cada card.</InfoIcon></h1>
       <p className="muted">Treino sob medida com as palavras que você já viu.</p>
 
       <FilterFold title="Nível" on={on.levels} onToggle={(v) => setOn({ ...on, levels: v })}

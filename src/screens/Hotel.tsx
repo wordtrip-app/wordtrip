@@ -5,8 +5,8 @@ import HotelStay from '../components/HotelStay.tsx'
 export default function Hotel() {
   return (
     <section className="screen">
-      <p className="eyebrow">🏨 Hotel</p>
-      <h1>Reserva no hotel</h1>
+      <p className="eyebrow page-title">🏨 Hotel</p>
+      <h1 className="page-title">Reserva no hotel</h1>
       <HotelStay />
       <Link className="button" to="/">Voltar ao início</Link>
     </section>

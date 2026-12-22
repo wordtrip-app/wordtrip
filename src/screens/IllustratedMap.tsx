@@ -2,11 +2,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
-import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
+import MotorhomeIcon, { SchoolIcon } from '../components/MotorhomeIcon.tsx'
 import { coverCircle, coverPicture } from '../components/pictures.ts'
 import { useDevMode } from '../dev.ts'
 import { useTripState } from '../game/useTrip.ts'
-import { BLOCK_TITLE, blockButtons, type BlockId } from '../game/practice.ts'
+import { blockButtons, type BlockId } from '../game/practice.ts'
 import { db, getSettings } from '../db/db.ts'
 import { phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
@@ -183,7 +183,7 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
       </div>
       {/* 🚗 Autoescola and the motorhome's 🎛️ Painel, on every map: the map leads to the whole app. */}
       <div className="imap-corner">
-        <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'school' })} aria-label="Autoescola"><span>🚗</span><small>Autoescola</small></button>
+        <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'school' })} aria-label="Autoescola"><span><SchoolIcon /></span><small>Autoescola</small></button>
         <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'panel' })} aria-label="Painel do motorhome"><span><MotorhomeIcon /></span><small>Painel</small></button>
       </div>
       </div>
@@ -409,7 +409,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
   if (sheet.kind === 'block') {
     content = <BlockSheet block={sheet.block} />
     const other: BlockId = sheet.block === 'school' ? 'panel' : 'school'
-    buttons = <><button className="imap-btn alt" onClick={() => open({ kind: 'block', block: other })}>{other === 'school' ? '🚗 Autoescola' : <><MotorhomeIcon /> Painel</>}</button>{buttons}</>
+    buttons = <><button className="imap-btn alt" onClick={() => open({ kind: 'block', block: other })}>{other === 'school' ? <><SchoolIcon /> Autoescola</> : <><MotorhomeIcon /> Painel</>}</button>{buttons}</>
   } else if (sheet.kind === 'city' || sheet.kind === 'boss') {
     const { n } = sheet
     const city = route[n - 1]
@@ -494,7 +494,7 @@ function BlockSheet({ block }: { block: BlockId }) {
   return (
     <>
       <img className="imap-block-cover" src={coverPicture(block) ?? undefined} alt="" />
-      <h2>{block === 'panel' ? <><MotorhomeIcon /> Painel do motorhome</> : BLOCK_TITLE[block]}</h2>
+      <h2>{block === 'panel' ? <><MotorhomeIcon /> Painel do motorhome</> : <><SchoolIcon /> Autoescola</>}</h2>
       <p className="imap-meta">{block === 'school' ? 'As trilhas com medalha. Toque para ir direto.' : 'As ferramentas da viagem. Toque para ir direto.'}</p>
       <div className="imap-block-grid">
         {buttons.map((b) => (

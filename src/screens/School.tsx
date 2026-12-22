@@ -43,8 +43,8 @@ export default function School() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">🚗 Autoescola</p>
-      <h1>🪪 Aulas iniciais e prova da CNH</h1>
+      <p className="eyebrow page-title">🚗 Autoescola</p>
+      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH</h1>
       <MoreText>
         {license
           ? 'Você já tem a sua CNH 🪪! As aulas continuam aqui para reciclagem sempre que quiser.'

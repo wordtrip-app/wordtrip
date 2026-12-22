@@ -94,7 +94,7 @@ export default function Workshop() {
   if (words.length === 0) {
     return (
       <section className="screen">
-        <h1>🔧 Oficina</h1>
+        <h1 className="page-title">🔧 Oficina</h1>
       <RivalBanner />
         <GrammarBoosts />
         <div className="card">
@@ -110,7 +110,7 @@ export default function Workshop() {
   if (!word) {
     return (
       <section className="screen">
-        <h1>🔧 Oficina</h1>
+        <h1 className="page-title">🔧 Oficina</h1>
       <RivalBanner />
         <GrammarBoosts />
         <div className="card">
@@ -127,7 +127,7 @@ export default function Workshop() {
 
   return (
     <section className="screen">
-      <h1>🔧 Oficina</h1>
+      <h1 className="page-title">🔧 Oficina</h1>
       <RivalBanner />
       {index === 0 && station === 0 && <GrammarBoosts />}
       <p className="muted">Palavra {index + 1} de {words.length}{returned.has(word.id) ? ' · 🔙 voltou' : ''}{marked.has(word.id) ? ' · 🚨 você marcou' : ''}</p>
