@@ -18,7 +18,29 @@ export interface ShareCard {
   text: string
   /** File name without extension. */
   file: string
+  /** The illustrated picture (developer mode until the illustrated map is released); without it, the plain card. */
+  art?: ShareArt
 }
+
+/** The traveler as the pictures show them: round face, whole body, pet and names. */
+export interface ShareTraveler {
+  name: string
+  face: string
+  body: string
+  pet?: { face: string; body: string; name: string }
+  motorhome: string
+}
+
+/** What the illustrated picture of each card holds (picture paths are the app's own files). */
+export type ShareArt =
+  | { kind: 'postcard'; picture: string; boss?: { picture: string; name: string }; city: string; number: number; date: Date; traveler: ShareTraveler }
+  | { kind: 'license'; traveler: ShareTraveler; date: Date }
+  | { kind: 'leg'; map: string; cefr: string }
+  | { kind: 'week'; scene: string; traveler: ShareTraveler; city: string }
+  | { kind: 'duel'; traveler: ShareTraveler }
+  | { kind: 'result'; traveler: ShareTraveler; mine: number; theirs: number; them: string }
+  | { kind: 'invite'; scene: string; traveler: ShareTraveler }
+  | { kind: 'caravan'; cover: string; traveler: ShareTraveler }
 
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
@@ -86,6 +108,16 @@ export function achievementCard(kind: Achievement, legName?: string): ShareCard 
     text: `🛣️ Terminei o trecho ${legName ?? ''} no WordTrip e passei na aduana! ${APP_URL}`,
     file: `wordtrip-trecho-${slug(legName ?? 'trecho')}`,
   }
+}
+
+/** The invite to install the app as a picture (developer mode): the message goes along with it. */
+export function appInviteCard(text: string): ShareCard {
+  return { emoji: '📲', eyebrow: 'Convite', title: 'Vem viajar comigo até Nova York!', lines: ['Aprendendo inglês palavra por palavra.'], text, file: 'wordtrip-convite' }
+}
+
+/** The invite to the caravan group as a picture (developer mode). */
+export function caravanInviteCard(text: string): ShareCard {
+  return { emoji: '🚌', eyebrow: 'Caravana', title: 'Entra na minha caravana!', lines: ['Uma meta por semana, duelos e a viagem juntos.'], text, file: 'wordtrip-caravana' }
 }
 
 /** The challenge itself: the challenger's score and the link the friend opens. */

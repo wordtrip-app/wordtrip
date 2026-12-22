@@ -1,3 +1,4 @@
+import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import StackedBar from '../components/StackedBar.tsx'
 import MoreText from '../components/MoreText.tsx'
 import ShareButton from '../components/ShareButton.tsx'
@@ -84,6 +85,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const postcards = route.filter((c) => beatenAt.has(c.phaseId))
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
   const dev = useDevMode()
+  const traveler = useShareTraveler()
   const mapTrip = tripOnMap(progress.map((p) => p.status), new Set(), false)
   const magnets = packs.filter((p) => beatenAt.has(packBossId(p.id)))
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
@@ -119,7 +121,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           <div>
             <strong>CNH conquistada!</strong>
             <p className="muted">Aprovado na prova da Autoescola em {license.at.toLocaleDateString('pt-BR')}. A estrada está liberada.</p>
-            <ShareButton card={achievementCard('license')} />
+            <ShareButton card={withArt(achievementCard('license'), traveler && { kind: 'license', traveler, date: license.at })} />
           </div>
         </div>
       )}

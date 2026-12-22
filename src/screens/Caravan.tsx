@@ -7,7 +7,10 @@ import { db } from '../db/db.ts'
 import { caravanInvite, challengeOf, challengeProgress } from '../duel/caravan.ts'
 import { outcomeOf } from '../duel/duel.ts'
 import { fmt } from '../game/shop.ts'
-import { APP_URL } from '../share/cards.ts'
+import { APP_URL, caravanInviteCard } from '../share/cards.ts'
+import ShareButton from '../components/ShareButton.tsx'
+import { coverPicture } from '../components/pictures.ts'
+import { useShareTraveler } from '../components/shareArt.ts'
 import { shareText } from '../share/shareText.ts'
 
 // Caravana: studying with friends. The invite to install the app (open from day one), the invite for a WhatsApp group, the weekly challenge (the same
@@ -15,6 +18,8 @@ import { shareText } from '../share/shareText.ts'
 
 export default function Caravan() {
   const [note, setNote] = useState('')
+  const traveler = useShareTraveler()
+  const cover = coverPicture('caravan')
   const data = useLiveQuery(async () => {
     const [days, duels, profile] = await Promise.all([db.days.toArray(), db.duels.orderBy('at').reverse().toArray(), db.profile.get('me')])
     const now = new Date()
@@ -69,7 +74,9 @@ export default function Caravan() {
         <h2>📣 Monte sua caravana</h2>
         <p>Uma mensagem pronta para criar o grupo, com o link do app e as regras da caravana:</p>
         <pre className="invite-preview">{invite}</pre>
-        <button className="primary" onClick={() => void shareText(invite).then(setNote)}>📤 Convidar para o grupo</button>
+        {traveler && cover
+          ? <ShareButton card={{ ...caravanInviteCard(invite), art: { kind: 'caravan', cover, traveler } }} label="📤 Convidar para o grupo" />
+          : <button className="primary" onClick={() => void shareText(invite).then(setNote)}>📤 Convidar para o grupo</button>}
         {note && <p className="muted">{note}</p>}
       </div>
     </section>

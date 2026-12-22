@@ -1,4 +1,5 @@
 import { APP_URL, type ShareCard } from './cards.ts'
+import { drawArt } from './drawArt.ts'
 
 // Draws a share card as a 1080×1350 picture (the 4:5 size that WhatsApp and Instagram show well)
 // and hands it to the phone's share sheet. Falls back to downloading the picture.
@@ -7,7 +8,7 @@ const W = 1080
 const H = 1350
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
 
-function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+export function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const lines: string[] = []
   let line = ''
   for (const word of text.split(' ')) {
@@ -97,8 +98,21 @@ export function drawCard(card: ShareCard): HTMLCanvasElement {
 
 const toBlob = (canvas: HTMLCanvasElement) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
 
-export async function shareCard(card: ShareCard): Promise<'shared' | 'downloaded' | 'cancelled'> {
-  const blob = await toBlob(drawCard(card))
+/** The card as a PNG: the illustrated picture when it has `art` (falls back to the plain card if a picture fails). */
+export async function renderCard(card: ShareCard): Promise<Blob | null> {
+  if (card.art) {
+    try {
+      return await toBlob(await drawArt({ ...card, art: card.art }))
+    } catch {
+      // A picture that didn't load: the plain card still works.
+    }
+  }
+  return toBlob(drawCard(card))
+}
+
+/** Shares a picture already made (`ready`, so the phone still counts the tap) or makes it now. */
+export async function shareCard(card: ShareCard, ready?: Blob | null): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  const blob = ready ?? await renderCard(card)
   if (!blob) return 'cancelled'
   const file = new File([blob], `${card.file}.png`, { type: 'image/png' })
   if (navigator.canShare?.({ files: [file] })) {
