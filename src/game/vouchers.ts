@@ -22,6 +22,13 @@ export const deckVoucherId = (deckId: string) => `voucher:deck:${deckId}`
 export const featuresByVoucher = (purchases: Purchase[]): Set<FeatureId> =>
   new Set(FEATURE_VOUCHERS.filter((v) => purchases.some((p) => p.itemId === v.id)).map((v) => v.feature))
 
+/**
+ * Panel parts open whatever the map says: by a voucher, and the Rádio of who has a song (songs made
+ * before it moved to the Aduana do A2 keep it open).
+ */
+export const partsKeptOpen = (purchases: Purchase[], songs: number): FeatureId[] =>
+  [...featuresByVoucher(purchases), ...(songs > 0 ? ['radio' as const] : [])]
+
 /** Who am I? decks opened by a voucher, by deck id. */
 export const decksByVoucher = (purchases: Purchase[]): string[] =>
   purchases.filter((p) => p.itemId.startsWith('voucher:deck:')).map((p) => p.itemId.slice('voucher:deck:'.length))

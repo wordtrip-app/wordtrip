@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BossAttempt, Purchase } from '../db/db.ts'
 import { deckAccess } from '../whoami/game.ts'
-import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS, featuresByVoucher } from './vouchers.ts'
+import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS, featuresByVoucher, partsKeptOpen } from './vouchers.ts'
 import { FEATURES, featureStatus, keepOpen, grammarTopicOpens, ipaStageMilestone, milestoneText, nextFeature, reached, tripState } from './features.ts'
 
 const won = (phaseId: string): BossAttempt => ({ phaseId, at: new Date(), correct: 10, total: 10, passed: true })
@@ -60,6 +60,15 @@ describe('panel that grows with the trip', () => {
 
 describe('🎫 VIP vouchers', () => {
   const buy = (itemId: string): Purchase => ({ itemId, cost: 0, at: new Date() })
+
+  it('skips a part opened by a voucher as the next one to open', () => {
+    const beforeA2 = FEATURES.filter((f) => f.opens.startsWith('en:')).map((f) => won(f.opens))
+    const trip = tripState(beforeA2, 'zero')
+    expect(nextFeature(trip)?.id).toBe('radio')
+    expect(nextFeature(keepOpen(trip, partsKeptOpen([buy('voucher:radio')], 0)))?.id).toBe('whoami')
+    expect(nextFeature(keepOpen(trip, partsKeptOpen([], 1)))?.id).toBe('whoami')
+    expect(nextFeature(keepOpen(trip, partsKeptOpen([buy('voucher:radio'), buy('voucher:whoami')], 0)))).toBeUndefined()
+  })
 
   it('opens the Rádio and the Who am I? before their Aduana, and only those', () => {
     const licensed = tripState([won('school:cnh')], 'zero')

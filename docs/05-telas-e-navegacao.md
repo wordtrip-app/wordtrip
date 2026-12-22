@@ -102,7 +102,9 @@ aparecem só no Início.
    volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
    aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
    dos blocos no mapa ilustrado segue a mesma ordem.
-   O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›".
+   O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›". A
+   peça aberta por 🎫 voucher conta como instalada e sai da "Próxima"; na Aduana e no 📢 Quadro ela
+   não aparece de novo como peça nova.
 8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
 

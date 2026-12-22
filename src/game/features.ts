@@ -93,7 +93,7 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
 
-/** The next feature still closed, in route order, for "Próxima peça: …". */
+/** Where a milestone falls along the route, to sort what opens. */
 export function milestoneOrder(m: Milestone): number {
   if (m === 'start') return -2
   if (m === 'license') return -1
@@ -105,8 +105,9 @@ export function milestoneOrder(m: Milestone): number {
 /** The panel parts in the order the trip installs them (the Garagem list). */
 export const featuresInOrder = () => [...FEATURES].sort((a, b) => milestoneOrder(a.opens) - milestoneOrder(b.opens))
 
+/** The next part still closed, in route order, for "Próxima: …" (one opened by a 🎫 voucher is skipped). */
 export function nextFeature(trip: TripState): Feature | undefined {
-  return featuresInOrder().find((f) => !reached(f.opens, trip))
+  return featuresInOrder().find((f) => featureStatus(f, trip) !== 'open')
 }
 
 /**

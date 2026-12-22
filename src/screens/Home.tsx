@@ -12,7 +12,7 @@ import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
-import { featuresByVoucher } from '../game/vouchers.ts'
+import { partsKeptOpen } from '../game/vouchers.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
 import { phases } from '../content/index.ts'
 import { db, getSettings, type BossAttempt, type EnglishLevel } from '../db/db.ts'
@@ -64,7 +64,7 @@ export default function Home() {
   })
 
   const trip = useLiveQuery(async () => {
-    const [days, cards, bosses, profile, settings, purchases, lessons] = await Promise.all([db.days.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings(), db.purchases.toArray(), db.schoolLessons.toArray()])
+    const [days, cards, bosses, profile, settings, purchases, lessons, songs] = await Promise.all([db.days.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings(), db.purchases.toArray(), db.schoolLessons.toArray(), db.detours.filter((d) => !!d.song).count()])
     const bonus = bonusKm(bosses)
     const km = totalKm(days, bonus)
     const route = routeCities(profile?.homeCity)
@@ -82,7 +82,7 @@ export default function Home() {
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
-      panel: keepOpen(tripState(bosses, profile?.level), featuresByVoucher(purchases)) }
+      panel: keepOpen(tripState(bosses, profile?.level), partsKeptOpen(purchases, songs)) }
   })
   useRememberOpenedBosses(trip?.current ? [trip.current] : undefined)
 
