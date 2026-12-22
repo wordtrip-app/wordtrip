@@ -31,6 +31,8 @@ export interface WhoAmIDeck {
   name: string
   /** "I am a place." */
   kind: string
+  /** One line, in Portuguese, for the deck's page. */
+  about?: string
   cards: WhoAmICard[]
 }
 

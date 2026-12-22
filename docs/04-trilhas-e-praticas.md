@@ -93,6 +93,13 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 - **Baralhos da lojinha:** Países 1 a 4 (`SHOP_DECKS`, "I am a country.") são vendidos nas
   prateleiras (docs/03) e abrem na compra, mesmo com o jogo ainda trancado: jogam em
   `/baralho/<id>`, fora da trava da peça, com as mesmas regras, pontos e medalhas. Na carta virada, a resposta vem com a bandeira do país ("✔️ 🇧🇷 Brazil", `flags.ts`); nunca numa pista, porque entregaria a resposta. Como são pacotes da lojinha (do Básico ao Premium), seguem a regra geral dos baralhos: botão **Traduzir** (grátis, não tira ponto) mostra embaixo de cada pista aberta a tradução em português (`cluesPt`), e a carta virada mostra também o nome do país em português (`answerPt`); com o **modo iniciante** ligado em Ajustes, a tradução já vem aberta. A resposta continua digitada em inglês. Os 6 baralhos do mapa (B1) não têm tradução. Os futuros baralhos de Capitais seguem a mesma regra.
+- **Página do baralho** (modo desenvolvedor, sai com o mapa): cada baralho aberto, do mapa ou da
+  lojinha, ganha uma página como a do pacote da lojinha (`DeckPage`): imagem em círculo
+  (`public/mapa/baralhos/`; tocar abre grande), o texto do baralho (`about`), 🕵️ Seu placar
+  (medalha, pontos, cartas jogadas, quanto falta para a próxima medalha), 🕵️ Jogar o baralho
+  (`?jogar=1`) e o retrátil das cartas já jogadas com a melhor marca de cada uma (as não jogadas
+  ficam escondidas, para não entregar respostas). Na lista do Who am I? e no 🧳 Bagageiro, tocar no
+  círculo abre a imagem e tocar no resto da linha abre a página.
 - **Carta:** "I am a place." e 10 botões numerados. Por trás deles estão as 10 pistas (escritas da
   mais difícil para a mais fácil), **embaralhadas a cada vez**. O aluno toca num número, lê a pista e
   digita o palpite ou abre outra.

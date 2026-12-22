@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import MoreText from '../components/MoreText.tsx'
 import { deckPicture } from '../components/pictures.ts'
+import { PackCircle, type PackLook } from '../components/PackPicture.tsx'
 import { db, getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { useActiveTime } from '../study/activeTime.ts'
@@ -20,6 +21,8 @@ import { deckVouchers } from '../game/vouchers.ts'
 
 // 🕵️ Who am I?: the decks page and a round of cards. URLs: /who-am-i · ?baralho=places.
 // Decks bought at the shop play at /baralho/<id>, outside the gate of the game (they open at once).
+// Developer mode (with the illustrated map): each open deck first shows its own page, like a shop
+// pack, and the round starts at ?jogar=1.
 
 export default function WhoAmI() {
   useActiveTime(true)
@@ -32,7 +35,11 @@ export default function WhoAmI() {
   const dev = useDevMode()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const access = deckAccess(data.beaten, data.picked, dev, DECKS, data.vouchers)
-  if (deck && deck.cards.length && access.open.has(deck.id)) return <Round key={deck.id} deck={deck} records={data.records} />
+  if (deck && deck.cards.length && access.open.has(deck.id)) {
+    const page = `/who-am-i?baralho=${deck.id}`
+    if (dev && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} play={`${page}&jogar=1`} back="/who-am-i" backLabel="Voltar aos baralhos" />
+    return <Round key={deck.id} deck={deck} records={data.records} back={dev ? page : '/who-am-i'} backLabel={dev ? 'Voltar ao baralho' : 'Voltar aos baralhos'} />
+  }
   return <Decks records={data.records} access={access} shopDecks={ownedShopDecks(data.bought, dev)} />
 }
 
@@ -40,6 +47,7 @@ export default function WhoAmI() {
 export function ShopDeckRound() {
   useActiveTime(true)
   const { id } = useParams()
+  const [params] = useSearchParams()
   const dev = useDevMode()
   const deck = SHOP_DECKS.find((d) => d.id === id)
   const data = useLiveQuery(async () => {
@@ -56,7 +64,9 @@ export function ShopDeckRound() {
       </section>
     )
   }
-  return <Round key={deck.id} deck={deck} records={data.records} back="/bagageiro" />
+  const page = `/baralho/${deck.id}`
+  if (dev && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} eyebrow={`🏪 Lojinha do posto · ${shelfLabel(deck)}`} play={`${page}?jogar=1`} back="/bagageiro" backLabel="Voltar ao 🧳 Bagageiro" />
+  return <Round key={deck.id} deck={deck} records={data.records} back={dev ? page : '/bagageiro'} backLabel={dev ? 'Voltar ao baralho' : 'Voltar ao bagageiro'} />
 }
 
 /** "🧃 Básicos" for the shelf of a shop deck. */
@@ -90,17 +100,13 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
           : open ? `${medal ? `${medal} ` : ''}${score} de ${deckCeiling(d)} · ${played} de ${d.cards.length} cartas jogadas`
           : choosable(d) ? '🔓 Toque para escolher este'
           : `🔒 ${next ? `Próxima escolha ${next}` : 'Sem escolhas no mapa por enquanto'}`
-        const body = (
-          <>
-            <DeckIcon id={d.id} icon={d.icon} look={open && d.cards.length ? (medal ? 'beaten' : 'owned') : 'shelf'} />
-            <span className="whoami-deck-text"><strong>{d.name}</strong><span className="muted">{detail}</span></span>
-          </>
-        )
-        if (open && d.cards.length) return <Link key={d.id} className="whoami-deck" to={`/who-am-i?baralho=${d.id}`}>{body}</Link>
+        const icon = <DeckIcon id={d.id} name={d.name} icon={d.icon} look={open && d.cards.length ? (medal ? 'beaten' : 'owned') : 'shelf'} />
+        const text = <><strong>{d.name}</strong><span className="muted">{detail}</span></>
+        if (open && d.cards.length) return <div key={d.id} className="whoami-deck">{icon}<Link className="whoami-deck-text" to={`/who-am-i?baralho=${d.id}`}>{text}</Link></div>
         if (choosable(d)) {
           return (
             <div key={d.id} className="whoami-deck-wrap">
-              <button className="whoami-deck" onClick={() => setConfirm(confirm === d.id ? null : d.id)}>{body}</button>
+              <div className="whoami-deck">{icon}<button className="whoami-deck-text" onClick={() => setConfirm(confirm === d.id ? null : d.id)}>{text}</button></div>
               {confirm === d.id && (
                 <div className="card">
                   <p>Abrir <strong>{d.name}</strong> com esta escolha? Não dá para trocar depois.</p>
@@ -113,7 +119,7 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
             </div>
           )
         }
-        return <div key={d.id} className="whoami-deck locked">{body}</div>
+        return <div key={d.id} className="whoami-deck locked">{icon}<span className="whoami-deck-text">{text}</span></div>
       })}
       {shopDecks.length > 0 && (
         <>
@@ -123,10 +129,10 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
             const played = d.cards.filter((c) => records.has(c.id)).length
             const medal = deckMedal(score, d)
             return (
-              <Link key={d.id} className="whoami-deck" to={`/baralho/${d.id}`}>
-                <DeckIcon id={d.id} icon={d.icon} look={medal ? 'beaten' : 'owned'} />
-                <span className="whoami-deck-text"><strong>{d.name}</strong><span className="muted">{shelfLabel(d)} · {medal ? `${medal} ` : ''}{score} de {deckCeiling(d)} · {played} de {d.cards.length} cartas jogadas</span></span>
-              </Link>
+              <div key={d.id} className="whoami-deck">
+                <DeckIcon id={d.id} name={d.name} icon={d.icon} look={medal ? 'beaten' : 'owned'} />
+                <Link className="whoami-deck-text" to={`/baralho/${d.id}`}><strong>{d.name}</strong><span className="muted">{shelfLabel(d)} · {medal ? `${medal} ` : ''}{score} de {deckCeiling(d)} · {played} de {d.cards.length} cartas jogadas</span></Link>
+              </div>
             )
           })}
         </>
@@ -143,7 +149,7 @@ type Play = { order: number[]; opened: number[]; wrong: string[]; status: 'playi
 
 const newPlay = (): Play => ({ order: shuffledOrder(), opened: [], wrong: [], status: 'playing', km: 0 })
 
-function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; records: Map<string, CardRecord>; back?: string }) {
+function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: Map<string, CardRecord>; back: string; backLabel: string }) {
   // The round is drawn once, when it starts, so saving a card does not reshuffle it.
   const [round] = useState(() => roundCards(deck, records, new Date()))
   const [index, setIndex] = useState(0)
@@ -158,7 +164,7 @@ function Round({ deck, records, back = '/who-am-i' }: { deck: WhoAmIDeck; record
   useEffect(() => { void getSettings().then((s) => { setSoundEffects(s.soundEffects); setBeginner(s.beginnerMode) }) }, [])
 
   const card = round.cards[index]
-  if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} back={back} />
+  if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} back={back} backLabel={backLabel} />
 
   const points = winPoints(play.opened.length, play.wrong.length)
   const last = play.opened.at(-1)
@@ -280,7 +286,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
   )
 }
 
-function RoundEnd({ deck, km, training, back }: { deck: WhoAmIDeck; km: number; training: boolean; back: string }) {
+function RoundEnd({ deck, km, training, back, backLabel }: { deck: WhoAmIDeck; km: number; training: boolean; back: string; backLabel: string }) {
   const records = useLiveQuery(async () => cardRecords(await db.schoolLessons.toArray()))
   if (!records) return null
   const score = deckScore(deck, records)
@@ -292,19 +298,70 @@ function RoundEnd({ deck, km, training, back }: { deck: WhoAmIDeck; km: number; 
       <div className="card">
         {!training && <p>Esta rodada: <strong>+{km} km · +{km} ⛽</strong></p>}
         <p>Placar do baralho: <strong>{score} de {deckCeiling(deck)}</strong>{medal && ` ${medal}`}{nextMedal && ` · faltam ${nextMedal.points - score} para o ${nextMedal.medal}`}</p>
-        <Link className="button primary" to={back}>{back === '/who-am-i' ? 'Voltar aos baralhos' : 'Voltar ao bagageiro'}</Link>
+        <Link className="button primary" to={back}>{backLabel}</Link>
       </div>
     </section>
   )
 }
 
 /**
- * The deck's emoji, or (developer mode, with the illustrated map) its picture in a circle like the
- * shop packs: grey while closed, a green ring with a medal.
+ * A deck's own page (developer mode, with the illustrated map), like a shop pack's: its picture
+ * (a tap shows it bigger), the score with the medals, the cards already played and the button
+ * that starts a round. Cards not played yet stay hidden: their names would give the answers away.
  */
-function DeckIcon({ id, icon, look }: { id: string; icon: string; look: 'shelf' | 'owned' | 'beaten' }) {
+function DeckPage({ deck, records, eyebrow, play, back, backLabel }: {
+  /** The shop's shelf above the name; a deck of the map already has the Who am I? header. */
+  deck: WhoAmIDeck; records: Map<string, CardRecord>; eyebrow?: string; play: string; back: string; backLabel: string
+}) {
+  const score = deckScore(deck, records)
+  const medal = deckMedal(score, deck)
+  const played = deck.cards.filter((c) => records.has(c.id))
+  const nextMedal = medalLine(deck).filter((m) => m.points > score).at(-1)
+  return (
+    <section className="screen">
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <div className="pack-head">
+        <PackCircle packId={deck.id} name={deck.name} look={medal ? 'beaten' : 'owned'} big deck />
+        <h1>{deck.icon} {deck.name}</h1>
+      </div>
+      {deck.about && <MoreText className="">{deck.about}</MoreText>}
+
+      <div className="card">
+        <h2>🕵️ Seu placar</h2>
+        <div className="stat-tiles">
+          <div className="stat-tile"><span className="stat-number">{medal ?? '—'}</span><span>Medalha</span></div>
+          <div className="stat-tile"><span className="stat-number">{score}</span><span>de {deckCeiling(deck)} pontos</span></div>
+          <div className="stat-tile"><span className="stat-number">{played.length}</span><span>de {deck.cards.length} cartas</span></div>
+        </div>
+        <p className="muted">
+          {medalLine(deck).map((m) => `${m.medal} ${m.points}`).join(' · ')} pontos{nextMedal && ` · faltam ${nextMedal.points - score} para o ${nextMedal.medal}`}.
+          Carta já jogada só melhora a marca depois de {REPLAY_DAYS} dias; antes disso é treino, sem km.
+        </p>
+        <Link className="button primary" to={play}>🕵️ Jogar o baralho</Link>
+      </div>
+
+      <details className="card pack-words">
+        <summary><strong>{played.length ? `Ver as ${played.length} cartas jogadas` : 'Nenhuma carta jogada ainda'}</strong></summary>
+        {played.length > 0 ? (
+          <ul className="whoami-played">
+            {played.map((c) => (
+              <li key={c.id}><span>{c.flag ? `${c.flag} ` : ''}{c.answer}</span><span className="muted">{records.get(c.id)?.best ?? 0} de {CARD_POINTS}</span></li>
+            ))}
+          </ul>
+        ) : <p className="muted">As cartas aparecem aqui depois de jogadas, para não entregar as respostas.</p>}
+      </details>
+
+      <Link className="button" to={back}>{backLabel}</Link>
+    </section>
+  )
+}
+
+/**
+ * The deck's emoji, or (developer mode, with the illustrated map) its picture in a circle like the
+ * shop packs: grey while closed, a green ring with a medal. A tap on the picture shows it bigger.
+ */
+function DeckIcon({ id, name, icon, look }: { id: string; name: string; icon: string; look: PackLook }) {
   const dev = useDevMode()
-  const src = dev ? deckPicture(id) : null
-  if (!src) return <span className="whoami-deck-icon" aria-hidden="true">{icon}</span>
-  return <span className={`round-photo pack-circle ${look}`} style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />
+  if (!dev || !deckPicture(id)) return <span className="whoami-deck-icon" aria-hidden="true">{icon}</span>
+  return <PackCircle packId={id} name={name} look={look} deck />
 }

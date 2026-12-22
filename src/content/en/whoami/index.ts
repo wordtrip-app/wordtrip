@@ -11,12 +11,12 @@ import { SHOP_DECKS } from './shop.ts'
 // Ids are stable: the saved records and the traveler's picks point to them.
 
 export const DECKS: WhoAmIDeck[] = [
-  { id: 'places', icon: '🏞️', name: 'Lugares dos EUA', kind: 'I am a place.', cards: PLACES },
-  { id: 'jobs', icon: '👩‍⚕️', name: 'Profissões', kind: 'I am a job.', cards: JOBS },
-  { id: 'food', icon: '🍔', name: 'Comida', kind: 'I am something to eat or drink.', cards: FOOD },
-  { id: 'home', icon: '🛋️', name: 'Objetos de casa', kind: 'I am an object.', cards: HOME },
-  { id: 'screen', icon: '🎬', name: 'Filmes e séries', kind: 'I am a movie or a series.', cards: SCREEN },
-  { id: 'business', icon: '💼', name: 'Negócios e finanças', kind: 'I am a business word.', cards: BUSINESS },
+  { id: 'places', icon: '🏞️', name: 'Lugares dos EUA', kind: 'I am a place.', about: 'Parques, cidades, monumentos e paisagens famosas dos Estados Unidos, com pistas em inglês sobre história e geografia.', cards: PLACES },
+  { id: 'jobs', icon: '👩‍⚕️', name: 'Profissões', kind: 'I am a job.', about: 'Profissões do dia a dia, do hospital à obra, com pistas sobre o que cada uma faz, onde trabalha e que ferramentas usa.', cards: JOBS },
+  { id: 'food', icon: '🍔', name: 'Comida', kind: 'I am something to eat or drink.', about: 'Comidas e bebidas, das clássicas americanas às do mundo todo, com pistas sobre sabor, origem e jeito de comer.', cards: FOOD },
+  { id: 'home', icon: '🛋️', name: 'Objetos de casa', kind: 'I am an object.', about: 'Objetos da casa, da cozinha ao banheiro, com pistas sobre forma, material e para que servem.', cards: HOME },
+  { id: 'screen', icon: '🎬', name: 'Filmes e séries', kind: 'I am a movie or a series.', about: 'Filmes e séries famosos, com pistas sobre a história, os personagens e as cenas que todo mundo lembra.', cards: SCREEN },
+  { id: 'business', icon: '💼', name: 'Negócios e finanças', kind: 'I am a business word.', about: 'Palavras de negócios e finanças: empresa, banco, mercado e dinheiro, com pistas do mundo do trabalho.', cards: BUSINESS },
 ]
 
 /** A deck of the map or of the shop, by id. */
