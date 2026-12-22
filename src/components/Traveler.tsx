@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { db, type PetChoice, type Profile } from '../db/db.ts'
 import { PET_NAMES, TRAVELERS, travelerOf } from '../game/traveler.ts'
-import cover from '../assets/cover.webp'
-import { petPicture, travelerPicture } from './pictures.ts'
+import { petPicture, scenePicture, travelerPicture } from './pictures.ts'
 import { photoToDataUrl } from './photo.ts'
 
 // The illustrated traveler and pet (developer mode until the illustrated map is released): the
@@ -56,13 +55,14 @@ export function HomeAvatar({ profile }: { profile: Profile }) {
 
 /** The traveler (and the pet) standing by the motorhome. */
 function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPhotos: () => void; onClose: () => void }) {
+  const [scene] = useState(() => scenePicture(new Date().getHours()))
   const pet = profile.pet === 'none' ? null : profile.pet
   const names = pet ? `${profile.name} e ${profile.petName ?? PET_NAMES[pet]}` : profile.name
   return (
     <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="image-popup-box traveler-scene-box" onClick={(e) => e.stopPropagation()}>
         <div className="traveler-scene">
-          <img className="traveler-scene-bg" src={cover} alt="" />
+          <img className="traveler-scene-bg" src={scene} alt="" />
           <img className="traveler-scene-person" src={travelerPicture(travelerOf(profile))} alt="" />
           {pet && <img className={`traveler-scene-pet ${pet}`} src={petPicture(pet)} alt="" />}
           <span className="traveler-scene-names">{names} · {profile.motorhomeName}</span>
