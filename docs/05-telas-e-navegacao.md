@@ -250,7 +250,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
-lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações · 📷 Suas imagens (.zip para levar a outro aparelho) ·
+lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações · 📷 Suas imagens (nas duas, .zip para levar a outro aparelho) ·
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
@@ -322,7 +322,8 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   tópicos curtos em bullets. **A Ajuda segue o app:** cada botão da Autoescola e do Painel tem o seu
   tópico no grupo do bloco onde ele está, com o mesmo ícone e na mesma ordem (um teste confere o
   grupo e o ícone); a Habilitação vem primeiro na Autoescola. Km e combustível ficam em A viagem. O
-  grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
+  grupo Ajustes segue a ordem dos blocos da tela de Ajustes, mais o passo a passo 📱 Levar tudo para
+  outro celular (seguro, .zip das gravações e das imagens), depois de 📷 Suas imagens.
 - Tópico longo, cujos bullets se dividem em assuntos claros, ganha **sub-retráteis** (`sections`),
   depois dos bullets gerais: 📊 Dashboard (um por bloco, na ordem da tela), 🏪 Lojinha (Pacotes,
   Treinar, Ditados, Estepe, VIP), 📻 Rádio e 🔢 A nota de cada card. Tópico de um assunto

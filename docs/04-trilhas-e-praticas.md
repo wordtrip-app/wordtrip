@@ -283,7 +283,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   sem outra mudança. Apagar uma palavra do aluno apaga a imagem dela.
 - **Só no aparelho** (docs/06). Ajustes → **📷 Suas imagens** baixa todas num .zip e carrega de volta.
   O nome de cada arquivo leva a palavra e o id do card (`serve__en_serve_v_1.webp`, com `_` no lugar
-  de `:`), e é por ele que a imagem volta ao card certo (`names.ts`). Carregar troca a imagem que já
+  de `:`), e é por ele que a imagem volta ao card certo (`src/cardFiles.ts`). Carregar troca a imagem que já
   estiver no card. Nas palavras do aluno, numeradas em cada aparelho, a palavra também precisa bater:
   no aparelho novo, primeiro o seguro, depois as imagens.
 
@@ -410,7 +410,11 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 
 - **Treinar a pronúncia:** grava até 8 s com o microfone; guarda a **primeira** e a **mais
   recente** de cada sentido (`recordings`), só no aparelho (fora do backup e do sync). Ajustes
-  mostra o espaço, apaga e exporta (.zip ou compartilhar).
+  mostra o espaço, apaga, exporta (.zip ou compartilhar os áudios) e **carrega o .zip de volta**.
+  O nome leva a palavra, qual gravação é, o dia e o id do card
+  (`serve-primeira-2026-12-02__en_serve_v_1.webm`; regras de nome em `src/cardFiles.ts`, as mesmas
+  das 📷 imagens). Ao carregar, junta com as que já estão no card: a mais antiga fica como primeira e
+  a mais nova como recente (`mergeClips`). Arquivos de antes da 1.168 não têm o id e não voltam.
 - **Caravana:** no topo, **📲 Convide um amigo para o WordTrip** (`appInvite`): mensagem com um
   resumo do app, o nome do cadastro e o link para instalar. Esse card funciona **desde o primeiro
   dia**, também na espiada 🔒 (`FeatureGate` com `openPart`); o resto abre no chefão da cidade 1:
