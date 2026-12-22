@@ -734,7 +734,8 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '🧗 Palavras mais difíceis',
             bullets: [
-              'Até 30, separadas por tema: primeiro os temas com mais palavras 🔴, depois os que somam mais erros, depois os com mais palavras, depois em ordem alfabética.',
+              'Até 30, separadas por tema. No topo fica o tema com a palavra 🔴 de mais erros, tenha ele uma palavra ou várias; no empate, vale a segunda palavra, depois o tema com mais palavras e a ordem alfabética.',
+              'Dentro do tema, as 🔴 vêm primeiro e depois as com mais erros.',
               'Erros de forma ficam de fora.',
             ],
           },
@@ -755,7 +756,9 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '📝 Provas',
             bullets: [
-              'Cada prova, com tentativas, melhor nota, média geral (todas as tentativas terminadas; as que você deixou no meio ficam fora) e evolução.',
+              'Cada prova mostra as notas até passar, as refeitas, as datas e a média geral. A prova que você deixou no meio (🚪) conta como tentativa, mas fica fora da média.',
+              'Só a melhor nota ganha cor: verde se passou, vermelha se ainda não. A data da melhor nota só aparece quando é diferente da data da vitória (ou da última prova).',
+              'Nas trilhas aparecem a melhor nota e a data em que você venceu.',
               'Os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo.',
               'Os mini chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
             ],
