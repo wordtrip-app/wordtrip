@@ -357,8 +357,13 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sti
 .manual-group details { padding: 8px 0; }
 .manual-group summary { font-weight: 500; }
 .manual-group details:first-of-type { border-top: 1px solid var(--border); }
-.manual-subs { margin: 6px 0 0 8px; }
-.manual-group .manual-sub { padding: 6px 0; }
+/* What opens inside a group shows it is inside: a guide line, arrows in the app's color, and the
+   sub-topics in boxes of their own, so they don't read as more text of the topic. */
+.manual .manual-group { padding-left: 14px; margin-left: 5px; border-left: 2px solid var(--border); }
+.manual .manual-group summary::marker { color: var(--primary); }
+.manual-subs { margin: 10px 0 4px 16px; display: flex; flex-direction: column; gap: 6px; }
+.manual-subs > p { margin: 0; font-size: 0.8rem; }
+.manual-group .manual-sub, .manual-group .manual-sub:first-of-type { padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
 .manual-sub summary { font-weight: 500; font-size: 0.95rem; }
 .manual-sub ul { margin: 6px 0 0; }
 .manual-search p { margin: 0 0 8px; }
