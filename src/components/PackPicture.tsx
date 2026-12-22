@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import ImagePopup from './ImagePopup.tsx'
-import { packBossPicture, packPicture } from './pictures.ts'
+import { deckPicture, packBossPicture, packPicture } from './pictures.ts'
 
 // The pictures of the shop packs (developer mode until the illustrated map is released): the
 // pack's scene in a circle, grey until the pack is bought and with a green ring once its
@@ -8,9 +8,10 @@ import { packBossPicture, packPicture } from './pictures.ts'
 
 export type PackLook = 'shelf' | 'owned' | 'beaten'
 
-export function PackCircle({ packId, name, look, big = false }: { packId: string; name: string; look: PackLook; big?: boolean }) {
+/** `deck`: a Who am I? deck of the shop (its picture is in baralhos/). */
+export function PackCircle({ packId, name, look, big = false, deck = false }: { packId: string; name: string; look: PackLook; big?: boolean; deck?: boolean }) {
   const [open, setOpen] = useState(false)
-  const src = packPicture(packId)
+  const src = deck ? deckPicture(packId) : packPicture(packId)
   // A pack that isn't drawn yet keeps only its emoji, next to the name.
   if (!src) return null
   return (

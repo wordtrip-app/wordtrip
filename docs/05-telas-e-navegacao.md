@@ -281,9 +281,10 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   cidade indo para a frente (ou vindo do panorama) e na última voltando. O panorama abre no topo.
 - **Mapa cinza** até a primeira cidade dele ser alcançada ou abrir para estudo, com uma linha
   discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
-- **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
-  mapas (translúcidos com contorno branco e o nome numa pílula embaixo, no mesmo tom das pílulas dos
-  trechos; o motorhome ocupa o círculo) abrem uma janela com a capa do bloco no topo e todos os botões do bloco em círculos com o
+- **🚗 Autoescola e Painel:** na barra de abas do topo (`MapTabs`, no Mapa e no Roteiro), depois de
+  🗺️ Mapa e 📋 Roteiro e de um tracinho, ficam a placa 3D + Autoescola e o motorhome + Painel (nada
+  sobre o mapa, para não cobrir os alfinetes). Eles não são abas: abrem por cima da página uma janela
+  (`BlockWindow`) com a capa do bloco no topo e todos os botões do bloco em círculos com o
   recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada; nomes longos, como Habilitação e Porta-luvas, em letra menor para caber numa linha) e um botão
   para trocar de bloco.
 - **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel

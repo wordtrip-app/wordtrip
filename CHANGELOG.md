@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.180 | 22/12 | #266 | Melhoria | Mapa: Autoescola e Painel saem de cima do mapa e vão para a barra de abas (Mapa, Roteiro, Autoescola, Painel); imagens de mais 7 pacotes e dos 4 baralhos de Países (só no modo desenvolvedor) |
 | 1.179 | 22/12 | #265 | Novidade | Modo desenvolvedor com perfil de teste próprio (outro banco, nasce como cópia da viagem, Drive desligado): nada se mistura com a viagem de verdade |
 | 1.178 | 22/12 | #264 | Conteúdo | Lojinha (só no modo desenvolvedor): pacotes Trabalho 1 (profissões e escritório, Do dia a dia), 2 (entrevista e carreira, Especiais) e 3 (RH e contratos, Premium); 30 palavras cada |
 | 1.177 | 22/12 | #263 | Melhoria | Who am I? Países: a carta virada mostra a bandeira do país ao lado da resposta |

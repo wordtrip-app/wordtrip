@@ -1,4 +1,4 @@
-import { BOSS_PICTURES, CITY_PICTURES, PACK_PICTURES } from '../content/illustratedMap.ts'
+import { BOSS_PICTURES, CITY_PICTURES, DECK_PICTURES, PACK_PICTURES } from '../content/illustratedMap.ts'
 
 // The pictures of the illustrated map (public/mapa/), used by the map and by the roteiro, the city
 // and boss pages. They are cached on the phone the first time they show (docs/07).
@@ -30,6 +30,9 @@ const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
 export const packPicture = (packId: string): string | null => (PACK_PICTURES.includes(packFile(packId)) ? `${MAP_PICTURES}pacotes/${packFile(packId)}.webp` : null)
 /** The portrait of a shop pack's mini-boss, or null while it isn't drawn. */
 export const packBossPicture = (packId: string): string | null => (PACK_PICTURES.includes(packFile(packId)) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
+
+/** The picture of a Who am I? deck sold in the shop (same circle as the packs), or null while it isn't drawn. */
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
 
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`

@@ -113,7 +113,7 @@ export default function Shop() {
               <ul className="packs">
                 {decksOnShelf.map((deck) => (
                   <li key={deck.id} className="pack">
-                    <p className="pack-title"><span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong> <span className="muted">· 🕵️ Who am I? · {deck.cards.length} cartas</span></p>
+                    <p className="pack-title">{dev && <PackCircle packId={deck.id} name={deck.name} look="shelf" deck />}<span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong> <span className="muted">· 🕵️ Who am I? · {deck.cards.length} cartas</span></p>
                     <p>{deck.about}</p>
                     <div className="pack-actions">
                       <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
