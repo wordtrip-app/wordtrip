@@ -1,4 +1,5 @@
 import MoreText from '../components/MoreText.tsx'
+import { PackBossPortrait, PackCircle } from '../components/PackPicture.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -55,6 +56,8 @@ export default function PackScreen() {
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const bossId = packBossId(pack.id)
   const title = `Mini-chefão · ${pack.name}`
+  // The prize: a fridge magnet, or (developer mode, with the illustrated map) the pack's ✉️ stamp.
+  const prize = dev ? <>✉️ selo {pack.name}</> : <>{pack.souvenir.icon} {pack.souvenir.name}</>
 
   if (result) {
     const retryAt = nextTryAt(bossId, data.attempts, data.now)
@@ -116,13 +119,18 @@ export default function PackScreen() {
   return (
     <section className="screen">
       <p className="eyebrow">🏪 Lojinha do posto · {shelf.icon} {shelf.name}</p>
-      <h1>{pack.icon} {pack.name}</h1>
+      {dev ? (
+        <div className="pack-head">
+          <PackCircle packId={pack.id} name={pack.name} look={!owned ? 'shelf' : beaten ? 'beaten' : 'owned'} big />
+          <h1>{pack.icon} {pack.name}</h1>
+        </div>
+      ) : <h1>{pack.icon} {pack.name}</h1>}
       <MoreText className="">{pack.about}</MoreText>
 
       {!owned ? (
         <div className="card">
           <h2>🛒 Este pacote ainda não é seu</h2>
-          <MoreText className="">São {pack.senses.length} palavras de nível A2, com frase de exemplo, pronúncia e tradução. Elas entram na sua repetição espaçada com a etiqueta 🏪 e têm um mini-chefão que dá um ímã de geladeira para o motorhome.</MoreText>
+          <MoreText className="">São {pack.senses.length} palavras de nível A2, com frase de exemplo, pronúncia e tradução. Elas entram na sua repetição espaçada com a etiqueta 🏪 e têm um mini-chefão que dá {dev ? 'um selo' : 'um ímã de geladeira'} para o motorhome.</MoreText>
           {message && <p className="shop-message" role="status">{message}</p>}
           <BuyButton label={`Comprar · ${fmt(packPrice(pack))} ⛽`} price={packPrice(pack)} fuel={fuel} free={dev}
             onBuy={async () => {
@@ -161,7 +169,7 @@ export default function PackScreen() {
           <div className="card">
             <h2>⚔️ {title}</h2>
             <div className="boss-character">
-              <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>
+              {dev ? <PackBossPortrait packId={pack.id} name={pack.boss.name} beaten={!!beaten} /> : <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>}
               <div>
                 <p className="muted">Seu adversário</p>
                 <strong>{pack.boss.name}</strong>
@@ -170,14 +178,14 @@ export default function PackScreen() {
             </div>
             {beaten ? (
               <>
-                <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>, que está colado no motorhome.</p>
+                <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{prize}</strong>, que está colado no motorhome.</p>
                 <p>Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
                 <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
               </>
             ) : (
               <>
                 {leftLastTry(bossId, attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
-                <p>{PACK_BOSS_QUESTIONS} perguntas escritas com as palavras do pacote, sem tradução e sem dica. Acerte {passMark(PACK_BOSS_QUESTIONS)} (70%) e ganhe o <strong>{pack.souvenir.icon} {pack.souvenir.name}</strong>.</p>
+                <p>{PACK_BOSS_QUESTIONS} perguntas escritas com as palavras do pacote, sem tradução e sem dica. Acerte {passMark(PACK_BOSS_QUESTIONS)} (70%) e ganhe o <strong>{prize}</strong>.</p>
                 {dev ? (
                   <button className="primary" onClick={() => void start()}>🛠️ Enfrentar (modo desenvolvedor)</button>
                 ) : !progress.bossReady ? (
@@ -212,6 +220,7 @@ export default function PackScreen() {
 function PackBossResult({ pack, answers, passed, correct, retake, previousBest, retryNow, onRetry, onBack }: {
   pack: Pack; answers: Answer[]; passed: boolean; correct: number; retake: boolean; previousBest?: number; retryNow: boolean; onRetry: () => void; onBack: () => void
 }) {
+  const dev = useDevMode()
   const missed = answers.filter((a) => a.check === 'wrong')
   if (retake) {
     return (
@@ -242,8 +251,8 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
         <SaveNudge />
         {passed ? (
           <div className="magnet magnet-big">
-            <span className="magnet-icon" aria-hidden="true">{pack.souvenir.icon}</span>
-            <span>Você ganhou o <strong>{pack.souvenir.name}</strong>! Ele já está colado no motorhome, ao lado dos cartões-postais.</span>
+            <span className="magnet-icon" aria-hidden="true">{dev ? '✉️' : pack.souvenir.icon}</span>
+            <span>Você ganhou o <strong>{dev ? `selo ${pack.name}` : pack.souvenir.name}</strong>! Ele já está colado no motorhome, ao lado dos cartões-postais.</span>
           </div>
         ) : (
           <>

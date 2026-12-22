@@ -1,4 +1,6 @@
 import MoreText from '../components/MoreText.tsx'
+import { PackCircle } from '../components/PackPicture.tsx'
+import { useDevMode } from '../dev.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import StackedBar from '../components/StackedBar.tsx'
@@ -12,6 +14,7 @@ import { dictationPacks, dictationPackSlug } from '../dictation/packs.ts'
 // grouped by the same shelves (all folded on entry, with a count beside each title).
 
 export default function Luggage() {
+  const dev = useDevMode()
   const data = useLiveQuery(async () => {
     const [purchases, cards, attempts] = await Promise.all([db.purchases.toArray(), db.cards.toArray(), db.bossAttempts.toArray()])
     return { purchases, cards, attempts }
@@ -43,7 +46,7 @@ export default function Luggage() {
               const best = attempts.some((a) => a.phaseId === bossId && a.passed) ? bestPct(bossId, attempts) : undefined
               return (
                 <li key={pack.id} className="pack">
-                  <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong></p>
+                  <p className="pack-title">{dev && <PackCircle packId={pack.id} name={pack.name} look={best !== undefined ? 'beaten' : 'owned'} />}<span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong></p>
                   {best !== undefined && <p className="pack-medal muted">🥇 melhor nota {best}%</p>}
                   <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
                   <Link className="button primary owned" to={`/loja/${packSlug(pack)}`}>🏪 Abrir o pacote <span className="on-primary-muted">· {progress.studied} de {progress.total}</span></Link>

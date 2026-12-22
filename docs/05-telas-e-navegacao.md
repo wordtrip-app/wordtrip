@@ -139,7 +139,7 @@ dois circulinhos no lugar dos emojis.
   🔁 Refazer os rounds.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
   imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data do chefão; tocar amplia) e 🧲 ímãs de
-  geladeira, os dois retráteis fechados com a contagem no título, botão
+  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada e o nome embaixo; tocar abre o pacote), os dois retráteis fechados com a contagem no título, botão
   da lojinha e 🏆 Mural de conquistas (retrátil).
 
 ## Dashboard
