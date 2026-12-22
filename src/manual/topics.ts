@@ -883,7 +883,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Mostra quantas gravações você tem e o espaço que ocupam, e deixa apagar todas.',
           'No celular, dá para compartilhar os áudios direto para o WhatsApp.',
-          '**Vai trocar de aparelho?** Baixe tudo em .zip. No aparelho novo, carregue primeiro o seguro (ou sincronize com o Drive) e depois o .zip das gravações.',
+          '**Baixar tudo em .zip** guarda uma cópia, e **Carregar um .zip** traz de volta. O passo a passo está em 📱 Levar tudo para outro celular.',
           'O nome de cada gravação leva o código do card, e assim ela volta sozinha para o lugar certo. Não mude os nomes dos arquivos.',
           'Se já houver gravações no card, o app junta: a mais antiga fica como primeira e a mais nova como a mais recente.',
         ],
@@ -894,8 +894,23 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Mostra quantas imagens você pôs nos cards e o espaço que ocupam, e deixa apagar todas.',
           'Elas ficam só neste aparelho: não vão para o seguro nem para o Drive.',
-          '**Vai trocar de aparelho?** Baixe tudo em .zip. No aparelho novo, carregue primeiro o seguro (ou sincronize com o Drive) e depois o .zip das imagens.',
+          '**Baixar tudo em .zip** guarda uma cópia, e **Carregar um .zip** traz de volta. O passo a passo está em 📱 Levar tudo para outro celular.',
           'O nome de cada imagem leva o código do card, e assim ela volta sozinha para o lugar certo. Não mude os nomes dos arquivos.',
+        ],
+      },
+      {
+        id: 'outro-celular',
+        title: '📱 Levar tudo para outro celular',
+        bullets: [
+          'São até 3 arquivos: o **seguro** (palavras, progresso, Diário e tudo da viagem), o .zip das **gravações** e o .zip das **imagens**. As gravações e as imagens não vão no seguro.',
+          '**1. No celular antigo, salve o seguro:** Ajustes → 🛡️ Seguro e sincronização → Salvar seguro agora. Se você usa o Google Drive, basta sincronizar.',
+          '**2. Ainda no antigo, baixe os .zip:** Ajustes → 🎙️ Suas gravações → Baixar tudo em .zip. Faça o mesmo em 📷 Suas imagens.',
+          '**3. Passe os arquivos para o novo:** eles ficam na pasta de downloads. Mande pelo Google Drive, por e-mail ou pelo WhatsApp, como documento. Não abra os .zip nem mude os nomes de dentro.',
+          '**4. No celular novo, carregue primeiro o seguro:** abra o WordTrip e, na primeira tela, toque em 🛡️ Tenho um seguro salvo (ou em Já viajo em outro aparelho, para usar o Drive).',
+          '**5. Depois, carregue os .zip:** Ajustes → 🎙️ Suas gravações → Carregar um .zip, e o mesmo em 📷 Suas imagens. Cada arquivo leva o código do card no nome e volta sozinho para o lugar.',
+          'O seguro vem antes porque as palavras que você criou precisam já estar no app para receber a gravação e a imagem.',
+          'Só apague o app do celular antigo depois de conferir tudo no novo.',
+          'O .zip de gravações baixado antes da versão 1.167 não tem o código do card. Baixe outro.',
         ],
       },
       {

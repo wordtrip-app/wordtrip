@@ -321,7 +321,8 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   tópicos curtos em bullets. **A Ajuda segue o app:** cada botão da Autoescola e do Painel tem o seu
   tópico no grupo do bloco onde ele está, com o mesmo ícone e na mesma ordem (um teste confere o
   grupo e o ícone); a Habilitação vem primeiro na Autoescola. Km e combustível ficam em A viagem. O
-  grupo Ajustes segue a ordem dos blocos da tela de Ajustes.
+  grupo Ajustes segue a ordem dos blocos da tela de Ajustes, mais o passo a passo 📱 Levar tudo para
+  outro celular (seguro, .zip das gravações e das imagens), depois de 📷 Suas imagens.
 - Tópico longo, cujos bullets se dividem em assuntos claros, ganha **sub-retráteis** (`sections`),
   depois dos bullets gerais: 📊 Dashboard (um por bloco, na ordem da tela), 🏪 Lojinha (Pacotes,
   Treinar, Ditados, Estepe, VIP), 📻 Rádio e 🔢 A nota de cada card. Tópico de um assunto
