@@ -42,8 +42,14 @@ describe('Who am I? content', () => {
         expect(c.clues).toHaveLength(CLUES_PER_CARD)
         expect(new Set(c.clues).size).toBe(CLUES_PER_CARD)
         expect(isRightGuess(c.answer, c), c.id).toBe(true)
+        expect(c.flag, c.id).toMatch(/^[\u{1F1E6}-\u{1F1FF}]{2}$/u)
       }
     }
+  })
+
+  it('turns a country code into its flag', () => {
+    expect(SHOP_DECKS[0].cards.find((c) => c.id === 'countries-1:brazil')?.flag).toBe('🇧🇷')
+    expect(SHOP_DECKS[0].cards.find((c) => c.id === 'countries-1:united-kingdom')?.flag).toBe('🇬🇧')
   })
 
   it('opens a shop deck only once bought (or in developer mode)', () => {
