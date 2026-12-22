@@ -254,9 +254,13 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada) e um botão
   para trocar de bloco.
 - **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel
-  ganha no topo uma capa ilustrada larga (3:1) com o nome numa pílula translúcida
-  (`components/PageCover.tsx`, imagens em `public/mapa/capas/<nome>.webp` e o recorte redondo
-  `<nome>-c.webp`, lista em `components/pictures.ts`).
+  ganha no topo uma capa ilustrada larga (3:1), com o bloco ("🚗 Autoescola" ou "🎛️ Painel do
+  motorhome") numa pílula translúcida no canto superior esquerdo, como a da capa do Início, e o
+  nome da página logo abaixo da capa. Capa e nome ficam presos no topo enquanto a página rola; as
+  barras presas da própria página (legendas da Gramática e do Rádio) ficam logo abaixo
+  (`--cover-h`). Arquivos: `components/PageCover.tsx`, imagens em `public/mapa/capas/<nome>.webp`
+  e o recorte redondo `<nome>-c.webp`, lista em `components/pictures.ts` (capa recortada de novo
+  ganha nome novo, `-v2`, e mantém o recorte redondo original).
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.
