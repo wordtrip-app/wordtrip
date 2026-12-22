@@ -14,7 +14,8 @@ import { buildSqlExport, csvFileName, sqlFileName, toCsv, wordRows } from '../db
 import { getSense } from '../content/index.ts'
 import SyncCard from '../components/SyncCard.tsx'
 import CalendarReminders from '../components/CalendarReminders.tsx'
-import { setDevMode, useDevMode } from '../dev.ts'
+import { useDevMode } from '../dev.ts'
+import { enterDevMode, leaveDevMode, resetDevProfile } from '../db/devProfile.ts'
 import { getTheme, setTheme, type ThemeChoice } from '../theme.ts'
 import { FEATURES, featureStatus, milestoneText } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
@@ -603,14 +604,35 @@ function IllustratedMapButton() {
   return <Link className="button" to="/mapa-ilustrado">🗺️ Mapa ilustrado (em construção)</Link>
 }
 
+/** Starts the test profile again: a fresh copy of the real trip, or from zero (setup screen). Asks once more first. */
+function DevProfileReset() {
+  const [asking, setAsking] = useState<'copy' | 'zero' | null>(null)
+  if (asking) return (
+    <div className="dev-reset">
+      <p><strong>{asking === 'copy' ? 'Trocar o perfil de teste por uma cópia nova da sua viagem?' : 'Apagar o perfil de teste e começar do zero, pelo cadastro?'}</strong> O que você fez no perfil de teste some. A sua viagem de verdade não muda.</p>
+      <div className="row">
+        <button className="button primary" onClick={() => void resetDevProfile(asking === 'zero')}>Sim</button>
+        <button className="button" onClick={() => setAsking(null)}>Cancelar</button>
+      </div>
+    </div>
+  )
+  return (
+    <div className="row">
+      <button className="button" onClick={() => setAsking('copy')}>🔄 Copiar minha viagem</button>
+      <button className="button" onClick={() => setAsking('zero')}>🧹 Começar do zero</button>
+    </div>
+  )
+}
+
 /** The version line. Tapping it 5 times turns the developer mode on or off. */
 function VersionLine() {
   const dev = useDevMode()
   const [taps, setTaps] = useState(0)
   const tap = () => {
     if (taps + 1 >= 5) {
-      setDevMode(!dev)
       setTaps(0)
+      if (dev) leaveDevMode()
+      else void enterDevMode()
     } else setTaps(taps + 1)
   }
   return (
@@ -619,7 +641,9 @@ function VersionLine() {
         <div className="card dev-card">
           <h2>🛠️ Modo desenvolvedor ligado</h2>
           <p className="muted">Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</p>
-          <button className="button" onClick={() => setDevMode(false)}>Desligar</button>
+          <p className="muted">🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</p>
+          <DevProfileReset />
+          <button className="button" onClick={leaveDevMode}>Desligar</button>
         </div>
       )}
       <p className="version muted" onClick={tap}>WordTrip · versão piloto {APP_VERSION}</p>

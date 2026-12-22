@@ -6,6 +6,13 @@
   módulos das trilhas; vai dentro do bundle e funciona offline.
 - **Progresso do aluno:** IndexedDB, banco `wordtrip`, via Dexie (`src/db/db.ts`). O app pede
   `navigator.storage.persist()` para o navegador não apagar os dados com pouco espaço.
+- **Perfil de teste do modo desenvolvedor:** outro banco, `wordtrip-dev` (`src/db/devProfile.ts`).
+  Ligar o modo desenvolvedor recarrega o app nesse banco; na primeira vez ele nasce como cópia da
+  viagem (mesmas tabelas do seguro). Tudo o que se faz lá (estudo, revisões, chefões, compras) fica
+  só lá; ao desligar, o app recarrega no banco `wordtrip`, intacto. No cartão do modo desenvolvedor
+  em Ajustes: 🔄 Copiar minha viagem (troca o perfil de teste por uma cópia nova) e 🧹 Começar do zero
+  (apaga e abre o cadastro), os dois com confirmação. A sincronização com o Drive fica desligada no
+  modo desenvolvedor (`syncAvailable`), para o perfil de teste nunca subir por cima da viagem.
 - **Preferências do aparelho** em `localStorage` (não vão no backup): tema (`wordtrip-theme`),
   modo desenvolvedor (`wordtrip.devMode`), estado da sincronização (`wordtrip:sync`), token do
   Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`).
