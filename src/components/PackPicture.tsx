@@ -11,6 +11,8 @@ export type PackLook = 'shelf' | 'owned' | 'beaten'
 export function PackCircle({ packId, name, look, big = false }: { packId: string; name: string; look: PackLook; big?: boolean }) {
   const [open, setOpen] = useState(false)
   const src = packPicture(packId)
+  // A pack that isn't drawn yet keeps only its emoji, next to the name.
+  if (!src) return null
   return (
     <>
       <button type="button" className={`round-photo pack-circle ${look} ${big ? 'big' : ''}`} style={{ backgroundImage: `url(${src})` }}
@@ -20,9 +22,10 @@ export function PackCircle({ packId, name, look, big = false }: { packId: string
   )
 }
 
-export function PackBossPortrait({ packId, name, beaten }: { packId: string; name: string; beaten: boolean }) {
+export function PackBossPortrait({ packId, name, icon, beaten }: { packId: string; name: string; icon: string; beaten: boolean }) {
   const [open, setOpen] = useState(false)
   const src = packBossPicture(packId)
+  if (!src) return <span className="boss-character-icon" aria-hidden="true">{icon}</span>
   return (
     <>
       <button type="button" className={`round-photo big ${beaten ? '' : 'grey'}`} style={{ backgroundImage: `url(${src})` }}
@@ -33,10 +36,13 @@ export function PackBossPortrait({ packId, name, beaten }: { packId: string; nam
 }
 
 /** A beaten pack's stamp (✉️ Selos, in place of the 🧲 magnet): its picture with a perforated edge. */
-export function PackStamp({ packId, name }: { packId: string; name: string }) {
+export function PackStamp({ packId, name, icon }: { packId: string; name: string; icon: string }) {
+  const src = packPicture(packId)
   return (
     <span className="pack-stamp">
-      <span className="pack-stamp-img" style={{ '--stamp': `url(${packPicture(packId)})` } as CSSProperties} />
+      {src
+        ? <span className="pack-stamp-img" style={{ '--stamp': `url(${src})` } as CSSProperties} />
+        : <span className="pack-stamp-img pack-stamp-emoji" aria-hidden="true">{icon}</span>}
       <span className="pack-stamp-name">{name}</span>
     </span>
   )

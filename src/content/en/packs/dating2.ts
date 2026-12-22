@@ -10,7 +10,7 @@ export const dating2Pack: Pack = {
   shelf: 'daily',
   icon: '💑',
   name: 'Namoro 2: expressões',
-  about: 'As expressões do namoro em inglês: caidinho de amor, amor à primeira vista, segurar vela, rachar a conta e dar uma segunda chance.',
+  about: 'As expressões do namoro em inglês: caidinho de amor, amor à primeira vista, segurar vela, rachar a conta e voltar com o ex.',
   souvenir: { icon: '💍', name: 'Ímã do anel' },
   boss: { icon: '💏', name: 'A Conselheira Amorosa da Rádio', about: 'Ela responde cartas de amor ao vivo na rádio da estrada. Só lê a sua carta no ar quando você entende cada expressão de namoro.' },
   senses: [
