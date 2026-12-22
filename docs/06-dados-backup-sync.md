@@ -8,7 +8,7 @@
   `navigator.storage.persist()` para o navegador não apagar os dados com pouco espaço.
 - **Preferências do aparelho** em `localStorage` (não vão no backup): tema (`wordtrip-theme`),
   modo desenvolvedor (`wordtrip.devMode`), estado da sincronização (`wordtrip:sync`), token do
-  Google (`wordtrip:drive-token`, vale ~1 h), "➕ Mais" aberto (`wordtrip:more-word-open`).
+  Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`).
 - **Dicionário WordNet:** `public/data/en/dictionary.json`, gerado no build (não versionado),
   baixado sob demanda e guardado no Cache Storage (fora do precache do PWA).
 

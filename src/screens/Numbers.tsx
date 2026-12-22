@@ -505,7 +505,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
           {exercise.guide && <ConversionGuide id={exercise.guide} />}
           {autoRated && (
             <div className="rating" role="note">
-              <p><span className="muted">Nota automática:</span> <strong>{AUTO_LABEL[autoRated.grade]}</strong> <span className="muted">· {autoRated.reason}</span></p>
+              <p><span className="muted">Nota:</span> <strong>{AUTO_LABEL[autoRated.grade]}</strong> <span className="muted">· {autoRated.reason}</span></p>
             </div>
           )}
           {rate && !autoRated && (

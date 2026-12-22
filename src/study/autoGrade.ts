@@ -49,7 +49,7 @@ export function autoGrade(i: AutoGradeInput): AutoGrade {
 export const AUTO_SCORE: Record<AutoGrade, number> = { superEasy: 10, easy: 9, good: 8, hard: 5, again: 2 }
 
 export const AUTO_LABEL: Record<AutoGrade, string> = {
-  superEasy: '⭐ Super Fácil',
+  superEasy: 'Super Fácil',
   easy: 'Fácil',
   good: 'Bom',
   hard: 'Difícil',

@@ -5,7 +5,7 @@ import { diaryOrigin, wordOrigin } from './origin.ts'
 describe('wordOrigin', () => {
   it('names the city, its number and leg for a route word', () => {
     const salvador = phases.find((p) => p.city === 'Salvador')!
-    expect(wordOrigin(salvador.senses[0].id)).toEqual({ title: '📍 Salvador', detail: `cidade ${salvador.number} de 80 · A1` })
+    expect(wordOrigin(salvador.senses[0].id)).toEqual({ title: '📍 Salvador', place: `A1 · ${salvador.number}/80` })
   })
 
   it('names the shelf and the pack for a pack word', () => {

@@ -139,7 +139,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
       </div>
 
       <details className="more-word skeleton-more">
-        <summary>➕ Mais sobre a palavra (opcional)</summary>
+        <summary>Mais sobre a palavra (opcional)</summary>
         <div className="chips radio-presets">
           {POS_OPTIONS.map(([pos, label]) => (
             <button type="button" key={pos} className="chip" aria-pressed={value.pos === pos} onClick={() => setPos(pos)}>{label}</button>

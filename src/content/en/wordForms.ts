@@ -1,7 +1,7 @@
 import type { IpaPair } from './wordIpa.ts'
 
 // Noun plurals that break the rule and the comparative/superlative of adjectives, shown in
-// "➕ Mais sobre a palavra". Regular plurals (car → cars) show nothing; every gradable adjective
+// "Mais sobre a palavra". Regular plurals (car → cars) show nothing; every gradable adjective
 // shows its comparison, like verbs show their forms.
 
 export type PluralKind = 'irregular' | 'ves' | 'f-s' | 'same' | 'oes' | 'o-s' | 'uncountable' | 'plural-only'

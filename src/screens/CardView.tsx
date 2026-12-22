@@ -1,22 +1,20 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import FavoriteStar from '../components/FavoriteStar.tsx'
-import StruggleFlag from '../components/StruggleFlag.tsx'
-import BodyshopBrush from '../components/BodyshopBrush.tsx'
+import AudioPair from '../components/AudioPair.tsx'
+import RelatedWords from '../components/RelatedWords.tsx'
+import WordHero from '../components/WordHero.tsx'
 import Flag from '../components/Flag.tsx'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import TappableText from '../components/TappableText.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
-import WordChips from '../components/WordChips.tsx'
 import WordPopup from '../components/WordPopup.tsx'
 import type { Accent } from '../db/db.ts'
 import { db } from '../db/db.ts'
 import { allExtraWords, extraGroup } from '../favorites/extraWords.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { senseMap } from '../study/session.ts'
-import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
 // A word's card to look at, outside a session (opened from ⭐ Favoritos): the word with both
 // pronunciations, the translation, every sentence of the card and the meaning. Nothing here is
@@ -40,12 +38,6 @@ export default function CardView() {
 
   const other: Accent = accent === 'US' ? 'UK' : 'US'
   const ipa = (a: Accent) => (a === 'US' ? sense.ipaUS : sense.ipaUK)
-  const audio = (text: string, a: Accent, label: string, withIpa?: string) => canSpeak() && (
-    <span className="inline-audio">
-      <button className="icon" onClick={() => speak(text, a, false, withIpa)} aria-label={label}>🔊</button>
-      <button className="icon" onClick={() => speak(text, a, true, withIpa)} aria-label={`${label} ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-    </span>
-  )
   const trail = extraGroup(sense.id)
 
   return (
@@ -56,22 +48,12 @@ export default function CardView() {
           {trail && <span className="badge">{trail}</span>}
           {card && <ToneBadge fsrs={card.fsrs} comesBack />}
         </div>
-        <div className="word-hero">
-          <div className="word-hero-line">
-            <strong className="lemma tappable" role="button" tabIndex={0} onClick={() => setLookup(sense.lemma)} onKeyDown={(e) => e.key === 'Enter' && setLookup(sense.lemma)} title="Ver no dicionário">{sense.lemma}</strong>
-            {ipa(accent) && <span className="ipa">/{ipa(accent)}/</span>}
-            {audio(sense.lemma, accent, 'Ouvir a palavra', ipa(accent))}
-            <FavoriteStar senseId={sense.id} />
-            {card && <StruggleFlag senseId={sense.id} />}
-            {card && <BodyshopBrush senseId={sense.id} />}
-          </div>
-          <p className="word-hero-pt">{sense.translationPt}</p>
-        </div>
+        <WordHero sense={sense} accent={accent} onWord={setLookup} marks={!!card} />
         {ipa(other) && (
           <div className="ipa-row muted">
             <Flag country={other} />
             <span className="ipa">/{ipa(other)}/</span>
-            {audio(sense.lemma, other, 'Ouvir a outra pronúncia', ipa(other))}
+            <AudioPair text={sense.lemma} accent={other} ipa={ipa(other)} label="Ouvir a outra pronúncia" />
           </div>
         )}
         {sense.examples.length > 0 && (
@@ -83,10 +65,10 @@ export default function CardView() {
               return (
                 <div key={i} className="card-view-example">
                   <p className="sentence">
+                    <AudioPair text={full} accent={accent} label="Ouvir a frase" />
                     <TappableText text={before} onWord={setLookup} />
                     <span className="gap gap-ok">{ex.answer}</span>
                     <TappableText text={after ?? ''} onWord={setLookup} />
-                    {audio(full, accent, 'Ouvir a frase')}
                   </p>
                   {ex.pt && <p className="pt-line">{ex.pt}</p>}
                 </div>
@@ -96,7 +78,7 @@ export default function CardView() {
         )}
         {sense.definition && (
           <div className="study-block">
-            <span className="block-label">Significado</span>
+            <span className="block-label">Significado <AudioPair text={sense.definition} accent={accent} label="Ouvir o significado" /></span>
             <p className="definition-after"><TappableText text={sense.definition} onWord={setLookup} /></p>
             {sense.definitionPt && <p className="pt-line">{sense.definitionPt}</p>}
           </div>
@@ -104,12 +86,7 @@ export default function CardView() {
         {sense.note && <p className="muted">💬 {sense.note}</p>}
         {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}
         <WordFormsTable sense={sense} accent={accent} />
-        {(sense.synonyms.length > 0 || sense.antonym) && (
-          <div className="word-related">
-            {sense.synonyms.length > 0 && <p><span className="muted">Sinônimos:</span> <WordChips words={sense.synonyms} accent={accent} pos={sense.pos} ownPt={sense.relatedPt} /></p>}
-            {sense.antonym && <p><span className="muted">Antônimo:</span> <WordChips words={[sense.antonym]} accent={accent} pos={sense.pos} ownPt={sense.relatedPt} /></p>}
-          </div>
-        )}
+        <RelatedWords sense={sense} accent={accent} />
         <p className="muted">Só para consultar: abrir o card aqui não muda as revisões. Toque na palavra para ver o dicionário.</p>
         {back}
       </div>

@@ -185,7 +185,7 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
         </div>
 
         <details className="more-word skeleton-more">
-          <summary>➕ Mais sobre a palavra</summary>
+          <summary>Mais sobre a palavra</summary>
           {draft.forms && (
             <dl className="skeleton-forms">
               {FORM_ROWS.map(([key, label]) => (
