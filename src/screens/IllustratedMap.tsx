@@ -2,11 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
-import MotorhomeIcon, { SchoolIcon } from '../components/MotorhomeIcon.tsx'
-import { coverCircle, coverPicture } from '../components/pictures.ts'
-import { useDevMode } from '../dev.ts'
-import { useTripState } from '../game/useTrip.ts'
-import { blockButtons, type BlockId } from '../game/practice.ts'
+import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 import { db, getSettings } from '../db/db.ts'
 import { phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
@@ -34,7 +30,7 @@ const PICTURES = `${import.meta.env.BASE_URL}mapa/`
 const pad2 = (n: number) => String(n).padStart(2, '0')
 const MAX_ZOOM = 4
 
-type Sheet = { kind: 'city' | 'boss'; n: number } | { kind: 'customs'; cefr: Cefr } | { kind: 'final' } | { kind: 'block'; block: BlockId }
+type Sheet = { kind: 'city' | 'boss'; n: number } | { kind: 'customs'; cefr: Cefr } | { kind: 'final' }
 
 /** dd/mm/aa, as in "🏆 Vencido · 01/12/26". */
 const shortDate = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })
@@ -180,11 +176,6 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
               : <LegMap view={view} size={size} trip={trip} route={route} showCities={showCities} showTacks={showTacks} go={go} open={setSheet} />}
           </div>
         )}
-      </div>
-      {/* 🚗 Autoescola and the motorhome's 🎛️ Painel, on every map: the map leads to the whole app. */}
-      <div className="imap-corner">
-        <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'school' })} aria-label="Autoescola"><span><SchoolIcon /></span><small>Autoescola</small></button>
-        <button className="imap-round" onClick={() => setSheet({ kind: 'block', block: 'panel' })} aria-label="Painel do motorhome"><span><MotorhomeIcon /></span><small>Painel</small></button>
       </div>
       </div>
       {grey && <p className="imap-grey-note">🔒 Este mapa ganha cor quando a cidade {citiesOf(view as LegView)[0]} abrir para estudo.</p>}
@@ -406,11 +397,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
   let content: ReactNode
   let buttons: ReactNode = <button className="imap-btn" onClick={close}>Fechar</button>
 
-  if (sheet.kind === 'block') {
-    content = <BlockSheet block={sheet.block} />
-    const other: BlockId = sheet.block === 'school' ? 'panel' : 'school'
-    buttons = <><button className="imap-btn alt" onClick={() => open({ kind: 'block', block: other })}>{other === 'school' ? <><SchoolIcon /> Autoescola</> : <><MotorhomeIcon /> Painel</>}</button>{buttons}</>
-  } else if (sheet.kind === 'city' || sheet.kind === 'boss') {
+  if (sheet.kind === 'city' || sheet.kind === 'boss') {
     const { n } = sheet
     const city = route[n - 1]
     const story = STORIES[city.phaseId]
@@ -485,27 +472,3 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
 }
 
 /** The buttons of 🚗 Autoescola or 🎛️ Painel do motorhome, all of them: a locked one opens its peek. */
-function BlockSheet({ block }: { block: BlockId }) {
-  const orders = useLiveQuery(async () => (await getSettings()).blockOrders)
-  const state = useTripState()
-  const dev = useDevMode()
-  if (!state) return <p>Carregando…</p>
-  const buttons = blockButtons(block, state.trip, dev, orders?.[block])
-  return (
-    <>
-      <img className="imap-block-cover" src={coverPicture(block) ?? undefined} alt="" />
-      <h2>{block === 'panel' ? <><MotorhomeIcon /> Painel do motorhome</> : <><SchoolIcon /> Autoescola</>}</h2>
-      <p className="imap-meta">{block === 'school' ? 'As trilhas com medalha. Toque para ir direto.' : 'As ferramentas da viagem. Toque para ir direto.'}</p>
-      <div className="imap-block-grid">
-        {buttons.map((b) => (
-          <Link key={b.id} className={`imap-block-tile ${b.status}`} to={b.to}>
-            <span className="imap-block-circle" style={coverCircle(b.id) ? { backgroundImage: `url(${coverCircle(b.id)})` } : undefined}>
-              {!coverCircle(b.id) && b.icon}{b.status === 'locked' && <i>🔒</i>}
-            </span>
-            <span className={`imap-block-name${b.label.length > 10 ? ' long' : ''}`}>{b.icon} {b.label}</span>
-          </Link>
-        ))}
-      </div>
-    </>
-  )
-}

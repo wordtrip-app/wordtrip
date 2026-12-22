@@ -64,7 +64,7 @@ export default function Luggage() {
               const played = deck.cards.filter((c) => records.has(c.id)).length
               return (
                 <li key={deck.id} className="pack">
-                  <p className="pack-title"><span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong></p>
+                  <p className="pack-title">{dev && <PackCircle packId={deck.id} name={deck.name} look={medal ? 'beaten' : 'owned'} deck />}<span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong></p>
                   <p className="pack-medal muted">{medal ? `${medal} ` : ''}{score} de {deckCeiling(deck)} pontos</p>
                   <Link className="button primary owned" to={`/baralho/${deck.id}`}>🕵️ Jogar o baralho <span className="on-primary-muted">· {played} de {deck.cards.length}</span></Link>
                 </li>

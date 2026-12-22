@@ -54,9 +54,11 @@ export const CITY_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i
 export const BOSS_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i) => i + 1)
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [
-  'clothes', 'dating', 'family', 'health-1', 'health-2', 'health-3', 'health-4', 'hobbies', 'music', 'pets',
-  'sports', 'sports-2', 'sports-3', 'sports-4', 'wild-animals',
+  'clothes', 'dating', 'dating-2', 'family', 'family-2', 'health-1', 'health-2', 'health-3', 'health-4', 'hobbies',
+  'music', 'music-2', 'music-3', 'pets', 'sports', 'sports-2', 'sports-3', 'sports-4', 'wild-animals', 'work-1', 'work-2', 'work-3',
 ]
+/** Who am I? decks sold in the shop that already have a picture (public/mapa/baralhos/<deck>.webp). */
+export const DECK_PICTURES: readonly string[] = ['countries-1', 'countries-2', 'countries-3', 'countries-4']
 /** Portraits of the customs officers (chefoes/aduana-a1.webp…) and of Tio Sam (chefoes/tio-sam.webp). */
 export const CUSTOMS_PICTURES: readonly Cefr[] = ['A1', 'A2', 'B1', 'B2']
 
