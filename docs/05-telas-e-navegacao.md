@@ -58,7 +58,8 @@ resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imag
 `public/mapa/personagens/`, com o corpo inteiro e o círculo `-c`). Perfil antigo: 🧔 = viajante 2,
 👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
-com a frase do motorhome ao lado numa linha só. Tocar na foto mostra o viajante e o pet ao lado do
+com a frase do motorhome ao lado numa linha só. Tocar na foto mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
+fundo), o viajante e o pet ao lado do
 motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `personagens/cenario.webp` e `cenario-noite.webp`) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
 foto sua e uma do pet (cortadas em quadrado de 256 px, guardadas no perfil e no seguro). Essas fotos
 aparecem só no Início.
