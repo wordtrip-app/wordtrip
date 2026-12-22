@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
+import { originalOf } from '../bodyshop/overlay.ts'
 import { getSense } from '../content/index.ts'
 import type { GapSentence, Sense } from '../content/types.ts'
 import { getSettings, type Accent } from '../db/db.ts'
@@ -68,7 +69,7 @@ export default function Rival() {
       </section>
     )
 
-  const senses = challenge.senseIds.map((id) => getSense(id)).filter((s): s is Sense => !!s)
+  const senses = challenge.senseIds.map((id) => getSense(id)).filter((s): s is Sense => !!s).map(originalOf) // a test: the app's own cards
 
   function accept() {
     void startRival(challenge!.round, challenge!.senseIds)

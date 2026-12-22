@@ -261,10 +261,13 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   formulário de 💡 Sugestões já preenchido (`correctionFormUrl` em `src/suggestions.ts`): tipo
   "Conteúdo (palavra, tradução ou áudio errado)" e as mudanças ("original" → "do aluno",
   `correctionText`). O aluno só envia.
-- **Onde vale:** em todo lugar que mostra o card (estudo, 🔁 Revisões, provas, chefões). Frase
-  editada fica na mesma posição; as do aluno entram depois e se revezam com as outras. O progresso
-  (semáforo e agenda) não muda. Exceções: o **🎧 Ditado** usa só as frases do app (`own`), e o
-  **⚔️ Duelo** usa o card original (`originalOf`), porque o amigo tem o card do app.
+- **Onde vale:** no estudo e nos treinos (Sessão do dia, 🔁 Revisões, ⭐ Favoritos, 🔧 Oficina).
+  Frase editada fica na mesma posição; as do aluno entram depois e se revezam com as outras. O
+  progresso (semáforo e agenda) não muda.
+- **Onde vale só o original** (`originalOf`): **todas as provas** (chefões, mini chefões de pacotes,
+  Coringas, Porta-luvas e Rádio, Aduana, Chefão Final, nivelamento, todas por `makeBossQuestions`, e
+  o Zé Ferrugem), para ninguém se enganar com a resposta no enunciado; o **⚔️ Duelo**, porque o
+  amigo tem o card do app; e o **🎧 Ditado**, que usa só as frases do app (`own`).
 
 ## 🔁 Revisões (`/revisoes`, `study/customRound.ts`)
 

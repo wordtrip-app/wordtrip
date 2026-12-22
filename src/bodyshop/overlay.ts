@@ -4,8 +4,8 @@ import { CUSTOM_FIELDS, customize, type CustomFields, type Customization } from 
 
 // The learner's 🖌 Funilaria changes, laid over the app's cards in memory. Every screen reads the
 // cards from the content (getSense and friends), so the personalized card shows up everywhere:
-// study, Revisões, bosses and exams. The app's own fields stay here, for "restore the original"
-// and for what has to match a friend's app (the duel).
+// study, Revisões, free training. The app's own fields stay here, for "restore the original", for
+// every test (bosses, exams, the rival) and for what has to match a friend's app (the duel).
 
 const originals = new Map<string, CustomFields>()
 

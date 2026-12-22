@@ -1,3 +1,4 @@
+import { originalOf } from '../bodyshop/overlay.ts'
 import type { City, Dialogue, DialogueTurn, Phase, Sense } from '../content/types.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { customsId } from './customs.ts'
@@ -54,9 +55,12 @@ function shuffle<T>(items: T[], rng: () => number): T[] {
   return copy
 }
 
-/** Picks `count` different words and, for each, one of its example sentences at random. */
+/**
+ * Picks `count` different words and, for each, one of its example sentences at random. Every test
+ * asks the app's own card, never the learner's 🖌 Funilaria version (which could give the answer away).
+ */
 export function makeBossQuestions(pool: Sense[], count: number, rng: () => number = Math.random): BossQuestion[] {
-  return shuffle(pool.filter((s) => s.examples.length > 0), rng)
+  return shuffle(pool.map(originalOf).filter((s) => s.examples.length > 0), rng)
     .slice(0, count)
     .map((sense) => {
       const example = sense.examples[Math.floor(rng() * sense.examples.length)]
@@ -102,7 +106,7 @@ export function sensesForMissedLines(phase: Phase, missed: DialogueTurn[]): Sens
 export function senseOfLine(phase: Phase, t: DialogueTurn): Sense | undefined {
   const answer = t.answer?.toLowerCase()
   if (!answer) return undefined
-  const words = [...phase.senses, ...(phase.phrases ?? [])]
+  const words = [...phase.senses, ...(phase.phrases ?? [])].map(originalOf)
   return words.find((s) => s.lemma.toLowerCase() === answer || s.examples.some((e) => e.answer.toLowerCase() === answer))
 }
 

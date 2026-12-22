@@ -28,7 +28,7 @@ export default function Radio() {
         <InfoIcon>
           Cole a letra de uma música de que você gosta, escolha os versos e as palavras que quer aprender e o app monta um
           baralho com elas. Cada gênero é uma estação. Os cards seguem a mesma agenda do resto do app e dão km, mas não liberam
-          chefões. <Link to="/manual?topico=autoescola-radio">Mais no manual</Link>.
+          chefões. <Link to="/manual?topico=painel-radio">Mais no manual</Link>.
         </InfoIcon>
       </h1>
       {drafts && drafts.length > 0 && (

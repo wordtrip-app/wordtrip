@@ -67,6 +67,8 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 ## Estudo e jogo
 
+- 💭 **Botões na ordem do aluno** (Autoescola e Painel): segurar um botão e arrastar para mudar a
+  posição, com ↺ para voltar à ordem do app. Aguarda a aprovação da maquete.
 - ✅ **🧪 Avaliação automática como único modo** (aprovada em 12/12): saem os botões de nota, o Já sei,
   a troca escolha → escrita e a chave em Ajustes (docs/02).
 - ✅ **Recalibrar o km estimado por cidade** (≈ 16/12): olhar o `practiceLog` do Ronaldo depois de

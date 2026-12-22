@@ -117,6 +117,22 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'provas',
+        title: '📋 Regras das provas',
+        bullets: [
+          'Valem para chefões, mini chefões, prova da CNH e nivelamento.',
+          'Resposta de uma palavra precisa ser exata. Valem também as contrações por extenso (I am), a grafia britânica (colour) e as alternativas do card.',
+          'Os acertos ficam escondidos. No fim aparecem o total, o percentual e o resultado.',
+          'Nenhuma prova repete pergunta na mesma rodada.',
+          'As perguntas usam sempre o card original do app. O que você mudou na 🖌️ Funilaria vale só no estudo e nos treinos.',
+          'Nos chefões, na CNH, no nivelamento e nos pacotes, **sair da tela da prova** (barra de baixo, recarregar ou fechar o app) conta como tentativa perdida. Olhar outro app rapidinho e voltar não conta.',
+          'Nos mini chefões das trilhas não há limite de tentativas: sair no meio só faz recomeçar do zero.',
+          'Toda palavra errada num chefão volta para o 🔴, mesmo se você vencer, e conta nas palavras mais difíceis e nas regras da Oficina. Erro de forma (-s, -ed…) não manda a palavra para a Oficina.',
+          'No fim aparece **🔍 Onde você mais errou**, com os erros separados por tipo e atalhos para treinar na 📝 Gramática ou na 🔧 Oficina.',
+          'Medalhas: 🏆 nos chefões do mapa. Nas outras provas, 🥇 de 70% para cima, 🥈 de 40% a 69% e 🥉 abaixo de 40%.',
+        ],
+      },
+      {
         id: 'revisitar',
         title: '🏙️ Revisitar a cidade',
         bullets: [
@@ -137,18 +153,27 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
-        id: 'provas',
-        title: '📋 Regras das provas',
+        id: 'km',
+        title: '🛣️ Km e nível',
+        intro: 'Cada resposta roda uma quantidade fixa de km, que não depende da nota e cresce a cada trecho:',
+        table: {
+          head: ['Trecho', 'Revisão', 'Nova', 'Demais'],
+          rows: (['A1', 'A2', 'B1', 'B2'] as const).map((leg) => [leg, `${KM_SCALE[leg].review} km`, `${KM_SCALE[leg].fresh} km`, `${KM_SCALE[leg].other} km`]),
+        },
         bullets: [
-          'Valem para chefões, mini chefões, prova da CNH e nivelamento.',
-          'Resposta de uma palavra precisa ser exata. Valem também as contrações por extenso (I am), a grafia britânica (colour) e as alternativas do card.',
-          'Os acertos ficam escondidos. No fim aparecem o total, o percentual e o resultado.',
-          'Nenhuma prova repete pergunta na mesma rodada.',
-          'Nos chefões, na CNH, no nivelamento e nos pacotes, **sair da tela da prova** (barra de baixo, recarregar ou fechar o app) conta como tentativa perdida. Olhar outro app rapidinho e voltar não conta.',
-          'Nos mini chefões das trilhas não há limite de tentativas: sair no meio só faz recomeçar do zero.',
-          'Toda palavra errada num chefão volta para o 🔴, mesmo se você vencer, e conta nas palavras mais difíceis e nas regras da Oficina. Erro de forma (-s, -ed…) não manda a palavra para a Oficina.',
-          'No fim aparece **🔍 Onde você mais errou**, com os erros separados por tipo e atalhos para treinar na 📝 Gramática ou na 🔧 Oficina.',
-          'Medalhas: 🏆 nos chefões do mapa. Nas outras provas, 🥇 de 70% para cima, 🥈 de 40% a 69% e 🥉 abaixo de 40%.',
+          '**Demais** são as práticas: Autoescola, trilhas, Oficina, ditados e pacotes.',
+          'Os km nunca diminuem e sobem o seu nível (100 km para o 2, mais 200 para o 3…).',
+          `No mapa, cada cidade mostra quantos km um aluno médio costuma ter ao chegar lá (uns ${fmt(CITY_KM.A1)} km por cidade do A1), só para comparar.`,
+        ],
+      },
+      {
+        id: 'combustivel',
+        title: '⛽ Combustível',
+        bullets: [
+          'Cada km vira 1 ⛽ para gastar na lojinha. Gastar ⛽ nunca tira km nem nível.',
+          `Extras: chefão de cidade +${BOSS_FUEL.city}, aduana +${BOSS_FUEL.customs}, 🏆 Chefão Final +${fmt(FINAL_FUEL)}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
+          'A prova de nivelamento dá os km (e o ⛽) do trecho pulado.',
+          'No Dashboard, o **⛽ Extrato do combustível** mostra cada entrada e cada gasto com a data, em qualquer período (últimos 30 dias, este mês, mês passado, este ano, tudo ou as datas que você escolher). A conta sempre fecha: saldo no início + entradas − saídas = saldo no fim.',
         ],
       },
     ],
@@ -266,69 +291,57 @@ export const MANUAL: ManualGroup[] = [
     ],
   },
   {
-    id: 'constancia',
-    title: '🔥 Constância',
-    topics: [
-      {
-        id: 'calendario',
-        title: '🔥 Calendário da sequência',
-        bullets: [
-          'O calendário no Início mostra a semana. Toque para ver o mês e use as setas para os meses anteriores.',
-          '🏁 estudou · 🛞 o estepe salvou · 🏨 hotel · 🚩 sem estudo.',
-          'O dia vale com **10 minutos de estudo** e pelo menos **1 exercício inteiro**: uma sessão de cards, uma aula, uma rodada de trilha ou um chefão.',
-          'Embaixo do calendário aparece o que ainda falta para o dia valer e, em letra pequena, quantos 🛞 estepes e 🏨 dias de hotel você tem guardados (só quando há algum).',
-        ],
-      },
-      {
-        id: 'estepe',
-        title: '🛞 Estepe',
-        bullets: [
-          `Compre na lojinha: ${fmt(SPARE_TIRE.price)} ⛽ cada, até ${SPARE_TIRE.max} guardados.`,
-          'Ficou um dia sem estudar? No dia seguinte o app troca o pneu sozinho e a sequência continua.',
-          'Dois dias seguidos sem estudo pedem dois estepes. O dia salvo mantém a sequência, mas não soma um dia.',
-        ],
-      },
-      {
-        id: 'hotel',
-        title: '🏨 Hotel (férias)',
-        bullets: [
-          `A cada ${HOTEL.earnEveryDays / 7} semanas seguidas de estudo você ganha 1 dia de hotel. Dá para guardar até ${HOTEL.maxDays}.`,
-          'No dia de hotel você não precisa estudar, e a sequência continua.',
-          'Reserve com pelo menos 1 dia de antecedência em 🎛️ Painel do motorhome → 🏨 Hotel (abre no chefão dos Lençóis Maranhenses). Dá para cancelar.',
-          'Sem estepe, o app usa um dia de hotel sozinho para salvar a sequência.',
-          `Cada dia vale por 6 meses. Se não for usado, vira ${HOTEL.fuelPerExpiredDay} ⛽.`,
-        ],
-      },
-    ],
-  },
-  {
     id: 'autoescola',
     title: '🚗 Autoescola',
     topics: [
       {
-        id: 'aulas',
-        title: '🪪 Aulas iniciais e CNH',
-        bullets: [
-          'Para quem começa do zero: tire a carteira de motorista antes de viajar.',
-          'As aulas: alfabeto, cumprimentos, números, pronomes e verbo to be, cores, família, casa, comida, dias e meses, e perguntas básicas.',
-          'Cada aula tem uma parte para ouvir e repetir e um exercício de múltipla escolha.',
-          'A **prova da CNH** tem 30 perguntas de todas as aulas. Com 70%, o mapa abre.',
-          'Não passou? A 2ª tentativa é na hora. Depois de 2, espere 24 horas.',
-          'No Início, fica no botão **🪪 Habilitação** do bloco 🚗 Autoescola: o primeiro antes da CNH, e no fim depois dela, para reciclagem.',
-          'O Início tem dois blocos: **🚗 Autoescola** (as trilhas) e **🎛️ Painel do motorhome** (Revisões, Oficina, Favoritos, Funilaria, lojinha, Hotel, Caravana e Rádio). Cada um mostra 4 botões, os mais importantes que já abriram; **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
-        ],
-      },
-      {
         id: 'trilhas',
-        title: '🛤️ Como funcionam as trilhas',
+        title: '🛤️ Como funciona a Autoescola',
         bullets: [
-          'As trilhas ficam no bloco **🚗 Autoescola** do Início: gramática, coringas, números, direções, ditado, IPA e Who am I?.',
+          'As trilhas ficam no bloco **🚗 Autoescola** do Início: Gramática, Coringas, Números, Direções, Ditado, IPA, Who am I? e 🪪 Habilitação.',
+          'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',
           'Cada desafio mostra o ícone e o número; embaixo, a medalha do mini chefão ao lado do assunto (🥇 vencido com 70% ou mais, 🥈 de 40% a 69%, 🥉 abaixo de 40%) e, em cinza, a melhor nota ou o progresso.',
           '**Treino livre:** você escolhe a quantidade, de 10 a 50 (ou o que houver disponível).',
           'Os treinos das trilhas não mexem nas revisões da viagem, mas dão km e contam para a sequência.',
+        ],
+      },
+      {
+        id: 'habilitacao',
+        title: '🪪 Habilitação (aulas e CNH)',
+        bullets: [
+          'Para quem começa do zero: tire a carteira de motorista antes de viajar.',
+          'As aulas: alfabeto, cumprimentos, números, pronomes e verbo to be, cores, família, casa, comida, dias e meses, e perguntas básicas.',
+          'Cada aula tem uma parte para ouvir e repetir e um exercício de múltipla escolha.',
+          'A **prova da CNH** tem 30 perguntas de todas as aulas. Com 70%, o mapa abre.',
+          'Não passou? A 2ª tentativa é na hora. Depois de 2, espere 24 horas.',
+          'No bloco 🚗 Autoescola do Início, é o primeiro botão antes da CNH e o último dos abertos depois dela, para reciclagem.',
+        ],
+      },
+      {
+        id: 'gramatica',
+        title: '📝 Gramática',
+        bullets: [
+          'Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas.',
+          '📐 Regrinhas: a/an, plural, preposições, posse (my son’s dog, a friend of mine), comparativos e superlativos (bigger than, the biggest), much/many e outras escolhas pequenas.',
+          '🪤 Armadilhas: pronúncias que constrangem (beach × bitch), falsos cognatos (actually × atualmente) e frases que soam grosseiras (I want… × Could I have…).',
+          'Cada desafio tem treino de 10 frases e um mini chefão de 10 perguntas, que aparece depois de 10 frases treinadas.',
+          'Ao entrar, só o próximo desafio a vencer fica aberto.',
+          '**🎯 Treino livre:** mistura os assuntos já vencidos. Escolha a quantidade e se quer escolher ou digitar.',
+        ],
+      },
+      {
+        id: 'coringas',
+        title: '🃏 Palavras-coringa',
+        bullets: [
+          'Verbos que servem para quase tudo (get, take…), com todos os sentidos e os phrasal verbs mais comuns. É grátis e fica aberta desde o começo.',
+          'Os sentidos que também estão no mapa (ou num pacote) usam o mesmo card, com 3 frases a mais: se você já estudou na cidade, ele já aparece colorido aqui, e vice-versa.',
+          'Um desafio por verbo, com 12 a 16 palavras cada, que entram na sua revisão como as dos pacotes, com o selo 🃏. As palavras novas usam a mesma cota dos pacotes (liberada depois da Sessão do dia), e a primeira vez de cada desafio traz 10 para começar.',
+          '**🏋️ Treinar as palavras:** treina as já estudadas do desafio, as mais fracas primeiro, sem gastar a meta do dia.',
+          'O **⚔️ mini chefão** (10 perguntas escritas, 70%) aparece quando você já viu todas as palavras do desafio. Vencer abre o próximo, sem esperar o mapa. Sem limite de tentativas; as palavras erradas voltam para a revisão em 🔴.',
+          'Os 8 desafios: get, take, make, have, go, put, keep e come.',
         ],
       },
       {
@@ -357,57 +370,6 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
-        id: 'who-am-i',
-        title: '🕵️ Who am I?',
-        bullets: [
-          'Jogo de adivinhar: a carta diz "I am a place." e você descobre quem ela é com o mínimo de pistas em inglês. Abre ao passar na 🛂 Aduana do B1.',
-          'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
-          '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta.',
-          'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
-          '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
-          '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
-          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. 👩‍⚕️ Profissões e 🍔 Comida já estão prontos, e os outros (Objetos de casa, Filmes e séries, Negócios e finanças) chegam aos poucos; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
-        ],
-      },
-      {
-        id: 'coringas',
-        title: '🃏 Palavras-coringa',
-        bullets: [
-          'Verbos que servem para quase tudo (get, take…), com todos os sentidos e os phrasal verbs mais comuns. É grátis e fica aberta desde o começo.',
-          'Os sentidos que também estão no mapa (ou num pacote) usam o mesmo card, com 3 frases a mais: se você já estudou na cidade, ele já aparece colorido aqui, e vice-versa.',
-          'Um desafio por verbo, com 12 a 16 palavras cada, que entram na sua revisão como as dos pacotes, com o selo 🃏. As palavras novas usam a mesma cota dos pacotes (liberada depois da Sessão do dia), e a primeira vez de cada desafio traz 10 para começar.',
-          '**🏋️ Treinar as palavras:** treina as já estudadas do desafio, as mais fracas primeiro, sem gastar a meta do dia.',
-          'O **⚔️ mini chefão** (10 perguntas escritas, 70%) aparece quando você já viu todas as palavras do desafio. Vencer abre o próximo, sem esperar o mapa. Sem limite de tentativas; as palavras erradas voltam para a revisão em 🔴.',
-          'Os 8 desafios: get, take, make, have, go, put, keep e come.',
-        ],
-      },
-      {
-        id: 'gramatica',
-        title: '📝 Gramática',
-        bullets: [
-          'Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas.',
-          '📐 Regrinhas: a/an, plural, preposições, posse (my son’s dog, a friend of mine), comparativos e superlativos (bigger than, the biggest), much/many e outras escolhas pequenas.',
-          '🪤 Armadilhas: pronúncias que constrangem (beach × bitch), falsos cognatos (actually × atualmente) e frases que soam grosseiras (I want… × Could I have…).',
-          'Cada desafio tem treino de 10 frases e um mini chefão de 10 perguntas, que aparece depois de 10 frases treinadas.',
-          'Ao entrar, só o próximo desafio a vencer fica aberto.',
-          '**🎯 Treino livre:** mistura os assuntos já vencidos. Escolha a quantidade e se quer escolher ou digitar.',
-        ],
-      },
-      {
-        id: 'ipa',
-        title: '🏕️ Trilha de IPA',
-        bullets: [
-          'Os 39 sons do inglês, com o símbolo grande, a comparação com o português e dicas de pronúncia.',
-          '5 desafios no camping: 🎣 Pescaria (os 5 sons que mais confundem), 🧗 Escalada, 🌲 Trilha na mata, 🛶 Canoagem e 🔥 Fogueira.',
-          'Cada som é um card com semáforo. Perguntas: ouvir e escolher o som, ver o símbolo e escolher a palavra, e par mínimo (ship × sheep).',
-          'Cada som fica 🟢 quando a próxima volta passa de 21 dias. Só contam dias diferentes: repetir no mesmo dia treina, mas não mexe na agenda. Um erro volta o som para 🔴.',
-          'Na lista, cada som mostra quantos erros e acertos você teve no treino e quando ele volta.',
-          'Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio: 2 perguntas por som, sempre diferentes entre si.',
-          'No fim vem o **Guarda-florestal**, com 20 perguntas de todos os sons, e o selo 👂 Ouvido afiado.',
-          'Os símbolos seguem o sotaque escolhido nos Ajustes.',
-        ],
-      },
-      {
         id: 'ditado',
         title: '🎧 Ditado',
         bullets: [
@@ -420,33 +382,48 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
-        id: 'radio',
-        title: '📻 Rádio',
+        id: 'ipa',
+        title: '🏕️ IPA (os sons do inglês)',
         bullets: [
-          'Abre na Aduana do A2. Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
-          'O app não traz letras prontas. A letra fica no seu aparelho e no seu backup.',
+          'Os 39 sons do inglês, com o símbolo grande, a comparação com o português e dicas de pronúncia.',
+          '5 desafios no camping: 🎣 Pescaria (os 5 sons que mais confundem), 🧗 Escalada, 🌲 Trilha na mata, 🛶 Canoagem e 🔥 Fogueira.',
+          'Cada som é um card com semáforo. Perguntas: ouvir e escolher o som, ver o símbolo e escolher a palavra, e par mínimo (ship × sheep).',
+          'Cada som fica 🟢 quando a próxima volta passa de 21 dias. Só contam dias diferentes: repetir no mesmo dia treina, mas não mexe na agenda. Um erro volta o som para 🔴.',
+          'Na lista, cada som mostra quantos erros e acertos você teve no treino e quando ele volta.',
+          'Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio: 2 perguntas por som, sempre diferentes entre si.',
+          'No fim vem o **Guarda-florestal**, com 20 perguntas de todos os sons, e o selo 👂 Ouvido afiado.',
+          'Os símbolos seguem o sotaque escolhido nos Ajustes.',
         ],
-        sections: [
-          {
-            title: 'Montar o baralho de uma música',
-            bullets: [
-              'Cole a letra de uma música com a tradução embaixo de cada verso (como no site Letras), ou desligue a chave e use dois campos.',
-              'Cada verso vira uma frase numerada. Os repetidos, como o refrão, aparecem uma vez só.',
-              'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
-              'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
-              'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
-              '💾 Salvar rascunho guarda tudo para continuar depois, em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
-              'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
-            ],
-          },
-          {
-            title: 'Treinar e provar',
-            bullets: [
-              '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
-              '**🎧 Ditado dos versos:** o app lê um verso que tem cards e você escreve o verso inteiro, com a mesma correção do Ditado. Rodadas de até 10 versos. É treino: não mexe nas revisões.',
-              '**🎤 Mini chefão:** até 20 perguntas com os cards da música. Abre como o dos pacotes (todas vistas, 80% amarelas ou verdes e 30% verdes). Vence com 70% (🥇); 🥈 a partir de 50% e 🥉 a partir de 30%. Não dá ⛽ e não entra nas Provas, na 💎 Platina nem no 💯.',
-            ],
-          },
+      },
+      {
+        id: 'who-am-i',
+        title: '🕵️ Who am I?',
+        bullets: [
+          'Jogo de adivinhar: a carta diz "I am a place." e você descobre quem ela é com o mínimo de pistas em inglês. Abre ao passar na 🛂 Aduana do B1.',
+          'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
+          '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta.',
+          'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
+          '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
+          '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
+          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. 👩‍⚕️ Profissões e 🍔 Comida já estão prontos, e os outros (Objetos de casa, Filmes e séries, Negócios e finanças) chegam aos poucos; vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'painel',
+    title: '🎛️ Painel do motorhome',
+    topics: [
+      {
+        id: 'garagem',
+        title: '🎛️ Como funciona o Painel',
+        bullets: [
+          'As ferramentas da viagem ficam no bloco **🎛️ Painel do motorhome** do Início: Revisões, Oficina, Favoritos, Lojinha, Funilaria, Porta-luvas, Hotel, Caravana e Rádio.',
+          'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim.',
+          'O painel começa simples e ganha uma peça nova a cada conquista. A lojinha, os Favoritos, a Funilaria e o Porta-luvas ficam abertos desde o começo.',
+          'O botão com 🔒 mostra o que o abre e, tocando, você dá uma espiada: o que a peça faz, um exemplo e quantas cidades faltam.',
+          'Ao vencer um chefão, aparece o cartão 🆕 Peças novas.',
+          'A **🎛️ Garagem**, no rodapé do bloco, lista todas as peças: as instaladas e as que ainda vão chegar.',
         ],
       },
       {
@@ -462,19 +439,6 @@ export const MANUAL: ManualGroup[] = [
           'As respostas valem como revisão: mexem no semáforo e na próxima data.',
           'Repetir o mesmo card no mesmo dia não deixa a palavra 🟢: para aprender de verdade, o tempo precisa passar. Errar continua contando.',
           'A chave **🔧 Só palavras consertadas na Oficina** treina só as palavras que passaram por lá.',
-        ],
-      },
-      {
-        id: 'funilaria',
-        title: '🖌️ Funilaria',
-        bullets: [
-          'Personalize os cards do app: a tradução, as frases, o significado, a ⚓ âncora, os sinônimos, o antônimo e as formas do verbo.',
-          'Toque no 🖌️ ao lado da palavra no card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
-          'Cada frase do app tem ✏️ Editar e ↺ Restaurar original. Você pode pôr até 2 frases suas, escritas por você ou trazidas pelo ↻, que sorteia frases de outros cards do app e do dicionário.',
-          'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
-          'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo, nas revisões, nas provas e nos chefões.',
-          'O 🎧 Ditado usa só as frases do app, e o ⚔️ Duelo usa o card original, porque o seu amigo tem o card do app.',
-          'Achou um erro do app? Corrija no seu card e toque em **📤 Enviar correção para o app**: o formulário de 💡 Sugestões abre já preenchido com as suas mudanças, é só enviar. Assim a correção chega a todos.',
         ],
       },
       {
@@ -500,78 +464,6 @@ export const MANUAL: ManualGroup[] = [
           'A página fica em 🎛️ Painel do motorhome → ⭐ Favoritos, com busca por qualquer palavra que você já viu.',
           '**🎯 Treinar favoritos:** frases para completar (dá para escolher só as 🔴). Não muda as revisões.',
           'Tocar numa favorita abre o card dela, para consultar.',
-        ],
-      },
-      {
-        id: 'diario',
-        title: '📓 Diário de bordo',
-        bullets: [
-          'Achou uma palavra em inglês por aí? Anote no Diário.',
-          'Se ela já está na rota, é estudada antes. Se não está, você cria o card.',
-          'Para letras de música, use o 📻 Rádio. Lá, **✏️ Montar o card completo** abre o mesmo esqueleto do card, com o verso como primeira frase.',
-        ],
-        sections: [
-          {
-            title: '📖 No Dicionário',
-            bullets: [
-              'No Dicionário, cada sentido que você já estuda mostra o semáforo com o tom e quando volta, a tradução da definição, quantos erros e acertos você teve e a cidade da palavra. Toque na ☆ para guardar o sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.',
-              'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Para completar** com a frase do card.',
-            ],
-          },
-          {
-            title: 'Completar o card',
-            bullets: [
-              'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
-              '**➕ Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
-              'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
-            ],
-          },
-          {
-            title: '🎴 Baralhos e 🧤 Porta-luvas',
-            bullets: [
-              'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando você junta 10 prontas.',
-              'No card 🎴 Montar baralho, as prontas fora de baralho ficam por letra, em ordem alfabética, com o semáforo e o tom (frágil ou firme). Ao lado da letra: quantas palavras e o % de acertos.',
-              'Os baralhos vão para o **🧤 Porta-luvas**, no 🎛️ Painel, na prateleira 🔖 Achados: cada um com semáforo, 📚 Estudar e mini chefão (🥇 70%, 🥈 50%, 🥉 30%), fora de ⛽, Provas, 💎 e 💯. As novas usam a cota extra do dia, a mesma da lojinha, do Rádio e das Palavras-coringa.',
-              'Em **🗂️ Meus baralhos**, no Diário, você renomeia, tira ou põe palavras e exclui um baralho. A palavra tirada volta para as prontas com todo o histórico e pode ir para outro baralho. Cada palavra sua fica em um baralho só.',
-            ],
-          },
-          {
-            title: '🛣️ Fazer um passeio',
-            bullets: [
-              'Em **🛣️ Fazer um passeio**, cole um texto ou PDF em inglês (até 1.500 palavras) e dê um título (em branco, fica Passeio 1, Passeio 2…). O app tira as palavras que você já sabe ou estuda e mostra as novas: primeiro as que mais aparecem no texto, depois as que ele já traduz, depois as mais comuns. Escolha de 10 a 30; ✏️ abre o esqueleto do card para conferir. Elas viram o baralho "<título> 1" na prateleira 🛣️ Passeios do Porta-luvas.',
-              'As palavras do texto que você não escolher ficam nas **📋 Sobras** dele, para o próximo baralho do mesmo texto (nunca vão para os Achados). Palavra tirada de um baralho do Passeio também volta para as Sobras.',
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'combustivel',
-    title: '⛽ Km, combustível e lojinha',
-    topics: [
-      {
-        id: 'km',
-        title: '🛣️ Km e nível',
-        intro: 'Cada resposta roda uma quantidade fixa de km, que não depende da nota e cresce a cada trecho:',
-        table: {
-          head: ['Trecho', 'Revisão', 'Nova', 'Demais'],
-          rows: (['A1', 'A2', 'B1', 'B2'] as const).map((leg) => [leg, `${KM_SCALE[leg].review} km`, `${KM_SCALE[leg].fresh} km`, `${KM_SCALE[leg].other} km`]),
-        },
-        bullets: [
-          '**Demais** são as práticas: Autoescola, trilhas, Oficina, ditados e pacotes.',
-          'Os km nunca diminuem e sobem o seu nível (100 km para o 2, mais 200 para o 3…).',
-          `No mapa, cada cidade mostra quantos km um aluno médio costuma ter ao chegar lá (uns ${fmt(CITY_KM.A1)} km por cidade do A1), só para comparar.`,
-        ],
-      },
-      {
-        id: 'combustivel',
-        title: '⛽ Combustível',
-        bullets: [
-          'Cada km vira 1 ⛽ para gastar na lojinha. Gastar ⛽ nunca tira km nem nível.',
-          `Extras: chefão de cidade +${BOSS_FUEL.city}, aduana +${BOSS_FUEL.customs}, 🏆 Chefão Final +${fmt(FINAL_FUEL)}, gabarito na 1ª tentativa +${PERFECT_FIRST_TRY_FUEL}, Zé Ferrugem +${RIVAL_FUEL} e dia de hotel vencido +${HOTEL.fuelPerExpiredDay}.`,
-          'A prova de nivelamento dá os km (e o ⛽) do trecho pulado.',
-          'No Dashboard, o **⛽ Extrato do combustível** mostra cada entrada e cada gasto com a data, em qualquer período (últimos 30 dias, este mês, mês passado, este ano, tudo ou as datas que você escolher). A conta sempre fecha: saldo no início + entradas − saídas = saldo no fim.',
         ],
       },
       {
@@ -618,21 +510,169 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
-        id: 'garagem',
-        title: '🎛️ Garagem',
+        id: 'funilaria',
+        title: '🖌️ Funilaria',
         bullets: [
-          'O painel do motorhome começa simples e ganha uma peça nova a cada conquista.',
-          'As trilhas da Autoescola e a lojinha ficam abertas desde o começo.',
-          'Todo botão aparece desde o começo. O que tem 🔒 mostra o que o abre e, tocando, você dá uma espiada: o que a peça faz, um exemplo e quantas cidades faltam.',
-          'Ao vencer um chefão, aparece o cartão 🆕 Peças novas.',
-          'A lista completa fica na 🎛️ Garagem, no rodapé do bloco Painel do motorhome.',
+          'Personalize os cards do app: a tradução, as frases, o significado, a ⚓ âncora, os sinônimos, o antônimo e as formas do verbo.',
+          'Toque no 🖌️ ao lado da palavra no card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
+          'Cada frase do app tem ✏️ Editar e ↺ Restaurar original. Você pode pôr até 2 frases suas, escritas por você ou trazidas pelo ↻, que sorteia frases de outros cards do app e do dicionário.',
+          'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
+          'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo e nos treinos.',
+          '**Nas provas vale sempre o card original do app:** chefões, mini chefões, Aduana, Chefão Final, nivelamento e Zé Ferrugem não usam as suas frases nem as suas mudanças. O 🎧 Ditado e o ⚔️ Duelo também usam só o original.',
+          'Achou um erro do app? Corrija no seu card e toque em **📤 Enviar correção para o app**: o formulário de 💡 Sugestões abre já preenchido com as suas mudanças, é só enviar. Assim a correção chega a todos.',
+        ],
+      },
+      {
+        id: 'porta-luvas',
+        title: '🧤 Porta-luvas',
+        bullets: [
+          'Guarda os baralhos que você montou no 📓 Diário, em duas prateleiras: **🔖 Achados** (palavras que você encontrou por aí) e **🛣️ Passeios** (palavras de um texto ou PDF).',
+          'Cada baralho tem semáforo, **📚 Estudar** e mini chefão (🥇 70%, 🥈 50%, 🥉 30%), fora de ⛽, Provas, 💎 e 💯.',
+          'As palavras novas usam a cota extra do dia, a mesma da lojinha, do Rádio e das Palavras-coringa.',
+          'Para criar, renomear ou excluir um baralho, use o 📓 Diário.',
+        ],
+      },
+      {
+        id: 'hotel',
+        title: '🏨 Hotel (férias)',
+        bullets: [
+          `A cada ${HOTEL.earnEveryDays / 7} semanas seguidas de estudo você ganha 1 dia de hotel. Dá para guardar até ${HOTEL.maxDays}.`,
+          'No dia de hotel você não precisa estudar, e a sequência continua.',
+          'Reserve com pelo menos 1 dia de antecedência em 🎛️ Painel do motorhome → 🏨 Hotel (abre no chefão dos Lençóis Maranhenses). Dá para cancelar.',
+          'Sem estepe, o app usa um dia de hotel sozinho para salvar a sequência.',
+          `Cada dia vale por 6 meses. Se não for usado, vira ${HOTEL.fuelPerExpiredDay} ⛽.`,
+        ],
+      },
+      {
+        id: 'caravana',
+        title: '🚌 Caravana e duelo',
+        bullets: [
+          'A **Caravana** fica no 🎛️ Painel do motorhome, para estudar com os amigos.',
+          '**📲 Convide um amigo para o WordTrip:** uma mensagem com um resumo do app e o link para instalar. Funciona desde o primeiro dia; o resto da Caravana abre no chefão da cidade 1.',
+          '**Monte sua caravana:** uma mensagem pronta para criar um grupo no WhatsApp.',
+          '**Desafio da semana:** uma meta igual para todos (km, dias, minutos ou cards), de segunda a domingo.',
+          '**Duelo por link:** 10 perguntas com palavras que você já estudou. Mande o link, o amigo responde às mesmas e devolve o placar.',
+          'O duelo é só diversão: não mexe nas revisões e não dá km.',
+        ],
+      },
+      {
+        id: 'radio',
+        title: '📻 Rádio',
+        bullets: [
+          'Abre na Aduana do A2. Cada gênero é uma estação, com artistas e músicas em ordem alfabética.',
+          'O app não traz letras prontas. A letra fica no seu aparelho e no seu backup.',
+        ],
+        sections: [
+          {
+            title: 'Montar o baralho de uma música',
+            bullets: [
+              'Cole a letra de uma música com a tradução embaixo de cada verso (como no site Letras), ou desligue a chave e use dois campos.',
+              'Cada verso vira uma frase numerada. Os repetidos, como o refrão, aparecem uma vez só.',
+              'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
+              'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
+              'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
+              '💾 Salvar rascunho guarda tudo para continuar depois, em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
+              'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
+            ],
+          },
+          {
+            title: 'Treinar e provar',
+            bullets: [
+              '**🎵 Complete a letra:** a música aparece verso por verso, com as suas palavras em branco. Dá para ver a tradução do verso. É treino: não mexe nas revisões.',
+              '**🎧 Ditado dos versos:** o app lê um verso que tem cards e você escreve o verso inteiro, com a mesma correção do Ditado. Rodadas de até 10 versos. É treino: não mexe nas revisões.',
+              '**🎤 Mini chefão:** até 20 perguntas com os cards da música. Abre como o dos pacotes (todas vistas, 80% amarelas ou verdes e 30% verdes). Vence com 70% (🥇); 🥈 a partir de 50% e 🥉 a partir de 30%. Não dá ⛽ e não entra nas Provas, na 💎 Platina nem no 💯.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'diario',
+    title: '📓 Diário e Dicionário',
+    topics: [
+      {
+        id: 'diario',
+        title: '📓 Diário de bordo',
+        bullets: [
+          'Achou uma palavra em inglês por aí? Anote no Diário.',
+          'Se ela já está na rota, é estudada antes. Se não está, você cria o card.',
+          'Para letras de música, use o 📻 Rádio. Lá, **✏️ Montar o card completo** abre o mesmo esqueleto do card, com o verso como primeira frase.',
+        ],
+      },
+      {
+        id: 'completar',
+        title: '📥 Completar o card',
+        bullets: [
+          'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
+          '**➕ Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
+          'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
+        ],
+      },
+      {
+        id: 'baralhos',
+        title: '🎴 Montar baralhos',
+        bullets: [
+          'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando você junta 10 prontas.',
+          'No card 🎴 Montar baralho, as prontas fora de baralho ficam por letra, em ordem alfabética, com o semáforo e o tom (frágil ou firme). Ao lado da letra: quantas palavras e o % de acertos.',
+          'Os baralhos vão para o **🧤 Porta-luvas**, no 🎛️ Painel, na prateleira 🔖 Achados, onde você estuda e faz o mini chefão.',
+          'Em **🗂️ Meus baralhos**, no Diário, você renomeia, tira ou põe palavras e exclui um baralho. A palavra tirada volta para as prontas com todo o histórico e pode ir para outro baralho. Cada palavra sua fica em um baralho só.',
+        ],
+      },
+      {
+        id: 'passeio',
+        title: '🛣️ Fazer um passeio',
+        bullets: [
+          'Em **🛣️ Fazer um passeio**, cole um texto ou PDF em inglês (até 1.500 palavras) e dê um título (em branco, fica Passeio 1, Passeio 2…). O app tira as palavras que você já sabe ou estuda e mostra as novas: primeiro as que mais aparecem no texto, depois as que ele já traduz, depois as mais comuns. Escolha de 10 a 30; ✏️ abre o esqueleto do card para conferir. Elas viram o baralho "<título> 1" na prateleira 🛣️ Passeios do Porta-luvas.',
+          'As palavras do texto que você não escolher ficam nas **📋 Sobras** dele, para o próximo baralho do mesmo texto (nunca vão para os Achados). Palavra tirada de um baralho do Passeio também volta para as Sobras.',
+        ],
+      },
+      {
+        id: 'dicionario',
+        title: '📖 Dicionário',
+        bullets: [
+          'Cada sentido que você já estuda mostra o semáforo com o tom e quando volta, a tradução da definição, quantos erros e acertos você teve e a cidade da palavra. Toque na ☆ para guardar o sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.',
+          'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Para completar** com a frase do card.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'constancia',
+    title: '🔥 Constância',
+    topics: [
+      {
+        id: 'calendario',
+        title: '🔥 Calendário da sequência',
+        bullets: [
+          'O calendário no Início mostra a semana. Toque para ver o mês e use as setas para os meses anteriores.',
+          '🏁 estudou · 🛞 o estepe salvou · 🏨 hotel · 🚩 sem estudo.',
+          'O dia vale com **10 minutos de estudo** e pelo menos **1 exercício inteiro**: uma sessão de cards, uma aula, uma rodada de trilha ou um chefão.',
+          'Embaixo do calendário aparece o que ainda falta para o dia valer e, em letra pequena, quantos 🛞 estepes e 🏨 dias de hotel você tem guardados (só quando há algum).',
+        ],
+      },
+      {
+        id: 'estepe',
+        title: '🛞 Estepe',
+        bullets: [
+          `Compre na lojinha: ${fmt(SPARE_TIRE.price)} ⛽ cada, até ${SPARE_TIRE.max} guardados.`,
+          'Ficou um dia sem estudar? No dia seguinte o app troca o pneu sozinho e a sequência continua.',
+          'Dois dias seguidos sem estudo pedem dois estepes. O dia salvo mantém a sequência, mas não soma um dia.',
+        ],
+      },
+      {
+        id: 'recados',
+        title: '🎉 Recados de incentivo',
+        bullets: [
+          'No fim de uma sessão pode aparecer um recado: sequência de dias, palavras aprendidas, km rodados, uma semana melhor que a anterior…',
+          'No máximo um por sessão, e cada recado aparece uma vez só.',
         ],
       },
     ],
   },
   {
     id: 'progresso',
-    title: '📊 Progresso e amigos',
+    title: '📊 Dashboard e avisos',
     topics: [
       {
         id: 'dashboard',
@@ -754,31 +794,11 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
-        id: 'recados',
-        title: '🎉 Recados de incentivo',
-        bullets: [
-          'No fim de uma sessão pode aparecer um recado: sequência de dias, palavras aprendidas, km rodados, uma semana melhor que a anterior…',
-          'No máximo um por sessão, e cada recado aparece uma vez só.',
-        ],
-      },
-      {
         id: 'compartilhar',
         title: '📤 Compartilhar',
         bullets: [
           'O app cria imagens prontas para o WhatsApp ou o Instagram, com o link do WordTrip.',
           'Dá para compartilhar o cartão-postal de cada chefão, o resumo da semana (no Dashboard) e as conquistas.',
-        ],
-      },
-      {
-        id: 'caravana',
-        title: '🚌 Caravana e duelo',
-        bullets: [
-          'A **Caravana** fica no Início, para estudar com os amigos.',
-          '**📲 Convide um amigo para o WordTrip:** uma mensagem com um resumo do app e o link para instalar. Funciona desde o primeiro dia; o resto da Caravana abre no chefão da cidade 1.',
-          '**Monte sua caravana:** uma mensagem pronta para criar um grupo no WhatsApp.',
-          '**Desafio da semana:** uma meta igual para todos (km, dias, minutos ou cards), de segunda a domingo.',
-          '**Duelo por link:** 10 perguntas com palavras que você já estudou. Mande o link, o amigo responde às mesmas e devolve o placar.',
-          'O duelo é só diversão: não mexe nas revisões e não dá km.',
         ],
       },
     ],
@@ -842,7 +862,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'drive',
         title: '☁️ Google Drive',
         bullets: [
-          'Abre depois do chefão da sua cidade. Toque em **Conectar ao Google Drive** e entre com a sua conta Google.',
+          'Abre depois do chefão do Rio de Janeiro. Toque em **Conectar ao Google Drive** e entre com a sua conta Google.',
           'A viagem fica numa pasta escondida do seu Drive. O app não vê os seus outros arquivos.',
           'Sincroniza sozinho ao abrir e ao sair. Quando o login expira (cerca de 1 hora), basta um toque no cartão do Início.',
           'Aparelho novo: toque em "Já viajo em outro aparelho" na primeira tela.',
@@ -861,7 +881,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'exportar',
         title: '📤 Exportar dados',
         bullets: [
-          'Abre depois do chefão do Rio de Janeiro.',
+          'Abre depois do chefão de Fernando de Noronha.',
           '**Planilha (CSV):** uma linha por palavra, para o Excel ou o Google Planilhas.',
           '**SQL:** todas as tabelas do app, para praticar consultas no DB Browser for SQLite.',
           'A exportação não substitui o seguro.',
