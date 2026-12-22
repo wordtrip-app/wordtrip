@@ -1,5 +1,6 @@
 import type { WhoAmIDeck } from '../../../whoami/game.ts'
 import { FOOD } from './food.ts'
+import { HOME } from './home.ts'
 import { JOBS } from './jobs.ts'
 import { PLACES } from './places.ts'
 
@@ -10,7 +11,7 @@ export const DECKS: WhoAmIDeck[] = [
   { id: 'places', icon: '🏞️', name: 'Lugares dos EUA', kind: 'I am a place.', cards: PLACES },
   { id: 'jobs', icon: '👩‍⚕️', name: 'Profissões', kind: 'I am a job.', cards: JOBS },
   { id: 'food', icon: '🍔', name: 'Comida', kind: 'I am something to eat or drink.', cards: FOOD },
-  { id: 'home', icon: '🛋️', name: 'Objetos de casa', kind: 'I am an object.', cards: [] },
+  { id: 'home', icon: '🛋️', name: 'Objetos de casa', kind: 'I am an object.', cards: HOME },
   { id: 'screen', icon: '🎬', name: 'Filmes e séries', kind: 'I am a movie or a series.', cards: [] },
   { id: 'business', icon: '💼', name: 'Negócios e finanças', kind: 'I am a business word.', cards: [] },
 ]

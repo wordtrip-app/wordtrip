@@ -15,9 +15,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
   cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
-- ✅ **🕵️ Who am I?: os 3 baralhos que faltam** (Objetos de casa, Filmes e séries,
-  Negócios e finanças), 30 cartas de 10 pistas cada, um por PR, na data que o Ronaldo agendar. O
-  jogo, Lugares dos EUA, Profissões e Comida já estão prontos (docs/04).
+- ✅ **🕵️ Who am I?: os 2 baralhos que faltam** (Filmes e séries, Negócios e
+  finanças), 30 cartas de 10 pistas cada. O jogo e os outros 4 baralhos já estão prontos (docs/04).
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 
