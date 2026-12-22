@@ -13,6 +13,7 @@ import { Link, useLocation } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
 import MonthGroups from '../components/MonthGroups.tsx'
 import Postcard from '../components/Postcard.tsx'
+import { PackStamp } from '../components/PackPicture.tsx'
 import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
@@ -162,7 +163,17 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
               render={(c) => <Postcard key={c.phaseId} icon={c.icon} picture={dev ? cityPicture(c.number) : null} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
           </details>
         )}
-        {magnets.length > 0 && (
+        {magnets.length > 0 && dev && (
+          <details className="collection">
+            <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
+            <div className="pack-stamps">
+              {magnets.map((p) => (
+                <Link key={p.id} to={`/loja/${packSlug(p)}`} title={p.name}><PackStamp packId={p.id} name={p.name} /></Link>
+              ))}
+            </div>
+          </details>
+        )}
+        {magnets.length > 0 && !dev && (
           <details className="collection">
             <summary><h3>🧲 Ímãs de geladeira ({magnets.length})</h3></summary>
             <div className="magnets">

@@ -25,6 +25,12 @@ export const coverPicture = (id: string): string | null => (COVERS[id] ? `${MAP_
 /** The round cut of the same cover, for its button (re-cut covers keep their first circle). */
 export const coverCircle = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id].replace(/-v\d+$/, '')}-c.webp` : null)
 
+const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
+/** The scene of a shop pack (square, shown round on the shelf), in public/mapa/pacotes/. */
+export const packPicture = (packId: string): string => `${MAP_PICTURES}pacotes/${packFile(packId)}.webp`
+/** The portrait of a shop pack's mini-boss. */
+export const packBossPicture = (packId: string): string => `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp`
+
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
 /** The illustrated dog or cat, whole body or round face. */

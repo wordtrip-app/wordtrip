@@ -1385,3 +1385,22 @@ a.deck-row strong { color: var(--text); }
 .traveler-badge { display: inline-flex; vertical-align: -5px; margin-left: 2px; }
 .traveler-badge img { width: 22px; height: 22px; border-radius: 50%; background: #ffe3c2; border: 1.5px solid var(--surface); object-fit: cover; }
 .traveler-badge img + img { margin-left: -6px; }
+
+/* Shop pack pictures (developer mode, with the illustrated map): circle grey on the shelf, coloured
+   once bought, green ring once the mini-boss is beaten; ✉️ stamps with a perforated edge. */
+.pack-title:has(.pack-circle) { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pack-circle { width: 56px; height: 56px; background-position: center; }
+.pack-circle.big { width: 72px; height: 72px; }
+.pack-circle.shelf { filter: grayscale(1); opacity: 0.85; }
+.pack-circle.owned { border-color: var(--border); }
+.pack-circle.beaten { border-color: var(--green); }
+.pack-head { display: flex; align-items: center; gap: 12px; }
+.pack-head h1 { margin: 0; }
+.pack-stamps { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 12px; }
+.pack-stamps a { text-decoration: none; }
+.pack-stamp { display: grid; gap: 4px; width: 92px; }
+.pack-stamp-img { aspect-ratio: 1; padding: 6px; background: radial-gradient(circle at 4px 4px, transparent 2.6px, #fffaf0 3px) -1px -1px / 8px 8px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)); transform: rotate(-2deg); }
+.pack-stamp-img::before { content: ''; display: block; height: 100%; background: var(--stamp) center / cover; }
+.pack-stamps a:nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
+.pack-stamp-name { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,43 @@
+import { useState, type CSSProperties } from 'react'
+import ImagePopup from './ImagePopup.tsx'
+import { packBossPicture, packPicture } from './pictures.ts'
+
+// The pictures of the shop packs (developer mode until the illustrated map is released): the
+// pack's scene in a circle, grey until the pack is bought and with a green ring once its
+// mini-boss is beaten, and the mini-boss portrait. A tap shows the picture bigger.
+
+export type PackLook = 'shelf' | 'owned' | 'beaten'
+
+export function PackCircle({ packId, name, look, big = false }: { packId: string; name: string; look: PackLook; big?: boolean }) {
+  const [open, setOpen] = useState(false)
+  const src = packPicture(packId)
+  return (
+    <>
+      <button type="button" className={`round-photo pack-circle ${look} ${big ? 'big' : ''}`} style={{ backgroundImage: `url(${src})` }}
+        aria-label={`Imagem do pacote ${name}`} onClick={() => setOpen(true)} />
+      {open && <ImagePopup src={src} grey={look === 'shelf'} onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
+export function PackBossPortrait({ packId, name, beaten }: { packId: string; name: string; beaten: boolean }) {
+  const [open, setOpen] = useState(false)
+  const src = packBossPicture(packId)
+  return (
+    <>
+      <button type="button" className={`round-photo big ${beaten ? '' : 'grey'}`} style={{ backgroundImage: `url(${src})` }}
+        aria-label={`Retrato de ${name}`} onClick={() => setOpen(true)} />
+      {open && <ImagePopup src={src} grey={!beaten} onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
+/** A beaten pack's stamp (✉️ Selos, in place of the 🧲 magnet): its picture with a perforated edge. */
+export function PackStamp({ packId, name }: { packId: string; name: string }) {
+  return (
+    <span className="pack-stamp">
+      <span className="pack-stamp-img" style={{ '--stamp': `url(${packPicture(packId)})` } as CSSProperties} />
+      <span className="pack-stamp-name">{name}</span>
+    </span>
+  )
+}

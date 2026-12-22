@@ -2,6 +2,7 @@ import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
+import { PackCircle } from '../components/PackPicture.tsx'
 import { Link, useNavigate } from 'react-router-dom'
 import { packs, phases } from '../content/index.ts'
 import { LEGS } from '../content/legs.ts'
@@ -89,7 +90,7 @@ export default function Shop() {
               <ul className="packs">
                 {onShelf.map((pack) => (
                     <li key={pack.id} className="pack">
-                      <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.senses.length} palavras</span></p>
+                      <p className="pack-title">{dev && <PackCircle packId={pack.id} name={pack.name} look="shelf" />}<span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.senses.length} palavras</span></p>
                       <p>{pack.about}</p>
                         <div className="pack-actions">
                           <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
