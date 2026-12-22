@@ -101,4 +101,6 @@
 .imap-block-circle i { filter: none; }
 .imap-block-cover { display: block; width: calc(100% + 32px); margin: -14px -16px 10px; aspect-ratio: 3; object-fit: cover; }
 .imap-block-name { line-height: 1.2; }
+/* Long names (Habilitação, Porta-luvas) shrink to keep the emoji and the word on one line. */
+.imap-block-name.long { font-size: 10.5px; white-space: nowrap; letter-spacing: -0.01em; }
 .imap-block-circle i { position: absolute; right: -4px; bottom: -4px; font-style: normal; font-size: 12px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; }
