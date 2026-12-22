@@ -1,7 +1,7 @@
 import { Rating, State } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import type { StudyCard } from '../db/db.ts'
-import { checkAnswer, checkBest, hintFor, wrongWords } from './answer.ts'
+import { checkAnswer, checkBest, hintFor, looksLikeSlip, wrongWords } from './answer.ts'
 import { applyKnownShortcut, applyReview, effectiveRating, lightOf, newStudyCard } from './scheduler.ts'
 import { finalScore, toRating } from './scoring.ts'
 
@@ -57,6 +57,15 @@ describe('typed answers', () => {
   })
   it('builds a first-letter hint', () => {
     expect(hintFor('thank you')).toBe('t____ y__')
+  })
+})
+
+describe('blank answers', () => {
+  it('asks first only when nothing was typed and no help was used', () => {
+    expect(looksLikeSlip('', false)).toBe(true)
+    expect(looksLikeSlip('   ', false)).toBe(true)
+    expect(looksLikeSlip('', true)).toBe(false)
+    expect(looksLikeSlip('client', false)).toBe(false)
   })
 })
 

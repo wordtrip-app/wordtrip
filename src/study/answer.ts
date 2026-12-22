@@ -92,6 +92,9 @@ export function wrongWords(typed: string, expected: string): number[] {
   return bw.flatMap((w, i) => (aw[i] === w ? [] : [i]))
 }
 
+/** "Responder" pressed with nothing typed and no help asked for: most likely a slip, so the app asks first. */
+export const looksLikeSlip = (typed: string, askedHelp: boolean): boolean => !typed.trim() && !askedHelp
+
 /** The best check among several answers that fit (the card's answer and the other accepted ones). */
 export function checkBest(typed: string, answers: string[]): AnswerCheck {
   const order: AnswerCheck[] = ['correct', 'typo', 'wrong']

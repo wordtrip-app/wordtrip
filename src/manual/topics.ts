@@ -223,6 +223,7 @@ export const MANUAL: ManualGroup[] = [
             bullets: [
               'Resposta de **uma palavra** precisa ser exata: letra trocada é erro. Valem as alternativas do card (contrações, grafia britânica, sinônimos).',
               'Em **frases longas**, uma letra trocada numa palavra comprida é perdoada, menos no verbo ou quando vira outra palavra (then × than).',
+              'Tocou em **Responder** sem escrever nada e sem pedir ajuda? O app pergunta antes de avaliar como Errei, para o caso de um toque sem querer. Nas provas ele não pergunta.',
               'Errou numa lição? Aparece uma 💡 dica sobre o tipo de erro (-s, -ed, -ing, plural, ortografia…). Nas provas não tem dica.',
             ],
           },

@@ -1,11 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { State } from 'ts-fsrs'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Sense } from '../content/types.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { db, getSettings, type Accent, type StudyCard } from '../db/db.ts'
-import { checkBest, hintFor, type AnswerCheck } from '../study/answer.ts'
+import { checkBest, hintFor, looksLikeSlip, type AnswerCheck } from '../study/answer.ts'
 import { grammarTip, letterDiff } from '../study/grammarTip.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { PomodoroChip, RestStop } from '../components/Pomodoro.tsx'
@@ -15,6 +15,7 @@ import FavoriteStar from '../components/FavoriteStar.tsx'
 import StruggleFlag from '../components/StruggleFlag.tsx'
 import BodyshopBrush from '../components/BodyshopBrush.tsx'
 import { errorKind, isFormError } from '../study/errorKind.ts'
+import BlankAnswerPopup from '../components/BlankAnswerPopup.tsx'
 import CheerPopup from '../components/CheerPopup.tsx'
 import { applyKnownShortcut, applyReview, applySuperEasy } from '../study/scheduler.ts'
 import { AUTO_LABEL, AUTO_SCORE, autoGrade, autoRating, autoReason, type AutoGrade, type AutoGradeInput } from '../study/autoGrade.ts'
@@ -255,6 +256,9 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   const [superEasyRoll] = useState(Math.random)
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<AnswerCheck | null>(null)
+  // "Responder" pressed with nothing typed: asks before counting it as wrong.
+  const [askBlank, setAskBlank] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
   const [selfScore, setSelfScore] = useState(() => lastSelfScore)
   const [startedAt] = useState(() => Date.now())
   const [answeredAt, setAnsweredAt] = useState<Date | null>(null)
@@ -421,8 +425,13 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
               ))}
             </div>
           ) : (
-            <form className="typing" onSubmit={(e) => { e.preventDefault(); submit(typed) }}>
+            <form className="typing" onSubmit={(e) => {
+              e.preventDefault()
+              if (looksLikeSlip(typed, usedTranslation || usedHint)) setAskBlank(true)
+              else submit(typed)
+            }}>
               <input
+                ref={input}
                 autoFocus
                 autoCapitalize="off"
                 autoCorrect="off"
@@ -434,6 +443,11 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
               />
               <button className="primary" type="submit">Responder</button>
             </form>
+          )}
+          {askBlank && (
+            <BlankAnswerPopup text='Você não escreveu nada. Se continuar, o card será avaliado como "Errei".' confirmLabel="Continuar como Errei"
+              onConfirm={() => { setAskBlank(false); submit('') }}
+              onBack={() => { setAskBlank(false); input.current?.focus() }} />
           )}
         </>
       )}
