@@ -501,7 +501,7 @@ function BlockSheet({ block }: { block: BlockId }) {
             <span className="imap-block-circle" style={coverCircle(b.id) ? { backgroundImage: `url(${coverCircle(b.id)})` } : undefined}>
               {!coverCircle(b.id) && b.icon}{b.status === 'locked' && <i>🔒</i>}
             </span>
-            <span className="imap-block-name">{b.icon} {b.label}</span>
+            <span className={`imap-block-name${b.label.length > 10 ? ' long' : ''}`}>{b.icon} {b.label}</span>
           </Link>
         ))}
       </div>

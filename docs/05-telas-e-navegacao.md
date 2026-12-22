@@ -251,7 +251,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.
 - **🚗 Autoescola e Painel:** dois botões redondos fixos no canto superior direito de todos os
   mapas abrem uma janela com a capa do bloco no topo e todos os botões do bloco em círculos com o
-  recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada) e um botão
+  recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada; nomes longos, como Habilitação e Porta-luvas, em letra menor para caber numa linha) e um botão
   para trocar de bloco.
 - **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel
   ganha no topo uma capa ilustrada larga (3:1), com o bloco ("🚗 Autoescola" ou "🎛️ Painel do
