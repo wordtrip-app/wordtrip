@@ -30,6 +30,9 @@ export const NEWS: NewsItem[] = [
   { id: 'card-picture', version: '1.166', icon: '📷', title: 'Sua imagem no card',
     text: 'Palavra difícil de memorizar? Ponha uma imagem sua no card, na 🖌️ Funilaria ou na 🔧 Oficina. Ela aparece ao lado da palavra depois que você responde.',
     action: { label: 'Abrir a Funilaria', to: '/funilaria' } },
+  { id: 'dictation-free-page', version: '1.202', icon: '🎧', title: 'Treino livre do Ditado com filtros',
+    text: 'O treino livre do Ditado ganhou página própria, com os filtros das Revisões, o Tipo de frase e o Só as que mais errei. O botão fica no topo da trilha.',
+    action: { label: 'Abrir o Ditado', to: '/ditado' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

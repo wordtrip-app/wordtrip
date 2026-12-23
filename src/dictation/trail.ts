@@ -103,10 +103,11 @@ export function bossAccuracy(results: { right: number; total: number }[]): numbe
 
 // Free practice grows with the trail.
 export type FreeMode = 'mixed' | 'topic' | 'hardest'
-export const FREE_MODES: { id: FreeMode; icon: string; name: string; about: string; afterStage: string }[] = [
-  { id: 'mixed', icon: '🔀', name: 'Misturado', about: 'Frases de todas as palavras que você já estudou, a maioria das últimas cidades.', afterStage: 'short' },
-  { id: 'topic', icon: '🗂️', name: 'Por assunto', about: 'Escolha um assunto (comida, viagem, trabalho…) entre os que você já estudou.', afterStage: 'medium' },
-  { id: 'hardest', icon: '🎯', name: 'As que mais errei', about: 'As frases e palavras em que você mais tropeçou nos ditados.', afterStage: 'contractions' },
+/** What each early mini boss opens in the free practice page (each type of sentence opens with its own stage). */
+export const FREE_MODES: { id: FreeMode; icon: string; name: string; afterStage: string }[] = [
+  { id: 'mixed', icon: '🎧', name: 'Treino livre', afterStage: 'short' },
+  { id: 'topic', icon: '🗂️', name: 'o filtro Tema', afterStage: 'medium' },
+  { id: 'hardest', icon: '🎯', name: 'Só as que mais errei', afterStage: 'contractions' },
 ]
 export const freeModeOpen = (mode: FreeMode, lessons: SchoolLesson[]) =>
   stageBeaten(FREE_MODES.find((m) => m.id === mode)!.afterStage, lessons)

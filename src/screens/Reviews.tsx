@@ -1,15 +1,15 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import FilterFold from '../components/FilterFold.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import RoundSize from '../components/RoundSize.tsx'
 import { clampSize } from '../components/roundSize.ts'
 import { LEGS } from '../content/legs.ts'
-import { packs } from '../content/index.ts'
 import { TOPICS, type Cefr, type Topic } from '../content/types.ts'
-import { genreOf } from '../radio/radio.ts'
 import { TOPIC_PT } from '../game/preview.ts'
-import { groupOf, matchesFilters, ORIGIN_GROUPS, packTheme, packThemeName, ROUND_DEFAULT, ROUND_MAX, roundQuery, type OriginGroup, type OriginTag, type RoundCandidate, type RoundFilters } from '../study/customRound.ts'
+import { groupOf, matchesFilters, ORIGIN_GROUPS, ROUND_DEFAULT, ROUND_MAX, roundQuery, type OriginTag, type RoundCandidate, type RoundFilters } from '../study/customRound.ts'
+import { byOrigin, GROUP_NAMES, originLabel, toggled } from '../study/originLabels.ts'
 import { loadRoundCandidates } from '../study/customRoundStore.ts'
 import { LIGHTS } from '../study/lights.ts'
 import type { Light } from '../study/scheduler.ts'
@@ -23,58 +23,6 @@ const LIGHT_ORDER: Light[] = ['discovering', 'learning', 'learned']
 
 /** The list filters (the Oficina one is a plain switch). */
 type ListFilter = 'levels' | 'lights' | 'topics' | 'origins'
-
-const GROUP_NAMES: Record<OriginGroup, string> = {
-  map: '🗺️ Mapa', shop: '🏪 Lojinha', wild: '🃏 Palavras-coringa', glovebox: '🧤 Porta-luvas', radio: '📻 Rádio',
-}
-
-/** The button text of an origin tag. */
-function originLabel(tag: OriginTag): string {
-  if (tag === 'map') return '🗺️ Mapa'
-  if (tag === 'wild') return '🃏 Coringas'
-  if (tag === 'finds') return '🔖 Achados'
-  if (tag === 'trips') return '🛣️ Passeios'
-  if (tag.startsWith('radio:')) {
-    const g = genreOf(tag.slice('radio:'.length))
-    return `${g.icon} ${g.name}`
-  }
-  const pack = packs.find((p) => `pack:${packTheme(p)}` === tag)
-  return pack ? `${pack.icon} ${packThemeName(pack)}` : tag
-}
-
-/** Fixed order inside a group: Achados before Passeios; packs and genres alphabetically. */
-const ORIGIN_ORDER = ['map', 'wild', 'finds', 'trips']
-const byOrigin = (a: OriginTag, b: OriginTag) =>
-  (ORIGIN_ORDER.indexOf(a) + 1 || 99) - (ORIGIN_ORDER.indexOf(b) + 1 || 99) || originLabel(a).slice(2).localeCompare(originLabel(b).slice(2))
-
-/** A filter card: folds open on its title, with an on/off switch beside it. */
-function FilterFold({ title, on, summary, onToggle, children }: { title: string; on: boolean; summary: string; onToggle: (on: boolean) => void; children: ReactNode }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="card filter-fold">
-      <div className="filter-head">
-        <button className="filter-title" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          <h2>{title} <span className="muted">· {summary}</span></h2>
-          <span className="muted" aria-hidden="true">{open ? '▴' : '▾'}</span>
-        </button>
-        <label className="filter-switch">
-          <input type="checkbox" role="switch" checked={on} aria-label={`Filtro de ${title.toLowerCase()}`}
-            onChange={(e) => { onToggle(e.target.checked); if (e.target.checked) setOpen(true) }} />
-        </label>
-      </div>
-      {open && (
-        <div className={on ? '' : 'filter-off'}>
-          {!on && <p className="muted">Desligado: vale tudo. Ligue a chave para escolher.</p>}
-          {children}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function toggled<T>(list: T[], item: T): T[] {
-  return list.includes(item) ? list.filter((x) => x !== item) : [...list, item]
-}
 
 export default function Reviews() {
   const navigate = useNavigate()

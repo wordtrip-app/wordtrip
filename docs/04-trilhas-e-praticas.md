@@ -193,8 +193,15 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
   velocidade normal, sem 🐢, 2 audições (A2 cidade 4) · ❓ perguntas e falas de diálogo (A2 cidade
   8) · 💬 frases do dia a dia (A2 cidade 10) · 📜 duas frases seguidas (B1 cidade 1). Treinos de 10;
   mini chefão de 8 frases depois de 10 treinadas, vence com 70% **das palavras**.
-- **Treino livre** ganha modos com a trilha: 🔀 Misturado (70% das frases das últimas 3 cidades;
-  após o desafio 1), 🗂️ Por assunto (após o 2), 🎯 As que mais errei (após o 3).
+- **🎧 Treino livre** (`/ditado/livre`, `src/dictation/freeRound.ts`): página própria, aberta pelo
+  botão no topo da trilha após o mini chefão do desafio 1. Mesmos filtros das 🔁 Revisões (Nível,
+  Semáforo, Tema, Origem, com chave e contagem em cada botão) sobre as frases dos cards já
+  respondidos, mais **Tipo de frase** (🚲 Curtas, 🛵 Médias, 🔗 Contrações, 🚗 Longas, ❓
+  Perguntas, 💬 Dia a dia; cada tipo abre com o mini chefão do seu desafio) e **🎯 Só as que mais
+  errei** (frases cuja última tentativa não foi perfeita, a pior primeiro). O Tema abre com o
+  desafio 2 e o Só as que mais errei com o 3. Sem filtro, 70% das frases vêm das últimas 3
+  cidades. Rodadas de 10 a 50 frases, com 🔊 e o 2º botão (🐢/🐆, velocidade dos Ajustes).
+  Links antigos `?livre=…` levam à página nova.
 - **Ditados temáticos** da lojinha (400 ⛽): Aeroporto e imigração, No restaurante, Hotel e
   hospedagem; 20 frases cada, rodadas de 10 começando pelas não dominadas; dominada = 90% das
   palavras certas. Resultados em `dictations` (id `<packId>#<n>`).
