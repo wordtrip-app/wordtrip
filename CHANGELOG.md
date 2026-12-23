@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.203 | 23/12 | #PRNUM | Conteúdo | Pacotes Mente 1 Sentimentos e humor, Mente 2 Saúde mental, Vida 1 Momentos da vida e Ambiente 1 Meio ambiente (só no modo desenvolvedor) |
+| 1.203 | 23/12 | #289 | Conteúdo | Pacotes Mente 1 Sentimentos e humor, Mente 2 Saúde mental, Vida 1 Momentos da vida e Ambiente 1 Meio ambiente (só no modo desenvolvedor) |
 | 1.202 | 23/12 | #288 | Melhoria | Treino livre do Ditado em página própria (/ditado/livre), com os filtros das Revisões mais Tipo de frase e Só as que mais errei; botão no topo da trilha |
 | 1.201 | 23/12 | #287 | Melhoria | Modo desenvolvedor: cadastro com o seletor de equipe (carrossel + história) e nota para conhecer os personagens; ⓘ em todas as páginas da Autoescola e do Painel (e o da Revisões alinhado); capa com metade da altura no computador; mapa com zoom no Ctrl + roda; álbum com fotos cinza do trecho atual e 🔒 nos seguintes |
 | 1.200 | 23/12 | #286 | Novidade | Card de passagem da Bíblia (lacunas numeradas, alternativas por lacuna, nota da lacuna pior; mini chefão com a referência entre 4) e pacotes Bíblia 1 a 5, 150 passagens (só no modo desenvolvedor) |
