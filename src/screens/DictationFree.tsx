@@ -100,7 +100,7 @@ export default function DictationFree() {
 
   return (
     <section className="screen">
-      <PageCover page={{ id: 'dictation', icon: '🎧', label: 'Ditado · Treino livre', block: 'school' }} />
+      <PageCover page={{ id: 'dictation', icon: '🎧', label: 'Treino livre', block: 'school' }} />
       <p className="eyebrow page-title">🎧 Ditado</p>
       <h1 className="page-title">🎧 Treino livre <InfoIcon>Monte um ditado com as frases das palavras que você já respondeu. Cada filtro tem uma chave: desligado, vale tudo. Sem nenhum filtro, a maior parte das frases vem das últimas cidades. O Tema, o Só as que mais errei e cada tipo de frase abrem com os mini chefões da trilha. Ouça quantas vezes quiser, no normal 🔊 ou no segundo botão, na velocidade dos Ajustes. As respostas não mexem no semáforo nem nas revisões.</InfoIcon></h1>
       <p className="muted">Ditado sob medida com as frases das palavras que você já viu.</p>

@@ -337,9 +337,12 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   no topo, com sombra suave; as barras presas da própria página (legendas da Gramática e do Rádio)
   ficam logo abaixo (`--cover-h`). No computador (mouse e janela com 700 px ou mais), a capa tem
   metade da altura (6:1), porque presa no topo ela tomava muito da janela; no celular segue 3:1.
-  Toda página da Autoescola e do Painel tem o seu ⓘ no título (resumo da página). Duas páginas fora
+  Toda página da Autoescola e do Painel tem o seu ⓘ no título (resumo da página). No fim da linha,
+  **‹ ›** levam à página anterior e à próxima, na ordem das janelas do mapa: os botões abertos da
+  Autoescola e depois os do Painel (com a ordem que o aluno escolheu), dando a volta do último ao
+  primeiro (`pageSequence`/`pageNeighbours` em `game/practice.ts`). Nome longo encolhe com "…". Duas páginas fora
   dos botões também têm capa, desenhada pela própria página (`PageCover page={…}`, só na tela
-  principal): o 🎧 Treino livre do Ditado (mesma capa do Ditado) e o 📋 Roteiro (capa `roteiro`,
+  principal): o 🎧 Treino livre do Ditado (mesma capa do Ditado; as ‹ › são as do Ditado) e o 📋 Roteiro (capa `roteiro`,
   linha "🗺️ Mapa · 📋 Roteiro"; as abas do mapa ficam presas logo abaixo, e a cidade aberta ao
   entrar para logo abaixo delas). Arquivos: `components/PageCover.tsx`, imagens em
   `public/mapa/capas/<nome>.webp` e o recorte redondo `<nome>-c.webp`, lista em

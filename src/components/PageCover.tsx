@@ -1,7 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Link, useLocation } from 'react-router-dom'
+import { getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
-import { BLOCKS, BLOCK_TITLE, type BlockId } from '../game/practice.ts'
+import { BLOCKS, BLOCK_TITLE, pageNeighbours, pageSequence, type BlockId } from '../game/practice.ts'
+import { useTripState } from '../game/useTrip.ts'
 import { coverPicture } from './pictures.ts'
 import { SchoolIcon } from './MotorhomeIcon.tsx'
 
@@ -28,6 +31,10 @@ export default function PageCover({ page }: { page?: CoverPage }) {
   const button = page ?? (own && found ? { ...own, block: found } : undefined)
   const block = button?.block
   const src = dev && button ? coverPicture(button.id) : null
+  // ‹ › walk the Autoescola and Painel pages in the order of their windows.
+  const state = useTripState()
+  const orders = useLiveQuery(async () => (await getSettings()).blockOrders)
+  const near = src && state && button && block !== 'map' ? pageNeighbours(pageSequence(state.trip, dev, orders), button.id) : null
 
   useLayoutEffect(() => {
     const el = ref.current
@@ -62,7 +69,13 @@ export default function PageCover({ page }: { page?: CoverPage }) {
       <p className="page-cover-title">
         <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : block === 'map' ? '🗺️ Mapa' : BLOCK_TITLE[block]} ·</small>
         <strong>{button.icon} {button.label}</strong>
-        <span ref={end} />
+        <span ref={end} className="page-cover-info-spot" />
+        {near && (
+          <span className="page-cover-steps">
+            <Link to={near.prev.to} aria-label={`Anterior: ${near.prev.label}`} title={near.prev.label}>‹</Link>
+            <Link to={near.next.to} aria-label={`Próxima: ${near.next.label}`} title={near.next.label}>›</Link>
+          </span>
+        )}
       </p>
     </div>
   )
