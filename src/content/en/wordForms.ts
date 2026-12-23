@@ -153,12 +153,13 @@ const NOT_COMPARED = new Set(`
   foreign-born multilingual penniless huddled stateless undocumented man-made landscaped overgrown sold-out
   long-running star-studded insolvent fraudulent overvalued high-stakes larger-than-life neon-lit
   round-the-clock jam-packed record-breaking hard-earned unobstructed
-`.trim().split(/\s+/))
+  binding broke lit sus bussin mid shook
+`.trim().split(/\s+/).concat(['open source']))
 
 /** Two-syllable adjectives that take -er/-est. */
 const TAKES_ER = new Set(['quiet', 'clever', 'narrow', 'shallow', 'gentle', 'simple', 'humble', 'sour', 'tender'])
 /** One-syllable adjectives that sound better with more/most. */
-const TAKES_MORE = new Set(['real', 'fun', 'tired', 'scared', 'stressed', 'tanned', 'relaxed', 'bored', 'worn'])
+const TAKES_MORE = new Set(['real', 'fun', 'tired', 'scared', 'stressed', 'tanned', 'relaxed', 'bored', 'worn', 'chill', 'cringe', 'dope'])
 
 const syllables = (ipa: string) => (ipa.replace(/[ˈˌː]/g, '').match(/(aɪ|aʊ|eɪ|oʊ|əʊ|ɔɪ|ɪə|eə|ʊə|[aeiouæɑɒɔəɚɝɛɪʊʌ])/g) ?? []).length
 /** "tired", "bored", "scared": adjectives from a past participle take more/most ("red" doesn't count). */
