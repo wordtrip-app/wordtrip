@@ -1,5 +1,7 @@
 import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
+import { NewAlbumPhoto } from '../components/Album.tsx'
+import { photoOfCity } from '../game/album.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCard } from '../share/cards.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -378,6 +380,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             <div className="row share-row">
               <ShareButton card={postcardCardOf(city, next?.name, today, traveler)} label="📤 Compartilhar o postal" />
             </div>
+            {dev && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
             {legEnd ? (
               <>
                 <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>

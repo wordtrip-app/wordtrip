@@ -13,6 +13,8 @@ import { Link, useLocation } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
 import MonthGroups from '../components/MonthGroups.tsx'
 import Postcard from '../components/Postcard.tsx'
+import { Album } from '../components/Album.tsx'
+import { useAlbum } from '../components/albumData.ts'
 import { PackStamp } from '../components/PackPicture.tsx'
 import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
@@ -163,6 +165,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
               render={(c) => <Postcard key={c.phaseId} icon={c.icon} picture={dev ? cityPicture(c.number) : null} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
           </details>
         )}
+        {dev && <AlbumSection />}
         {magnets.length > 0 && dev && (
           <details className="collection">
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
@@ -439,5 +442,17 @@ function RewardField({ phaseId, reward }: { phaseId: string; reward?: Reward }) 
       <input autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="Ex.: um açaí, um filme no cinema" aria-label="Sua recompensa" maxLength={80} />
       <button className="primary" type="submit">Salvar</button>
     </form>
+  )
+}
+
+/** 📸 Álbum da viagem in the motorhome card (developer mode, with the illustrated map). */
+function AlbumSection() {
+  const album = useAlbum()
+  if (!album) return null
+  return (
+    <details className="collection">
+      <summary><h3>📸 Álbum da viagem ({album.items.filter((i) => i.at).length} de {album.items.length})</h3></summary>
+      <Album data={album} />
+    </details>
   )
 }

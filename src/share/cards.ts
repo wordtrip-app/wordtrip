@@ -41,6 +41,8 @@ export type ShareArt =
   | { kind: 'result'; traveler: ShareTraveler; mine: number; theirs: number; them: string }
   | { kind: 'invite'; scene: string; traveler: ShareTraveler }
   | { kind: 'caravan'; cover: string; traveler: ShareTraveler }
+  /** A photo of the travel album: the scene, the team placed on it (game/album.ts) and its shadows. */
+  | { kind: 'album'; scene: string; figures: { src: string; x: number; bottom: number; height: number; flip: boolean }[]; night: boolean; shadow: { squash: number; slant: number; blur: number; alpha: number }; caption: string; sub: string }
 
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
