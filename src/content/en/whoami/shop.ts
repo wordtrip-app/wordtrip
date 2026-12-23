@@ -12,6 +12,8 @@ import { CAPITALS_1 } from './capitals1.ts'
 import { CAPITALS_2 } from './capitals2.ts'
 import { CAPITALS_1_PT } from './capitals1.pt.ts'
 import { CAPITALS_2_PT } from './capitals2.pt.ts'
+import { LITERATURE_2 } from './literature2.ts'
+import { LITERATURE_2_PT } from './literature2.pt.ts'
 import { countryFlag } from './flags.ts'
 
 // 🕵️ Who am I? decks sold on the shelves of the shop (🏪 Lojinha): bought with ⛽ at the shelf's
@@ -34,6 +36,7 @@ export interface ShopDeck extends WhoAmIDeck {
 
 const COUNTRY = 'I am a country.'
 const CAPITAL = 'I am a capital.'
+const BOOK = 'I am a classic book.'
 
 /** A country or capital in Portuguese: its name and the 10 clues translated, in the order of the English ones. */
 export interface CountryPt {
@@ -52,6 +55,13 @@ const countryCards = (cards: WhoAmICard[], pt: Record<string, CountryPt>): WhoAm
     return { ...c, flag: countryFlag(c.id), answerPt: tr?.name, cluesPt: tr?.clues }
   })
 
+/** Book cards with the Brazilian title on the turned card and the clues translated (no flag). */
+const bookCards = (cards: WhoAmICard[], pt: Record<string, CountryPt>): WhoAmICard[] =>
+  cards.map((c) => {
+    const tr = pt[c.id.slice(c.id.indexOf(':') + 1)]
+    return { ...c, answerPt: tr?.name, cluesPt: tr?.clues }
+  })
+
 export const SHOP_DECKS: ShopDeck[] = ([
   { id: 'countries-1', shelf: 'basic', devOnly: true, icon: '🌍', theme: 'Países 1', title: 'Os mais famosos', subtitle: 'Who am I? com os países que todo mundo conhece', kind: COUNTRY, cards: countryCards(COUNTRIES_1, COUNTRIES_1_PT),
     about: 'Os 30 países que todo mundo conhece, com pistas em inglês bem simples: bandeira, capital, comida e futebol.' },
@@ -65,6 +75,8 @@ export const SHOP_DECKS: ShopDeck[] = ([
     about: 'As 30 capitais que todo mundo já ouviu falar, de Brasília a Tóquio, com pistas de monumentos, rios, comida e história.' },
   { id: 'capitals-2', shelf: 'premium', devOnly: true, icon: '⛩️', theme: 'Capitais 2', title: 'Para especialistas', subtitle: 'Who am I? com as capitais difíceis', kind: CAPITAL, cards: countryCards(CAPITALS_2, CAPITALS_2_PT),
     about: 'Capitais que derrubam até quem viaja muito: Assunção, Reykjavík, Abuja, Riad, Wellington, Katmandu e outras 24.' },
+  { id: 'literature-2', shelf: 'premium', devOnly: true, icon: '📗', theme: 'Literatura 2', title: 'Clássicos', subtitle: 'Who am I? com os títulos em inglês dos grandes livros', kind: BOOK, cards: bookCards(LITERATURE_2, LITERATURE_2_PT),
+    about: 'O Sol é Para Todos é To Kill a Mockingbird; A Revolução dos Bichos é Animal Farm: 30 clássicos que mudam de nome na tradução.' },
 ] satisfies Omit<ShopDeck, 'name'>[]).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
 
 /** The purchase id of a shop deck. */

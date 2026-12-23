@@ -26,9 +26,9 @@ describe('Who am I? content', () => {
     }
   })
 
-  it('sells four Países decks on the four shelves and two Capitais decks on the top two, with 30 cards each and ids that never clash with the map decks', () => {
+  it('sells four Países decks on the four shelves and two Capitais decks on the top two and Literatura 2 on Premium, with 30 cards each and ids that never clash with the map decks', () => {
     expect(SHOP_DECKS.map((d) => `${d.id}:${d.shelf}`)).toEqual([
-      'countries-1:basic', 'countries-2:daily', 'countries-3:special', 'countries-4:premium', 'capitals-1:special', 'capitals-2:premium',
+      'countries-1:basic', 'countries-2:daily', 'countries-3:special', 'countries-4:premium', 'capitals-1:special', 'capitals-2:premium', 'literature-2:premium',
     ])
     const all = [...DECKS, ...SHOP_DECKS]
     expect(new Set(all.map((d) => d.id)).size).toBe(all.length)
@@ -44,7 +44,8 @@ describe('Who am I? content', () => {
         expect(c.clues).toHaveLength(CLUES_PER_CARD)
         expect(new Set(c.clues).size).toBe(CLUES_PER_CARD)
         expect(isRightGuess(c.answer, c), c.id).toBe(true)
-        expect(c.flag, c.id).toMatch(/^[\u{1F1E6}-\u{1F1FF}]{2}$/u)
+        if (d.id.startsWith('countries') || d.id.startsWith('capitals')) expect(c.flag, c.id).toMatch(/^[\u{1F1E6}-\u{1F1FF}]{2}$/u)
+        else expect(c.flag, c.id).toBeUndefined()
       }
     }
   })
