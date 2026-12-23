@@ -125,6 +125,16 @@ describe('cities open for study ahead of the motorhome', () => {
     expect(unlockedPhaseIds(cities, [], undefined, { phases, cards: started }).has(cities[1].phaseId)).toBe(true)
     expect([...unlockedPhaseIds(cities, [])]).toEqual(ids(1))
   })
+  it('never crosses into the next leg: its cities wait for the customs', () => {
+    const lastA1 = cities.findIndex((c, i) => c.cefr === 'A1' && cities[i + 1]?.cefr !== 'A1')
+    const a1Cards = cities.slice(0, lastA1 + 1).flatMap((_, i) => yellow(i))
+    const allA1Won = cities.slice(0, lastA1 + 1).map((_, i) => won(i))
+    const firstA2 = cities[lastA1 + 1].phaseId
+    // Last A1 city current with every word yellow: nothing of A2 opens.
+    expect(unlockedPhaseIds(cities, allA1Won.slice(0, -1), undefined, { phases, cards: a1Cards }).has(firstA2)).toBe(false)
+    // Last A1 boss beaten, customs not passed yet: still closed.
+    expect(unlockedPhaseIds(cities, allA1Won, undefined, { phases, cards: a1Cards }).has(firstA2)).toBe(false)
+  })
   it('marks them early on the map and says what opens the next one', () => {
     const progress = routeProgress(cities, phases, [...yellow(0), ...yellow(1)], [])
     expect(progress.slice(0, 4).map((p) => p.status)).toEqual(['current', 'early', 'early', 'ahead'])

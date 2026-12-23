@@ -48,7 +48,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **Cidades à frente do motorhome** (`early`, `STUDY_AHEAD_LIMIT = 2`, `meetsStudyGoals`): para
   quem aprende rápido não ficar sem palavras novas enquanto os 🟢 levam tempo, até **2 cidades
   depois da atual** abrem para estudo, cada uma quando a cidade anterior tem **todas as palavras
-  vistas e 80% 🟡/🟢** (sem a meta de 🟢). Cidade já começada fica aberta. As palavras entram na
+  vistas e 80% 🟡/🟢** (sem a meta de 🟢), **só dentro do trecho atual**: as cidades do trecho
+  seguinte esperam a Aduana. Cidade já começada fica aberta. As palavras entram na
   Sessão do dia normalmente (meta diária e modo recuperação controlam o acúmulo). Km, ⛽, 🏆 e
   recompensas continuam só com o chefão, e os **chefões seguem em ordem**: o de uma cidade `early`
   só abre depois que o da anterior é vencido (tela do chefão mostra 🔒). No mapa, a cidade `early`
