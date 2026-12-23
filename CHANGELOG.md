@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.208 | 23/12 | — | Melhoria | Modo desenvolvedor: linha da capa com "🎛️ Painel" e letra que diminui para o nome caber; imagens dos baralhos Capitais 1–2 e Literatura 2 |
 | 1.207 | 23/12 | #293 | Melhoria | Modo desenvolvedor: ‹ › embaixo da capa das páginas da Autoescola e do Painel, na ordem das janelas do mapa (Autoescola e depois Painel, dando a volta) |
 | 1.206 | 23/12 | #292 | Novidade | 📤 Compartilhar um baralho do 🧤 Porta-luvas por arquivo e 📂 Carregar baralho recebido no Diário, com conferência antes de guardar |
 | 1.205 | 23/12 | #291 | Melhoria | Modo desenvolvedor: capa no 📋 Roteiro e no 🎧 Treino livre do Ditado; imagens dos 26 pacotes novos (Bíblia, Religião, Chat, Cinema, Shopping, Vida noturna e outros) |

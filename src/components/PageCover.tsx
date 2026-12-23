@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation } from 'react-router-dom'
 import { getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
-import { BLOCKS, BLOCK_TITLE, pageNeighbours, pageSequence, type BlockId } from '../game/practice.ts'
+import { BLOCKS, pageNeighbours, pageSequence, type BlockId } from '../game/practice.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { coverPicture } from './pictures.ts'
 import { SchoolIcon } from './MotorhomeIcon.tsx'
@@ -43,6 +43,17 @@ export default function PageCover({ page }: { page?: CoverPage }) {
     root.classList.add('has-page-cover')
     // Where the page's ⓘ goes: right after the page's name.
     const measure = () => {
+      // The line shrinks its letters until the whole page name fits (down to 70%).
+      const line = el.querySelector<HTMLElement>('.page-cover-title')
+      const name = line?.querySelector('strong')
+      if (line && name) {
+        let scale = 1
+        line.style.setProperty('--fit', '1')
+        while (name.scrollWidth > name.clientWidth + 1 && scale > 0.7) {
+          scale -= 0.05
+          line.style.setProperty('--fit', String(scale))
+        }
+      }
       root.style.setProperty('--cover-h', `${el.offsetHeight}px`)
       const box = end.current?.getBoundingClientRect()
       if (box) {
@@ -60,14 +71,14 @@ export default function PageCover({ page }: { page?: CoverPage }) {
       root.classList.remove('has-page-cover')
       for (const name of ['--cover-h', '--cover-info-x', '--cover-info-y']) root.style.removeProperty(name)
     }
-  }, [src])
+  }, [src, button?.label])
 
   if (!src || !button || !block) return null
   return (
     <div className="page-cover" ref={ref}>
       <img src={src} alt="" />
       <p className="page-cover-title">
-        <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : block === 'map' ? '🗺️ Mapa' : BLOCK_TITLE[block]} ·</small>
+        <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : block === 'map' ? '🗺️ Mapa' : '🎛️ Painel'} ·</small>
         <strong>{button.icon} {button.label}</strong>
         <span ref={end} className="page-cover-info-spot" />
         {near && (

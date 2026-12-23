@@ -63,7 +63,7 @@ export const PACK_PICTURES: readonly string[] = [
   'work-1', 'work-2', 'work-3',
 ]
 /** Who am I? decks (the game's own and the shop's) that already have a picture (public/mapa/baralhos/<deck>.webp). */
-export const DECK_PICTURES: readonly string[] = ['places', 'jobs', 'food', 'home', 'screen', 'business', 'countries-1', 'countries-2', 'countries-3', 'countries-4']
+export const DECK_PICTURES: readonly string[] = ['places', 'jobs', 'food', 'home', 'screen', 'business', 'countries-1', 'countries-2', 'countries-3', 'countries-4', 'capitals-1', 'capitals-2', 'literature-2']
 /** Portraits of the customs officers (chefoes/aduana-a1.webp…) and of Tio Sam (chefoes/tio-sam.webp). */
 export const CUSTOMS_PICTURES: readonly Cefr[] = ['A1', 'A2', 'B1', 'B2']
 
