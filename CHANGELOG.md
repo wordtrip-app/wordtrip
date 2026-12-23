@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.189 | 23/12 | — | Novidade | Modo desenvolvedor: 📸 Álbum da viagem no Roteiro e no mapa, 9 fotos da equipe tiradas ao vencer o chefão da cidade (e o Chefão Final), com sombras, foto grande e compartilhar |
+| 1.189 | 23/12 | #275 | Novidade | Modo desenvolvedor: 📸 Álbum da viagem no Roteiro e no mapa, 9 fotos da equipe tiradas ao vencer o chefão da cidade (e o Chefão Final), com sombras, foto grande e compartilhar |
 | 1.188 | 23/12 | #274 | Novidade | Modo desenvolvedor: copiloto e até 2 pets; Personagens em Ajustes com 👥 Conhecer (grade em blocos + janela com curiosidade) e 🎮 Escolher (barra + carrossel); Dora, Rex e Fifi; tom pastel próprio atrás de cada rosto |
 | 1.187 | 23/12 | #273 | Conteúdo | Lojinha (só no modo desenvolvedor): baralhos Capitais 1 (Especiais) e 2 (Premium) do Who am I?, 30 cartas cada, com bandeira do país e botão Traduzir como os Países |
 | 1.186 | 22/12 | #272 | Melhoria | "Super Fácil" sem ⭐ também nos 🎯 Acertos do Dashboard, em Ajustes e no manual, como já estava no card (⭐ é só dos Favoritos) |
