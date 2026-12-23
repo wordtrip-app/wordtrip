@@ -38,8 +38,8 @@ export const SHELVES: ShelfInfo[] = [
 export const COMING_SOON: Record<Shelf, string[]> = {
   basic: [],
   daily: ['Igreja e fé', 'Cozinha'],
-  special: ['Chat e internet', 'Cinema e séries'],
-  premium: ['Ciência', 'Política'],
+  special: [],
+  premium: [],
 }
 
 /** The spare tire ("estepe"): covers one missed day so the streak is not lost. */

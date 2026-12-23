@@ -153,7 +153,7 @@ const NOT_COMPARED = new Set(`
   foreign-born multilingual penniless huddled stateless undocumented man-made landscaped overgrown sold-out
   long-running star-studded insolvent fraudulent overvalued high-stakes larger-than-life neon-lit
   round-the-clock jam-packed record-breaking hard-earned unobstructed
-  binding broke lit sus bussin mid shook all-inclusive
+  binding broke lit sus bussin mid shook all-inclusive dubbed trending half-baked
 `.trim().split(/\s+/).concat(['open source', 'hop-on hop-off']))
 
 /** Two-syllable adjectives that take -er/-est. */
