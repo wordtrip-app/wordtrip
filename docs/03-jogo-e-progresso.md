@@ -252,7 +252,7 @@ dentro do grupo, a ordem em que os motivos são montados.
   junto com o mapa ilustrado, quando as imagens dele estiverem na pasta. Hoje: Música 2 e 3,
   Família 2, Namoro 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2,
   Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Gírias 1 e 2, Viagem 1 a 3, Chat 1,
-  Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, os 4 baralhos de Países e os 2 de Capitais. Fora do modo desenvolvedor ele não aparece na
+  Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, os 4 baralhos de Países e os 2 de Capitais. Fora do modo desenvolvedor ele não aparece na
   prateleira, não conta na 💎 Platina, no 💯 nem nas contagens de conteúdo (`releasedPacks`,
   `releasedShopDecks`); quem já comprou continua com ele no Bagageiro.
 - **Bíblia 1 a 5** (`packs/bible1.ts` a `bible5.ts`, ids `en:pack:bible-1` a `-5`): 30 cards de
@@ -265,7 +265,8 @@ dentro do grupo, a ordem em que os motivos são montados.
   confere as duas coisas e que cada lacuna aparece uma vez só no texto). O id do sentido começa com
   `en:bible:`, para não colidir com a mesma palavra do mapa. O **mini chefão** desses pacotes
   esconde a referência: digitar as lacunas (sem dica e sem alternativas) e escolher a referência
-  entre 4; a pergunta só vale com tudo certo. Vence com 70%, como os outros.
+  entre 4; a pergunta só vale com tudo certo. Vence com 70%, como os outros. Os mini chefões são
+  personagens bíblicos do tema: Jesus, o rei Davi, Moisés, o profeta Jonas e o apóstolo Paulo.
 - **Baralhos do 🕵️ Who am I? na prateleira** (`content/en/whoami/shop.ts`, `SHOP_DECKS`): Países 1
   a 4, um em cada prateleira, pelo preço dela (🌍 1 nos Básicos, 🌏 2 no Do dia a dia, 🎌 3 nos
   Especiais, 🇺🇳 4 na Premium; 30 países cada, pistas cada vez mais difíceis). Comprou, jogou: abre

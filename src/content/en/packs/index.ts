@@ -65,8 +65,12 @@ import { bible2Pack } from './bible2.ts'
 import { bible3Pack } from './bible3.ts'
 import { bible4Pack } from './bible4.ts'
 import { bible5Pack } from './bible5.ts'
+import { mind1Pack } from './mind1.ts'
+import { mind2Pack } from './mind2.ts'
+import { life1Pack } from './life1.ts'
+import { environment1Pack } from './environment1.ts'
 /** "Tema · Título", the name shown outside the shelf. */
 const named = (p: PackSource): Pack => ({ ...p, name: `${p.theme} · ${p.title}` })
 
 /** Themed packs sold at the shop ("Parada no posto"), in shelf order. */
-export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack, home1Pack, home2Pack, school1Pack, school2Pack, holidays1Pack, holidays2Pack, grocery1Pack, grocery2Pack, grocery3Pack, grocery4Pack, airport1Pack, airport2Pack, salon1Pack, salon2Pack, business1Pack, business2Pack, tech1Pack, tech2Pack, police1Pack, police2Pack, street1Pack, street2Pack, travel1Pack, travel2Pack, travel3Pack, chat1Pack, cinema1Pack, politics1Pack, science1Pack, foodWeather1Pack, nightlife1Pack, nightlife2Pack, mall1Pack, mall2Pack, religion1Pack, religion2Pack, religion3Pack, religion4Pack, bible1Pack, bible2Pack, bible3Pack, bible4Pack, bible5Pack].map(named)
+export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack, home1Pack, home2Pack, school1Pack, school2Pack, holidays1Pack, holidays2Pack, grocery1Pack, grocery2Pack, grocery3Pack, grocery4Pack, airport1Pack, airport2Pack, salon1Pack, salon2Pack, business1Pack, business2Pack, tech1Pack, tech2Pack, police1Pack, police2Pack, street1Pack, street2Pack, travel1Pack, travel2Pack, travel3Pack, chat1Pack, cinema1Pack, politics1Pack, science1Pack, foodWeather1Pack, nightlife1Pack, nightlife2Pack, mall1Pack, mall2Pack, religion1Pack, religion2Pack, religion3Pack, religion4Pack, bible1Pack, bible2Pack, bible3Pack, bible4Pack, bible5Pack, mind1Pack, mind2Pack, life1Pack, environment1Pack].map(named)

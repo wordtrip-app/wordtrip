@@ -15,7 +15,7 @@ export const bible2Pack: PackSource = {
   subtitle: 'Jó, Salmos, Provérbios e Eclesiastes',
   about: 'Trinta passagens de Jó, Salmos, Provérbios e Eclesiastes: o Senhor é o meu pastor, há tempo para tudo, a resposta branda e o ferro que afia o ferro. Frases curtas, cheias de imagens, ótimas para guardar.',
   souvenir: { icon: '🐑', name: 'Ímã da ovelhinha' },
-  boss: { icon: '👴🏽', name: 'Seu Eustáquio, o violeiro que canta salmos na varanda', about: 'Tem 78 anos, uma viola de dez cordas e um provérbio para cada situação. Toca enquanto pergunta e só para a música quando você erra a referência.' },
+  boss: { icon: '🤴🏽', name: 'Rei Davi, o pastor que escrevia salmos', about: 'Começou cuidando de ovelhas e venceu Golias com uma funda. Toca harpa entre uma pergunta e outra e só abre o portão do palácio para quem sabe os salmos e os provérbios em inglês.' },
   senses: [
     passage('pasture', 'noun', 'ˈpæstʃər', 'ˈpɑːstʃə', 'pasto', 'a field covered with grass where animals eat', 'campo coberto de capim onde os animais comem',
       'Psalm 23:1-4', 'Salmos 23:1-4',
