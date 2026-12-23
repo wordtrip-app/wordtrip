@@ -1489,3 +1489,9 @@ a.deck-row strong { color: var(--text); }
 .album-new { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; padding: 10px; border-radius: 12px; background: var(--bg); }
 .album-new > .album-photo { flex: none; width: 104px; padding-bottom: 5px; transform: rotate(-2deg); }
 .album-new p { margin: 4px 0 8px; font-size: 0.85rem; }
+
+/* 👥 Conhecer os personagens: the family photo as the page's cover; a tap shows it whole, wider than other popups. */
+.family-cover { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.family-cover > img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
+.image-popup-box:has(> .family-photo) { width: min(96vw, 960px); }
+.image-popup-box > img.family-photo { aspect-ratio: 16 / 9; }

@@ -39,6 +39,8 @@ export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.inc
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
 /** A pet's picture by its file (PET_BREEDS in game/traveler.ts): whole body, or the round face. */
 export const petPicture = (file: string, round = false): string => `${MAP_PICTURES}personagens/${file}${round ? '-c' : ''}.webp`
+/** The family photo of every traveler and pet around the motorhome: whole (16:9) or the page's 3:1 cover. */
+export const familyPhoto = (cover = false): string => (cover ? `${MAP_PICTURES}capas/personagens.webp` : `${MAP_PICTURES}personagens/familia.webp`)
 /** The scene where the traveler stands by the motorhome: sunset by day, moonlight from 18h to 6h. */
 export function scenePicture(hour: number): { src: string; night: boolean } {
   const night = hour >= 18 || hour < 6

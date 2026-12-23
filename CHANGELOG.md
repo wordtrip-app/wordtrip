@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.194 | 23/12 | #280 | Melhoria | Modo desenvolvedor: capa "foto de família" na página Conhecer os personagens (todos em volta do motorhome); tocar abre a foto inteira |
 | 1.193 | 23/12 | #279 | Melhoria | Modo desenvolvedor: o botão 🗺️ Mapa da barra abre o mapa ilustrado (Roteiro vira aba dentro dele); imagens dos 19 pacotes novos (Mercado, Aeroporto, Salão, Negócios, Tecnologia, Polícia, Ruas, Viagem) |
 | 1.192 | 23/12 | #278 | Conteúdo | Pacotes Viagem 1 a 3: locomoção, hospedagem e passeios (só no modo desenvolvedor) |
 | 1.191 | 23/12 | #277 | Conteúdo | Pacotes Salão, Negócios, Tecnologia, Polícia e Ruas, 1 e 2 de cada (só no modo desenvolvedor) |
