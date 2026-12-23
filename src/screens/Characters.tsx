@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { familyPhoto, faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
-import { db, type Profile } from '../db/db.ts'
-import { copilotOf, mainPetOf, PET_BREEDS, secondPetOf, TRAVELERS, travelerOf, type PetBreed, type Traveler } from '../game/traveler.ts'
+import { db } from '../db/db.ts'
+import { PET_BREEDS, pickPatch, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type Traveler } from '../game/traveler.ts'
 import './IllustratedMap.css'
 
 // 👥 Personagens (developer mode until the illustrated map is released), opened from Ajustes →
@@ -80,62 +80,41 @@ function CharacterWindow({ list, index, onMove, onClose }: { list: Character[]; 
   )
 }
 
-type Slot = 'driver' | 'copilot' | 'pet1' | 'pet2'
-const SLOTS: { slot: Slot; label: string }[] = [
+const SLOTS: { slot: TeamSlot; label: string }[] = [
   { slot: 'driver', label: 'Motorista' }, { slot: 'copilot', label: 'Copiloto' }, { slot: 'pet1', label: 'Pet 1' }, { slot: 'pet2', label: 'Pet 2' },
 ]
 
-/** Who sits in each slot now, by the same keys as the characters (t5, dog…). */
-function team(profile: Profile): Record<Slot, string | undefined> {
-  return {
-    driver: `t${travelerOf(profile)}`,
-    copilot: copilotOf(profile) ? `t${copilotOf(profile)!.id}` : undefined,
-    pet1: mainPetOf(profile)?.id,
-    pet2: secondPetOf(profile)?.id,
-  }
-}
-
 export function CharactersPick() {
   const profile = useLiveQuery(() => db.profile.get('me'))
-  const [slot, setSlot] = useState<Slot>('driver')
   if (!profile) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const now = team(profile)
+  return (
+    <section className="screen character-pick">
+      <TeamPicker team={profile} onChange={(patch) => db.profile.update('me', patch)} />
+      <Link className="button" to="/ajustes">Voltar aos Ajustes</Link>
+    </section>
+  )
+}
+
+/**
+ * The 🎮 Escolher picker: the bar Motorista | Copiloto | Pet 1 | Pet 2 and, under it, a carousel of
+ * the characters for the seat open, with the story of the one in the middle. Used by the page and by
+ * the first setup (which keeps a draft until the end).
+ */
+export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (patch: Partial<TeamDraft>) => unknown }) {
+  const [slot, setSlot] = useState<TeamSlot>('driver')
+  const now = teamKeys(team)
   const isPet = slot === 'pet1' || slot === 'pet2'
   // The other slot of the same kind is taken: its character leaves this carousel.
   const other = { driver: now.copilot, copilot: now.driver, pet1: now.pet2, pet2: now.pet1 }[slot]
   const options = (isPet ? PETS_GROUPED.map(asPet) : TRAVELERS_GROUPED.map(asTraveler)).filter((c) => c.key !== other)
   const next = () => setSlot(SLOTS[Math.min(SLOTS.findIndex((s) => s.slot === slot) + 1, SLOTS.length - 1)].slot)
-
   const choose = async (key: string | undefined) => {
-    const patch: Partial<Profile> = {}
-    if (slot === 'driver' && key) {
-      const t = TRAVELERS.find((x) => `t${x.id}` === key)!
-      const before = TRAVELERS.find((x) => x.id === travelerOf(profile))
-      patch.traveler = t.id
-      patch.character = t.character
-      // A name still at the old traveler's default follows the new one.
-      if (!profile.name.trim() || profile.name === before?.name) patch.name = t.name
-    } else if (slot === 'copilot') {
-      patch.copilot = key ? Number(key.slice(1)) : undefined
-    } else if (slot === 'pet1') {
-      const before = mainPetOf(profile)
-      // Without Pet 1, Pet 2 (if any) moves up.
-      const pet = key ? PET_BREEDS.find((p) => p.id === key)! : secondPetOf(profile)
-      patch.pet = pet ? pet.kind : 'none'
-      patch.petBreed = pet?.id
-      if (!key) patch.pet2 = undefined
-      // A name still at the old pet's default follows the new one.
-      const keepName = key && profile.petName?.trim() && profile.petName !== before?.name
-      patch.petName = pet ? (keepName ? profile.petName : pet.name) : undefined
-    } else {
-      patch.pet2 = key
-    }
-    await db.profile.update('me', patch)
+    await onChange(pickPatch(team, slot, key))
     if (key) next()
   }
 
   return (
-    <section className="screen character-pick">
+    <>
       <div className="pick-slots" role="tablist">
         {SLOTS.map(({ slot: s, label }) => {
           const who = now[s]
@@ -157,8 +136,7 @@ export function CharactersPick() {
         {slot !== 'driver' && now[slot] && <> <button type="button" className="link-button" onClick={() => void choose(undefined)}>{slot === 'copilot' ? 'Viajar sem copiloto' : 'Sem este pet'}</button></>}
       </p>
       <Carousel key={slot} options={options} current={now[slot]} onChoose={(key) => void choose(key)} />
-      <Link className="button" to="/ajustes">Voltar aos Ajustes</Link>
-    </section>
+    </>
   )
 }
 

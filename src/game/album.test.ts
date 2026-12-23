@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ALBUM, albumDates, albumLayout, photoOfCity, shadowOf, type Team } from './album.ts'
+import { ALBUM, albumDates, albumLayout, photoOfCity, shadowOf, type Team, firstUnbeaten, photoLook } from './album.ts'
 
 const team: Team = { driver: { src: 'd', kind: 'person' }, copilot: { src: 'c', kind: 'person' }, pet1: { src: 'p1', kind: 'dog' }, pet2: { src: 'p2', kind: 'cat' } }
 
@@ -43,5 +43,28 @@ describe('travel album', () => {
     const night = ALBUM.find((p) => p.night)!
     const day = ALBUM.find((p) => !p.night)!
     expect(shadowOf(night).squash).toBeLessThan(shadowOf(day).squash)
+  })
+})
+
+describe('photoLook', () => {
+  const rio = ALBUM.find((p) => p.id === 'a1-praia')!
+  const santiago = ALBUM.find((p) => p.id === 'a2-andes')!
+  const timesSquare = ALBUM.find((p) => p.id === 'bonus-times-square')!
+  it('is in color once taken', () => expect(photoLook(rio, true, 5)).toBe('taken'))
+  it('is grey in the leg the learner is in, and in legs already reached', () => {
+    expect(photoLook(rio, false, 1)).toBe('waiting')
+    expect(photoLook(rio, false, 30)).toBe('waiting')
+    expect(photoLook(santiago, false, 13)).toBe('waiting')
+  })
+  it('is locked in a leg ahead', () => {
+    expect(photoLook(santiago, false, 12)).toBe('locked')
+    expect(photoLook(timesSquare, false, 50)).toBe('locked')
+    expect(photoLook(timesSquare, false, 51)).toBe('waiting')
+    expect(photoLook(timesSquare, false, 81)).toBe('waiting')
+  })
+  it('finds the first city whose boss is not beaten', () => {
+    const route = [{ number: 1, phaseId: 'a' }, { number: 2, phaseId: 'b' }]
+    expect(firstUnbeaten(route, new Map([['a', new Date()]]))).toBe(2)
+    expect(firstUnbeaten(route, new Map([['a', new Date()], ['b', new Date()]]))).toBe(81)
   })
 })

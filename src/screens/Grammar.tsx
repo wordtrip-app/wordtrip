@@ -1,4 +1,5 @@
 import MoreText from '../components/MoreText.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -62,7 +63,7 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">📝 Gramática</h1>
+      <h1 className="page-title">📝 Gramática <InfoIcon>Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas. Cada desafio tem treino de 10 frases e um mini chefão de 10 perguntas, que aparece depois de 10 frases treinadas. O 🎯 Treino livre mistura os assuntos já vencidos.</InfoIcon></h1>
       <MoreText>Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente o mini chefão ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</MoreText>
       {GROUPS.map((group) => {
         const wonCount = group.challenges.filter((ch) => grammarBeaten(ch.topic, lessons)).length

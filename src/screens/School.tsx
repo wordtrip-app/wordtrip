@@ -1,4 +1,5 @@
 import MoreText from '../components/MoreText.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
@@ -44,7 +45,7 @@ export default function School() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH</h1>
+      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, verbo to be, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, o mapa abre. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
       <MoreText>
         {license
           ? 'Você já tem a sua CNH 🪪! As aulas continuam aqui para reciclagem sempre que quiser.'

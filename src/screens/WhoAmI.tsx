@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { InfoIcon } from '../components/Info.tsx'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import MoreText from '../components/MoreText.tsx'
@@ -82,7 +83,7 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🕵️ Who am I?</h1>
+      <h1 className="page-title">🕵️ Who am I? <InfoIcon>Descubra quem é a carta com o mínimo de pistas em inglês. A carta vale 10: a 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. O placar do baralho soma a melhor marca de cada carta (até 300), e uma carta só melhora a marca 7 dias depois. 🥇 210 · 🥈 150 · 🥉 90.</InfoIcon></h1>
       <MoreText>
         Descubra quem é a carta com o mínimo de pistas em inglês. São 10 pistas escondidas atrás de números, embaralhadas a cada vez:
         toque num número, leia a pista e tente responder ou abra outra. Cada carta vale até {CARD_POINTS} km e {CARD_POINTS} ⛽: a 1ª

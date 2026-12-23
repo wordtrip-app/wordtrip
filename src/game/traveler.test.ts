@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { faceTint } from '../components/pictures.ts'
-import { PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf } from './traveler.ts'
+import { PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
 
 describe('illustrated traveler', () => {
   it('maps profiles from before the drawings by their emoji', () => {
@@ -63,5 +63,19 @@ describe('character pictures', () => {
   it('never repeats a pet id or name', () => {
     expect(new Set(PET_BREEDS.map((p) => p.id)).size).toBe(PET_BREEDS.length)
     expect(new Set(PET_BREEDS.map((p) => p.name)).size).toBe(PET_BREEDS.length)
+  })
+})
+
+describe('pickPatch', () => {
+  const draft = { name: '', traveler: 1, character: 'male' as const, pet: 'dog' as const, petBreed: undefined, pet2: undefined, copilot: undefined, petName: undefined }
+  it('changes the driver and a name left at the default', () => {
+    expect(pickPatch(draft, 'driver', 't5')).toEqual({ traveler: 5, character: 'female', name: 'Lara' })
+    expect(pickPatch({ ...draft, name: 'Ana' }, 'driver', 't5').name).toBeUndefined()
+  })
+  it('moves Pet 2 up when Pet 1 leaves', () => {
+    expect(pickPatch({ ...draft, petBreed: 'dog', pet2: 'persian' }, 'pet1', undefined)).toEqual({ pet: 'cat', petBreed: 'persian', pet2: undefined, petName: 'Mel' })
+  })
+  it('reads the seats', () => {
+    expect(teamKeys({ ...draft, copilot: 7, pet2: 'cat' })).toEqual({ driver: 't1', copilot: 't7', pet1: 'dog', pet2: 'cat' })
   })
 })

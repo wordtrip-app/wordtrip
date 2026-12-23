@@ -191,7 +191,7 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
   )
 }
 
-/** Two fingers (or the mouse wheel) zoom; the mouse drags the picture around. One finger scrolls as usual. */
+/** Two fingers (or Ctrl + the mouse wheel) zoom; the mouse drags the picture around. One finger and the plain wheel scroll as usual. */
 function usePinchAndDrag(vp: React.RefObject<HTMLDivElement | null>, zoom: number, zoomTo: (z: number, cx?: number, cy?: number) => void) {
   const latest = useRef({ zoom, zoomTo })
   useLayoutEffect(() => { latest.current = { zoom, zoomTo } })
@@ -204,6 +204,9 @@ function usePinchAndDrag(vp: React.RefObject<HTMLDivElement | null>, zoom: numbe
     let dragged = false
     const local = (x: number, y: number) => { const r = el.getBoundingClientRect(); return [x - r.left, y - r.top] as const }
     const onWheel = (e: WheelEvent) => {
+      // On a computer the wheel scrolls as usual (the map, then the page; Shift + wheel goes sideways);
+      // Ctrl + wheel, or a pinch on the touchpad (which comes as Ctrl + wheel), zooms.
+      if (!e.ctrlKey && !e.metaKey) return
       e.preventDefault()
       const [cx, cy] = local(e.clientX, e.clientY)
       latest.current.zoomTo(latest.current.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), cx, cy)

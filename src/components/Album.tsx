@@ -8,13 +8,13 @@ import ShareButton from './ShareButton.tsx'
 
 const day = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })
 
-/** The scene with the team standing on its free ground, each with a shadow away from the light. */
-export function AlbumScene({ photo, team, locked = false }: { photo: AlbumPhoto; team: Team; locked?: boolean }) {
+/** The scene with the team standing on its free ground, each with a shadow away from the light. Grey: a photo still to take. */
+export function AlbumScene({ photo, team, grey = false }: { photo: AlbumPhoto; team: Team; grey?: boolean }) {
   const s = shadowOf(photo)
   return (
-    <div className={`album-scene${photo.night ? ' night' : ''}${locked ? ' locked' : ''}`}>
+    <div className={`album-scene${photo.night ? ' night' : ''}${grey ? ' grey' : ''}`}>
       <img className="album-bg" src={scenePictureOf(photo)} alt="" loading="lazy" />
-      {!locked && albumLayout(photo, team).map((p) => {
+      {albumLayout(photo, team).map((p) => {
         const place = { left: `${p.x}%`, bottom: `${p.bottom}%`, height: `${p.height}%` }
         const cast = { ...place, '--shadow': `matrix(1, 0, ${-s.squash * s.slant}, ${-s.squash}, 0, 0)${p.flip ? ' scaleX(-1)' : ''}`, opacity: s.alpha, filter: `brightness(0) blur(${s.blur}px)` } as CSSProperties
         return (
@@ -30,14 +30,19 @@ export function AlbumScene({ photo, team, locked = false }: { photo: AlbumPhoto;
 
 const sub = (item: AlbumItem) => (item.photo.city ? `cidade ${item.photo.city}` : 'Chefão Final')
 
-/** The photos as small instant photos: taken in color, the rest in grey with a 🔒. */
+/**
+ * The photos as small instant photos: taken in color; still to take in grey, already with the team
+ * (the leg the learner is in, or one reached); in a leg ahead, a 🔒 instead of the picture.
+ */
 export function AlbumGrid({ items, team, onOpen }: { items: AlbumItem[]; team: Team; onOpen: (id: string) => void }) {
   return (
     <div className="album-grid">
       {items.map((item) => (
-        <button key={item.photo.id} type="button" className={`album-photo${item.at ? '' : ' locked'}`} disabled={!item.at} onClick={() => onOpen(item.photo.id)}>
-          <AlbumScene photo={item.photo} team={team} locked={!item.at} />
-          <span className="album-caption">{item.at ? item.photo.place : `🔒 ${item.photo.place}`}<small>{item.at ? day(item.at) : sub(item)}</small></span>
+        <button key={item.photo.id} type="button" className={`album-photo ${item.look}`} disabled={!item.at} onClick={() => onOpen(item.photo.id)}>
+          {item.look === 'locked'
+            ? <div className="album-scene album-lock" aria-hidden="true">🔒</div>
+            : <AlbumScene photo={item.photo} team={team} grey={item.look === 'waiting'} />}
+          <span className="album-caption">{item.look === 'locked' ? `🔒 ${item.photo.place}` : item.photo.place}<small>{item.at ? day(item.at) : sub(item)}</small></span>
         </button>
       ))}
     </div>
@@ -86,7 +91,7 @@ export function Album({ data }: { data: NonNullable<ReturnType<typeof useAlbum>>
   const [open, setOpen] = useState<string | null>(null)
   return (
     <>
-      <p className="muted album-note">Uma foto da sua equipe em cada lugar marcante. Vença o chefão da cidade para tirar a foto.</p>
+      <p className="muted album-note">Uma foto da sua equipe em cada lugar marcante. As fotos cinza são do trecho em que você está: vença o chefão da cidade para tirar a foto. As dos trechos seguintes abrem quando você chegar lá.</p>
       <AlbumGrid items={data.items} team={data.team} onOpen={setOpen} />
       {open && <AlbumViewer items={data.items} first={open} team={data.team} names={data.names} motorhome={data.profile.motorhomeName} onClose={() => setOpen(null)} />}
     </>
