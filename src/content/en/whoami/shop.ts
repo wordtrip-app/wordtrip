@@ -8,6 +8,10 @@ import { COUNTRIES_1_PT } from './countries1.pt.ts'
 import { COUNTRIES_2_PT } from './countries2.pt.ts'
 import { COUNTRIES_3_PT } from './countries3.pt.ts'
 import { COUNTRIES_4_PT } from './countries4.pt.ts'
+import { CAPITALS_1 } from './capitals1.ts'
+import { CAPITALS_2 } from './capitals2.ts'
+import { CAPITALS_1_PT } from './capitals1.pt.ts'
+import { CAPITALS_2_PT } from './capitals2.pt.ts'
 import { countryFlag } from './flags.ts'
 
 // 🕵️ Who am I? decks sold on the shelves of the shop (🏪 Lojinha): bought with ⛽ at the shelf's
@@ -23,8 +27,9 @@ export interface ShopDeck extends WhoAmIDeck {
 }
 
 const COUNTRY = 'I am a country.'
+const CAPITAL = 'I am a capital.'
 
-/** A country in Portuguese: its name and the 10 clues translated, in the order of the English ones. */
+/** A country or capital in Portuguese: its name and the 10 clues translated, in the order of the English ones. */
 export interface CountryPt {
   name: string
   clues: string[]
@@ -50,6 +55,10 @@ export const SHOP_DECKS: ShopDeck[] = [
     about: 'África, Bálcãs, Ásia Central e do Sul: 30 países com pistas de história, guerra, cultura e geografia.' },
   { id: 'countries-4', shelf: 'premium', devOnly: true, icon: '🇺🇳', name: 'Países 4: para especialistas', kind: COUNTRY, cards: countryCards(COUNTRIES_4, COUNTRIES_4_PT),
     about: 'Os países que quase ninguém acerta: ilhas do Caribe e do Pacífico, Cáucaso, Bálcãs e África Austral.' },
+  { id: 'capitals-1', shelf: 'special', devOnly: true, icon: '🌇', name: 'Capitais 1: as mais famosas', kind: CAPITAL, cards: countryCards(CAPITALS_1, CAPITALS_1_PT),
+    about: 'As 30 capitais que todo mundo já ouviu falar, de Brasília a Tóquio, com pistas de monumentos, rios, comida e história.' },
+  { id: 'capitals-2', shelf: 'premium', devOnly: true, icon: '⛩️', name: 'Capitais 2: para especialistas', kind: CAPITAL, cards: countryCards(CAPITALS_2, CAPITALS_2_PT),
+    about: 'Capitais que derrubam até quem viaja muito: Assunção, Reykjavík, Abuja, Riad, Wellington, Katmandu e outras 24.' },
 ]
 
 /** The purchase id of a shop deck. */
