@@ -1311,4 +1311,7 @@ export const VERB_FORMS: Record<string, VerbForms> = {
   cleanse: v('cleanses', 'cleansed', 'cleansed', 'cleansing', false),
   dine: v('dines', 'dined', 'dined', 'dining', false),
   cope: v('copes', 'coped', 'coped', 'coping', false),
+  preheat: v('preheats', 'preheated', 'preheated', 'preheating', false),
+  marinate: v('marinates', 'marinated', 'marinated', 'marinating', false),
+  mash: v('mashes', 'mashed', 'mashed', 'mashing', false),
 }

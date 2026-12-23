@@ -14,7 +14,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   de imagens novas para todos, e tirar a régua 🧪 Simular. Junto com o mapa saem do modo
   desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
   cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os pacotes e baralhos
-  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países e Capitais na prateleira e o card de passagem da Bíblia com o mini chefão dele), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
+  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países e Capitais na prateleira e o card de passagem da Bíblia com o mini chefão dele), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
@@ -30,7 +30,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 Plano aprovado em 13/12. Regras: 30 palavras por frequência; tema grande em até 4 níveis, cada
 nível uma prateleira acima do anterior; nenhuma palavra repete a rota ou outro pacote (teste);
 nível "Expressões" (idiomáticas do tema) fica uma prateleira acima do vocabulário do tema.
-Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1.
+Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2. Com eles a lojinha está completa.
 Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai junto com o mapa ilustrado, com as imagens prontas.
 
 | Tema | 🧃 Básicos | 🥨 Do dia a dia | ☕ Especiais | 🎁 Premium |
@@ -61,15 +61,11 @@ Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai j
 | Mente (1 Sentimentos e humor, 2 Saúde mental) | | feito | feito | |
 | Vida (1 Momentos da vida) | | feito | | |
 | Ambiente (1 Meio ambiente) | | | feito | |
-| Cozinha (1 Utensílios e receitas) | | ✅ | | |
-| História (1 Reinos e impérios, 2 Guerras e revoluções) | | | ✅ | ✅ |
-| Literatura (1 Livros e leitura, 2 Clássicos = baralho do Who am I?) | | | ✅ | ✅ |
+| Cozinha (1 Utensílios e receitas) | | feito | | |
+| História (1 Reinos e impérios, 2 Guerras e revoluções) | | | feito | feito |
+| Literatura (1 Livros e leitura, 2 Clássicos = baralho do Who am I?) | | | feito | feito |
 
 Os títulos e exemplos de palavras de cada pacote ficam na planilha de acompanhamento da lojinha.
-Os últimos aprovados (23/12) fecham a lojinha: Cozinha 1, História 1 e 2 e Literatura 1 e 2. O
-Literatura 2 é um baralho do Who am I? com 30 obras clássicas: pistas em inglês, resposta = título
-em inglês (aceito sem "The") e a carta virada mostra o título no Brasil (Of Mice and Men = Ratos e
-Homens), com arquivo `.pt.ts` como Países e Capitais.
 Shopping reúne as lojas e serviços de um shopping (praça de alimentação, estacionamento,
 diversão) e pode receber sobras de outros temas que caibam num shopping.
 
