@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import ExamGate from '../components/ExamGate.tsx'
 import Flag from '../components/Flag.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
+import { NewAlbumPhoto } from '../components/Album.tsx'
 import { phases } from '../content/index.ts'
 import { FINAL_BOSS } from '../content/en/stories.ts'
 import type { Cefr, Sense } from '../content/types.ts'
@@ -255,6 +256,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>
             <p>🗝️ O Tio Sam entregou a <strong>Chave das Américas</strong>: ela está no Mural de conquistas. Do Brasil a Nova York, a viagem inteira em inglês. Parabéns!</p>
+            <FinalAlbumPhoto />
           </>
         ) : goldBoth ? null : (
           <p>{thisBest < 70 ? `Falta o ouro no Round ${result.round.n}` : `Falta o ouro no Round ${other.n}`} para ganhar o 🏆.{thisBest >= FINAL_FREE_FROM && thisBest < 70 ? ' Você pode tentar sem limite, porque já tem a prata.' : ''}</p>
@@ -274,4 +276,10 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
       </div>
     </section>
   )
+}
+
+/** The bonus photo of the album, in Times Square (developer mode, with the illustrated map). */
+function FinalAlbumPhoto() {
+  const dev = useDevMode()
+  return dev ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
 }

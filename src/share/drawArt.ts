@@ -36,6 +36,7 @@ function picturesOf(art: ShareArt): string[] {
     case 'leg': return [art.map]
     case 'week': case 'invite': return [art.scene, ...own]
     case 'caravan': return [art.cover, ...own]
+    case 'album': return [art.scene, ...art.figures.map((f) => f.src)]
     default: return [cover, ...own]
   }
 }
@@ -146,6 +147,60 @@ function polaroid(ctx: Ctx, p: Pictures, scene: string, t: ShareTraveler, x: num
   ctx.fillStyle = vignette
   ctx.fillRect(pad, pad, pw, ph)
   text(ctx, caption, w / 2, ph + pad + 55, 34, { font: HAND, color: '#3b3a36' })
+  ctx.restore()
+}
+
+/** A photo of the travel album as an instant photo: the scene, the team with its shadows, the caption. */
+function albumPhoto(ctx: Ctx, p: Pictures, art: Extract<ShareArt, { kind: 'album' }>, x: number, y: number, w: number, tilt: number) {
+  const pad = 22
+  const pw = w - pad * 2
+  const ph = Math.round(pw * 4 / 3)
+  ctx.save()
+  ctx.translate(x + w / 2, y)
+  ctx.rotate(tilt)
+  ctx.translate(-w / 2, 0)
+  shadow(ctx, true)
+  ctx.fillStyle = '#fbf7ee'
+  ctx.fillRect(0, 0, w, ph + pad + 110)
+  shadow(ctx, false)
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(pad, pad, pw, ph)
+  ctx.clip()
+  const vintage = 'sepia(0.3) saturate(0.82) contrast(0.92) brightness(1.04)'
+  if ('filter' in ctx) ctx.filter = vintage
+  fill(ctx, p[art.scene], pad, pad, pw, ph)
+  for (const f of art.figures) {
+    const img = p[f.src]
+    const h = ph * f.height / 100
+    const fw = h * img.width / img.height
+    const cx = pad + pw * f.x / 100
+    const feet = pad + ph * (1 - f.bottom / 100)
+    // The cast shadow: the silhouette squashed on the ground, slanted away from the light.
+    ctx.save()
+    ctx.translate(cx, feet)
+    ctx.transform(1, 0, -art.shadow.squash * art.shadow.slant, -art.shadow.squash, 0, 0)
+    if (f.flip) ctx.scale(-1, 1)
+    ctx.globalAlpha = art.shadow.alpha
+    if ('filter' in ctx) ctx.filter = `brightness(0) blur(${art.shadow.blur * 2}px)`
+    ctx.drawImage(img, -fw / 2, -h, fw, h)
+    ctx.restore()
+    ctx.save()
+    if ('filter' in ctx) ctx.filter = art.night ? `${vintage} brightness(0.68) saturate(0.75)` : `${vintage} brightness(0.96) saturate(0.88)`
+    ctx.translate(cx, feet)
+    if (f.flip) ctx.scale(-1, 1)
+    ctx.drawImage(img, -fw / 2, -h, fw, h)
+    ctx.restore()
+  }
+  if ('filter' in ctx) ctx.filter = 'none'
+  const vignette = ctx.createRadialGradient(pad + pw / 2, pad + ph * 0.45, pw * 0.4, pad + pw / 2, pad + ph * 0.45, pw * 0.95)
+  vignette.addColorStop(0, 'rgba(60, 40, 20, 0)')
+  vignette.addColorStop(1, 'rgba(60, 40, 20, 0.3)')
+  ctx.fillStyle = vignette
+  ctx.fillRect(pad, pad, pw, ph)
+  ctx.restore()
+  const y2 = text(ctx, art.caption, w / 2, ph + pad + 55, 32, { font: HAND, color: '#3b3a36', width: w - 40 })
+  text(ctx, art.sub, w / 2, y2 + 2, 22, { font: HAND, color: '#8a8270' })
   ctx.restore()
 }
 
@@ -278,6 +333,10 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
       polaroid(ctx, p, art.scene, art.traveler, 270, 125, 540, names(art.traveler), 0.035)
       const y = text(ctx, 'Vem viajar comigo até Nova York!', W / 2, 1000, 56, { weight: 800, width: 960 })
       text(ctx, 'Aprendendo inglês palavra por palavra.', W / 2, y + 4, 34, { color: MUTED })
+      break
+    }
+    case 'album': {
+      albumPhoto(ctx, p, art, 225, 115, 630, -0.03)
       break
     }
     case 'caravan': {

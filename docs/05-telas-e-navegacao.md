@@ -158,7 +158,23 @@ dois circulinhos no lugar dos emojis.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
   imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data do chefão; tocar amplia) e 🧲 ímãs de
   geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada e o nome embaixo; tocar abre o pacote), os dois retráteis fechados com a contagem no título, botão
-  da lojinha e 🏆 Mural de conquistas (retrátil).
+  da lojinha e 🏆 Mural de conquistas (retrátil). No modo desenvolvedor, entre os postais e os selos,
+  o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
+
+**📸 Álbum da viagem** (modo desenvolvedor até o mapa sair; `game/album.ts`, `components/Album.tsx`,
+cenários em `public/mapa/cenarios/<id>.webp`, 3:4, sem pessoas): 9 fotos da equipe (motorista,
+copiloto, Pet 1 e Pet 2, os que estiverem escolhidos) em lugares marcantes. Cada foto é tirada ao
+vencer o chefão da cidade dela: Rio de Janeiro (3), Foz do Iguaçu (12), Santiago (16), Machu Picchu
+(19), Santa Fe · Rota 66 (39), Las Vegas (42), Banff (55) e Brooklyn (74); a última, em Times Square,
+ao vencer o Chefão Final. Grade de polaroides (3 por linha): tiradas em cor com o lugar e a data;
+as outras em cinza com 🔒, o lugar e a cidade. Tocar abre a foto grande (nomes da equipe, lugar,
+motorhome e data), com 📤 Compartilhar (imagem ilustrada, tipo `album` em `share/drawArt.ts`),
+Fechar e ‹ › (ou deslizar) entre as fotos tiradas. A equipe fica no lado livre do chão (`side`), em
+uma de duas poses (`pose`: quem fica espelhado, de frente para o outro, e onde ficam os pets); cada
+personagem tem uma sombra no chão (a própria silhueta achatada e inclinada para o lado oposto à luz
+da cena, `shadow`; à noite, mais curta e suave). O resultado do chefão que tira uma foto (e o do
+Chefão Final) mostra "📸 Foto nova no álbum!" com 📸 Ver a foto. O mesmo álbum abre pelo botão
+**📸 Álbum** da barra do mapa ilustrado.
 
 ## Dashboard
 
@@ -319,7 +335,8 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.
 - **Alfinetes:** o da cidade (número dentro) fica na rota, à esquerda do monumento; o motorhome
   🚐, à direita. Chefão vencido: o alfinete da cidade passa para o lugar do motorhome e o 📌 fica
-  na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada.
+  na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada; ao lado, **📸 Álbum** (também no
+  panorama) abre o álbum da viagem numa janela.
 - **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou ou aberta para estudo; do chefão, só depois de
   vencido. Em cinza: o resto do trecho atual e uma janela de 12 cidades à frente (11 chefões).
   Depois disso, 🔒. Fiscal da aduana: cinza ao entrar no trecho, colorido ao chegar na aduana. Tio

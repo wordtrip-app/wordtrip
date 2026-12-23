@@ -1,3 +1,5 @@
+import { Album } from '../components/Album.tsx'
+import { useAlbum } from '../components/albumData.ts'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
@@ -75,6 +77,7 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
   const [zoom, setZoom] = useState(1)
   const [showCities, setShowCities] = useState(true)
   const [showTacks, setShowTacks] = useState(true)
+  const [albumOpen, setAlbumOpen] = useState(false)
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const [simulated, setSimulated] = useState<number | null>(null)
   // 🧪 The simulator is a developer tool: hide it to see the page as the traveler will.
@@ -159,12 +162,15 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
           <span>{simulated === null ? 'sua viagem' : `${simulated} chefões`}</span>
           {simulated !== null && <button className="imap-reset" onClick={() => setSimulated(null)}>↺</button>}
         </label>}
-        {view !== 'panorama' && (
-          <div className="imap-tools">
-            <button className={`imap-tog ${showCities ? '' : 'off'}`} onClick={() => setShowCities(!showCities)}>📍 Cidades</button>
-            <button className={`imap-tog ${showTacks ? '' : 'off'}`} onClick={() => setShowTacks(!showTacks)}>📌 Alfinetes</button>
-          </div>
-        )}
+        <div className="imap-tools">
+          {view !== 'panorama' && (
+            <>
+              <button className={`imap-tog ${showCities ? '' : 'off'}`} onClick={() => setShowCities(!showCities)}>📍 Cidades</button>
+              <button className={`imap-tog ${showTacks ? '' : 'off'}`} onClick={() => setShowTacks(!showTacks)}>📌 Alfinetes</button>
+            </>
+          )}
+          <button className="imap-tog" onClick={() => setAlbumOpen(true)}>📸 Álbum</button>
+        </div>
       </header>
       <div className="imap-frame">
       <div className="imap-viewport" ref={vp}>
@@ -179,6 +185,7 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
       </div>
       </div>
       {grey && <p className="imap-grey-note">🔒 Este mapa ganha cor quando a cidade {citiesOf(view as LegView)[0]} abrir para estudo.</p>}
+      {albumOpen && <AlbumWindow onClose={() => setAlbumOpen(false)} />}
       {sheet && <MapSheet sheet={sheet} trip={trip} route={route} beatenOn={simulated === null ? beatenOn : new Map()} open={setSheet} close={() => setSheet(null)} />}
     </section>
   )
@@ -472,3 +479,19 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
 }
 
 /** The buttons of 🚗 Autoescola or 🎛️ Painel do motorhome, all of them: a locked one opens its peek. */
+
+/** 📸 Álbum da viagem from the map's tool bar, in the map's window. */
+function AlbumWindow({ onClose }: { onClose: () => void }) {
+  const album = useAlbum()
+  return (
+    <div className="imap-sheet-bg" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <div className="imap-sheet" role="dialog" aria-modal="true" aria-label="Álbum da viagem">
+        <div className="imap-sheet-body">
+          <h2>📸 Álbum da viagem{album ? ` · ${album.items.filter((i) => i.at).length} de ${album.items.length}` : ''}</h2>
+          {album ? <Album data={album} /> : <p>Carregando…</p>}
+        </div>
+        <div className="imap-sheet-foot"><button className="imap-btn" onClick={onClose}>Fechar</button></div>
+      </div>
+    </div>
+  )
+}
