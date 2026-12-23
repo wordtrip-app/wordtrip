@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { db, DEFAULT_SETTINGS, type Accent, getSettings, POMODORO_GOAL_MINUTES, type EnglishLevel, type Settings, type CharacterChoice, type PetChoice, type Profile } from '../db/db.ts'
+import MoreText from '../components/MoreText.tsx'
 import HowItWorks from '../components/HowItWorks.tsx'
 import About from './About.tsx'
 import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS, PET_NAMES, defaultPetName, defaultTravelerName, mainPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
+import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
 import { useDevMode } from '../dev.ts'
 import { TeamPicker } from './Characters.tsx'
 import { LEVELS, STARTS_AS_BEGINNER } from '../school/levels.ts'
@@ -26,6 +27,8 @@ export default function Onboarding() {
   // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
   const [showAbout, setShowAbout] = useState(true)
   const [step, setStep] = useState(0)
+  // Every step opens at its top.
+  useEffect(() => { window.scrollTo(0, 0) }, [step])
   const [name, setName] = useState('')
   const [homeCity, setHomeCity] = useState('')
   const [level, setLevel] = useState<EnglishLevel>('zero')
@@ -36,6 +39,10 @@ export default function Onboarding() {
   const dev = useDevMode()
   const [pet, setPet] = useState<PetChoice>('dog')
   const [petName, setPetName] = useState('')
+  // Who sits in each seat, for the name fields.
+  const copilot = copilotOf({ ...team, character })
+  const pet1 = mainPetOf({ ...team, pet })
+  const pet2 = secondPetOf({ ...team, pet })
   const [motorhomeName, setMotorhomeName] = useState('')
   const [cardsPerDay, setCardsPerDay] = useState(15)
   // No default: the learner picks the accent they want to hear first.
@@ -72,7 +79,7 @@ export default function Onboarding() {
     const profile: Profile = {
       id: 'me', name: defaultTravelerName(name, travelerOf(dev ? { ...team, character } : { character })), homeCity: homeCity.trim() || undefined, level, character, pet,
       petName: dev && pet !== 'none' ? petName.trim() || mainPetOf({ pet, petBreed: team.petBreed })?.name : defaultPetName(petName, pet),
-      ...(dev ? team : {}),
+      ...(dev ? { ...team, copilotName: team.copilotName?.trim() || undefined, pet2Name: team.pet2Name?.trim() || undefined } : {}),
       motorhomeName: motorhomeName.trim() || 'Motorhome', language: 'en', createdAt: new Date(),
     }
     const settings = await getSettings()
@@ -156,7 +163,7 @@ export default function Onboarding() {
           <h2>{dev ? 'Quem vai na viagem?' : 'Quem vai dirigir?'}</h2>
           {dev ? (
             <>
-              <p className="muted">Escolha quem dirige (é a sua foto no app), o copiloto e até dois pets. Tudo opcional, menos o motorista.</p>
+              <MoreText>Escolha quem dirige (é a sua foto no app), o copiloto e até dois pets. Tudo opcional, menos o motorista.</MoreText>
               <TeamPicker team={{ ...team, name, character, pet, petName }} onChange={(patch) => {
                 const { name: _name, character: c, pet: p, petName: pn, ...rest } = patch
                 setTeam((t) => ({ ...t, ...rest }))
@@ -164,6 +171,24 @@ export default function Onboarding() {
                 if (p) setPet(p)
                 if ('petName' in patch) setPetName(pn ?? '')
               }} />
+              {copilot && (
+                <label className="field">
+                  Nome do copiloto
+                  <input value={team.copilotName ?? ''} onChange={(e) => setTeam((t) => ({ ...t, copilotName: e.target.value }))} placeholder={`${copilot.name} (opcional)`} />
+                </label>
+              )}
+              {pet1 && (
+                <label className="field">
+                  Nome do Pet 1
+                  <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={`${pet1.name} (opcional)`} />
+                </label>
+              )}
+              {pet2 && (
+                <label className="field">
+                  Nome do Pet 2
+                  <input value={team.pet2Name ?? ''} onChange={(e) => setTeam((t) => ({ ...t, pet2Name: e.target.value }))} placeholder={`${pet2.name} (opcional)`} />
+                </label>
+              )}
               <p className="muted">👥 Quer conhecer a história de cada personagem? Depois, em ⚙️ Ajustes → Viajante e motorhome → 👥 Conhecer. Lá também dá para trocar a equipe.</p>
             </>
           ) : (<>
@@ -183,10 +208,10 @@ export default function Onboarding() {
               ))}
             </div>
           </>)}
-          {pet !== 'none' && (
+          {!dev && pet !== 'none' && (
             <label className="field">
               Nome do {pet === 'dog' ? 'cachorro' : 'gato'}
-              <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={dev ? mainPetOf({ pet, petBreed: team.petBreed })?.name : PET_NAMES[pet]} />
+              <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={PET_NAMES[pet]} />
             </label>
           )}
           {dev && <p className="muted">📷 Quer usar uma foto sua ou do seu pet? Depois, toque na sua foto no Início.</p>}

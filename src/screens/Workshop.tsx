@@ -1,3 +1,4 @@
+import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -126,8 +127,9 @@ export default function Workshop() {
     )
   }
 
+  // The page opens on the first word; from its second station on, the repair is under way.
   return (
-    <section className="screen">
+    <section className={`screen${index > 0 || station > 0 ? ' in-exercise' : ''}`}>
       <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem com um mini chefão delas.</InfoIcon></h1>
       <RivalBanner />
       {index === 0 && station === 0 && <GrammarBoosts />}
@@ -247,10 +249,10 @@ function Produce({ sense, accent, onAnswer, onNext }: {
           <button className="primary" type="submit">Responder</button>
         </form>
       ) : (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${result ? 'ok' : 'wrong'}`}>{result ? '✔ Isso!' : `✘ Era "${sense.lemma}"`}</p>
           <WordHeader sense={sense} accent={accent} />
-          <button className="button primary" onClick={onNext}>Continuar</button>
+          <div className="sticky-action"><button className="button primary" onClick={onNext}>Continuar</button></div>
         </div>
       )}
     </div>
@@ -299,11 +301,11 @@ function Dictation({ sense, accent, onAnswer, onNext }: {
           <button className="primary" type="submit">Responder</button>
         </form>
       ) : (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${result ? 'ok' : 'wrong'}`}>{result ? '✔ Isso!' : `✘ Era "${example.answer}"`}</p>
           <p className="sentence">{full}</p>
           <p className="translation"><Flag country="BR" /> {example.pt}</p>
-          <button className="button primary" onClick={onNext}>Continuar</button>
+          <div className="sticky-action"><button className="button primary" onClick={onNext}>Continuar</button></div>
         </div>
       )}
     </div>
@@ -337,7 +339,7 @@ function OwnSentence({ sense, onAnswer, onNext }: { sense: Sense; onAnswer: (ok:
       {result === true ? (
         <>
           <p className="verdict ok">✔ Boa frase!</p>
-          <button className="button primary" onClick={onNext}>Próxima palavra</button>
+          <div className="sticky-action"><button className="button primary" onClick={onNext}>Próxima palavra</button></div>
         </>
       ) : (
         <div className="row">

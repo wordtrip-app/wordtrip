@@ -4,7 +4,7 @@ import { citiesUntil, FEATURES, featureStatus, milestoneText, type FeatureId } f
 import { BLOCK_TITLE, blockOf } from '../game/practice.ts'
 import { PEEKS } from '../game/peek.ts'
 import { useTripState } from '../game/useTrip.ts'
-import { useDevMode } from '../dev.ts'
+import { useAllPartsOpen } from '../devSim.ts'
 
 // Wraps the screen of a panel feature: until its milestone, the 🔒 button (or a link straight to
 // it) opens a peek instead of the screen: what it does, a small sample and what opens it.
@@ -13,10 +13,10 @@ import { useDevMode } from '../dev.ts'
 
 export default function FeatureGate({ id, children, openPart }: { id: FeatureId; children: ReactNode; openPart?: ReactNode }) {
   const state = useTripState()
-  const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   if (!state) return null
   const feature = FEATURES.find((f) => f.id === id)!
-  if (featureStatus(feature, state.trip, dev) === 'open') return <>{children}</>
+  if (featureStatus(feature, state.trip, allOpen) === 'open') return <>{children}</>
   const block = blockOf(id)
   const peek = PEEKS[id]
   const left = citiesUntil(feature.opens, state.trip, state.homeCity)

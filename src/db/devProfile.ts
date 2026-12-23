@@ -1,6 +1,7 @@
 import { createBackup, restoreBackup } from './backup.ts'
 import { DEV_DB_NAME, MAIN_DB_NAME, WordTripDB } from './db.ts'
 import { setDevMode } from '../dev.ts'
+import { forgetSimulation } from '../devSim.ts'
 
 // The developer mode works on its own test profile (another database, `wordtrip-dev`), so what is
 // tried there never mixes with the real trip. The first time, it starts as a copy of the real trip;
@@ -38,6 +39,7 @@ export async function resetDevProfile(fresh: boolean): Promise<void> {
   const dev = new WordTripDB(DEV_DB_NAME)
   if (fresh) await wipeTrip(dev)
   else await copyTrip(new WordTripDB(MAIN_DB_NAME), dev)
+  forgetSimulation()
   dev.close()
   reload()
 }

@@ -3,17 +3,17 @@ import { Link } from 'react-router-dom'
 import Fold from '../components/Fold.tsx'
 import { FEATURES, featuresInOrder, featureStatus, milestoneText } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
-import { useDevMode } from '../dev.ts'
+import { useAllPartsOpen } from '../devSim.ts'
 
 // Garagem: every part of the motorhome's panel, the ones installed and the ones still to come,
 // each with the milestone that opens it.
 
 export default function Garage() {
   const state = useTripState()
-  const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   if (!state) return null
   const { trip, homeCity } = state
-  const open = FEATURES.filter((f) => featureStatus(f, trip, dev) === 'open').length
+  const open = FEATURES.filter((f) => featureStatus(f, trip, allOpen) === 'open').length
   return (
     <section className="screen">
       <p className="eyebrow">🎛️ Garagem</p>
@@ -25,7 +25,7 @@ export default function Garage() {
       <Fold title="🎛️ Peças do painel" open>
         <ul className="garage-list">
           {featuresInOrder().map((f) => {
-            const status = featureStatus(f, trip, dev)
+            const status = featureStatus(f, trip, allOpen)
             return (
               <li key={f.id}>
                 <span className="garage-icon" aria-hidden="true">{status === 'open' ? f.icon : '🔒'}</span>

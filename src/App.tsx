@@ -73,6 +73,7 @@ import { applySpareTires } from './shop/store.ts'
 import { autoSync } from './sync/sync.ts'
 import { resetOldNumbersTrail } from './numbers/store.ts'
 import PageCover from './components/PageCover.tsx'
+import SimulationBar from './components/SimulationBar.tsx'
 import { useDevMode } from './dev.ts'
 
 const tabs = [
@@ -117,6 +118,7 @@ export default function App() {
     <div className="app">
       <ScrollToTop />
       <main className="content">
+        <SimulationBar />
         {/* A screen that breaks shows a way back; the tab bar below keeps working. */}
         <PageCover />
         <ErrorBoundary resetKey={pathname}>

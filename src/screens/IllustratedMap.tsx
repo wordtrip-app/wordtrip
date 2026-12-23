@@ -9,7 +9,10 @@ import { db, getSettings } from '../db/db.ts'
 import { phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
 import { routeProgress } from '../game/progress.ts'
-import { customsId } from '../game/customs.ts'
+import { customsPassed } from '../game/customs.ts'
+import { simStops, stopsBeaten, type SimStop } from '../game/mapSim.ts'
+import { endSimulation, simulateTrip } from '../db/devSimulation.ts'
+import { useSimulatedStop } from '../devSim.ts'
 import { finalTrophy } from '../game/finalBoss.ts'
 import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
 import type { Cefr, City } from '../content/types.ts'
@@ -42,35 +45,19 @@ export default function IllustratedMap() {
     const [cards, bosses, profile, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), getSettings()])
     const route = routeCities(profile?.homeCity)
     const statuses = routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses).map((p) => p.status)
-    const passed = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
-    const customsDone = new Set(PANORAMA_LEGS.map((l) => l.cefr).filter((cefr) => passed.has(customsId(cefr))))
     // The day each boss was first beaten, by city number (retakes don't move it).
     const beatenOn = new Map<number, Date>()
     route.forEach((c, i) => {
       const first = bosses.filter((b) => b.passed && b.phaseId === c.phaseId).map((b) => b.at).sort((a, b) => a.getTime() - b.getTime())[0]
       if (first) beatenOn.set(i + 1, first)
     })
-    return { route, beatenOn, trip: tripOnMap(statuses, customsDone, finalTrophy(bosses)) }
+    return { route, beatenOn, stops: simStops(route), beatenStops: stopsBeaten(simStops(route), bosses), trip: tripOnMap(statuses, customsPassed(bosses), finalTrophy(bosses)) }
   })
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  return <MapBody route={data.route} realTrip={data.trip} beatenOn={data.beatenOn} />
+  return <MapBody {...data} />
 }
 
-/** A made-up trip with the first `beaten` bosses beaten, to try the map at any point (🧪 Simular). */
-function simulatedTrip(beaten: number): TripOnMap {
-  const done = new Set(Array.from({ length: beaten }, (_, i) => i + 1))
-  const legEnd = PANORAMA_LEGS.find((l) => l.last === beaten)
-  return {
-    beaten: done,
-    current: beaten < LAST_CITY && !legEnd ? beaten + 1 : null,
-    atCustoms: legEnd?.cefr ?? null,
-    customsDone: new Set(PANORAMA_LEGS.filter((l) => l.last < beaten).map((l) => l.cefr)),
-    finalDone: false,
-    studyOpen: new Set(),
-  }
-}
-
-function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripOnMap; beatenOn: ReadonlyMap<number, Date> }) {
+function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[]; trip: TripOnMap; beatenOn: ReadonlyMap<number, Date>; stops: SimStop[]; beatenStops: number }) {
   const [view, setView] = useState<MapView>('panorama')
   // The map we came from: going forward opens on the first city, going back on the last.
   const [from, setFrom] = useState<MapView>('panorama')
@@ -79,10 +66,8 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
   const [showTacks, setShowTacks] = useState(true)
   const [albumOpen, setAlbumOpen] = useState(false)
   const [sheet, setSheet] = useState<Sheet | null>(null)
-  const [simulated, setSimulated] = useState<number | null>(null)
   // 🧪 The simulator is a developer tool: hide it to see the page as the traveler will.
   const [showSim, setShowSim] = useState(true)
-  const trip = useMemo(() => (simulated === null ? realTrip : simulatedTrip(simulated)), [simulated, realTrip])
   const vp = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState({ width: 0, height: 0 })
   const map = MAPS[view]
@@ -155,13 +140,7 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
           <h1>{map.title}</h1>
           <button className={`imap-sim-toggle ${showSim ? 'on' : ''}`} onClick={() => setShowSim(!showSim)} aria-label={showSim ? 'Esconder o simulador' : 'Mostrar o simulador'} title="Simulador (desenvolvedor)">🧪</button>
         </div>
-        {showSim && <label className="imap-sim">
-          🧪 Simular:
-          <input type="range" min={0} max={LAST_CITY} value={simulated ?? trip.beaten.size}
-            onChange={(e) => setSimulated(Number(e.target.value))} aria-label="Chefões vencidos" />
-          <span>{simulated === null ? 'sua viagem' : `${simulated} chefões`}</span>
-          {simulated !== null && <button className="imap-reset" onClick={() => setSimulated(null)}>↺</button>}
-        </label>}
+        {showSim && <Simulator stops={stops} beaten={beatenStops} />}
         <div className="imap-tools">
           {view !== 'panorama' && (
             <>
@@ -186,8 +165,34 @@ function MapBody({ route, realTrip, beatenOn }: { route: City[]; realTrip: TripO
       </div>
       {grey && <p className="imap-grey-note">🔒 Este mapa ganha cor quando a cidade {citiesOf(view as LegView)[0]} abrir para estudo.</p>}
       {albumOpen && <AlbumWindow onClose={() => setAlbumOpen(false)} />}
-      {sheet && <MapSheet sheet={sheet} trip={trip} route={route} beatenOn={simulated === null ? beatenOn : new Map()} open={setSheet} close={() => setSheet(null)} />}
+      {sheet && <MapSheet sheet={sheet} trip={trip} route={route} beatenOn={beatenOn} open={setSheet} close={() => setSheet(null)} />}
     </section>
+  )
+}
+
+/**
+ * 🧪 The slider that pretends the bosses up to a point are beaten (cities, customs and the Final Boss).
+ * It changes the whole test profile, so the other screens follow it until ↺.
+ */
+function Simulator({ stops, beaten }: { stops: SimStop[]; beaten: number }) {
+  const simulated = useSimulatedStop()
+  // While the finger drags, only the label moves; the trip changes when it rests.
+  const [dragged, setDragged] = useState<number | null>(null)
+  useEffect(() => {
+    if (dragged === null) return
+    const timer = window.setTimeout(() => { void simulateTrip(dragged).then(() => setDragged((d) => (d === dragged ? null : d))) }, 250)
+    return () => window.clearTimeout(timer)
+  }, [dragged])
+  const at = dragged ?? simulated
+  return (
+    <div className="imap-sim">
+      <label>
+        🧪 Simular:
+        <input type="range" min={0} max={stops.length} value={at ?? beaten} onChange={(e) => setDragged(Number(e.target.value))} aria-label="Chefões vencidos" />
+      </label>
+      <span>{at === null ? 'sua viagem' : at === 0 ? 'nenhum chefão' : `até ${stops[at - 1].label}`}</span>
+      {simulated !== null && <button className="imap-reset" onClick={() => { setDragged(null); void endSimulation() }} aria-label="Voltar à minha viagem">↺</button>}
+    </div>
   )
 }
 

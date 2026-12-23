@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import MoreText from '../components/MoreText.tsx'
 import { useFitTitle } from '../components/fitTitle.ts'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { familyPhoto, faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
@@ -83,6 +84,14 @@ function CharacterWindow({ list, index, onMove, onClose }: { list: Character[]; 
   )
 }
 
+/** The last card of every seat but the driver's: nobody there. */
+const NOBODY: Character = { key: '', name: 'Nenhum', about: '', body: '', face: '' }
+const NOBODY_TEXT: Record<Exclude<TeamSlot, 'driver'>, { choose: string; chosen: string; about: string }> = {
+  copilot: { choose: '✓ Viajar sem copiloto', chosen: '✓ Você viaja sem copiloto', about: 'O banco ao lado do motorista fica livre.' },
+  pet1: { choose: '✓ Viajar sem pet nesta vaga', chosen: '✓ Sem pet nesta vaga', about: 'Se houver um Pet 2, ele passa a ser o Pet 1.' },
+  pet2: { choose: '✓ Viajar sem pet nesta vaga', chosen: '✓ Sem pet nesta vaga', about: 'Ninguém na segunda vaga dos pets.' },
+}
+
 const SLOTS: { slot: TeamSlot; label: string }[] = [
   { slot: 'driver', label: 'Motorista' }, { slot: 'copilot', label: 'Copiloto' }, { slot: 'pet1', label: 'Pet 1' }, { slot: 'pet2', label: 'Pet 2' },
 ]
@@ -100,7 +109,8 @@ export function CharactersPick() {
 
 /**
  * The 🎮 Escolher picker: the bar Motorista | Copiloto | Pet 1 | Pet 2 and, under it, a carousel of
- * the characters for the seat open, with the story of the one in the middle. Used by the page and by
+ * the characters for the seat open (the last card is "Nenhum"), with the button and the story of the
+ * one in the middle. It fits a phone screen without scrolling. Used by the page and by
  * the first setup (which keeps a draft until the end).
  */
 export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (patch: Partial<TeamDraft>) => unknown }) {
@@ -110,6 +120,7 @@ export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (pat
   // The other slot of the same kind is taken: its character leaves this carousel.
   const other = { driver: now.copilot, copilot: now.driver, pet1: now.pet2, pet2: now.pet1 }[slot]
   const options = (isPet ? PETS_GROUPED.map(asPet) : TRAVELERS_GROUPED.map(asTraveler)).filter((c) => c.key !== other)
+  if (slot !== 'driver') options.push(NOBODY)
   const next = () => setSlot(SLOTS[Math.min(SLOTS.findIndex((s) => s.slot === slot) + 1, SLOTS.length - 1)].slot)
   const choose = async (key: string | undefined) => {
     await onChange(pickPatch(team, slot, key))
@@ -136,17 +147,17 @@ export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (pat
           : slot === 'copilot' ? 'Quem vai do seu lado? O copiloto aparece nas fotos da viagem.'
           : slot === 'pet1' ? 'O Pet 1 aparece com você na foto de perfil.'
           : 'O Pet 2 vai junto nas fotos da viagem.'}
-        {slot !== 'driver' && now[slot] && <> <button type="button" className="link-button" onClick={() => void choose(undefined)}>{slot === 'copilot' ? 'Viajar sem copiloto' : 'Sem este pet'}</button></>}
       </p>
-      <Carousel key={slot} options={options} current={now[slot]} onChoose={(key) => void choose(key)} />
+      <Carousel key={slot} options={options} current={now[slot] ?? ''} nobody={slot === 'driver' ? undefined : NOBODY_TEXT[slot]} onChoose={(key) => void choose(key || undefined)} />
     </>
   )
 }
 
 /** One character at a time, big in the middle, with the neighbours peeking at the edges. */
-function Carousel({ options, current, onChoose }: { options: Character[]; current?: string; onChoose: (key: string) => void }) {
+function Carousel({ options, current, nobody, onChoose }: { options: Character[]; current: string; nobody?: (typeof NOBODY_TEXT)['copilot']; onChoose: (key: string) => void }) {
   const track = useRef<HTMLDivElement>(null)
-  const start = Math.max(0, options.findIndex((c) => c.key === current))
+  // An empty seat opens on the first character, not on "Nenhum" at the end.
+  const start = current ? Math.max(0, options.findIndex((c) => c.key === current)) : 0
   const [focus, setFocus] = useState(start)
   const itemWidth = () => (track.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1
   const go = (i: number) => {
@@ -169,7 +180,7 @@ function Carousel({ options, current, onChoose }: { options: Character[]; curren
         <div className="pick-track" ref={track} onScroll={(e) => setFocus(Math.min(options.length - 1, Math.round(e.currentTarget.scrollLeft / itemWidth())))}>
           {options.map((o, i) => (
             <div key={o.key} className={`pick-card${i === focus ? ' focus' : ''}${o.key === current ? ' chosen' : ''}`} onClick={() => go(i)}>
-              <img src={o.body} alt="" />
+              {o.body ? <img src={o.body} alt="" /> : <span className="pick-nobody">{o.name}</span>}
             </div>
           ))}
         </div>
@@ -179,10 +190,16 @@ function Carousel({ options, current, onChoose }: { options: Character[]; curren
       {c && (
         <div className="pick-info">
           <strong>{c.name}</strong>{c.sub && <small> · {c.sub}</small>}
-          <p>{c.about}</p>
+          <MoreText key={c.key}>{c.key ? c.about : nobody?.about}</MoreText>
         </div>
       )}
-      {c && <button type="button" className="button primary" disabled={chosen} onClick={() => onChoose(c.key)}>{chosen ? `✓ ${c.name} já está aqui` : `✓ Escolher ${c.name}`}</button>}
+      {c && (
+        <div className="sticky-action on-page">
+          <button type="button" className="button primary" disabled={chosen} onClick={() => onChoose(c.key)}>
+            {c.key ? (chosen ? `✓ ${c.name} já está aqui` : `✓ Escolher ${c.name}`) : chosen ? nobody?.chosen : nobody?.choose}
+          </button>
+        </div>
+      )}
     </>
   )
 }

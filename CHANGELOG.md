@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.209 | 23/12 | #295 | Correção | Modo desenvolvedor: 🧪 simulador vale no app todo e inclui as aduanas (cidades 13, 25 e 51 só ganham cor depois delas); números reais no Sobre; escolha da equipe numa tela só, com "Nenhum" e nomes de copiloto e pets; ‹ › some durante exercícios. Para todos: painel do nível fixo no rodapé do cadastro e Continuar fixo nos exercícios das trilhas |
 | 1.208 | 23/12 | #294 | Melhoria | Modo desenvolvedor: linha da capa com "🎛️ Painel" e letra que diminui para o nome caber (também em Conhecer os personagens); imagens dos baralhos Capitais 1–2 e Literatura 2 |
 | 1.207 | 23/12 | #293 | Melhoria | Modo desenvolvedor: ‹ › embaixo da capa das páginas da Autoescola e do Painel, na ordem das janelas do mapa (Autoescola e depois Painel, dando a volta) |
 | 1.206 | 23/12 | #292 | Novidade | 📤 Compartilhar um baralho do 🧤 Porta-luvas por arquivo e 📂 Carregar baralho recebido no Diário, com conferência antes de guardar |

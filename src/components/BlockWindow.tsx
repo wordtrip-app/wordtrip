@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getSettings } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useAllPartsOpen } from '../devSim.ts'
 import { blockButtons, type BlockId } from '../game/practice.ts'
 import { useTripState } from '../game/useTrip.ts'
 import MotorhomeIcon, { SchoolIcon } from './MotorhomeIcon.tsx'
@@ -31,9 +31,9 @@ export default function BlockWindow({ first, onClose }: { first: BlockId; onClos
 function BlockSheet({ block }: { block: BlockId }) {
   const orders = useLiveQuery(async () => (await getSettings()).blockOrders)
   const state = useTripState()
-  const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   if (!state) return <p>Carregando…</p>
-  const buttons = blockButtons(block, state.trip, dev, orders?.[block])
+  const buttons = blockButtons(block, state.trip, allOpen, orders?.[block])
   return (
     <>
       <img className="imap-block-cover" src={coverPicture(block) ?? undefined} alt="" />

@@ -7,6 +7,7 @@ import { deckPicture } from '../components/pictures.ts'
 import { PackCircle, type PackLook } from '../components/PackPicture.tsx'
 import { db, getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
+import { useAllPartsOpen } from '../devSim.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
@@ -34,8 +35,9 @@ export default function WhoAmI() {
     return { records: cardRecords(lessons), beaten: new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId)), picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases), bought: purchases.map((p) => p.itemId) }
   })
   const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const access = deckAccess(data.beaten, data.picked, dev, DECKS, data.vouchers)
+  const access = deckAccess(data.beaten, data.picked, allOpen, DECKS, data.vouchers)
   if (deck && deck.cards.length && access.open.has(deck.id)) {
     const page = `/who-am-i?baralho=${deck.id}`
     if (dev && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} play={`${page}&jogar=1`} back="/who-am-i" backLabel="Voltar aos baralhos" />
@@ -282,7 +284,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
       <strong>{won ? 'As 10 pistas, da mais difícil à mais fácil' : 'As pistas que você abriu'}</strong>
       <ul className="whoami-clues">{shown.map((i) => <li key={i}>{card.clues[i]}{showPt && <em className="pt-line">{card.cluesPt?.[i]}</em>}</li>)}</ul>
       {translate}
-      <button className="primary" onClick={onNext}>Próxima carta</button>
+      <div className="sticky-action"><button className="primary" onClick={onNext}>Próxima carta</button></div>
     </div>
   )
 }

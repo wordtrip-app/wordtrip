@@ -1,3 +1,4 @@
+import { scrollToReveal } from '../components/scrollToReveal.ts'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
@@ -152,11 +153,11 @@ function RivalQuestion({ question, accent, onAnswer, onNext }: { question: Quest
           <button className="primary" type="submit">Responder</button>
         </form>
       ) : (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${result ? 'ok' : 'wrong'}`}>{result ? '✔ Isso!' : `✘ Era "${example.answer}"`}</p>
           <p className="sentence">{full}</p>
           <p className="muted">{sense.lemma} · {sense.translationPt}</p>
-          <button className="button primary" onClick={() => onNext(result)}>Continuar</button>
+          <div className="sticky-action"><button className="button primary" onClick={() => onNext(result)}>Continuar</button></div>
         </div>
       )}
     </div>

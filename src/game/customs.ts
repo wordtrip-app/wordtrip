@@ -22,6 +22,10 @@ export const isLegEnd = (city: City, route: City[]) => {
   return i >= 0 && route[i + 1]?.cefr !== city.cefr
 }
 
+/** The levels whose customs was passed. */
+export const customsPassed = (attempts: BossAttempt[]): Set<Cefr> =>
+  new Set(attempts.filter((a) => a.passed && isCustomsId(a.phaseId)).map((a) => cefrOfCustoms(a.phaseId)))
+
 export type CustomsStatus = 'ahead' | 'current' | 'done'
 
 /** Locked until the boss of the leg's last city is beaten; done once the customs test is passed. */

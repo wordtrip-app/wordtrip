@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { faceTint } from '../components/pictures.ts'
-import { PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
+import { copilotNameOf, secondPetNameOf, PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
 
 describe('illustrated traveler', () => {
   it('maps profiles from before the drawings by their emoji', () => {
@@ -77,5 +77,14 @@ describe('pickPatch', () => {
   })
   it('reads the seats', () => {
     expect(teamKeys({ ...draft, copilot: 7, pet2: 'cat' })).toEqual({ driver: 't1', copilot: 't7', pet1: 'dog', pet2: 'cat' })
+  })
+
+  it('keeps the names typed for the co-pilot and Pet 2, and drops them with the seat', () => {
+    const team = { ...draft, copilot: 7, copilotName: 'Tuca', petBreed: 'dog', pet2: 'persian', pet2Name: 'Nina' }
+    expect(copilotNameOf(team)).toBe('Tuca')
+    expect(secondPetNameOf(team)).toBe('Nina')
+    expect(secondPetNameOf({ ...team, pet2Name: ' ' })).toBe('Mel')
+    expect(pickPatch(team, 'copilot', undefined)).toEqual({ copilot: undefined, copilotName: undefined })
+    expect(pickPatch(team, 'pet1', undefined)).toMatchObject({ petBreed: 'persian', petName: 'Nina', pet2Name: undefined })
   })
 })

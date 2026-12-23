@@ -6,7 +6,7 @@ import { APP_VERSION } from '../version.ts'
 import { Link } from 'react-router-dom'
 import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf } from '../game/traveler.ts'
+import { CHARACTERS, PETS, copilotNameOf, copilotOf, defaultTravelerName, mainPetOf, secondPetNameOf, secondPetOf, travelerOf } from '../game/traveler.ts'
 import { faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
 import { backedUpTables, backupFileName, createBackup, encodeBackup } from '../db/backup.ts'
 import { loadBackupText } from '../db/loadBackup.ts'
@@ -15,6 +15,7 @@ import { getSense } from '../content/index.ts'
 import SyncCard from '../components/SyncCard.tsx'
 import CalendarReminders from '../components/CalendarReminders.tsx'
 import { useDevMode } from '../dev.ts'
+import { forgetSimulation, useAllPartsOpen } from '../devSim.ts'
 import { enterDevMode, leaveDevMode, resetDevProfile } from '../db/devProfile.ts'
 import { getTheme, setTheme, type ThemeChoice } from '../theme.ts'
 import { FEATURES, featureStatus, milestoneText } from '../game/features.ts'
@@ -258,11 +259,11 @@ function Block({ title, children, danger = false }: { title: string; children: R
 /** Google Drive sync: hidden before the CNH, locked until the boss of Rio (unless already in use). */
 function SyncBlock() {
   const state = useTripState()
-  const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   const inUse = getSyncState().connected
   if (!state) return null
   const feature = FEATURES.find((f) => f.id === 'sync')!
-  const status = inUse ? 'open' : featureStatus(feature, state.trip, dev)
+  const status = inUse ? 'open' : featureStatus(feature, state.trip, allOpen)
   if (status === 'hidden') return null
   if (status === 'locked') return (
     <div className="settings-group feature-locked-block">
@@ -276,10 +277,10 @@ function SyncBlock() {
 /** Excel and SQL export: shows up locked after the first boss and opens after Noronha. */
 function ExportBlock() {
   const state = useTripState()
-  const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   if (!state) return null
   const feature = FEATURES.find((f) => f.id === 'export')!
-  const status = featureStatus(feature, state.trip, dev)
+  const status = featureStatus(feature, state.trip, allOpen)
   if (status === 'hidden') return null
   return (
     <Block title={status === 'open' ? '📤 Exportar dados' : '🔒 📤 Exportar dados'}>
@@ -350,11 +351,23 @@ function TravelerCard() {
           />
         </>
       )}
+      {dev && copilotOf(profile) && (
+        <label className="field">
+          Nome do copiloto
+          <input value={profile.copilotName ?? ''} onChange={(e) => update({ copilotName: e.target.value })} placeholder={copilotOf(profile)?.name} />
+        </label>
+      )}
       {profile.pet !== 'none' && (
         <label className="field">
-          Nome do pet
+          {dev ? 'Nome do Pet 1' : 'Nome do pet'}
           <input value={profile.petName ?? ''} onChange={(e) => update({ petName: e.target.value })}
             onBlur={() => { if (!profile.petName?.trim()) update({ petName: mainPetOf(profile)?.name }) }} />
+        </label>
+      )}
+      {dev && secondPetOf(profile) && (
+        <label className="field">
+          Nome do Pet 2
+          <input value={profile.pet2Name ?? ''} onChange={(e) => update({ pet2Name: e.target.value })} placeholder={secondPetOf(profile)?.name} />
         </label>
       )}
     </div>
@@ -368,9 +381,9 @@ function TravelTeam({ profile }: { profile: Profile }) {
   const pet2 = secondPetOf(profile)
   const members = [
     { face: travelerPicture(travelerOf(profile), true), name: profile.name, role: 'Motorista' },
-    copilot && { face: travelerPicture(copilot.id, true), name: copilot.name, role: 'Copiloto' },
+    copilot && { face: travelerPicture(copilot.id, true), name: copilotNameOf(profile), role: 'Copiloto' },
     pet && { face: petPicture(pet.file, true), name: profile.petName || pet.name, role: 'Pet 1' },
-    pet2 && { face: petPicture(pet2.file, true), name: pet2.name, role: 'Pet 2' },
+    pet2 && { face: petPicture(pet2.file, true), name: secondPetNameOf(profile), role: 'Pet 2' },
   ].filter((m) => !!m)
   return (
     <div className="travel-team">
@@ -387,6 +400,7 @@ function ResetCard() {
     await db.transaction('rw', db.tables, async () => {
       await Promise.all(db.tables.map((t) => t.clear()))
     })
+    forgetSimulation()
     window.location.hash = '#/'
   }
   return (
@@ -660,8 +674,8 @@ function VersionLine() {
       {dev && (
         <div className="card dev-card">
           <h2>🛠️ Modo desenvolvedor ligado</h2>
-          <p className="muted">Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</p>
-          <p className="muted">🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</p>
+          <MoreText>Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</MoreText>
+          <MoreText>🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</MoreText>
           <DevProfileReset />
           <button className="button" onClick={leaveDevMode}>Desligar</button>
         </div>

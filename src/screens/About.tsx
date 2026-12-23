@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
+import { useDevMode } from '../dev.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // ℹ️ Sobre: what the app has to offer, told like an ad. Every number comes from the content
@@ -10,7 +11,7 @@ import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 const N = ({ children }: { children: number }) => <strong className="about-number">{fmtCount(children)}</strong>
 
 export default function About({ onStart }: { onStart?: () => void }) {
-  const s = contentStats()
+  const s = contentStats(useDevMode())
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
@@ -35,7 +36,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
       <p><N>{s.school.trails}</N> trilhas para ir além das palavras: gramática, números, direções, pronúncia, ditado, palavras-coringa e o jogo Who am I?, com medalhas 🥇🥈🥉 em cada desafio.</p>
 
       <h2>🎛️ Painel do motorhome</h2>
-      <p>Na lojinha do posto, <N>{s.shop.packs}</N> pacotes temáticos em <N>{s.shop.shelves.length}</N> prateleiras somam mais <N>{s.shop.cards}</N> cards. E ainda Revisões, Oficina para as palavras que travam, Hotel e Caravana para estudar com os amigos.</p>
+      <p>Na lojinha do posto, <N>{s.shop.packs}</N> pacotes temáticos em <N>{s.shop.shelves.length}</N> prateleiras somam mais <N>{s.shop.cards}</N> cards{s.shop.decks > 0 && <>, além de <N>{s.shop.decks}</N> baralhos do Who am I? para jogar</>}. E ainda Revisões, Oficina para as palavras que travam, Hotel e Caravana para estudar com os amigos.</p>
 
       <h2>🍒 A cereja do bolo</h2>
       <p>No 🧤 Porta-luvas você monta baralhos com as palavras que encontra pela vida, e no 📻 Rádio estuda as letras das suas músicas favoritas. Aqui o vocabulário não tem fim: quem decide é você.</p>

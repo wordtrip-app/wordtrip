@@ -12,6 +12,7 @@ import { OneLine } from '../components/OneLine.tsx'
 import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
+import { useAllPartsOpen } from '../devSim.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { partsKeptOpen } from '../game/vouchers.ts'
 import { clearPendingDuel, pendingDuel } from '../duel/pending.ts'
@@ -48,6 +49,7 @@ function nextCityText(opening: StudyOpening | null | undefined): string {
 
 export default function Home() {
   const dev = useDevMode()
+  const allOpen = useAllPartsOpen()
   // A new day starts a new plan, even with the app left open past midnight.
   const day = useToday()
   // Re-computed whenever cards, days or settings change.
@@ -131,7 +133,7 @@ export default function Home() {
         )}
       </header>
 
-      {trip && <NoticeBoard base={homeNotices(trip, workshop, dev)} context={{ trip: trip.panel, homeCity: trip.profile?.homeCity, km: trip.km, leg: trip.current?.city.cefr ?? trip.customs ?? 'B2' }} />}
+      {trip && <NoticeBoard base={homeNotices(trip, workshop, allOpen)} context={{ trip: trip.panel, homeCity: trip.profile?.homeCity, km: trip.km, leg: trip.current?.city.cefr ?? trip.customs ?? 'B2' }} />}
 
       {pendingDuel() && (
         <div className="card boss-invite">
@@ -193,14 +195,14 @@ export default function Home() {
       {trip && (
         <div className="card">
           <h2><SchoolIcon /> Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e Who am I?, cada uma com desafios, mini chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem.</InfoIcon></h2>
-          <ButtonBlock block="school" text="Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={dev} />
+          <ButtonBlock block="school" text="Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} />
         </div>
       )}
 
       {trip && (
         <div className="card">
           <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🖌️ Funilaria, 🧤 Porta-luvas, 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças.</InfoIcon></h2>
-          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={dev} />
+          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} />
           <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />
         </div>
       )}

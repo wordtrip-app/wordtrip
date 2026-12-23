@@ -1,3 +1,4 @@
+import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { useEffect, useMemo, useState } from 'react'
@@ -177,10 +178,10 @@ function WordCard({ q, accent, onAnswer, onNext, last }: { q: WordQ; accent: Acc
         ))}
       </div>
       {answered && (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Correto!' : `✘ A resposta era "${q.answer}"`}</p>
           <p className="big-prompt school-prompt"><span aria-hidden="true">{q.word.emoji}</span> <strong>{q.word.en}</strong> = {q.word.pt}</p>
-          <button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button>
+          <div className="sticky-action"><button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button></div>
         </div>
       )}
     </div>
@@ -256,10 +257,10 @@ function RouteCard({ route, map, listenFirst, accent, onAnswer, onNext, last }: 
         <text x={X(start[0])} y={Y(start[1]) + (map.start ? 24 : 6)} className="town-start" textAnchor="middle">{map.startIcon ?? '📍'}</text>
       </svg>
       {answered && (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Você chegou!' : `✘ O caminho levava até ${map.stations ? `a estação ${target.en}` : `${target.pt} ${target.emoji}`}`}</p>
           <p className="muted">{route.pt}</p>
-          <button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button>
+          <div className="sticky-action"><button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button></div>
         </div>
       )}
     </div>

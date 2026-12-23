@@ -1,3 +1,4 @@
+import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -117,7 +118,7 @@ function LessonRun({ lesson, accent, soundEffects, onExit }: { lesson: Lesson; a
             ))}
           </ul>
         </div>
-        <button className="button primary" onClick={() => setStep('quiz')}>Fazer o exercício</button>
+        <div className="sticky-action on-page"><button className="button primary" onClick={() => setStep('quiz')}>Fazer o exercício</button></div>
         <button className="button" onClick={onExit}>Voltar às aulas</button>
       </section>
     )
@@ -269,7 +270,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
           ))}
         </div>
         {answered && (
-          <div className="reveal">
+          <div className="reveal" ref={scrollToReveal}>
             <p className={`verdict ${right ? 'ok' : 'wrong'}`}>{right ? '✔ Correto!' : `✘ A resposta era "${q.answer}"`}</p>
             <p className="big-prompt school-prompt"><span aria-hidden="true">{q.item.emoji}</span> <strong>{q.item.en}</strong>{q.item.pt !== q.item.en && <> = {q.item.pt}</>}</p>
             {ipa && <p className="ipa school-ipa">{ipa}</p>}
@@ -279,7 +280,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
                 <button onClick={() => speak(q.item.en, accent, true)}>{secondIcon()} {secondLabel()}</button>
               </div>
             )}
-            <button className="button primary" onClick={() => void next()}>{index + 1 >= questions.length ? 'Ver resultado' : 'Continuar'}</button>
+            <div className="sticky-action"><button className="button primary" onClick={() => void next()}>{index + 1 >= questions.length ? 'Ver resultado' : 'Continuar'}</button></div>
           </div>
         )}
       </div>
