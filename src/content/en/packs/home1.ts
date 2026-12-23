@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Casa 1, cômodos e objetos (shelf Do dia a dia). Level 1 of the Casa e reparos theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const home1Pack: Pack = {
+export const home1Pack: PackSource = {
   id: 'en:pack:home-1',
   shelf: 'daily',
   devOnly: true,
   icon: '🪴',
-  name: 'Casa 1: cômodos e objetos',
+  theme: 'Casa 1',
+  title: 'Cômodos',
+  subtitle: 'A casa e o que tem dentro dela',
   about: 'Os cômodos da casa (sala, quarto, banheiro, porão, sótão) e o que tem dentro deles: sofá, travesseiro, geladeira, gaveta e vassoura.',
   souvenir: { icon: '🧸', name: 'Ímã do ursinho' },
   boss: { icon: '👧🏾', name: 'Bia, a menina que arruma tudo', about: 'Ela tem 10 anos e arruma o motorhome inteiro antes do café. Só deixa você passar quando você diz o nome de cada cômodo e de cada coisa no lugar certo.' },

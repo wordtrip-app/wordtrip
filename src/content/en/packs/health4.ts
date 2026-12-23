@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Saúde 4, anatomia (shelf Premium). Level 4 of the Saúde theme: muscles, bones,
 // organs and the systems of the body. No word repeats the main route or another pack.
 // Original content written for WordTrip.
 
-export const health4Pack: Pack = {
+export const health4Pack: PackSource = {
   id: 'en:pack:health-4',
   shelf: 'premium',
   icon: '🫀',
-  name: 'Saúde 4: anatomia',
+  theme: 'Saúde 4',
+  title: 'Anatomia',
+  subtitle: 'Músculos, ossos, órgãos e sistemas',
   about: 'Músculos, ossos, órgãos e sistemas do corpo: bíceps, coluna, fígado, rim, veia, tendão e companhia.',
   souvenir: { icon: '🦴', name: 'Ímã do esqueleto' },
   boss: { icon: '👨‍🔬', name: 'O Professor de Anatomia', about: 'Ele dá aula com um esqueleto de plástico na beira da estrada. Só aprova quem acerta o nome de cada parte do corpo em inglês.' },

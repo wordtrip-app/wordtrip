@@ -1,14 +1,16 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Esportes 2, academia e treino (shelf Do dia a dia). Level 2 of the Esportes theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const sports2Pack: Pack = {
+export const sports2Pack: PackSource = {
   id: 'en:pack:sports-2',
   shelf: 'daily',
   icon: '🏋️‍♀️',
-  name: 'Esportes 2: academia e treino',
+  theme: 'Esportes 2',
+  title: 'Academia',
+  subtitle: 'Aparelhos, exercícios e treino',
   about: 'Aparelhos, exercícios e o vocabulário de quem malha: esteira, halter, agachamento, série e companhia.',
   souvenir: { icon: '🧘', name: 'Ímã do tapetinho' },
   boss: { icon: '💪', name: 'A Personal da Estrada', about: 'Ela monta uma academia ao ar livre em cada parada. Só libera a ducha quando você acerta o nome de cada exercício.' },

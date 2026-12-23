@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Casa 2, ferramentas e consertos (shelf Especiais). Level 2 of the Casa e reparos theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const home2Pack: Pack = {
+export const home2Pack: PackSource = {
   id: 'en:pack:home-2',
   shelf: 'special',
   devOnly: true,
   icon: '🔨',
-  name: 'Casa 2: ferramentas e consertos',
+  theme: 'Casa 2',
+  title: 'Ferramentas',
+  subtitle: 'Caixa de ferramentas e consertos',
   about: 'A caixa de ferramentas (martelo, chave de fenda, alicate, trena) e os consertos de casa: lâmpada, tomada, fusível, cano entupido e parafuso frouxo.',
   souvenir: { icon: '🪛', name: 'Ímã da chave de fenda' },
   boss: { icon: '👴🏿', name: 'Seu Benedito, o faz-tudo', about: 'Ele conserta qualquer coisa com um alicate e um rolo de fita. Antes de emprestar a caixa de ferramentas, quer ouvir você pedir cada uma pelo nome em inglês.' },

@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Política e notícias 1, eleições dos EUA e jornalismo (shelf Premium). No word repeats
 // the main route or another pack. Original content written for WordTrip.
 
-export const politics1Pack: Pack = {
+export const politics1Pack: PackSource = {
   id: 'en:pack:politics-1',
   shelf: 'premium',
   devOnly: true,
   icon: '🗳️',
-  name: 'Política 1: eleições dos EUA e jornalismo',
+  theme: 'Política 1',
+  title: 'Eleições',
+  subtitle: 'Eleições dos EUA e jornalismo',
   about: 'Para entender as eleições americanas e o noticiário: prévias, colégio eleitoral, estado-pêndulo, vice na chapa, boca de urna, recontagem, impeachment, coletiva de imprensa e furo de reportagem.',
   souvenir: { icon: '🗞️', name: 'Ímã do jornal dobrado' },
   boss: { icon: '🧑🏼‍💼', name: 'Hollis, a assessora de imprensa', about: 'Ela responde perguntas de cem jornalistas por dia sem perder a calma. Só deixa você passar quando você explica, em inglês, como funciona uma eleição americana do começo ao fim.' },

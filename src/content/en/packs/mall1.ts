@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Shopping center 1, lojas, praça de alimentação e estacionamento (shelf Do dia a dia).
 // Level 1 of the Shopping center theme. No word repeats the main route or another pack. Original
 // content written for WordTrip.
 
-export const mall1Pack: Pack = {
+export const mall1Pack: PackSource = {
   id: 'en:pack:mall-1',
   shelf: 'daily',
   devOnly: true,
   icon: '🥡',
-  name: 'Shopping 1: lojas, praça de alimentação e estacionamento',
+  theme: 'Shopping 1',
+  title: 'Lojas e praça de alimentação',
+  subtitle: 'Vitrines, sacolas e estacionamento',
   about: 'Um dia inteiro no shopping: estacionamento, mapa das lojas, loja de departamentos, vitrine, manequim, sacola, vale-presente, praça de alimentação, bandeja, guardanapo, combo e achados e perdidos.',
   souvenir: { icon: '🧋', name: 'Ímã do chá de bolinhas' },
   boss: { icon: '👩🏻‍🦳', name: 'Dona Wanda, que caminha no shopping', about: 'Todo dia às oito da manhã ela dá cinco voltas no shopping antes das lojas abrirem e conhece cada vendedor pelo nome. Só deixa você passar quando você acha tudo no shopping sem pedir ajuda em português.' },

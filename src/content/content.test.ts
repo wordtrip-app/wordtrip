@@ -2,6 +2,8 @@ import { formSlot } from '../study/examples.ts'
 import { describe, expect, it } from 'vitest'
 import { allSenses, cities, packs, phaseCards, phases } from './index.ts'
 import { TOPICS } from './types.ts'
+import { PACK_SIZE, SHELVES, themeLevel } from '../game/shop.ts'
+import { SHOP_DECKS } from './en/whoami/shop.ts'
 
 describe('content', () => {
   const senses = allSenses()
@@ -116,8 +118,27 @@ describe('dialogues', () => {
 })
 
 describe('shop packs', () => {
+  it('names every pack and shop deck as "Theme N", one word, with levels that never go down a shelf', () => {
+    const items = [...packs, ...SHOP_DECKS]
+    const shelfIndex = (shelf: string) => SHELVES.findIndex((s) => s.shelf === shelf)
+    const byTheme = new Map<string, { level: number; shelf: number; id: string }[]>()
+    for (const item of items) {
+      expect(item.theme, item.id).toMatch(/^\p{L}+ \d$/u)
+      expect(item.title.trim(), item.id).not.toBe('')
+      expect(item.subtitle.trim(), item.id).not.toBe('')
+      expect(item.name, item.id).toBe(`${item.theme} · ${item.title}`)
+      const word = item.theme.replace(/ \d$/, '')
+      byTheme.set(word, [...(byTheme.get(word) ?? []), { level: themeLevel(item.theme), shelf: shelfIndex(item.shelf), id: item.id }])
+    }
+    for (const [word, levels] of byTheme) {
+      const sorted = [...levels].sort((a, b) => a.level - b.level)
+      expect(sorted.map((l) => l.level), word).toEqual(sorted.map((_, i) => i + 1))
+      for (let i = 1; i < sorted.length; i++) expect(sorted[i].shelf, sorted[i].id).toBeGreaterThanOrEqual(sorted[i - 1].shelf)
+    }
+  })
+
   it('has 30 senses in every pack, with ids that are unique across the route and the packs', () => {
-    for (const p of packs) expect(p.senses, p.id).toHaveLength(30)
+    for (const p of packs) expect(p.senses, p.id).toHaveLength(PACK_SIZE)
     const ids = [...phases, ...packs].flatMap((p) => p.senses.map((s) => s.id))
     expect(new Set(ids).size).toBe(ids.length)
     expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)

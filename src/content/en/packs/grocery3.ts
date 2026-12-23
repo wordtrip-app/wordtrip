@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Mercado 3, caixa, embalagens e promoções (shelf Especiais). Level 3 of the Mercado e
 // compras theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const grocery3Pack: Pack = {
+export const grocery3Pack: PackSource = {
   id: 'en:pack:grocery-3',
   shelf: 'special',
   devOnly: true,
   icon: '🧾',
-  name: 'Mercado 3: caixa, embalagens e promoções',
+  theme: 'Mercado 3',
+  title: 'Caixa',
+  subtitle: 'Embalagens, medidas e promoções',
   about: 'Da lista de compras até o caixa: embalagens e medidas americanas (dozen, gallon, pound), cupons, promoções e o "leve dois, pague um".',
   souvenir: { icon: '🥫', name: 'Ímã da latinha' },
   boss: { icon: '👩🏾', name: 'Shanice, a caixa mais rápida do bairro', about: 'Ela passa cem produtos por minuto e ainda conversa com todo mundo da fila. Só deixa você passar quando você entende cada pergunta dela no caixa.' },

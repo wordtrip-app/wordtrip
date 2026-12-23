@@ -39,10 +39,10 @@ export function groupOf(tag: OriginTag): OriginGroup {
   return tag.startsWith('radio:') ? 'radio' : 'shop'
 }
 
-/** A shop theme: the pack id without its level ("en:pack:health-3" → "health"). */
-export const packTheme = (pack: Pack) => pack.id.replace(/^en:pack:/, '').replace(/-\d+$/, '')
-/** The theme's name: "Saúde 3: hospital e emergência" → "Saúde". */
-export const packThemeName = (pack: Pack) => pack.name.split(':')[0].replace(/ \d+$/, '')
+/** A shop theme's name, without the level: "Saúde 3" → "Saúde". */
+export const packThemeName = (pack: Pack) => pack.theme.replace(/ \d+$/, '')
+/** A shop theme as a tag, levels together: "Saúde 3" → "saude", Animais 1 and 2 → "animais". */
+export const packTheme = (pack: Pack) => packThemeName(pack).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 /** Where a learner's own word (or a route word they added) is studied: a Porta-luvas deck or a Rádio song. */
 export interface OwnWordHome {

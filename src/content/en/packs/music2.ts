@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Música 2, instrumentos e estúdio (shelf Do dia a dia). Level 2 of the Música theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const music2Pack: Pack = {
+export const music2Pack: PackSource = {
   id: 'en:pack:music-2',
   shelf: 'daily',
   devOnly: true,
   icon: '🎚️',
-  name: 'Música 2: instrumentos e estúdio',
+  theme: 'Música 2',
+  title: 'Orquestra e estúdio',
+  subtitle: 'Quem toca o quê e como se grava',
   about: 'Os instrumentos da orquestra e da banda, quem toca o quê e o vocabulário do estúdio de gravação e da passagem de som.',
   souvenir: { icon: '🎚️', name: 'Ímã da mesa de som' },
   boss: { icon: '🧑‍🎤', name: 'O Técnico de Som da Turnê', about: 'Ele monta o palco em cada cidade da estrada. Só libera o microfone quando você acerta o nome de cada instrumento e de cada peça do estúdio.' },

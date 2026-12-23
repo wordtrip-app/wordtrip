@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Hobbies e tempo livre (shelf Básicos). Original content written for WordTrip.
 
-export const hobbiesPack: Pack = {
+export const hobbiesPack: PackSource = {
   id: 'en:pack:hobbies',
   shelf: 'basic',
   icon: '🎨',
-  name: 'Hobbies e tempo livre',
+  theme: 'Hobbies 1',
+  title: 'Tempo livre',
+  subtitle: 'Jogos, leitura e artesanato',
   about: 'Jogos, leitura, artesanato e tudo o que a gente faz nas horas vagas.',
   souvenir: { icon: '🪁', name: 'Ímã da pipa' },
   boss: { icon: '♟️', name: 'O Mestre do Xadrez', about: 'Um velhinho da praça que nunca perdeu uma partida. Para ganhar dele, só sabendo as palavras do tempo livre.' },

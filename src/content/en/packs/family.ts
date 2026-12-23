@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Família (shelf Básicos). Original content written for WordTrip.
 
-export const familyPack: Pack = {
+export const familyPack: PackSource = {
   id: 'en:pack:family',
   shelf: 'basic',
   icon: '👨‍👩‍👧',
-  name: 'Família',
+  theme: 'Família 1',
+  title: 'Quem é quem',
+  subtitle: 'Pais, irmãos, avós, tios e primos',
   about: 'Pais, filhos, irmãos, avós, tios e primos: apresentar a família e entender quem é quem.',
   souvenir: { icon: '🖼️', name: 'Porta-retrato da família' },
   boss: { icon: '👵', name: 'A Vó do Almoço de Domingo', about: 'Ela conhece a árvore genealógica inteira e só serve a sobremesa para quem acerta o parentesco de cada um na mesa.' },

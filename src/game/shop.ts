@@ -48,6 +48,16 @@ export const SPARE_TIRE = { id: 'spare-tire', icon: '🛞', name: 'Estepe', pric
 /** Questions in a pack's mini-boss. */
 export const PACK_BOSS_QUESTIONS = 20
 
+/** Every pack of the shop has 30 words (the ⓘ of the shop says so; a test checks it). */
+export const PACK_SIZE = 30
+
+/** The level in a theme ("Saúde 2" → 2). */
+export const themeLevel = (theme: string) => Number(theme.match(/\d+$/)?.[0] ?? 0)
+
+/** Shelf order: by theme, then level (Animais 1, Animais 2, Esportes 1…). */
+export const shelfOrder = <T extends { theme: string }>(items: T[]) =>
+  [...items].sort((a, b) => a.theme.localeCompare(b.theme, 'pt', { sensitivity: 'base', numeric: true }))
+
 const LEVELS: Cefr[] = ['A1', 'A2', 'B1', 'B2']
 
 export const shelfInfo = (shelf: Shelf) => SHELVES.find((s) => s.shelf === shelf) ?? SHELVES[0]

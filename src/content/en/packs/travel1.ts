@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Viagem e turismo 1, locomoção (shelf Básicos). Level 1 of the Viagem e turismo theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const travel1Pack: Pack = {
+export const travel1Pack: PackSource = {
   id: 'en:pack:travel-1',
   shelf: 'basic',
   devOnly: true,
   icon: '🚖',
-  name: 'Viagem 1: locomoção',
+  theme: 'Viagem 1',
+  title: 'Locomoção',
+  subtitle: 'Táxi, rodoviária, trem e patinete',
   about: 'Como se virar para ir de um lugar a outro: táxi, rodoviária, estação de trem, ponto de ônibus, carro de aplicativo, aluguel de carro e de bicicleta, patinete elétrico e posto de gasolina.',
   souvenir: { icon: '🛴', name: 'Ímã do patinete' },
   boss: { icon: '👳🏽‍♂️', name: 'Mr. Singh, o taxista dos atalhos', about: 'Ele dirige táxi em Nova York há 25 anos e conhece cada rua da cidade. Só deixa você passar quando você explica em inglês como chegar a qualquer lugar sem se perder.' },

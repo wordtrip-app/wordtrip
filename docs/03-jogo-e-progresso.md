@@ -240,15 +240,19 @@ dentro do grupo, a ordem em que os motivos são montados.
 | 3 | ☕ Especiais | B1 | 300 ⛽ |
 | 4 | 🎁 Premium | B2 | 400 ⛽ |
 
-  Pacotes em ordem alfabética dentro da prateleira; prateleiras sem pacote mostram os temas "em
-  breve" (`COMING_SOON`). Tema grande vira **níveis** (até 4, do mais frequente ao menos
+  Cada pacote e baralho tem **tema** (uma palavra + nível, sempre com número: Saúde 1, Hobbies 1),
+  **título** e **subtítulo** (`theme`, `title`, `subtitle`); fora da prateleira o nome é
+  "Tema · Título" (Animais 1 · Pets). Na prateleira, pacotes e baralhos ficam juntos, em ordem de
+  tema e nível (`shelfOrder`); prateleiras sem pacote mostram os temas "em
+  breve" (`COMING_SOON`). Um teste confere tema de uma palavra, níveis 1, 2, 3… sem buraco e que
+  nenhum nível desce de prateleira. Tema grande vira **níveis** (até 4, do mais frequente ao menos
   frequente), cada nível uma prateleira acima do anterior (ex.: Saúde 1 nos Básicos, Saúde 2 no
   Dia a dia). Palavra de pacote nunca repete uma palavra da rota nem de outro pacote.
 - **Pacote em preparo (`devOnly`):** pacote novo nasce só no **modo desenvolvedor** e é liberado
   junto com o mapa ilustrado, quando as imagens dele estiverem na pasta. Hoje: Música 2 e 3,
   Família 2, Namoro 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2,
-  Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1,
-  Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, os 4 baralhos de Países e os 2 de Capitais. Fora do modo desenvolvedor ele não aparece na
+  Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Gírias 1 e 2, Viagem 1 a 3, Chat 1,
+  Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, os 4 baralhos de Países e os 2 de Capitais. Fora do modo desenvolvedor ele não aparece na
   prateleira, não conta na 💎 Platina, no 💯 nem nas contagens de conteúdo (`releasedPacks`,
   `releasedShopDecks`); quem já comprou continua com ele no Bagageiro.
 - **Baralhos do 🕵️ Who am I? na prateleira** (`content/en/whoami/shop.ts`, `SHOP_DECKS`): Países 1

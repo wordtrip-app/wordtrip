@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Escola 1, sala e material (shelf Do dia a dia). Level 1 of the Escola theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const school1Pack: Pack = {
+export const school1Pack: PackSource = {
   id: 'en:pack:school-1',
   shelf: 'daily',
   devOnly: true,
   icon: '🖍️',
-  name: 'Escola 1: sala e material',
+  theme: 'Escola 1',
+  title: 'Sala de aula',
+  subtitle: 'Lousa, mochila e lição de casa',
   about: 'A sala de aula e a mochila: lousa, giz, borracha, apontador, estojo, lição de casa, recreio, chamada e boletim.',
   souvenir: { icon: '✂️', name: 'Ímã da tesourinha' },
   boss: { icon: '👩‍🏫', name: 'Dona Marlene, a inspetora do recreio', about: 'Trinta anos de apito no pescoço. Ela só deixa você sair para o recreio depois de conferir, em inglês, todo o material da sua mochila.' },

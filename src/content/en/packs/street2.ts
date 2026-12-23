@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Inglês das ruas 2, gírias de jovens, séries e música (shelf Premium). Level 2 of the
 // Inglês das ruas theme. No word repeats the main route or another pack. Original content written
 // for WordTrip.
 
-export const street2Pack: Pack = {
+export const street2Pack: PackSource = {
   id: 'en:pack:street-2',
   shelf: 'premium',
   devOnly: true,
   icon: '🤙',
-  name: 'Ruas 2: gírias de jovens, séries e música',
+  theme: 'Gírias 2',
+  title: 'Gírias jovens',
+  subtitle: 'Redes, séries e música',
   about: 'As gírias das redes, das séries e das músicas: lit, vibe, sus, no cap, cringe, GOAT, rizz, FOMO, slay, glow up e spill the tea.',
   souvenir: { icon: '🛼', name: 'Ímã do patins' },
   boss: { icon: '👧🏼', name: 'Ava, a tiktoker de 16 anos', about: 'Ela grava três vídeos por dia e acha que quem não entende gíria nova é "muito cringe". Só deixa você passar quando você entende os comentários dela sem pesquisar.' },

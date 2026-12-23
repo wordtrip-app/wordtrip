@@ -218,7 +218,7 @@ export default function Dashboard() {
   )
 }
 
-/** The pack of a pack mini-boss id ("pack:pets" → "Animais de estimação"). */
+/** The pack of a pack mini-boss id ("pack:pets" → "Animais 1 · Pets"). */
 const packName = (id: string) => packs.find((p) => p.id === id.slice('pack:'.length))?.name ?? 'pacote'
 
 /** Name of a test from its id: city bosses, customs, pack mini-bosses, the CNH and placement tests. */

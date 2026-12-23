@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Ciência 1, corpo humano, química e espaço (shelf Premium). No word repeats the main
 // route or another pack. Original content written for WordTrip.
 
-export const science1Pack: Pack = {
+export const science1Pack: PackSource = {
   id: 'en:pack:science-1',
   shelf: 'premium',
   devOnly: true,
   icon: '🪐',
-  name: 'Ciência 1: corpo humano, química e espaço',
+  theme: 'Ciência 1',
+  title: 'Corpo, química e espaço',
+  subtitle: 'DNA, átomo e buraco negro',
   about: 'O inglês da ciência do dia a dia: DNA, genes, neurônios, metabolismo, átomo, tabela periódica, microscópio, hipótese, fotossíntese, sistema solar, buraco negro e ano-luz.',
   souvenir: { icon: '⚗️', name: 'Ímã do frasco de laboratório' },
   boss: { icon: '👧🏿', name: 'Imani, a cientista da feira de ciências', about: 'Ela tem 9 anos, já ganhou três feiras de ciências e explica buracos negros melhor que muito professor. Só deixa você passar quando você acompanha uma experiência inteira em inglês.' },

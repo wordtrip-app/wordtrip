@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Mercado 1, hortifrúti, padaria e frios (shelf Básicos). Level 1 of the Mercado e
 // compras theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const grocery1Pack: Pack = {
+export const grocery1Pack: PackSource = {
   id: 'en:pack:grocery-1',
   shelf: 'basic',
   devOnly: true,
   icon: '🥕',
-  name: 'Mercado 1: hortifrúti, padaria e frios',
+  theme: 'Mercado 1',
+  title: 'Hortifrúti e padaria',
+  subtitle: 'Frutas, verduras, pão e frios',
   about: 'O básico da compra do mês: frutas, verduras e legumes, pão, leite, queijo, presunto e as carnes do açougue.',
   souvenir: { icon: '🍉', name: 'Ímã da melancia' },
   boss: { icon: '👨🏿‍🌾', name: 'Seu Toninho, o verdureiro', about: 'Ele vende na mesma banca há 40 anos e conhece cada fruta pelo cheiro. Só deixa você passar quando você diz em inglês o nome de tudo o que está no seu carrinho.' },

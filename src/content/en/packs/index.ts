@@ -1,4 +1,4 @@
-import type { Pack } from '../../types.ts'
+import type { Pack, PackSource } from '../../types.ts'
 import { clothesPack } from './clothes.ts'
 import { datingPack } from './dating.ts'
 import { familyPack } from './family.ts'
@@ -56,5 +56,8 @@ import { nightlife2Pack } from './nightlife2.ts'
 import { mall1Pack } from './mall1.ts'
 import { mall2Pack } from './mall2.ts'
 
+/** "Tema · Título", the name shown outside the shelf. */
+const named = (p: PackSource): Pack => ({ ...p, name: `${p.theme} · ${p.title}` })
+
 /** Themed packs sold at the shop ("Parada no posto"), in shelf order. */
-export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack, home1Pack, home2Pack, school1Pack, school2Pack, holidays1Pack, holidays2Pack, grocery1Pack, grocery2Pack, grocery3Pack, grocery4Pack, airport1Pack, airport2Pack, salon1Pack, salon2Pack, business1Pack, business2Pack, tech1Pack, tech2Pack, police1Pack, police2Pack, street1Pack, street2Pack, travel1Pack, travel2Pack, travel3Pack, chat1Pack, cinema1Pack, politics1Pack, science1Pack, foodWeather1Pack, nightlife1Pack, nightlife2Pack, mall1Pack, mall2Pack]
+export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack, home1Pack, home2Pack, school1Pack, school2Pack, holidays1Pack, holidays2Pack, grocery1Pack, grocery2Pack, grocery3Pack, grocery4Pack, airport1Pack, airport2Pack, salon1Pack, salon2Pack, business1Pack, business2Pack, tech1Pack, tech2Pack, police1Pack, police2Pack, street1Pack, street2Pack, travel1Pack, travel2Pack, travel3Pack, chat1Pack, cinema1Pack, politics1Pack, science1Pack, foodWeather1Pack, nightlife1Pack, nightlife2Pack, mall1Pack, mall2Pack].map(named)

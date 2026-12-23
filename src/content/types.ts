@@ -201,12 +201,18 @@ export interface WildcardChallenge {
   fromRoute: { id: string; examples: GapSentence[] }[]
 }
 
-export interface Pack {
+/** A pack as written in its content file; `packs` adds the `name` shown outside the shelf. */
+export interface PackSource {
   /** e.g. `en:pack:sports`. */
   id: string
   shelf: Shelf
   icon: string
-  name: string
+  /** One word and the level, e.g. "Saúde 1". The levels of a theme climb the shelves. */
+  theme: string
+  /** Bold line on the shelf, e.g. "Corpo e sintomas". */
+  title: string
+  /** Line under the title, e.g. "Dor, febre e o que você sente". */
+  subtitle: string
   /** One line, in Portuguese, about what the pack covers. */
   about: string
   souvenir: { icon: string; name: string }
@@ -217,6 +223,11 @@ export interface Pack {
    * the shelf, and it stays out of the 💎/💯 totals and the content counts. Whoever bought it keeps it.
    */
   devOnly?: boolean
+}
+
+export interface Pack extends PackSource {
+  /** "Tema · Título" (Saúde 1 · Corpo e sintomas), wherever the pack is named outside the shelf. */
+  name: string
 }
 
 export interface City {

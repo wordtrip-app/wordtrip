@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.198 | 23/12 | #PRNUM | Melhoria | Prateleiras da lojinha: cada pacote com tema e nível, título e subtítulo (Animais 1 · Pets), sem contagem de palavras, descrição com mais/menos e ⓘ no título; Savana sobe para o Do dia a dia; balão do ⓘ claro nos dois temas |
 | 1.197 | 23/12 | #283 | Novidade | 🩺 Reforço sob medida: 🎯 Treinar com as suas frases, treino digitado com as frases dos cards em que você mais erra a forma, com variações de pessoa, negativa e pergunta no presente simples |
 | 1.196 | 23/12 | #282 | Correção | Cidades abertas para estudo à frente do motorhome ficam só no trecho atual: as do próximo trecho esperam a Aduana |
 | 1.195 | 23/12 | #281 | Conteúdo | Pacotes Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2 e Shopping 1 e 2 (só no modo desenvolvedor); lojinha sem temas "em breve" nas prateleiras Especiais e Premium |

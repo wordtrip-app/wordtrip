@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Negócios 2, expressões de negócios e dinheiro (shelf Premium). Level 2 of the Negócios
 // theme. No expression repeats the main route, its idioms or another pack. Original content
 // written for WordTrip.
 
-export const business2Pack: Pack = {
+export const business2Pack: PackSource = {
   id: 'en:pack:business-2',
   shelf: 'premium',
   devOnly: true,
   icon: '🤑',
-  name: 'Negócios 2: expressões de negócios e dinheiro',
+  theme: 'Negócios 2',
+  title: 'Expressões do dinheiro',
+  subtitle: 'Reuniões, negociação e aperto',
   about: 'As expressões que aparecem em reuniões e em conversas sobre dinheiro: break even, foot the bill, side hustle, cook the books, pinch pennies e outras.',
   souvenir: { icon: '🎩', name: 'Ímã da cartola' },
   boss: { icon: '👨🏻‍💼', name: 'Mr. Whitaker, o tubarão das reuniões', about: 'Ele fechou negócios em três continentes e fala só por expressões. Só deixa você passar quando você entende cada frase dele numa reunião de cinco minutos.' },

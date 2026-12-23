@@ -3,6 +3,8 @@ import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { PackCircle } from '../components/PackPicture.tsx'
+import { deckPicture, packPicture } from '../components/pictures.ts'
+import { InfoIcon } from '../components/Info.tsx'
 import { Link, useNavigate } from 'react-router-dom'
 import { packs, phases } from '../content/index.ts'
 import { LEGS } from '../content/legs.ts'
@@ -11,7 +13,7 @@ import { useDevMode } from '../dev.ts'
 import { routeProgress, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { routeCities } from '../game/route.ts'
-import { COMING_SOON, fmt, fuelBonus, fuelLeft, ownsPack, packSlug, SHELVES, shelfKm, shelfOnTime, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
+import { COMING_SOON, fmt, PACK_SIZE, shelfOrder, fuelBonus, fuelLeft, ownsPack, packSlug, SHELVES, shelfKm, shelfOnTime, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
 import { buyDictationPack, buyPack, buyShopDeck, buySpareTire, buyVoucher, type BuyResult } from '../shop/store.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
@@ -50,8 +52,14 @@ export default function Shop() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">⛽ Parada no posto</p>
-      <h1 className="page-title">🏪 Lojinha do posto</h1>
-      <MoreText className="">Toda parada para abastecer tem uma lojinha de conveniência. Aqui o combustível que você ganha rodando vira pacotes de palavras de temas que ficam fora da rota, e estepes para não perder a sequência. A rota em si é sempre de graça, e dicas e tradução nunca custam ⛽.</MoreText>
+      <h1 className="page-title">🏪 Lojinha do posto <InfoIcon>
+        <span className="info-lines">
+          <span>Toda parada para abastecer tem uma lojinha de conveniência. Aqui o combustível que você ganha rodando vira pacotes de palavras de temas que ficam fora da rota, e estepes para não perder a sequência.</span>
+          <span>📦 <strong>Cada pacote tem {PACK_SIZE} palavras.</strong> Os temas grandes vêm em níveis (Saúde 1, 2, 3, 4), cada nível numa prateleira acima.</span>
+          <span>A rota em si é sempre de graça, e dicas e tradução nunca custam ⛽.</span>
+          <Link to="/manual?topico=painel-lojinha">📖 Ver no manual →</Link>
+        </span>
+      </InfoIcon></h1>
 
       <div className="card shop-balance">
         <span className="shop-balance-number">⛽ {fmt(fuel)}</span>
@@ -82,44 +90,42 @@ export default function Shop() {
         // Packs still being prepared (devOnly) only show in developer mode.
         const all = packs.filter((p) => p.shelf === shelf.shelf && (dev || !p.devOnly))
         // Bought packs leave the shelf and go to the Bagageiro.
-        const onShelf = all.filter((p) => !ownsPack(p.id, purchases)).sort((a, b) => a.name.localeCompare(b.name, 'pt'))
         const allDecks = SHOP_DECKS.filter((d) => d.shelf === shelf.shelf && (dev || !d.devOnly))
-        const decksOnShelf = allDecks.filter((d) => !ownsPack(shopDeckItemId(d.id), purchases))
+        // Packs and Who am I? decks together, by theme and level (Animais 1, Animais 2, Esportes 1…).
+        const items = shelfOrder([
+          ...all.filter((p) => !ownsPack(p.id, purchases)).map((pack) => ({ kind: 'pack' as const, theme: pack.theme, pack })),
+          ...allDecks.filter((d) => !ownsPack(shopDeckItemId(d.id), purchases)).map((deck) => ({ kind: 'deck' as const, theme: deck.theme, deck })),
+        ])
         const legInfo = LEGS.find((l) => l.cefr === shelf.opensAt)
         return (
           <details key={shelf.shelf} className="card shelf">
             <summary><h2>Prateleira {index + 1} · {shelf.icon} {shelf.name} <span className="muted">· {fmt(shelf.price)} ⛽ cada</span></h2></summary>
             {early && <Recommend when={`chegar ao trecho ${shelf.opensAt}${legInfo ? ` (${legInfo.name})` : ''} ou ter ${fmt(shelfKm(shelf.shelf))} km`} why="As palavras destes pacotes são de um nível mais avançado." />}
-            {onShelf.length > 0 && (
+            {items.length > 0 && (
               <ul className="packs">
-                {onShelf.map((pack) => (
-                    <li key={pack.id} className="pack">
-                      <p className="pack-title">{dev && <PackCircle packId={pack.id} name={pack.name} look="shelf" />}<span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.senses.length} palavras</span></p>
-                      <p>{pack.about}</p>
-                        <div className="pack-actions">
-                          <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
-                            onBuy={async () => {
-                              const result = await buyPack(pack, dev)
-                              if (result === 'ok') navigate(`/loja/${packSlug(pack)}`)
-                              else setMessage(explain(result))
-                            }} />
-                          <Link className="button" to={`/loja/${packSlug(pack)}`}>Ver as palavras</Link>
-                        </div>
-                    </li>
-                ))}
-              </ul>
-            )}
-            {decksOnShelf.length > 0 && (
-              <ul className="packs">
-                {decksOnShelf.map((deck) => (
-                  <li key={deck.id} className="pack">
-                    <p className="pack-title">{dev && <PackCircle packId={deck.id} name={deck.name} look="shelf" deck />}<span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong> <span className="muted">· 🕵️ Who am I? · {deck.cards.length} cartas</span></p>
-                    <p>{deck.about}</p>
+                {items.map((item) => item.kind === 'pack' ? (
+                  <li key={item.pack.id} className="pack">
+                    <ShelfItemHead id={item.pack.id} icon={item.pack.icon} item={item.pack} dev={dev} />
+                    <MoreText className="pack-about">{item.pack.about}</MoreText>
                     <div className="pack-actions">
                       <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
                         onBuy={async () => {
-                          const result = await buyShopDeck(deck.id, shelf.price, dev)
-                          if (result === 'ok') navigate(`/baralho/${deck.id}`)
+                          const result = await buyPack(item.pack, dev)
+                          if (result === 'ok') navigate(`/loja/${packSlug(item.pack)}`)
+                          else setMessage(explain(result))
+                        }} />
+                      <Link className="button" to={`/loja/${packSlug(item.pack)}`}>Ver as palavras</Link>
+                    </div>
+                  </li>
+                ) : (
+                  <li key={item.deck.id} className="pack">
+                    <ShelfItemHead id={item.deck.id} icon={item.deck.icon} item={item.deck} dev={dev} deck />
+                    <MoreText className="pack-about">{item.deck.about}</MoreText>
+                    <div className="pack-actions">
+                      <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
+                        onBuy={async () => {
+                          const result = await buyShopDeck(item.deck.id, shelf.price, dev)
+                          if (result === 'ok') navigate(`/baralho/${item.deck.id}`)
                           else setMessage(explain(result))
                         }} />
                     </div>
@@ -127,7 +133,7 @@ export default function Shop() {
                 ))}
               </ul>
             )}
-            {all.length + allDecks.length > 0 && onShelf.length + decksOnShelf.length === 0 && <p className="muted">Você já tem todos os pacotes desta prateleira. Eles estão no 🧳 Bagageiro.</p>}
+            {all.length + allDecks.length > 0 && items.length === 0 && <p className="muted">Você já tem todos os pacotes desta prateleira. Eles estão no 🧳 Bagageiro.</p>}
             {COMING_SOON[shelf.shelf].length > 0 && <p className="muted">Em breve: {[...COMING_SOON[shelf.shelf]].sort((a, b) => a.localeCompare(b, 'pt')).join(', ')}.</p>}
           </details>
         )
@@ -163,6 +169,24 @@ export default function Shop() {
         )}
       </details>
     </section>
+  )
+}
+
+/**
+ * The top of a pack or deck on the shelf: its picture (developer mode, while the pictures come with
+ * the illustrated map) or its emoji, beside three lines: theme and level, title and subtitle.
+ */
+function ShelfItemHead({ id, icon, item, dev, deck = false }: { id: string; icon: string; item: { name: string; theme: string; title: string; subtitle: string }; dev: boolean; deck?: boolean }) {
+  const picture = dev && (deck ? deckPicture(id) : packPicture(id))
+  return (
+    <div className="pack-head">
+      {picture ? <PackCircle packId={id} name={item.name} look="shelf" deck={deck} /> : <span className="pack-icon" aria-hidden="true">{icon}</span>}
+      <div className="pack-lines">
+        <span className="pack-theme">{item.theme}</span>
+        <strong className="pack-name">{item.title}</strong>
+        <span className="pack-subtitle">{item.subtitle}</span>
+      </div>
+    </div>
   )
 }
 

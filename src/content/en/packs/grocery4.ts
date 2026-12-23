@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Mercado 4, trocas e expressões de compras (shelf Premium). Level 4 of the Mercado e
 // compras theme. No word repeats the main route, its idioms or another pack. Original content
 // written for WordTrip.
 
-export const grocery4Pack: Pack = {
+export const grocery4Pack: PackSource = {
   id: 'en:pack:grocery-4',
   shelf: 'premium',
   devOnly: true,
   icon: '🎀',
-  name: 'Mercado 4: trocas e expressões de compras',
+  theme: 'Mercado 4',
+  title: 'Trocas',
+  subtitle: 'Devolução, crédito na loja e expressões de compras',
   about: 'O depois da compra (troca, crédito na loja, política de devolução) e as expressões de quem ama uma liquidação: bang for your buck, sell like hotcakes, retail therapy.',
   souvenir: { icon: '🥤', name: 'Ímã do copão de refrigerante' },
   boss: { icon: '🧑‍🦽', name: 'Walter, o rei das devoluções', about: 'Ele conhece a política de troca de cada loja da cidade de cor e nunca perde uma liquidação. Só deixa você passar quando você negocia uma troca com ele sem errar uma expressão.' },

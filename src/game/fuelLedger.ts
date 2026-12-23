@@ -23,7 +23,7 @@ export interface FuelEntry {
   /** `YYYY-MM-DD`, local. */
   date: string
   kind: FuelKind
-  /** What it was ("Buenos Aires", "🐶 Animais de estimação"); empty for the km of a study day. */
+  /** What it was ("Buenos Aires", "🐶 Animais 1 · Pets"); empty for the km of a study day. */
   label: string
   /** ⛽ in (positive) or out (negative). */
   amount: number

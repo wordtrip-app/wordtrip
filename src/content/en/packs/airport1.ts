@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Aeroporto 1, do check-in ao portão (shelf Do dia a dia). Level 1 of the Aeroporto
 // theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const airport1Pack: Pack = {
+export const airport1Pack: PackSource = {
   id: 'en:pack:airport-1',
   shelf: 'daily',
   devOnly: true,
   icon: '🛄',
-  name: 'Aeroporto 1: do check-in ao portão',
+  theme: 'Aeroporto 1',
+  title: 'Embarque',
+  subtitle: 'Do check-in ao portão',
   about: 'Tudo antes de entrar no avião: check-in, cartão de embarque, bagagem de mão e despachada, raio-x, conexão, duty-free e a esteira na chegada.',
   souvenir: { icon: '🧿', name: 'Ímã do olho grego do duty-free' },
   boss: { icon: '👴🏻', name: 'Seu Arlindo, que nunca tinha voado', about: 'Aos 78 anos ele vai pegar o primeiro avião da vida, para conhecer o neto em Boston. Só deixa você passar quando você explica cada placa do aeroporto sem deixar ele perder o voo.' },

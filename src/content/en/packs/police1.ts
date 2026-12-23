@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Polícia e justiça 1, crimes e polícia (shelf Especiais). Level 1 of the Polícia e
 // justiça theme. No word repeats the main route or another pack. Original content written for
 // WordTrip.
 
-export const police1Pack: Pack = {
+export const police1Pack: PackSource = {
   id: 'en:pack:police-1',
   shelf: 'special',
   devOnly: true,
   icon: '🔦',
-  name: 'Polícia 1: crimes e polícia',
+  theme: 'Polícia 1',
+  title: 'Crimes',
+  subtitle: 'Polícia, suspeitos e pistas',
   about: 'O vocabulário dos noticiários e das séries policiais: ladrão, assalto, suspeito, vítima, algemas, impressão digital, álibi, pista e golpe.',
   souvenir: { icon: '🍩', name: 'Ímã da rosquinha' },
   boss: { icon: '👮🏿‍♀️', name: 'Sargento Odete, da patrulha da madrugada', about: 'Ela patrulha a mesma estrada há 20 anos e já ouviu todas as desculpas. Só deixa você passar quando você conta direitinho, em inglês, o que aconteceu na cena do crime.' },

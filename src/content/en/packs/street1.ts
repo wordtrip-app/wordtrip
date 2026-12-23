@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Inglês das ruas 1, fala rápida e gírias comuns (shelf Especiais). Level 1 of the
 // Inglês das ruas theme. No word repeats the main route or another pack. Original content written
 // for WordTrip.
 
-export const street1Pack: Pack = {
+export const street1Pack: PackSource = {
   id: 'en:pack:street-1',
   shelf: 'special',
   devOnly: true,
   icon: '🛹',
-  name: 'Ruas 1: fala rápida e gírias comuns',
+  theme: 'Gírias 1',
+  title: 'Fala rápida',
+  subtitle: 'Gonna, wanna, dude e bucks',
   about: 'O inglês que os americanos falam de verdade: gonna, wanna, gotta, dunno, gimme, y\'all, ain\'t, dude, bucks e as gírias que todo mundo entende.',
   souvenir: { icon: '🥏', name: 'Ímã do frisbee' },
   boss: { icon: '🧑🏽', name: 'Dante, o skatista da praça', about: 'Ele fala rápido, engole metade das palavras e ri de quem só sabe o inglês do livro. Só deixa você passar quando você entende tudo de primeira, sem pedir para repetir.' },

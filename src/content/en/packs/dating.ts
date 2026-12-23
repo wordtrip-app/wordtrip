@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Namoro e relacionamentos (shelf Básicos). Original content written for WordTrip.
 
-export const datingPack: Pack = {
+export const datingPack: PackSource = {
   id: 'en:pack:dating',
   shelf: 'basic',
   icon: '💞',
-  name: 'Namoro e relacionamentos',
+  theme: 'Namoro 1',
+  title: 'Relacionamentos',
+  subtitle: 'Paquera, noivado e casamento',
   about: 'Paquera, namoro, noivado e casamento: falar de quem você gosta e entender as histórias de amor dos outros.',
   souvenir: { icon: '💌', name: 'Cartão de Dia dos Namorados' },
   boss: { icon: '💘', name: 'O Cupido da Praça', about: 'Ele flecha os casais da cidade, mas só empresta o arco para quem fala de amor sem tropeçar no inglês.' },

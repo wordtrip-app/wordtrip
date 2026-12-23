@@ -1,14 +1,16 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Saúde 3, hospital e emergência (shelf Especiais). Level 3 of the Saúde theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const health3Pack: Pack = {
+export const health3Pack: PackSource = {
   id: 'en:pack:health-3',
   shelf: 'special',
   icon: '🚑',
-  name: 'Saúde 3: hospital e emergência',
+  theme: 'Saúde 3',
+  title: 'Hospital',
+  subtitle: 'Pronto-socorro, cirurgia e primeiros socorros',
   about: 'Pronto-socorro, ambulância, cirurgia, primeiros socorros e as palavras para pedir ajuda numa emergência.',
   souvenir: { icon: '🚑', name: 'Ímã da ambulância' },
   boss: { icon: '🧑‍🚒', name: 'O Socorrista da Rodovia', about: 'Ele chega primeiro em todo acidente da estrada. Só deixa você ajudar quando você entende cada ordem dele.' },

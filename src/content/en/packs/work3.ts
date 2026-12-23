@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Trabalho 3, RH e contratos (shelf Premium). Level 3 of the Trabalho theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const work3Pack: Pack = {
+export const work3Pack: PackSource = {
   id: 'en:pack:work-3',
   shelf: 'premium',
   devOnly: true,
   icon: '📑',
-  name: 'Trabalho 3: RH e contratos',
+  theme: 'Trabalho 3',
+  title: 'RH',
+  subtitle: 'Salário, benefícios e contratos',
   about: 'A conversa com o RH: folha de pagamento, benefícios, comissão, avaliação de desempenho, licenças, cláusulas do contrato e demissão.',
   souvenir: { icon: '🖋️', name: 'Ímã da caneta-tinteiro' },
   boss: { icon: '👨‍💼', name: 'O Chefe do RH', about: 'Ele guarda os contratos de todo mundo que trabalha na estrada. Só entrega a caneta para você assinar quando você entende cada cláusula em inglês.' },

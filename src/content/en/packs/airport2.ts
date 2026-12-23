@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Aeroporto 2, a bordo: piloto e comissários (shelf Especiais). Level 2 of the Aeroporto
 // theme, with the cabin announcements. No word repeats the main route or another pack. Original
 // content written for WordTrip.
 
-export const airport2Pack: Pack = {
+export const airport2Pack: PackSource = {
   id: 'en:pack:airport-2',
   shelf: 'special',
   devOnly: true,
   icon: '🛬',
-  name: 'Aeroporto 2: a bordo, piloto e comissários',
+  theme: 'Aeroporto 2',
+  title: 'A bordo',
+  subtitle: 'Piloto, comissários e pouso',
   about: 'Dentro do avião: mesinha, bagageiro, saída de emergência, máscara de oxigênio, decolagem e pouso, e os avisos do piloto e dos comissários pelo alto-falante.',
   souvenir: { icon: '🎈', name: 'Ímã do balão' },
   boss: { icon: '👩🏼‍✈️', name: 'Capitã Renata, a voz do alto-falante', about: 'Ela pilota há 25 anos e fala no microfone chiado como se contasse um segredo. Só deixa você desembarcar quando você entende cada aviso dela e da tripulação.' },

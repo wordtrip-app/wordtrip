@@ -1,14 +1,16 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Esportes 3, Olimpíadas (shelf Especiais). Level 3 of the Esportes theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const sports3Pack: Pack = {
+export const sports3Pack: PackSource = {
   id: 'en:pack:sports-3',
   shelf: 'special',
   icon: '🏅',
-  name: 'Esportes 3: Olimpíadas',
+  theme: 'Esportes 3',
+  title: 'Olimpíadas',
+  subtitle: 'Modalidades, pódio e recordes',
   about: 'As modalidades, a cerimônia, o pódio e os recordes: o vocabulário para assistir aos Jogos em inglês.',
   souvenir: { icon: '🏅', name: 'Ímã do pódio' },
   boss: { icon: '🎙️', name: 'O Narrador Olímpico', about: 'Ele narra tudo como se fosse final olímpica, até a fila do posto. Só entrega o microfone quando você acerta o nome de cada modalidade.' },

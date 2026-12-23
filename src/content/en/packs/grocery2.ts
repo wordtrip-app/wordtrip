@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Mercado 2, corredores e setores (shelf Do dia a dia). Level 2 of the Mercado e compras
 // theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const grocery2Pack: Pack = {
+export const grocery2Pack: PackSource = {
   id: 'en:pack:grocery-2',
   shelf: 'daily',
   devOnly: true,
   icon: '🧴',
-  name: 'Mercado 2: corredores e setores',
+  theme: 'Mercado 2',
+  title: 'Corredores',
+  subtitle: 'Laticínios, congelados, limpeza e higiene',
   about: 'Um passeio pelos corredores: laticínios, congelados, enlatados, limpeza, higiene, bebê e pet, até a farinha e o ketchup.',
   souvenir: { icon: '🧻', name: 'Ímã do rolo de papel' },
   boss: { icon: '🧒🏻', name: 'Joaquim, o menino do carrinho', about: 'Ele tem 8 anos e empurra o carrinho da mãe como um piloto de corrida. Só deixa você passar quando você acha cada coisa da lista no corredor certo.' },
