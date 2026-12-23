@@ -54,6 +54,10 @@ export interface GrammarQuestion {
   note?: string
   /** Words to hear side by side after answering (the two sides of a pronunciation pair). */
   compare?: string[]
+  /** "Suas frases" (Oficina): 📌 a card sentence as it is, 🔀 a variation of one. */
+  source?: 'original' | 'variation'
+  /** "Suas frases": the card sentence a variation came from, filled, with its translation. */
+  origin?: { full: string; pt?: string }
 }
 
 type Rng = () => number

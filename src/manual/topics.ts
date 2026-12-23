@@ -457,6 +457,7 @@ export const MANUAL: ManualGroup[] = [
           'A âncora (uma associação sua) aparece no card quando a palavra volta nas revisões. No A1, cada palavra traz uma 💡 sugestão.',
           '**⚓ Minhas âncoras:** todas as suas âncoras, separadas por tema, com busca, para ✏️ editar ou 🗑️ apagar.',
           '**🩺 Reforço sob medida:** quando o mesmo erro de forma (como a 3ª pessoa sem -s) se repete 5 vezes em 30 dias, em pelo menos 2 dias, a Oficina indica 10 frases daquele assunto na 📝 Gramática. Acertando 80% numa rodada, o aviso some.',
+          '**🎯 Treinar com as suas frases:** no Reforço, um treino digitado com as frases dos cards em que você mais erra aquela forma. Algumas vêm como estão no card; as outras são variações delas, com outra pessoa, a negativa e a pergunta (no presente simples). Depois de cada resposta aparece a frase original do card.',
           `Com 10 palavras consertadas, aparece o 🧰 **Zé Ferrugem** com um mini chefão delas. Vencendo, +${RIVAL_FUEL} ⛽.`,
         ],
       },

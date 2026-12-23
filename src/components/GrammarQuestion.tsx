@@ -39,7 +39,9 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
 
   return (
     <div className="card study">
-      <p className="muted">{topic.icon} {topic.label}</p>
+      {question.source
+        ? <p className="own-source">{question.source === 'original' ? '📌 Sua frase' : '🔀 Variação de uma frase sua'}</p>
+        : <p className="muted">{topic.icon} {topic.label}</p>}
       <p className="sentence">{question.text}</p>
       {question.hint && <p className="muted">{question.hint}</p>}
       {result === null ? (choosing ? (
@@ -73,7 +75,8 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
             <p className="big-prompt"><strong>{question.answer.split(' /')[0]}</strong> <span className="ipa">/{question.answer.split(' /')[1]}</span></p>
           )}
           <p className="sentence">{question.full}</p>
-          <p className="translation"><Flag country="BR" /> {question.translation}</p>
+          {question.translation && <p className="translation"><Flag country="BR" /> {question.translation}</p>}
+          {question.origin && <p className="own-origin muted">📌 No seu card: {question.origin.full}{question.origin.pt && <><br /><Flag country="BR" /> {question.origin.pt}</>}</p>}
           {canSpeak() && (
             <div className="audio-row">
               <button onClick={() => speak(question.full, accent)}>🔊 Ouvir</button>
