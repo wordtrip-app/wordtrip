@@ -12,13 +12,21 @@ import { SchoolIcon } from './MotorhomeIcon.tsx'
  * Cover and line stay frozen at the top while the page scrolls; the page's own sticky bars sit
  * under them (--cover-h). Developer mode only until the illustrated map is released.
  */
-export default function PageCover() {
+/**
+ * A page outside the Autoescola and Painel buttons that has a cover too, drawn by the page itself
+ * (only on its main screen): the 🎧 Ditado's Treino livre and the map's 📋 Roteiro.
+ */
+export type CoverPage = { id: string; icon: string; label: string; block: BlockId | 'map' }
+
+export default function PageCover({ page }: { page?: CoverPage }) {
   const { pathname } = useLocation()
   const dev = useDevMode()
   const ref = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLSpanElement>(null)
-  const block = (Object.keys(BLOCKS) as BlockId[]).find((b) => BLOCKS[b].some((x) => x.to === pathname))
-  const button = block && BLOCKS[block].find((x) => x.to === pathname)
+  const found = (Object.keys(BLOCKS) as BlockId[]).find((b) => BLOCKS[b].some((x) => x.to === pathname))
+  const own = found && BLOCKS[found].find((x) => x.to === pathname)
+  const button = page ?? (own && found ? { ...own, block: found } : undefined)
+  const block = button?.block
   const src = dev && button ? coverPicture(button.id) : null
 
   useLayoutEffect(() => {
@@ -52,7 +60,7 @@ export default function PageCover() {
     <div className="page-cover" ref={ref}>
       <img src={src} alt="" />
       <p className="page-cover-title">
-        <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : BLOCK_TITLE[block]} ·</small>
+        <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : block === 'map' ? '🗺️ Mapa' : BLOCK_TITLE[block]} ·</small>
         <strong>{button.icon} {button.label}</strong>
         <span ref={end} />
       </p>
