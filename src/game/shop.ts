@@ -37,7 +37,7 @@ export const SHELVES: ShelfInfo[] = [
 /** What is coming on the shelves that have no packs yet (shown as "em breve"). */
 export const COMING_SOON: Record<Shelf, string[]> = {
   basic: [],
-  daily: ['Igreja e fé', 'Cozinha'],
+  daily: ['Cozinha'],
   special: [],
   premium: [],
 }

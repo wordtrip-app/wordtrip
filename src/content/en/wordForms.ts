@@ -154,7 +154,7 @@ const NOT_COMPARED = new Set(`
   long-running star-studded insolvent fraudulent overvalued high-stakes larger-than-life neon-lit
   round-the-clock jam-packed record-breaking hard-earned unobstructed
   binding broke lit sus bussin mid shook all-inclusive dubbed trending half-baked
-`.trim().split(/\s+/).concat(['open source', 'hop-on hop-off']))
+`.trim().split(/\s+/).concat(['open source', 'hop-on hop-off', 'Catholic', 'Protestant', 'Jewish', 'evangelical', 'kosher', 'halal', 'secular']))
 
 /** Two-syllable adjectives that take -er/-est. */
 const TAKES_ER = new Set(['quiet', 'clever', 'narrow', 'shallow', 'gentle', 'simple', 'humble', 'sour', 'tender'])
