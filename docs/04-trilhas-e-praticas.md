@@ -395,6 +395,21 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   ⚔️ mini chefão igual ao da música (até 20 perguntas, abre com 100% vistas, 80% amarelas ou
   verdes e 30% verdes; 🥇 70%, 🥈 50%, 🥉 30%; tentativas em `deck.bossTries`, fora de ⛽, Provas, 💎
   e 💯), "Ver as N palavras" e ✏️ Editar o baralho no Diário.
+- **📤 Compartilhar um baralho** (regras em `src/deck/share.ts`): na página do baralho, uma folha diz o
+  que vai e o que não vai, mostra as frases e pergunta se assina com o nome; o app cria
+  `wordtrip-baralho-<nome>.txt` (uma linha em português + JSON; `.txt` porque o Chrome não
+  compartilha `.json`) e abre o compartilhar do celular, ou baixa o arquivo. Palavra própria vai
+  inteira; palavra 📍 vai só como id do sentido. Não vão: progresso, medalha, âncoras, imagens,
+  gravações, mudanças da Funilaria, origem das palavras, texto e 📋 Sobras do Passeio. Músicas do
+  📻 Rádio não têm compartilhar (direito autoral da letra).
+- **📂 Carregar baralho recebido** (Diário, em 🗂️ Meus baralhos): lê e confere o arquivo (errado,
+  estragado ou de versão mais nova: avisa e não muda nada) e abre `/diario/baralho/recebido`
+  (`DeckReceived`), onde se troca o nome e se desmarca palavras antes de guardar
+  (`saveReceivedDeck`). Entra sempre nos 🔖 Achados, com `deck.from` ("enviado por"). Palavra nova
+  começa do zero; 📍 da rota usa o card da rota (adiantado, ou com a cor que já tem); repetida no
+  Diário vem desmarcada; 📍 que já está em outro baralho ou Passeio fica lá e não pode ser marcada;
+  📍 que o app ainda não conhece fica de fora, com aviso. Menos de 10 marcadas viram prontas, fora
+  de baralho. Carregar não dá km.
 - **Prontas, por letra** (no card 🎴 Montar baralho): um retrátil por letra (`groupByLetter`: só letras com palavra, sem acento,
   "#" no fim), todos fechados, palavras em ordem alfabética; ao lado, "N palavras · X% ✔️"
   (acertos das respostas, sem provas). Cada palavra mostra o semáforo com o tom (`ToneBadge`).

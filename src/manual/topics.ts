@@ -628,6 +628,15 @@ export const MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'compartilhar-baralho',
+        title: '📤 Compartilhar um baralho',
+        bullets: [
+          'Na página do baralho, no 🧤 Porta-luvas, **📤 Compartilhar o baralho** cria um arquivo e abre o compartilhar do celular (no computador, o arquivo é baixado). Vão as palavras, frases, significados e traduções. Seu progresso, âncoras, imagens, gravações e onde você achou cada palavra ficam com você.',
+          'Para carregar um baralho que você recebeu, salve o arquivo no aparelho e use **📂 Carregar baralho recebido**, em 🗂️ Meus baralhos, no Diário. O app mostra tudo antes de guardar: dá para trocar o nome e desmarcar palavras.',
+          'O baralho entra nos 🔖 Achados e as palavras novas começam do zero. Palavra 📍 da rota usa o card da rota, mesmo de uma cidade em que você ainda não chegou. Palavra que você já tem no Diário vem desmarcada. Com menos de 10 marcadas, elas vão para as prontas, fora de baralho.',
+        ],
+      },
+      {
         id: 'passeio',
         title: '🛣️ Fazer um passeio',
         bullets: [

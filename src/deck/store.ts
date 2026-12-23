@@ -1,5 +1,7 @@
-import { db, type Deck } from '../db/db.ts'
+import { db, type Deck, type ExplorerEntry } from '../db/db.ts'
 import { decksOf, deckName, DECK_SHELVES, type Shelf } from './deck.ts'
+import { getSense } from '../content/index.ts'
+import { becomesDeck, wordStatus, type SharedWord } from './share.ts'
 
 // Saving the 🧤 Porta-luvas decks (see deck.ts for the rules).
 
@@ -59,4 +61,35 @@ export async function saveDeckBossTry(id: number, t: { at: Date; correct: number
   const d = await db.detours.get(id)
   if (!d?.deck) return
   await db.detours.update(id, { deck: { ...d.deck, bossTries: [...(d.deck.bossTries ?? []), t] } })
+}
+
+/**
+ * Saves the ticked words of a received deck (see share.ts) as a new 🔖 Achados deck, or as loose
+ * ready words when they are too few for one. A 📍 word waiting loose in the Diário moves into the
+ * deck; one already in a deck stays there. Returns the deck's id, or undefined without a deck.
+ */
+export async function saveReceivedDeck(input: { name: string; from?: string; words: SharedWord[] }): Promise<number | undefined> {
+  return db.transaction('rw', db.detours, db.explorer, async () => {
+    const rows = await db.detours.toArray()
+    const entries = await db.explorer.toArray()
+    const words = input.words.filter((w) => wordStatus(w, entries, rows) !== 'taken')
+    const name = deckName(input.name, await shelfNames('finds'), DECK_SHELVES.finds.base)
+    const now = new Date()
+    const deck: Deck = { shelf: 'finds', from: input.from }
+    const detourId = becomesDeck(words.length) ? ((await db.detours.add({ name, textWords: 0, deck, createdAt: now })) as number) : undefined
+    const source = `Baralho “${name}”${input.from ? `, de ${input.from}` : ''}`
+    const fresh: ExplorerEntry[] = []
+    for (const w of words) {
+      const loose = w.senseId !== undefined ? entries.find((e) => e.senseId === w.senseId && e.detourId === undefined) : undefined
+      if (loose) {
+        if (detourId !== undefined) await db.explorer.update(loose.id!, { detourId })
+        continue
+      }
+      const word = w.custom?.lemma ?? getSense(w.senseId!)?.lemma ?? ''
+      const entry: ExplorerEntry = { word, source, status: 'ready', createdAt: now, ...(w.custom ? { custom: w.custom } : { senseId: w.senseId }) }
+      fresh.push(detourId === undefined ? entry : { ...entry, detourId })
+    }
+    await db.explorer.bulkAdd(fresh)
+    return detourId
+  })
 }

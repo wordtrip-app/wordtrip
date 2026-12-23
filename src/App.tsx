@@ -58,6 +58,7 @@ import Garage from './screens/Garage.tsx'
 import AppInvite from './components/AppInvite.tsx'
 import FeatureGate from './components/FeatureGate.tsx'
 import DeckBuilder from './screens/DeckBuilder.tsx'
+import DeckReceived from './screens/DeckReceived.tsx'
 import DeckScreen from './screens/DeckScreen.tsx'
 import Glovebox from './screens/Glovebox.tsx'
 import Settings from './screens/Settings.tsx'
@@ -133,6 +134,7 @@ export default function App() {
             <Route path="/diario" element={<Journal />} />
             <Route path="/diario/completar/:id" element={<ExplorerForm />} />
             <Route path="/diario/baralho/novo" element={<DeckBuilder />} />
+            <Route path="/diario/baralho/recebido" element={<DeckReceived />} />
             <Route path="/diario/baralho/:id" element={<DeckBuilder />} />
             <Route path="/porta-luvas" element={<FeatureGate id="glovebox"><Glovebox /></FeatureGate>} />
             <Route path="/porta-luvas/:id" element={<FeatureGate id="glovebox"><DeckScreen /></FeatureGate>} />
