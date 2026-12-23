@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.190 | 22/12 | #PRNUM | Conteúdo | Pacotes Mercado 1 a 4 e Aeroporto 1 e 2 (só no modo desenvolvedor); plano dos pacotes que faltam e card de passagem da Bíblia no docs/10 |
 | 1.189 | 23/12 | #275 | Novidade | Modo desenvolvedor: 📸 Álbum da viagem no Roteiro e no mapa, 9 fotos da equipe tiradas ao vencer o chefão da cidade (e o Chefão Final), com sombras, foto grande e compartilhar |
 | 1.188 | 23/12 | #274 | Novidade | Modo desenvolvedor: copiloto e até 2 pets; Personagens em Ajustes com 👥 Conhecer (grade em blocos + janela com curiosidade) e 🎮 Escolher (barra + carrossel); Dora, Rex e Fifi; tom pastel próprio atrás de cada rosto |
 | 1.187 | 23/12 | #273 | Conteúdo | Lojinha (só no modo desenvolvedor): baralhos Capitais 1 (Especiais) e 2 (Premium) do Who am I?, 30 cartas cada, com bandeira do país e botão Traduzir como os Países |
