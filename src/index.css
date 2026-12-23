@@ -85,6 +85,15 @@ button:disabled, .button.disabled { opacity: 0.5; cursor: default; }
 .gap { display: inline-block; min-width: 3ch; padding: 0 6px; border-bottom: 2px solid var(--primary); font-weight: 600; letter-spacing: 0.05em; }
 .gap-ok { color: var(--green); border-color: var(--green); }
 .gap-wrong { color: var(--red); border-color: var(--red); }
+/* Bible passages: numbered blanks, the active one in yellow (alternatives and Dica act on it). */
+.passage-text { line-height: 1.9; }
+.gap-number { font-size: 0.7em; margin-left: 2px; color: var(--muted); letter-spacing: 0; }
+.gap[role="button"] { cursor: pointer; }
+.gap-active { background: #fef3c7; color: #0f172a; border-color: #d97706; border-radius: 4px; }
+.passage-inputs { gap: 8px; }
+.passage-inputs input.input-active { border-color: #d97706; box-shadow: 0 0 0 2px #fde68a; }
+.choice.choice-picked { border-color: var(--primary); font-weight: 700; }
+.passage-ref { display: flex; align-items: center; gap: 6px; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; }
 .tools button { flex: 1; padding: 8px; font-size: 0.9rem; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
