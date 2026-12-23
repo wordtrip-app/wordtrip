@@ -54,8 +54,10 @@ export const CITY_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i
 export const BOSS_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i) => i + 1)
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [
-  'clothes', 'dating', 'dating-2', 'family', 'family-2', 'health-1', 'health-2', 'health-3', 'health-4', 'hobbies', 'holidays-1', 'holidays-2', 'home-1', 'home-2',
-  'music', 'music-2', 'music-3', 'pets', 'school-1', 'school-2', 'sports', 'sports-2', 'sports-3', 'sports-4', 'wild-animals', 'work-1', 'work-2', 'work-3',
+  'airport-1', 'airport-2', 'business-1', 'business-2', 'clothes', 'dating', 'dating-2', 'family', 'family-2', 'grocery-1', 'grocery-2', 'grocery-3', 'grocery-4',
+  'health-1', 'health-2', 'health-3', 'health-4', 'hobbies', 'holidays-1', 'holidays-2', 'home-1', 'home-2', 'music', 'music-2', 'music-3', 'pets',
+  'police-1', 'police-2', 'salon-1', 'salon-2', 'school-1', 'school-2', 'sports', 'sports-2', 'sports-3', 'sports-4', 'street-1', 'street-2',
+  'tech-1', 'tech-2', 'travel-1', 'travel-2', 'travel-3', 'wild-animals', 'work-1', 'work-2', 'work-3',
 ]
 /** Who am I? decks (the game's own and the shop's) that already have a picture (public/mapa/baralhos/<deck>.webp). */
 export const DECK_PICTURES: readonly string[] = ['places', 'jobs', 'food', 'home', 'screen', 'business', 'countries-1', 'countries-2', 'countries-3', 'countries-4']

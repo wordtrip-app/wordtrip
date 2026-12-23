@@ -71,6 +71,7 @@ import { applySpareTires } from './shop/store.ts'
 import { autoSync } from './sync/sync.ts'
 import { resetOldNumbersTrail } from './numbers/store.ts'
 import PageCover from './components/PageCover.tsx'
+import { useDevMode } from './dev.ts'
 
 const tabs = [
   { to: '/', label: 'Início', icon: '🏠' },
@@ -83,6 +84,8 @@ const tabs = [
 
 export default function App() {
   const { pathname } = useLocation()
+  // Developer mode: the 🗺️ Mapa tab opens the illustrated map, the roteiro is a tab inside it.
+  const dev = useDevMode()
   useLongText()
   useEffect(() => { void getSettings().then((s) => { setVoiceGenders(s.voices); setSecondRate(s.secondRate) }) }, [])
   // Wrapped in an object so "still loading" (undefined) differs from "no profile yet".
@@ -181,7 +184,8 @@ export default function App() {
       </main>
       <nav className="tabbar" aria-label="Navegação principal">
         {tabs.map((t) => (
-          <NavLink key={t.to} to={t.to} end={t.to === '/'} className="tab" onClick={(e) => { if (!mayLeave()) e.preventDefault() }}>
+          <NavLink key={t.to} to={dev && t.to === '/mapa' ? '/mapa-ilustrado' : t.to} end={t.to === '/'}
+            className={({ isActive }) => `tab${isActive || (dev && t.to === '/mapa' && pathname.startsWith('/mapa')) ? ' active' : ''}`} onClick={(e) => { if (!mayLeave()) e.preventDefault() }}>
             <span aria-hidden="true">{t.icon}</span>
             <span>{t.label}</span>
           </NavLink>

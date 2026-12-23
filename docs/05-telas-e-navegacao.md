@@ -295,8 +295,10 @@ construção).
 ## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
 
 Em construção: fora do modo desenvolvedor a rota volta para Ajustes (`components/DevOnly.tsx`).
-No modo desenvolvedor, o topo desta página e da página 🗺️ Mapa da jornada ganha duas abas
-(`components/MapTabs.tsx`, nomes provisórios): 🗺️ Mapa (o ilustrado) e 📋 Roteiro (a lista atual).
+No modo desenvolvedor, o botão 🗺️ Mapa da barra de baixo abre esta página (o mapa ilustrado vira a
+página principal do mapa; o botão fica aceso também no Roteiro), e o topo desta página e da página
+🗺️ Mapa da jornada ganha duas abas (`components/MapTabs.tsx`, nomes provisórios): 🗺️ Mapa (o
+ilustrado) e 📋 Roteiro (a lista atual), que passa a ser aberta por aqui.
 No Roteiro as abas ficam presas no topo ao rolar.
 Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`). Regras em
 `game/illustratedMap.ts`, posições em `content/illustratedMap.ts`.
