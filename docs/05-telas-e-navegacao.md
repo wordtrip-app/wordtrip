@@ -340,7 +340,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   Toda página da Autoescola e do Painel tem o seu ⓘ no título (resumo da página). No fim da linha,
   **‹ ›** levam à página anterior e à próxima, na ordem das janelas do mapa: os botões abertos da
   Autoescola e depois os do Painel (com a ordem que o aluno escolheu), dando a volta do último ao
-  primeiro (`pageSequence`/`pageNeighbours` em `game/practice.ts`). A linha diminui a letra (até 70%) para o nome caber; só depois disso corta com "…". No Painel, a linha diz só "🎛️ Painel". Duas páginas fora
+  primeiro (`pageSequence`/`pageNeighbours` em `game/practice.ts`). A linha diminui a letra (até 70%, `useFitTitle`/`fitTitle` em `components/fitTitle.ts`, usado também pela capa de Conhecer os personagens) para o nome caber; só depois disso corta com "…". No Painel, a linha diz só "🎛️ Painel". Duas páginas fora
   dos botões também têm capa, desenhada pela própria página (`PageCover page={…}`, só na tela
   principal): o 🎧 Treino livre do Ditado (mesma capa do Ditado; as ‹ › são as do Ditado) e o 📋 Roteiro (capa `roteiro`,
   linha "🗺️ Mapa · 📋 Roteiro"; as abas do mapa ficam presas logo abaixo, e a cidade aberta ao

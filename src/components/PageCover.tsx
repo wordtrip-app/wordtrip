@@ -5,6 +5,7 @@ import { getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { BLOCKS, pageNeighbours, pageSequence, type BlockId } from '../game/practice.ts'
 import { useTripState } from '../game/useTrip.ts'
+import { fitTitle } from './fitTitle.ts'
 import { coverPicture } from './pictures.ts'
 import { SchoolIcon } from './MotorhomeIcon.tsx'
 
@@ -43,17 +44,7 @@ export default function PageCover({ page }: { page?: CoverPage }) {
     root.classList.add('has-page-cover')
     // Where the page's ⓘ goes: right after the page's name.
     const measure = () => {
-      // The line shrinks its letters until the whole page name fits (down to 70%).
-      const line = el.querySelector<HTMLElement>('.page-cover-title')
-      const name = line?.querySelector('strong')
-      if (line && name) {
-        let scale = 1
-        line.style.setProperty('--fit', '1')
-        while (name.scrollWidth > name.clientWidth + 1 && scale > 0.7) {
-          scale -= 0.05
-          line.style.setProperty('--fit', String(scale))
-        }
-      }
+      fitTitle(el.querySelector<HTMLElement>('.page-cover-title'))
       root.style.setProperty('--cover-h', `${el.offsetHeight}px`)
       const box = end.current?.getBoundingClientRect()
       if (box) {
