@@ -4,6 +4,8 @@
 // The scenes (public/mapa/cenarios/<id>.webp, 3:4, no people) leave an empty ground on one side,
 // and the app stands the team there. Ids are stable.
 
+import { legOfCity } from './illustratedMap.ts'
+
 export interface AlbumPhoto {
   id: string
   /** The place, as the caption shows it. */
@@ -41,6 +43,23 @@ export function albumDates(route: { number: number; phaseId: string }[], beatenA
     if (at) dates.set(photo.id, at)
   }
   return dates
+}
+
+/**
+ * How a photo shows in the album: taken (in color); waiting, in the leg the learner is in or one
+ * already reached (grey, with the team already in the scene); or locked, in a leg ahead (🔒, no
+ * picture). frontier = the first city whose boss is not beaten yet (81 after the last one).
+ */
+export type PhotoLook = 'taken' | 'waiting' | 'locked'
+export function photoLook(photo: AlbumPhoto, taken: boolean, frontier: number): PhotoLook {
+  if (taken) return 'taken'
+  const legFirst = legOfCity(photo.city ?? 80).first
+  return legFirst <= legOfCity(Math.min(frontier, 80)).first ? 'waiting' : 'locked'
+}
+
+/** The first city of the route (1–80) whose boss is not beaten yet; 81 when all are. */
+export function firstUnbeaten(route: { number: number; phaseId: string }[], beatenAt: Map<string, Date>): number {
+  return route.find((c) => !beatenAt.has(c.phaseId))?.number ?? 81
 }
 
 /** The photo a city's boss takes, if any. */

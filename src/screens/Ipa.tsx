@@ -90,7 +90,7 @@ export default function Ipa() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🏕️ Trilha de IPA no camping</h1>
+      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os 39 sons do inglês em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos (ship × sheep). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
         como /ʃɪp/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o

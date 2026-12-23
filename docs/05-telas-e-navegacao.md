@@ -55,8 +55,12 @@ O nome do viajante e o do pet são opcionais: em branco, valem os nomes padrão 
 desenhado tem o seu, 🧔 = Beto, 👩 = Lara; cachorro Caramelo, gato Mia; `game/traveler.ts`), e
 Ajustes também volta ao padrão se o campo ficar vazio.
 
-**Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro e em Ajustes, os
-emojis viram 21 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
+**Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro, o passo "Quem vai na
+viagem?" usa o mesmo seletor do 🎮 Escolher (`TeamPicker` em `screens/Characters.tsx`: barra
+Motorista | Copiloto | Pet 1 | Pet 2 e carrossel com a história do personagem embaixo; a equipe só é
+salva no fim do cadastro), seguido do nome do pet e de uma nota com o caminho para conhecer os
+personagens depois (Ajustes → Viajante e motorhome → 👥 Conhecer, que não aparece no cadastro). Em
+Ajustes, os emojis viram 21 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
 resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imagens em
 `public/mapa/personagens/`, com o corpo inteiro e o círculo `-c` de fundo transparente; cada
 personagem tem o seu tom pastel atrás do rosto, `faceTint` em `components/pictures.ts`, o mesmo em
@@ -169,7 +173,9 @@ copiloto, Pet 1 e Pet 2, os que estiverem escolhidos) em lugares marcantes. Cada
 vencer o chefão da cidade dela: Rio de Janeiro (3), Foz do Iguaçu (12), Santiago (16), Machu Picchu
 (19), Santa Fe · Rota 66 (39), Las Vegas (42), Banff (55) e Brooklyn (74); a última, em Times Square,
 ao vencer o Chefão Final. Grade de polaroides (3 por linha): tiradas em cor com o lugar e a data;
-as outras em cinza com 🔒, o lugar e a cidade. Tocar abre a foto grande (nomes da equipe, lugar,
+as do trecho em que o aluno está (ou de um trecho já alcançado) em cinza, já com a equipe na cena,
+o lugar e a cidade; as dos trechos seguintes só com 🔒 no lugar da imagem (`photoLook`, pela primeira
+cidade com chefão ainda não vencido). Tocar abre a foto grande (nomes da equipe, lugar,
 motorhome e data), com 📤 Compartilhar (imagem ilustrada, tipo `album` em `share/drawArt.ts`),
 Fechar e ‹ › (ou deslizar) entre as fotos tiradas. A equipe fica no lado livre do chão (`side`), em
 uma de duas poses (`pose`: quem fica espelhado, de frente para o outro, e onde ficam os pets); cada
@@ -329,7 +335,9 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   menor e cinza e o nome curto da página ("🚗 Autoescola · 📝 Gramática ⓘ"). O título próprio da
   página (marcado `page-title`) some e o ⓘ dele vai para o fim dessa linha. Capa e linha ficam presas
   no topo, com sombra suave; as barras presas da própria página (legendas da Gramática e do Rádio)
-  ficam logo abaixo (`--cover-h`). Arquivos: `components/PageCover.tsx`, imagens em
+  ficam logo abaixo (`--cover-h`). No computador (mouse e janela com 700 px ou mais), a capa tem
+  metade da altura (6:1), porque presa no topo ela tomava muito da janela; no celular segue 3:1.
+  Toda página da Autoescola e do Painel tem o seu ⓘ no título (resumo da página). Arquivos: `components/PageCover.tsx`, imagens em
   `public/mapa/capas/<nome>.webp` e o recorte redondo `<nome>-c.webp`, lista em
   `components/pictures.ts` (capa recortada de novo ganha nome novo, `-v2`, e mantém o recorte
   redondo original). No modo desenvolvedor, o 🚗 da Autoescola vira uma placa amarela 3D de
@@ -353,7 +361,8 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
   (retrato, nome, "🏆 Vencido · dd/mm/aa" com a data da primeira vitória, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
   aduana e o Tio Sam abrem a mesma janela com o retrato.
-- **Zoom** só com dois dedos ou a roda do mouse (o mouse também arrasta). Os alfinetes mantêm o
+- **Zoom** só com dois dedos, Ctrl + roda do mouse ou o gesto de pinça do touchpad (o mouse também
+  arrasta). A roda sozinha rola como em qualquer página (o mapa e depois a página). Os alfinetes mantêm o
   tamanho e se afastam.
 - **🧪 Simular:** régua de 0 a 80 chefões vencidos para ver o mapa em qualquer ponto da viagem
   (↺ volta para a viagem real). O 🧪 no canto do título esconde a régua, para ver a página como o

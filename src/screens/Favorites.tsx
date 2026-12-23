@@ -1,4 +1,5 @@
 import MoreText from '../components/MoreText.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -43,7 +44,7 @@ export default function Favorites() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🎛️ Painel do motorhome</p>
-      <h1 className="page-title">⭐ Favoritos</h1>
+      <h1 className="page-title">⭐ Favoritos <InfoIcon>As palavras que você guardou tocando na ☆ do card, com busca por qualquer palavra que você já viu. O 🎯 Treinar favoritos traz frases para completar e não muda as revisões. Tocar numa favorita abre o card dela.</InfoIcon></h1>
       <MoreText>As palavras que você marcou com a ☆ no card (depois de responder) ou no Dicionário. Busque qualquer palavra que você já viu, da viagem ou das trilhas da Autoescola, para marcar ou desmarcar. Toque na palavra para abrir o card dela.</MoreText>
       <Search seen={seen} accent={accent} />
       {mine.length === 0 ? (

@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Profile } from '../db/db.ts'
-import { ALBUM, albumDates, albumLayout, shadowOf, type AlbumPhoto, type Team } from '../game/album.ts'
+import { ALBUM, albumDates, albumLayout, firstUnbeaten, photoLook, shadowOf, type AlbumPhoto, type PhotoLook, type Team } from '../game/album.ts'
 import { finalTrophyAt } from '../game/finalBoss.ts'
 import { routeCities } from '../game/route.ts'
 import { copilotOf, mainPetOf, secondPetOf, travelerOf } from '../game/traveler.ts'
@@ -27,17 +27,19 @@ export function teamOf(profile: Profile): { team: Team; names: string } {
   return { team, names }
 }
 
-export type AlbumItem = { photo: AlbumPhoto; at?: Date }
+export type AlbumItem = { photo: AlbumPhoto; at?: Date; look: PhotoLook }
 
-/** The nine photos with the day each was taken (none yet: locked), and the team. */
+/** The nine photos with the day each was taken and how each shows (taken, waiting, locked), and the team. */
 export function useAlbum() {
   return useLiveQuery(async () => {
     const [profile, bosses] = await Promise.all([db.profile.get('me'), db.bossAttempts.toArray()])
     if (!profile) return null
     const beatenAt = new Map<string, Date>()
     for (const b of bosses) if (b.passed && !beatenAt.has(b.phaseId)) beatenAt.set(b.phaseId, b.at)
-    const dates = albumDates(routeCities(profile.homeCity), beatenAt, finalTrophyAt(bosses) ?? undefined)
-    const items: AlbumItem[] = ALBUM.map((photo) => ({ photo, at: dates.get(photo.id) }))
+    const route = routeCities(profile.homeCity)
+    const dates = albumDates(route, beatenAt, finalTrophyAt(bosses) ?? undefined)
+    const frontier = firstUnbeaten(route, beatenAt)
+    const items: AlbumItem[] = ALBUM.map((photo) => ({ photo, at: dates.get(photo.id), look: photoLook(photo, dates.has(photo.id), frontier) }))
     return { items, profile, ...teamOf(profile) }
   })
 }

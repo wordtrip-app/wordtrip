@@ -1,4 +1,5 @@
 import MoreText from '../components/MoreText.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -44,7 +45,7 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🧭 Direções</h1>
+      <h1 className="page-title">🧭 Direções <InfoIcon>Para pedir informação e entender a resposta: na rua, em lugares fechados, no transporte e no GPS. Cada desafio tem as palavras, o 🗺️ Siga o caminho (ouça e toque no mapinha onde as instruções levam) e o mini chefão, que aparece depois de uma rodada de cada.</InfoIcon></h1>
       <MoreText>Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e um mini chefão.</MoreText>
       {CHALLENGES.map((c, i) => {
         const open = challengeOpen(i, beaten)

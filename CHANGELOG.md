@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.201 | 23/12 | — | Melhoria | Modo desenvolvedor: cadastro com o seletor de equipe (carrossel + história) e nota para conhecer os personagens; ⓘ em todas as páginas da Autoescola e do Painel (e o da Revisões alinhado); capa com metade da altura no computador; mapa com zoom no Ctrl + roda; álbum com fotos cinza do trecho atual e 🔒 nos seguintes |
 | 1.200 | 23/12 | #286 | Novidade | Card de passagem da Bíblia (lacunas numeradas, alternativas por lacuna, nota da lacuna pior; mini chefão com a referência entre 4) e pacotes Bíblia 1 a 5, 150 passagens (só no modo desenvolvedor) |
 | 1.199 | 23/12 | #285 | Conteúdo | Pacotes Religião 1 Igreja, 2 Fé, 3 Teologia e 4 Apologética, um em cada prateleira (só no modo desenvolvedor) |
 | 1.198 | 23/12 | #284 | Melhoria | Prateleiras da lojinha: cada pacote com tema e nível, título e subtítulo (Animais 1 · Pets), sem contagem de palavras, descrição com mais/menos e ⓘ no título; Savana sobe para o Do dia a dia; balão do ⓘ claro nos dois temas |

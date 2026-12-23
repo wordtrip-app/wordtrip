@@ -109,3 +109,41 @@ export const defaultTravelerName = (typed: string, traveler: number): string =>
 /** The pet's name to save: what was typed, or the default name of the pet (none without a pet). */
 export const defaultPetName = (typed: string | undefined, pet: PetChoice): string | undefined =>
   pet === 'none' ? undefined : typed?.trim() || PET_NAMES[pet]
+
+/** The four seats of the travel team, as the 🎮 Escolher bar shows them. */
+export type TeamSlot = 'driver' | 'copilot' | 'pet1' | 'pet2'
+/** What the team picker reads and changes: the profile, or the setup's draft of it. */
+export type TeamDraft = Pick<Profile, 'name' | 'traveler' | 'character' | 'copilot' | 'pet' | 'petBreed' | 'pet2' | 'petName'>
+
+/** Who sits in each seat now, by the pickers' keys (t5 for traveler 5, the pet breed's id). */
+export function teamKeys(team: TeamDraft): Record<TeamSlot, string | undefined> {
+  const copilot = copilotOf(team)
+  return { driver: `t${travelerOf(team)}`, copilot: copilot ? `t${copilot.id}` : undefined, pet1: mainPetOf(team)?.id, pet2: secondPetOf(team)?.id }
+}
+
+/** The change of choosing key (undefined = nobody) for a seat. Names left at the old default follow the new character. */
+export function pickPatch(team: TeamDraft, slot: TeamSlot, key: string | undefined): Partial<TeamDraft> {
+  const patch: Partial<TeamDraft> = {}
+  if (slot === 'driver') {
+    const t = TRAVELERS.find((x) => `t${x.id}` === key)
+    if (!t) return patch
+    const before = TRAVELERS.find((x) => x.id === travelerOf(team))
+    patch.traveler = t.id
+    patch.character = t.character
+    if (!team.name.trim() || team.name === before?.name) patch.name = t.name
+  } else if (slot === 'copilot') {
+    patch.copilot = key ? Number(key.slice(1)) : undefined
+  } else if (slot === 'pet1') {
+    const before = mainPetOf(team)
+    // Without Pet 1, Pet 2 (if any) moves up.
+    const pet = key ? petBreed(key) ?? null : secondPetOf(team)
+    patch.pet = pet ? pet.kind : 'none'
+    patch.petBreed = pet?.id
+    if (!key) patch.pet2 = undefined
+    const keepName = key && team.petName?.trim() && team.petName !== before?.name
+    patch.petName = pet ? (keepName ? team.petName : pet.name) : undefined
+  } else {
+    patch.pet2 = key
+  }
+  return patch
+}

@@ -1,4 +1,5 @@
 import MoreText from '../components/MoreText.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -77,7 +78,7 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🎧 Ditado</p>
-      <h1 className="page-title">Trilha do ditado</h1>
+      <h1 className="page-title">Trilha do ditado <InfoIcon>Ouça a frase (normal ou 🐢) e escreva inteira; maiúsculas e pontuação não contam. A correção mostra palavra por palavra o que ficou certo, quase, errado ou faltou. São 8 desafios, cada um com mini chefão de 8 frases, e o treino livre abre com eles.</InfoIcon></h1>
       <MoreText>O app lê a frase e você escreve tudo. São {STAGES.length} desafios, das frases curtas a duas frases seguidas, e cada uma termina num mini chefão. A trilha acompanha a viagem: as frases saem só das palavras que você já estudou.</MoreText>
       {STAGES.map((s, i) => {
         const open = isOpen(i)

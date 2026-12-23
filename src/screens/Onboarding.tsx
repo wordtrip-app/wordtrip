@@ -6,9 +6,9 @@ import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS, PET_NAMES, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from '../game/traveler.ts'
+import { CHARACTERS, PETS, PET_NAMES, defaultPetName, defaultTravelerName, mainPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
 import { useDevMode } from '../dev.ts'
-import { PetPicker, TravelerPicker } from '../components/Traveler.tsx'
+import { TeamPicker } from './Characters.tsx'
 import { LEVELS, STARTS_AS_BEGINNER } from '../school/levels.ts'
 import { dailySplit } from '../study/session.ts'
 import HomeCityWarning from '../components/HomeCityWarning.tsx'
@@ -30,8 +30,9 @@ export default function Onboarding() {
   const [homeCity, setHomeCity] = useState('')
   const [level, setLevel] = useState<EnglishLevel>('zero')
   const [character, setCharacter] = useState<CharacterChoice>('male')
-  // The illustrated traveler (developer mode); its emoji character goes along for the rest of the app.
-  const [traveler, setTraveler] = useState(1)
+  // The illustrated travel team (developer mode), picked like in 🎮 Escolher and saved at the end; the
+  // driver's emoji character goes along for the rest of the app.
+  const [team, setTeam] = useState<Omit<TeamDraft, 'name' | 'character' | 'pet' | 'petName'>>({ traveler: 1 })
   const dev = useDevMode()
   const [pet, setPet] = useState<PetChoice>('dog')
   const [petName, setPetName] = useState('')
@@ -69,8 +70,9 @@ export default function Onboarding() {
 
   async function finish() {
     const profile: Profile = {
-      id: 'me', name: defaultTravelerName(name, dev ? traveler : travelerOf({ character })), homeCity: homeCity.trim() || undefined, level, character, pet, petName: defaultPetName(petName, pet),
-      traveler: dev ? traveler : undefined,
+      id: 'me', name: defaultTravelerName(name, travelerOf(dev ? { ...team, character } : { character })), homeCity: homeCity.trim() || undefined, level, character, pet,
+      petName: dev && pet !== 'none' ? petName.trim() || mainPetOf({ pet, petBreed: team.petBreed })?.name : defaultPetName(petName, pet),
+      ...(dev ? team : {}),
       motorhomeName: motorhomeName.trim() || 'Motorhome', language: 'en', createdAt: new Date(),
     }
     const settings = await getSettings()
@@ -151,13 +153,20 @@ export default function Onboarding() {
       )}
       {step === 3 && (
         <div className="card">
-          <h2>Quem vai dirigir?</h2>
+          <h2>{dev ? 'Quem vai na viagem?' : 'Quem vai dirigir?'}</h2>
           {dev ? (
             <>
-              <p className="muted">Escolha o seu viajante. Ele aparece no mapa, na Caravana e no resto do app.</p>
-              <TravelerPicker value={traveler} onChange={(id) => { setTraveler(id); setCharacter(TRAVELERS.find((t) => t.id === id)?.character ?? 'male') }} />
+              <p className="muted">Escolha quem dirige (é a sua foto no app), o copiloto e até dois pets. Tudo opcional, menos o motorista.</p>
+              <TeamPicker team={{ ...team, name, character, pet, petName }} onChange={(patch) => {
+                const { name: _name, character: c, pet: p, petName: pn, ...rest } = patch
+                setTeam((t) => ({ ...t, ...rest }))
+                if (c) setCharacter(c)
+                if (p) setPet(p)
+                if ('petName' in patch) setPetName(pn ?? '')
+              }} />
+              <p className="muted">👥 Quer conhecer a história de cada personagem? Depois, em ⚙️ Ajustes → Viajante e motorhome → 👥 Conhecer. Lá também dá para trocar a equipe.</p>
             </>
-          ) : (
+          ) : (<>
             <div className="choice-grid">
               {CHARACTERS.map((c) => (
                 <button key={c.value} className="choice big-choice" aria-pressed={character === c.value} onClick={() => setCharacter(c.value)}>
@@ -165,9 +174,7 @@ export default function Onboarding() {
                 </button>
               ))}
             </div>
-          )}
-          <h2>Vai levar um pet?</h2>
-          {dev ? <PetPicker value={pet} onChange={setPet} /> : (
+            <h2>Vai levar um pet?</h2>
             <div className="choice-grid three">
               {PETS.map((p) => (
                 <button key={p.value} className="choice big-choice" aria-pressed={pet === p.value} onClick={() => setPet(p.value)}>
@@ -175,11 +182,11 @@ export default function Onboarding() {
                 </button>
               ))}
             </div>
-          )}
+          </>)}
           {pet !== 'none' && (
             <label className="field">
               Nome do {pet === 'dog' ? 'cachorro' : 'gato'}
-              <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={PET_NAMES[pet]} />
+              <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={dev ? mainPetOf({ pet, petBreed: team.petBreed })?.name : PET_NAMES[pet]} />
             </label>
           )}
           {dev && <p className="muted">📷 Quer usar uma foto sua ou do seu pet? Depois, toque na sua foto no Início.</p>}
