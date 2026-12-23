@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BossAttempt } from '../db/db.ts'
 import { FEATURES, tripState } from './features.ts'
-import { BLOCKS, blockButtons, blockOf, moveTo } from './practice.ts'
+import { BLOCKS, blockButtons, blockOf, moveTo, pageNeighbours, pageSequence } from './practice.ts'
 
 const won = (phaseId: string): BossAttempt => ({ phaseId, at: new Date(), correct: 10, total: 10, passed: true })
 const labels = (block: 'school' | 'panel', trip: ReturnType<typeof tripState>) => blockButtons(block, trip).map((b) => b.label)
@@ -47,4 +47,22 @@ describe('Autoescola and Painel do motorhome buttons', () => {
     expect(moveTo(['a', 'b', 'c', 'd'], 'a', 'c')).toEqual(['b', 'c', 'a', 'd'])
     expect(moveTo(['a', 'b'], 'a', 'x')).toEqual(['a', 'b'])
   })
+})
+
+describe('pageSequence and pageNeighbours', () => {
+  it('walks the open Autoescola pages, then the open Painel pages, going round', () => {
+    const pages = pageSequence(tripState([], 'zero'), true)
+    expect(pages.every((p) => p.status === 'open')).toBe(true)
+    const firstPanel = pages.findIndex((p) => BLOCKS.panel.some((b) => b.id === p.id))
+    expect(pages.slice(0, firstPanel).every((p) => BLOCKS.school.some((b) => b.id === p.id))).toBe(true)
+    const last = pages[pages.length - 1]
+    expect(pageNeighbours(pages, last.id)?.next.id).toBe(pages[0].id)
+    expect(pageNeighbours(pages, pages[0].id)?.prev.id).toBe(last.id)
+    expect(pageNeighbours(pages, pages[firstPanel - 1].id)?.next.id).toBe(pages[firstPanel].id)
+  })
+  it('follows the order the traveler chose', () => {
+    const pages = pageSequence(tripState([], 'zero'), true, { school: ['ipa', 'grammar'] })
+    expect(pages[0].id).toBe('ipa')
+  })
+  it('gives nothing for a page off the sequence', () => expect(pageNeighbours([{ id: 'a' }, { id: 'b' }], 'x')).toBeNull())
 })

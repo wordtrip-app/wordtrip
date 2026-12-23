@@ -84,6 +84,21 @@ export function blockButtons(block: BlockId, trip: TripState, dev = false, order
   ]
 }
 
+/**
+ * The pages one after the other, as the ‹ › under a page's cover walk them: the open buttons of the
+ * 🚗 Autoescola, then those of the 🎛️ Painel, each block in the order its window shows.
+ */
+export function pageSequence(trip: TripState, dev: boolean, orders?: Partial<Record<BlockId, string[]>>): PracticeEntry[] {
+  return (['school', 'panel'] as BlockId[]).flatMap((b) => blockButtons(b, trip, dev, orders?.[b]).filter((x) => x.status === 'open'))
+}
+
+/** The page before and after `id` in the sequence, going round from the last to the first. */
+export function pageNeighbours<T extends { id: string }>(pages: T[], id: string): { prev: T; next: T } | null {
+  const i = pages.findIndex((p) => p.id === id)
+  if (i < 0 || pages.length < 2) return null
+  return { prev: pages[(i - 1 + pages.length) % pages.length], next: pages[(i + 1) % pages.length] }
+}
+
 /** Puts the buttons in the traveler's order; the ones not in it keep the app's order, at the end. */
 function inOrder<T extends { id: string }>(buttons: T[], order: string[] = []): T[] {
   const place = (b: T) => (order.includes(b.id) ? order.indexOf(b.id) : order.length)

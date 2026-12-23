@@ -1534,3 +1534,11 @@ a.deck-row strong { color: var(--text); }
 
 /* The roteiro under the frozen cover: a city scrolled to stops below the cover and the tabs. */
 .has-page-cover .trail-stop { scroll-margin-top: calc(var(--cover-h, 0px) + 64px); }
+
+/* ‹ › under the cover: the previous and next page of the Autoescola and the Painel. */
+.page-cover-steps { display: flex; gap: 6px; margin-left: auto; flex: none; align-self: center; }
+.page-cover-steps a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--primary); font-size: 1.3rem; font-weight: 700; line-height: 1; text-decoration: none; }
+/* A long page name gives way (…) so the ⓘ and the ‹ › always fit on the line. */
+.page-cover-title strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.page-cover-title small { flex: none; }
+.page-cover-info-spot { flex: none; width: 26px; }
