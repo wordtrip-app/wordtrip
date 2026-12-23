@@ -266,7 +266,7 @@ dentro do grupo, a ordem em que os motivos são montados.
   `en:bible:`, para não colidir com a mesma palavra do mapa. O **mini chefão** desses pacotes
   esconde a referência: digitar as lacunas (sem dica e sem alternativas) e escolher a referência
   entre 4; a pergunta só vale com tudo certo. Vence com 70%, como os outros. Os mini chefões são
-  personagens bíblicos do tema: Jesus, o rei Davi, Moisés, Daniel e o apóstolo Paulo.
+  personagens bíblicos do tema: Jesus, o rei Davi, Moisés, o profeta Jonas e o apóstolo Paulo.
 - **Baralhos do 🕵️ Who am I? na prateleira** (`content/en/whoami/shop.ts`, `SHOP_DECKS`): Países 1
   a 4, um em cada prateleira, pelo preço dela (🌍 1 nos Básicos, 🌏 2 no Do dia a dia, 🎌 3 nos
   Especiais, 🇺🇳 4 na Premium; 30 países cada, pistas cada vez mais difíceis). Comprou, jogou: abre
