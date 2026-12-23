@@ -164,7 +164,8 @@ export interface StudyState {
  * when its previous city's boss is beaten (and, at the end of a leg, its customs is passed).
  * With `study`, up to STUDY_AHEAD_LIMIT cities past the current one open too, each once the city
  * before it meets the study goals (a city already started stays open), so the traveler who learns
- * fast never runs out of new words while the green ones take their time. Their bosses wait in order.
+ * fast never runs out of new words while the green ones take their time. Their bosses wait in order,
+ * and the cities ahead never cross into the next leg: those wait for the leg's customs.
  */
 export function unlockedPhaseIds(cities: City[], bosses: BossAttempt[], level?: EnglishLevel, study?: StudyState): Set<string> {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
@@ -184,6 +185,8 @@ export function unlockedPhaseIds(cities: City[], bosses: BossAttempt[], level?: 
     return { total: senses.length, seen: cards.length, ready: cards.filter((c) => countsForBoss(c.fsrs)).length }
   }
   for (let i = last + 1; i <= last + STUDY_AHEAD_LIMIT && i < cities.length; i++) {
+    // Only inside the motorhome's leg: the next leg's cities wait for its customs (🛂 Aduana).
+    if (cities[i].cefr !== cities[last].cefr) break
     const before = words(cities[i - 1])
     if (!meetsStudyGoals(before.total, before) && words(cities[i]).seen === 0) break
     open.add(cities[i].phaseId)
