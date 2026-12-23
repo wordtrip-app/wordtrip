@@ -3,7 +3,7 @@ import type { Cefr } from '../content/types.ts'
 import { MAPS } from '../content/illustratedMap.ts'
 import { db } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
-import { PET_NAMES, travelerOf } from '../game/traveler.ts'
+import { mainPetOf, travelerOf } from '../game/traveler.ts'
 import type { ShareCard, ShareTraveler } from '../share/cards.ts'
 import { MAP_PICTURES, petPicture, travelerPicture } from './pictures.ts'
 
@@ -15,12 +15,12 @@ export function useShareTraveler(): ShareTraveler | null {
   const profile = useLiveQuery(() => db.profile.get('me'))
   if (!dev || !profile) return null
   const id = travelerOf(profile)
-  const pet = profile.pet === 'none' ? undefined : profile.pet
+  const pet = mainPetOf(profile)
   return {
     name: profile.name || 'Viajante',
     face: travelerPicture(id, true),
     body: travelerPicture(id),
-    pet: pet && { face: petPicture(pet, true), body: petPicture(pet), name: profile.petName || PET_NAMES[pet] },
+    pet: pet ? { face: petPicture(pet.file, true), body: petPicture(pet.file), name: profile.petName || pet.name } : undefined,
     motorhome: profile.motorhomeName,
   }
 }

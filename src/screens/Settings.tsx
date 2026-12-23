@@ -6,8 +6,8 @@ import { APP_VERSION } from '../version.ts'
 import { Link } from 'react-router-dom'
 import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type Recording, type Settings as AppSettings } from '../db/db.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from '../game/traveler.ts'
-import { PetPicker, TravelerPicker } from '../components/Traveler.tsx'
+import { CHARACTERS, PETS, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf } from '../game/traveler.ts'
+import { faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
 import { backedUpTables, backupFileName, createBackup, encodeBackup } from '../db/backup.ts'
 import { loadBackupText } from '../db/loadBackup.ts'
 import { buildSqlExport, csvFileName, sqlFileName, toCsv, wordRows } from '../db/dataExport.ts'
@@ -327,11 +327,12 @@ function TravelerCard() {
       </label>
       {dev ? (
         <>
-          <p className="field-label">Personagem</p>
-          <TravelerPicker value={travelerOf(profile)} onChange={(id) => update({ traveler: id, character: TRAVELERS.find((t) => t.id === id)?.character ?? profile.character })} />
-          <p className="field-label">Pet</p>
-          <PetPicker value={profile.pet} onChange={(pet) => update({ pet, petName: defaultPetName(profile.petName, pet) })} />
-          <Link className="button" to="/personagens">👥 Conhecer os personagens</Link>
+          <p className="field-label">Personagens</p>
+          <TravelTeam profile={profile} />
+          <div className="row">
+            <Link className="button" to="/personagens">👥 Conhecer</Link>
+            <Link className="button primary" to="/personagens/escolher">🎮 Escolher</Link>
+          </div>
         </>
       ) : (
         <>
@@ -353,9 +354,27 @@ function TravelerCard() {
         <label className="field">
           Nome do pet
           <input value={profile.petName ?? ''} onChange={(e) => update({ petName: e.target.value })}
-            onBlur={() => { if (!profile.petName?.trim()) update({ petName: defaultPetName('', profile.pet) }) }} />
+            onBlur={() => { if (!profile.petName?.trim()) update({ petName: mainPetOf(profile)?.name }) }} />
         </label>
       )}
+    </div>
+  )
+}
+
+/** The travel team side by side (developer mode): driver, co-pilot and the pets chosen. */
+function TravelTeam({ profile }: { profile: Profile }) {
+  const copilot = copilotOf(profile)
+  const pet = mainPetOf(profile)
+  const pet2 = secondPetOf(profile)
+  const members = [
+    { face: travelerPicture(travelerOf(profile), true), name: profile.name, role: 'Motorista' },
+    copilot && { face: travelerPicture(copilot.id, true), name: copilot.name, role: 'Copiloto' },
+    pet && { face: petPicture(pet.file, true), name: profile.petName || pet.name, role: 'Pet 1' },
+    pet2 && { face: petPicture(pet2.file, true), name: pet2.name, role: 'Pet 2' },
+  ].filter((m) => !!m)
+  return (
+    <div className="travel-team">
+      {members.map((m) => <div key={m.role}><img src={m.face} style={{ background: faceTint(m.face) }} alt="" /><span>{m.name}</span><small>{m.role}</small></div>)}
     </div>
   )
 }

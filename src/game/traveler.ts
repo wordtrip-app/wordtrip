@@ -18,49 +18,60 @@ export const petIcon = (p: PetChoice) => (p === 'none' ? '' : PETS.find((x) => x
 
 /**
  * The illustrated travelers (developer mode until the map is released). Each has a default name,
- * used when the traveler leaves the name blank, and the emoji character it stands for elsewhere.
- * Ids are stable: the profile saves them.
+ * used when the traveler leaves the name blank, the emoji character it stands for elsewhere and a
+ * short story for the 👥 Personagens page. Ids are stable: the profile saves them.
  */
-export const TRAVELERS: { id: number; name: string; character: CharacterChoice }[] = [
-  { id: 1, name: 'Davi', character: 'male' },
-  { id: 2, name: 'Beto', character: 'male' },
-  { id: 3, name: 'Kenji', character: 'male' },
-  { id: 4, name: 'Rafa', character: 'male' },
-  { id: 5, name: 'Lara', character: 'female' },
-  { id: 6, name: 'Zélia', character: 'female' },
-  { id: 7, name: 'Mei', character: 'female' },
-  { id: 8, name: 'Cida', character: 'female' },
-  { id: 9, name: 'Lucas', character: 'male' },
-  { id: 10, name: 'Paulo', character: 'male' },
-  { id: 11, name: 'Gabriel', character: 'male' },
-  { id: 12, name: 'Antônio', character: 'male' },
-  { id: 13, name: 'Seu Tião', character: 'male' },
-  { id: 14, name: 'Júnior', character: 'male' },
-  { id: 15, name: 'Luana', character: 'female' },
-  { id: 16, name: 'Bia', character: 'female' },
-  { id: 17, name: 'Dona Rosa', character: 'female' },
-  { id: 18, name: 'Jéssica', character: 'female' },
-  { id: 19, name: 'Samira', character: 'female' },
-  { id: 20, name: 'Dona Tereza', character: 'female' },
+export interface Traveler { id: number; name: string; character: CharacterChoice; about: string }
+
+export const TRAVELERS: Traveler[] = [
+  { id: 1, name: 'Davi', character: 'male', about: 'Davi largou o emprego de entregador para ver o mundo de mochila nas costas. Aprendeu as primeiras palavras em inglês com letras de rap e jura que "sorry" é a mais útil de qualquer viagem.' },
+  { id: 2, name: 'Beto', character: 'male', about: 'Beto não confia no GPS: viaja com mapa de papel e marca cada cidade com caneta. Fotógrafo de casamentos em Goiânia, juntou anos de economia para fotografar as Américas inteiras.' },
+  { id: 3, name: 'Kenji', character: 'male', about: 'Neto de imigrantes japoneses do interior de São Paulo, Kenji fala português e japonês e agora treina o inglês todo dia. Aos 78 anos, diz que a idade só serve para ter mais histórias para contar.' },
+  { id: 4, name: 'Rafa', character: 'male', about: 'Rafa toca violão num barzinho de Belo Horizonte e sonha com uma noite de microfone aberto em Nashville. Aprendeu a pronúncia cantando Beatles: errando, rindo e cantando de novo.' },
+  { id: 5, name: 'Lara', character: 'female', about: 'Lara nunca se perde: carrega a bússola do avô, que era caminhoneiro. Professora de geografia em Florianópolis, quer mostrar aos alunos uma foto de cada lugar que ensina.' },
+  { id: 6, name: 'Zélia', character: 'female', about: 'Zélia faz amigo em qualquer fila. Cozinheira de mão cheia em Salvador, leva temperos na bolsa para trocar receitas pelo caminho e já diz "it\'s spicy!" com orgulho.' },
+  { id: 7, name: 'Mei', character: 'female', about: 'Mei grava vídeos da viagem para o seu canal e legenda tudo em inglês para alcançar o mundo. Para ela, errar ao vivo também conta como aula.' },
+  { id: 8, name: 'Cida', character: 'female', about: 'Cida se aposentou dos Correios e escreve um diário de viagem à mão, com uma palavra nova em inglês por página. De cada cidade, manda um cartão-postal para os netos.' },
+  { id: 9, name: 'Lucas', character: 'male', about: 'Lucas aprendeu as primeiras palavras em inglês nos videogames e agora quer jogar a viagem de verdade. Estudante de computação, leva o console portátil para as noites de estrada.' },
+  { id: 10, name: 'Paulo', character: 'male', about: 'Paulo viaja desde os anos 80 e ainda faz o sinal de paz e amor em toda foto. Artesão em Arraial d\'Ajuda, troca pulseiras por histórias e quer conhecer Woodstock.' },
+  { id: 11, name: 'Gabriel', character: 'male', about: 'Gabriel é surfista de Saquarema e sonha pegar uma onda na Califórnia. Aprendeu inglês conversando com gringos na areia: "nice wave, bro!"' },
+  { id: 12, name: 'Antônio', character: 'male', about: 'Professor de história no Recife, Antônio lê sobre cada cidade antes de chegar. Diz que o inglês abriu para ele as bibliotecas do mundo inteiro.' },
+  { id: 13, name: 'Seu Tião', character: 'male', about: 'Seu Tião é pescador aposentado do Pantanal e nunca tinha saído do Brasil. Conta causos para quem quiser ouvir, agora em inglês e com muita mímica.' },
+  { id: 14, name: 'Júnior', character: 'male', about: 'Júnior é personal trainer em Curitiba e não perde um treino nem na estrada. Já sabe pedir "protein shake" em qualquer lanchonete e quer correr a maratona de Nova York.' },
+  { id: 15, name: 'Luana', character: 'female', about: 'Luana é bióloga em Manaus e quer comparar a Amazônia com os parques nacionais dos Estados Unidos. Lê artigos científicos em inglês e agora treina para conversar.' },
+  { id: 16, name: 'Bia', character: 'female', about: 'Bia tem uma banda de rock em Porto Alegre e quer conhecer os palcos onde o rock nasceu. Aprendeu inglês com as letras das bandas que ama.' },
+  { id: 17, name: 'Dona Rosa', character: 'female', about: 'Dona Rosa tem uma floricultura em Holambra e colhe uma flor em cada parada para enfeitar o motorhome. Quer ver as cerejeiras de Washington na primavera.' },
+  { id: 18, name: 'Jéssica', character: 'female', about: 'Jéssica é jornalista em Brasília e fotografa tudo com a câmera antiga do pai. Quer entrevistar gente comum em cada cidade, em inglês.' },
+  { id: 19, name: 'Samira', character: 'female', about: 'Filha de libaneses de Foz do Iguaçu, Samira fala árabe, português e espanhol, e agora completa o time com o inglês. Não viaja sem um livro e um chá quente.' },
+  { id: 20, name: 'Dona Tereza', character: 'female', about: 'Dona Tereza cuida de bonsais há 40 anos e levou o menor deles na viagem. Paciente como as plantas, estuda inglês um pouquinho por dia, sem pular nenhum.' },
+  { id: 21, name: 'Dora', character: 'female', about: 'Dora é guia de ecoturismo na Chapada Diamantina e vive com o binóculo no pescoço. Quer ver um urso de verdade no Alasca, mas de bem longe.' },
 ]
 
+export type PetKind = 'dog' | 'cat'
+
 /**
- * The illustrated pets, with a default name each (developer mode until the map is released). The
- * first two are the dog and the cat of the pet choice; the others come with the travel companions.
- * Ids are stable: the profile will save them. `file` is the picture in public/mapa/personagens/.
+ * The illustrated pets, with a default name and a short story each (developer mode until the map
+ * is released). The first two are the dog and the cat of the old pet choice. Ids are stable: the
+ * profile saves them. `file` is the picture in public/mapa/personagens/.
  */
-export const PET_BREEDS: { id: string; kind: 'dog' | 'cat'; breed: string; name: string; file: string }[] = [
-  { id: 'dog', kind: 'dog', breed: 'Vira-lata caramelo', name: 'Caramelo', file: 'cachorro' },
-  { id: 'cat', kind: 'cat', breed: 'Gato malhado', name: 'Mia', file: 'gato' },
-  { id: 'golden', kind: 'dog', breed: 'Golden retriever', name: 'Thor', file: 'cachorro-golden' },
-  { id: 'yorkshire', kind: 'dog', breed: 'Yorkshire', name: 'Margot', file: 'cachorro-yorkshire' },
-  { id: 'dalmatian', kind: 'dog', breed: 'Dálmata', name: 'Pingo', file: 'cachorro-dalmata' },
-  { id: 'border-collie', kind: 'dog', breed: 'Border collie', name: 'Luna', file: 'cachorro-border-collie' },
-  { id: 'persian', kind: 'cat', breed: 'Persa', name: 'Mel', file: 'gato-persa' },
-  { id: 'maine-coon', kind: 'cat', breed: 'Maine coon', name: 'Simba', file: 'gato-maine-coon' },
-  { id: 'bengal', kind: 'cat', breed: 'Bengal', name: 'Pipoca', file: 'gato-bengal' },
-  { id: 'british-shorthair', kind: 'cat', breed: 'British shorthair', name: 'Tim Maia', file: 'gato-british-shorthair' },
+export interface PetBreed { id: string; kind: PetKind; breed: string; name: string; file: string; about: string }
+
+export const PET_BREEDS: PetBreed[] = [
+  { id: 'dog', kind: 'dog', breed: 'Vira-lata caramelo', name: 'Caramelo', file: 'cachorro', about: 'O vira-lata caramelo é quase um símbolo do Brasil. Caramelo late para todo motorhome que passa e já entende "sit" e "good boy".' },
+  { id: 'golden', kind: 'dog', breed: 'Golden retriever', name: 'Thor', file: 'cachorro-golden', about: 'Thor acha que todo mundo é seu amigo. Pula em qualquer lago que encontra, até nos gelados do Canadá.' },
+  { id: 'yorkshire', kind: 'dog', breed: 'Yorkshire', name: 'Margot', file: 'cachorro-yorkshire', about: 'Margot é pequena no tamanho e enorme na personalidade. Tem um laço para cada dia da semana e late para cachorro de qualquer tamanho.' },
+  { id: 'dalmatian', kind: 'dog', breed: 'Dálmata', name: 'Pingo', file: 'cachorro-dalmata', about: 'Pingo adora correr ao lado do motorhome nas paradas. Já tentou contar as próprias pintas e desistiu na 47.' },
+  { id: 'border-collie', kind: 'dog', breed: 'Border collie', name: 'Luna', file: 'cachorro-border-collie', about: 'O border collie tem fama de ser o cachorro mais inteligente do mundo. Luna aprende comando novo em inglês mais rápido que muita gente.' },
+  { id: 'german-shepherd', kind: 'dog', breed: 'Pastor alemão', name: 'Rex', file: 'cachorro-pastor-alemao', about: 'Rex ainda é filhote, mas já se acha o segurança do motorhome. Não larga a bolinha de tênis por nada.' },
+  { id: 'cat', kind: 'cat', breed: 'Gato malhado', name: 'Mia', file: 'gato', about: 'Mia dorme no painel do motorhome, bem no sol. Só acorda para comer e para ver as cidades passando pela janela.' },
+  { id: 'persian', kind: 'cat', breed: 'Persa', name: 'Mel', file: 'gato-persa', about: 'Mel exige escova todo dia, até na estrada. Só desce do motorhome se o tapete estiver limpinho.' },
+  { id: 'maine-coon', kind: 'cat', breed: 'Maine coon', name: 'Simba', file: 'gato-maine-coon', about: 'O maine coon é uma das maiores raças de gato do mundo e nasceu no estado do Maine, nos Estados Unidos. Para o Simba, a viagem é uma volta para casa.' },
+  { id: 'bengal', kind: 'cat', breed: 'Bengal', name: 'Pipoca', file: 'gato-bengal', about: 'Pipoca tem pelo de oncinha e energia de sobra. Pula do armário para a mesa do motorhome sem errar nunca.' },
+  { id: 'british-shorthair', kind: 'cat', breed: 'British shorthair', name: 'Tim Maia', file: 'gato-british-shorthair', about: 'Tim Maia tem bochechas redondas e um ronronar tão grave que parece cantar. Exige silêncio na hora da soneca.' },
+  { id: 'sphynx', kind: 'cat', breed: 'Sphynx', name: 'Fifi', file: 'gato-sphynx', about: 'Fifi é uma gatinha sem pelo e, por isso, adora um suéter. Brinca com o novelo de lã que alguém sempre tricota na estrada.' },
 ]
+
+export const petBreed = (id: string | undefined): PetBreed | undefined => PET_BREEDS.find((p) => p.id === id)
 
 /** Default pet names, used when the pet's name is left blank. */
 export const PET_NAMES: Record<Exclude<PetChoice, 'none'>, string> = { dog: 'Caramelo', cat: 'Mia' }
@@ -69,6 +80,26 @@ export const PET_NAMES: Record<Exclude<PetChoice, 'none'>, string> = { dog: 'Car
 export function travelerOf(profile: Pick<Profile, 'traveler' | 'character'>): number {
   if (profile.traveler && TRAVELERS.some((t) => t.id === profile.traveler)) return profile.traveler
   return profile.character === 'female' ? 5 : 2
+}
+
+/** The main pet (Pet 1, on the profile picture): the breed saved, or the plain dog or cat of a profile from before the breeds. */
+export function mainPetOf(profile: Pick<Profile, 'pet' | 'petBreed'>): PetBreed | null {
+  if (profile.pet === 'none') return null
+  const saved = petBreed(profile.petBreed)
+  return saved && saved.kind === profile.pet ? saved : petBreed(profile.pet)!
+}
+
+/** The second pet (Pet 2), only with a main pet and never the same one. */
+export function secondPetOf(profile: Pick<Profile, 'pet' | 'petBreed' | 'pet2'>): PetBreed | null {
+  const main = mainPetOf(profile)
+  const second = petBreed(profile.pet2)
+  return main && second && second.id !== main.id ? second : null
+}
+
+/** The co-pilot, never the same traveler as the driver. */
+export function copilotOf(profile: Pick<Profile, 'traveler' | 'character' | 'copilot'>): Traveler | null {
+  const copilot = TRAVELERS.find((t) => t.id === profile.copilot)
+  return copilot && copilot.id !== travelerOf(profile) ? copilot : null
 }
 
 /** The name to save: what was typed, or the chosen traveler's default name. */

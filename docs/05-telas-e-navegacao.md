@@ -19,7 +19,8 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
 | `/chefao-final` | FinalBoss | 🏆 Chefão Final: os 2 rounds, a pausa na metade e o resultado do round |
 | `/revisitar/:phaseId` | Revisit | página da cidade: 🏙️ Visitar (atual ou aberta para estudo) ou 🗺️ Revisitar (vencida); foto da cidade e nº no topo, treinar as palavras já estudadas, chefão com retrato (cinza até vencer), metas, enfrentar ou refazer |
-| `/personagens` | Characters | (modo desenvolvedor) galeria dos viajantes e pets desenhados, com nome; volta aos Ajustes |
+| `/personagens` | Characters | (modo desenvolvedor) 👥 Conhecer: grade dos viajantes e pets, janela com curiosidade |
+| `/personagens/escolher` | CharactersPick | (modo desenvolvedor) 🎮 Escolher motorista, copiloto e pets: barra fixa + carrossel |
 | `/diario`, `/diario/completar/:id`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
@@ -55,12 +56,24 @@ desenhado tem o seu, 🧔 = Beto, 👩 = Lara; cachorro Caramelo, gato Mia; `gam
 Ajustes também volta ao padrão se o campo ficar vazio.
 
 **Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro e em Ajustes, os
-emojis viram 20 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
+emojis viram 21 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
 resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imagens em
-`public/mapa/personagens/`, com o corpo inteiro e o círculo `-c`). Em Ajustes → Viajante e
-motorhome, **👥 Conhecer os personagens** abre `/personagens`: o corpo inteiro de cada viajante e
-de cada pet (10 raças em `PET_BREEDS`, ids estáveis) com o nome embaixo (pets com a raça em letra
-pequena). Perfil antigo: 🧔 = viajante 2,
+`public/mapa/personagens/`, com o corpo inteiro e o círculo `-c` de fundo transparente; cada
+personagem tem o seu tom pastel atrás do rosto, `faceTint` em `components/pictures.ts`, o mesmo em
+todo lugar, inclusive nas imagens de compartilhar). Em Ajustes → Viajante e motorhome, **Personagens**
+mostra a equipe lado a lado (motorista, copiloto, Pet 1 e Pet 2, só os escolhidos) e dois botões:
+**👥 Conhecer** abre `/personagens`, a grade em blocos (viajantes: homens e depois mulheres; pets:
+cachorros e depois gatos, sem subtítulos), e o toque num personagem abre uma janela como a da cidade
+no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para o próximo). **🎮 Escolher**
+abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
+o rosto de quem está na vaga) e embaixo um carrossel (deslizar ou ‹ ›, o da vaga atual no meio, com a
+curiosidade embaixo) e ✓ Escolher, que passa para a vaga seguinte. Quem está na outra vaga do mesmo
+tipo não aparece no carrossel. Motorista é obrigatório; copiloto e pets são opcionais ("Viajar sem
+copiloto", "Sem este pet"; sem o Pet 1, o Pet 2 sobe). Trocar o motorista ou o Pet 1 troca também o
+nome salvo, se ele ainda era o nome padrão do anterior. O Pet 1 é o da foto de perfil; copiloto e
+Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (21) e `PET_BREEDS` (12 raças, ids estáveis)
+em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copilot`, `pet` +
+`petBreed` e `pet2`. Perfil antigo: 🧔 = viajante 2,
 👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
 com a frase do motorhome ao lado numa linha só. Tocar na foto mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o

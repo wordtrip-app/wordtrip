@@ -1,3 +1,4 @@
+import { PET_BREEDS } from '../game/traveler.ts'
 import { BOSS_PICTURES, CITY_PICTURES, DECK_PICTURES, PACK_PICTURES } from '../content/illustratedMap.ts'
 
 // The pictures of the illustrated map (public/mapa/), used by the map and by the roteiro, the city
@@ -36,10 +37,22 @@ export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.inc
 
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
-/** The illustrated dog or cat, whole body or round face. */
-export const petPicture = (pet: 'dog' | 'cat', round = false): string => `${MAP_PICTURES}personagens/${pet === 'dog' ? 'cachorro' : 'gato'}${round ? '-c' : ''}.webp`
+/** A pet's picture by its file (PET_BREEDS in game/traveler.ts): whole body, or the round face. */
+export const petPicture = (file: string, round = false): string => `${MAP_PICTURES}personagens/${file}${round ? '-c' : ''}.webp`
 /** The scene where the traveler stands by the motorhome: sunset by day, moonlight from 18h to 6h. */
 export function scenePicture(hour: number): { src: string; night: boolean } {
   const night = hour >= 18 || hour < 6
   return { src: `${MAP_PICTURES}personagens/cenario${night ? '-noite' : ''}-v3.webp`, night }
+}
+
+/** Light tones behind the round faces of the characters: each traveler and pet keeps its own. */
+const FACE_TINTS = ['#ffe3c2', '#d5f2e3', '#d6ebfa', '#e8ddf7', '#fbf0c0', '#fbdde4', '#cdeff0', '#efe3d0']
+
+/** The tone behind a character's round face, from its picture's address (peach for any other picture). */
+export function faceTint(src: string): string {
+  const file = src.split('/').pop()?.replace(/(-c)?\.webp$/, '') ?? ''
+  const traveler = /^viajante-(\d+)$/.exec(file)
+  if (traveler) return FACE_TINTS[(Number(traveler[1]) - 1) % FACE_TINTS.length]
+  const pet = PET_BREEDS.findIndex((p) => p.file === file)
+  return pet >= 0 ? FACE_TINTS[(pet + 3) % FACE_TINTS.length] : FACE_TINTS[0]
 }
