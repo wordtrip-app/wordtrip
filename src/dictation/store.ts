@@ -7,6 +7,8 @@ import { kmNow } from '../game/kmStore.ts'
 import { addPractice } from '../study/practice.ts'
 import type { Topic } from '../content/types.ts'
 import { BOSS_PASS, stageLessonId } from './trail.ts'
+import { loadRoundCandidates } from '../study/customRoundStore.ts'
+import { freeSentences, missedSentences, type FreeSentence } from './freeRound.ts'
 import { DICTATION_EVERY, DICTATION_FROM_PHASE, DICTATIONS_PER_SESSION, FREE_DICTATION_FROM_PHASE, dictationSentences, pickDictations, RECENT_CITIES, type DictationCheck, type DictationItem } from './dictation.ts'
 
 // Dictations in the database: saving one, and choosing sentences from the words already studied.
@@ -98,19 +100,6 @@ export async function studiedPool(topic?: Topic): Promise<DictationItem[]> {
     })
 }
 
-/** The topics of the words studied, with how many dictation sentences each one has. */
-export async function studiedTopics(): Promise<{ topic: Topic; sentences: number }[]> {
-  const [cards, senses] = await Promise.all([db.cards.toArray(), senseMap()])
-  const counts = new Map<Topic, number>()
-  for (const c of cards) {
-    const sense = c.fsrs.state !== State.New ? senses.get(c.senseId) : undefined
-    if (!sense) continue
-    const n = dictationSentences(sense).length
-    if (n) for (const t of sense.topics) counts.set(t, (counts.get(t) ?? 0) + n)
-  }
-  return [...counts.entries()].map(([topic, sentences]) => ({ topic, sentences })).sort((a, b) => b.sentences - a.sentences)
-}
-
 /** Sentences already practiced in each trail stage (its mini boss shows up after a round). */
 export async function stageTrained(): Promise<Map<string, number>> {
   const out = new Map<string, number>()
@@ -128,25 +117,8 @@ export async function saveStageBoss(stageId: string, accuracy: number, total: nu
   return won
 }
 
-/**
- * "As que mais errei": the sentences with the lowest accuracy in past dictations (each one by its
- * worst try), leaving out the ones written perfectly the last time.
- */
-export async function hardestRound(size: number): Promise<DictationItem[]> {
-  const byText = new Map<string, { senseId: string; worst: number; last: number; lastAt: number }>()
-  for (const r of await db.dictations.toArray()) {
-    const seen = byText.get(r.text)
-    const at = r.at.getTime()
-    if (!seen) byText.set(r.text, { senseId: r.senseId, worst: r.accuracy, last: r.accuracy, lastAt: at })
-    else {
-      seen.worst = Math.min(seen.worst, r.accuracy)
-      if (at >= seen.lastAt) Object.assign(seen, { last: r.accuracy, lastAt: at })
-    }
-  }
-  const senses = await senseMap()
-  return [...byText.entries()]
-    .filter(([, s]) => s.worst < 1 && s.last < 1)
-    .sort((a, b) => a[1].worst - b[1].worst)
-    .slice(0, size)
-    .map(([text, s]) => ({ senseId: s.senseId, text, pt: senses.get(s.senseId) ? dictationSentences(senses.get(s.senseId)!).find((d) => d.text === text)?.pt : undefined }))
+/** What the free practice page draws from: the sentences of the answered cards and the words of the last cities. */
+export async function loadFreeDictation(): Promise<{ sentences: FreeSentence[]; recent: Set<string> }> {
+  const [candidates, records, recent] = await Promise.all([loadRoundCandidates(), db.dictations.toArray(), recentSenseIds()])
+  return { sentences: freeSentences(candidates, missedSentences(records)), recent }
 }

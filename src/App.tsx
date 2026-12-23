@@ -50,6 +50,7 @@ import RadioLyrics from './screens/RadioLyrics.tsx'
 import RadioDictation from './screens/RadioDictation.tsx'
 import WhoAmI, { ShopDeckRound } from './screens/WhoAmI.tsx'
 import Dictation from './screens/Dictation.tsx'
+import DictationFree from './screens/DictationFree.tsx'
 import Journal from './screens/Journal.tsx'
 import Numbers from './screens/Numbers.tsx'
 import Dashboard from './screens/Dashboard.tsx'
@@ -159,6 +160,7 @@ export default function App() {
             <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
             <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />
             <Route path="/ditado" element={<Dictation />} />
+            <Route path="/ditado/livre" element={<DictationFree />} />
             <Route path="/favoritos" element={<Favorites />} />
             <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />
             <Route path="/card/:id" element={<CardView />} />
