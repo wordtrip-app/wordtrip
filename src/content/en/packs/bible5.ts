@@ -15,7 +15,7 @@ export const bible5Pack: PackSource = {
   subtitle: 'Cartas dos apóstolos e Apocalipse',
   about: 'Trinta passagens das cartas do Novo Testamento e do Apocalipse: o amor é paciente, a armadura de Deus, o fruto do Espírito, tudo posso, a fé e a corrida. O nível mais difícil: frases longas, cheias de ideias.',
   souvenir: { icon: '📯', name: 'Ímã da trombeta' },
-  boss: { icon: '🧒🏽', name: 'Lívia, a menina que escreve cartas para todo mundo', about: 'Tem 11 anos, escreve cartas à mão para os avós, os vizinhos e o carteiro, sempre com uma frase de uma epístola no fim. Quer saber se você sabe de qual carta ela tirou.' },
+  boss: { icon: '🧔🏾', name: 'Apóstolo Paulo, o escritor de cartas', about: 'Viajou o mundo antigo a pé e de navio e escreveu cartas para as igrejas até de dentro da prisão. Dita uma frase de cada carta e quer saber de qual ela é.' },
   senses: [
     passage('short', 'adjective', 'ʃɔːrt', 'ʃɔːt', 'curto (que não alcança)', 'not long; also not reaching the amount or level needed', 'de pouco comprimento; também que não chega ao que é preciso',
       'Romans 3:23', 'Romanos 3:23',

@@ -15,7 +15,7 @@ export const bible1Pack: PackSource = {
   subtitle: 'Evangelhos e Atos',
   about: 'Trinta passagens dos Evangelhos e de Atos, das mais conhecidas: o Pai-Nosso, as bem-aventuranças, o bom samaritano, o filho pródigo e a ressurreição. Cada card traz o texto em inglês com uma palavra nova para aprender.',
   souvenir: { icon: '🍞', name: 'Ímã dos pães e peixes' },
-  boss: { icon: '👦🏿', name: 'Caíque, o coroinha que sabe tudo de cor', about: 'Tem 9 anos, ajuda na missa todo domingo e decorou metade dos Evangelhos ouvindo a avó ler. Pergunta rápido e ri quando você troca Mateus por Lucas.' },
+  boss: { icon: '🧔🏽', name: 'Jesus de Nazaré, o mestre das parábolas', about: 'Ensina sentado num barco de pescador na beira do mar da Galileia, com a multidão na areia. Responde cada pergunta com uma história e quer ouvir as palavras dele em inglês, com calma e sem pressa.' },
   senses: [
     passage('eternal', 'adjective', 'ɪˈtɝːnəl', 'ɪˈtɜːnəl', 'eterno', 'lasting forever, without an end', 'que dura para sempre, sem fim',
       'John 3:16', 'João 3:16',

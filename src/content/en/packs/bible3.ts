@@ -15,7 +15,7 @@ export const bible3Pack: PackSource = {
   subtitle: 'De Gênesis a Ester',
   about: 'Trinta passagens de Gênesis a Ester: a criação, a arca e o arco-íris, Abraão, Moisés e o mar dividido, os dez mandamentos, Rute, Davi e Golias, Elias e a voz mansa. As histórias que fundam tudo o que vem depois.',
   souvenir: { icon: '🚢', name: 'Ímã da arca' },
-  boss: { icon: '👩🏾‍🦳', name: 'Dona Jandira, a contadora de histórias da escola dominical', about: 'Há 40 anos conta as histórias do Antigo Testamento com fantoches de feltro. Sabe fazer a voz de cada personagem e não aceita resposta pela metade.' },
+  boss: { icon: '👴🏽', name: 'Moisés, o libertador do Egito', about: 'Desceu do monte Sinai com o cajado numa mão e as tábuas dos dez mandamentos na outra. Abriu o mar para o povo passar e só deixa você atravessar se souber as histórias do começo em inglês.' },
   senses: [
     passage('formless', 'adjective', 'ˈfɔːrmləs', 'ˈfɔːmləs', 'sem forma', 'with no clear shape', 'sem um formato definido',
       'Genesis 1:1-3', 'Gênesis 1:1-3',

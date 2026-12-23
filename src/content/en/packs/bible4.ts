@@ -15,7 +15,7 @@ export const bible4Pack: PackSource = {
   subtitle: 'Os profetas, de Isaías a Sofonias',
   about: 'Trinta passagens dos profetas, de Isaías a Sofonias: as asas como águias, o coração novo, os ossos secos, a fornalha, a cova dos leões e a justiça que corre como um rio. Um inglês mais antigo e mais poético.',
   souvenir: { icon: '🐋', name: 'Ímã do grande peixe' },
-  boss: { icon: '👨🏽‍🦯', name: 'Seu Abelardo, o leitor de braile', about: 'Perdeu a visão aos 20 anos e leu a Bíblia inteira em braile três vezes. Reconhece cada profeta pelo estilo e pergunta de olhos fechados, porque não precisa deles.' },
+  boss: { icon: '🧑🏾‍🦱', name: 'Daniel, o profeta da cova dos leões', about: 'Passou uma noite inteira trancado com leões e saiu sem um arranhão. Lê sonhos, entende os profetas antigos e pergunta de onde vem cada promessa, sem piscar.' },
   senses: [
     passage('eagle', 'noun', 'ˈiːɡəl', 'ˈiːɡəl', 'águia', 'a large, strong bird that hunts and flies very high', 'ave grande e forte que caça e voa muito alto',
       'Isaiah 40:31', 'Isaías 40:31',
