@@ -1,20 +1,20 @@
 import { useState } from 'react'
 import { db, type PetChoice, type Profile } from '../db/db.ts'
-import { PET_NAMES, TRAVELERS, travelerOf } from '../game/traveler.ts'
-import { petPicture, scenePicture, travelerPicture } from './pictures.ts'
+import { mainPetOf, petBreed, TRAVELERS, travelerOf } from '../game/traveler.ts'
+import { faceTint, petPicture, scenePicture, travelerPicture } from './pictures.ts'
 import { photoToDataUrl } from './photo.ts'
 
 // The illustrated traveler and pet (developer mode until the illustrated map is released): the
 // pickers of the setup and Ajustes, the Home profile picture, the scene it opens and the sheet
 // where the traveler puts their own photos (shown only on the Home).
 
-/** The eight travelers in round pictures; one is always chosen. */
+/** The travelers in round pictures; one is always chosen. */
 export function TravelerPicker({ value, onChange }: { value: number; onChange: (id: number) => void }) {
   return (
     <div className="avatar-grid">
       {TRAVELERS.map((t) => (
         <button key={t.id} type="button" className="choice avatar-choice" aria-pressed={value === t.id} aria-label={t.name} onClick={() => onChange(t.id)}>
-          <img src={travelerPicture(t.id, true)} alt="" />
+          <img src={travelerPicture(t.id, true)} style={{ background: faceTint(travelerPicture(t.id)) }} alt="" />
         </button>
       ))}
     </div>
@@ -28,7 +28,7 @@ export function PetPicker({ value, onChange }: { value: PetChoice; onChange: (pe
     <div className="avatar-grid three">
       {options.map((o) => (
         <button key={o.value} type="button" className="choice avatar-choice" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
-          {o.value === 'none' ? <span className="avatar-none">🚫</span> : <img src={petPicture(o.value, true)} alt="" />}
+          {o.value === 'none' ? <span className="avatar-none">🚫</span> : <img src={petPicture(petBreed(o.value)!.file, true)} style={{ background: faceTint(petPicture(petBreed(o.value)!.file)) }} alt="" />}
           <small>{o.label}</small>
         </button>
       ))}
@@ -38,11 +38,11 @@ export function PetPicker({ value, onChange }: { value: PetChoice; onChange: (pe
 
 /** The traveler and the pet in two tiny circles, for a line of text (the roteiro's "está aqui"). */
 export function TravelerBadge({ profile }: { profile: Profile }) {
-  const pet = profile.pet === 'none' ? null : profile.pet
+  const pet = mainPetOf(profile)
   return (
     <span className="traveler-badge" aria-hidden="true">
-      <img src={travelerPicture(travelerOf(profile), true)} alt="" />
-      {pet && <img src={petPicture(pet, true)} alt="" />}
+      <img src={travelerPicture(travelerOf(profile), true)} style={{ background: faceTint(travelerPicture(travelerOf(profile))) }} alt="" />
+      {pet && <img src={petPicture(pet.file, true)} style={{ background: faceTint(pet.file) }} alt="" />}
     </span>
   )
 }
@@ -51,12 +51,12 @@ export function TravelerBadge({ profile }: { profile: Profile }) {
 export function HomeAvatar({ profile }: { profile: Profile }) {
   const [open, setOpen] = useState<'scene' | 'photos' | null>(null)
   const traveler = travelerOf(profile)
-  const pet = profile.pet === 'none' ? null : profile.pet
+  const pet = mainPetOf(profile)
   return (
     <>
       <button type="button" className="home-avatar" aria-label="Ver o seu viajante" onClick={() => setOpen('scene')}
-        style={{ backgroundImage: `url(${profile.photo ?? travelerPicture(traveler, true)})` }}>
-        {pet && <span className="home-avatar-pet" style={{ backgroundImage: `url(${profile.petPhoto ?? petPicture(pet, true)})` }} />}
+        style={{ backgroundImage: `url(${profile.photo ?? travelerPicture(traveler, true)})`, backgroundColor: faceTint(travelerPicture(traveler)) }}>
+        {pet && <span className="home-avatar-pet" style={{ backgroundImage: `url(${profile.petPhoto ?? petPicture(pet.file, true)})`, backgroundColor: faceTint(pet.file) }} />}
       </button>
       {open === 'scene' && <TravelerScene profile={profile} onPhotos={() => setOpen('photos')} onClose={() => setOpen(null)} />}
       {open === 'photos' && <HomePhotos profile={profile} onClose={() => setOpen(null)} />}
@@ -67,8 +67,8 @@ export function HomeAvatar({ profile }: { profile: Profile }) {
 /** The traveler (and the pet) standing by the motorhome. */
 function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPhotos: () => void; onClose: () => void }) {
   const [scene] = useState(() => scenePicture(new Date().getHours()))
-  const pet = profile.pet === 'none' ? null : profile.pet
-  const names = pet ? `${profile.name} e ${profile.petName ?? PET_NAMES[pet]}` : profile.name
+  const pet = mainPetOf(profile)
+  const names = pet ? `${profile.name} e ${profile.petName ?? pet.name}` : profile.name
   return (
     <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="image-popup-box traveler-scene-box" onClick={(e) => e.stopPropagation()}>
@@ -77,7 +77,7 @@ function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPho
             <img className="traveler-scene-bg" src={scene.src} alt="" />
             <span className="traveler-scene-shadow person" />
             <img className="traveler-scene-person" src={travelerPicture(travelerOf(profile))} alt="" />
-            {pet && <><span className={`traveler-scene-shadow ${pet}`} /><img className={`traveler-scene-pet ${pet}`} src={petPicture(pet)} alt="" /></>}
+            {pet && <><span className={`traveler-scene-shadow ${pet.kind}`} /><img className={`traveler-scene-pet ${pet.kind}`} src={petPicture(pet.file)} alt="" /></>}
           </div>
           <figcaption>{names} · {profile.motorhomeName}</figcaption>
         </figure>
@@ -93,7 +93,7 @@ function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPho
 /** The traveler's own photo and the pet's, for the Home profile picture only. */
 function HomePhotos({ profile, onClose }: { profile: Profile; onClose: () => void }) {
   const [error, setError] = useState('')
-  const pet = profile.pet === 'none' ? null : profile.pet
+  const pet = mainPetOf(profile)
   const pick = async (file: File | undefined, field: 'photo' | 'petPhoto') => {
     if (!file) return
     try {
@@ -105,7 +105,7 @@ function HomePhotos({ profile, onClose }: { profile: Profile; onClose: () => voi
   }
   const row = (field: 'photo' | 'petPhoto', drawing: string, back: string) => (
     <div className="photo-row">
-      <span className="photo-row-picture" style={{ backgroundImage: `url(${profile[field] ?? drawing})` }}><i>{profile[field] ? 'foto' : 'desenho'}</i></span>
+      <span className="photo-row-picture" style={{ backgroundImage: `url(${profile[field] ?? drawing})`, backgroundColor: faceTint(drawing) }}><i>{profile[field] ? 'foto' : 'desenho'}</i></span>
       <span className="photo-row-buttons">
         <label className="button primary">📷 Escolher foto
           <input type="file" accept="image/*" hidden onChange={(e) => void pick(e.target.files?.[0], field)} />
@@ -121,9 +121,9 @@ function HomePhotos({ profile, onClose }: { profile: Profile; onClose: () => voi
         <p className="muted">Só aparecem aqui no Início. No resto do app aparece o seu viajante.</p>
         <h3>👤 Sua foto</h3>
         {row('photo', travelerPicture(travelerOf(profile), true), 'Usar o viajante')}
-        {pet && <><h3>🐾 Foto do pet</h3>{row('petPhoto', petPicture(pet, true), 'Usar o desenho')}</>}
+        {pet && <><h3>🐾 Foto do pet</h3>{row('petPhoto', petPicture(pet.file, true), 'Usar o desenho')}</>}
         {error && <p role="alert">{error}</p>}
-        <p className="muted">A foto é cortada em círculo e fica só no aparelho e no seu seguro. Para trocar o viajante ou o pet: Ajustes → Viajante.</p>
+        <p className="muted">A foto é cortada em círculo e fica só no aparelho e no seu seguro. Para trocar o viajante ou o pet: Ajustes → Viajante e motorhome → Personagens.</p>
         <button type="button" className="button" onClick={onClose}>Fechar</button>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { PET_BREEDS, TRAVELERS, defaultPetName, defaultTravelerName, travelerOf } from './traveler.ts'
+import { faceTint } from '../components/pictures.ts'
+import { PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf } from './traveler.ts'
 
 describe('illustrated traveler', () => {
   it('maps profiles from before the drawings by their emoji', () => {
@@ -20,6 +21,36 @@ describe('illustrated traveler', () => {
 
   it('keeps ids unique and has a picture for each', () => {
     expect(new Set(TRAVELERS.map((t) => t.id)).size).toBe(TRAVELERS.length)
+  })
+})
+
+describe('travel team', () => {
+  it('reads the main pet from the breed, or from the plain dog or cat of older profiles', () => {
+    expect(mainPetOf({ pet: 'dog' })?.name).toBe('Caramelo')
+    expect(mainPetOf({ pet: 'cat' })?.name).toBe('Mia')
+    expect(mainPetOf({ pet: 'dog', petBreed: 'golden' })?.name).toBe('Thor')
+    // The emoji choice outside developer mode wins over a breed of the other kind.
+    expect(mainPetOf({ pet: 'cat', petBreed: 'golden' })?.name).toBe('Mia')
+    expect(mainPetOf({ pet: 'none', petBreed: 'golden' })).toBeNull()
+  })
+  it('keeps the second pet only beside a different main pet', () => {
+    expect(secondPetOf({ pet: 'dog', pet2: 'sphynx' })?.name).toBe('Fifi')
+    expect(secondPetOf({ pet: 'dog', pet2: 'dog' })).toBeNull()
+    expect(secondPetOf({ pet: 'none', pet2: 'sphynx' })).toBeNull()
+  })
+  it('never seats the driver as co-pilot', () => {
+    expect(copilotOf({ character: 'male', traveler: 3, copilot: 21 })?.name).toBe('Dora')
+    expect(copilotOf({ character: 'male', traveler: 3, copilot: 3 })).toBeNull()
+    expect(copilotOf({ character: 'male' })).toBeNull()
+  })
+  it('gives each face a light tone, the same for the face and the body', () => {
+    expect(faceTint('/wordtrip/mapa/personagens/viajante-2-c.webp')).toBe(faceTint('viajante-2.webp'))
+    expect(faceTint('viajante-1.webp')).not.toBe(faceTint('viajante-2.webp'))
+    expect(faceTint('cachorro-golden')).not.toBe(faceTint('cachorro'))
+    expect(faceTint('chefoes/12.webp')).toBe('#ffe3c2')
+  })
+  it('has a story for every character', () => {
+    for (const c of [...TRAVELERS, ...PET_BREEDS]) expect(c.about.length).toBeGreaterThan(40)
   })
 })
 

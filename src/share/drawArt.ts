@@ -2,6 +2,7 @@ import motorhomeIcon from '../assets/motorhome-3d.webp'
 import cover from '../assets/cover.webp'
 import { APP_URL, type ShareArt, type ShareCard, type ShareTraveler } from './cards.ts'
 import { wrap } from './draw.ts'
+import { faceTint } from '../components/pictures.ts'
 
 // The illustrated share pictures (developer mode until the illustrated map is released): the same
 // 1080×1350 size as the plain cards, built from the app's own pictures (postcards, bosses, maps,
@@ -69,7 +70,7 @@ function circle(ctx: Ctx, img: HTMLImageElement | null, cx: number, cy: number, 
   shadow(ctx, false)
   ctx.beginPath()
   ctx.arc(cx, cy, r, 0, Math.PI * 2)
-  ctx.fillStyle = img ? '#ffe3c2' : '#e6efe9'
+  ctx.fillStyle = img ? faceTint(img.src) : '#e6efe9'
   ctx.fill()
   if (img) {
     ctx.clip()
