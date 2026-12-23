@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.186 | 22/12 | — | Novidade | Modo desenvolvedor: copiloto e até 2 pets; Personagens em Ajustes com 👥 Conhecer (grade em blocos + janela com curiosidade) e 🎮 Escolher (barra + carrossel); Dora, Rex e Fifi; tom pastel próprio atrás de cada rosto |
+| 1.186 | 22/12 | #274 | Novidade | Modo desenvolvedor: copiloto e até 2 pets; Personagens em Ajustes com 👥 Conhecer (grade em blocos + janela com curiosidade) e 🎮 Escolher (barra + carrossel); Dora, Rex e Fifi; tom pastel próprio atrás de cada rosto |
 | 1.186 | 22/12 | #272 | Melhoria | "Super Fácil" sem ⭐ também nos 🎯 Acertos do Dashboard, em Ajustes e no manual, como já estava no card (⭐ é só dos Favoritos) |
 | 1.185 | 22/12 | #271 | Melhoria | Modo desenvolvedor: cada baralho do Who am I? (do mapa e de Países) ganha sua página, como a do pacote da lojinha (imagem, placar, jogar, cartas jogadas); tocar no círculo abre a imagem |
 | 1.184 | 22/12 | #270 | Melhoria | Modo desenvolvedor: 20 viajantes desenhados, 10 raças de pet (Margot, Tim Maia…) e a página 👥 Conhecer os personagens em Ajustes; cenário novo da polaroide (frente do motorhome); imagens dos pacotes Casa, Escola e Feriados |
