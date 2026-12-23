@@ -18,15 +18,19 @@ import {
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { BOOST_CLEAR, boostLessonId } from '../workshop/grammarBoost.ts'
+import { ownRound, ownSentencesFor, type OwnQuestion } from '../workshop/ownSentences.ts'
+import { ERROR_KINDS, type ErrorKind } from '../study/errorKind.ts'
+import { allSenses } from '../content/index.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // 📝 Gramática: the trail page (four groups, each a chain of challenges with a mini boss), the
 // training and mini boss rounds, and the way to the free practice page (/gramatica/livre).
-// URLs: /gramatica · ?tema=past-simple&modo=treino|chefao
+// URLs: /gramatica · ?tema=past-simple&modo=treino|chefao · ?tema=present-simple&modo=suas&tipo=third-person
+// ("Treinar com as suas frases", from the Oficina's Reforço sob medida)
 
-type Mode = 'treino' | 'chefao'
+type Mode = 'treino' | 'chefao' | 'suas'
 const ALL_TOPICS = [...TOPICS, ...RULE_TOPICS]
 const topicInfo = (t: string) => ALL_TOPICS.find((x) => x.id === t)
 
@@ -36,6 +40,8 @@ export default function Grammar() {
   const [params] = useSearchParams()
   const topic = topicInfo(params.get('tema') ?? '')?.id
   const mode = params.get('modo') as Mode | null
+  const kind = params.get('tipo') as ErrorKind | null
+  if (topic && mode === 'suas' && kind && ERROR_KINDS[kind]?.topic === topic) return <Run key={`${topic}-${kind}`} topic={topic} boss={false} own={kind} />
   if (topic && (mode === 'treino' || mode === 'chefao')) return <Run key={`${topic}-${mode}`} topic={topic} boss={mode === 'chefao'} />
   return <Trail />
 }
@@ -106,15 +112,25 @@ function Trail() {
   )
 }
 
-function Run({ topic, boss }: { topic: Topic; boss: boolean }) {
+function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKind }) {
   const info = topicInfo(topic)!
   const [round, setRound] = useState(0)
-  const questions = useMemo(
-    () => makeSession([topic], boss ? BOSS_ROUND : TRAIN_ROUND),
+  const generated = useMemo(
+    () => (own ? null : makeSession([topic], boss ? BOSS_ROUND : TRAIN_ROUND)),
     // A new round draws new sentences.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [topic, boss, round],
+    [topic, boss, round, own],
   )
+  // "Suas frases": built from the learner's own mistakes, so it reads the database first.
+  const [ownQuestions, setOwnQuestions] = useState<OwnQuestion[] | null>(null)
+  useEffect(() => {
+    if (!own) return
+    void db.reviews.toArray().then((reviews) => {
+      const { sentences } = ownSentencesFor(own, reviews, new Map(allSenses().map((x) => [x.id, x])), new Date())
+      setOwnQuestions(ownRound(own, sentences))
+    })
+  }, [own, round])
+  const questions: OwnQuestion[] = generated ?? ownQuestions ?? []
   const [index, setIndex] = useState(0)
   const [right, setRight] = useState(0)
   const [end, setEnd] = useState<{ won?: boolean } | null>(null)
@@ -143,25 +159,27 @@ function Run({ topic, boss }: { topic: Topic; boss: boolean }) {
   if (end) {
     return (
       <section className="screen">
-        <p className="eyebrow">📝 Gramática · {info.label}</p>
+        <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : `📝 Gramática · ${info.label}`}</p>
         <h1>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 📝'}</h1>
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (${Math.floor((right / questions.length) * 100)}%; para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           {boss && end.won && <p>O próximo desafio do grupo abriu, e este assunto entrou no treino livre.</p>}
           {boss && !end.won && <p>Treine mais um pouco e tente de novo quando quiser.</p>}
-          {!boss && <button className="button primary" onClick={() => { setEnd(null); setIndex(0); setRight(0); setRound((n) => n + 1) }}>🔁 Mais uma rodada</button>}
-          <Link className="button" to="/gramatica">Voltar à trilha</Link>
+          {!boss && <button className="button primary" onClick={() => { setEnd(null); setIndex(0); setRight(0); setOwnQuestions(null); setRound((n) => n + 1) }}>🔁 Mais uma rodada</button>}
+          {own ? <Link className="button" to="/oficina">Voltar à Oficina</Link> : <Link className="button" to="/gramatica">Voltar à trilha</Link>}
         </div>
       </section>
     )
   }
 
   const question = questions[index]
+  if (!question) return <section className="screen"><p className="muted">Carregando…</p></section>
   return (
     <section className="screen">
-      <p className="eyebrow">{boss ? `⚔️ Mini chefão · ${info.label}` : `✍️ ${info.label}`}</p>
+      <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : boss ? `⚔️ Mini chefão · ${info.label}` : `✍️ ${info.label}`}</p>
       <p className="muted">Frase {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
-      <GrammarQuestion key={`${round}-${index}`} question={question} mode="choice" accent={accent} soundEffects={soundEffects} onNext={(ok) => void next(ok)} />
+      {/* Your own sentences are typed: without the options is where the form slips. */}
+      <GrammarQuestion key={`${round}-${index}`} question={question} mode={own ? 'type' : 'choice'} accent={accent} soundEffects={soundEffects} onNext={(ok) => void next(ok)} />
     </section>
   )
 }

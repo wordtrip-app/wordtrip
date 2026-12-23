@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { db } from '../db/db.ts'
 import { ERROR_KINDS } from '../study/errorKind.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
+import { OWN_MIN, OWN_ROUND, ownSentencesFor } from '../workshop/ownSentences.ts'
+import { allSenses } from '../content/index.ts'
 
 // The Oficina's "🩺 Reforço sob medida": the rules (-s, -ed…) the traveler keeps missing, each with
 // a Gramática round on that topic. Nothing shows while no rule keeps coming back.
@@ -11,7 +13,10 @@ import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 export default function GrammarBoosts() {
   const boosts = useLiveQuery(async () => {
     const [reviews, attempts, lessons] = await Promise.all([db.reviews.toArray(), db.bossAttempts.toArray(), db.schoolLessons.toArray()])
-    return grammarBoosts(formMistakes(reviews, attempts), lessons, new Date())
+    const now = new Date()
+    const senses = new Map(allSenses().map((x) => [x.id, x]))
+    // Each rule also says which of the learner's card sentences can make a round of their own.
+    return grammarBoosts(formMistakes(reviews, attempts), lessons, now).map((b) => ({ ...b, own: ownSentencesFor(b.kind, reviews, senses, now) }))
   })
   if (!boosts?.length) return null
   return (
@@ -23,7 +28,15 @@ export default function GrammarBoosts() {
         return (
           <div key={b.kind} className="grammar-tip">
             <p><strong>{info.icon} {info.label}:</strong> {b.count} erros em 30 dias. {info.advice}</p>
-            <Link className="button" to={`/gramatica?tema=${b.topic}&modo=treino`}>📝 Treinar 10 frases</Link>
+            <div className="own-buttons">
+            {b.own.sentences.length >= OWN_MIN && (
+              <>
+                <p className="muted">Nos seus cards: {b.own.words.slice(0, 4).join(', ')}{b.own.words.length > 4 ? ` e mais ${b.own.words.length - 4}` : ''}.</p>
+                <Link className="button primary" to={`/gramatica?tema=${b.topic}&modo=suas&tipo=${b.kind}`}>🎯 Treinar com as suas frases ({OWN_ROUND})</Link>
+              </>
+            )}
+            <Link className="button" to={`/gramatica?tema=${b.topic}&modo=treino`}>📝 {b.own.sentences.length >= OWN_MIN ? 'Frases variadas' : 'Treinar'} (10)</Link>
+            </div>
           </div>
         )
       })}

@@ -229,9 +229,22 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   mostra os resultados abertos, sem os grupos.
 - **🩺 Reforço sob medida** (`grammarBoost.ts`, no topo da Oficina): quando o mesmo erro de forma
   aparece **5+ vezes em 30 dias, em 2+ dias** (lições e provas), mostra o tipo, a regra e
-  "📝 Treinar 10 frases" (treino do assunto na Gramática, `/gramatica?tema=…&modo=treino`, frases
-  geradas com os verbos da rota). Uma rodada de treino do assunto com **80%+** zera a contagem
-  (`schoolLessons` `boost:<assunto>`). Sem links externos.
+  "📝 Treinar (10)" (treino do assunto na Gramática, `/gramatica?tema=…&modo=treino`, frases
+  geradas com os verbos da rota). Uma rodada de treino do assunto com **80%+** (qualquer um dos
+  dois treinos) zera a contagem (`schoolLessons` `boost:<assunto>`). Sem links externos.
+- **🎯 Treinar com as suas frases** (`ownSentences.ts`, `/gramatica?tema=…&modo=suas&tipo=<erro>`):
+  aparece no Reforço, acima de "📝 Frases variadas (10)", quando há **3+ frases de cards** na forma
+  errada (dos sentidos com mais erros desse tipo nos últimos 30 dias; com menos, todo o histórico).
+  Linha "Nos seus cards: goes, makes… e mais N". Rodada de 10, **digitada** (sem alternativas):
+  até 4 frases do card como estão (📌 Sua frase) e, no presente simples (3ª pessoa sem -s e -s onde
+  não vai), variações (🔀): troca de quem faz a ação (He, She, My brother, My friend, I, You, We,
+  They, My parents), a negativa (doesn't/don't ____) e a pergunta (Does/Do … ____?); cada frase do
+  card no máximo 2 vezes na rodada. Só varia frase que começa com uma pessoa logo antes da lacuna;
+  sem troca de pessoa se o resto aponta para ela (his, her, my…); nenhuma variação com outro verbo
+  da mesma pessoa ("sits … and reads"), nem com be ou have got. Outros erros usam só as frases do
+  card. O que faltar para 10 vem das frases geradas do assunto. Depois de responder: a frase, a frase
+  original do card com a tradução (📌 No seu card) e a dica ("My brother = he: com he, she, it, o
+  verbo ganha -s").
 - No fim do conserto, botão **🔁 Treinar nas Revisões** (abre as Revisões com o filtro da Oficina).
 - **🧰 Zé Ferrugem:** o banco dele é só o que já foi **consertado** (mais antigos primeiro). Com 10
   palavras ainda não desafiadas, ele provoca e desafia: ler a frase em português e digitar a
