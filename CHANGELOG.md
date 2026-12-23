@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.200 | 23/12 | #PRNUM | Novidade | Card de passagem da Bíblia (lacunas numeradas, alternativas por lacuna, nota da lacuna pior; mini chefão com a referência entre 4) e pacotes Bíblia 1 a 5, 150 passagens (só no modo desenvolvedor) |
+| 1.200 | 23/12 | #286 | Novidade | Card de passagem da Bíblia (lacunas numeradas, alternativas por lacuna, nota da lacuna pior; mini chefão com a referência entre 4) e pacotes Bíblia 1 a 5, 150 passagens (só no modo desenvolvedor) |
 | 1.199 | 23/12 | #285 | Conteúdo | Pacotes Religião 1 Igreja, 2 Fé, 3 Teologia e 4 Apologética, um em cada prateleira (só no modo desenvolvedor) |
 | 1.198 | 23/12 | #284 | Melhoria | Prateleiras da lojinha: cada pacote com tema e nível, título e subtítulo (Animais 1 · Pets), sem contagem de palavras, descrição com mais/menos e ⓘ no título; Savana sobe para o Do dia a dia; balão do ⓘ claro nos dois temas |
 | 1.197 | 23/12 | #283 | Novidade | 🩺 Reforço sob medida: 🎯 Treinar com as suas frases, treino digitado com as frases dos cards em que você mais erra a forma, com variações de pessoa, negativa e pergunta no presente simples |
