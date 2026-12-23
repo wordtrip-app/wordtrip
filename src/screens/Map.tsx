@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TravelerBadge } from '../components/Traveler.tsx'
 import { Link, useLocation } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
+import PageCover from '../components/PageCover.tsx'
 import MonthGroups from '../components/MonthGroups.tsx'
 import Postcard from '../components/Postcard.tsx'
 import { Album } from '../components/Album.tsx'
@@ -71,7 +72,9 @@ function useScrollToCurrent(target?: string) {
     if (done.current) return
     done.current = true
     const city = target && document.querySelector(`[data-city="${target}"]`)
-    ;(city || document.getElementById('current-city'))?.scrollIntoView({ block: 'center' })
+    // Under the frozen cover (developer mode) the city opens at the top, just below the cover and tabs.
+    const covered = document.documentElement.classList.contains('has-page-cover')
+    ;(city || document.getElementById('current-city'))?.scrollIntoView({ block: covered ? 'start' : 'center' })
   }, [target])
 }
 
@@ -104,9 +107,10 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
 
   return (
     <section className="screen">
+      <PageCover page={{ id: 'roteiro', icon: '📋', label: 'Roteiro', block: 'map' }} />
       <MapTabs sticky />
       <p className="eyebrow">Trecho {LEGS.indexOf(currentLeg) + 1} · {currentLeg.cefr} · {currentLeg.name}</p>
-      <h1>🗺️ Mapa da jornada</h1>
+      <h1 className="page-title">🗺️ Mapa da jornada</h1>
       {muralCount > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}

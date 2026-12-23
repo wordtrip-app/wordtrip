@@ -1322,7 +1322,7 @@ a.deck-row strong { color: var(--text); }
 .map-tabs { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--border); }
 /* The 3D motorhome where the 🚐 emoji used to be: same size as the text around it. */
 .motorhome-icon { height: 1.2em; width: auto; vertical-align: -0.25em; }
-.map-tabs-sticky { position: sticky; top: 6px; z-index: 6; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
+.map-tabs-sticky { position: sticky; top: calc(var(--cover-h, 0px) + 6px); z-index: 6; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
 .map-tab { flex: 1 1 auto; min-width: 0; white-space: nowrap; text-align: center; padding: 6px 4px; border-radius: 999px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.82rem; }
 .map-tabs-sep { width: 1px; align-self: stretch; margin: 6px 2px; background: currentColor; opacity: 0.3; }
 .map-tabs .map-tab-block { border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 0.82rem; color: var(--text); cursor: pointer; }
@@ -1531,3 +1531,6 @@ a.deck-row strong { color: var(--text); }
 @media (hover: hover) and (pointer: fine) and (min-width: 700px) {
   .page-cover > img, .family-cover > img { aspect-ratio: 6; }
 }
+
+/* The roteiro under the frozen cover: a city scrolled to stops below the cover and the tabs. */
+.has-page-cover .trail-stop { scroll-margin-top: calc(var(--cover-h, 0px) + 64px); }
