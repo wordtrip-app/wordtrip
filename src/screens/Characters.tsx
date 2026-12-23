@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useFitTitle } from '../components/fitTitle.ts'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { familyPhoto, faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
 import { db } from '../db/db.ts'
@@ -26,6 +27,8 @@ export default function Characters() {
   const all = [...TRAVELERS_GROUPED.map(asTraveler), ...PETS_GROUPED.map(asPet)]
   const [open, setOpen] = useState<number | null>(null)
   const [photo, setPhoto] = useState(false)
+  const titleLine = useRef<HTMLParagraphElement>(null)
+  useFitTitle(titleLine)
   const tile = (c: Character) => {
     const index = all.findIndex((x) => x.key === c.key)
     return (
@@ -42,7 +45,7 @@ export default function Characters() {
         <button type="button" className="family-cover" aria-label="Ver a foto de todos os personagens" onClick={() => setPhoto(true)}>
           <img src={familyPhoto(true)} alt="" />
         </button>
-        <p className="page-cover-title"><small>⚙️ Ajustes ·</small><strong>👥 Conhecer os personagens</strong></p>
+        <p className="page-cover-title" ref={titleLine}><small>⚙️ Ajustes ·</small><strong>👥 Conhecer os personagens</strong></p>
       </div>
       <p className="muted">Toque num personagem para conhecer a história dele. Para escolher os seus, use 🎮 Escolher.</p>
       <h2>Viajantes</h2>
