@@ -1,4 +1,5 @@
 import { formSlot } from '../study/examples.ts'
+import { passagePieces } from '../study/passage.ts'
 import { describe, expect, it } from 'vitest'
 import { allSenses, cities, packs, phaseCards, phases } from './index.ts'
 import { TOPICS } from './types.ts'
@@ -147,12 +148,38 @@ describe('shop packs', () => {
   it('never repeats in a pack a word of the main route or of another pack', () => {
     const routeLemmas = new Set(phases.flatMap((p) => p.senses.map((s) => s.lemma.toLowerCase())))
     const seen = new Map<string, string>()
-    for (const p of packs) {
+    // Bible packs follow their own rule (next test): the new word of a passage may be on the route.
+    for (const p of packs.filter((p) => !p.senses.some((s) => s.kind === 'passage'))) {
       for (const s of p.senses) {
         const lemma = s.lemma.toLowerCase()
         expect(routeLemmas.has(lemma), `${p.id}: "${s.lemma}" is already on the route`).toBe(false)
         expect(seen.get(lemma), `${p.id}: "${s.lemma}" is already in ${seen.get(lemma)}`).toBeUndefined()
         seen.set(lemma, p.id)
+      }
+    }
+  })
+
+  it('never repeats the new word of a Bible passage in another Bible pack, and finds every blank in the text', () => {
+    const bible = packs.filter((p) => p.senses.some((s) => s.kind === 'passage'))
+    expect(bible.map((p) => p.id)).toEqual([1, 2, 3, 4, 5].map((n) => `en:pack:bible-${n}`))
+    expect(new Set(bible.flatMap((b) => b.senses.map((x) => x.passage?.reference))).size).toBe(150)
+    const seen = new Map<string, string>()
+    for (const p of bible) {
+      for (const s of p.senses) {
+        expect(s.kind, s.id).toBe('passage')
+        const lemma = s.lemma.toLowerCase()
+        expect(seen.get(lemma), `${p.id}: "${s.lemma}" is already in ${seen.get(lemma)}`).toBeUndefined()
+        seen.set(lemma, p.id)
+        const passage = s.passage!
+        expect(passage.blanks[0].isNew, s.id).toBe(true)
+        expect(passage.blanks.length, s.id).toBeLessThanOrEqual(2)
+        expect(passage.referencePt.length, s.id).toBeGreaterThan(3)
+        // Each blank word appears exactly once, so the other one never gives it away.
+        for (const b of passage.blanks) {
+          const times = passage.text.match(new RegExp(`(?<![\\w-])${b.answer}(?![\\w-])`, 'gi'))?.length ?? 0
+          expect(times, `${s.id}: "${b.answer}"`).toBe(1)
+        }
+        expect(passagePieces(passage).filter((x) => 'blank' in x)).toHaveLength(passage.blanks.length)
       }
     }
   })

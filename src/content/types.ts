@@ -117,11 +117,37 @@ export interface Sense {
    * 'phrase' = an everyday phrase ("I'm running late"): the whole phrase is what is learned.
    * 'dialogue' = a mini-dialogue: a short scene practiced as one card (see `dialogue`).
    */
-  kind?: 'phrase' | 'dialogue'
+  kind?: 'phrase' | 'dialogue' | 'passage'
   /** A short tip (how a phrase is used, a common trap), shown after answering. */
   note?: string
   /** Only for mini-dialogues. */
   dialogue?: Dialogue
+  /** Only for Bible passages (shop packs Bíblia 1 to 5): the sense is the passage's new word. */
+  passage?: Passage
+}
+
+/**
+ * A Bible passage card: the text with up to two blanks, in the order they appear. One blank is the
+ * card's new word (✨, the sense itself, never used in another Bible pack); the other may be any word.
+ * The reference (John 3:16) stands where a word card shows its definition.
+ */
+export interface Passage {
+  /** "John 3:16". */
+  reference: string
+  /** "João 3:16". */
+  referencePt: string
+  /** World English Bible text (public domain), with "the LORD" for "Yahweh". */
+  text: string
+  /** Our Portuguese translation. */
+  pt: string
+  /** Each blank is the first time its word appears in `text` (word boundary, same case). */
+  blanks: PassageBlank[]
+}
+
+export interface PassageBlank {
+  answer: string
+  /** The card's new word (✨). */
+  isNew: boolean
 }
 
 /**

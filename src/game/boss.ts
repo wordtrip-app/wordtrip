@@ -1,5 +1,6 @@
 import { originalOf } from '../bodyshop/overlay.ts'
-import type { City, Dialogue, DialogueTurn, Phase, Sense } from '../content/types.ts'
+import type { City, Dialogue, DialogueTurn, Passage, Phase, Sense } from '../content/types.ts'
+import { referenceOptions } from '../study/passage.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { customsId } from './customs.ts'
 
@@ -32,6 +33,10 @@ export interface BossQuestion {
   accepted: string[]
   /** Portuguese translation of the full sentence, shown after answering. */
   pt?: string
+  /** Bible packs: the passage, without its reference; every blank and the reference must be right. */
+  passage?: Passage
+  /** Bible packs: the 4 references to choose from (the right one among them). */
+  references?: string[]
 }
 
 
@@ -60,11 +65,15 @@ function shuffle<T>(items: T[], rng: () => number): T[] {
  * asks the app's own card, never the learner's 🖌 Funilaria version (which could give the answer away).
  */
 export function makeBossQuestions(pool: Sense[], count: number, rng: () => number = Math.random): BossQuestion[] {
+  // Bible packs: the wrong references come from the other passages asked about.
+  const references = pool.flatMap((s) => (s.passage ? [s.passage.reference] : []))
   return shuffle(pool.map(originalOf).filter((s) => s.examples.length > 0), rng)
     .slice(0, count)
     .map((sense) => {
       const example = sense.examples[Math.floor(rng() * sense.examples.length)]
-      return { sense, sentence: example.text, answer: example.answer, accepted: example.accepted ?? [], pt: example.pt }
+      const question: BossQuestion = { sense, sentence: example.text, answer: example.answer, accepted: example.accepted ?? [], pt: example.pt }
+      if (!sense.passage) return question
+      return { ...question, passage: sense.passage, references: referenceOptions(sense.passage.reference, references, rng) }
     })
 }
 

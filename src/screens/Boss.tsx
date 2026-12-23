@@ -28,6 +28,8 @@ import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQuestions, nextTryAt, passMark, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
+import PassageText from '../components/PassageText.tsx'
+import { allRight, blankNumbers, checkBlank } from '../study/passage.ts'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
 import { bestPct, tryPct } from '../game/testStats.ts'
@@ -251,6 +253,13 @@ function allCityCards(city: City) {
 export function BossQuestionCard({ title, icon = '⚔️', question, number, total, dev, onAnswer }: {
   title: string; icon?: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
 }) {
+  if (question.passage) return <PassageBossCard title={title} icon={icon} question={question} number={number} total={total} dev={dev} onAnswer={onAnswer} />
+  return <WordBossCard title={title} icon={icon} question={question} number={number} total={total} dev={dev} onAnswer={onAnswer} />
+}
+
+function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
+  title: string; icon: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
+}) {
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<AnswerCheck | null>(null)
   const [before, after] = question.sentence.split('____')
@@ -304,6 +313,69 @@ export function BossQuestionCard({ title, icon = '⚔️', question, number, tot
             {question.pt && <p className="muted">{fullSentence} · {question.pt}</p>}
             <div className="sticky-action">
               <button className="primary" onClick={() => onAnswer({ question, typed, check })}>{number === total ? 'Ver resultado' : 'Continuar'}</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Mini-boss of a Bible pack: the passage without its reference. Every blank is typed (no hint, no
+ * options) and the reference is chosen among 4; the question counts only with all of them right.
+ */
+function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }: {
+  title: string; icon: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
+}) {
+  const passage = question.passage!
+  const numbers = blankNumbers(passage)
+  const order = passage.blanks.map((_, i) => i).sort((a, b) => numbers[a] - numbers[b])
+  const [values, setValues] = useState<string[]>(() => passage.blanks.map(() => ''))
+  const [reference, setReference] = useState<string | null>(null)
+  const [checks, setChecks] = useState<AnswerCheck[] | null>(null)
+  const accent = useLiveQuery(getSettings)?.accent ?? 'US'
+  const refRight = reference === passage.reference
+  const check: AnswerCheck | null = !checks ? null : allRight(checks) && refRight ? (checks.includes('typo') ? 'typo' : 'correct') : 'wrong'
+
+  const submit = async () => {
+    const all = passage.blanks.map((b, i) => checkBlank(b, values[i], true))
+    setChecks(all)
+    if ((await getSettings()).soundEffects) (allRight(all) && refRight ? playCorrect : playWrong)()
+  }
+
+  return (
+    <section className="screen">
+      <p className="eyebrow">{icon} {title}</p>
+      <p className="muted">Pergunta {number} de {total}</p>
+      <div className="card study">
+        <PassageText passage={passage} values={values} results={checks?.map((c) => c !== 'wrong')} />
+        {dev && !checks && <p className="dev-note">🛠️ Resposta: {order.map((b) => passage.blanks[b].answer).join(' · ')} · {passage.reference}</p>}
+        {!checks ? (
+          <form className="typing passage-inputs" onSubmit={(e) => { e.preventDefault(); if (reference) void submit() }}>
+            {order.map((b) => (
+              <input key={b} autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={values[b]}
+                onChange={(e) => setValues((all) => all.map((x, i) => (i === b ? e.target.value : x)))}
+                placeholder={`${numbers[b]} · …`} aria-label={`Lacuna ${numbers[b]}`} />
+            ))}
+            <span className="block-label">Qual é a referência?</span>
+            <div className="choices">
+              {question.references!.map((r) => (
+                <button type="button" key={r} className={`choice ${reference === r ? 'choice-picked' : ''}`} aria-pressed={reference === r} onClick={() => setReference(r)}>{r}</button>
+              ))}
+            </div>
+            <button className="primary" type="submit" disabled={!reference}>Responder</button>
+          </form>
+        ) : (
+          <div className="reveal">
+            <p className={`verdict ${check === 'wrong' ? 'wrong' : 'ok'}`}>
+              {check === 'wrong' ? '✘ ' : '✔ '}📖 {passage.reference} · {passage.referencePt}
+              {!refRight && ` (você escolheu ${reference})`}
+            </p>
+            {canSpeak() && <p><button className="icon" onClick={() => speak(passage.text, accent)} aria-label="Ouvir a passagem">🔊</button></p>}
+            <p className="muted">{passage.pt}</p>
+            <div className="sticky-action">
+              <button className="primary" onClick={() => onAnswer({ question, typed: order.map((b) => values[b].trim()).join(' · '), check: check! })}>{number === total ? 'Ver resultado' : 'Continuar'}</button>
             </div>
           </div>
         )}

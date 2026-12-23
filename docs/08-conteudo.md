@@ -125,6 +125,8 @@ em `examples/`; Santa Fe em diante já nascem com 3 frases no próprio card.
    `/loja/<slug>`), `shelf` (`basic`, `daily`, `special`, `premium`), `icon`, `name`, `about` (uma
    linha em PT), `souvenir` (ímã: ícone e nome), `boss` (mini chefão: ícone, nome, descrição) e
    **30 sentidos** feitos com `word(...)` de `packs/helpers.ts` (nível A2, uma frase por palavra).
+   Nos pacotes da Bíblia, `passage(...)`: palavra nova, referência (inglês e português), texto
+   WEB, tradução e as palavras das lacunas (a nova primeiro, como está escrita no texto).
 2. Acrescente em `packs/index.ts`. A tela ordena por nome dentro da prateleira.
 3. Tire o tema de `COMING_SOON` em `game/shop.ts`, se estava lá; se for o primeiro pacote de uma
    prateleira, atualize o tópico "Lojinha do posto" em `src/manual/topics.ts`.

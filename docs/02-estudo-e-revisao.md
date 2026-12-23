@@ -251,6 +251,20 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   ser digitadas (aceitando todas as respostas cadastradas), exceto as marcadas `choiceOnly`.
   Conta como certa só com todas as falas certas (typo vale). No fim, 🔊 ouve a conversa inteira.
   No B1, 2 a 3 por cidade, estudados depois das frases; no B2, um diálogo mais longo por cidade.
+- **Passagem da Bíblia** (`kind: 'passage'`, só nos pacotes Bíblia 1 a 5 da lojinha): o card é uma
+  passagem de 1 a 3 versículos. No lugar do significado vem a referência (📖 John 3:16; 🔊 lê o
+  texto com pausa nas lacunas) e o texto tem até **2 lacunas numeradas** na ordem em que aparecem.
+  A lacuna ✨ é a palavra nova do card (o sentido em si, com IPA, tradução e significado); a outra
+  só completa o versículo. Uma caixa de digitação por lacuna. A lacuna da vez fica amarela (tocar
+  numa lacuna do texto troca); **Dica** mostra a 1ª letra dela e **Ver alternativas** abre 4 opções
+  só para ela (a certa e 3 palavras de grafia parecida tiradas das lacunas da Bíblia); escolher
+  passa sozinho para a próxima lacuna vazia. Traduzir mostra o português da passagem inteira. Cada
+  lacuna recebe a nota da avaliação automática (digitada de memória = Fácil; com alternativas no
+  máximo Bom; cada ajuda desce um degrau; nunca Super Fácil) e o **card fica com a nota da lacuna
+  pior**. Depois de responder: "✔ Correto! 2 de 2" ou "✘ 1 de 2: faltou a lacuna 1", a palavra
+  nova em destaque, o texto com a resposta errada em vermelho → certa em verde, a tradução e o
+  significado. Regras puras em `study/passage.ts`; tela no `PassageCard` (`Study.tsx`) e
+  `PassageText`.
 
 ## Áudio e voz
 

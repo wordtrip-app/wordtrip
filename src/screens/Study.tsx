@@ -27,10 +27,12 @@ import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa } from '../content/pronounce.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
-import { getPackOfSense, getWildcardOfSense } from '../content/index.ts'
+import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
 import { canSpeak, speak, speakAll } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
+import PassageText from '../components/PassageText.tsx'
+import { allRight, blankNumbers, blankOptions, checkBlank, textWithPauses, worstGrade } from '../study/passage.ts'
 import DictationCard from '../components/DictationCard.tsx'
 import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
@@ -182,6 +184,21 @@ export default function Study() {
           soundEffects={soundEffects}
           onDone={(gained) => {
             setXp((x) => x + gained)
+            setIndex((i) => i + 1)
+          }}
+        />
+      ) : item.sense.kind === 'passage' ? (
+        <PassageCard
+          key={item.card.id + index}
+          item={item}
+          accent={accent}
+          auto={auto}
+          soundEffects={soundEffects}
+          onDone={(gained, updated) => {
+            setXp((x) => x + gained)
+            if (updated.fsrs.due.getTime() - Date.now() < AGAIN_IN_SESSION_MS) {
+              setQueue((q) => [...(q ?? []), { card: updated, sense: item.sense, isNew: false }])
+            }
             setIndex((i) => i + 1)
           }}
         />
@@ -686,6 +703,194 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
             <button className="primary" onClick={next}>Continuar</button>
           </div>
         </div>
+      )}
+    </div>
+  )
+}
+
+/** Every word that fills a blank in the Bible packs: the pool for the wrong options. */
+const BIBLE_WORDS = packs.flatMap((p) => p.senses.flatMap((s) => s.passage?.blanks.map((b) => b.answer) ?? []))
+
+/**
+ * A Bible passage (shop packs Bíblia 1 to 5): the reference stands where the definition goes, and
+ * the text has up to two numbered blanks, one per input. Traduzir shows the Portuguese, Dica the
+ * first letter of the active blank and Ver alternativas 4 options for the active blank only
+ * (then that blank is worth at most Bom). The card's grade is the grade of its worst blank.
+ */
+function PassageCard({ item, accent, auto, soundEffects, onDone }: {
+  item: QueueItem
+  accent: Accent
+  auto: boolean
+  soundEffects: boolean
+  onDone: (xp: number, updated: StudyCard) => void
+}) {
+  const { sense, card, isNew } = item
+  const passage = sense.passage!
+  const count = passage.blanks.length
+  const numbers = blankNumbers(passage)
+  // Blank indexes in reading order (blank "1" first).
+  const order = passage.blanks.map((_, i) => i).sort((a, b) => numbers[a] - numbers[b])
+  const [values, setValues] = useState<string[]>(() => passage.blanks.map(() => ''))
+  const [active, setActive] = useState(order[0])
+  const [opened, setOpened] = useState<boolean[]>(() => passage.blanks.map(() => false))
+  const [chosen, setChosen] = useState<boolean[]>(() => passage.blanks.map(() => false))
+  const [hints, setHints] = useState<boolean[]>(() => passage.blanks.map(() => false))
+  const [usedTranslation, setUsedTranslation] = useState(false)
+  const [checks, setChecks] = useState<AnswerCheck[] | null>(null)
+  const [selfScore, setSelfScore] = useState(() => lastSelfScore)
+  const [startedAt] = useState(() => Date.now())
+  const [answeredAt, setAnsweredAt] = useState<Date | null>(null)
+  const [askBlank, setAskBlank] = useState(false)
+  const inputs = useRef<(HTMLInputElement | null)[]>([])
+  const [options] = useState(() => passage.blanks.map((b) => blankOptions(b, BIBLE_WORDS)))
+
+  const usedHint = hints.some(Boolean)
+  const usedOptions = opened.some(Boolean)
+  const results = checks?.map((c) => c !== 'wrong')
+  const right = results?.filter(Boolean).length ?? 0
+  const correct = checks !== null && allRight(checks)
+  const typo = checks?.some((c) => c === 'typo') ?? false
+  const isReview = card.fsrs.state === State.Review
+  const inputOf = (b: number): AutoGradeInput => ({
+    correct: checks?.[b] !== 'wrong', typed: !opened[b], typo: checks?.[b] === 'typo', usedTranslation, usedHint: hints[b], isNew, isReview, superEasyAllowed: false,
+  })
+  const autoInput: AutoGradeInput = { correct, typed: !usedOptions, typo, usedTranslation, usedHint, isNew, isReview, superEasyAllowed: false }
+  const grade: AutoGrade | null = auto && checks ? worstGrade(passage.blanks.map((_, b) => autoGrade(inputOf(b)))) : null
+  const score = grade ? AUTO_SCORE[grade] : finalScore({ selfScore, correct, typo, usedTranslation, usedHint })
+  // Cheap and the same on every render (answeredAt is fixed), so no memo is needed.
+  const updated = answeredAt
+    ? applyReview({ ...card, mode: usedOptions ? 'choice' : 'typing' }, grade ? autoRating(grade) : toRating(score), score, correct, answeredAt, { shrinkHard: isReview && usedOptions })
+    : null
+
+  const setValue = (b: number, v: string, picked: boolean) => {
+    setValues((all) => all.map((x, i) => (i === b ? v : x)))
+    setChosen((all) => all.map((x, i) => (i === b ? picked : x)))
+  }
+  const pick = (b: number) => { setActive(b); if (!opened[b]) inputs.current[b]?.focus() }
+
+  function submit() {
+    const all = passage.blanks.map((b, i) => checkBlank(b, values[i], !chosen[i]))
+    setChecks(all)
+    setAnsweredAt(new Date())
+    if (!allRight(all)) setSelfScore(2)
+    if (soundEffects) (allRight(all) ? playCorrect : playWrong)()
+  }
+
+  async function next() {
+    if (!updated || !answeredAt) return
+    if (correct && !grade) lastSelfScore = selfScore
+    const newBlank = passage.blanks.findIndex((b) => b.isNew)
+    const gained = await saveAnswer(updated, {
+      cardId: card.id, senseId: sense.id, at: answeredAt, mode: updated.mode, selfScore: grade ? score : selfScore, finalScore: score, correct, typo,
+      usedTranslation, usedHint, knownShortcut: false, durationMs: Date.now() - startedAt,
+      ...(checks?.[newBlank] === 'wrong' ? { expected: passage.blanks[newBlank].answer, typed: values[newBlank].trim() } : {}),
+      ...(grade ? { autoGraded: true, openedOptions: usedOptions } : {}),
+    }, isNew)
+    onDone(gained, updated)
+  }
+
+  const missed = order.filter((b) => results && !results[b]).map((b) => numbers[b])
+  const fullText = passage.text
+  const reference = (
+    <p className="definition passage-ref">
+      {canSpeak() && <AudioPair text={checks ? fullText : textWithPauses(passage)} accent={accent} label="Ouvir a passagem" />}
+      <strong>📖 {passage.reference}</strong>
+    </p>
+  )
+
+  return (
+    <div className={`card study ${checks ? 'study-answered' : ''}`}>
+      <OneLine className="study-meta">
+        <ToneBadge fsrs={(updated ?? card).fsrs} />
+        <span className="badge">📖 passagem</span>
+        {isNew && <span className="badge badge-new">nova</span>}
+        <span className="badge">🏪 Lojinha</span>
+      </OneLine>
+
+      {!checks && (
+        <>
+          <div className="study-block">
+            {reference}
+            <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} />
+            {usedTranslation && <p className="pt-line">{passage.pt}</p>}
+          </div>
+          <div className="tools">
+            <button onClick={() => setUsedTranslation(true)} disabled={usedTranslation}>Traduzir</button>
+            <button onClick={() => setHints((all) => all.map((x, i) => x || i === active))} disabled={hints[active]}>Dica</button>
+            <button onClick={() => setOpened((all) => all.map((x, i) => x || i === active))} disabled={opened[active]}>Ver alternativas</button>
+          </div>
+          <MoreText>
+            {count > 1
+              ? 'Complete as lacunas na ordem que quiser: toque numa lacuna do texto para trocar. Dica e Ver alternativas valem só para a lacuna em amarelo, e com alternativas ela vale no máximo Bom. A nota é a da lacuna pior.'
+              : 'Complete a lacuna. Com alternativas, ela vale no máximo Bom.'}
+          </MoreText>
+          {opened[active] && (
+            <>
+              <span className="block-label">Escolha a lacuna {numbers[active]}</span>
+              <div className="choices">
+                {options[active].map((o) => (
+                  <button key={o} className={`choice ${values[active] === o && chosen[active] ? 'choice-picked' : ''}`} onClick={() => {
+                    setValue(active, o, true)
+                    // Moves on to the next blank still empty, if any.
+                    const nextBlank = order.find((b) => b !== active && !values[b].trim())
+                    if (nextBlank !== undefined) pick(nextBlank)
+                  }}>{o}</button>
+                ))}
+              </div>
+            </>
+          )}
+          <form className="typing passage-inputs" onSubmit={(e) => {
+            e.preventDefault()
+            if (values.some((v) => !v.trim()) && !usedHint && !usedTranslation && !usedOptions) setAskBlank(true)
+            else submit()
+          }}>
+            {order.map((b) => (
+              <input key={b} ref={(el) => { inputs.current[b] = el }} autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+                className={active === b ? 'input-active' : ''}
+                value={values[b]} onFocus={() => setActive(b)} onChange={(e) => setValue(b, e.target.value, false)}
+                placeholder={`${numbers[b]} · ${passage.blanks[b].isNew ? 'palavra nova ✨' : 'completar o versículo'}`}
+                aria-label={`Lacuna ${numbers[b]}`} />
+            ))}
+            <button className="primary" type="submit">Responder</button>
+          </form>
+          {askBlank && (
+            <BlankAnswerPopup text='Falta preencher uma lacuna. Se continuar, ela conta como errada e o card fica "Errei".' confirmLabel="Continuar como Errei"
+              onConfirm={() => { setAskBlank(false); submit() }}
+              onBack={() => { setAskBlank(false); inputs.current[order.find((b) => !values[b].trim()) ?? order[0]]?.focus() }} />
+          )}
+        </>
+      )}
+
+      {checks && (
+        <>
+          <p className={`verdict ${correct ? 'ok' : 'wrong'}`}>
+            {correct ? `✔ Correto! ${right} de ${count}` : `✘ ${right} de ${count}: ${missed.length > 1 ? `faltaram as lacunas ${missed.join(' e ')}` : `faltou a lacuna ${missed[0]}`}`}
+          </p>
+          <span className="block-label">✨ palavra nova</span>
+          <WordHero sense={sense} accent={accent} inStudy />
+          <div className="study-block">
+            <span className="block-label">📖 {passage.reference} · {passage.referencePt} <AudioPair text={fullText} accent={accent} label="Ouvir a passagem" /></span>
+            <PassageText passage={passage} values={values} results={results} />
+            <p className="pt-line">{passage.pt}</p>
+          </div>
+          <div className="study-block">
+            <span className="block-label">Significado <AudioPair text={sense.definition} accent={accent} label="Ouvir o significado" /></span>
+            <p className="definition-after">{sense.definition}</p>
+            <p className="pt-line">{sense.definitionPt}</p>
+          </div>
+          {(sense.forms || sense.pos === 'noun' || sense.pos === 'adjective') && (
+            <details className="more-word">
+              <summary>Mais sobre a palavra</summary>
+              {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}
+              <WordFormsTable sense={sense} accent={accent} />
+            </details>
+          )}
+          {grade ? <AutoGradeNote grade={grade} input={autoInput} /> : <ScoreSlider selfScore={selfScore} onChange={setSelfScore} score={score} />}
+          <div className="sticky-action study-foot">
+            {updated && answeredAt && <LightChange after={updated} at={answeredAt} />}
+            <button className="primary" onClick={next}>Continuar</button>
+          </div>
+        </>
       )}
     </div>
   )

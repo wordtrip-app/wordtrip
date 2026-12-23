@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest'
+import type { Passage } from '../content/types.ts'
+import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceWithBlank, textWithPauses, worstGrade } from './passage.ts'
+
+const john: Passage = {
+  reference: 'John 3:16',
+  referencePt: 'João 3:16',
+  text: 'For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.',
+  pt: 'Porque Deus amou o mundo de tal maneira…',
+  blanks: [{ answer: 'eternal', isNew: true }, { answer: 'perish', isNew: false }],
+}
+
+describe('Bible passages', () => {
+  it('numbers the blanks in reading order, whatever their order in the data', () => {
+    const blanks = passagePieces(john).filter((p) => 'blank' in p)
+    expect(blanks).toEqual([{ blank: 1 }, { blank: 0 }])
+  })
+
+  it('opens one blank and fills the other for the word card sentence', () => {
+    expect(sentenceWithBlank(john, 0)).toContain('should not perish, but have ____ life.')
+  })
+
+  it('finds a whole word only (not "rest" inside "restores")', () => {
+    const p: Passage = { ...john, text: 'He restores my soul, and gives me rest.', blanks: [{ answer: 'rest', isNew: true }] }
+    expect(sentenceWithBlank(p, 0)).toBe('He restores my soul, and gives me ____.')
+  })
+
+  it('gives 4 options of the same shape and case', () => {
+    const options = blankOptions({ answer: 'Knock', isNew: true }, ['seek', 'pastures', 'lamp', 'wicked', 'hills', 'knock'], () => 0.3)
+    expect(options).toHaveLength(4)
+    expect(options).toContain('Knock')
+    expect(options.every((o) => o[0] === o[0].toUpperCase())).toBe(true)
+    expect(options.filter((o) => o.toLowerCase() === 'knock')).toHaveLength(1)
+  })
+
+  it('checks a typed word like any card (any case), and a chosen option only as the word itself', () => {
+    expect(checkBlank({ answer: 'eternal', isNew: true }, 'eternl', true)).toBe('wrong')
+    expect(checkBlank({ answer: 'eternal', isNew: true }, 'Eternal', true)).toBe('correct')
+    expect(checkBlank({ answer: 'eternal', isNew: true }, 'external', false)).toBe('wrong')
+  })
+
+  it('asks the reference among 4 different ones', () => {
+    const options = referenceOptions('John 3:16', ['John 3:16', 'Psalm 23:1-4', 'Proverbs 3:5-6', 'John 14:6', 'Romans 8:28'], () => 0.5)
+    expect(new Set(options).size).toBe(4)
+    expect(options).toContain('John 3:16')
+  })
+
+  it('counts the card as right only with every blank right', () => {
+    expect(allRight(['correct', 'typo'])).toBe(true)
+    expect(allRight(['correct', 'wrong'])).toBe(false)
+    expect(allRight(['correct', null])).toBe(false)
+  })
+})
+
+describe('Bible passage grade and numbers', () => {
+  it('takes the worst blank as the grade of the card', () => {
+    expect(worstGrade(['easy', 'good'])).toBe('good')
+    expect(worstGrade(['easy', 'again'])).toBe('again')
+  })
+
+  it('numbers each blank by its place in the text', () => {
+    expect(blankNumbers(john)).toEqual([2, 1])
+  })
+
+  it('reads the passage with a pause where each blank is', () => {
+    expect(textWithPauses(john)).toContain('should not …, but have … life.')
+  })
+})
