@@ -1,7 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
+import ImagePopup from '../components/ImagePopup.tsx'
+import { familyPhoto, faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
 import { db, type Profile } from '../db/db.ts'
 import { copilotOf, mainPetOf, PET_BREEDS, secondPetOf, TRAVELERS, travelerOf, type PetBreed, type Traveler } from '../game/traveler.ts'
 import './IllustratedMap.css'
@@ -24,6 +25,7 @@ const PETS_GROUPED = [...PET_BREEDS.filter((p) => p.kind === 'dog'), ...PET_BREE
 export default function Characters() {
   const all = [...TRAVELERS_GROUPED.map(asTraveler), ...PETS_GROUPED.map(asPet)]
   const [open, setOpen] = useState<number | null>(null)
+  const [photo, setPhoto] = useState(false)
   const tile = (c: Character) => {
     const index = all.findIndex((x) => x.key === c.key)
     return (
@@ -35,8 +37,13 @@ export default function Characters() {
   }
   return (
     <section className="screen">
-      <p className="eyebrow">⚙️ Ajustes · Viajante e motorhome</p>
-      <h1>👥 Conhecer os personagens</h1>
+      {/* The family photo: everyone around the motorhome; a tap shows it whole. */}
+      <div className="page-cover">
+        <button type="button" className="family-cover" aria-label="Ver a foto de todos os personagens" onClick={() => setPhoto(true)}>
+          <img src={familyPhoto(true)} alt="" />
+        </button>
+        <p className="page-cover-title"><small>⚙️ Ajustes ·</small><strong>👥 Conhecer os personagens</strong></p>
+      </div>
       <p className="muted">Toque num personagem para conhecer a história dele. Para escolher os seus, use 🎮 Escolher.</p>
       <h2>Viajantes</h2>
       <div className="character-grid">{TRAVELERS_GROUPED.map((t) => tile(asTraveler(t)))}</div>
@@ -44,6 +51,7 @@ export default function Characters() {
       <div className="character-grid pets">{PETS_GROUPED.map((p) => tile(asPet(p)))}</div>
       <Link className="button primary" to="/personagens/escolher">🎮 Escolher os personagens</Link>
       <Link className="button" to="/ajustes">Voltar aos Ajustes</Link>
+      {photo && <ImagePopup onClose={() => setPhoto(false)}><img className="family-photo" src={familyPhoto()} alt="Todos os personagens reunidos em volta do motorhome" /></ImagePopup>}
       {open !== null && <CharacterWindow list={all} index={open} onMove={setOpen} onClose={() => setOpen(null)} />}
     </section>
   )

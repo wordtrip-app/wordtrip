@@ -62,7 +62,9 @@ resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imag
 personagem tem o seu tom pastel atrás do rosto, `faceTint` em `components/pictures.ts`, o mesmo em
 todo lugar, inclusive nas imagens de compartilhar). Em Ajustes → Viajante e motorhome, **Personagens**
 mostra a equipe lado a lado (motorista, copiloto, Pet 1 e Pet 2, só os escolhidos) e dois botões:
-**👥 Conhecer** abre `/personagens`, a grade em blocos (viajantes: homens e depois mulheres; pets:
+**👥 Conhecer** abre `/personagens`: no topo, a capa "foto de família" (todos os viajantes e pets em
+volta do motorhome, `capas/personagens.webp`; tocar abre a foto inteira, `personagens/familia.webp`,
+montada com os recortes pelo script `montar-capa-familia.py`), depois a grade em blocos (viajantes: homens e depois mulheres; pets:
 cachorros e depois gatos, sem subtítulos), e o toque num personagem abre uma janela como a da cidade
 no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para o próximo). **🎮 Escolher**
 abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
