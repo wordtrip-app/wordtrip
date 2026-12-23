@@ -258,6 +258,8 @@ export interface Deck {
   draft?: { entryIds: number[] }
   /** For a 🛣️ Passeio deck: the text (`detours` row with `trip`) it was made from. */
   tripId?: number
+  /** For a deck received in a file (📂 Carregar baralho recebido): who sent it, when they signed. */
+  from?: string
 }
 
 /** A song of the Rádio. Its lyrics stay on the device (and in the learner's own backup). */

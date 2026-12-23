@@ -1248,6 +1248,15 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 a.deck-row { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
 a.deck-row strong { color: var(--text); }
 
+/* 📤 Sharing a deck and 📂 loading one received. */
+.share-deck-title { padding-right: 40px; }
+.share-deck-sentences summary { cursor: pointer; font-weight: 600; min-height: 32px; margin-top: 4px; }
+.share-deck-sentences ul { margin: 4px 0 0; padding-left: 18px; }
+.load-deck { margin-top: 12px; }
+.load-deck .button { cursor: pointer; }
+.load-deck summary { cursor: pointer; min-height: 36px; padding-top: 8px; }
+.load-deck ul { margin: 4px 0 0; padding-left: 18px; }
+
 /* 🛣️ Passeio: choice list with the card's skeleton opened inline. */
 .entry-list li.trip-word { display: block; }
 .trip-word-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }

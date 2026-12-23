@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import EntryRow from '../components/EntryRow.tsx'
+import LoadDeckButton from '../components/LoadDeckButton.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { db, type Detour, type ExplorerEntry } from '../db/db.ts'
 import { DECK_MIN, DECK_SHELVES, decksOf, draftsOf, leftoverCount, shelfGroups, tripsOf, type Shelf } from '../deck/deck.ts'
@@ -66,7 +67,7 @@ export default function Journal() {
         onde você estuda (as novas usam a cota extra do dia). Fora de um baralho, a palavra espera e não entra no estudo.<br />
         Em 🛣️ Fazer um passeio, cole um texto ou PDF (até 1.500 palavras): as palavras novas dele viram baralhos com o nome do texto, e
         as que sobram ficam nas 📋 Sobras do texto, para o próximo. Para letras de música, use o 📻 Rádio.<br />
-        Em 🗂️ Meus baralhos, edite, renomeie ou exclua um baralho; a palavra tirada volta para as prontas (ou para as Sobras do texto) com o histórico.
+        Em 🗂️ Meus baralhos, edite, renomeie ou exclua um baralho; a palavra tirada volta para as prontas (ou para as Sobras do texto) com o histórico. Em 📂 Carregar baralho recebido, abra o arquivo de um baralho que um amigo compartilhou.
       </InfoIcon></h1>
 
       <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
@@ -188,6 +189,7 @@ export default function Journal() {
             </ul>
           </details>
         )}
+        <LoadDeckButton />
       </div>
     </section>
   )

@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import BossGoals from '../components/BossGoals.tsx'
 import EntryRow from '../components/EntryRow.tsx'
 import ExamGate from '../components/ExamGate.tsx'
+import ShareDeckButton from '../components/ShareDeckButton.tsx'
 import StackedBar from '../components/StackedBar.tsx'
 import { getSense } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
@@ -133,7 +134,7 @@ export default function DeckScreen() {
     <section className="screen">
       <p className="eyebrow">🧤 Porta-luvas · {shelf.icon} {shelf.name}</p>
       <h1>{row.name}{medal && ` ${medal}`}</h1>
-      <p className="muted">{words.length} palavras</p>
+      <p className="muted">{words.length} palavras{row.deck.from && ` · enviado por ${row.deck.from}`}</p>
       <div className="card">
         <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
         <p className="muted">{seen} de {words.length} vistas · as novas usam a cota extra do dia; as revisões também entram na Sessão do dia.</p>
@@ -167,6 +168,7 @@ export default function DeckScreen() {
         </ul>
       </details>
       <Link className="button" to={`/diario/baralho/${id}`}>✏️ Editar o baralho no Diário</Link>
+      <ShareDeckButton name={row.name} words={words} />
     </section>
   )
 }
