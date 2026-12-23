@@ -496,6 +496,7 @@ export const FORM_IPA: Record<string, Partial<Record<FormKey, IpaPair>>> = {
   'flex': { thirdPerson: ['ˈfleksɪz', 'ˈfleksɪz'], past: ['flekst', 'flekst'], pastParticiple: ['flekst', 'flekst'], ing: ['ˈfleksɪŋ', 'ˈfleksɪŋ'] },
   'slay': { thirdPerson: ['sleɪz', 'sleɪz'], past: ['sleɪd', 'sleɪd'], pastParticiple: ['sleɪd', 'sleɪd'], ing: ['ˈsleɪɪŋ', 'ˈsleɪɪŋ'] },
   'stan': { thirdPerson: ['stænz', 'stænz'], past: ['stænd', 'stænd'], pastParticiple: ['stænd', 'stænd'], ing: ['ˈstænɪŋ', 'ˈstænɪŋ'] },
+  'drop off': { thirdPerson: ['ˌdrɑːps ˈɔːf', 'ˌdrɒps ˈɒf'], past: ['ˌdrɑːpt ˈɔːf', 'ˌdrɒpt ˈɒf'], pastParticiple: ['ˌdrɑːpt ˈɔːf', 'ˌdrɒpt ˈɒf'], ing: ['ˌdrɑːpɪŋ ˈɔːf', 'ˌdrɒpɪŋ ˈɒf'] },
   'wag': { thirdPerson: ['wæɡz', 'wæɡz'], past: ['wæɡd', 'wæɡd'], pastParticiple: ['wæɡd', 'wæɡd'], ing: ['wæɡɪŋ', 'wæɡɪŋ'] },
   'lick': { thirdPerson: ['lɪks', 'lɪks'], past: ['lɪkt', 'lɪkt'], pastParticiple: ['lɪkt', 'lɪkt'], ing: ['lɪkɪŋ', 'lɪkɪŋ'] },
   'scratch': { thirdPerson: ['skrætʃɪz', 'skrætʃɪz'], past: ['skrætʃt', 'skrætʃt'], pastParticiple: ['skrætʃt', 'skrætʃt'], ing: ['skrætʃɪŋ', 'skrætʃɪŋ'] },

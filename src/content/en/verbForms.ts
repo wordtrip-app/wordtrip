@@ -448,6 +448,7 @@ export const VERB_FORMS: Record<string, VerbForms> = {
   'flex': v('flexes', 'flexed', 'flexed', 'flexing', false),
   'slay': v('slays', 'slayed', 'slayed', 'slaying', false),
   'stan': v('stans', 'stanned', 'stanned', 'stanning', false),
+  'drop off': v('drops off', 'dropped off', 'dropped off', 'dropping off', false),
   wag: v('wags', 'wagged', 'wagged', 'wagging', false),
   lick: v('licks', 'licked', 'licked', 'licking', false),
   scratch: v('scratches', 'scratched', 'scratched', 'scratching', false),
