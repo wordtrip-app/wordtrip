@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Feriados 2, feriados dos EUA (shelf Especiais). Level 2 of the Feriados theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const holidays2Pack: Pack = {
+export const holidays2Pack: PackSource = {
   id: 'en:pack:holidays-2',
   shelf: 'special',
   devOnly: true,
   icon: '🦃',
-  name: 'Feriados 2: feriados dos EUA',
+  theme: 'Feriados 2',
+  title: 'Feriados dos EUA',
+  subtitle: 'Ação de Graças, 4 de Julho e Halloween',
   about: 'O calendário americano: Ação de Graças (peru, recheio, molho de cranberry), Quatro de Julho, Halloween (doces ou travessuras, casa mal-assombrada), Black Friday, Dia do Trabalho e Dia da Marmota.',
   souvenir: { icon: '🎃', name: 'Ímã da abóbora de Halloween' },
   boss: { icon: '👦🏻', name: 'Tyler, o caçador de doces', about: 'Nove anos, fantasia de astronauta e um balde de abóbora sem fundo. Ele só divide os doces com quem sabe, em inglês, qual feriado americano vem em cada mês.' },

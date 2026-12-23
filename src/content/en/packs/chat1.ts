@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Chat e internet 1, redes sociais e mensagens (shelf Especiais). Level 1 of the Chat e
 // internet theme. No word repeats the main route or another pack. Original content written for
 // WordTrip.
 
-export const chat1Pack: Pack = {
+export const chat1Pack: PackSource = {
   id: 'en:pack:chat-1',
   shelf: 'special',
   devOnly: true,
   icon: '🤳',
-  name: 'Chat 1: redes sociais e mensagens',
+  theme: 'Chat 1',
+  title: 'Redes sociais',
+  subtitle: 'Posts, grupos e mensagens',
   about: 'O inglês das redes e dos aplicativos de mensagem: post, seguidor, comentário, hashtag, mensagem direta, grupo, meme, viralizar, notificação, legenda e live.',
   souvenir: { icon: '🫶', name: 'Ímã do coração com as mãos' },
   boss: { icon: '👴🏼', name: 'Vô Ernesto, o avô influencer', about: 'Aos 78 anos ele tem mais seguidores que os netos e posta receita de bolo todo dia. Só deixa você passar quando você entende cada comentário e cada notificação em inglês.' },

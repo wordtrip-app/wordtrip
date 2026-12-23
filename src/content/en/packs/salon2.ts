@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Salão 2, maquiagem e pele (shelf Especiais). Level 2 of the Salão theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const salon2Pack: Pack = {
+export const salon2Pack: PackSource = {
   id: 'en:pack:salon-2',
   shelf: 'special',
   devOnly: true,
   icon: '💄',
-  name: 'Salão 2: maquiagem e pele',
+  theme: 'Salão 2',
+  title: 'Maquiagem',
+  subtitle: 'Maquiagem e cuidados com a pele',
   about: 'Maquiagem do batom ao rímel, a rotina de cuidados com a pele (limpeza, hidratante, sérum) e o que aparece no rosto: espinha, sarda, ruga e cravo.',
   souvenir: { icon: '💅', name: 'Ímã das unhas pintadas' },
   boss: { icon: '🧑🏻‍🎨', name: 'Jules, o maquiador dos bastidores', about: 'Jules maquia atores de teatro e drag queens há anos e transforma qualquer rosto em dez minutos. Só deixa você passar quando você pede cada produto pelo nome certo.' },

@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Tecnologia 1, computador e celular (shelf Especiais). Level 1 of the Tecnologia theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const tech1Pack: Pack = {
+export const tech1Pack: PackSource = {
   id: 'en:pack:tech-1',
   shelf: 'special',
   devOnly: true,
   icon: '🖱️',
-  name: 'Tecnologia 1: computador e celular',
+  theme: 'Tecnologia 1',
+  title: 'Computador e celular',
+  subtitle: 'Senha, backup e configurações',
   about: 'O inglês do dia a dia com o computador e o celular: senha, login, navegador, atualização, backup, print da tela, pen drive, configurações e reiniciar.',
   souvenir: { icon: '🔋', name: 'Ímã da bateria cheia' },
   boss: { icon: '👦🏽', name: 'Enzo, o técnico da família', about: 'Ele tem 11 anos e conserta o celular de todos os tios no almoço de domingo. Só deixa você passar quando você diz em inglês o que fazer quando a tela trava.' },

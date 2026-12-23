@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Feriados 1, Natal, Ano Novo, Páscoa… (shelf Do dia a dia). Level 1 of the Feriados theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const holidays1Pack: Pack = {
+export const holidays1Pack: PackSource = {
   id: 'en:pack:holidays-1',
   shelf: 'daily',
   devOnly: true,
   icon: '🎆',
-  name: 'Feriados 1: Natal, Ano Novo, Páscoa…',
+  theme: 'Feriados 1',
+  title: 'Festas do ano',
+  subtitle: 'Natal, Ano Novo, Páscoa e aniversários',
   about: 'As datas que o Brasil também comemora: Natal (árvore, enfeite, rena, amigo secreto), Réveillon (fogos, champanhe), Páscoa (ovo, coelhinho), Dia das Mães e Dia dos Namorados.',
   souvenir: { icon: '🐰', name: 'Ímã do coelhinho da Páscoa' },
   boss: { icon: '🤶', name: 'Dona Noélia, a Mamãe Noel do shopping', about: 'Faz 25 anos que ela senta ao lado do Papai Noel no shopping da estrada. Só entrega o presente a quem conta, em inglês, como passou o Natal, o Ano Novo e a Páscoa.' },

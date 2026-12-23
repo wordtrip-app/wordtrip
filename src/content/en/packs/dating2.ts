@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Namoro 2, expressões (shelf Do dia a dia). Level 2 of the Namoro theme: the idioms of
 // dating and love. None repeats the main route, a city idiom or another pack. Original content
 // written for WordTrip.
 
-export const dating2Pack: Pack = {
+export const dating2Pack: PackSource = {
   id: 'en:pack:dating-2',
   shelf: 'daily',
   devOnly: true,
   icon: '💑',
-  name: 'Namoro 2: expressões',
+  theme: 'Namoro 2',
+  title: 'Expressões do amor',
+  subtitle: 'Caidinho, segurar vela e outras',
   about: 'As expressões do namoro em inglês: caidinho de amor, amor à primeira vista, segurar vela, rachar a conta e voltar com o ex.',
   souvenir: { icon: '💍', name: 'Ímã do anel' },
   boss: { icon: '💏', name: 'A Conselheira Amorosa da Rádio', about: 'Ela responde cartas de amor ao vivo na rádio da estrada. Só lê a sua carta no ar quando você entende cada expressão de namoro.' },

@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Polícia e justiça 2, tribunal e contratos (shelf Premium). Level 2 of the Polícia e
 // justiça theme. No word repeats the main route or another pack. Original content written for
 // WordTrip.
 
-export const police2Pack: Pack = {
+export const police2Pack: PackSource = {
   id: 'en:pack:police-2',
   shelf: 'premium',
   devOnly: true,
   icon: '🪶',
-  name: 'Polícia 2: tribunal e contratos',
+  theme: 'Polícia 2',
+  title: 'Tribunal',
+  subtitle: 'Juiz, fiança e contratos',
   about: 'O inglês dos tribunais e dos papéis: juiz, promotor, advogado de defesa, réu, fiança, mandado, testemunha sob juramento, cartório, assinatura e contrato.',
   souvenir: { icon: '🔏', name: 'Ímã do lacre' },
   boss: { icon: '👩🏽‍⚖️', name: 'Juíza Consuelo, a do martelo pesado', about: 'Ela comanda o tribunal há 30 anos e não aceita "eu não li as letras miúdas" como desculpa. Só deixa você passar quando você entende cada papel antes de assinar.' },

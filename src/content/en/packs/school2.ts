@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Escola 2, sistema escolar dos EUA (shelf Especiais). Level 2 of the Escola theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const school2Pack: Pack = {
+export const school2Pack: PackSource = {
   id: 'en:pack:school-2',
   shelf: 'special',
   devOnly: true,
   icon: '🪩',
-  name: 'Escola 2: sistema escolar dos EUA',
+  theme: 'Escola 2',
+  title: 'Escola americana',
+  subtitle: 'Do kindergarten ao high school',
   about: 'A escola dos filmes americanos: do kindergarten ao high school, freshman e senior, GPA, prom, anuário, detenção, armário do corredor e formatura de beca.',
   souvenir: { icon: '🏈', name: 'Ímã da bola de futebol americano' },
   boss: { icon: '🧑‍🎓', name: 'Madison, a oradora da turma', about: 'Nota máxima em tudo, capitã das líderes de torcida e presidente do grêmio. No dia da formatura, ela só entrega o diploma para quem fala a língua do high school.' },

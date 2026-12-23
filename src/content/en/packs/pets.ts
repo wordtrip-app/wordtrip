@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Animais de estimação (shelf Básicos). Original content written for WordTrip.
 
-export const petsPack: Pack = {
+export const petsPack: PackSource = {
   id: 'en:pack:pets',
   shelf: 'basic',
   icon: '🐶',
-  name: 'Animais de estimação',
+  theme: 'Animais 1',
+  title: 'Pets',
+  subtitle: 'Cachorros, gatos e o veterinário',
   about: 'Cachorros, gatos e companhia: cuidar, brincar e levar ao veterinário.',
   souvenir: { icon: '🐾', name: 'Ímã da patinha' },
   boss: { icon: '🐕', name: 'O Vira-lata do Posto', about: 'O cachorro mais esperto da estrada. Ele só deixa você passar quando entende tudo o que você diz para ele.' },

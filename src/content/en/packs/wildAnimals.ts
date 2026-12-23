@@ -1,14 +1,16 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Animais selvagens (shelf Básicos). Safari, zoo and documentary animals that the main
 // route does not teach. Original content written for WordTrip.
 
-export const wildAnimalsPack: Pack = {
+export const wildAnimalsPack: PackSource = {
   id: 'en:pack:wild-animals',
-  shelf: 'basic',
+  shelf: 'daily',
   icon: '🦁',
-  name: 'Animais selvagens',
+  theme: 'Animais 2',
+  title: 'Savana',
+  subtitle: 'Animais selvagens, do safári ao zoológico',
   about: 'Do safári ao zoológico: leão, girafa, hipopótamo, chita e as partes que só os bichos têm, como juba, presa e chifre.',
   souvenir: { icon: '🦒', name: 'Ímã da girafa' },
   boss: { icon: '🧭', name: 'O Guia do Safári', about: 'Ele conhece cada bicho da savana pelo rastro. Só leva você no jipe quando você reconhece todos eles em inglês.' },

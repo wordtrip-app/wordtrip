@@ -1,14 +1,16 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Saúde 2, consulta e farmácia (shelf Do dia a dia). Level 2 of the Saúde theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const health2Pack: Pack = {
+export const health2Pack: PackSource = {
   id: 'en:pack:health-2',
   shelf: 'daily',
   icon: '💊',
-  name: 'Saúde 2: consulta e farmácia',
+  theme: 'Saúde 2',
+  title: 'Consulta e farmácia',
+  subtitle: 'Médico, receita e remédio',
   about: 'Marcar consulta, explicar o que sente, entender a receita e comprar remédio na farmácia.',
   souvenir: { icon: '💊', name: 'Ímã da cápsula' },
   boss: { icon: '👩‍⚕️', name: 'A Farmacêutica de Plantão', about: 'Ela atende na farmácia da estrada a noite toda. Só entrega o remédio quando você explica direitinho o que precisa.' },

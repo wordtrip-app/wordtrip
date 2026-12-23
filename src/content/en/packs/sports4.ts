@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Esportes 4, expressões (shelf Premium). Level 4 of the Esportes theme: idioms that
 // came from sports and are used every day, at work and in life. None repeats the main route,
 // a city idiom or another pack. Original content written for WordTrip.
 
-export const sports4Pack: Pack = {
+export const sports4Pack: PackSource = {
   id: 'en:pack:sports-4',
   shelf: 'premium',
   icon: '🎯',
-  name: 'Esportes 4: expressões',
+  theme: 'Esportes 4',
+  title: 'Expressões do esporte',
+  subtitle: 'O que o esporte deu ao inglês do dia a dia',
   about: 'Expressões que nasceram no esporte e hoje aparecem no trabalho, nas notícias e nas conversas: a bola está com você, virar o jogo, jogar em equipe.',
   souvenir: { icon: '🎯', name: 'Ímã do alvo' },
   boss: { icon: '🧢', name: 'O Técnico Filósofo', about: 'Um ex-técnico de beisebol que só fala por metáforas de esporte. Só libera a estrada quando você entende cada expressão dele.' },

@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Cinema e séries 1, bastidores, streaming e maratonas (shelf Especiais). Level 1 of the
 // Cinema e séries theme. No word repeats the main route or another pack. Original content written
 // for WordTrip.
 
-export const cinema1Pack: Pack = {
+export const cinema1Pack: PackSource = {
   id: 'en:pack:cinema-1',
   shelf: 'special',
   devOnly: true,
   icon: '🍿',
-  name: 'Cinema 1: bastidores, streaming e maratonas',
+  theme: 'Cinema 1',
+  title: 'Séries e streaming',
+  subtitle: 'Bastidores e maratonas',
   about: 'O inglês de quem maratona séries e ama cinema: episódio, final de temporada, spoiler, gancho, reviravolta, trailer, legendas, dublado, tapete vermelho e erros de gravação.',
   souvenir: { icon: '🎞️', name: 'Ímã do rolo de filme' },
   boss: { icon: '👩🏿‍🦱', name: 'Tamika, a crítica que maratona tudo', about: 'Ela assiste a três temporadas por fim de semana e escreve sobre cada uma. Só deixa você passar quando você comenta uma série inteira em inglês sem soltar nenhum spoiler.' },

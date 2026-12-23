@@ -394,7 +394,14 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   (nível da vez, desafio a vencer, trecho/cidade atual, primeiro bloco do Dashboard). Listas longas
   de opções (treino livre da gramática, prateleiras) começam fechadas com um resumo ao lado do
   título ("N de M disponíveis").
-- **Explicações** com ⓘ (`InfoIcon`/`Info`): tocar abre um balão; nada de textos longos soltos.
+- **Explicações** com ⓘ (`InfoIcon`/`Info`): tocar abre um balão; nada de textos longos soltos. O
+  balão é igual nos dois temas: painel cinza-claro (#f1f5f9), texto escuro e links no verde do tema
+  claro, mesmo com o app no escuro.
+- **Prateleiras da lojinha:** o ⓘ do título "🏪 Lojinha do posto" guarda o resumo da página, "📦 Cada
+  pacote tem 30 palavras", a regra dos níveis e "📖 Ver no manual →" (tópico Lojinha). Cada pacote
+  ou baralho: círculo de 64 px com a imagem (modo desenvolvedor; fora dele, o emoji no lugar) e, ao
+  lado, 3 linhas: tema e nível (menor, cinza), título (negrito) e subtítulo; embaixo, a descrição
+  alinhada à esquerda com 2 linhas + mais/menos e os botões. Sem contagem de palavras ou cartas.
 - **Textos de apresentação e explicação** (topo das telas e dos blocos, 💡 Recomendado) usam
   `MoreText`: 2 linhas e "… mais" para abrir; aberto, termina em "menos". Só aparece o "mais"
   quando o texto passa de 2 linhas, então no computador quase nunca aparece. Fecha de novo ao sair

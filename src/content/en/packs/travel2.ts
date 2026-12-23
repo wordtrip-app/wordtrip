@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Viagem e turismo 2, hospedagem (shelf Do dia a dia). Level 2 of the Viagem e turismo
 // theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const travel2Pack: Pack = {
+export const travel2Pack: PackSource = {
   id: 'en:pack:travel-2',
   shelf: 'daily',
   devOnly: true,
   icon: '🛌',
-  name: 'Viagem 2: hospedagem',
+  theme: 'Viagem 2',
+  title: 'Hospedagem',
+  subtitle: 'Hotel, hostel, pousada e camping',
   about: 'Tudo para se hospedar sem susto: balcão da recepção, serviço de quarto, cartão-chave, quarto de solteiro ou de casal, café da manhã, beliche, banheiro compartilhado, glamping e política de cancelamento.',
   souvenir: { icon: '🕯️', name: 'Ímã da vela da pousada' },
   boss: { icon: '🧕🏽', name: 'Amira, a recepcionista da madrugada', about: 'Ela cuida da recepção de um hotel de beira de estrada no turno da noite e já resolveu todo tipo de pedido estranho. Só deixa você passar quando você pede tudo o que precisa em inglês, do quarto ao café da manhã.' },

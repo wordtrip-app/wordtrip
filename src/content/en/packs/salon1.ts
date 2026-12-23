@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Salão 1, cabelo, barba e unhas (shelf Do dia a dia). Level 1 of the Salão theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const salon1Pack: Pack = {
+export const salon1Pack: PackSource = {
   id: 'en:pack:salon-1',
   shelf: 'daily',
   devOnly: true,
   icon: '💈',
-  name: 'Salão 1: cabelo, barba e unhas',
+  theme: 'Salão 1',
+  title: 'Cabelo e barba',
+  subtitle: 'Cortes, penteados e unhas',
   about: 'Para pedir o corte certo: franja, trança, rabo de cavalo, máquina, chapinha, bigode e cavanhaque, e ainda manicure e pedicure.',
   souvenir: { icon: '🪮', name: 'Ímã do pente' },
   boss: { icon: '👧🏽', name: 'Duda, a cabeleireira das amigas', about: 'Ela tem 15 anos e já corta o cabelo de metade da escola no quintal de casa. Só deixa você passar quando você explica direitinho, em inglês, o corte que quer.' },

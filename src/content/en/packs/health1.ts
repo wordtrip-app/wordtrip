@@ -1,14 +1,16 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Saúde 1, corpo e sintomas (shelf Básicos). Level 1 of the Saúde theme; the next
 // levels sit one shelf up each. No word repeats the main route. Original content written for WordTrip.
 
-export const health1Pack: Pack = {
+export const health1Pack: PackSource = {
   id: 'en:pack:health-1',
   shelf: 'basic',
   icon: '🩹',
-  name: 'Saúde 1: corpo e sintomas',
+  theme: 'Saúde 1',
+  title: 'Corpo e sintomas',
+  subtitle: 'Dor, febre e o que você sente',
   about: 'As partes do corpo que faltavam e os sintomas do dia a dia: dor de dente, nariz escorrendo, torção, enjoo.',
   souvenir: { icon: '🩹', name: 'Ímã do curativo' },
   boss: { icon: '🧑‍⚕️', name: 'A Enfermeira da Estrada', about: 'Ela cuida de todo viajante que passa mal no caminho. Só deixa você seguir quando você sabe dizer onde dói.' },

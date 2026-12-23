@@ -68,23 +68,23 @@ describe('Revisões: custom review rounds', () => {
 
   it('tags each card with its origins: map, shop theme, Coringas, Porta-luvas, Rádio', () => {
     const health3 = packs.find((p) => p.id === 'en:pack:health-3')!
-    expect([packTheme(health3), packThemeName(health3)]).toEqual(['health', 'Saúde'])
+    expect([packTheme(health3), packThemeName(health3)]).toEqual(['saude', 'Saúde'])
     const own = { id: 'ex:7', lemma: 'groovy' } as RoundCandidate['sense']
     const out = roundCandidates(
       [answered(a1[0].id, true), answered(health3.senses[0].id, true), answered(wildcards[0].senses.at(-1)!.id, true), answered('ex:7', true), answered('ex:8', true)],
       new Set(),
       [{ senseId: a1[0].id, song: { genre: 'rock' } }, { senseId: 'ex:7', sense: own, deck: { shelf: 'finds' } }],
     )
-    expect(out.map((c) => c.origins)).toEqual([['map', 'radio:rock'], ['pack:health'], ['wild'], ['finds']])
+    expect(out.map((c) => c.origins)).toEqual([['map', 'radio:rock'], ['pack:saude'], ['wild'], ['finds']])
   })
 
   it('the level is the map leg: other origins come in only when chosen', () => {
     const health = packs.find((p) => p.id === 'en:pack:health-1')!
     const [mapA1, pack] = roundCandidates([answered(a1[0].id, true), answered(health.senses[0].id, true)])
     expect(matchesFilters(pack, { ...NO_FILTERS, levels: ['A1'] })).toBe(false)
-    expect(matchesFilters(pack, { ...NO_FILTERS, levels: ['A1'], origins: ['map', 'pack:health'] })).toBe(true)
-    expect(matchesFilters(mapA1, { ...NO_FILTERS, origins: ['pack:health'] })).toBe(false)
-    expect(matchesFilters(mapA1, { ...NO_FILTERS, levels: ['A2'], origins: ['map', 'pack:health'] })).toBe(false)
+    expect(matchesFilters(pack, { ...NO_FILTERS, levels: ['A1'], origins: ['map', 'pack:saude'] })).toBe(true)
+    expect(matchesFilters(mapA1, { ...NO_FILTERS, origins: ['pack:saude'] })).toBe(false)
+    expect(matchesFilters(mapA1, { ...NO_FILTERS, levels: ['A2'], origins: ['map', 'pack:saude'] })).toBe(false)
   })
 
   it('splits the round evenly among origins; what a small one lacks goes to the others', () => {

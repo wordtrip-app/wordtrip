@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Shopping center 2, diversão e serviços (shelf Especiais). Level 2 of the Shopping
 // center theme: fun places plus the services that fit in a mall. No word repeats the main route or
 // another pack. Original content written for WordTrip.
 
-export const mall2Pack: Pack = {
+export const mall2Pack: PackSource = {
   id: 'en:pack:mall-2',
   shelf: 'special',
   devOnly: true,
   icon: '🕹️',
-  name: 'Shopping 2: diversão e serviços',
+  theme: 'Shopping 2',
+  title: 'Diversão',
+  subtitle: 'Cinema, boliche e serviços',
   about: 'O lado divertido do shopping e os serviços do caminho: cinema, boliche, pista de patinação, máquina de garra, escape room, carrinho bate-bate, estúdio de tatuagem, costureira, lavanderia e capinha de celular.',
   souvenir: { icon: '🎳', name: 'Ímã do boliche' },
   boss: { icon: '👦🏼', name: 'Theo, o rei do fliperama', about: 'Ele tem 12 anos, sabe a manha de todas as máquinas de garra e tem o recorde do boliche do shopping. Só deixa você passar quando você organiza uma tarde inteira de diversão em inglês.' },

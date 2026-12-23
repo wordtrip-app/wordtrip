@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Música 3, expressões (shelf Especiais). Level 3 of the Música theme: idioms that
 // came from music and are used every day. None repeats the main route, a city idiom or another
 // pack. Original content written for WordTrip.
 
-export const music3Pack: Pack = {
+export const music3Pack: PackSource = {
   id: 'en:pack:music-3',
   shelf: 'special',
   devOnly: true,
   icon: '🎼',
-  name: 'Música 3: expressões',
+  theme: 'Música 3',
+  title: 'Expressões da música',
+  subtitle: 'O que a música deu ao inglês do dia a dia',
   about: 'Expressões que nasceram na música e aparecem no trabalho e nas conversas: música para os meus ouvidos, mudar o tom, tocar o segundo violino.',
   souvenir: { icon: '🎼', name: 'Ímã da partitura' },
   boss: { icon: '🎙️', name: 'A Locutora da Rádio da Estrada', about: 'Ela comanda a rádio que toca em todo posto da rota e só fala por expressões de música. Só deixa você pedir uma canção quando entende cada uma.' },

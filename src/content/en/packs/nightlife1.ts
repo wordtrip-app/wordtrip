@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Vida noturna 1, bares e baladas (shelf Especiais). Level 1 of the Vida noturna theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const nightlife1Pack: Pack = {
+export const nightlife1Pack: PackSource = {
   id: 'en:pack:nightlife-1',
   shelf: 'special',
   devOnly: true,
   icon: '🍸',
-  name: 'Vida noturna 1: bares e baladas',
+  theme: 'Noite 1',
+  title: 'Bares e baladas',
+  subtitle: 'Pub, happy hour e pista de dança',
   about: 'Para sair à noite nos EUA: pub, happy hour, conta do bar, última rodada, chope, drinque sem álcool, entrada, traje, pista de dança, área VIP, motorista da rodada e ressaca.',
   souvenir: { icon: '🫒', name: 'Ímã da azeitona do drinque' },
   boss: { icon: '🧑🏻‍🦲', name: 'Big Lou, o segurança da balada', about: 'Ele cuida da porta da casa noturna mais disputada de Miami e já viu todo tipo de documento falso. Só deixa você passar quando você pede, paga e se vira na balada inteira em inglês.' },

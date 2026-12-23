@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Tecnologia 2, programação, redes e segurança (shelf Premium). Level 2 of the
 // Tecnologia theme. No word repeats the main route or another pack. Original content written for
 // WordTrip.
 
-export const tech2Pack: Pack = {
+export const tech2Pack: PackSource = {
   id: 'en:pack:tech-2',
   shelf: 'premium',
   devOnly: true,
   icon: '🔐',
-  name: 'Tecnologia 2: programação, redes e segurança',
+  theme: 'Tecnologia 2',
+  title: 'Programação',
+  subtitle: 'Redes, segurança e inteligência artificial',
   about: 'O inglês de quem trabalha com tecnologia: servidor, banco de dados, código-fonte, bug, rede, roteador, golpes on-line, vírus de resgate e inteligência artificial.',
   souvenir: { icon: '🐞', name: 'Ímã do bug' },
   boss: { icon: '👩🏻‍💻', name: 'Anjali, a hacker do bem', about: 'Ela é paga por empresas para invadir os próprios sistemas e achar as falhas antes dos criminosos. Só deixa você passar quando você explica cada ataque sem cair em nenhum.' },

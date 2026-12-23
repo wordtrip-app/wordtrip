@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Trabalho 1, profissões e escritório (shelf Do dia a dia). Level 1 of the Trabalho theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const work1Pack: Pack = {
+export const work1Pack: PackSource = {
   id: 'en:pack:work-1',
   shelf: 'daily',
   devOnly: true,
   icon: '📎',
-  name: 'Trabalho 1: profissões e escritório',
+  theme: 'Trabalho 1',
+  title: 'Profissões',
+  subtitle: 'Quem faz o quê e o escritório',
   about: 'Quem faz o quê (contador, encanador, eletricista, caixa, recepcionista) e as coisas da mesa do escritório: grampeador, clipe, pasta e post-it.',
   souvenir: { icon: '🖇️', name: 'Ímã do clipe' },
   boss: { icon: '👩‍💼', name: 'A Gerente do Escritório da Estrada', about: 'Ela comanda um escritório num posto de beira de estrada. Só deixa você bater o ponto quando você sabe o nome de cada profissão e de cada objeto da mesa.' },

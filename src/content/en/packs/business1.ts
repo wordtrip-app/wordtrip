@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Negócios 1, banco e dinheiro do dia a dia (shelf Especiais). Level 1 of the Negócios
 // theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const business1Pack: Pack = {
+export const business1Pack: PackSource = {
   id: 'en:pack:business-1',
   shelf: 'special',
   devOnly: true,
   icon: '🐷',
-  name: 'Negócios 1: banco e dinheiro do dia a dia',
+  theme: 'Negócios 1',
+  title: 'Banco',
+  subtitle: 'Conta, cartão, juros e parcelas',
   about: 'A vida no banco americano: conta corrente e poupança, caixa eletrônico, juros, parcelas, fatura, score de crédito, transferência e a mesada das crianças.',
   souvenir: { icon: '🪺', name: 'Ímã do pé-de-meia' },
   boss: { icon: '👵🏽', name: 'Dona Zuleica, que desconfia de banco', about: 'Ela guardou dinheiro no colchão a vida inteira e agora o neto quer que ela abra uma conta. Só deixa você passar quando você explica cada papel do banco sem enrolar.' },

@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Música (shelf Básicos). Original content written for WordTrip.
 
-export const musicPack: Pack = {
+export const musicPack: PackSource = {
   id: 'en:pack:music',
   shelf: 'basic',
   icon: '🎸',
-  name: 'Música',
+  theme: 'Música 1',
+  title: 'Bandas e shows',
+  subtitle: 'Instrumentos, palco e as músicas que você ama',
   about: 'Instrumentos, bandas, shows e as palavras para falar das músicas que você ama.',
   souvenir: { icon: '🎵', name: 'Ímã da nota musical' },
   boss: { icon: '🎤', name: 'A Diva do Karaokê', about: 'Ela domina o microfone do posto e só devolve a vez quando você canta certinho as palavras da música.' },

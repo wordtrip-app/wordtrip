@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Comida e Clima, expressões de comida e clima (shelf Especiais). Idioms only, none of
 // them repeated from the route phrases or another pack. Original content written for WordTrip.
 
-export const foodWeather1Pack: Pack = {
+export const foodWeather1Pack: PackSource = {
   id: 'en:pack:food-weather-1',
   shelf: 'special',
   devOnly: true,
   icon: '🌦️',
-  name: 'Comida e Clima: expressões',
+  theme: 'Comida 1',
+  title: 'Comida e clima',
+  subtitle: 'Expressões: piece of cake, a breeze e outras',
   about: 'Expressões que os americanos usam o tempo todo, feitas de comida e de tempo: piece of cake, couch potato, bring home the bacon, sour grapes, in a pickle, a breeze, when it rains it pours e fair-weather friend.',
   souvenir: { icon: '🥒', name: 'Ímã do picles' },
   boss: { icon: '👨🏼‍🍳', name: 'Chef Gunnar, o cozinheiro dos ditados', about: 'Ele cozinha num food truck no frio de Minnesota e não fala uma frase sem uma expressão de comida ou de tempo. Só deixa você passar quando você entende todas elas sem tradução.' },

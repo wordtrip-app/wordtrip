@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Esportes (shelf Básicos). Original content written for WordTrip.
 
-export const sportsPack: Pack = {
+export const sportsPack: PackSource = {
   id: 'en:pack:sports',
   shelf: 'basic',
   icon: '⚽',
-  name: 'Esportes',
+  theme: 'Esportes 1',
+  title: 'Futebol e torcida',
+  subtitle: 'Jogos, campeonatos e quem torce',
   about: 'Futebol, academia, campeonatos e o vocabulário de quem torce e de quem joga.',
   souvenir: { icon: '🏆', name: 'Ímã da taça' },
   boss: { icon: '👦🏽', name: 'Pedrinho, o craque do campinho', about: 'Tem 10 anos, joga bola no campinho do posto todo fim de tarde e nunca perdeu uma embaixadinha. Só passa a bola para quem acerta as palavras do esporte.' },

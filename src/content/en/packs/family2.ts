@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Família 2, in-laws, step- e fases da vida (shelf Do dia a dia). Level 2 of the
 // Família theme. No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const family2Pack: Pack = {
+export const family2Pack: PackSource = {
   id: 'en:pack:family-2',
   shelf: 'daily',
   devOnly: true,
   icon: '👪',
-  name: 'Família 2: in-laws, step- e fases da vida',
+  theme: 'Família 2',
+  title: 'Parentes e fases da vida',
+  subtitle: 'Cunhados, enteados, do bebê à aposentadoria',
   about: 'Cunhados, genros, enteados e meios-irmãos, e as fases da vida: do recém-nascido à aposentadoria.',
   souvenir: { icon: '🎂', name: 'Ímã do bolo de aniversário' },
   boss: { icon: '🧑‍🍼', name: 'O Tio do Churrasco', about: 'Ele sabe quem é cunhado de quem em qualquer festa de família. Só passa a picanha quando você acerta cada parentesco em inglês.' },

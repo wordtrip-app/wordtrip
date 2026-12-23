@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Trabalho 2, entrevista e carreira (shelf Especiais). Level 2 of the Trabalho theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const work2Pack: Pack = {
+export const work2Pack: PackSource = {
   id: 'en:pack:work-2',
   shelf: 'special',
   devOnly: true,
   icon: '👔',
-  name: 'Trabalho 2: entrevista e carreira',
+  theme: 'Trabalho 2',
+  title: 'Carreira',
+  subtitle: 'Currículo, entrevista e estágio',
   about: 'Do currículo à vaga: carta de apresentação, recrutador, pontos fortes e fracos, estágio, oferta de emprego, promoção e o dia de pedir as contas.',
   souvenir: { icon: '📇', name: 'Ímã do cartão de visita' },
   boss: { icon: '🧑‍💼', name: 'O Recrutador da Rodovia', about: 'Ele entrevista candidatos numa lanchonete de beira de estrada. Só aprova quem responde em inglês sem tropeçar nas palavras da entrevista.' },

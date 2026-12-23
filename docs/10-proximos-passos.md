@@ -47,27 +47,31 @@ Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai j
 | Mercado e compras | feito | feito | feito | feito |
 | Aeroporto | | feito | feito | |
 | Viagem e turismo (locomoção, hospedagem, passeios) | feito | feito | feito | |
-| Igreja e fé (2 e 3 = Bíblia, 4 = Apologética) | ✅ 1 | ✅ 2 | ✅ 3 | ✅ 4 |
+| Animais (1 Pets, 2 Savana) | feito | feito | | |
+| Religião (1 Igreja, 2 Fé, 3 Teologia, 4 Apologética) | ✅ 1 | ✅ 2 | ✅ 3 | ✅ 4 |
+| Bíblia (1 Jesus e o início da Igreja, 2 Sabedoria e poesia, 3 Fundação e história, 4 Mensagens e promessas, 5 Instruções e o futuro) | ✅ 1 | ✅ 2 | ✅ 3 | ✅ 4 e 5 |
 | Salão | | feito | feito | |
-| Shopping center | | feito | feito | |
-| Negócios (2 = Expressões) · Tecnologia · Polícia e justiça · Inglês das ruas | | | feito | feito |
+| Shopping | | feito | feito | |
+| Negócios (2 = Expressões) · Tecnologia · Polícia e justiça · Gírias | | | feito | feito |
 | Capitais ("Who am I?") | | | feito | feito |
 | Chat e internet · Cinema e séries | | | feito | |
-| Vida noturna (2 = Expressões) | | | feito | feito |
+| Noite (2 = Expressões) | | | feito | feito |
 | Política e notícias · Ciência | | | | feito |
-| Comida e Clima (só expressões) | | | feito | |
+| Comida (1 = expressões de comida e clima) | | | feito | |
 
 Os títulos e exemplos de palavras de cada pacote ficam na planilha de acompanhamento da lojinha.
-Shopping center reúne as lojas e serviços de um shopping (praça de alimentação, estacionamento,
+Shopping reúne as lojas e serviços de um shopping (praça de alimentação, estacionamento,
 diversão) e pode receber sobras de outros temas que caibam num shopping.
 
-- ✅ **Bíblia 1 e 2: card de passagem** (maquete aprovada em 22/12): cada card é uma passagem que
+- ✅ **Bíblia 1 a 5: card de passagem** (maquete aprovada em 22/12): cada card é uma passagem que
   fecha a ideia (1 a 3 versículos), com a referência (John 3:16) no lugar do significado e até 2
   lacunas numeradas na ordem do texto; a palavra nova do card (✨) nunca repete o app, a outra pode
   repetir. Uma caixa de digitação por lacuna; as alternativas abrem uma lacuna de cada vez (4
   opções cada). A nota é a da lacuna pior. O mini chefão cobra as 2 lacunas e a referência entre
   4. Texto em inglês da World English Bible (domínio público, "the LORD" no lugar de "Yahweh"),
-  tradução em português nossa. A lista das 60 passagens espera a revisão do Ronaldo.
+  tradução em português nossa. Desde 23/12: 5 pacotes de 30 passagens (ordem pela facilidade, o 5 na
+  Premium) e a palavra nova (✨) é a que ainda não apareceu nos pacotes da Bíblia (pode existir no
+  mapa). A lista das 150 passagens por pacote espera a revisão do Ronaldo.
 
 Países e Capitais usam o motor do jogo "Who am I?" (baralho comprado na prateleira, docs/03), com tradução das pistas e do nome (botão Traduzir; aberta no modo iniciante; docs/04). Cozinha, Camping, Clima, Shopping (compras em geral), Dinheiro, Festas
 e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras deles.

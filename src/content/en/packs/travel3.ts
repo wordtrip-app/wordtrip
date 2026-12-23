@@ -1,15 +1,17 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Viagem e turismo 3, passeios (shelf Especiais). Level 3 of the Viagem e turismo theme.
 // No word repeats the main route or another pack. Original content written for WordTrip.
 
-export const travel3Pack: Pack = {
+export const travel3Pack: PackSource = {
   id: 'en:pack:travel-3',
   shelf: 'special',
   devOnly: true,
   icon: '🎟️',
-  name: 'Viagem 3: passeios',
+  theme: 'Viagem 3',
+  title: 'Passeios',
+  subtitle: 'City tour, ingressos e temporada',
   about: 'O inglês dos passeios: city tour, guia, ônibus panorâmico, bate-volta, atrações, ingresso, horário de funcionamento, cidade velha, agência de viagem, seguro-viagem, alta temporada e câmbio.',
   souvenir: { icon: '🎠', name: 'Ímã do carrossel' },
   boss: { icon: '🧓🏾', name: 'Seu Gaspar, o guia aposentado', about: 'Ele mostrou a cidade a turistas do mundo inteiro por 40 anos e ainda sabe a história de cada esquina. Só deixa você passar quando você planeja um dia inteiro de passeios em inglês.' },

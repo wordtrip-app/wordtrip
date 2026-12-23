@@ -1,13 +1,15 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Roupas e moda (shelf Básicos). Original content written for WordTrip.
 
-export const clothesPack: Pack = {
+export const clothesPack: PackSource = {
   id: 'en:pack:clothes',
   shelf: 'basic',
   icon: '👕',
-  name: 'Roupas e moda',
+  theme: 'Roupas 1',
+  title: 'Moda',
+  subtitle: 'Peças, acessórios e provador',
   about: 'Peças de roupa, acessórios, provador e as palavras para fazer compras numa loja.',
   souvenir: { icon: '🧢', name: 'Ímã do boné' },
   boss: { icon: '🕶️', name: 'A Estilista Exigente', about: 'Dona de uma butique de beira de estrada, ela só aprova o seu visual quando você acerta o nome de cada peça.' },

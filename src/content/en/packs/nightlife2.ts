@@ -1,16 +1,18 @@
-import type { Pack } from '../../types.ts'
+import type { PackSource } from '../../types.ts'
 import { word } from './helpers.ts'
 
 // Shop pack: Vida noturna 2, expressões da noite (shelf Premium). Level 2 of the Vida noturna
 // theme: idioms only, none of them repeated from the route phrases or another pack. Original
 // content written for WordTrip.
 
-export const nightlife2Pack: Pack = {
+export const nightlife2Pack: PackSource = {
   id: 'en:pack:nightlife-2',
   shelf: 'premium',
   devOnly: true,
   icon: '🥂',
-  name: 'Vida noturna 2: expressões da noite',
+  theme: 'Noite 2',
+  title: 'Expressões da noite',
+  subtitle: 'Farra, saideira e sono',
   about: 'As expressões de quem sai à noite e de quem dorme pouco: hit the town, party pooper, life of the party, crash the party, one for the road, nightcap, crack of dawn, out like a light e sleep like a log.',
   souvenir: { icon: '🪇', name: 'Ímã das maracas' },
   boss: { icon: '💃🏽', name: 'Dona Celeste, a rainha da pista', about: 'Ela tem 72 anos, dança salsa três noites por semana e ainda é a última a ir embora. Só deixa você passar quando você acompanha a noite inteira dela em inglês, do jantar ao café da manhã.' },
