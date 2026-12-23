@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.205 | 23/12 | — | Melhoria | Modo desenvolvedor: capa no 📋 Roteiro e no 🎧 Treino livre do Ditado; imagens dos 26 pacotes novos (Bíblia, Religião, Chat, Cinema, Shopping, Vida noturna e outros) |
+| 1.205 | 23/12 | #291 | Melhoria | Modo desenvolvedor: capa no 📋 Roteiro e no 🎧 Treino livre do Ditado; imagens dos 26 pacotes novos (Bíblia, Religião, Chat, Cinema, Shopping, Vida noturna e outros) |
 | 1.204 | 23/12 | #290 | Conteúdo | Pacotes Cozinha 1 Utensílios e receitas, História 1 Reinos e impérios, História 2 Guerras e revoluções, Literatura 1 Livros e leitura e baralho Literatura 2 Clássicos do Who am I? (título no Brasil na carta virada), só no modo desenvolvedor: a lojinha está completa |
 | 1.203 | 23/12 | #289 | Conteúdo | Pacotes Mente 1 Sentimentos e humor, Mente 2 Saúde mental, Vida 1 Momentos da vida e Ambiente 1 Meio ambiente (só no modo desenvolvedor); mini chefões da Bíblia viram personagens bíblicos |
 | 1.202 | 23/12 | #288 | Melhoria | Treino livre do Ditado em página própria (/ditado/livre), com os filtros das Revisões mais Tipo de frase e Só as que mais errei; botão no topo da trilha |
