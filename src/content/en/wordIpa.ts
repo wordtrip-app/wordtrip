@@ -535,6 +535,7 @@ export const FORM_IPA: Record<string, Partial<Record<FormKey, IpaPair>>> = {
   'cease': { thirdPerson: ['siːsɪz', 'siːsɪz'], past: ['siːst', 'siːst'], pastParticiple: ['siːst', 'siːst'], ing: ['siːsɪŋ', 'siːsɪŋ'] },
   'cleanse': { thirdPerson: ['klenzɪz', 'klenzɪz'], past: ['klenzd', 'klenzd'], pastParticiple: ['klenzd', 'klenzd'], ing: ['klenzɪŋ', 'klenzɪŋ'] },
   'dine': { thirdPerson: ['daɪnz', 'daɪnz'], past: ['daɪnd', 'daɪnd'], pastParticiple: ['daɪnd', 'daɪnd'], ing: ['daɪnɪŋ', 'daɪnɪŋ'] },
+  'cope': { thirdPerson: ['koʊps', 'kəʊps'], past: ['koʊpt', 'kəʊpt'], pastParticiple: ['koʊpt', 'kəʊpt'], ing: ['koʊpɪŋ', 'kəʊpɪŋ'] },
   'wag': { thirdPerson: ['wæɡz', 'wæɡz'], past: ['wæɡd', 'wæɡd'], pastParticiple: ['wæɡd', 'wæɡd'], ing: ['wæɡɪŋ', 'wæɡɪŋ'] },
   'lick': { thirdPerson: ['lɪks', 'lɪks'], past: ['lɪkt', 'lɪkt'], pastParticiple: ['lɪkt', 'lɪkt'], ing: ['lɪkɪŋ', 'lɪkɪŋ'] },
   'scratch': { thirdPerson: ['skrætʃɪz', 'skrætʃɪz'], past: ['skrætʃt', 'skrætʃt'], pastParticiple: ['skrætʃt', 'skrætʃt'], ing: ['skrætʃɪŋ', 'skrætʃɪŋ'] },

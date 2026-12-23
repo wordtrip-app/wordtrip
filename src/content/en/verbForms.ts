@@ -1310,4 +1310,5 @@ export const VERB_FORMS: Record<string, VerbForms> = {
   cease: v('ceases', 'ceased', 'ceased', 'ceasing', false),
   cleanse: v('cleanses', 'cleansed', 'cleansed', 'cleansing', false),
   dine: v('dines', 'dined', 'dined', 'dining', false),
+  cope: v('copes', 'coped', 'coped', 'coping', false),
 }
