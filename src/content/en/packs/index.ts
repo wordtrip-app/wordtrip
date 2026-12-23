@@ -33,6 +33,16 @@ import { grocery3Pack } from './grocery3.ts'
 import { grocery4Pack } from './grocery4.ts'
 import { airport1Pack } from './airport1.ts'
 import { airport2Pack } from './airport2.ts'
+import { salon1Pack } from './salon1.ts'
+import { salon2Pack } from './salon2.ts'
+import { business1Pack } from './business1.ts'
+import { business2Pack } from './business2.ts'
+import { tech1Pack } from './tech1.ts'
+import { tech2Pack } from './tech2.ts'
+import { police1Pack } from './police1.ts'
+import { police2Pack } from './police2.ts'
+import { street1Pack } from './street1.ts'
+import { street2Pack } from './street2.ts'
 
 /** Themed packs sold at the shop ("Parada no posto"), in shelf order. */
-export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack, home1Pack, home2Pack, school1Pack, school2Pack, holidays1Pack, holidays2Pack, grocery1Pack, grocery2Pack, grocery3Pack, grocery4Pack, airport1Pack, airport2Pack]
+export const packs: Pack[] = [sportsPack, hobbiesPack, musicPack, petsPack, clothesPack, familyPack, datingPack, health1Pack, wildAnimalsPack, health2Pack, health3Pack, health4Pack, sports2Pack, sports3Pack, sports4Pack, music2Pack, music3Pack, family2Pack, dating2Pack, work1Pack, work2Pack, work3Pack, home1Pack, home2Pack, school1Pack, school2Pack, holidays1Pack, holidays2Pack, grocery1Pack, grocery2Pack, grocery3Pack, grocery4Pack, airport1Pack, airport2Pack, salon1Pack, salon2Pack, business1Pack, business2Pack, tech1Pack, tech2Pack, police1Pack, police2Pack, street1Pack, street2Pack]
