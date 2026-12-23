@@ -26,8 +26,10 @@ describe('Who am I? content', () => {
     }
   })
 
-  it('sells four Países decks on the four shelves, with 30 cards each and ids that never clash with the map decks', () => {
-    expect(SHOP_DECKS.map((d) => d.shelf)).toEqual(['basic', 'daily', 'special', 'premium'])
+  it('sells four Países decks on the four shelves and two Capitais decks on the top two, with 30 cards each and ids that never clash with the map decks', () => {
+    expect(SHOP_DECKS.map((d) => `${d.id}:${d.shelf}`)).toEqual([
+      'countries-1:basic', 'countries-2:daily', 'countries-3:special', 'countries-4:premium', 'capitals-1:special', 'capitals-2:premium',
+    ])
     const all = [...DECKS, ...SHOP_DECKS]
     expect(new Set(all.map((d) => d.id)).size).toBe(all.length)
     const ids = all.flatMap((d) => d.cards.map((c) => c.id))
