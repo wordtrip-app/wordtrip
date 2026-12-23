@@ -33,6 +33,9 @@ export const NEWS: NewsItem[] = [
   { id: 'dictation-free-page', version: '1.202', icon: '🎧', title: 'Treino livre do Ditado com filtros',
     text: 'O treino livre do Ditado ganhou página própria, com os filtros das Revisões, o Tipo de frase e o Só as que mais errei. O botão fica no topo da trilha.',
     action: { label: 'Abrir o Ditado', to: '/ditado' } },
+  { id: 'share-decks', version: '1.206', icon: '📤', title: 'Compartilhe seus baralhos',
+    text: 'Um baralho do 🧤 Porta-luvas agora vira um arquivo para mandar a um amigo. Quem recebe carrega em 📓 Diário → 📂 Carregar baralho recebido.',
+    action: { label: 'Abrir o Porta-luvas', to: '/porta-luvas' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

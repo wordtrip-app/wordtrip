@@ -32,7 +32,7 @@
 | `bossAttempts` | auto | toda prova: chefões (`en:…`), CNH (`school:cnh`), nivelamento (`placement:A1`), Aduana (`customs:A1`), Chefão Final (`final:1`, `final:2`), pacotes (`pack:en:pack:…`); acertos, total, passou, `unfinished`, `skipped`, `mistakes`; no Chefão Final também `senseIds`, `answered` e `paused` (campos sem índice, sem versão nova do banco) |
 | `rewards` | phaseId | recompensa pessoal e quando foi liberada |
 | `explorer` | auto | palavras do Diário (para completar ou prontas, sentido da rota ou próprio com até 3 frases, IPA, formas, sinônimo e antônimo; `detourId` = baralho, música ou desvio antigo onde é estudada; `tripId` = 🛣️ Passeio de onde veio) |
-| `detours` | auto | desvios antigos (texto importado), 🛣️ Passeios (`trip`: `leftovers` = 📋 Sobras ainda não completadas, `draft` = rascunho da tela de escolha), baralhos do 🧤 Porta-luvas (`deck`: prateleira, `tripId` do Passeio, tentativas do mini chefão, `draft` = rascunho com as palavras escolhidas) e músicas do 📻 Rádio (`song`: artista, gênero, versos, tentativas do mini chefão, melhor % do Complete a letra e do Ditado dos versos; `draft` = rascunho da tela de escolha, sem cards) |
+| `detours` | auto | desvios antigos (texto importado), 🛣️ Passeios (`trip`: `leftovers` = 📋 Sobras ainda não completadas, `draft` = rascunho da tela de escolha), baralhos do 🧤 Porta-luvas (`deck`: prateleira, `tripId` do Passeio, `from` = quem enviou um baralho recebido, tentativas do mini chefão, `draft` = rascunho com as palavras escolhidas) e músicas do 📻 Rádio (`song`: artista, gênero, versos, tentativas do mini chefão, melhor % do Complete a letra e do Ditado dos versos; `draft` = rascunho da tela de escolha, sem cards) |
 | `ipaCards` / `ipaReviews` | som / auto | FSRS de cada som e respostas do treino de IPA |
 | `numberCards` | `num:<nível>:<item>` | FSRS dos cards da trilha dos números |
 | `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), `whoami:<carta>` (melhor marca de 0 a 10 em `best` e `playedAt`), aulas da Autoescola |
@@ -104,6 +104,12 @@ client secret no fluxo de token do navegador). Para recriar:
 5. O app está em **modo de teste**: só contas cadastradas em *Público → Usuários de teste* (até
    100) conseguem entrar; as outras recebem erro 403. Para abrir a todos, é preciso publicar o app
    (verificação do Google). Nunca coloque e-mails de testadores no repositório.
+
+## Arquivo de baralho — `src/deck/share.ts`
+
+`wordtrip-baralho-<nome>.txt` leva **um** baralho do 🧤 Porta-luvas para outra pessoa (docs/04). Não é
+seguro: não tem progresso, e carregar só acrescenta. Campo `version` (hoje 1): arquivo de versão
+mais nova é recusado com aviso. Tudo o que vem no arquivo é conferido campo a campo.
 
 ## Exportar dados — `src/db/dataExport.ts`
 
