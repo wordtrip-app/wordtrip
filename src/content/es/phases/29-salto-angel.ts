@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { saltoAngelTalk } from '../phrases/b1-salto-angel.ts'
 
 // City 29: Salto Ángel. By helicopter and canoe to the highest waterfall in the world: adventure,
 // danger and jungle animals.
@@ -534,4 +535,5 @@ export const phase29: Phase = {
       ],
     }),
   ],
+  ...saltoAngelTalk,
 }

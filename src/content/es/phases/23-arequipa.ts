@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { arequipaTalk } from '../phrases/a2-arequipa.ts'
 
 // City 23: Arequipa. The white city between volcanoes: character, feelings, friendship and falling
 // out.
@@ -544,4 +545,5 @@ export const phase23: Phase = {
       note: 'Tener buen carácter = ter bom gênio. No plural o acento muda de lugar: caracteres.',
     }),
   ],
+  ...arequipaTalk,
 }

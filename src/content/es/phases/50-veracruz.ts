@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { veracruzTalk } from '../phrases/b1-veracruz.ts'
 
 // City 50: Veracruz. The old gateway to the Atlantic: papers, luggage, ships and goodbyes.
 
@@ -535,4 +536,5 @@ export const phase50: Phase = {
       ],
     }),
   ],
+  ...veracruzTalk,
 }

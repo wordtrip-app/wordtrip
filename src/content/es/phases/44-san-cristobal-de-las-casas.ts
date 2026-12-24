@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { sanCristobalDeLasCasasTalk } from '../phrases/b1-san-cristobal-de-las-casas.ts'
 
 // City 44: San Cristóbal de las Casas. The market in the mountains: food, kitchen and flavors.
 
@@ -533,4 +534,5 @@ export const phase44: Phase = {
       note: 'Mesma palavra do país (Chile, com maiúscula). Ají na América do Sul, guindilla na Espanha.',
     }),
   ],
+  ...sanCristobalDeLasCasasTalk,
 }

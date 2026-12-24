@@ -9,7 +9,7 @@ vi.hoisted(() => {
 
 import { DB_NAME } from '../../db/db.ts'
 import { SpanishDictionary } from '../../dictionary/spanish.ts'
-import { makeBossQuestions, MOTORHOME_UPGRADES } from '../../game/boss.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine } from '../../game/boss.ts'
 import { CUSTOMS_QUESTIONS, customsPool, customsStatus } from '../../game/customs.ts'
 import { featureStatus, tripState } from '../../game/features.ts'
 import { checkAnswer } from '../../study/answer.ts'
@@ -18,6 +18,7 @@ import { grammarTip } from '../../study/grammarTip.ts'
 import { distractors } from '../../study/session.ts'
 import { isCardSynonym } from '../../study/synonym.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
+import type { Dialogue } from '../types.ts'
 import { allCities } from '../en/journey.ts'
 import { CUSTOMS_OFFICERS, STORIES } from '../stories.ts'
 import { englishIpa, englishParts } from './english.ts'
@@ -86,6 +87,62 @@ describe('Spanish cards', () => {
       expect(new Set([...wrong, a]).size).toBe(4)
       // "aña", "hombra": the feminine of any noun is not a word, so those options are written by hand.
       if (s.pos === 'noun' && /:f[sp]$/.test(spanishSlot(s.lemma, a) ?? '')) expect(e.wrong).toHaveLength(3)
+    }
+  })
+})
+
+describe('Spanish phrases and conversations', () => {
+  const b1 = phases.filter((p) => p.cefr === 'B1')
+  const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
+  const wellFormed = (d: Dialogue, name: string) => {
+    for (const t of d.turns) {
+      expect(t.pt.length, t.text).toBeGreaterThan(1)
+      const blanks = t.text.split('____').length - 1
+      if (t.speaker === 'them') { expect(blanks, t.text).toBe(0); continue }
+      expect(new Set(t.wrong).size, t.text).toBe(3)
+      expect(blanks, t.text).toBe(t.answer ? 1 : 0)
+      for (const w of t.wrong!) expect([t.text, t.answer, ...(t.accepted ?? [])], `${name}: ${w}`).not.toContain(w)
+      if (t.answer) expect(words(t.text), `${name}: gives "${t.answer}" away`).not.toContain(t.answer.toLowerCase())
+    }
+  }
+
+  it('has everyday phrases in the last three A2 cities and in every B1 city, with ids of their own', () => {
+    const phrases = phases.flatMap((p) => p.phrases ?? [])
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBeGreaterThanOrEqual(p.cefr === 'B1' ? 8 : p.number >= 22 ? 5 : 0)
+    const all = [...phrases, ...phases.flatMap((p) => p.dialogues ?? [])]
+    expect(new Set(all.map((s) => s.id)).size).toBe(all.length)
+    for (const s of phrases) {
+      const [e] = s.examples
+      expect(s.kind).toBe('phrase')
+      expect(e.text.split('____'), s.lemma).toHaveLength(2)
+      expect(words(s.lemma), s.lemma).toContain(e.answer.toLowerCase())
+      expect(new Set([...e.wrong!, e.answer]).size, s.lemma).toBe(4)
+      expect(words(s.definition), s.lemma).not.toContain(e.answer.toLowerCase())
+      expect(englishIpa(s.english!), s.english).toBeTruthy()
+    }
+  })
+  it('gives every B1 city three mini-dialogues and three boss conversations', () => {
+    for (const p of b1) {
+      expect(p.dialogues, p.id).toHaveLength(3)
+      expect(p.bossTalks, p.id).toHaveLength(3)
+      for (const d of p.dialogues!) wellFormed(d.dialogue!, d.id)
+      for (const d of p.bossTalks!) {
+        wellFormed(d, p.id)
+        expect(d.partner.name).toBe(STORIES[p.id].boss.name)
+        expect(d.turns.filter((t) => t.speaker === 'you').length, p.id).toBeGreaterThanOrEqual(8)
+      }
+    }
+  })
+  it.each(b1.map((p) => [p.city, p] as const))('%s repeats the sentences of the lesson in its conversations', (_city, p) => {
+    const run = (a: string[], b: string[]) => Math.max(...a.flatMap((_, i) => b.map((_, j) => { let k = 0; while (a[i + k] !== undefined && a[i + k] === b[j + k]) k++; return k })))
+    for (const t of [...p.dialogues!.map((d) => d.dialogue!), ...p.bossTalks!].flatMap((d) => d.turns)) {
+      if (!t.answer) continue
+      const answer = t.answer.toLowerCase()
+      const lessons = [...p.senses, ...p.phrases!].flatMap((s) => s.examples).filter((e) => e.answer.toLowerCase() === answer).map((e) => words(e.text.replace('____', e.answer)))
+      const said = words(t.text.replace('____', t.answer))
+      // Three words in a row, or the whole sentence when it is shorter.
+      expect(lessons.some((l) => run(said, l) >= Math.min(3, l.length)), `"${t.text}" should repeat a sentence of the lesson`).toBe(true)
+      expect(senseOfLine(p, t), t.text).toBeDefined()
     }
   })
 })

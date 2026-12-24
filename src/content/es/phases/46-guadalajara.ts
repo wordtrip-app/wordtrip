@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { guadalajaraTalk } from '../phrases/b1-guadalajara.ts'
 
 // City 46: Guadalajara. Mariachis under the window: love, family and big feelings.
 
@@ -532,4 +533,5 @@ export const phase46: Phase = {
       ],
     }),
   ],
+  ...guadalajaraTalk,
 }

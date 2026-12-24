@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { bocasDelToroTalk } from '../phrases/b1-bocas-del-toro.ts'
 
 // City 36: Bocas del Toro. Houses over the water and a small clinic: body, symptoms and medicine.
 
@@ -525,4 +526,5 @@ export const phase36: Phase = {
       ],
     }),
   ],
+  ...bocasDelToroTalk,
 }

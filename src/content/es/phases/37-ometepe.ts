@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { ometepeTalk } from '../phrases/b1-ometepe.ts'
 
 // City 37: Ometepe. Two volcanoes in one lake: weather, energy, natural forces and caring for the
 // planet.
@@ -525,4 +526,5 @@ export const phase37: Phase = {
       ],
     }),
   ],
+  ...ometepeTalk,
 }

@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { elTuncoTalk } from '../phrases/b1-el-tunco.ts'
 
 // City 40: El Tunco. Black sand and long waves: sport, winning, losing and trying again.
 
@@ -531,4 +532,5 @@ export const phase40: Phase = {
       ],
     }),
   ],
+  ...elTuncoTalk,
 }

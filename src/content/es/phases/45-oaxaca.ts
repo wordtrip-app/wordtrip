@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { oaxacaTalk } from '../phrases/b1-oaxaca.ts'
 
 // City 45: Oaxaca. Day of the Dead: family, loss, fear and memory, with flowers and music.
 
@@ -525,4 +526,5 @@ export const phase45: Phase = {
       ],
     }),
   ],
+  ...oaxacaTalk,
 }

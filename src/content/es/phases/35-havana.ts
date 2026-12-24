@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { havanaTalk } from '../phrases/b1-havana.ts'
 
 // City 35: Havana. The Malecón at sunset: conversation, music, cigars, love and nostalgia.
 
@@ -523,4 +524,5 @@ export const phase35: Phase = {
       ],
     }),
   ],
+  ...havanaTalk,
 }

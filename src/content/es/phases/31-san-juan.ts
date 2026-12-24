@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { sanJuanTalk } from '../phrases/b1-san-juan.ts'
 
 // City 31: San Juan. The walls of El Morro: soldiers, pirates, battles and heroes.
 
@@ -529,4 +530,5 @@ export const phase31: Phase = {
       ],
     }),
   ],
+  ...sanJuanTalk,
 }

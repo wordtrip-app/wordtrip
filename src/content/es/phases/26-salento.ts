@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { salentoTalk } from '../phrases/b1-salento.ts'
 
 // City 26: Salento. Coffee country and the tallest palm trees in the world: farm life, plants and
 // small animals.
@@ -533,4 +534,5 @@ export const phase26: Phase = {
       ],
     }),
   ],
+  ...salentoTalk,
 }

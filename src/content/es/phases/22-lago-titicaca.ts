@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { lagoTiticacaTalk } from '../phrases/a2-lago-titicaca.ts'
 
 // City 22: Lago Titicaca. The Island of the Sun: home, clothes, crafts, materials and family
 // traditions.
@@ -541,4 +542,5 @@ export const phase22: Phase = {
       ],
     }),
   ],
+  ...lagoTiticacaTalk,
 }
