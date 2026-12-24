@@ -1,3 +1,4 @@
+import { scrollToReveal } from './scrollToReveal.ts'
 import { useState } from 'react'
 import Flag from './Flag.tsx'
 import { playCorrect, playWrong } from '../audio/effects.ts'
@@ -66,7 +67,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
           <button className="primary" type="submit">Responder</button>
         </form>
       )) : (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${result ? 'ok' : 'wrong'}`}>
             {result ? '✔ Correto!' : `✘ ${typed.trim() ? `Você respondeu "${answerLabel(typed)}". ` : ''}A resposta era "${answerLabel(question.answer)}"`}
           </p>
@@ -89,7 +90,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
             </div>
           )}
           {question.note ? <p className="muted">💡 {question.note}</p> : <p className="muted">💡 {topic.rule}</p>}
-          <button className="button primary" onClick={() => onNext(result)}>Continuar</button>
+          <div className="sticky-action"><button className="button primary" onClick={() => onNext(result)}>Continuar</button></div>
         </div>
       )}
     </div>

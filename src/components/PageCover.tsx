@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation } from 'react-router-dom'
 import { getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
+import { useAllPartsOpen } from '../devSim.ts'
 import { BLOCKS, pageNeighbours, pageSequence, type BlockId } from '../game/practice.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { fitTitle } from './fitTitle.ts'
@@ -14,7 +15,8 @@ import { SchoolIcon } from './MotorhomeIcon.tsx'
  * below it: the block in smaller grey letters and the page's name ("🚗 Autoescola · 📝 Gramática").
  * The page's own title (marked `page-title`) is hidden and its ⓘ moves to the end of this line.
  * Cover and line stay frozen at the top while the page scrolls; the page's own sticky bars sit
- * under them (--cover-h). Developer mode only until the illustrated map is released.
+ * under them (--cover-h). The ‹ › only show on a page's main screen (the one with a `page-title`), never
+ * inside an exercise or a boss (index.css). Developer mode only until the illustrated map is released.
  */
 /**
  * A page outside the Autoescola and Painel buttons that has a cover too, drawn by the page itself
@@ -34,8 +36,9 @@ export default function PageCover({ page }: { page?: CoverPage }) {
   const src = dev && button ? coverPicture(button.id) : null
   // ‹ › walk the Autoescola and Painel pages in the order of their windows.
   const state = useTripState()
+  const allOpen = useAllPartsOpen()
   const orders = useLiveQuery(async () => (await getSettings()).blockOrders)
-  const near = src && state && button && block !== 'map' ? pageNeighbours(pageSequence(state.trip, dev, orders), button.id) : null
+  const near = src && state && button && block !== 'map' ? pageNeighbours(pageSequence(state.trip, allOpen, orders), button.id) : null
 
   useLayoutEffect(() => {
     const el = ref.current

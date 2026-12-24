@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Profile } from '../db/db.ts'
 import { ALBUM, albumDates, albumLayout, firstUnbeaten, photoLook, shadowOf, type AlbumPhoto, type PhotoLook, type Team } from '../game/album.ts'
+import { pendingCustoms } from '../game/customs.ts'
 import { finalTrophyAt } from '../game/finalBoss.ts'
 import { routeCities } from '../game/route.ts'
-import { copilotOf, mainPetOf, secondPetOf, travelerOf } from '../game/traveler.ts'
+import { copilotNameOf, copilotOf, mainPetOf, secondPetNameOf, secondPetOf, travelerOf } from '../game/traveler.ts'
 import type { ShareCard } from '../share/cards.ts'
 import { MAP_PICTURES, petPicture, travelerPicture } from './pictures.ts'
 
@@ -22,7 +23,7 @@ export function teamOf(profile: Profile): { team: Team; names: string } {
     pet1: pet1 ? { src: petPicture(pet1.file), kind: pet1.kind } : undefined,
     pet2: pet2 ? { src: petPicture(pet2.file), kind: pet2.kind } : undefined,
   }
-  const all = [profile.name, copilot?.name, pet1 && (profile.petName || pet1.name), pet2?.name].filter((n): n is string => !!n)
+  const all = [profile.name, copilotNameOf(profile), pet1 && (profile.petName || pet1.name), secondPetNameOf(profile)].filter((n): n is string => !!n)
   const names = all.length > 1 ? `${all.slice(0, -1).join(', ')} e ${all[all.length - 1]}` : all[0] ?? ''
   return { team, names }
 }
@@ -38,7 +39,9 @@ export function useAlbum() {
     for (const b of bosses) if (b.passed && !beatenAt.has(b.phaseId)) beatenAt.set(b.phaseId, b.at)
     const route = routeCities(profile.homeCity)
     const dates = albumDates(route, beatenAt, finalTrophyAt(bosses) ?? undefined)
-    const frontier = firstUnbeaten(route, beatenAt)
+    // Waiting at a customs, the next leg is still closed.
+    const waiting = pendingCustoms(route, bosses)
+    const frontier = waiting ? route.findLast((c) => c.cefr === waiting)!.number : firstUnbeaten(route, beatenAt)
     const items: AlbumItem[] = ALBUM.map((photo) => ({ photo, at: dates.get(photo.id), look: photoLook(photo, dates.has(photo.id), frontier) }))
     return { items, profile, ...teamOf(profile) }
   })

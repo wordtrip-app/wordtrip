@@ -41,7 +41,7 @@ import ImagePopup from '../components/ImagePopup.tsx'
 import { cityPicture } from '../components/pictures.ts'
 import { pictureLook, tripOnMap, type Look } from '../game/illustratedMap.ts'
 import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
-import { CUSTOMS_QUESTIONS, customsId, customsStatus, pendingCustoms } from '../game/customs.ts'
+import { CUSTOMS_QUESTIONS, customsId, customsPassed, customsStatus, pendingCustoms } from '../game/customs.ts'
 import { bossFuelFor } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
 import type { Cefr, City } from '../content/types.ts'
@@ -92,7 +92,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
   const dev = useDevMode()
   const traveler = useShareTraveler()
-  const mapTrip = tripOnMap(progress.map((p) => p.status), new Set(), false)
+  const mapTrip = tripOnMap(progress.map((p) => p.status), customsPassed(bosses), finalTrophy(bosses))
   const magnets = packs.filter((p) => beatenAt.has(packBossId(p.id)))
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
   const upgrades = upgradesEarned(legs.map((l) => l.stops.map((p) => p.city)), bosses)

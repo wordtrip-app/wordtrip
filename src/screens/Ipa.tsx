@@ -1,3 +1,4 @@
+import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -88,7 +89,7 @@ export default function Ipa() {
   })
 
   return (
-    <section className="screen">
+    <section className={`screen${tab === 'train' ? ' in-exercise' : ''}`}>
       <p className="eyebrow page-title">🚗 Autoescola</p>
       <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os 39 sons do inglês em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos (ship × sheep). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
       <MoreText>
@@ -421,7 +422,7 @@ function QuizRun({ questions, accent, soundEffects, onAnswer, onFinish, end }: {
           ))}
         </div>
       ) : (
-        <div className="reveal">
+        <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${picked === q.answer ? 'ok' : 'wrong'}`}>
             {picked === q.answer ? '✔ Isso!' : `✘ Era ${q.answer}`}
           </p>
@@ -443,7 +444,7 @@ function QuizRun({ questions, accent, soundEffects, onAnswer, onFinish, end }: {
             </p>
           )}
           {q.kind !== 'pair' && <p>{q.sound.pt}</p>}
-          <button className="button primary" onClick={() => { setIndex((i) => i + 1); setPicked(null) }}>Continuar</button>
+          <div className="sticky-action"><button className="button primary" onClick={() => { setIndex((i) => i + 1); setPicked(null) }}>Continuar</button></div>
         </div>
       )}
     </div>

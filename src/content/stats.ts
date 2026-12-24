@@ -1,7 +1,8 @@
-import { phases, packs as allPacks, releasedPacks as packs, wildcards } from './index.ts'
+import { phases, packs as allPacks, releasedPacks, wildcards } from './index.ts'
 import { LEGS } from './legs.ts'
 import type { Cefr, Phase, Sense, Shelf } from './types.ts'
 import { DECKS } from './en/whoami/index.ts'
+import { SHOP_DECKS } from './en/whoami/shop.ts'
 import { dictationPacks } from '../dictation/packs.ts'
 import { SHELVES } from '../game/shop.ts'
 import { BLOCKS } from '../game/practice.ts'
@@ -18,7 +19,7 @@ export interface ShelfCount extends Count { shelf: Shelf; icon: string; name: st
 export interface ContentStats {
   total: Count
   route: Count & { cities: number; bosses: number; customs: number; legs: LegCount[] }
-  shop: Count & { packs: number; shelves: ShelfCount[] }
+  shop: Count & { packs: number; decks: number; shelves: ShelfCount[] }
   /** The Autoescola trails; only 🃏 Palavras-coringa has cards of its own. */
   school: { trails: number; wildcardCards: number; wildcardSentences: number; whoamiDecks: number; whoamiCards: number }
   dictations: { packs: number; sentences: number }
@@ -42,10 +43,13 @@ export function contentSenseIds(): Set<string> {
   return ids
 }
 
-let cached: ContentStats | undefined
+const cached = new Map<boolean, ContentStats>()
 
-export function contentStats(): ContentStats {
-  if (cached) return cached
+/** The app's numbers. `dev` also counts the packs and decks still out only in developer mode. */
+export function contentStats(dev = false): ContentStats {
+  const known = cached.get(dev)
+  if (known) return known
+  const packs = dev ? allPacks : releasedPacks
   const routeSenses = phases.flatMap(phaseSenses)
   const shopSenses = packs.flatMap((p) => p.senses)
   const wildSenses = wildcards.flatMap((w) => w.senses)
@@ -61,17 +65,18 @@ export function contentStats(): ContentStats {
   }).filter((s) => s.packs > 0)
   const wild = count(wildSenses, wildExtra)
   const readyDecks = DECKS.filter((d) => d.cards.length > 0)
-  cached = {
+  const stats: ContentStats = {
     total: count([...routeSenses, ...shopSenses, ...wildSenses], wildExtra),
     route: { ...count(routeSenses), cities: phases.length, bosses: phases.length, customs: Math.max(0, legs.length - 1), legs },
-    shop: { ...count(shopSenses), packs: packs.length, shelves },
+    shop: { ...count(shopSenses), packs: packs.length, decks: SHOP_DECKS.filter((d) => dev || !d.devOnly).length, shelves },
     school: {
       trails: BLOCKS.school.length, wildcardCards: wild.cards, wildcardSentences: wild.sentences,
       whoamiDecks: readyDecks.length, whoamiCards: readyDecks.reduce((sum, d) => sum + d.cards.length, 0),
     },
     dictations: { packs: dictationPacks.length, sentences: dictationPacks.reduce((sum, p) => sum + p.sentences.length, 0) },
   }
-  return cached
+  cached.set(dev, stats)
+  return stats
 }
 
 /** Big numbers the Brazilian way (4.834). */

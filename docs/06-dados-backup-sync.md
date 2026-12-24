@@ -13,6 +13,10 @@
   em Ajustes: 🔄 Copiar minha viagem (troca o perfil de teste por uma cópia nova) e 🧹 Começar do zero
   (apaga e abre o cadastro), os dois com confirmação. A sincronização com o Drive fica desligada no
   modo desenvolvedor (`syncAvailable`), para o perfil de teste nunca subir por cima da viagem.
+- **🧪 Simulador do mapa:** só no perfil de teste (`src/db/devSimulation.ts`). Troca as provas do mapa
+  em `bossAttempts` por vitórias inventadas (`skipped`) e guarda as originais, com a memória dos
+  avisos, em `localStorage` (`wordtrip.devSim.saved`; ponto simulado em `wordtrip.devSim.stop`). O ↺
+  devolve tudo; prova do mapa feita durante a simulação se perde. CNH, pacotes e cards não mudam.
 - **Preferências do aparelho** em `localStorage` (não vão no backup): tema (`wordtrip-theme`),
   modo desenvolvedor (`wordtrip.devMode`), estado da sincronização (`wordtrip:sync`), token do
   Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`).

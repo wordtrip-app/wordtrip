@@ -46,6 +46,11 @@ export function frontier(trip: TripOnMap): number {
   return LAST_CITY + 1
 }
 
+/** The city the motorhome has reached: waiting at a customs, still the last one of that leg. */
+export function reachedCity(trip: TripOnMap): number {
+  return trip.atCustoms ? PANORAMA_LEGS.find((l) => l.cefr === trip.atCustoms)!.last : frontier(trip)
+}
+
 export const legOfCity = (n: number): PanoramaLeg => PANORAMA_LEGS.find((l) => n >= l.first && n <= l.last) ?? PANORAMA_LEGS[PANORAMA_LEGS.length - 1]
 
 /** Same rule as the roteiro: a city shows its curiosity and boss once reached or open for study. */
@@ -58,21 +63,21 @@ export function cityOnMap(n: number, trip: TripOnMap): CityOnMap {
 }
 
 export type LegOnMap = 'done' | 'now' | 'next'
-/** A leg is done when its last city is beaten; it is "now" (pulsing) while the motorhome is in it. */
+/** A leg is done when its customs is passed; it is "now" (pulsing) while the motorhome is in it. */
 export function legOnMap(leg: PanoramaLeg, trip: TripOnMap): LegOnMap {
-  if (trip.beaten.has(leg.last)) return 'done'
-  return frontier(trip) >= leg.first ? 'now' : 'next'
+  if (trip.beaten.has(leg.last) && trip.atCustoms !== leg.cefr) return 'done'
+  return reachedCity(trip) >= leg.first ? 'now' : 'next'
 }
 
 export type Look = 'color' | 'grey' | 'locked'
 /**
- * What a picture shows, so the map doesn't spoil the trip: a city in colour once reached, a boss once
- * beaten; in grey for the whole current leg plus a window of about 12 cities ahead, which moves with
+ * What a picture shows, so the map doesn't spoil the trip: a city in colour once reached (the
+ * first of a leg only after the customs before it), a boss once beaten; in grey for the whole current leg plus a window of about 12 cities ahead, which moves with
  * every boss beaten; locked after that.
  */
 export function pictureLook(n: number, kind: 'city' | 'boss', trip: TripOnMap): Look {
   const here = Math.min(frontier(trip), LAST_CITY)
-  if (kind === 'city' ? n <= here || trip.beaten.has(n) || trip.studyOpen.has(n) : trip.beaten.has(n)) return 'color'
+  if (kind === 'city' ? n <= Math.min(reachedCity(trip), LAST_CITY) || trip.beaten.has(n) || trip.studyOpen.has(n) : trip.beaten.has(n)) return 'color'
   return n <= revealLead(here, kind) ? 'grey' : 'locked'
 }
 
@@ -85,14 +90,14 @@ export function revealLead(here: number, kind: 'city' | 'boss'): number {
 export function customsLook(cefr: Cefr, trip: TripOnMap): Look {
   if (trip.customsDone.has(cefr) || trip.atCustoms === cefr) return 'color'
   const leg = PANORAMA_LEGS.find((l) => l.cefr === cefr)!
-  return frontier(trip) >= leg.first ? 'grey' : 'locked'
+  return reachedCity(trip) >= leg.first ? 'grey' : 'locked'
 }
 
 /** Tio Sam: in grey once the trip reaches the first city of B1, in colour after the last customs. */
 export const FINAL_BOSS_GREY_FROM = PANORAMA_LEGS.find((l) => l.cefr === 'B1')!.first
 export function finalLook(trip: TripOnMap): Look {
   if (trip.finalDone || PANORAMA_LEGS.every((l) => trip.customsDone.has(l.cefr))) return 'color'
-  return frontier(trip) >= FINAL_BOSS_GREY_FROM ? 'grey' : 'locked'
+  return reachedCity(trip) >= FINAL_BOSS_GREY_FROM ? 'grey' : 'locked'
 }
 
 /**
@@ -221,7 +226,7 @@ export const MAP_ORDER: readonly LegView[] = ['a1', 'a2', 'b1a', 'b1b', 'b2a', '
 /** A map is in colour once its first city is reached or open for study; before that, grey. */
 export function mapInColor(view: LegView, trip: TripOnMap): boolean {
   const first = citiesOf(view)[0]
-  return cityRevealed(first, trip) || first < frontier(trip)
+  return cityRevealed(first, trip) || first < reachedCity(trip)
 }
 
 /**

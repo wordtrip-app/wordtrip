@@ -57,8 +57,9 @@ Ajustes também volta ao padrão se o campo ficar vazio.
 
 **Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro, o passo "Quem vai na
 viagem?" usa o mesmo seletor do 🎮 Escolher (`TeamPicker` em `screens/Characters.tsx`: barra
-Motorista | Copiloto | Pet 1 | Pet 2 e carrossel com a história do personagem embaixo; a equipe só é
-salva no fim do cadastro), seguido do nome do pet e de uma nota com o caminho para conhecer os
+Motorista | Copiloto | Pet 1 | Pet 2 e carrossel; cabe na tela do celular sem rolar; a equipe só é
+salva no fim do cadastro), seguido dos nomes opcionais do copiloto, do Pet 1 e do Pet 2 (só os
+escolhidos) e de uma nota com o caminho para conhecer os
 personagens depois (Ajustes → Viajante e motorhome → 👥 Conhecer, que não aparece no cadastro). Em
 Ajustes, os emojis viram 21 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
 resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imagens em
@@ -73,13 +74,14 @@ cachorros e depois gatos, sem subtítulos), e o toque num personagem abre uma ja
 no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para o próximo). **🎮 Escolher**
 abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
 o rosto de quem está na vaga) e embaixo um carrossel (deslizar ou ‹ ›, o da vaga atual no meio, com a
-curiosidade embaixo) e ✓ Escolher, que passa para a vaga seguinte. Quem está na outra vaga do mesmo
-tipo não aparece no carrossel. Motorista é obrigatório; copiloto e pets são opcionais ("Viajar sem
-copiloto", "Sem este pet"; sem o Pet 1, o Pet 2 sobe). Trocar o motorista ou o Pet 1 troca também o
+curiosidade embaixo em 2 linhas + mais/menos) e ✓ Escolher, preso no rodapé, que passa para a vaga seguinte. Quem está na outra vaga do mesmo
+tipo não aparece no carrossel. Motorista é obrigatório; copiloto e pets são opcionais (o último
+card do carrossel é **Nenhum**, a um toque no ‹ a partir do primeiro; sem o Pet 1, o Pet 2 sobe). Copiloto e pets podem ter nome próprio,
+no cadastro e em Ajustes; em branco, vale o do personagem. Trocar o motorista ou o Pet 1 troca também o
 nome salvo, se ele ainda era o nome padrão do anterior. O Pet 1 é o da foto de perfil; copiloto e
 Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (21) e `PET_BREEDS` (12 raças, ids estáveis)
 em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copilot`, `pet` +
-`petBreed` e `pet2`. Perfil antigo: 🧔 = viajante 2,
+`petBreed`, `pet2`, `copilotName` e `pet2Name`. Perfil antigo: 🧔 = viajante 2,
 👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
 com a frase do motorhome ao lado numa linha só. Tocar na foto mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
@@ -340,7 +342,9 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   Toda página da Autoescola e do Painel tem o seu ⓘ no título (resumo da página). No fim da linha,
   **‹ ›** levam à página anterior e à próxima, na ordem das janelas do mapa: os botões abertos da
   Autoescola e depois os do Painel (com a ordem que o aluno escolheu), dando a volta do último ao
-  primeiro (`pageSequence`/`pageNeighbours` em `game/practice.ts`). A linha diminui a letra (até 70%, `useFitTitle`/`fitTitle` em `components/fitTitle.ts`, usado também pela capa de Conhecer os personagens) para o nome caber; só depois disso corta com "…". No Painel, a linha diz só "🎛️ Painel". Duas páginas fora
+  primeiro (`pageSequence`/`pageNeighbours` em `game/practice.ts`). Só aparecem na tela principal da
+  página (a que tem `page-title`): dentro de um exercício, treino, rodada ou mini chefão elas somem (o 👂 Treinar
+  da IPA e o conserto em andamento da Oficina, que ficam na tela principal, usam `in-exercise`). A linha diminui a letra (até 70%, `useFitTitle`/`fitTitle` em `components/fitTitle.ts`, usado também pela capa de Conhecer os personagens) para o nome caber; só depois disso corta com "…". No Painel, a linha diz só "🎛️ Painel". Duas páginas fora
   dos botões também têm capa, desenhada pela própria página (`PageCover page={…}`, só na tela
   principal): o 🎧 Treino livre do Ditado (mesma capa do Ditado; as ‹ › são as do Ditado) e o 📋 Roteiro (capa `roteiro`,
   linha "🗺️ Mapa · 📋 Roteiro"; as abas do mapa ficam presas logo abaixo, e a cidade aberta ao
@@ -357,7 +361,9 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada; ao lado, **📸 Álbum** (também no
   panorama) abre o álbum da viagem numa janela.
 - **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou ou aberta para estudo; do chefão, só depois de
-  vencido. Em cinza: o resto do trecho atual e uma janela de 12 cidades à frente (11 chefões).
+  vencido. A 1ª cidade de um trecho (13, 25, 51), o
+  mapa e o contorno dele só ganham cor depois da 🛂 Aduana anterior; na fila da aduana, o motorhome
+  ainda está no trecho de antes (`reachedCity`). Em cinza: o resto do trecho atual e uma janela de 12 cidades à frente (11 chefões).
   Depois disso, 🔒. Fiscal da aduana: cinza ao entrar no trecho, colorido ao chegar na aduana. Tio
   Sam: cinza a partir da 1ª cidade do B1, colorido depois da última aduana. A cada chefão vencido
   que tira imagens do cadeado, o 📢 Quadro de avisos mostra um 🎉 "Imagem nova no mapa" com as
@@ -371,8 +377,11 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
 - **Zoom** só com dois dedos, Ctrl + roda do mouse ou o gesto de pinça do touchpad (o mouse também
   arrasta). A roda sozinha rola como em qualquer página (o mapa e depois a página). Os alfinetes mantêm o
   tamanho e se afastam.
-- **🧪 Simular:** régua de 0 a 80 chefões vencidos para ver o mapa em qualquer ponto da viagem
-  (↺ volta para a viagem real). O 🧪 no canto do título esconde a régua, para ver a página como o
+- **🧪 Simular:** régua com as 85 provas do mapa, na ordem (80 cidades, 4 aduanas e o Chefão Final),
+  para ver o app em qualquer ponto da viagem. Vale no app todo, até o ↺, mesmo trocando de tela ou
+  recarregando: cadeados da Autoescola, do Painel e da Garagem, roteiro, álbum e 📢 Quadro de avisos
+  (os avisos do último chefão simulado voltam como novos). Fora do mapa, uma faixa no topo lembra que
+  é simulação e tem ↺ Encerrar. As regras ficam em `game/mapSim.ts`; ver docs/06. O 🧪 no canto do título esconde a régua, para ver a página como o
   viajante vai ver.
 
 ## Manual (`Manual`)
@@ -427,7 +436,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   Dicas longas viram tabelinha retrátil (fórmula, valores comuns, truque).
 - **Texto justificado só em parágrafos longos** (≥ 160 caracteres, marcados por `useLongText`);
   textos curtos alinhados à esquerda.
-- Botão principal da tela com `primary`; ação de continuar fixa no rodapé (`sticky-action`). No
+- Botão principal da tela com `primary`; ação de continuar fixa no rodapé (`sticky-action`), também nos exercícios da Autoescola e das trilhas, com a correção rolada para a tela (`scrollToReveal`). No
   celular, no máximo 2–3 botões por linha (`.row`); grades de 2 colunas para menus.
 - Itens vencidos ficam esmaecidos só no ícone e no botão de repetir (semáforo e 🏆 seguem normais).
 - **Listas de palavras** no padrão dos favoritos (`FavoriteRow`): `🟡 try /traɪ/ tentar`, com o
@@ -444,5 +453,5 @@ A imagem da capa no topo, "Do Brasil a Nova York, palavra por palavra 🚐" e um
 propaganda em blocos (abertura, 🗺️ A viagem, 🚗 Autoescola, 🎛️ Painel do motorhome, 🍒 A cereja do
 bolo: Porta-luvas e Rádio) com os **números em negrito** vindos de `contentStats` (palavras, cards,
 "mais de N" frases arredondado para baixo, cidades por trecho, chefões, aduanas, trilhas, pacotes,
-prateleiras). Os números crescem sozinhos com cada cidade ou pacote novo. No cadastro termina com
+prateleiras). No modo desenvolvedor entram também os pacotes e baralhos em preparo (`devOnly`). Os números crescem sozinhos com cada cidade ou pacote novo. No cadastro termina com
 "🚐 Começar a viagem"; fora dele, sem botão.

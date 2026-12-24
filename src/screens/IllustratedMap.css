@@ -15,7 +15,9 @@
 .imap-top h1 { font-size: 17px; margin: 0; flex: 1; line-height: 1.2; }
 .imap-back { border: 0; background: var(--imap-teal); color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; flex: none; text-decoration: none; }
 .imap-sim { font-size: 13px; color: var(--imap-muted); display: flex; align-items: center; gap: 8px; }
-.imap-sim input { flex: 1; accent-color: var(--imap-teal); }
+.imap-sim label { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.imap-sim > span { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imap-sim input { flex: 1; min-width: 0; accent-color: var(--imap-teal); }
 .imap-reset { border: 1px solid #d8ccb4; background: #fff; border-radius: 999px; padding: 0 8px; cursor: pointer; }
 .imap-tools { display: flex; gap: 8px; }
 .imap-tog { flex: 1; border: 1px solid #d8ccb4; background: #fff; color: var(--imap-ink); border-radius: 999px; padding: 6px 10px; font-size: 13px; cursor: pointer; }

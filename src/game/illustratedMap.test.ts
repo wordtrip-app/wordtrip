@@ -9,7 +9,7 @@ import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook
 /** A trip with the first `beaten` bosses beaten and the motorhome at the next city. */
 function tripAfter(beaten: number) {
   const statuses: CityStatus[] = Array.from({ length: 80 }, (_, i) => (i < beaten ? 'done' : i === beaten ? 'current' : 'ahead'))
-  return tripOnMap(statuses, new Set(), false)
+  return tripOnMap(statuses, new Set(PANORAMA_LEGS.filter((l) => l.last <= beaten).map((l) => l.cefr)), false)
 }
 const SIZE = { width: 400, height: 700 }
 const VIEWS = Object.keys(LANDMARKS) as LegView[]
@@ -71,6 +71,23 @@ describe('trip on the map', () => {
     const trip = tripAfter(14)
     expect(PANORAMA_LEGS.map((l) => legOnMap(l, trip))).toEqual(['done', 'now', 'next', 'next'])
   })
+})
+
+describe('waiting at a customs', () => {
+  // The last city of each leg beaten, its customs not yet.
+  for (const [i, leg] of PANORAMA_LEGS.slice(0, 3).entries()) {
+    const statuses: CityStatus[] = Array.from({ length: 80 }, (_, n) => (n < leg.last ? 'done' : 'ahead'))
+    const trip = tripOnMap(statuses, new Set(PANORAMA_LEGS.slice(0, i).map((l) => l.cefr)), false)
+    it(`keeps the leg after the ${leg.cefr} customs closed`, () => {
+      const after = PANORAMA_LEGS[i + 1]
+      expect(pictureLook(after.first, 'city', trip)).toBe('grey')
+      expect(mapInColor(after.map, trip)).toBe(false)
+      expect(legOnMap(leg, trip)).toBe('now')
+      expect(legOnMap(after, trip)).toBe('next')
+      expect(customsLook(leg.cefr, trip)).toBe('color')
+      expect(customsLook(after.cefr, trip)).toBe('locked')
+    })
+  }
 })
 
 describe('reveal without spoilers', () => {

@@ -102,6 +102,18 @@ export function copilotOf(profile: Pick<Profile, 'traveler' | 'character' | 'cop
   return copilot && copilot.id !== travelerOf(profile) ? copilot : null
 }
 
+/** What the co-pilot is called: the name typed, or the character's. */
+export const copilotNameOf = (profile: Pick<Profile, 'traveler' | 'character' | 'copilot' | 'copilotName'>): string | undefined => {
+  const copilot = copilotOf(profile)
+  return copilot ? profile.copilotName?.trim() || copilot.name : undefined
+}
+
+/** What Pet 2 is called: the name typed, or the character's. */
+export const secondPetNameOf = (profile: Pick<Profile, 'pet' | 'petBreed' | 'pet2' | 'pet2Name'>): string | undefined => {
+  const pet = secondPetOf(profile)
+  return pet ? profile.pet2Name?.trim() || pet.name : undefined
+}
+
 /** The name to save: what was typed, or the chosen traveler's default name. */
 export const defaultTravelerName = (typed: string, traveler: number): string =>
   typed.trim() || (TRAVELERS.find((t) => t.id === traveler)?.name ?? 'Viajante')
@@ -113,7 +125,7 @@ export const defaultPetName = (typed: string | undefined, pet: PetChoice): strin
 /** The four seats of the travel team, as the 🎮 Escolher bar shows them. */
 export type TeamSlot = 'driver' | 'copilot' | 'pet1' | 'pet2'
 /** What the team picker reads and changes: the profile, or the setup's draft of it. */
-export type TeamDraft = Pick<Profile, 'name' | 'traveler' | 'character' | 'copilot' | 'pet' | 'petBreed' | 'pet2' | 'petName'>
+export type TeamDraft = Pick<Profile, 'name' | 'traveler' | 'character' | 'copilot' | 'copilotName' | 'pet' | 'petBreed' | 'pet2' | 'petName' | 'pet2Name'>
 
 /** Who sits in each seat now, by the pickers' keys (t5 for traveler 5, the pet breed's id). */
 export function teamKeys(team: TeamDraft): Record<TeamSlot, string | undefined> {
@@ -133,17 +145,22 @@ export function pickPatch(team: TeamDraft, slot: TeamSlot, key: string | undefin
     if (!team.name.trim() || team.name === before?.name) patch.name = t.name
   } else if (slot === 'copilot') {
     patch.copilot = key ? Number(key.slice(1)) : undefined
+    if (!key) patch.copilotName = undefined
   } else if (slot === 'pet1') {
     const before = mainPetOf(team)
     // Without Pet 1, Pet 2 (if any) moves up.
     const pet = key ? petBreed(key) ?? null : secondPetOf(team)
     patch.pet = pet ? pet.kind : 'none'
     patch.petBreed = pet?.id
-    if (!key) patch.pet2 = undefined
+    if (!key) {
+      patch.pet2 = undefined
+      patch.pet2Name = undefined
+    }
     const keepName = key && team.petName?.trim() && team.petName !== before?.name
-    patch.petName = pet ? (keepName ? team.petName : pet.name) : undefined
+    patch.petName = pet ? (keepName ? team.petName : key ? pet.name : secondPetNameOf(team)) : undefined
   } else {
     patch.pet2 = key
+    if (!key) patch.pet2Name = undefined
   }
   return patch
 }

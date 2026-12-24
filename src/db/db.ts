@@ -29,8 +29,12 @@ export interface Profile {
   petBreed?: string
   /** A second pet for the trip scenes (PET_BREEDS id), only with a main pet. */
   pet2?: string
+  /** The second pet's own name; undefined = the character's name. */
+  pet2Name?: string
   /** The co-pilot, a second illustrated traveler for the trip scenes (TRAVELERS id). */
   copilot?: number
+  /** The co-pilot's own name; undefined = the character's name. */
+  copilotName?: string
   /** The illustrated traveler (TRAVELERS id in game/traveler.ts); undefined = the one matching `character`. */
   traveler?: number
   /** The traveler's own photo for the Home profile picture (small round data URL), if they chose one. */
