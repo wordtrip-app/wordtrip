@@ -412,7 +412,7 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   if (own?.length) return own.slice(0, 3)
   // When the sentence asks for a form ("wants", "dogs"), the wrong options come in that form too.
   const slot = example ? formSlot(sense.lemma, example.answer) : null
-  const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined && !(isSpanish && FUNCTION_WORDS.has(s.lemma)))
+  const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined && !(isSpanish && (FUNCTION_WORDS.has(s.lemma) || sense.synonyms.includes(s.lemma) || s.synonyms.includes(sense.lemma))))
   // Spanish nouns: the article and the adjectives give the gender away, so the options share it.
   const samePos = others.filter((s) => s.pos === sense.pos && s.gender === sense.gender)
   const source = samePos.length >= 3 ? samePos : others

@@ -1,8 +1,15 @@
 # 11 · Curso de espanhol (em construção)
 
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
-cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código e as
-cidades 1 a 5**, só no modo desenvolvedor. Cidade nova só com ordem do dono do projeto.
+cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
+cidades 1 a 12 (o trecho A1 inteiro, 600 palavras) e a Aduana do A1**, só no modo desenvolvedor. Cidade
+nova só com ordem do dono do projeto. As 80 cidades vêm primeiro, porque são a base do resto; só depois
+delas começam a Autoescola, o Painel, a lojinha, as imagens e o mapa.
+
+**Fim do que está pronto:** quem passa na Aduana vê a próxima parada (Rosário) com o aviso 🚧 de que as
+palavras dela chegam numa próxima versão. Os textos dos upgrades do motorhome são próprios de cada curso
+(`MOTORHOME_UPGRADES`, em `src/game/boss.ts`). A imagem de compartilhar o trecho sai sem mapa até o mapa
+ilustrado do espanhol existir.
 
 ## Regras aprovadas
 
@@ -78,8 +85,9 @@ cidades 1 a 5**, só no modo desenvolvedor. Cidade nova só com ordem do dono do
   pessoas ou formas diferentes, sinônimos e antônimo com a tradução, `gender` nos substantivos,
   `english`, e uma nota curta quando há falso amigo, som ou regra que engana o brasileiro.
 - **Opções erradas** saem sozinhas, na mesma forma e no mesmo gênero. Escreva `wrong` à mão em
-  pronomes, conjunções, preposições, determinantes e perguntas (cómo, dónde), e no feminino de um
-  substantivo (amiga). `FUNCTION_WORDS` (`forms.ts`) não aparecem como opção de outras palavras.
+  pronomes, interjeições, conjunções, preposições, determinantes e perguntas (cómo, dónde), e no feminino de um
+  substantivo (amiga). `FUNCTION_WORDS` (`forms.ts`) não aparecem como opção de outras palavras, e um
+  sinônimo da resposta nunca aparece como opção errada.
 - **Frequência:** confira cada lista em `frequency.csv` do repositório `doozan/spanish_data` (CC BY-SA,
   legendas de filmes). O grosso fica entre as mais usadas; poucas entram pelo tema da cidade (playa,
   puerto). Nunca copie frases de lá.
@@ -108,7 +116,7 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 
 ## O que falta
 
-Cidades 6 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
+Cidades 13 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
 Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais e retratos · turma nova ·
 escolha do idioma no cadastro para todos · dicionário espanhol offline (hoje só conhece as palavras do
 curso; as outras abrem o Google Tradutor ou o Wiktionary) · manual e dicas próprios · carregar só o

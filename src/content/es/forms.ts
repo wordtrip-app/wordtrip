@@ -22,24 +22,30 @@ export function spanishPlural(word: string): string {
 }
 
 /** Nouns used only in the singular: one word for many people or things. */
-export const COLLECTIVE = new Set(['gente', 'dinero'])
+export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar', 'salud', 'sangre', 'suerte', 'paz'])
+
+/** Nouns used only in the plural. */
+export const PLURAL_ONLY = new Set(['vacaciones'])
 
 /** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, grande → grande. */
 export const feminine = (word: string) => word.replace(/o$/, 'a')
 
 /** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
-const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran' }
+const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran',
+  alguno: 'algún', ninguno: 'ningún', cualquiera: 'cualquier',
+}
 
 /** Determiners with forms of their own: [feminine, plural, feminine plural]. */
 const DETERMINER: Record<string, [string, string, string]> = {
-  este: ['esta', 'estos', 'estas'], mi: ['mi', 'mis', 'mis'], tu: ['tu', 'tus', 'tus'], su: ['su', 'sus', 'sus'], cada: ['cada', 'cada', 'cada'],
+  este: ['esta', 'estos', 'estas'], ese: ['esa', 'esos', 'esas'], aquel: ['aquella', 'aquellos', 'aquellas'], mi: ['mi', 'mis', 'mis'], tu: ['tu', 'tus', 'tus'], su: ['su', 'sus', 'sus'], cada: ['cada', 'cada', 'cada'],
+  varios: ['varias', 'varios', 'varias'], ambos: ['ambas', 'ambos', 'ambas'],
 }
 
 /**
  * Words that answer "which one?", "where?" or "yes or no?" instead of describing: as a wrong option
  * for another word they are never believable, so only their own cards show them.
  */
-export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'todo', 'dónde', 'cómo', 'cuándo', 'no', 'sí'])
+export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'todo', 'mío', 'tuyo', 'suyo', 'nuestro', 'alguno', 'ninguno', 'cualquiera', 'tanto', 'dónde', 'cómo', 'cuándo', 'no', 'sí'])
 
 /** The forms of an adjective by slot, its own form first. */
 export function adjectiveForms(word: string): [SpanishSlot, string][] {
@@ -82,7 +88,7 @@ export function inSpanishSlot(word: string, slot: SpanishSlot | null): string | 
     const form = person === undefined ? verb[tense as 'gerundio' | 'participio' | 'imperativo'] : verb[tense as PersonalTense][Number(person)]
     return variants(form)[0] || null
   }
-  if (COLLECTIVE.has(base)) return null
+  if (COLLECTIVE.has(base) || PLURAL_ONLY.has(base)) return null
   if (slot === 'es:a:short') return SHORT_FORM[base] ?? word
   return adjectiveForms(base).find(([s]) => s === slot)?.[1] ?? word
 }

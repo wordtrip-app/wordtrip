@@ -1,4 +1,4 @@
-import { adjectiveForms, COLLECTIVE, spanishPlural } from '../content/es/forms.ts'
+import { adjectiveForms, COLLECTIVE, PLURAL_ONLY, spanishPlural } from '../content/es/forms.ts'
 import { spanishIpa } from '../content/es/ipa.ts'
 import { conjugate, isReflexive, PERSONS, withPronoun } from '../content/es/verbs.ts'
 import type { Sense } from '../content/types.ts'
@@ -15,7 +15,9 @@ function rowsOf(sense: Sense): { title: string; badge?: string; irregular?: bool
   if (pos === 'noun') {
     // Feminine nouns that start with a stressed a take "el" in the singular: el agua, las aguas.
     const [one, many] = sense.gender === 'f' ? [/^ˈa/.test(sense.ipaUS) ? 'el' : 'la', 'las'] : ['el', 'los']
-    return { title: 'Gênero e plural', badge: sense.gender === 'f' ? 'feminino' : 'masculino', rows: [['Singular', `${one} ${lemma}`], ...(COLLECTIVE.has(lemma) ? [] : [['Plural', `${many} ${spanishPlural(lemma)}`] as Row])] }
+    const badge = sense.gender === 'f' ? 'feminino' : 'masculino'
+    if (PLURAL_ONLY.has(lemma)) return { title: 'Só no plural', badge, rows: [['Plural', `${many} ${lemma}`]] }
+    return { title: 'Gênero e plural', badge, rows: [['Singular', `${one} ${lemma}`], ...(COLLECTIVE.has(lemma) ? [] : [['Plural', `${many} ${spanishPlural(lemma)}`] as Row])] }
   }
   if (pos === 'adjective' && adjectiveForms(lemma).length > 0) return { title: 'Formas', rows: [['Masculino', lemma], ...adjectiveForms(lemma).map(([slot, form]): Row => [FORM_LABEL[slot], form])] }
   const verb = pos === 'verb' ? conjugate(lemma) : null

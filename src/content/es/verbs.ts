@@ -38,6 +38,12 @@ const vowelStem = (stem: string): VerbSpec => ({
   preterito: ['í', 'íste', 'yó', 'ímos', 'ísteis', 'yeron'].map((e) => stem + e), gerundio: `${stem}yendo`, participio: `${stem}ído`,
 })
 
+/** construir, destruir: a y between vowels (construyo, construyó). */
+const withY = (stem: string): VerbSpec => ({
+  presente: ['yo', 'yes', 'ye', 'imos', 'ís', 'yen'].map((e) => stem + e), preterito: ['í', 'iste', 'yó', 'imos', 'isteis', 'yeron'].map((e) => stem + e),
+  gerundio: `${stem}yendo`,
+})
+
 /** Every verb the course conjugates; `{}` = regular. A verb must be here to have forms. */
 const VERBS: Record<string, VerbSpec> = {
   ser: {
@@ -86,6 +92,28 @@ const VERBS: Record<string, VerbSpec> = {
   trabajar: {}, descansar: {}, bailar: {}, danzar: {}, cantar: {}, ganar: {}, terminar: {}, acabar: {}, solicitar: {}, preguntar: {}, responder: {}, contestar: {},
   pagar: {}, cobrar: {}, comprar: {}, vender: {}, usar: {}, utilizar: {}, comer: {}, correr: {}, caminar: {}, subir: {}, bajar: {}, parar: {},
   cambiar: {}, olvidar: {}, realizar: {}, expresar: {}, recibir: {}, ignorar: {}, callar: {}, dudar: {}, ocurrir: {},
+  reír: {
+    presente: ['río', 'ríes', 'ríe', 'reímos', 'reís', 'ríen'], preterito: ['reí', 'reíste', 'rio', 'reímos', 'reísteis', 'rieron'],
+    futuroStem: 'reir', gerundio: 'riendo', participio: 'reído', imperativo: 'ríe',
+  },
+  caer: { ...vowelStem('ca'), yo: 'caigo' },
+  construir: withY('constru'), destruir: withY('destru'),
+  elegir: { presente: ['elijo', 'eliges', 'elige', 'elegimos', 'elegís', 'eligen'], weak: 'elig' },
+  enviar: { presente: ['envío', 'envías', 'envía', 'enviamos', 'enviáis', 'envían'] },
+  valer: { yo: 'valgo', futuroStem: 'valdr' },
+  nacer: { yo: 'nazco' }, crecer: { yo: 'crezco' }, parecer: { yo: 'parezco' }, ofrecer: { yo: 'ofrezco' },
+  servir: { stem: 'i', weak: 'sirv' }, repetir: { stem: 'i', weak: 'repit' }, despedir: { stem: 'i', weak: 'despid' }, preferir: { stem: 'ie', weak: 'prefir' },
+  sentar: { stem: 'ie' }, encender: { stem: 'ie' }, despertar: { stem: 'ie' }, atravesar: { stem: 'ie' },
+  probar: { stem: 'ue' }, contar: { stem: 'ue' }, mostrar: { stem: 'ue' }, acostar: { stem: 'ue' }, doler: { stem: 'ue' }, costar: { stem: 'ue' },
+  soñar: { stem: 'ue' }, mover: { stem: 'ue' }, devolver: { stem: 'ue', participio: 'devuelto' },
+  descubrir: { participio: 'descubierto' }, romper: { participio: 'roto' },
+  quedar: {}, sacar: {}, extraer: { ...vowelStem('extra'), yo: 'extraigo', preteritoStem: 'extraj' }, meter: {}, preparar: {}, llorar: {},
+  levantar: {}, tocar: {}, prender: {}, apagar: {}, explicar: {}, enseñar: {}, esconder: {}, aprender: {}, cruzar: {}, viajar: {}, visitar: {},
+  saludar: {}, significar: {}, existir: {}, arreglar: {}, guardar: {}, estudiar: {}, imaginar: {}, lavar: {}, respirar: {}, nadar: {}, cuidar: {},
+  mejorar: {}, empeorar: {}, curar: {}, andar: { preteritoStem: 'anduv' }, gastar: {}, ahorrar: {}, escoger: { yo: 'escojo' }, mandar: {},
+  invitar: {}, disfrutar: {}, prestar: {}, saltar: {}, tratar: {}, lograr: {}, conseguir: { stem: 'i', weak: 'consig', yo: 'consigo' }, decidir: {},
+  compartir: {}, celebrar: {}, festejar: {}, discutir: {}, aceptar: {}, rechazar: {}, preocupar: {}, funcionar: {}, crear: {}, extrañar: {},
+  perdonar: {}, disculpar: {}, besar: {}, prometer: {}, faltar: {}, intentar: {},
   llegar: {}, hablar: {}, vivir: {}, llamar: {}, desear: {}, mirar: {}, entregar: {}, conversar: {}, habitar: {},
 }
 
