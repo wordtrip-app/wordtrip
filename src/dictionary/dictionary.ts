@@ -1,3 +1,4 @@
+import { LANGUAGE } from '../language.ts'
 import { functionWord } from './functionWords.ts'
 import { lemmaCandidates, normalizeWord } from './lemmatize.ts'
 
@@ -112,9 +113,9 @@ export async function downloadDictionary(): Promise<Dictionary> {
   return instance
 }
 
-/** Google Translate with the text already filled in, English to Portuguese (opens outside the app). */
-export const translateUrl = (text: string) => `https://translate.google.com/?sl=en&tl=pt&op=translate&text=${encodeURIComponent(text)}`
+/** Google Translate with the text already filled in, to Portuguese (opens outside the app). */
+export const translateUrl = (text: string) => `https://translate.google.com/?sl=${LANGUAGE}&tl=pt&op=translate&text=${encodeURIComponent(text)}`
 
 export function wiktionaryUrl(lemma: string): string {
-  return `https://en.wiktionary.org/wiki/${encodeURIComponent(normalizeWord(lemma).replace(/ /g, '_') || lemma)}`
+  return `https://${LANGUAGE}.wiktionary.org/wiki/${encodeURIComponent(normalizeWord(lemma).replace(/ /g, '_') || lemma)}`
 }

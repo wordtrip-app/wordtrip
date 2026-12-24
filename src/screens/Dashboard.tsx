@@ -1,3 +1,4 @@
+import { isCityId, isSpanish } from '../language.ts'
 import { scenePicture } from '../components/pictures.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import { Fragment, useState, type ReactNode } from 'react'
@@ -212,7 +213,8 @@ export default function Dashboard() {
       <VocabularySize />
       <FuelStatement />
       {(tests.length > 0 || trails.length > 0) && <TestsCard tests={tests} trails={trails} route={route} />}
-      <Crowns />
+      {/* The totals count the trails and packs, which only the English course has. */}
+      {!isSpanish && <Crowns />}
       <PeriodReports />
     </section>
   )
@@ -312,14 +314,14 @@ function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: Retur
 const isPackTest = (id: string) => id.startsWith(packBossId(''))
 
 /** City bosses and customs: the tests of the map, listed by level. */
-const isRouteTest = (id: string) => id.startsWith('en:') || isCustomsId(id)
+const isRouteTest = (id: string) => isCityId(id) || isCustomsId(id)
 
 /** The rows of a list of tests, newest first. */
 function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
   return (
     <ul className="test-stats">
       {tests.map((t) => (
-        <TestRow key={t.id} medal={t.passed && t.id.startsWith('en:') ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={isPackTest(t.id) ? packName(t.id) : testName(t.id, route)}>
+        <TestRow key={t.id} medal={t.passed && isCityId(t.id) ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={isPackTest(t.id) ? packName(t.id) : testName(t.id, route)}>
           <TryLine label="Até passar" tries={t.tries} best={t.bestTry} />
           {t.retakes.length > 0 && <TryLine label="Refeitas" tries={t.retakes} best={t.bestTry} />}
           {testDates(t).map((d) => <TestLine key={d.label} label={d.label}>{d.date}</TestLine>)}

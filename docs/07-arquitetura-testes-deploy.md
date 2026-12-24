@@ -19,6 +19,7 @@
 | `screens/` | uma tela por rota |
 | `components/` | peças reutilizáveis (Fold, Info, FeatureGate, Recommend, LightBadge, TrafficLight, DialoguePlayer, DictationCard, StreakCalendar…) |
 | `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, versão |
+| `language.ts` | idioma da viagem: lido na abertura, troca recarrega o app ([11-espanhol.md](11-espanhol.md)) |
 
 `scripts/`: `build-dictionary.mjs` (gera o WordNet, roda no `predev`/`prebuild`),
 `simulate-grading.ts` (compara os botões de nota com a 🧪 avaliação automática num aluno simulado;

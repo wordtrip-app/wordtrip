@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
@@ -5,7 +6,7 @@ import { photoOfCity } from '../game/album.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCard } from '../share/cards.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
-import { STORIES, type CityStory } from '../content/en/stories.ts'
+import { STORIES, type CityStory } from '../content/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -212,7 +213,7 @@ export default function Boss() {
         <ul>
           {bossTalk ? (
             <li>Sem tradução e sem dica. Parte das falas é de escolher a mais natural e parte é de digitar a palavra que falta. Só se digita palavra que você já estudou e que tem uma resposta clara; as outras são de escolher.</li>
-          ) : <li>Sem tradução e sem dica: só a definição em inglês e a frase.</li>}
+          ) : <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>}
           <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
           <li>Se perder, {bossTalk ? 'as palavras das falas' : 'as palavras'} que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, o chefão espera 24 horas pela revanche.</li>
           {legEnd && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
@@ -463,7 +464,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             ) : next ? (
               <p>🚧 Próxima parada: <strong>{next.icon} {next.name}</strong>. As palavras dessa cidade chegam numa próxima versão do app.</p>
             ) : (
-              <p>🗽 Você chegou a Nova York! A viagem inteira está completa.</p>
+              <p>🗽 Você chegou a {COURSE.destination}! A viagem inteira está completa.</p>
             )}
           </>
         ) : (

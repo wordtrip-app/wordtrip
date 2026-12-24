@@ -1,5 +1,7 @@
 // The four legs of the journey (80 cities, 50 words each), one per CEFR level. Shown in the manual. Word counts are cumulative targets.
 
+import { isSpanish } from '../language.ts'
+
 export interface Leg {
   cefr: 'A1' | 'A2' | 'B1' | 'B2'
   name: string
@@ -8,9 +10,18 @@ export interface Leg {
   places: string
 }
 
-export const LEGS: Leg[] = [
+const ENGLISH_LEGS: Leg[] = [
   { cefr: 'A1', name: 'Brasil', words: 600, places: 'Sua cidade (ponto de partida), São Paulo, Rio de Janeiro, Ouro Preto, Salvador, Lençóis Maranhenses, Fernando de Noronha, Manaus, Pantanal, Bonito, Balneário Camboriú e Foz do Iguaçu (fronteira)' },
   { cefr: 'A2', name: 'América do Sul', words: 1200, places: 'Buenos Aires, Bariloche, Patagônia, Santiago, Atacama, Salar de Uyuni, Machu Picchu, Lima, Galápagos, Medellín, Cartagena e Canal do Panamá (fronteira)' },
   { cefr: 'B1', name: 'América Central, México e EUA', words: 2500, places: 'Costa Rica, Tikal, Cancún, Tulum, Cidade do México, Acapulco, Houston, San Antonio, Nova Orleans, Miami, Key West, Orlando, Nashville, Memphis, Santa Fe, Grand Canyon, Monument Valley, Las Vegas, San Diego, Los Angeles, Big Sur, San Francisco, Yosemite, Portland, Seattle e Vancouver (fronteira)' },
   { cefr: 'B2', name: 'Canadá, Alasca e Nova York', words: 4000, places: 'Anchorage, Denali, Juneau, Yukon, Banff, Lago Louise, Calgary, Yellowstone, Monte Rushmore, Denver, Chicago, Detroit, Toronto, Niágara, Ottawa, Montreal, Quebec, Boston, Salem, Cape Cod, Filadélfia, Washington, The Hamptons e o tour final por Nova York: Brooklyn, Estátua da Liberdade, Central Park, Broadway, Wall Street, Times Square e Empire State Building' },
 ]
+
+const SPANISH_LEGS: Leg[] = [
+  { cefr: 'A1', name: 'Brasil, Paraguai e Uruguai', words: 600, places: 'Sua cidade (ponto de partida), Jericoacoara, Olinda, Brasília, Paraty, Gramado, Assunção, Encarnación, Salto, Punta del Este, Montevidéu e Colônia do Sacramento (fronteira)' },
+  { cefr: 'A2', name: 'Da Argentina ao Peru', words: 1200, places: 'Rosário, Salta, Mendoza, Península Valdés, Ushuaia, Torres del Paine, Valparaíso, Ilha de Páscoa, La Paz, Lago Titicaca, Arequipa e Nazca (fronteira)' },
+  { cefr: 'B1', name: 'Do Equador ao México', words: 2500, places: 'Quito, Salento, Bogotá, Barranquilla, Salto Ángel, Los Roques, San Juan, Punta Cana, Santo Domingo, Trinidad, Havana, Bocas del Toro, Ometepe, Roatán, Copán, El Tunco, Antigua, Atitlán, Chichén Itzá, San Cristóbal de las Casas, Oaxaca, Guadalajara, Guanajuato, Teotihuacán, Puebla e Veracruz (fronteira)' },
+  { cefr: 'B2', name: 'Espanha', words: 4000, places: 'das Ilhas Canárias à Andaluzia, à Catalunha, ao País Basco e a Castela, com Madri e Toledo no fim' },
+]
+
+export const LEGS = isSpanish ? SPANISH_LEGS : ENGLISH_LEGS

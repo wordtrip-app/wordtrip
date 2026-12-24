@@ -8,6 +8,8 @@ import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
+import { COURSE, isSpanish, LANGUAGE } from '../language.ts'
+import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
 import { TeamPicker } from './Characters.tsx'
 import { LEVELS, STARTS_AS_BEGINNER } from '../school/levels.ts'
@@ -18,14 +20,11 @@ import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // First launch: who is traveling. Everything can be changed later in Ajustes.
 
-const ACCENTS: { value: Accent; icon: string; label: string; text: string }[] = [
-  { value: 'US', icon: '🇺🇸', label: 'Americano (US)', text: 'O dos filmes, das séries e da maior parte da internet.' },
-  { value: 'UK', icon: '🇬🇧', label: 'Britânico (UK)', text: 'O da Inglaterra, comum em escolas e provas internacionais.' },
-]
+const ACCENTS = (['US', 'UK'] as const).map((value) => ({ value, ...COURSE.accents[value] }))
 
 export default function Onboarding() {
   // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
-  const [showAbout, setShowAbout] = useState(true)
+  const [showAbout, setShowAbout] = useState(!isSpanish)
   const [step, setStep] = useState(0)
   // Every step opens at its top.
   useEffect(() => { window.scrollTo(0, 0) }, [step])
@@ -80,7 +79,7 @@ export default function Onboarding() {
       id: 'me', name: defaultTravelerName(name, travelerOf(dev ? { ...team, character } : { character })), homeCity: homeCity.trim() || undefined, level, character, pet,
       petName: dev && pet !== 'none' ? petName.trim() || mainPetOf({ pet, petBreed: team.petBreed })?.name : defaultPetName(petName, pet),
       ...(dev ? { ...team, copilotName: team.copilotName?.trim() || undefined, pet2Name: team.pet2Name?.trim() || undefined } : {}),
-      motorhomeName: motorhomeName.trim() || 'Motorhome', language: 'en', createdAt: new Date(),
+      motorhomeName: motorhomeName.trim() || 'Motorhome', language: LANGUAGE, createdAt: new Date(),
     }
     const settings = await getSettings()
     // Right after the setup, the app opens on the study tips.
@@ -99,7 +98,7 @@ export default function Onboarding() {
       {step === 0 && (
         <div className="card">
           <h1>Bem-vindo a bordo! <MotorhomeIcon /></h1>
-          <p>O WordTrip ensina vocabulário de inglês com cards e uma viagem de motorhome. Funciona assim:</p>
+          <p>O WordTrip ensina vocabulário de {COURSE.name} com cards e uma viagem de motorhome. Funciona assim:</p>
           <HowItWorks />
           <p className="muted">Dá para rever tudo isso depois em Ajustes → Abrir o manual.</p>
           <button className="button primary" onClick={() => setStep(1)}>Vamos lá!</button>
@@ -125,13 +124,13 @@ export default function Onboarding() {
             <input value={homeCity} onChange={(e) => setHomeCity(e.target.value)} placeholder="Ex.: Santo André" />
           </label>
           <HomeCityWarning name={homeCity} />
-          <p className="muted">É a primeira parada da viagem. Depois a rota segue por São Paulo, Rio de Janeiro e outras cidades até Nova York.</p>
+          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {isSpanish ? 'Jericoacoara, Olinda' : 'São Paulo, Rio de Janeiro'} e outras cidades até {COURSE.destination}.</p>
           <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}
       {step === 2 && (
         <div className="card">
-          <h2>Qual é o seu nível de inglês hoje?</h2>
+          <h2>Qual é o seu nível de {COURSE.name} hoje?</h2>
           <p className="muted">Assim a viagem começa no ponto certo para você. Dá para mudar o modo iniciante depois nos Ajustes.</p>
           <div className="level-list">
             {LEVELS.map((l) => (
@@ -147,8 +146,8 @@ export default function Onboarding() {
           <div className="level-list">
             {ACCENTS.map((a) => (
               <button key={a.value} className="choice level-choice" aria-pressed={accent === a.value} onClick={() => setAccent(a.value)}>
-                <strong>{a.icon} {a.label}</strong>
-                <span className="muted">{a.text}</span>
+                <strong><Flag country={a.flag} /> {a.label}</strong>
+                <span className="muted">{a.about}</span>
               </button>
             ))}
           </div>

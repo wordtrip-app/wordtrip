@@ -1,3 +1,4 @@
+import { COURSE, isSpanish, LANGUAGE, switchLanguage } from '../language.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
 import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -49,6 +50,8 @@ function Segmented<T extends string>({ value, options, onChange, label }: {
     </div>
   )
 }
+
+const VOICE_FLAG = { US: '🇺🇸', UK: '🇬🇧', MX: '🇲🇽', ES: '🇪🇸' }
 
 export default function Settings() {
   const settings = useLiveQuery(getSettings)
@@ -161,8 +164,8 @@ export default function Settings() {
                 label="Sotaque principal"
                 value={settings.accent}
                 options={[
-                  { value: 'US', label: 'Americano (US)' },
-                  { value: 'UK', label: 'Britânico (UK)' },
+                  { value: 'US', label: COURSE.accents.US.label },
+                  { value: 'UK', label: COURSE.accents.UK.label },
                 ]}
                 onChange={(accent) => update({ accent })}
               />
@@ -173,11 +176,11 @@ export default function Settings() {
               {(['US', 'UK'] as const).map((a) => (
                 <div key={a}>
                 <Segmented
-                  label={a === 'US' ? 'Voz americana' : 'Voz britânica'}
+                  label={`Voz ${COURSE.accents[a].adjective}`}
                   value={(settings.voices ?? DEFAULT_VOICES)[a]}
                   options={[
-                    { value: 'female', label: `${a === 'US' ? '🇺🇸' : '🇬🇧'} Feminina` },
-                    { value: 'male', label: `${a === 'US' ? '🇺🇸' : '🇬🇧'} Masculina` },
+                    { value: 'female', label: `${VOICE_FLAG[COURSE.accents[a].flag]} Feminina` },
+                    { value: 'male', label: `${VOICE_FLAG[COURSE.accents[a].flag]} Masculina` },
                   ]}
                   onChange={(g) => { const voices = { ...(settings.voices ?? DEFAULT_VOICES), [a]: g }; setVoiceGenders(voices); void update({ voices }) }}
                 />
@@ -634,7 +637,7 @@ function InsuranceCard() {
 /** 🗺️ The illustrated map, still being built: only in developer mode, below "Zerar tudo". */
 function IllustratedMapButton() {
   const dev = useDevMode()
-  if (!dev) return null
+  if (!dev || isSpanish) return null
   return <Link className="button" to="/mapa-ilustrado">🗺️ Mapa ilustrado (em construção)</Link>
 }
 
@@ -652,8 +655,24 @@ function DevProfileReset() {
   )
   return (
     <div className="row">
-      <button className="button" onClick={() => setAsking('copy')}>🔄 Copiar minha viagem</button>
+      {!isSpanish && <button className="button" onClick={() => setAsking('copy')}>🔄 Copiar minha viagem</button>}
       <button className="button" onClick={() => setAsking('zero')}>🧹 Começar do zero</button>
+    </div>
+  )
+}
+
+/** The language being studied: each one is a trip of its own, with its setup and progress. */
+function LanguageSwitch() {
+  return (
+    <div className="settings-group">
+      <h3>🗣️ Idioma da viagem</h3>
+      <Segmented
+        label="Idioma da viagem"
+        value={LANGUAGE}
+        options={[{ value: 'en', label: 'Inglês' }, { value: 'es', label: 'Espanhol' }]}
+        onChange={(to) => { if (to !== LANGUAGE) switchLanguage(to) }}
+      />
+      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção e só tem a primeira cidade; as partes que faltam mostram 🚧 Em preparo.</MoreText>
     </div>
   )
 }
@@ -676,6 +695,7 @@ function VersionLine() {
           <h2>🛠️ Modo desenvolvedor ligado</h2>
           <MoreText>Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</MoreText>
           <MoreText>🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</MoreText>
+          <LanguageSwitch />
           <DevProfileReset />
           <button className="button" onClick={leaveDevMode}>Desligar</button>
         </div>
@@ -700,7 +720,7 @@ function VoiceStatus({ accent, gender }: { accent: 'US' | 'UK'; gender: VoiceGen
   return (
     <p className="muted">
       Voz usada: {voice.name}
-      <span className="inline-audio"><button type="button" className="icon" aria-label="Ouvir a voz" onClick={() => speak(accent === 'US' ? 'Hello! Nice to meet you.' : 'Hello! Lovely to meet you.', accent)}>🔊</button></span>
+      <span className="inline-audio"><button type="button" className="icon" aria-label="Ouvir a voz" onClick={() => speak(COURSE.accents[accent].hello, accent)}>🔊</button></span>
       {!voice.matched && ` · este aparelho não tem uma voz ${gender === 'male' ? 'masculina' : 'feminina'} reconhecida para este sotaque, então o app usa a que existe.`}
     </p>
   )
@@ -726,7 +746,7 @@ function SecondSpeed({ rate, accent, onChange }: { rate: number; accent: Accent;
       </div>
       <p>
         <strong>{secondIcon(rate)} {secondLabel(rate)} · {shown}x</strong>{' '}
-        <button type="button" className="icon" onClick={() => speak('Where is the train station?', accent, true)} aria-label="Ouvir nesta velocidade">🔊</button>
+        <button type="button" className="icon" onClick={() => speak(COURSE.sample, accent, true)} aria-label="Ouvir nesta velocidade">🔊</button>
       </p>
       <MoreText>O 🔊 fala sempre no ritmo normal. Este controle ajusta o segundo botão: abaixo de 1 ele é o 🐢 (mais devagar, padrão 0,5); passando de 1 vira 🐆 (mais rápido), em todo o app.</MoreText>
     </div>

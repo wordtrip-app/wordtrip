@@ -1,8 +1,11 @@
 import type { EnglishLevel } from '../db/db.ts'
+import { isSpanish } from '../language.ts'
 
 // The level question on first launch and what each answer does to the start of the trip.
 
-export const LEVELS: { value: EnglishLevel; icon: string; label: string; text: string; plan: string }[] = [
+interface Level { value: EnglishLevel; icon: string; label: string; text: string; plan: string }
+
+const ENGLISH_LEVELS: Level[] = [
   {
     value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei, ou sei só "hello" e "thank you".',
     plan: '🚗 Você começa na Autoescola: aulas iniciais e a prova da CNH, que libera o mapa. O modo iniciante vem ligado.',
@@ -25,9 +28,18 @@ export const LEVELS: { value: EnglishLevel; icon: string; label: string; text: s
   },
 ]
 
+// The Spanish course has no Autoescola or placement test yet: every level starts on the map.
+const SPANISH_LEVELS: Level[] = [
+  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei: entendo uma coisa ou outra porque parece português.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'beginner', icon: '🚐', label: 'Iniciante', text: 'Entendo o básico, mas falo portunhol.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio bem e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
+]
+
+export const LEVELS = isSpanish ? SPANISH_LEVELS : ENGLISH_LEVELS
+
 /** Levels that start at the Autoescola: the map stays locked until the driving test. */
-export const NEEDS_LICENSE: EnglishLevel[] = ['zero', 'pre']
+export const NEEDS_LICENSE: EnglishLevel[] = isSpanish ? [] : ['zero', 'pre']
 /** Levels that start with the beginner mode on. */
 export const STARTS_AS_BEGINNER: EnglishLevel[] = ['zero', 'pre', 'beginner']
 /** Levels offered the placement test. */
-export const OFFERS_PLACEMENT: EnglishLevel[] = ['intermediate', 'advanced']
+export const OFFERS_PLACEMENT: EnglishLevel[] = isSpanish ? [] : ['intermediate', 'advanced']

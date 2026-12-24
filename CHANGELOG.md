@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.211 | 24/12 | #297 | Novidade | Modo desenvolvedor: começo do curso de espanhol. Ajustes ganha 🗣️ Idioma da viagem; cada idioma tem banco, cadastro e rota próprios. Cidade 1 com 50 palavras, conjugação, gênero, IPA latino e da Espanha e correção de acentos; o resto mostra 🚧 Em preparo |
 | 1.210 | 23/12 | #296 | Melhoria | Toda mensagem compartilhada leva o link do app (faltava na foto do álbum); modo desenvolvedor: campo para digitar o número de chefões no 🧪 simulador, com botão 🛂 para a Aduana |
 | 1.209 | 23/12 | #295 | Correção | Modo desenvolvedor: 🧪 simulador vale no app todo e inclui as aduanas (cidades 13, 25 e 51 só ganham cor depois delas); números reais no Sobre; escolha da equipe numa tela só, com "Nenhum" e nomes de copiloto e pets; ‹ › some durante exercícios. Para todos: painel do nível fixo no rodapé do cadastro e Continuar fixo nos exercícios das trilhas |
 | 1.208 | 23/12 | #294 | Melhoria | Modo desenvolvedor: linha da capa com "🎛️ Painel" e letra que diminui para o nome caber (também em Conhecer os personagens); imagens dos baralhos Capitais 1–2 e Literatura 2 |

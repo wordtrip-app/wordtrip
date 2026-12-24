@@ -1,5 +1,5 @@
 import { createBackup, restoreBackup } from './backup.ts'
-import { DEV_DB_NAME, MAIN_DB_NAME, WordTripDB } from './db.ts'
+import { DB_NAME, DEV_DB_NAME, MAIN_DB_NAME, WordTripDB } from './db.ts'
 import { setDevMode } from '../dev.ts'
 import { forgetSimulation } from '../devSim.ts'
 
@@ -34,9 +34,9 @@ export function leaveDevMode(): void {
   reload()
 }
 
-/** The test profile again as a copy of the real trip (`fresh`: from zero, with the setup screen). */
+/** The test profile of the language in use, again as a copy of the real trip (`fresh`: from zero, with the setup screen). */
 export async function resetDevProfile(fresh: boolean): Promise<void> {
-  const dev = new WordTripDB(DEV_DB_NAME)
+  const dev = new WordTripDB(DB_NAME)
   if (fresh) await wipeTrip(dev)
   else await copyTrip(new WordTripDB(MAIN_DB_NAME), dev)
   forgetSimulation()

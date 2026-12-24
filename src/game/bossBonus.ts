@@ -1,3 +1,4 @@
+import { isCityId } from '../language.ts'
 import type { BossAttempt } from '../db/db.ts'
 import { isCustomsId } from './customs.ts'
 import { finalFuel } from './finalBoss.ts'
@@ -14,7 +15,7 @@ export const PERFECT_FIRST_TRY_FUEL = 25
 export const bossFuelFor = (phaseId: string) => (isCustomsId(phaseId) ? BOSS_FUEL.customs : BOSS_FUEL.city)
 
 /** A city boss or a customs: the tests that pay ⛽ and the perfect-first-try extra. */
-const paysFuel = (id: string) => id.startsWith('en:') || isCustomsId(id)
+const paysFuel = (id: string) => isCityId(id) || isCustomsId(id)
 
 /** ⛽ from every city boss and customs beaten (counted once each). */
 export function bossFuel(attempts: BossAttempt[]): number {

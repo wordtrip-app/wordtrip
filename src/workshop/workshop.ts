@@ -1,3 +1,4 @@
+import { isCityId } from '../language.ts'
 import type { BossAttempt, ReviewEntry, Struggle, StudyCard, WorkshopSession } from '../db/db.ts'
 import { knewTheWord } from '../study/errorKind.ts'
 
@@ -130,7 +131,7 @@ export function workshopReason(
   if (weakCount < MIN_WEAK_WORDS) return null
   if (!last) return 'first'
   // Only city bosses count (not the driving test or the placement test).
-  if (bosses.some((b) => b.passed && b.at > last.at && b.phaseId.startsWith('en:'))) return 'city'
+  if (bosses.some((b) => b.passed && b.at > last.at && isCityId(b.phaseId))) return 'city'
   if (now.getTime() - last.at.getTime() >= DAYS_BETWEEN_WORKSHOPS * DAY) return 'monthly'
   return null
 }

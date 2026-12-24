@@ -37,7 +37,7 @@ export function normalizeWord(word: string): string {
   return word
     .toLowerCase()
     .replace(/[’‘]/g, "'")
-    .replace(/^[^a-z]+|[^a-z]+$/g, '')
+    .replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')
 }
 
 /**

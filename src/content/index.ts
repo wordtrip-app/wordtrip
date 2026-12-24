@@ -79,15 +79,23 @@ import { phase77 } from './en/phases/77-broadway.ts'
 import { phase78 } from './en/phases/78-wall-street.ts'
 import { phase79 } from './en/phases/79-times-square.ts'
 import { phase80 } from './en/phases/80-empire-state-building.ts'
-import { packs } from './en/packs/index.ts'
-import { wildcards } from './en/wildcards/index.ts'
+import { packs as englishPacks } from './en/packs/index.ts'
+import { wildcards as englishWildcards } from './en/wildcards/index.ts'
 import { EXTRA_EXAMPLES } from './en/examples/index.ts'
+import { spanishCities } from './es/journey.ts'
+import { phase01 as spanish01 } from './es/phases/01-sua-cidade.ts'
 import { withNumberAccepted } from '../study/number.ts'
+import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
 
-export const phases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
-export const cities = allCities
-export { packs, wildcards }
+// Only the course being studied is served: its route, packs and trails (src/language.ts).
+const englishPhases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
+const spanishPhases: Phase[] = [spanish01]
+
+export const phases = isSpanish ? spanishPhases : englishPhases
+export const cities = isSpanish ? spanishCities : allCities
+export const packs = isSpanish ? [] : englishPacks
+export const wildcards = isSpanish ? [] : englishWildcards
 
 /** Packs out for everyone (not `devOnly`): what the 💎/💯 totals and the content counts read. */
 export const releasedPacks = packs.filter((p) => !p.devOnly)
@@ -166,7 +174,7 @@ export function allSenses(): Sense[] {
 
 // A plural answer that the sentence doesn't force ("with my ____") also accepts the singular.
 for (const s of senseById.values()) {
-  if (s.pos === 'noun') s.examples = s.examples.map((e) => withNumberAccepted(s.lemma, e, s.topics.includes('food')))
+  if (s.pos === 'noun' && !isSpanish) s.examples = s.examples.map((e) => withNumberAccepted(s.lemma, e, s.topics.includes('food')))
 }
 
 const sensesByLemma = new Map<string, Sense[]>()

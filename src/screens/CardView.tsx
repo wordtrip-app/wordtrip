@@ -11,6 +11,7 @@ import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordPopup from '../components/WordPopup.tsx'
 import type { Accent } from '../db/db.ts'
+import { COURSE } from '../language.ts'
 import { db } from '../db/db.ts'
 import { allExtraWords, extraGroup } from '../favorites/extraWords.ts'
 import { useAccent } from '../favorites/useAccent.ts'
@@ -51,7 +52,7 @@ export default function CardView() {
         <WordHero sense={sense} accent={accent} onWord={setLookup} marks={!!card} />
         {ipa(other) && (
           <div className="ipa-row muted">
-            <Flag country={other} />
+            <Flag country={COURSE.accents[other].flag} />
             <span className="ipa">/{ipa(other)}/</span>
             <AudioPair text={sense.lemma} accent={other} ipa={ipa(other)} label="Ouvir a outra pronúncia" />
           </div>

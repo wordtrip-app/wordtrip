@@ -43,7 +43,9 @@ export function grammarBoosts(mistakes: Mistake[], lessons: Pick<SchoolLesson, '
   const since = now.getTime() - BOOST_WINDOW * DAY
   const groups = new Map<ErrorKind, Mistake[]>()
   for (const m of mistakes) {
-    const topic = ERROR_KINDS[m.kind].topic!
+    const topic = ERROR_KINDS[m.kind].topic
+    // Spanish form mistakes have no Gramática topic yet.
+    if (!topic) continue
     if (m.at.getTime() < since || m.at.getTime() <= (cleared.get(boostLessonId(topic)) ?? 0)) continue
     groups.set(m.kind, [...(groups.get(m.kind) ?? []), m])
   }

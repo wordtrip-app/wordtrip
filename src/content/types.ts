@@ -5,7 +5,8 @@
 // A card is one way of practicing a sense; cards are created in the database
 // the first time a sense is studied.
 
-export type LanguageCode = 'en'
+/** The languages the app teaches, always from Portuguese (see src/language.ts). */
+export type LanguageCode = 'en' | 'es'
 
 export type Cefr = 'A1' | 'A2' | 'B1' | 'B2'
 
@@ -58,6 +59,11 @@ export type Tense =
   | 'future (will)'
   | 'imperative'
   | 'modal verb'
+  // Spanish
+  | 'presente'
+  | 'pretérito'
+  | 'imperativo'
+  | 'infinitivo'
 
 /** A sentence with exactly one blank, written as `____`. */
 export interface GapSentence {
@@ -105,7 +111,11 @@ export interface Sense {
   /** Short Portuguese gloss shown after answering. */
   translationPt: string
   examples: GapSentence[]
-  /** Only for verbs. */
+  /** Spanish nouns: masculine or feminine. */
+  gender?: 'm' | 'f'
+  /** Spanish cards: the word in English, the bridge between the courses. */
+  english?: string
+  /** Only for English verbs (Spanish ones: es/verbs.ts). */
   forms?: VerbForms
   synonyms: string[]
   antonym?: string

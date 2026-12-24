@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { SchoolIcon } from '../components/MotorhomeIcon.tsx'
 import { HomeAvatar } from '../components/Traveler.tsx'
@@ -111,14 +112,14 @@ export default function Home() {
             <OneLine className="home-profile-text">O {trip.profile.motorhomeName} está pronto para mais um trecho.</OneLine>
           </div>
         ) : (
-          <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : 'Sua viagem de motorhome até a fluência em inglês começa aqui.'}</p>
+          <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : `Sua viagem de motorhome até a fluência em ${COURSE.name} começa aqui.`}</p>
         )}
         {trip && (
           <div className="trip-stats">
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
               <strong>Em que nível você está.</strong> {trip.needsLicense
                 ? 'Você ainda está na Autoescola: passe na prova da CNH para pegar a estrada no trecho A1.'
-                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (Brasil e América do Sul), B1 é o intermediário e B2 a meta final, já perto de Nova York.`}
+                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (Brasil e América do Sul), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
             </Info>
             <Info label={<StatTile icon="🛣️" value={fmt(trip.km)} unit="km" />}>
               <strong>Quilômetros rodados.</strong> Cada resposta faz o motorhome andar: revisões, palavras novas e prática valem km fixos, que aumentam a cada trecho. Os km nunca diminuem e definem o seu nível.

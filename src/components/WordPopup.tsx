@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { translateUrl, wiktionaryUrl } from '../dictionary/dictionary.ts'
+import { isSpanish } from '../language.ts'
 import { normalizeWord } from '../dictionary/lemmatize.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import DictionaryDownload from './DictionaryDownload.tsx'
@@ -36,7 +38,17 @@ export default function WordPopup({ word, onClose, context }: { word: string; on
             <WordEntry dict={dict} lemma={shown} compact context={context} />
           </>
         )}
-        {dict && !shown && <p className="muted">"{word}" não está no dicionário offline.</p>}
+        {dict && !shown && !isSpanish && <p className="muted">"{word}" não está no dicionário offline.</p>}
+        {dict && !shown && isSpanish && (
+          <>
+            <h2 className="lemma">{word}</h2>
+            <p className="muted">Esta palavra ainda não é um card do curso. Dá para ver fora do app:</p>
+            <p className="dict-links">
+              <a href={translateUrl(word)} target="_blank" rel="noreferrer">Google Tradutor ↗</a>
+              <a href={wiktionaryUrl(word)} target="_blank" rel="noreferrer">Wiktionary (online) ↗</a>
+            </p>
+          </>
+        )}
       </div>
     </div>
   )

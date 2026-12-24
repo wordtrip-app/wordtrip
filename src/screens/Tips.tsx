@@ -1,3 +1,4 @@
+import { COURSE, isSpanish } from '../language.ts'
 import { Link } from 'react-router-dom'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
@@ -27,6 +28,7 @@ const TIPS = [
   },
   {
     icon: '👂',
+    englishOnly: true,
     title: 'Aprenda a ouvir os sons do inglês',
     text: 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
   },
@@ -43,7 +45,7 @@ const TIPS = [
   {
     icon: '🎧',
     title: 'Mergulhe no idioma fora do app',
-    text: 'Só o app não basta. Ouça podcasts, assista vídeos e séries com legenda em inglês, leia textos curtos e use as palavras novas: invente frases, repita durante o dia e anote no Diário de bordo as palavras que encontrar por aí.',
+    text: `Só o app não basta. Ouça podcasts, assista vídeos e séries com legenda em ${COURSE.name}, leia textos curtos e use as palavras novas: invente frases, repita durante o dia e anote no Diário de bordo as palavras que encontrar por aí.`,
   },
   {
     icon: '🎁',
@@ -62,10 +64,10 @@ export default function Tips() {
     <section className="screen">
       <p className="eyebrow">Antes de pegar a estrada</p>
       <h1>🧭 Como estudar melhor</h1>
-      <p className="muted">Algumas dicas para aproveitar o WordTrip ao máximo e chegar a Nova York.</p>
+      <p className="muted">Algumas dicas para aproveitar o WordTrip ao máximo e chegar a {COURSE.destination}.</p>
       <div className="card">
         <ul className="intro-list tips">
-          {TIPS.map((t) => (
+          {TIPS.filter((t) => !(isSpanish && t.englishOnly)).map((t) => (
             <li key={t.title}>
               <span aria-hidden="true">{t.icon}</span>
               <span><strong>{t.title}.</strong> {t.text}</span>

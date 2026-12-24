@@ -1,4 +1,5 @@
 import type { BossAttempt, EnglishLevel } from '../db/db.ts'
+import { isCityId, isSpanish, routeId } from '../language.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
 import { DEFAULT_HOME, routeCities } from './route.ts'
@@ -26,7 +27,7 @@ export interface Feature {
   opens: Milestone
 }
 
-export const FEATURES: Feature[] = [
+const PARTS: Feature[] = [
   { id: 'numbers', icon: '🔢', name: 'Números, horas e cores', about: 'Uma trilha de 6 desafios com baralhos de 30 cards e mini chefões, para treinar antes mesmo da CNH, e treino livre com cores.', to: '/numeros', visible: 'start', opens: 'start' },
   { id: 'directions', icon: '🧭', name: 'Direções', about: 'Pedir informação e entender o caminho, na rua e em lugares fechados: palavras, Siga o caminho no mapinha e mini chefões.', to: '/direcoes', visible: 'start', opens: 'start' },
   { id: 'wildcards', icon: '🃏', name: 'Palavras-coringa', about: 'Os outros sentidos de get, take e outros verbos que servem para tudo, com os phrasal verbs mais comuns. Grátis, com cards na revisão e mini chefões.', to: '/coringas', visible: 'start', opens: 'start' },
@@ -45,6 +46,9 @@ export const FEATURES: Feature[] = [
   { id: 'export', icon: '📤', name: 'Exportar para Excel e SQL', about: 'Os seus dados de estudo em planilha ou banco de dados, para analisar do seu jeito.', to: '/ajustes', visible: 'en:a1:01', opens: 'en:a1:07' },
 ]
 
+/** The parts, with their milestones on the route of the language being studied. */
+export const FEATURES: Feature[] = PARTS.map((f) => ({ ...f, visible: routeId(f.visible), opens: routeId(f.opens) }))
+
 /** What the trip has reached: the driving licence and the beaten bosses. */
 export interface TripState {
   license: boolean
@@ -55,8 +59,9 @@ export interface TripState {
 
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
-  // Only travelers who start from zero take the CNH exam; the others start with it.
-  const license = !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => id.startsWith('en:'))
+  // Only travelers who start from zero take the CNH exam; the others start with it. The Spanish
+  // course has no Autoescola yet, so everyone starts with it there.
+  const license = isSpanish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))
   return { license, beaten }
 }
 
@@ -90,8 +95,11 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
+/** The parts that work without content of their own, so the Spanish course has them too. */
+const IN_SPANISH: FeatureId[] = ['reviews', 'hotel', 'sync', 'export']
+
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
-export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
+export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isSpanish || IN_SPANISH.includes(f.id)))
 
 /** Where a milestone falls along the route, to sort what opens. */
 export function milestoneOrder(m: Milestone): number {

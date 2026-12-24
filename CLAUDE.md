@@ -22,6 +22,7 @@ atual e precisa andar junto com ele.
 | [docs/07-arquitetura-testes-deploy.md](docs/07-arquitetura-testes-deploy.md) | Pastas, padrões de código, testes, build, GitHub Pages, versão |
 | [docs/08-conteudo.md](docs/08-conteudo.md) | Onde ficam palavras, frases, diálogos e pacotes; como adicionar cidades e pacotes |
 | [docs/09-vocabulario-e-estilo.md](docs/09-vocabulario-e-estilo.md) | Nomes que o app usa (e os proibidos), tom dos textos, emojis |
+| [docs/11-espanhol.md](docs/11-espanhol.md) | Curso de espanhol: regras aprovadas, troca de idioma, conteúdo, resposta com acento, o que falta |
 | [docs/10-proximos-passos.md](docs/10-proximos-passos.md) | O que ainda não foi feito: aprovados aguardando ordem, ideias, pendências e limitações |
 
 O histórico fica em [CHANGELOG.md](CHANGELOG.md) (uma linha por versão). Não leia o CHANGELOG

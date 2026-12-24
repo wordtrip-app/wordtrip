@@ -102,8 +102,8 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 - ✅ **Manual em inglês** quando o beta em inglês terminar, antes do espanhol, mantendo as duas
   versões.
-- ✅ **Espanhol** depois de validar a V1: jornada, mapa e caixa de sons próprios (a estrutura já é
-  multi-idioma).
+- ✅ **Espanhol:** começou em 24/12, só no modo desenvolvedor (base do código + cidade 1). Cidades
+  seguintes só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
 - 💭 Publicar o app no Google (sair do modo de teste) se mais pessoas forem sincronizar; hoje cada
