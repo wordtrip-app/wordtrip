@@ -33,6 +33,7 @@ import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
 import { canSpeak, speak, speakAll } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
+import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
 import { allRight, blankNumbers, blankOptions, checkBlank, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
 import DictationCard from '../components/DictationCard.tsx'
@@ -789,17 +790,9 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
   }
 
   const missed = order.filter((b) => results && !results[b]).map((b) => numbers[b])
-  const fullText = passage.text
   // The sentence saved in the Diário with a tapped word: the passage's, or the meaning it was tapped in.
   const sentenceOfTap = (word: string) =>
     [sense.definition, ...passage.blanks.map((b) => b.meaning ?? '')].reduce((found, meaning) => sentenceWith(word, found, meaning), sentenceOf(passage.text, word))
-  const reference = (
-    <p className="definition passage-ref">
-      {canSpeak() && <AudioPair text={checks ? fullText : textWithPauses(passage)} accent={accent} label="Ouvir a passagem" />}
-      <strong>📖 {passage.reference}</strong>
-    </p>
-  )
-
   return (
     <div className={`card study ${checks ? 'study-answered' : ''}`}>
       {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} context={{ sentence: sentenceOfTap(lookup), source: `Card de ${sense.lemma}` }} />}
@@ -813,9 +806,10 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
       {!checks && (
         <>
           <div className="study-block">
-            {reference}
-            <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} onWord={setLookup} />
-            {usedTranslation && <p className="pt-line">{passage.pt}</p>}
+            <PassageReference passage={passage} text={textWithPauses(passage)} accent={accent} />
+            <PassageWindow roomy pt={usedTranslation ? passage.pt : undefined}>
+              <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} onWord={setLookup} />
+            </PassageWindow>
           </div>
           <div className="tools">
             <button onClick={() => setUsedTranslation(true)} disabled={usedTranslation}>Traduzir</button>
@@ -842,7 +836,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
               </div>
             </>
           )}
-          <form className="typing passage-inputs" onSubmit={(e) => {
+          <form id="passage-answer" className="typing passage-inputs" onSubmit={(e) => {
             e.preventDefault()
             if (values.some((v) => !v.trim()) && !usedHint && !usedTranslation && !usedOptions) setAskBlank(true)
             else submit()
@@ -857,13 +851,13 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
                   aria-label={`Lacuna ${numbers[b]}`} />
               </div>
             ))}
-            <button className="primary" type="submit">Responder</button>
           </form>
           {askBlank && (
             <BlankAnswerPopup text='Falta preencher uma lacuna. Se continuar, ela conta como errada e o card fica "Errei".' confirmLabel="Continuar como Errei"
               onConfirm={() => { setAskBlank(false); submit() }}
               onBack={() => { setAskBlank(false); inputs.current[order.find((b) => !values[b].trim()) ?? order[0]]?.focus() }} />
           )}
+          <div className="sticky-action"><button className="primary" type="submit" form="passage-answer">Responder</button></div>
         </>
       )}
 
@@ -875,9 +869,10 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
           <span className="block-label">✨ palavra nova</span>
           <WordHero sense={sense} accent={accent} onWord={setLookup} inStudy />
           <div className="study-block">
-            <span className="block-label">📖 {passage.reference} · {passage.referencePt} <AudioPair text={fullText} accent={accent} label="Ouvir a passagem" /></span>
-            <PassageText passage={passage} values={values} results={results} onWord={setLookup} />
-            <p className="pt-line">{passage.pt}</p>
+            <PassageReference passage={passage} text={passage.text} accent={accent} />
+            <PassageWindow pt={passage.pt}>
+              <PassageText passage={passage} values={values} results={results} onWord={setLookup} />
+            </PassageWindow>
           </div>
           <div className="study-block">
             <span className="block-label">Significado <AudioPair text={sense.definition} accent={accent} label="Ouvir o significado" /></span>

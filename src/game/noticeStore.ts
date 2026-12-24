@@ -19,7 +19,7 @@ import { GROUPS, grammarLessonId } from '../grammar/trail.ts'
 import { TOPICS } from '../grammar/exercises.ts'
 import { RULE_TOPICS } from '../grammar/rules.ts'
 import { CHALLENGES as DIRECTION_CHALLENGES, directionsLessonId } from '../directions/trail.ts'
-import { deckAccess } from '../whoami/game.ts'
+import { cardRecords, deckAccess } from '../whoami/game.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { loadRivalChallenge } from '../workshop/rivalStore.ts'
 import { RIVAL, RIVAL_FUEL } from '../workshop/rival.ts'
@@ -152,10 +152,10 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
 
   // 🎉 A Who am I? deck to pick, earned on the map.
   const picked = settings?.whoAmIDecks ?? []
-  const access = deckAccess(trip.beaten, picked, false, DECKS, deckVouchers(await db.purchases.toArray()))
-  if (access.choices > 0 && DECKS.some((d) => d.cards.length > 0 && !access.open.has(d.id))) {
-    out.push({ id: `whoami-pick:${picked.length}`, group: 'opened', icon: '🕵️', title: 'Who am I?: escolha um baralho novo',
-      text: 'Você ganhou uma escolha no mapa. Toque num baralho para abrir.', action: { label: 'Escolher ›', to: '/who-am-i' } })
+  const access = deckAccess(trip.beaten, picked, false, DECKS, deckVouchers(await db.purchases.toArray()), cardRecords(await db.schoolLessons.toArray()))
+  if (access.choosable.length > 0) {
+    out.push({ id: `whoami-pick:${picked.length}`, group: 'opened', icon: '🕵️', title: 'Who am I?: abra um baralho novo',
+      text: 'Você ganhou um baralho no mapa. Toque nele para abrir.', action: { label: 'Abrir ›', to: '/who-am-i' } })
   }
 
   // ⏰ The rival of the Oficina, waiting with the words that trip the traveler up.

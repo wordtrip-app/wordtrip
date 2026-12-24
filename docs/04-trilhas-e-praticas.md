@@ -84,12 +84,14 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 
 - Jogo de adivinhar no estilo Perfil. Peça do painel (`whoami`): aparece trancada com a CNH e abre
   ao passar na 🛂 Aduana do B1 (`customs:B1`).
-- 6 baralhos de 30 cartas (`DECKS`): 🏞️ Lugares dos EUA, 👩‍⚕️ Profissões, 🍔 Comida, 🛋️ Objetos
-  de casa, 🎬 Filmes e séries, 💼 Negócios e finanças, todos prontos. Um baralho sem cartas
+- 6 baralhos de 30 cartas (`DECKS`), dos temas mais fáceis para o mais difícil: 🍔 Comida, 🛋️ Objetos
+  de casa, 👩‍⚕️ Profissões, 🎬 Filmes e séries, 💼 Negócios e finanças, 🏞️ Lugares dos EUA, todos prontos. Um baralho sem cartas
   mostraria 🚧 Em breve (o código ainda aceita isso, para baralhos futuros).
-- **Desbloqueio:** Lugares dos EUA é o presente da Aduana do B1. Vencer o chefão das cidades 56, 62,
-  68, 74 e 80 (`CHOICE_MILESTONES`) dá **uma escolha**: o aluno escolhe qual baralho abrir
-  (`settings.whoAmIDecks`), sem poder trocar depois. Atalhos na prateleira 🎫 VIP da lojinha (docs/03): o voucher do jogo abre a peça com Lugares dos EUA, e cada voucher de baralho abre um baralho sem gastar escolha (`deckAccess` lê `deckVouchers`).
+- **Desbloqueio:** Comida é o presente da Aduana do B1. Vencer o chefão das cidades 56, 62,
+  68, 74 e 80 (`CHOICE_MILESTONES`) dá **mais um baralho** (`settings.whoAmIDecks`),
+  sem poder trocar depois: o primeiro é sempre Objetos de casa, Lugares dos EUA só abre depois de todos os
+  outros, e entre eles o aluno escolhe a ordem (`choosable` em `deckAccess`). Quem já jogou Lugares dos EUA,
+  do tempo em que era o primeiro, continua com ele aberto. Atalhos na prateleira 🎫 VIP da lojinha (docs/03): o voucher do jogo abre a peça com Comida, e cada voucher de baralho abre um baralho sem gastar escolha (`deckAccess` lê `deckVouchers`).
 - **Baralhos da lojinha:** Países 1 a 4 ("I am a country.", do Básico ao Premium) e Capitais 1 e 2 ("I am a capital.", Especiais e Premium) e Literatura 2 Clássicos ("I am a classic book.", Premium: 30 livros clássicos pelo título em inglês; a pista mais fácil dá o título no Brasil, e a carta virada mostra os dois, sem bandeira) (`SHOP_DECKS`) são vendidos nas
   prateleiras (docs/03) e abrem na compra, mesmo com o jogo ainda trancado: jogam em
   `/baralho/<id>`, fora da trava da peça, com as mesmas regras, pontos e medalhas. Na carta virada, a resposta vem com a bandeira do país ("✔️ 🇧🇷 Brazil"; nas Capitais, a do país dela: "✔️ 🇧🇷 Brasília"; `flags.ts`); nunca numa pista, porque entregaria a resposta. Como são pacotes da lojinha (do Básico ao Premium), seguem a regra geral dos baralhos: botão **Traduzir** (grátis, não tira ponto) mostra embaixo de cada pista aberta a tradução em português (`cluesPt`), e a carta virada mostra também o nome do país ou da capital em português (`answerPt`); com o **modo iniciante** ligado em Ajustes, a tradução já vem aberta. A resposta continua digitada em inglês. Os 6 baralhos do mapa (B1) não têm tradução.
@@ -105,7 +107,8 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 - **Carta:** "I am a place." e 10 botões numerados. Por trás deles estão as 10 pistas (escritas da
   mais difícil para a mais fácil), **embaralhadas a cada vez**. O aluno toca num número, lê a pista e
   digita o palpite ou abre outra. A pista mais nova fica no topo da lista, e o campo do palpite com o
-  botão Responder fica preso no rodapé.
+  botão Responder fica preso no rodapé. Palpite errado mostra, em cima do campo, um aviso com as
+  tentativas que restam; as frases mudam a cada erro e são sorteadas (`whoami/messages.ts`).
 - **Pontos (= km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada
   palpite errado tira 2. Acertou: ganha o que sobrou (mínimo 1). Com 3 erros ou 0 pontos, a carta é
   perdida: o app mostra a resposta e as pistas abertas, e ela vale 0. Não há alternativas.
@@ -474,11 +477,12 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   perguntas e o placar; o amigo responde as mesmas e recebe o placar com botão de revanche. Se o
   amigo ainda não tem perfil, o duelo espera o cadastro. Não dá km nem mexe nas revisões.
 - **Compartilhar:** imagens desenhadas em canvas (`src/share/`) para WhatsApp/Instagram com o
-  link do app: cartão-postal, resumo da semana, conquistas, duelo e placar. Toda mensagem compartilhada
+  link do app: cartão-postal, ✉️ selo de pacote, resumo da semana, conquistas, duelo e placar. Toda mensagem compartilhada
   leva o link (`withAppLink` em `share/cards.ts` põe quando falta).
   No modo desenvolvedor (até sair com o mapa), as imagens são **ilustradas** (`drawArt.ts`, 1080×1350,
   fundo creme, faixa verde com o link): postal = imagem da cidade + carimbo do correio (cidade, data,
-  nº) + retrato do chefão com 🏆; CNH = carteira com o rosto do viajante; trecho = mapa do trecho com
+  nº) + retrato do chefão com 🏆; selo = imagem do pacote em papel picotado com carimbo azul + retrato do
+  mini chefão; CNH = carteira com o rosto do viajante; trecho = mapa do trecho com
   carimbo 🛂 da Aduana; semana = polaroide do viajante no cenário + 4 números; duelo = rosto do
   viajante ⚔️ "?"; placar = os dois rostos com 🏆 no vencedor; os dois convites da Caravana também
   ganham imagem (polaroide no cenário; capa da Caravana com o rosto e um "+"), com a mesma mensagem

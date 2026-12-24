@@ -32,7 +32,7 @@ function picturesOf(art: ShareArt): string[] {
   const t = 'traveler' in art ? art.traveler : null
   const own = t ? [t.face, t.body, ...(t.pet ? [t.pet.face, t.pet.body] : [])] : []
   switch (art.kind) {
-    case 'postcard': return [art.picture, ...(art.boss ? [art.boss.picture] : []), ...own]
+    case 'postcard': case 'stamp': return [art.picture, ...(art.boss ? [art.boss.picture] : []), ...own]
     case 'leg': return [art.map]
     case 'week': case 'invite': return [art.scene, ...own]
     case 'caravan': return [art.cover, ...own]
@@ -231,6 +231,33 @@ function stamp(ctx: Ctx, lines: string[], cx: number, cy: number, round: boolean
 
 const date = (d: Date) => `${String(d.getDate()).padStart(2, '0')}·${String(d.getMonth() + 1).padStart(2, '0')}·${String(d.getFullYear()).slice(2)}`
 
+/** A postage stamp: cream paper with a perforated edge around the picture. */
+function postageStamp(ctx: Ctx, img: HTMLImageElement, x: number, y: number, size: number, tilt: number) {
+  const holes = 17
+  const step = size / holes
+  const paper = document.createElement('canvas')
+  paper.width = paper.height = size
+  const c = paper.getContext('2d')
+  if (!c) return
+  c.fillStyle = '#fffaf0'
+  c.fillRect(0, 0, size, size)
+  c.globalCompositeOperation = 'destination-out'
+  for (let i = 0; i <= holes; i++) {
+    for (const [hx, hy] of [[i * step, 0], [i * step, size], [0, i * step], [size, i * step]]) {
+      c.beginPath(); c.arc(hx, hy, step * 0.3, 0, Math.PI * 2); c.fill()
+    }
+  }
+  c.globalCompositeOperation = 'source-over'
+  const pad = Math.round(step * 1.1)
+  fill(c, img, pad, pad, size - pad * 2, size - pad * 2)
+  ctx.save()
+  ctx.translate(x + size / 2, y + size / 2)
+  ctx.rotate(tilt)
+  shadow(ctx, true)
+  ctx.drawImage(paper, -size / 2, -size / 2)
+  ctx.restore()
+}
+
 function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
   switch (art.kind) {
     case 'postcard': {
@@ -244,6 +271,16 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
         circle(ctx, p[art.boss.picture], 225, 790, 125)
         text(ctx, '🏆', 330, 900, 80)
       }
+      let y = text(ctx, art.boss ? `Venci ${art.boss.name.split(',')[0]}!` : card.title, 400, 900, 62, { weight: 800, align: 'left', width: 610 })
+      y = text(ctx, card.title, 400, y + 6, 34, { color: MUTED, align: 'left', width: 610 })
+      circle(ctx, p[art.traveler.face], 444, y + 50, 40)
+      text(ctx, names(art.traveler), 500, y + 62, 30, { weight: 700, align: 'left', width: 520 })
+      break
+    }
+    case 'stamp': {
+      postageStamp(ctx, p[art.picture], 210, 130, 660, -0.03)
+      stamp(ctx, ['MINI CHEFÃO', date(art.date), 'VENCIDO 🥇'], 850, 250, true, 'rgba(29, 59, 111, 0.85)')
+      if (art.boss) circle(ctx, p[art.boss.picture], 225, 800, 125)
       let y = text(ctx, art.boss ? `Venci ${art.boss.name.split(',')[0]}!` : card.title, 400, 900, 62, { weight: 800, align: 'left', width: 610 })
       y = text(ctx, card.title, 400, y + 6, 34, { color: MUTED, align: 'left', width: 610 })
       circle(ctx, p[art.traveler.face], 444, y + 50, 40)

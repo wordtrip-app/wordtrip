@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { achievementCard, APP_URL, postcardCard, weeklyCard, withAppLink } from './cards.ts'
+import { achievementCard, APP_URL, postcardCard, stampCard, weeklyCard, withAppLink } from './cards.ts'
 
 describe('share cards', () => {
   it('adds the link of the app to a message without one, and only then', () => {
@@ -14,6 +14,13 @@ describe('share cards', () => {
     expect(card.lines).toContain('Venci o chefão: Don Carlitos ⚔️')
     expect(card.text).toContain(APP_URL)
     expect(card.file).toBe('wordtrip-buenos-aires')
+  })
+
+  it('builds the stamp of a shop pack with its mini boss', () => {
+    const card = stampCard({ name: 'Esportes 1 · Na quadra', icon: '⚽', boss: { name: 'Bruna' } })
+    expect(card.title).toBe('Ganhei o selo Esportes 1 · Na quadra!')
+    expect(card.text).toContain(APP_URL)
+    expect(card.file).toBe('wordtrip-selo-esportes-1-na-quadra')
   })
 
   it('builds the weekly summary with four numbers', () => {

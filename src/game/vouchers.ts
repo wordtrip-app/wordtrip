@@ -10,7 +10,7 @@ export interface FeatureVoucher { id: string; feature: Extract<FeatureId, 'radio
 
 export const FEATURE_VOUCHERS: FeatureVoucher[] = [
   { id: 'voucher:radio', feature: 'radio', icon: '📻', name: 'Voucher do Rádio', about: 'Abre o 📻 Rádio no painel agora. Pelo mapa, ele abre na 🛂 Aduana do A2.', price: 4000 },
-  { id: 'voucher:whoami', feature: 'whoami', icon: '🕵️', name: 'Voucher do Who am I?', about: 'Abre o 🕵️ Who am I? no painel com o baralho 🏞️ Lugares dos EUA. Pelo mapa, ele abre na 🛂 Aduana do B1.', price: 7000 },
+  { id: 'voucher:whoami', feature: 'whoami', icon: '🕵️', name: 'Voucher do Who am I?', about: 'Abre o 🕵️ Who am I? no painel com o baralho 🍔 Comida. Pelo mapa, ele abre na 🛂 Aduana do B1.', price: 7000 },
 ]
 
 /** Price of a voucher that opens one Who am I? deck. */

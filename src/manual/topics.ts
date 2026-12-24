@@ -405,11 +405,11 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           'Jogo de adivinhar: a carta diz "I am a place." e você descobre quem ela é com o mínimo de pistas em inglês. Abre ao passar na 🛂 Aduana do B1.',
           'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
-          '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta.',
+          '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta. A cada erro, um aviso diz quantas tentativas restam.',
           'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
           '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
           '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
-          '**Baralhos:** 🏞️ Lugares dos EUA é o presente da Aduana do B1. Os outros 5 (👩‍⚕️ Profissões, 🍔 Comida, 🛋️ Objetos de casa, 🎬 Filmes e séries e 💼 Negócios e finanças) você abre aos poucos: vencendo o chefão das cidades 56, 62, 68, 74 e 80, você escolhe qual abrir.',
+          '**Baralhos:** 🍔 Comida é o presente da Aduana do B1. Os outros abrem um a um, vencendo o chefão das cidades 56, 62, 68, 74 e 80: primeiro 🛋️ Objetos de casa; depois 👩‍⚕️ Profissões, 🎬 Filmes e séries e 💼 Negócios e finanças, na ordem que você escolher; e por último 🏞️ Lugares dos EUA, o mais difícil.',
         ],
       },
     ],
@@ -511,7 +511,7 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '🎫 VIP',
             bullets: [
-              `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Lugares dos EUA) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
+              `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Comida) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
             ],
           },
         ],
@@ -818,7 +818,7 @@ export const MANUAL: ManualGroup[] = [
         title: '📤 Compartilhar',
         bullets: [
           'O app cria imagens prontas para o WhatsApp ou o Instagram, com o link do WordTrip.',
-          'Dá para compartilhar o cartão-postal de cada chefão, o resumo da semana (no Dashboard) e as conquistas.',
+          'Dá para compartilhar o cartão-postal de cada chefão (na vitória ou depois, no 📋 Roteiro), o resumo da semana (no Dashboard) e as conquistas.',
         ],
       },
     ],

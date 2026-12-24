@@ -1,6 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
-import { releasedPacks } from '../content/index.ts'
+import { packs, releasedPacks } from '../content/index.ts'
+import { releasedShopDecks, SHOP_DECKS } from '../content/en/whoami/shop.ts'
+import { useDevMode } from '../dev.ts'
 import { db, getSettings } from '../db/db.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion } from '../game/crowns.ts'
 import { routeCities } from '../game/route.ts'
@@ -13,12 +15,14 @@ import Fold from './Fold.tsx'
 const date = (d: Date) => d.toLocaleDateString('pt-BR')
 
 export default function Crowns() {
+  // Developer mode counts everything it shows, the packs and decks still being prepared included.
+  const dev = useDevMode()
   const data = useLiveQuery(async () => {
     const [attempts, lessons, profile, settings] = await Promise.all([db.bossAttempts.toArray(), db.schoolLessons.toArray(), db.profile.get('me'), getSettings()])
-    const tests = crownTests({ route: routeCities(profile?.homeCity), attempts, lessons, packs: releasedPacks })
+    const tests = crownTests({ route: routeCities(profile?.homeCity), attempts, lessons, packs: dev ? packs : releasedPacks, shopDecks: dev ? SHOP_DECKS : releasedShopDecks })
     const groups = platinumGroups(tests, attempts)
     return { groups, platinum: platinumScore(groups), done: completion(tests), settings }
-  })
+  }, [dev])
   const platinumNow = !!data?.platinum.won && !data.settings.platinumAt
   const legendNow = !!data && data.done.share >= 1 && !data.settings.legendAt
   useEffect(() => {

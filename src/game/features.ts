@@ -41,7 +41,7 @@ const PARTS: Feature[] = [
   { id: 'hotel', icon: '🏨', name: 'Hotel', about: 'Dias de descanso ganhos com a constância: reserve e a sequência continua sem estudar.', to: '/hotel', visible: 'license', opens: 'en:a1:06' },
   { id: 'radio', icon: '📻', name: 'Rádio', about: 'Aprenda com as músicas de que você gosta: cole a letra, escolha versos e palavras e treine o baralho da música.', to: '/radio', visible: 'license', opens: 'customs:A2' },
   { id: 'reviews', icon: '🔁', name: 'Revisões', about: 'Treino sob medida com os cards da rota que você já viu: filtre por nível, cor do semáforo e tema, e escolha quantos.', to: '/revisoes', visible: 'license', opens: 'en:a1:08' },
-  { id: 'whoami', icon: '🕵️', name: 'Who am I?', about: 'Adivinhe o lugar, a profissão ou o objeto com o mínimo de pistas em inglês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros você escolhe no caminho do B2.', to: '/who-am-i', visible: 'license', opens: 'customs:B1' },
+  { id: 'whoami', icon: '🕵️', name: 'Who am I?', about: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em inglês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.', to: '/who-am-i', visible: 'license', opens: 'customs:B1' },
   { id: 'glovebox', icon: '🧤', name: 'Porta-luvas', about: 'Os seus baralhos, montados no Diário com as palavras que você encontrou por aí, com semáforo, mini chefão e medalha.', to: '/porta-luvas', visible: 'start', opens: 'start' },
   { id: 'export', icon: '📤', name: 'Exportar para Excel e SQL', about: 'Os seus dados de estudo em planilha ou banco de dados, para analisar do seu jeito.', to: '/ajustes', visible: 'en:a1:01', opens: 'en:a1:07' },
 ]

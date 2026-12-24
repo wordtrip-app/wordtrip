@@ -12,7 +12,7 @@ import { bestPct } from './testStats.ts'
 import { TRAIL_BOSSES, TRAIL_ICON } from './trailBosses.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { releasedShopDecks } from '../content/en/whoami/shop.ts'
-import { cardRecords, deckCeiling, deckScore, MEDALS } from '../whoami/game.ts'
+import { cardRecords, deckCeiling, deckScore, MEDALS, type WhoAmIDeck } from '../whoami/game.ts'
 
 // The last two crowns of the trip, for the Dashboard: 💎 Platina (gold in every test of the base
 // game, Who am I? decks included) and 💯 Zerar o app (100% in every test of the app, weighed). Both read the saved tests only.
@@ -50,6 +50,8 @@ export interface CrownInput {
   attempts: BossAttempt[]
   lessons: SchoolLesson[]
   packs: { id: string; name: string; shelf?: Shelf }[]
+  /** The Who am I? decks of the shop that count (by default, the ones out for everyone). */
+  shopDecks?: WhoAmIDeck[]
 }
 
 const passed = (id: string, attempts: BossAttempt[]) => attempts.some((a) => a.passed && a.phaseId === id)
@@ -59,7 +61,7 @@ const best = (id: string, attempts: BossAttempt[]) => (bestPct(id, attempts) ?? 
 const soon = new Set(DIRECTIONS.filter((c) => c.words.length === 0).map((c) => directionsLessonId(c.id)))
 
 /** Every test of the app: cities, customs, Final Boss rounds, CNH, trail mini bosses and shop packs. */
-export function crownTests({ route, attempts, lessons, packs }: CrownInput): CrownTest[] {
+export function crownTests({ route, attempts, lessons, packs, shopDecks = releasedShopDecks }: CrownInput): CrownTest[] {
   const lessonById = new Map(lessons.map((l) => [l.id, l]))
   const legs = [...new Set(route.map((c) => c.phaseId.split(':')[1]?.toUpperCase()))].filter(Boolean)
   return [
@@ -79,7 +81,7 @@ export function crownTests({ route, attempts, lessons, packs }: CrownInput): Cro
       return { id: b.id, name: `${b.trail} · ${b.name}`, block: 'school' as const, size: taken ? l.total : TRAIL_DEFAULT_SIZE, best: taken ? Math.min(1, l.best / l.total) : 0, gold: !!l?.passedAt, part: `${TRAIL_ICON[b.trail]} ${b.trail}` }
     }),
     // 🕵️ Who am I?: each deck is a test of its cards; the score is the sum of the best marks.
-    ...whoAmITests(lessons),
+    ...whoAmITests(lessons, shopDecks),
     // Packs shelf by shelf, so the 💎 Platina lists the shelves in the shop's order.
     ...[...packs].sort((a, b) => shelfOrder(a.shelf) - shelfOrder(b.shelf)).map((p) => {
       const id = packBossId(p.id)
@@ -95,9 +97,9 @@ const shelfOrder = (shelf?: Shelf) => (shelf ? SHELVES.findIndex((s) => s.shelf 
 export const whoAmITestId = (deckId: string) => `whoami-deck:${deckId}`
 
 /** The Who am I? decks that have cards (the shop's too, once out for everyone), with their score as a share of the ceiling. */
-function whoAmITests(lessons: SchoolLesson[]): CrownTest[] {
+function whoAmITests(lessons: SchoolLesson[], shopDecks: WhoAmIDeck[]): CrownTest[] {
   const records = cardRecords(lessons)
-  return [...DECKS, ...releasedShopDecks].filter((d) => d.cards.length).map((d) => {
+  return [...DECKS, ...shopDecks].filter((d) => d.cards.length).map((d) => {
     const best = deckScore(d, records) / deckCeiling(d)
     return { id: whoAmITestId(d.id), name: `Who am I? · ${d.name}`, block: 'school' as const, size: d.cards.length, best, gold: best >= MEDALS[0].share }
   })

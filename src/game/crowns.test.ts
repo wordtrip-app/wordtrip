@@ -3,6 +3,7 @@ import { cities, packs } from '../content/index.ts'
 import type { BossAttempt, SchoolLesson } from '../db/db.ts'
 import { EXAM_ID } from '../school/quiz.ts'
 import { customsId } from './customs.ts'
+import { releasedShopDecks, SHOP_DECKS } from '../content/en/whoami/shop.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type CrownTest } from './crowns.ts'
 import { finalRoundId } from './finalBoss.ts'
 import { packBossId, SHELVES } from './shop.ts'
@@ -73,6 +74,12 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     const groups = platinumGroups(tests, [])
     expect(groups.find((g) => g.id === 'whoami')).toMatchObject({ gold: 1, total: DECKS.filter((d) => d.cards.length).length })
     expect(groups.find((g) => g.id === 'school')!.total).toBe(tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:')).length) // the CNH and the trails, without the decks
+  })
+
+  it('counts the shop decks it is given (developer mode sends all of them)', () => {
+    const count = (shopDecks?: typeof SHOP_DECKS) => crownTests({ ...input([]), shopDecks }).filter((t) => t.id.startsWith('whoami-deck:')).length
+    expect(count(SHOP_DECKS)).toBe(DECKS.length + SHOP_DECKS.length)
+    expect(count()).toBe(DECKS.length + releasedShopDecks.length)
   })
 
   it('reads the trail mini bosses from their saved rows', () => {

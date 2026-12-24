@@ -72,7 +72,10 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **Chefão do B1 em diante:** uma **conversa** com o personagem, sorteada entre 2 ou mais
   (`bossTalks`), com 8+ falas do viajante (no B2, 10+ e com opinião e argumento). Falas de escolher e lacunas para digitar; lacuna cuja
   palavra ainda não tem card vira de escolher (`choiceForUnstudied`). No modo desenvolvedor, os balões
-  mostram o rosto do viajante e o retrato do chefão (cinza até ser vencido) no lugar dos emojis.
+  mostram o rosto do viajante e o retrato do chefão no lugar dos emojis, sempre coloridos na conversa
+  (fora dela, o retrato fica cinza até ser vencido). O resultado de toda prova de chefão traz o retrato ao
+  lado do título (`ResultTitle`): colorido na vitória, cinza na derrota. Vencendo, o botão 📮 Ver nos meus
+  cartões-postais abre o Roteiro no postal novo.
 - **Vence com 70%** (`passMark` = arredondado para cima). Placar escondido durante a prova.
 - **Tentativas:** depois da 1ª derrota de uma rodada, revanche na hora; depois de **2 derrotas
   seguidas**, espera **24 h**.
@@ -214,7 +217,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 | Grupo | Avisos |
 |---|---|
 | ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou conflito; leva a Ajustes) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
-| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · escolha de baralho do 🕵️ Who am I? |
+| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? |
 | ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem mini chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
 | 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |
 
@@ -291,7 +294,8 @@ dentro do grupo, a ordem em que os motivos são montados.
   mapa ilustrado), cada pacote tem imagem (`public/mapa/pacotes/<id>.webp` e `<id>-chefao.webp`,
   `PackPicture.tsx`): círculo cinza na prateleira, colorido no Bagageiro e com borda verde depois do
   mini chefão; a tela do pacote mostra o círculo ao lado do nome e o retrato do mini chefão (cinza até
-  vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote. Os baralhos do Who am I? vendidos na
+  vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote, com carimbo azul e a data da vitória; a tela de vitória mostra o
+  selo e o botão que abre os ✉️ Selos no Roteiro. Os baralhos do Who am I? vendidos na
   lojinha (Países 1 a 4, Capitais 1 e 2, Literatura 2) também têm círculo (`public/mapa/baralhos/`, lista `DECK_PICTURES`), com borda verde quando têm medalha; a página do Who am I? mostra o mesmo círculo no lugar do emoji, nos 6 baralhos do jogo e nos da lojinha (cinza enquanto fechado). Pacote ainda sem desenho (fora de
   `PACK_PICTURES`, que um teste confere com a pasta) fica só com o emoji: sem círculo, retrato = emoji
   do chefão, selo = emoji do pacote. Vencido, a tela do pacote mostra 🥇, a data da vitória e a
@@ -302,7 +306,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 - **🛞 Estepe:** 150 ⛽, no máximo 2 guardados.
 - **🎫 VIP** (`vouchers.ts`, componente `VipShelf` na `Shop`): retrátil depois da Premium e antes
   dos ditados, visível com a CNH. Vouchers de peça: 📻 Rádio **4.000 ⛽** e 🕵️ Who am I? **7.000 ⛽**
-  (abre o jogo com o baralho Lugares dos EUA). O voucher entra em `TripState.kept` (`keepOpen`) e
+  (abre o jogo com o baralho Comida). O voucher entra em `TripState.kept` (`keepOpen`) e
   some da prateleira quando a peça já está aberta, pelo mapa ou por ele. Com o Who am I? aberto:
   um voucher por baralho pronto e ainda fechado, **1.000 ⛽** cada (`deckVoucherId`), sem gastar as
   escolhas do mapa; os baralhos sem cartas aparecem em "Em breve". Ids em `purchases`:
@@ -335,7 +339,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
 salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
 mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
-das melhores marcas, sobre 300; os baralhos de Países da lojinha também, quando saírem do modo desenvolvedor) e os mini chefões dos pacotes da lojinha (só os liberados, sem `devOnly`). Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
+das melhores marcas, sobre 300; os baralhos de Países da lojinha também, quando saírem do modo desenvolvedor) e os mini chefões dos pacotes da lojinha (só os liberados, sem `devOnly`; no modo desenvolvedor contam todos os pacotes e baralhos). Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆),

@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import type { ShareCard } from '../share/cards.ts'
 import ImagePopup from './ImagePopup.tsx'
+import ShareButton from './ShareButton.tsx'
 
 /** "17 DEZ 26", the date on the postmark. */
 const markDate = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: '2-digit' }).replace(/\./g, '').replace(/ de /g, ' ').toUpperCase()
@@ -18,12 +20,30 @@ export function Postmark({ date, className = 'postcard-mark' }: { date: Date; cl
   )
 }
 
+/** The postmark of a ✉️ stamp: blue, with a single dashed ring and wavy lines across the stamp. */
+export function StampMark({ date }: { date: Date }) {
+  return (
+    <svg className="stamp-mark" viewBox="0 0 84 48" aria-hidden="true">
+      <circle cx="58" cy="24" r="22" fill="#fffaf0" fillOpacity=".72" />
+      <g fill="none" stroke="#1d3b6f" strokeWidth="1.8">
+        <circle cx="58" cy="24" r="22" /><circle cx="58" cy="24" r="18.5" strokeWidth=".9" strokeDasharray="2 1.6" />
+        <path d="M0 14 q6 -4 12 0 t12 0 t12 0 M0 21 q6 -4 12 0 t12 0 t11 0 M0 28 q6 -4 12 0 t12 0 t11 0 M0 35 q6 -4 12 0 t12 0 t12 0" />
+      </g>
+      <g fill="#1d3b6f" fontWeight="700" textAnchor="middle">
+        <text x="58" y="17" fontSize="5.5">LOJINHA</text>
+        <text x="58" y="27" fontSize="7.4">{markDate(date)}</text>
+        <text x="58" y="36" fontSize="7">★</text>
+      </g>
+    </svg>
+  )
+}
+
 /**
  * A postcard earned by beating a city's boss, stuck on the motorhome: the city's picture on one side,
- * the back with the postmark on the other. A tap shows it bigger. Without a picture, the city's icon.
+ * the back with the postmark on the other. A tap shows it bigger, with a button to share it (`share`). Without a picture, the city's icon.
  */
-export default function Postcard({ icon, picture, number, name, landmark, date }: {
-  icon: string; picture: string | null; number: number; name: string; landmark: string; date?: Date
+export default function Postcard({ icon, picture, number, name, landmark, date, share }: {
+  icon: string; picture: string | null; number: number; name: string; landmark: string; date?: Date; share?: ShareCard
 }) {
   const [big, setBig] = useState(false)
   // Without a picture (outside developer mode, until the illustrated map is released): the classic card.
@@ -49,7 +69,7 @@ export default function Postcard({ icon, picture, number, name, landmark, date }
   return (
     <>
       {card}
-      {big && <ImagePopup onClose={() => setBig(false)}>{card}</ImagePopup>}
+      {big && <ImagePopup onClose={() => setBig(false)} actions={share && <ShareButton card={share} label="📤 Compartilhar o postal" />}>{card}</ImagePopup>}
     </>
   )
 }

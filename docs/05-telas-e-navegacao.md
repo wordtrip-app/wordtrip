@@ -166,8 +166,8 @@ dois circulinhos no lugar dos emojis.
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
   🔁 Refazer os rounds.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
-  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data do chefão; tocar amplia) e 🧲 ímãs de
-  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada e o nome embaixo; tocar amplia, com um botão para a página do pacote), os dois retráteis fechados com a contagem no título, botão
+  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com 📤 Compartilhar) e 🧲 ímãs de
+  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão
   da lojinha e 🏆 Mural de conquistas (retrátil). No modo desenvolvedor, entre os postais e os selos,
   o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
 
@@ -376,7 +376,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   ao lado do nome para a cidade anterior e a seguinte, e o link 📋 Ver esta cidade no roteiro (abre o
   roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
   (retrato, nome, "🏆 Vencido · dd/mm/aa" com a data da primeira vitória, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
-  aduana e o Tio Sam abrem a mesma janela com o retrato.
+  aduana e o Tio Sam abrem a mesma janela com o retrato e, quando já dá para avistar, o link para a página da prova.
 - **Zoom** só com dois dedos, Ctrl + roda do mouse ou o gesto de pinça do touchpad (o mouse também
   arrasta). A roda sozinha rola como em qualquer página (o mapa e depois a página). Os alfinetes mantêm o
   tamanho e se afastam.

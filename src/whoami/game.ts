@@ -133,9 +133,15 @@ export function roundCards(deck: WhoAmIDeck, records: Map<string, CardRecord>, n
 
 // ——— Which decks are open ———
 
-/** The deck given by the 🛂 Aduana do B1, and the B2 cities whose boss lets the traveler pick one more. */
-export const FIRST_DECK = 'places'
+/**
+ * The easiest themes come first: the 🛂 Aduana do B1 gives Comida, and the first pick opens Objetos
+ * de casa. Lugares dos EUA, the hardest, is only picked after all the others.
+ */
+export const FIRST_DECK = 'food'
+export const SECOND_DECK = 'home'
+export const LAST_DECK = 'places'
 export const FIRST_DECK_MILESTONE = 'customs:B1'
+/** The B2 cities whose boss lets the traveler open one more deck. */
 export const CHOICE_MILESTONES = ['en:b2:06', 'en:b2:12', 'en:b2:18', 'en:b2:24', 'en:b2:30']
 
 /** Route number of a B2 milestone city (en:b2:06 → 56), for "na cidade 56". */
@@ -146,6 +152,8 @@ export interface DeckAccess {
   open: Set<string>
   /** Picks earned on the map and not used yet. */
   choices: number
+  /** The decks a pick can open now, by id. */
+  choosable: string[]
   /** The next B2 city that gives a pick, if any is left. */
   nextChoiceAt?: string
 }
@@ -155,16 +163,28 @@ export interface DeckVouchers { game: boolean; decks: string[] }
 
 /**
  * Open decks: the first one after the Aduana do B1 (or the game voucher), then the ones the
- * traveler picked on the map and the ones bought with a deck voucher.
+ * traveler picked on the map and the ones bought with a deck voucher. `records` (the played cards)
+ * keep Lugares dos EUA open for who played it when it was the first deck.
  */
-export function deckAccess(beaten: Set<string>, picked: string[], dev = false, decks: Pick<WhoAmIDeck, 'id'>[] = [], vouchers: DeckVouchers = { game: false, decks: [] }): DeckAccess {
-  if (dev) return { open: new Set(decks.map((d) => d.id)), choices: 0 }
+export function deckAccess(beaten: Set<string>, picked: string[], dev = false, decks: Pick<WhoAmIDeck, 'id'>[] = [], vouchers: DeckVouchers = { game: false, decks: [] }, records: ReadonlyMap<string, unknown> = new Map()): DeckAccess {
+  if (dev) return { open: new Set(decks.map((d) => d.id)), choices: 0, choosable: [] }
   const first = beaten.has(FIRST_DECK_MILESTONE) || vouchers.game
   const earned = first ? CHOICE_MILESTONES.filter((m) => beaten.has(m)).length : 0
   const used = picked.filter((id) => id !== FIRST_DECK).length
+  const playedLast = [...records.keys()].some((id) => id.startsWith(`${LAST_DECK}:`))
+  const open = new Set(first ? [FIRST_DECK, ...picked, ...vouchers.decks, ...(playedLast ? [LAST_DECK] : [])] : [])
+  const choices = Math.max(0, earned - used)
   return {
-    open: new Set(first ? [FIRST_DECK, ...picked, ...vouchers.decks] : []),
-    choices: Math.max(0, earned - used),
+    open,
+    choices,
+    choosable: choices > 0 ? nextDecks(decks.map((d) => d.id).filter((id) => !open.has(id))) : [],
     nextChoiceAt: CHOICE_MILESTONES.find((m) => !beaten.has(m)),
   }
+}
+
+/** Which of the closed decks the next pick can open: Objetos de casa first, Lugares dos EUA last. */
+function nextDecks(closed: string[]): string[] {
+  if (closed.includes(SECOND_DECK)) return [SECOND_DECK]
+  const middle = closed.filter((id) => id !== LAST_DECK)
+  return middle.length ? middle : closed
 }
