@@ -209,6 +209,62 @@ describe('the A2 customs in Spanish', () => {
   })
 })
 
+describe('the B1 customs in Spanish', () => {
+  const leg = cities.filter((c) => c.cefr === 'B1')
+  const wins = leg.map((c) => ({ phaseId: c.phaseId, at: new Date(), correct: 20, total: 20, passed: true }))
+  it('opens after the boss of Veracruz, where the ship to Spain leaves', () => {
+    expect(leg.every((c) => c.available)).toBe(true)
+    expect(leg.at(-1)!.name).toBe('Veracruz')
+    expect(customsStatus(leg, wins.slice(0, 25))).toBe('ahead')
+    expect(customsStatus(leg, wins)).toBe('current')
+    expect(CUSTOMS_OFFICERS.B1.name).toContain('Veracruz')
+  })
+  it('asks 50 written questions from the 1,300 words of the leg', () => {
+    const pool = customsPool(leg, phases, senses.map((s) => ({ senseId: s.id })))
+    expect(pool).toHaveLength(1300)
+    expect(pool.every((s) => s.cefr === 'B1')).toBe(true)
+    expect(new Set(makeBossQuestions(pool, CUSTOMS_QUESTIONS).map((q) => q.sense.id)).size).toBe(50)
+  })
+})
+
+describe('Spanish forms of the B1 leg', () => {
+  const subjunctive = (verb: string) => conjugate(verb)!.subjuntivo.join(' ')
+  it('builds the present subjunctive', () => {
+    expect(subjunctive('hablar')).toBe('hable hables hable hablemos habléis hablen')
+    expect(subjunctive('comer')).toBe('coma comas coma comamos comáis coman')
+    expect(subjunctive('tener')).toBe('tenga tengas tenga tengamos tengáis tengan')
+    expect(subjunctive('poder')).toBe('pueda puedas pueda podamos podáis puedan')
+    expect(subjunctive('sentir')).toBe('sienta sientas sienta sintamos sintáis sientan')
+    expect(subjunctive('pedir')).toBe('pida pidas pida pidamos pidáis pidan')
+    expect(subjunctive('empezar')).toBe('empiece empieces empiece empecemos empecéis empiecen')
+    expect(subjunctive('jugar')).toBe('juegue juegues juegue juguemos juguéis jueguen')
+    expect(subjunctive('averiguar')).toBe('averigüe averigües averigüe averigüemos averigüéis averigüen')
+    expect(subjunctive('corregir')).toBe('corrija corrijas corrija corrijamos corrijáis corrijan')
+    expect(subjunctive('ir')).toBe('vaya vayas vaya vayamos vayáis vayan')
+    expect(subjunctive('incluir')).toBe('incluya incluyas incluya incluyamos incluyáis incluyan')
+  })
+  it('builds the conditional from the stem of the future', () => {
+    expect(conjugate('hablar')!.condicional).toEqual(['hablaría', 'hablarías', 'hablaría', 'hablaríamos', 'hablaríais', 'hablarían'])
+    expect(['tener', 'hacer', 'decir', 'imponer', 'freír'].map((v) => conjugate(v)!.condicional[0])).toEqual(['tendría', 'haría', 'diría', 'impondría', 'freiría'])
+  })
+  it('conjugates the new irregular verbs', () => {
+    expect(conjugate('mantener')!.imperativo).toBe('mantén')
+    expect(conjugate('traducir')!.preterito[2]).toBe('tradujo')
+    expect(conjugate('extraer')!.preterito[5]).toBe('extrajeron')
+    expect(conjugate('bendecir')!.participio).toBe('bendecido')
+    expect(conjugate('predecir')!.presente).toEqual(['predigo', 'predices', 'predice', 'predecimos', 'predecís', 'predicen'])
+    expect(conjugate('prevenir')!.presente[1]).toBe('previenes')
+    expect(conjugate('hervir')!.gerundio).toBe('hirviendo')
+    expect(conjugate('imponer')!.participio).toBe('impuesto')
+  })
+  it('names the subjunctive in the tip', () => {
+    expect(grammarTip('rechazar', 'rechazas', 'rechaces')?.title).toBe('Subjuntivo, com tú: rechazar → rechaces')
+  })
+  it('gives a feminine to encantador and musulmán', () => {
+    expect(['encantador', 'musulmán', 'mayor'].map((w) => inSpanishSlot(w, 'es:a:fs'))).toEqual(['encantadora', 'musulmana', 'mayor'])
+  })
+})
+
 describe('Spanish forms of the A2 leg', () => {
   it('keeps words with an unstressed last -s the same in the plural', () => {
     expect(['crisis', 'cumpleaños', 'mes', 'gris', 'crimen', 'carácter'].map(spanishPlural))
@@ -238,7 +294,7 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('está')).toEqual(['estar'])
     expect(dict.resolve('jóvenes')).toEqual(['joven'])
     expect(dict.resolve('zapatos')).toEqual(['zapato'])
-    expect(dict.resolve('cucharas')).toEqual([])
+    expect(dict.resolve('cucharones')).toEqual([])
     expect(dict.search('casa')).toEqual(['casa', 'casado', 'casarse'])
   })
 })

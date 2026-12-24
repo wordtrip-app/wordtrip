@@ -102,7 +102,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 - ✅ **Manual em inglês** quando o beta em inglês terminar, antes do espanhol, mantendo as duas
   versões.
-- ✅ **Espanhol:** começou em 24/12, só no modo desenvolvedor (base do código + cidades 1 a 24 e as Aduanas do A1 e do A2). Cidades
+- ✅ **Espanhol:** começou em 24/12, só no modo desenvolvedor (base do código + cidades 1 a 50 e as Aduanas do A1, do A2 e do B1). Cidades
   seguintes só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).

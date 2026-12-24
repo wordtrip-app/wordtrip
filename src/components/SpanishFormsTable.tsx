@@ -27,7 +27,9 @@ function rowsOf(sense: Sense): { title: string; badge?: string; irregular?: bool
     rows: verb.presente.map((form, i): Row => [PERSONS[i], withPronoun(lemma, form, i)]),
     more: [
       ['Passado (yo)', withPronoun(lemma, verb.preterito[0], 0)], ['Passado (él)', withPronoun(lemma, verb.preterito[2], 2)],
-      ['Futuro (yo)', withPronoun(lemma, verb.futuro[0], 0)], ['Gerúndio', verb.gerundio], ['Particípio', verb.participio],
+      ['Futuro (yo)', withPronoun(lemma, verb.futuro[0], 0)],
+      ['Condicional (yo)', withPronoun(lemma, verb.condicional[0], 0)], ['Subjuntivo (yo)', `que ${withPronoun(lemma, verb.subjuntivo[0], 0)}`],
+      ['Gerúndio', verb.gerundio], ['Particípio', verb.participio],
       ...(verb.imperativo && !isReflexive(lemma) ? [['Imperativo (tú)', verb.imperativo] as Row] : []),
     ],
   }

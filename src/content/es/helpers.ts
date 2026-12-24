@@ -11,6 +11,7 @@ export const spanishSlug = (text: string) =>
 
 const TENSES = {
   p: 'presente', i: 'imperativo', inf: 'infinitivo', pp: 'pretérito', im: 'imperfecto', pf: 'pretérito perfecto', f: 'futuro',
+  s: 'subjuntivo', c: 'condicional',
 } satisfies Record<string, Tense>
 
 /** An example sentence: text with `____`, the answer, the Portuguese and the tense. */

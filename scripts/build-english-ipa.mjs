@@ -18,6 +18,8 @@ const cmu = readCmu(process.argv[2])
 /** Words whose first transcription would be the wrong one: another word, or a weak form. */
 const OVERRIDES = {
   'to close': 'kloʊz', close: 'kloʊs', 'to use': 'juːz', a: 'ə', 'Mr.': 'ˈmɪstɚ', that: 'ðæt', café: 'kæˈfeɪ',
+  contest: 'ˈkɑːntest', protest: 'ˈproʊtest', record: 'ˈrekɚd', 'to address': 'əˈdres', 'to combine': 'kəmˈbaɪn', 'to sow': 'soʊ', 'to suspect': 'səˈspekt',
+  beanie: 'ˈbiːni', 'high-pitched': 'ˌhaɪˈpɪtʃt', 'plant-based': 'ˈplæntˌbeɪst', 'second-hand': 'ˌsekəndˈhænd', 'self-interested': 'ˌselfˈɪntrəstɪd',
 }
 
 const english = allSenses()

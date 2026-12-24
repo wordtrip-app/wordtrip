@@ -185,4 +185,186 @@ export const STORIES: Record<string, CityStory> = {
       es: 'Las líneas de Nazca tienen unos 2.000 años y solo se ven bien desde lo alto. La matemática alemana María Reiche pasó décadas estudiando y protegiendo los dibujos. Son Patrimonio Mundial desde 1994.',
     },
   },
+  'es:b1:01': {
+    boss: { name: 'Don Hernán, do relógio de sol', icon: '🧭', about: 'Mede tudo: a rua, a sombra e o tempo que você demora para responder. Fica com um pé em cada hemisfério e só sai da linha quando você acerta.' },
+    curiosity: {
+      pt: 'O monumento da Metade do Mundo fica a cerca de 240 metros da linha do Equador verdadeira, medida hoje com GPS. O centro histórico de Quito está na primeira lista do Patrimônio Mundial, de 1978.',
+      es: 'El monumento de la Mitad del Mundo está a unos 240 metros de la verdadera línea ecuatorial, medida hoy con GPS. El centro histórico de Quito está en la primera lista del Patrimonio Mundial, de 1978.',
+    },
+  },
+  'es:b1:02': {
+    boss: { name: 'Doña Chela, da fazenda de café', icon: '☕', about: 'Acorda antes do galo e já colheu metade do cafezal quando você chega. Serve um café por resposta certa; na errada, manda você dar comida às galinhas.' },
+    curiosity: {
+      pt: 'A palma-de-cera do vale de Cocora é a árvore nacional da Colômbia e a palmeira mais alta do mundo: pode chegar a 60 metros.',
+      es: 'La palma de cera del valle de Cocora es el árbol nacional de Colombia y la palma más alta del mundo: puede llegar a los 60 metros.',
+    },
+  },
+  'es:b1:03': {
+    boss: { name: 'Profesor Abelardo, do café dos debates', icon: '🗞️', about: 'Discorda por esporte. Diga qualquer coisa e ele pede três motivos, uma prova e a fonte. No fim paga o café de quem discutiu bem.' },
+    curiosity: {
+      pt: 'O Museu do Ouro de Bogotá tem a maior coleção de ouro pré-hispânico do mundo. A cidade fica a cerca de 2.600 metros de altitude.',
+      es: 'El Museo del Oro de Bogotá tiene la mayor colección de oro prehispánico del mundo. La ciudad está a unos 2.600 metros de altitud.',
+    },
+  },
+  'es:b1:04': {
+    boss: { name: 'Yamile, rainha do carnaval', icon: '👑', about: 'Dança cumbia, dá entrevista e faz prova ao mesmo tempo, sem borrar a maquiagem. Quem errar entra no desfile de fantasia de marimonda.' },
+    curiosity: {
+      pt: 'O Carnaval de Barranquilla é Patrimônio Cultural Imaterial da Humanidade. O lema da festa é "Quien lo vive es quien lo goza". A cantora Shakira nasceu na cidade.',
+      es: 'El Carnaval de Barranquilla es Patrimonio Cultural Inmaterial de la Humanidad. Su lema es "Quien lo vive es quien lo goza". La cantante Shakira nació en la ciudad.',
+    },
+  },
+  'es:b1:05': {
+    boss: { name: 'Capitán Tulio, da canoa', icon: '🛶', about: 'Conhece cada pedra do rio pelo nome e pelo barulho. Desliga o motor no meio da correnteza e só liga de novo quando você responde.' },
+    curiosity: {
+      pt: 'Com 979 metros, é a cachoeira mais alta do mundo. O nome vem de Jimmy Angel, aviador americano que pousou no alto dela em 1937. Os pemones a chamam de Kerepakupai Merú.',
+      es: 'Con 979 metros, es la cascada más alta del mundo. Su nombre viene de Jimmy Angel, un aviador estadounidense que aterrizó en lo alto en 1937. Los pemones la llaman Kerepakupai Merú.',
+    },
+  },
+  'es:b1:06': {
+    boss: { name: 'Chucho, pescador de Los Roques', icon: '🎣', about: 'Diz que os peixes entendem espanhol melhor do que muito turista. Pergunta uma palavra a cada onda e deixa o almoço por sua conta.' },
+    curiosity: {
+      pt: 'O arquipélago é parque nacional desde 1972. Quase toda a população mora em uma só ilha, Gran Roque, onde as ruas são de areia.',
+      es: 'El archipiélago es parque nacional desde 1972. Casi toda la población vive en una sola isla, Gran Roque, donde las calles son de arena.',
+    },
+  },
+  'es:b1:07': {
+    boss: { name: 'Sargento Maldonado, guarda do Morro', icon: '🏰', about: 'Vigia o mar há trinta anos e ainda espera os piratas. Para entrar no castelo, a senha é uma lista inteira de respostas certas.' },
+    curiosity: {
+      pt: 'O castelo de San Felipe del Morro começou a ser construído no século XVI e é Patrimônio Mundial desde 1983. A piña colada é a bebida oficial de Porto Rico desde 1978.',
+      es: 'El castillo de San Felipe del Morro empezó a construirse en el siglo XVI y es Patrimonio Mundial desde 1983. La piña colada es la bebida oficial de Puerto Rico desde 1978.',
+    },
+  },
+  'es:b1:08': {
+    boss: { name: 'Señorita Altagracia, da recepção', icon: '🛎️', about: 'Resolve chuveiro frio, mala perdida e coração partido com o mesmo sorriso. Só entrega a chave do quarto a quem pedir direito.' },
+    curiosity: {
+      pt: 'O nome vem da palma cana, a palmeira comum na região. Antes do turismo, o lugar se chamava Punta Borrachón.',
+      es: 'El nombre viene de la palma cana, muy común en la región. Antes del turismo, el lugar se llamaba Punta Borrachón.',
+    },
+  },
+  'es:b1:09': {
+    boss: { name: 'Padre Anselmo, da catedral', icon: '⛪', about: 'Toca o sino, joga dominó na praça e sabe cinco séculos de fofoca. Perdoa quase tudo, menos trocar o papa pela papa.' },
+    curiosity: {
+      pt: 'É a cidade mais antiga fundada por europeus na América que nunca deixou de ser habitada. A Zona Colonial é Patrimônio Mundial desde 1990.',
+      es: 'Es la ciudad más antigua fundada por europeos en América que nunca dejó de estar habitada. La Zona Colonial es Patrimonio Mundial desde 1990.',
+    },
+  },
+  'es:b1:10': {
+    boss: { name: 'Maestro Eusebio, que conserta tudo', icon: '🔨', about: 'Já fez um ventilador com motor de máquina de lavar e uma antena com garfos. Se você errar, ele conserta a frase e devolve melhor do que era.' },
+    curiosity: {
+      pt: 'Trinidad foi fundada em 1514 e, com o Vale dos Engenhos, é Patrimônio Mundial desde 1988. A riqueza das casas veio do açúcar.',
+      es: 'Trinidad fue fundada en 1514 y, con el Valle de los Ingenios, es Patrimonio Mundial desde 1988. La riqueza de sus casas vino del azúcar.',
+    },
+  },
+  'es:b1:11': {
+    boss: { name: 'Caridad, do trompete do Malecón', icon: '🎶', about: 'Toca quando o sol se põe e puxa conversa entre uma música e outra. Conta piada, segredo e boato, e quer que você responda no mesmo ritmo.' },
+    curiosity: {
+      pt: 'O Malecón começou a ser construído em 1901 e tem cerca de 8 quilômetros. Os carros americanos dos anos 1950 que ainda rodam na cidade são chamados de "almendrones".',
+      es: 'El Malecón empezó a construirse en 1901 y mide unos 8 kilómetros. A los autos estadounidenses de los años 50 que todavía circulan los llaman "almendrones".',
+    },
+  },
+  'es:b1:12': {
+    boss: { name: 'Doctora Yaneth, do postinho flutuante', icon: '🩺', about: 'Atende de lancha, receita coco gelado e pergunta onde dói. Se você não souber dizer, ela aperta até descobrir.' },
+    curiosity: {
+      pt: 'A rãzinha vermelha de Bocas del Toro mede cerca de dois centímetros e é venenosa. Colombo passou por estas ilhas em 1502, na quarta e última viagem.',
+      es: 'La ranita roja de Bocas del Toro mide unos dos centímetros y es venenosa. Colón pasó por estas islas en 1502, en su cuarto y último viaje.',
+    },
+  },
+  'es:b1:13': {
+    boss: { name: 'Don Nicanor, vizinho do vulcão', icon: '🌋', about: 'Mora ao pé do Concepción e sabe se vai chover pela dor no joelho. Já varreu cinza do telhado mais vezes do que contou.' },
+    curiosity: {
+      pt: 'Ometepe vem do náuatle: "ome" é dois e "tépetl" é montanha. O Concepción, de 1.610 metros, continua ativo. No lago vivem até tubarões, que chegam pelo rio San Juan.',
+      es: 'Ometepe viene del náhuatl: "ome" es dos y "tépetl" es montaña. El Concepción, de 1.610 metros, sigue activo. En el lago viven hasta tiburones, que llegan por el río San Juan.',
+    },
+  },
+  'es:b1:14': {
+    boss: { name: 'Instrutora Nohelia, do mergulho', icon: '🐙', about: 'Fala com as mãos até fora d\'água. A prova dela tem três regras: respire, preste atenção e não toque no coral.' },
+    curiosity: {
+      pt: 'Roatán fica no Recife Mesoamericano, a segunda maior barreira de corais do mundo. O povo garífuna chegou à ilha em 1797 e vive em Punta Gorda até hoje.',
+      es: 'Roatán está en el Arrecife Mesoamericano, la segunda barrera de coral más grande del mundo. El pueblo garífuna llegó a la isla en 1797 y vive en Punta Gorda hasta hoy.',
+    },
+  },
+  'es:b1:15': {
+    boss: { name: 'Doctora Ixchel, arqueóloga', icon: '🔎', about: 'Limpa uma pedra por dia com uma escova de dentes e não tem pressa nenhuma. Quer método, evidência e conclusão, nessa ordem.' },
+    curiosity: {
+      pt: 'A Escadaria dos Hieróglifos de Copán tem mais de 2.000 sinais e é o texto maia mais longo que se conhece. O sítio é Patrimônio Mundial desde 1980.',
+      es: 'La Escalinata de los Jeroglíficos de Copán tiene más de 2.000 signos y es el texto maya más largo que se conoce. El sitio es Patrimonio Mundial desde 1980.',
+    },
+  },
+  'es:b1:16': {
+    boss: { name: 'Kike, campeão da praia', icon: '🏆', about: 'Tem dezesseis anos, três troféus e nenhuma paciência para desculpas. Cada erro seu vira um tombo na areia preta.' },
+    curiosity: {
+      pt: '"Tunco" é porco no espanhol de El Salvador: a praia tem esse nome por causa de uma pedra no mar. A areia é preta porque é de origem vulcânica.',
+      es: '"Tunco" es cerdo en el español de El Salvador: la playa se llama así por una roca en el mar. La arena es negra porque es de origen volcánico.',
+    },
+  },
+  'es:b1:17': {
+    boss: { name: 'Maestra Consuelo, da escola do pátio', icon: '✏️', about: 'Corrige com lápis verde, porque diz que vermelho assusta. Já ensinou espanhol a gente de cem países e lembra do erro favorito de cada um.' },
+    curiosity: {
+      pt: 'Antigua foi a capital até os terremotos de 1773, quando a capital mudou de lugar. Na Semana Santa, as ruas ganham tapetes feitos de serragem colorida e flores.',
+      es: 'Antigua fue la capital hasta los terremotos de 1773, cuando la capital cambió de lugar. En Semana Santa, las calles se cubren de alfombras de aserrín de colores y flores.',
+    },
+  },
+  'es:b1:18': {
+    boss: { name: 'Doña Micaela, tecelã do lago', icon: '🧵', about: 'Conta uma história em cada fio e cobra preço justo. Pechinche em espanhol correto e ela põe o seu nome no tecido.' },
+    curiosity: {
+      pt: 'O lago ocupa a cratera de um vulcão gigante que explodiu há mais de 80 mil anos. Tem mais de 300 metros de profundidade e é o mais fundo da América Central.',
+      es: 'El lago ocupa el cráter de un volcán gigante que explotó hace más de 80 mil años. Tiene más de 300 metros de profundidad y es el más hondo de Centroamérica.',
+    },
+  },
+  'es:b1:19': {
+    boss: { name: 'Don Canek, guardião do calendário', icon: '🗓️', about: 'Sabe que dia da semana você nasceu sem fazer conta. Pergunta datas, somas e prazos enquanto a sombra desce a escada.' },
+    curiosity: {
+      pt: 'A pirâmide de Kukulcán tem 365 degraus, contando a plataforma do topo. Nos equinócios, a luz do sol forma uma serpente que parece descer a escada.',
+      es: 'La pirámide de Kukulcán tiene 365 escalones, contando la plataforma de arriba. En los equinoccios, la luz del sol forma una serpiente que parece bajar la escalera.',
+    },
+  },
+  'es:b1:20': {
+    boss: { name: 'Doña Petrona, da barraca de milho', icon: '🌽', about: 'Mói o milho, mexe a panela e pergunta "¿con chile?" sem levantar os olhos. Quem erra ganha a pimenta mais ardida.' },
+    curiosity: {
+      pt: 'O nome homenageia Bartolomé de las Casas, bispo de Chiapas que defendeu os povos indígenas no século XVI. A cidade fica a cerca de 2.200 metros de altitude.',
+      es: 'El nombre es un homenaje a Bartolomé de las Casas, obispo de Chiapas que defendió a los pueblos indígenas en el siglo XVI. La ciudad está a unos 2.200 metros de altitud.',
+    },
+  },
+  'es:b1:21': {
+    boss: { name: 'Catrina Eulalia, da festa dos mortos', icon: '💀', about: 'Caveira elegante, de chapéu com plumas e resposta para tudo. Não assusta ninguém, mas não deixa a festa acabar antes da última pergunta.' },
+    curiosity: {
+      pt: 'A tradição do Dia dos Mortos é Patrimônio Cultural Imaterial da Humanidade. A flor laranja dos altares é o cempasúchil, que guia os mortos até em casa.',
+      es: 'La tradición del Día de Muertos es Patrimonio Cultural Inmaterial de la Humanidad. La flor naranja de los altares es el cempasúchil, que guía a los muertos hasta su casa.',
+    },
+  },
+  'es:b1:22': {
+    boss: { name: 'Don Chava, do mariachi', icon: '🎺', about: 'Canta de amor, traição e saudade sem desafinar. Se você errar a letra, ele recomeça a serenata debaixo da sua janela.' },
+    curiosity: {
+      pt: 'O mariachi, tradição de Jalisco e do oeste do México, é Patrimônio Cultural Imaterial desde 2011. A cidade de Tequila fica a cerca de 60 quilômetros de Guadalajara.',
+      es: 'El mariachi, tradición de Jalisco y del occidente de México, es Patrimonio Cultural Inmaterial desde 2011. El pueblo de Tequila está a unos 60 kilómetros de Guadalajara.',
+    },
+  },
+  'es:b1:23': {
+    boss: { name: 'Ingeniera Refugio, da mina de prata', icon: '⛏️', about: 'Começou como operária e hoje dirige a mina. Negocia salário, prazo e orçamento, e só assina contrato com quem lê até o fim.' },
+    curiosity: {
+      pt: 'No Beco do Beijo, as sacadas ficam a menos de um metro uma da outra. O pintor Diego Rivera nasceu em Guanajuato em 1886.',
+      es: 'En el Callejón del Beso, los balcones están a menos de un metro uno del otro. El pintor Diego Rivera nació en Guanajuato en 1886.',
+    },
+  },
+  'es:b1:24': {
+    boss: { name: 'Filósofa Citlali, do balão', icon: '🎈', about: 'Pensa melhor lá do alto. Responde toda pergunta com outra e só desce o balão quando você explica a causa, a consequência e o motivo.' },
+    curiosity: {
+      pt: 'Ninguém sabe ao certo quem fundou Teotihuacán. O nome foi dado pelos astecas, séculos depois, e quer dizer "o lugar onde nasceram os deuses". A Pirâmide do Sol tem cerca de 65 metros.',
+      es: 'Nadie sabe con certeza quién fundó Teotihuacán. El nombre se lo dieron los mexicas, siglos después, y quiere decir "el lugar donde nacieron los dioses". La Pirámide del Sol mide unos 65 metros.',
+    },
+  },
+  'es:b1:25': {
+    boss: { name: 'Inspector Zaragoza, da biblioteca', icon: '🕵️', about: 'Investiga há vinte anos quem devolveu um livro com mancha de mole. Suspeita de todo mundo, inclusive de você.' },
+    curiosity: {
+      pt: 'A Biblioteca Palafoxiana foi fundada em 1646, com os livros do bispo Juan de Palafox. A UNESCO a incluiu no registro Memória do Mundo em 2005.',
+      es: 'La Biblioteca Palafoxiana fue fundada en 1646, con los libros del obispo Juan de Palafox. La UNESCO la incluyó en el registro Memoria del Mundo en 2005.',
+    },
+  },
+  'es:b1:26': {
+    boss: { name: 'Doña Socorro, do café do porto', icon: '🥄', about: 'Serve o leite do alto, sem derramar uma gota, e conhece cada navio pelo apito. É a última conversa antes da Aduana, e ela não tem pressa.' },
+    curiosity: {
+      pt: 'Veracruz foi fundada em 1519 por Hernán Cortés. Nos cafés da cidade, bate-se com a colher no copo para pedir o leite do café lechero.',
+      es: 'Veracruz fue fundada en 1519 por Hernán Cortés. En los cafés de la ciudad, se golpea el vaso con la cuchara para pedir la leche del café lechero.',
+    },
+  },
 }

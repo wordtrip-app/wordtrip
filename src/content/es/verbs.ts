@@ -3,8 +3,8 @@
 
 export const PERSONS = ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ellas, ustedes'] as const
 
-export type PersonalTense = 'presente' | 'preterito' | 'imperfecto' | 'futuro'
-export const PERSONAL_TENSES: PersonalTense[] = ['presente', 'preterito', 'imperfecto', 'futuro']
+export type PersonalTense = 'presente' | 'preterito' | 'imperfecto' | 'futuro' | 'condicional' | 'subjuntivo'
+export const PERSONAL_TENSES: PersonalTense[] = ['presente', 'preterito', 'imperfecto', 'futuro', 'condicional', 'subjuntivo']
 
 export interface Conjugation extends Record<PersonalTense, string[]> {
   gerundio: string
@@ -24,7 +24,9 @@ interface VerbSpec {
   preteritoStem?: string
   preterito?: string[]
   imperfecto?: string[]
-  /** Irregular stem of the future: tendr-, har-. */
+  /** Present subjunctive, only when it doesn't come from the present (see subjunctive below). */
+  subjuntivo?: string[]
+  /** Irregular stem of the future and the conditional: tendr-, har-. */
   futuroStem?: string
   /** Stem of él and ellos in the past, and of the gerund: sint- (sintió, sintieron, sintiendo), durm-. */
   weak?: string
@@ -44,9 +46,22 @@ const withY = (stem: string): VerbSpec => ({
   gerundio: `${stem}yendo`,
 })
 
+/** Pasts with a j, which drops the i of -ieron: dije, traje, conduje. */
+const pastJ = (stem: string) => ['e', 'iste', 'o', 'imos', 'isteis', 'eron'].map((e) => `${stem}j${e}`)
+
 /** conducir, producir: conduzco, conduje. */
 const withDuj = (prefix: string): VerbSpec => ({
-  yo: `${prefix}duzco`, preterito: ['e', 'iste', 'o', 'imos', 'isteis', 'eron'].map((e) => `${prefix}duj${e}`),
+  yo: `${prefix}duzco`, preterito: pastJ(`${prefix}du`),
+})
+
+/** mantener, obtener: as tener. */
+const likeTener = (prefix: string): VerbSpec => ({
+  stem: 'ie', yo: `${prefix}tengo`, preteritoStem: `${prefix}tuv`, futuroStem: `${prefix}tendr`, imperativo: `${prefix}tén`,
+})
+
+/** proponer, imponer: as poner. */
+const likePoner = (prefix: string): VerbSpec => ({
+  yo: `${prefix}pongo`, preteritoStem: `${prefix}pus`, futuroStem: `${prefix}pondr`, participio: `${prefix}puesto`, imperativo: `${prefix}pón`,
 })
 
 /** Every verb the course conjugates; `{}` = regular. A verb must be here to have forms. */
@@ -54,33 +69,44 @@ const VERBS: Record<string, VerbSpec> = {
   ser: {
     presente: ['soy', 'eres', 'es', 'somos', 'sois', 'son'], preterito: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'],
     imperfecto: ['era', 'eras', 'era', 'éramos', 'erais', 'eran'], imperativo: 'sé',
+    subjuntivo: ['sea', 'seas', 'sea', 'seamos', 'seáis', 'sean'],
   },
-  estar: { presente: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'], preteritoStem: 'estuv', imperativo: 'está' },
+  estar: {
+    presente: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'], preteritoStem: 'estuv', imperativo: 'está',
+    subjuntivo: ['esté', 'estés', 'esté', 'estemos', 'estéis', 'estén'],
+  },
   // "hay" is the impersonal form (there is / there are); "ha" only helps other verbs (ha comido).
-  haber: { presente: ['he', 'has', 'hay / ha', 'hemos', 'habéis', 'han'], preteritoStem: 'hub', futuroStem: 'habr', imperativo: '' },
+  haber: {
+    presente: ['he', 'has', 'hay / ha', 'hemos', 'habéis', 'han'], preteritoStem: 'hub', futuroStem: 'habr', imperativo: '',
+    subjuntivo: ['haya', 'hayas', 'haya', 'hayamos', 'hayáis', 'hayan'],
+  },
   tener: { stem: 'ie', yo: 'tengo', preteritoStem: 'tuv', futuroStem: 'tendr', imperativo: 'ten' },
   hacer: { yo: 'hago', preterito: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'], futuroStem: 'har', participio: 'hecho', imperativo: 'haz' },
   poder: { stem: 'ue', preteritoStem: 'pud', futuroStem: 'podr', gerundio: 'pudiendo' },
   decir: {
-    stem: 'i', yo: 'digo', preterito: ['dije', 'dijiste', 'dijo', 'dijimos', 'dijisteis', 'dijeron'],
+    stem: 'i', yo: 'digo', preterito: pastJ('di'),
     futuroStem: 'dir', gerundio: 'diciendo', participio: 'dicho', imperativo: 'di',
   },
   ir: {
     presente: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], preterito: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'],
     imperfecto: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'], gerundio: 'yendo', imperativo: 've',
+    subjuntivo: ['vaya', 'vayas', 'vaya', 'vayamos', 'vayáis', 'vayan'],
   },
   ver: {
     presente: ['veo', 'ves', 've', 'vemos', 'veis', 'ven'], preterito: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'],
     imperfecto: ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'], participio: 'visto',
   },
-  dar: { presente: ['doy', 'das', 'da', 'damos', 'dais', 'dan'], preterito: ['di', 'diste', 'dio', 'dimos', 'disteis', 'dieron'] },
-  saber: { yo: 'sé', preteritoStem: 'sup', futuroStem: 'sabr' },
+  dar: {
+    presente: ['doy', 'das', 'da', 'damos', 'dais', 'dan'], preterito: ['di', 'diste', 'dio', 'dimos', 'disteis', 'dieron'],
+    subjuntivo: ['dé', 'des', 'dé', 'demos', 'deis', 'den'],
+  },
+  saber: { yo: 'sé', preteritoStem: 'sup', futuroStem: 'sabr', subjuntivo: ['sepa', 'sepas', 'sepa', 'sepamos', 'sepáis', 'sepan'] },
   querer: { stem: 'ie', preteritoStem: 'quis', futuroStem: 'querr' },
   venir: { stem: 'ie', yo: 'vengo', preteritoStem: 'vin', futuroStem: 'vendr', gerundio: 'viniendo', imperativo: 'ven' },
   creer: vowelStem('cre'), leer: vowelStem('le'),
   oír: { ...vowelStem('o'), presente: ['oigo', 'oyes', 'oye', 'oímos', 'oís', 'oyen'], futuroStem: 'oir' },
   traer: {
-    yo: 'traigo', preterito: ['traje', 'trajiste', 'trajo', 'trajimos', 'trajisteis', 'trajeron'], gerundio: 'trayendo', participio: 'traído',
+    yo: 'traigo', preterito: pastJ('tra'), gerundio: 'trayendo', participio: 'traído',
   },
   poner: { yo: 'pongo', preteritoStem: 'pus', futuroStem: 'pondr', participio: 'puesto', imperativo: 'pon' },
   salir: { yo: 'salgo', futuroStem: 'saldr', imperativo: 'sal' },
@@ -91,7 +117,12 @@ const VERBS: Record<string, VerbSpec> = {
   dormir: { stem: 'ue', weak: 'durm' }, encontrar: { stem: 'ue' }, recordar: { stem: 'ue' }, volver: { stem: 'ue', participio: 'vuelto' },
   jugar: { presente: ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'] },
   abrir: { participio: 'abierto' }, escribir: { participio: 'escrito' },
-  continuar: { presente: ['continúo', 'continúas', 'continúa', 'continuamos', 'continuáis', 'continúan'] }, adquirir: { presente: ['adquiero', 'adquieres', 'adquiere', 'adquirimos', 'adquirís', 'adquieren'] }, detener: { stem: 'ie', yo: 'detengo', preteritoStem: 'detuv', futuroStem: 'detendr', imperativo: 'detén' }, poseer: vowelStem('pose'), morir: { stem: 'ue', weak: 'mur', participio: 'muerto' },
+  continuar: { presente: ['continúo', 'continúas', 'continúa', 'continuamos', 'continuáis', 'continúan'] },
+  adquirir: {
+    presente: ['adquiero', 'adquieres', 'adquiere', 'adquirimos', 'adquirís', 'adquieren'],
+    subjuntivo: ['adquiera', 'adquieras', 'adquiera', 'adquiramos', 'adquiráis', 'adquieran'],
+  },
+  detener: likeTener('de'), poseer: vowelStem('pose'), morir: { stem: 'ue', weak: 'mur', participio: 'muerto' },
   pasar: {}, dejar: {}, permitir: {}, observar: {}, reflexionar: {}, esperar: {}, aguardar: {}, necesitar: {}, llevar: {}, hallar: {}, entrar: {}, gustar: {},
   agradar: {}, tomar: {}, beber: {}, deber: {}, regresar: {}, colocar: {}, quitar: {}, escuchar: {}, buscar: {}, ayudar: {}, colaborar: {}, comprender: {},
   trabajar: {}, descansar: {}, bailar: {}, danzar: {}, cantar: {}, ganar: {}, terminar: {}, acabar: {}, solicitar: {}, preguntar: {}, responder: {}, contestar: {},
@@ -100,6 +131,7 @@ const VERBS: Record<string, VerbSpec> = {
   reír: {
     presente: ['río', 'ríes', 'ríe', 'reímos', 'reís', 'ríen'], preterito: ['reí', 'reíste', 'rio', 'reímos', 'reísteis', 'rieron'],
     futuroStem: 'reir', gerundio: 'riendo', participio: 'reído', imperativo: 'ríe',
+    subjuntivo: ['ría', 'rías', 'ría', 'riamos', 'riais', 'rían'],
   },
   caer: { ...vowelStem('ca'), yo: 'caigo' },
   construir: withY('constru'), destruir: withY('destru'),
@@ -112,7 +144,7 @@ const VERBS: Record<string, VerbSpec> = {
   probar: { stem: 'ue' }, contar: { stem: 'ue' }, mostrar: { stem: 'ue' }, acostar: { stem: 'ue' }, doler: { stem: 'ue' }, costar: { stem: 'ue' },
   soñar: { stem: 'ue' }, mover: { stem: 'ue' }, devolver: { stem: 'ue', participio: 'devuelto' },
   descubrir: { participio: 'descubierto' }, romper: { participio: 'roto' },
-  quedar: {}, sacar: {}, extraer: { ...vowelStem('extra'), yo: 'extraigo', preteritoStem: 'extraj' }, meter: {}, preparar: {}, llorar: {},
+  quedar: {}, sacar: {}, extraer: { yo: 'extraigo', preterito: pastJ('extra'), gerundio: 'extrayendo', participio: 'extraído' }, meter: {}, preparar: {}, llorar: {},
   levantar: {}, tocar: {}, prender: {}, apagar: {}, explicar: {}, enseñar: {}, esconder: {}, aprender: {}, cruzar: {}, viajar: {}, visitar: {},
   saludar: {}, significar: {}, existir: {}, arreglar: {}, guardar: {}, estudiar: {}, imaginar: {}, lavar: {}, respirar: {}, nadar: {}, cuidar: {},
   mejorar: {}, empeorar: {}, curar: {}, andar: { preteritoStem: 'anduv' }, gastar: {}, ahorrar: {}, escoger: { yo: 'escojo' }, mandar: {},
@@ -128,13 +160,11 @@ const VERBS: Record<string, VerbSpec> = {
   coger: { yo: 'cojo' }, recoger: { yo: 'recojo' }, proteger: { yo: 'protejo' }, exigir: { yo: 'exijo' }, dirigir: { yo: 'dirijo' }, convencer: { yo: 'convenzo' },
   aparecer: { yo: 'aparezco' }, desaparecer: { yo: 'desaparezco' }, pertenecer: { yo: 'pertenezco' }, reconocer: { yo: 'reconozco' }, merecer: { yo: 'merezco' },
   conducir: withDuj('con'), producir: withDuj('pro'), reducir: withDuj('re'),
-  suponer: { yo: 'supongo', preteritoStem: 'supus', futuroStem: 'supondr', participio: 'supuesto', imperativo: 'supón' },
-  proponer: { yo: 'propongo', preteritoStem: 'propus', futuroStem: 'propondr', participio: 'propuesto', imperativo: 'propón' },
-  sostener: { stem: 'ie', yo: 'sostengo', preteritoStem: 'sostuv', futuroStem: 'sostendr', imperativo: 'sostén' },
+  suponer: likePoner('su'), proponer: likePoner('pro'), sostener: likeTener('sos'),
   cubrir: { participio: 'cubierto' }, describir: { participio: 'descrito' },
-  oler: { presente: ['huelo', 'hueles', 'huele', 'olemos', 'oléis', 'huelen'] },
+  oler: { presente: ['huelo', 'hueles', 'huele', 'olemos', 'oléis', 'huelen'], subjuntivo: ['huela', 'huelas', 'huela', 'olamos', 'oláis', 'huelan'] },
   huir: { ...withY('hu'), presente: ['huyo', 'huyes', 'huye', 'huimos', 'huis', 'huyen'], preterito: ['hui', 'huiste', 'huyó', 'huimos', 'huisteis', 'huyeron'] },
-  reunir: { presente: ['reúno', 'reúnes', 'reúne', 'reunimos', 'reunís', 'reúnen'] },
+  reunir: { presente: ['reúno', 'reúnes', 'reúne', 'reunimos', 'reunís', 'reúnen'], subjuntivo: ['reúna', 'reúnas', 'reúna', 'reunamos', 'reunáis', 'reúnan'] },
   confiar: { presente: ['confío', 'confías', 'confía', 'confiamos', 'confiáis', 'confían'] },
   vaciar: { presente: ['vacío', 'vacías', 'vacía', 'vaciamos', 'vaciáis', 'vacían'] },
   criar: { presente: ['crío', 'crías', 'cría', 'criamos', 'criais', 'crían'], preterito: ['crie', 'criaste', 'crio', 'criamos', 'criasteis', 'criaron'] },
@@ -142,6 +172,7 @@ const VERBS: Record<string, VerbSpec> = {
   sonreír: {
     presente: ['sonrío', 'sonríes', 'sonríe', 'sonreímos', 'sonreís', 'sonríen'], preterito: ['sonreí', 'sonreíste', 'sonrió', 'sonreímos', 'sonreísteis', 'sonrieron'],
     futuroStem: 'sonreir', gerundio: 'sonriendo', participio: 'sonreído', imperativo: 'sonríe',
+    subjuntivo: ['sonría', 'sonrías', 'sonría', 'sonriamos', 'sonriais', 'sonrían'],
   },
   importar: {}, suceder: {}, casar: {}, cumplir: {}, alegrar: {}, amar: {}, odiar: {}, acompañar: {}, presentar: {}, tardar: {}, partir: {},
   manejar: {}, tirar: {}, lanzar: {}, reparar: {}, molestar: {}, avisar: {}, acercar: {}, alejar: {}, atrever: {}, revisar: {}, durar: {}, llenar: {},
@@ -156,6 +187,56 @@ const VERBS: Record<string, VerbSpec> = {
   mudar: {}, bañar: {}, adorar: {}, unir: {}, respetar: {}, acostumbrar: {}, engañar: {}, abrazar: {}, enojar: {}, enfadar: {}, calmar: {},
   enamorar: {}, anunciar: {}, borrar: {}, copiar: {}, conectar: {}, desconectar: {}, despegar: {}, aterrizar: {}, girar: {}, doblar: {}, informar: {},
   calcular: {}, desarrollar: {},
+  extender: { stem: 'ie' }, sembrar: { stem: 'ie' }, gobernar: { stem: 'ie' }, ascender: { stem: 'ie' }, apretar: { stem: 'ie' }, calentar: { stem: 'ie' },
+  enterrar: { stem: 'ie' }, manifestar: { stem: 'ie' }, encerrar: { stem: 'ie' }, confesar: { stem: 'ie' }, aprobar: { stem: 'ue' }, rodar: { stem: 'ue' }, promover: { stem: 'ue' },
+  apostar: { stem: 'ue' }, rogar: { stem: 'ue' }, consolar: { stem: 'ue' }, llover: { stem: 'ue' }, envolver: { stem: 'ue', participio: 'envuelto' }, revolver: { stem: 'ue', participio: 'revuelto' },
+  divertir: { stem: 'ie', weak: 'divirt' }, herir: { stem: 'ie', weak: 'hir' }, sugerir: { stem: 'ie', weak: 'sugir' }, advertir: { stem: 'ie', weak: 'advirt' },
+  invertir: { stem: 'ie', weak: 'invirt' }, hervir: { stem: 'ie', weak: 'hirv' }, rendir: { stem: 'i', weak: 'rind' }, competir: { stem: 'i', weak: 'compit' },
+  impedir: { stem: 'i', weak: 'impid' }, corregir: { presente: ['corrijo', 'corriges', 'corrige', 'corregimos', 'corregís', 'corrigen'], weak: 'corrig' },
+  establecer: { yo: 'establezco' }, agradecer: { yo: 'agradezco' }, fallecer: { yo: 'fallezco' }, permanecer: { yo: 'permanezco' }, lucir: { yo: 'luzco' },
+  vencer: { yo: 'venzo' }, surgir: { yo: 'surjo' }, sumergir: { yo: 'sumerjo' }, distinguir: { yo: 'distingo' },
+  seducir: withDuj('se'), traducir: withDuj('tra'), deducir: withDuj('de'),
+  distribuir: withY('distribu'), incluir: withY('inclu'), excluir: withY('exclu'), concluir: withY('conclu'), disminuir: withY('disminu'), influir: withY('influ'),
+  mantener: likeTener('man'), contener: likeTener('con'), obtener: likeTener('ob'), imponer: likePoner('im'),
+  prevenir: { stem: 'ie', yo: 'prevengo', preteritoStem: 'previn', futuroStem: 'prevendr', gerundio: 'previniendo', imperativo: 'prevén' },
+  bendecir: { stem: 'i', yo: 'bendigo', preterito: pastJ('bendi'), gerundio: 'bendiciendo' },
+  predecir: { stem: 'i', yo: 'predigo', preterito: pastJ('predi'), gerundio: 'prediciendo', participio: 'predicho' },
+  prever: {
+    presente: ['preveo', 'prevés', 'prevé', 'prevemos', 'prevéis', 'prevén'], preterito: ['preví', 'previste', 'previó', 'previmos', 'previsteis', 'previeron'],
+    imperfecto: ['preveía', 'preveías', 'preveía', 'preveíamos', 'preveíais', 'preveían'], participio: 'previsto',
+  },
+  freír: {
+    presente: ['frío', 'fríes', 'fríe', 'freímos', 'freís', 'fríen'], preterito: ['freí', 'freíste', 'frio', 'freímos', 'freísteis', 'frieron'],
+    futuroStem: 'freir', gerundio: 'friendo', participio: 'frito', imperativo: 'fríe',
+    subjuntivo: ['fría', 'frías', 'fría', 'friamos', 'friais', 'frían'],
+  },
+  prohibir: {
+    presente: ['prohíbo', 'prohíbes', 'prohíbe', 'prohibimos', 'prohibís', 'prohíben'],
+    subjuntivo: ['prohíba', 'prohíbas', 'prohíba', 'prohibamos', 'prohibáis', 'prohíban'],
+  },
+  actuar: { presente: ['actúo', 'actúas', 'actúa', 'actuamos', 'actuáis', 'actúan'] },
+  situar: { presente: ['sitúo', 'sitúas', 'sitúa', 'situamos', 'situáis', 'sitúan'] },
+  enfriar: { presente: ['enfrío', 'enfrías', 'enfría', 'enfriamos', 'enfriáis', 'enfrían'] },
+  imprimir: { participio: 'impreso' },
+  ubicar: {}, marcar: {}, dividir: {}, comparar: {}, limitar: {}, coincidir: {}, cultivar: {}, cavar: {}, repartir: {}, transportar: {}, juntar: {},
+  arrancar: {}, opinar: {}, declarar: {}, suspender: {}, criticar: {}, alabar: {}, protestar: {}, quejar: {}, disfrazar: {}, aburrir: {},
+  aplaudir: {}, animar: {}, agitar: {}, brillar: {}, alquilar: {}, exagerar: {}, gozar: {}, impresionar: {}, felicitar: {}, explorar: {}, arrastrar: {},
+  ahogar: {}, resbalar: {}, rescatar: {}, arriesgar: {}, depender: {}, atrapar: {}, navegar: {}, flotar: {}, hundir: {}, pescar: {}, soplar: {}, atar: {},
+  conservar: {}, consistir: {}, contemplar: {}, agotar: {}, conquistar: {}, derrotar: {}, invadir: {}, disparar: {}, vigilar: {}, combatir: {}, golpear: {},
+  pegar: {}, ordenar: {}, destrozar: {}, reservar: {}, alojar: {}, cancelar: {}, confirmar: {}, fundar: {}, heredar: {}, condenar: {}, dominar: {},
+  arrodillar: {}, instalar: {}, clavar: {}, barrer: {}, ocupar: {}, sacudir: {}, estropear: {}, arruinar: {}, charlar: {}, fumar: {}, pasear: {},
+  susurrar: {}, acariciar: {}, bromear: {}, interrumpir: {}, sangrar: {}, vomitar: {}, operar: {}, sudar: {}, desmayar: {}, picar: {}, aliviar: {},
+  marear: {}, recuperar: {}, lastimar: {}, contaminar: {}, generar: {}, estallar: {}, explotar: {}, arder: {}, amenazar: {}, afectar: {}, percibir: {},
+  notar: {}, detectar: {}, experimentar: {}, inspirar: {}, asegurar: {}, adaptar: {}, bucear: {}, fijar: {}, analizar: {}, descifrar: {}, interpretar: {},
+  determinar: {}, identificar: {}, examinar: {}, revelar: {}, patear: {}, inclinar: {}, deslizar: {}, batir: {}, fracasar: {}, participar: {}, empatar: {},
+  enfrentar: {}, retirar: {}, pronunciar: {}, repasar: {}, subrayar: {}, resumir: {}, dictar: {}, concentrar: {}, asistir: {}, encargar: {}, combinar: {},
+  ajustar: {}, planchar: {}, diseñar: {}, elaborar: {}, imitar: {}, sumar: {}, restar: {}, multiplicar: {}, transcurrir: {}, retrasar: {},
+  atrasar: {}, adelantar: {}, iniciar: {}, finalizar: {}, consumir: {}, pelar: {}, tragar: {}, masticar: {}, chupar: {}, honrar: {}, resucitar: {},
+  lamentar: {}, iluminar: {}, suplicar: {}, divorciar: {}, comprometer: {}, traicionar: {}, adoptar: {}, insultar: {}, burlar: {}, culpar: {}, admitir: {},
+  fabricar: {}, negociar: {}, emplear: {}, renunciar: {}, administrar: {}, garantizar: {}, plantear: {}, implicar: {}, relacionar: {}, provocar: {},
+  causar: {}, justificar: {}, basar: {}, resultar: {}, narrar: {}, asesinar: {}, acusar: {}, arrestar: {}, sospechar: {}, secuestrar: {}, cometer: {},
+  zarpar: {}, embarcar: {}, abordar: {}, trasladar: {}, autorizar: {}, registrar: {}, obligar: {}, aprovechar: {}, desperdiciar: {}, insistir: {},
+  ingresar: {},
 }
 
 const ENDINGS = {
@@ -173,6 +254,7 @@ const ENDINGS = {
   },
 }
 const FUTURE = ['é', 'ás', 'á', 'emos', 'éis', 'án']
+const CONDITIONAL = ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían']
 const STRONG_PAST = ['e', 'iste', 'o', 'imos', 'isteis', 'ieron']
 /** Persons whose stem is stressed in the present, where e → ie and o → ue happen. */
 const STRESSED = [0, 1, 2, 5]
@@ -186,6 +268,19 @@ function changeStem(stem: string, change: 'ie' | 'ue' | 'i'): string {
 
 /** Before é, the sound of the stem is kept by the spelling: llegar → llegué, sacar → saqué, cruzar → crucé. */
 const beforeE = (stem: string) => stem.replace(/g$/, 'gu').replace(/c$/, 'qu').replace(/z$/, 'c')
+
+/** Present subjunctive: habl-o → hable, com-o → coma. The verbs in -er and -ir keep an irregular yo in every person (tengo → tengamos). */
+function subjunctive(verb: string, spec: VerbSpec, presente: string[]): string[] {
+  const stem = verb.slice(0, -2)
+  if (verb.endsWith('ar')) {
+    const soft = (s: string) => (/gu$/.test(s) ? s.replace(/gu$/, 'gü') : beforeE(s))
+    return ['e', 'es', 'e', 'emos', 'éis', 'en'].map((e, i) => soft(presente[i].replace(/(o|as|a|amos|áis|ais|an)$/, '')) + e)
+  }
+  const yoStem = presente[0].slice(0, -1)
+  // Without an irregular yo, e → ie and o → ue only happen where the stem is stressed: pueda, podamos.
+  const unstressed = !spec.yo && !spec.presente && spec.stem ? spec.weak ?? (spec.stem === 'i' ? yoStem : stem) : yoStem
+  return ['a', 'as', 'a', 'amos', 'áis', 'an'].map((e, i) => (STRESSED.includes(i) ? yoStem : unstressed) + e)
+}
 
 /** The verb without its pronoun: llamarse → llamar. */
 export const bareVerb = (lemma: string) => lemma.replace(/(ar|er|ir)se$/, '$1')
@@ -211,6 +306,8 @@ export function conjugate(lemma: string): Conjugation | null {
     presente, preterito,
     imperfecto: spec.imperfecto ?? end.imperfecto.map((e) => stem + e),
     futuro: FUTURE.map((e) => (spec.futuroStem ?? verb) + e),
+    condicional: CONDITIONAL.map((e) => (spec.futuroStem ?? verb) + e),
+    subjuntivo: spec.subjuntivo ?? subjunctive(verb, spec, presente),
     gerundio: spec.gerundio ?? (spec.weak ?? stem) + end.gerundio,
     participio: spec.participio ?? stem + end.participio,
     imperativo: spec.imperativo ?? presente[2],
