@@ -9,6 +9,8 @@ vi.hoisted(() => {
 
 import { DB_NAME } from '../../db/db.ts'
 import { SpanishDictionary } from '../../dictionary/spanish.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES } from '../../game/boss.ts'
+import { CUSTOMS_QUESTIONS, customsPool, customsStatus } from '../../game/customs.ts'
 import { featureStatus, tripState } from '../../game/features.ts'
 import { checkAnswer } from '../../study/answer.ts'
 import { errorKind } from '../../study/errorKind.ts'
@@ -17,7 +19,7 @@ import { distractors } from '../../study/session.ts'
 import { isCardSynonym } from '../../study/synonym.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
 import { allCities } from '../en/journey.ts'
-import { STORIES } from '../stories.ts'
+import { CUSTOMS_OFFICERS, STORIES } from '../stories.ts'
 import { englishIpa, englishParts } from './english.ts'
 import { inSpanishSlot, spanishPlural, spanishSlot } from './forms.ts'
 import { spanishIpa } from './ipa.ts'
@@ -168,6 +170,34 @@ describe('Spanish answers', () => {
   })
 })
 
+describe('the A1 customs in Spanish', () => {
+  const leg = cities.filter((c) => c.cefr === 'A1')
+  const wins = leg.map((c) => ({ phaseId: c.phaseId, at: new Date(), correct: 20, total: 20, passed: true }))
+  it('opens after the twelfth boss, on the border with Argentina', () => {
+    expect(leg.every((c) => c.available)).toBe(true)
+    expect(customsStatus(leg, wins.slice(0, 11))).toBe('ahead')
+    expect(customsStatus(leg, wins)).toBe('current')
+    expect(CUSTOMS_OFFICERS.A1.name).toContain('uruguaia')
+  })
+  it('asks 50 written questions from the 600 words of the leg', () => {
+    const pool = customsPool(leg, phases, senses.map((s) => ({ senseId: s.id })))
+    expect(pool).toHaveLength(600)
+    const questions = makeBossQuestions(pool, CUSTOMS_QUESTIONS)
+    expect(new Set(questions.map((q) => q.sense.id)).size).toBe(50)
+  })
+  it('gives upgrades that fit the roads of the Spanish trip', () => {
+    expect(MOTORHOME_UPGRADES).toHaveLength(4)
+    expect(MOTORHOME_UPGRADES.map((u) => u.text).join(' ')).not.toMatch(/Nova York|Canadá|Alasca|EUA/)
+  })
+})
+
+describe('Spanish options', () => {
+  it('never offers a synonym of the answer as a wrong option', () => {
+    const jamas = senses.find((s) => s.lemma === 'jamás')!
+    for (let i = 0; i < 50; i++) expect(distractors(jamas, senses, Math.random, jamas.examples[2])).not.toContain('nunca')
+  })
+})
+
 describe('Spanish dictionary', () => {
   it('finds a word by any of its forms', () => {
     const dict = new SpanishDictionary()
@@ -175,7 +205,8 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('nuevas')).toEqual(['nuevo'])
     expect(dict.resolve('está')).toEqual(['estar'])
     expect(dict.resolve('jóvenes')).toEqual(['joven'])
-    expect(dict.resolve('zapatos')).toEqual([])
+    expect(dict.resolve('zapatos')).toEqual(['zapato'])
+    expect(dict.resolve('cucharas')).toEqual([])
     expect(dict.search('casa')).toEqual(['casa'])
   })
 })

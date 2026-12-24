@@ -88,13 +88,20 @@ import { phase02 as spanish02 } from './es/phases/02-jericoacoara.ts'
 import { phase03 as spanish03 } from './es/phases/03-olinda.ts'
 import { phase04 as spanish04 } from './es/phases/04-brasilia.ts'
 import { phase05 as spanish05 } from './es/phases/05-paraty.ts'
+import { phase06 as spanish06 } from './es/phases/06-gramado.ts'
+import { phase07 as spanish07 } from './es/phases/07-assuncao.ts'
+import { phase08 as spanish08 } from './es/phases/08-encarnacion.ts'
+import { phase09 as spanish09 } from './es/phases/09-salto.ts'
+import { phase10 as spanish10 } from './es/phases/10-punta-del-este.ts'
+import { phase11 as spanish11 } from './es/phases/11-montevideu.ts'
+import { phase12 as spanish12 } from './es/phases/12-colonia.ts'
 import { withNumberAccepted } from '../study/number.ts'
 import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
 
 // Only the course being studied is served: its route, packs and trails (src/language.ts).
 const englishPhases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
-const spanishPhases: Phase[] = [spanish01, spanish02, spanish03, spanish04, spanish05]
+const spanishPhases: Phase[] = [spanish01, spanish02, spanish03, spanish04, spanish05, spanish06, spanish07, spanish08, spanish09, spanish10, spanish11, spanish12]
 
 export const phases = isSpanish ? spanishPhases : englishPhases
 export const cities = isSpanish ? spanishCities : allCities

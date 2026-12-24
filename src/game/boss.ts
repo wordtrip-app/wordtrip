@@ -1,5 +1,6 @@
 import { originalOf } from '../bodyshop/overlay.ts'
 import type { City, Dialogue, DialogueTurn, Passage, Phase, Sense } from '../content/types.ts'
+import { isSpanish } from '../language.ts'
 import { referenceOptions } from '../study/passage.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { customsId } from './customs.ts'
@@ -17,12 +18,22 @@ export const BOSS_TRIES_IN_A_ROW = 2
 export const BOSS_RETRY_HOURS = 24
 
 /** Visual motorhome upgrades, one per customs passed (A1, A2, B1, B2). */
-export const MOTORHOME_UPGRADES = [
+const ENGLISH_UPGRADES = [
   { icon: '⛺', name: 'Barraca no teto', text: 'Agora dá para acampar em qualquer canto da América do Sul.' },
   { icon: '🚲', name: 'Suporte de bicicletas', text: 'Para passear pela América Central, o México e os EUA.' },
   { icon: '☀️', name: 'Placas solares', text: 'Energia limpa para o Canadá, o Alasca e a chegada a Nova York.' },
   { icon: '✨', name: 'Pintura nova', text: 'Pronto para chegar em grande estilo a Nova York.' },
 ]
+
+/** The same upgrades, with the roads of the Spanish trip. */
+const SPANISH_UPGRADE_TEXTS = [
+  'Agora dá para acampar em qualquer canto dos Andes.',
+  'Para passear pelo Equador, pelo Caribe e pelo México.',
+  'Energia limpa para rodar a Espanha inteira.',
+  'Pronto para entrar em grande estilo em Toledo.',
+]
+
+export const MOTORHOME_UPGRADES = isSpanish ? ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: SPANISH_UPGRADE_TEXTS[i] })) : ENGLISH_UPGRADES
 
 export interface BossQuestion {
   sense: Sense

@@ -52,4 +52,53 @@ export const STORIES: Record<string, CityStory> = {
       es: 'Con la marea alta, el mar entra en algunas calles del centro histórico de Paraty y las deja como espejos. Las piedras irregulares del suelo se llaman "pé de moleque". Desde 2019, la ciudad es Patrimonio Mundial de la UNESCO.',
     },
   },
+  'es:a1:06': {
+    boss: { name: 'Dona Hildegard, da fábrica de chocolate', icon: '👩🏼‍🍳', about: 'Só abre o tacho de chocolate quente para quem descreve, em espanhol, tudo o que há na cozinha dela. Os turistas argentinos já aprenderam.' },
+    curiosity: {
+      pt: 'Gramado recebe um dos festivais de cinema mais conhecidos do Brasil, criado em 1973. O prêmio é o Kikito, um bonequinho sorridente.',
+      es: 'Gramado recibe uno de los festivales de cine más conocidos de Brasil, creado en 1973. El premio es el Kikito, un muñequito sonriente.',
+    },
+  },
+  'es:a1:07': {
+    boss: { name: 'Don Epifanio, do posto da fronteira', icon: '👨🏽‍✈️', about: 'Carimba passaportes há trinta anos e cumprimenta em guarani antes de perguntar em espanhol. Quer saber de onde você vem, para onde vai e o que leva na mala.' },
+    curiosity: {
+      pt: 'O Paraguai tem duas línguas oficiais, o espanhol e o guarani, e muita gente mistura as duas na mesma frase. Essa mistura até ganhou nome: jopará.',
+      es: 'Paraguay tiene dos lenguas oficiales, el español y el guaraní, y mucha gente mezcla las dos en la misma frase. Esa mezcla hasta tiene nombre: yopará.',
+    },
+  },
+  'es:a1:08': {
+    boss: { name: 'Profesora Ñeca, das ruínas de Trinidad', icon: '👩🏽‍🏫', about: 'Conta a história de cada pedra das missões como se tivesse estado lá. No fim da visita, faz perguntas, e ninguém sai sem responder.' },
+    curiosity: {
+      pt: 'As ruínas jesuíticas de Trinidad são Patrimônio Mundial da UNESCO desde 1993. Nas paredes da igreja há anjos esculpidos em pedra tocando instrumentos musicais.',
+      es: 'Las ruinas jesuíticas de Trinidad son Patrimonio Mundial de la UNESCO desde 1993. En las paredes de la iglesia hay ángeles esculpidos en piedra que tocan instrumentos musicales.',
+    },
+  },
+  'es:a1:09': {
+    boss: { name: 'Don Wilmar, das termas', icon: '🧖🏼‍♂️', about: 'Passa o dia de molho na água quente e conhece todas as dores dos visitantes. Só empresta a toalha a quem explicar direitinho onde dói.' },
+    curiosity: {
+      pt: 'A água quente das termas de Salto vem do Aquífero Guarani, que fica embaixo de quatro países: Brasil, Argentina, Paraguai e Uruguai. Dois craques nasceram na cidade: Luis Suárez e Edinson Cavani.',
+      es: 'El agua caliente de las termas de Salto viene del Acuífero Guaraní, que está debajo de cuatro países: Brasil, Argentina, Paraguay y Uruguay. Dos cracks nacieron en la ciudad: Luis Suárez y Edinson Cavani.',
+    },
+  },
+  'es:a1:10': {
+    boss: { name: 'Madame Ivonne, da butique', icon: '🕶️', about: 'Vende chapéus de sol a preço de carro e não aceita gaguejo. Se você souber escolher, perguntar o preço e pechinchar, ela faz desconto.' },
+    curiosity: {
+      pt: 'La Mano, a escultura dos cinco dedos que saem da areia, foi feita em 1982 pelo artista chileno Mario Irarrázabal. Há outra mão dele no deserto do Atacama.',
+      es: 'La Mano, la escultura de los cinco dedos que salen de la arena, la hizo en 1982 el artista chileno Mario Irarrázabal. Hay otra mano suya en el desierto de Atacama.',
+    },
+  },
+  'es:a1:11': {
+    boss: { name: 'Rubén, do tambor de candombe', icon: '🪘', about: 'Marca o ritmo na esquina e puxa conversa com todo mundo: futebol, notícias, vizinhos. Só deixa você entrar no desfile se der opinião em espanhol.' },
+    curiosity: {
+      pt: 'A primeira Copa do Mundo foi em Montevidéu, em 1930, e o Uruguai ganhou. O carnaval da cidade é considerado o mais longo do mundo: dura cerca de quarenta dias.',
+      es: 'El primer Mundial de fútbol fue en Montevideo, en 1930, y lo ganó Uruguay. El carnaval de la ciudad se considera el más largo del mundo: dura unos cuarenta días.',
+    },
+  },
+  'es:a1:12': {
+    boss: { name: 'Dona Amparo, do farol', icon: '👵🏼', about: 'Acende o farol toda tarde e guarda as cartas de quem partiu para a Argentina. Antes de deixar você embarcar, quer ouvir uma despedida bem-feita.' },
+    curiosity: {
+      pt: 'Colônia do Sacramento foi fundada pelos portugueses em 1680 e trocou de mãos várias vezes entre Portugal e Espanha. O bairro histórico é Patrimônio Mundial da UNESCO desde 1995.',
+      es: 'Colonia del Sacramento fue fundada por los portugueses en 1680 y cambió de manos varias veces entre Portugal y España. El barrio histórico es Patrimonio Mundial de la UNESCO desde 1995.',
+    },
+  },
 }
