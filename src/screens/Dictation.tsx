@@ -1,3 +1,4 @@
+import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import Recommend from '../components/Recommend.tsx'
@@ -126,7 +127,7 @@ function StageRun({ stage, boss }: { stage: DictationStage; boss: boolean }) {
     return (
       <section className="screen">
         <p className="eyebrow">{stage.icon} {name}</p>
-        <h1>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 🎧'}</h1>
+        <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 🎧'}</h1>
         <div className="card">
           <p><strong>{Math.round(accuracy * 100)}%</strong> das palavras certas em {end.checks.length} frases{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           <p><strong>+{end.xp} km</strong> rodados <MotorhomeIcon /></p>

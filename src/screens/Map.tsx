@@ -177,7 +177,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
             <div className="pack-stamps">
               {magnets.map((p) => (
-                <Link key={p.id} to={`/loja/${packSlug(p)}`} title={p.name}><PackStamp packId={p.id} name={p.name} icon={p.icon} /></Link>
+                <PackStamp key={p.id} packId={p.id} name={p.name} icon={p.icon} to={`/loja/${packSlug(p)}`} />
               ))}
             </div>
           </details>

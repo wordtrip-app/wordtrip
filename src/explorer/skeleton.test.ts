@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { gapOf, guessVerbForms, skeletonOfWord, skeletonProblems, wordOfSkeleton, type Skeleton } from './skeleton.ts'
+import { gapOf, guessVerbForms, skeletonOfWord, skeletonProblems, withSentence, wordOfSkeleton, type Skeleton } from './skeleton.ts'
 
 const base: Skeleton = {
   lemma: 'leave',
@@ -71,5 +71,14 @@ describe('fixed blank', () => {
     const s = { text: 'We struck a deal last night.', pt: 'Fechamos', fixed }
     expect(gapOf(s, 'strike a deal')).toEqual({ ...fixed, pt: 'Fechamos' })
     expect(gapOf({ ...s, text: 'We struck a deal today.' }, 'strike')?.answer).toBe('struck')
+  })
+})
+
+describe('withSentence', () => {
+  it('writes an optional sentence a new word does not have yet', () => {
+    const one = [{ text: 'She left early.', pt: '' }]
+    expect(withSentence(one, 1, { text: 'He leaves.' })).toEqual([one[0], { text: 'He leaves.', pt: '' }])
+    expect(withSentence(one, 2, { text: 'We left.' })).toEqual([one[0], { text: '', pt: '' }, { text: 'We left.', pt: '' }])
+    expect(withSentence(one, 0, { pt: 'Ela saiu cedo.' })).toEqual([{ text: 'She left early.', pt: 'Ela saiu cedo.' }])
   })
 })

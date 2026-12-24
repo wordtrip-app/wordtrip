@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import ImagePopup from './ImagePopup.tsx'
 import { deckPicture, packBossPicture, packPicture } from './pictures.ts'
 
@@ -36,15 +37,28 @@ export function PackBossPortrait({ packId, name, icon, beaten }: { packId: strin
   )
 }
 
-/** A beaten pack's stamp (✉️ Selos, in place of the 🧲 magnet): its picture with a perforated edge. */
-export function PackStamp({ packId, name, icon }: { packId: string; name: string; icon: string }) {
+/**
+ * A beaten pack's stamp (✉️ Selos, in place of the 🧲 magnet): its picture with a perforated edge.
+ * A tap shows it bigger, with a link to the pack's page (`to`).
+ */
+export function PackStamp({ packId, name, icon, to }: { packId: string; name: string; icon: string; to: string }) {
+  const [open, setOpen] = useState(false)
   const src = packPicture(packId)
+  const picture = src
+    ? <span className="pack-stamp-img" style={{ '--stamp': `url(${src})` } as CSSProperties} />
+    : <span className="pack-stamp-img pack-stamp-emoji" aria-hidden="true">{icon}</span>
   return (
-    <span className="pack-stamp">
-      {src
-        ? <span className="pack-stamp-img" style={{ '--stamp': `url(${src})` } as CSSProperties} />
-        : <span className="pack-stamp-img pack-stamp-emoji" aria-hidden="true">{icon}</span>}
-      <span className="pack-stamp-name">{name}</span>
-    </span>
+    <>
+      <button type="button" className="pack-stamp" title={name} onClick={() => setOpen(true)}>
+        {picture}
+        <span className="pack-stamp-name">{name}</span>
+      </button>
+      {open && (
+        <ImagePopup onClose={() => setOpen(false)}>
+          <span className="pack-stamp-big">{picture}</span>
+          <Link className="button primary" to={to}>{icon} Ver o pacote na lojinha</Link>
+        </ImagePopup>
+      )}
+    </>
   )
 }

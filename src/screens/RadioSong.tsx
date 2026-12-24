@@ -1,3 +1,4 @@
+import { openAtTop } from '../components/scrollToReveal.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -77,7 +78,7 @@ export default function RadioSong() {
     const missed = answers.filter((a) => a.check === 'wrong')
     return (
       <section className="screen">
-        <h1>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</h1>
+        <h1 ref={openAtTop}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</h1>
         <div className="card">
           <p><strong>{result.correct}</strong> de {answers.length} acertos ({Math.round((result.correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />

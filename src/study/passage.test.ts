@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Passage } from '../content/types.ts'
-import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceWithBlank, textWithPauses, worstGrade } from './passage.ts'
+import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceOf, sentenceWithBlank, textWithPauses, worstGrade } from './passage.ts'
 
 const john: Passage = {
   reference: 'John 3:16',
@@ -23,6 +23,11 @@ describe('Bible passages', () => {
   it('finds a whole word only (not "rest" inside "restores")', () => {
     const p: Passage = { ...john, text: 'He restores my soul, and gives me rest.', blanks: [{ answer: 'rest', isNew: true }] }
     expect(sentenceWithBlank(p, 0)).toBe('He restores my soul, and gives me ____.')
+  })
+
+  it('finds the sentence a tapped word is in', () => {
+    expect(sentenceOf('Be still. I will rest, and rest again; it is good.', 'Rest')).toBe('I will rest, and rest again;')
+    expect(sentenceOf('He restores my soul.', 'rest')).toBe('He restores my soul.')
   })
 
   it('gives 4 options of the same shape and case', () => {

@@ -1,3 +1,4 @@
+import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -180,6 +181,7 @@ function Question({ sense, accent, onAnswer, onNext }: { sense: Sense; accent: A
   const [example] = useState(() => sense.examples[Math.floor(Math.random() * sense.examples.length)])
   const [options, setOptions] = useState<string[] | null>(null)
   const [typed, setTyped] = useState('')
+  const { guard, popup } = useBlankGuard()
   const [result, setResult] = useState<boolean | null>(null)
   const full = example.text.replace('____', example.answer)
 
@@ -210,9 +212,10 @@ function Question({ sense, accent, onAnswer, onNext }: { sense: Sense; accent: A
           </div>
         ) : (
           <>
-            <form className="typing" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) void answer(typed) }}>
+            <form className="typing" onSubmit={(e) => guard(e, () => void answer(typed))}>
               <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
               <button className="primary" type="submit">Responder</button>
+              {popup}
             </form>
             <button className="button" onClick={showOptions}>💡 Ver opções</button>
           </>

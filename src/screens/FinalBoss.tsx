@@ -10,6 +10,8 @@ import { phases } from '../content/index.ts'
 import { FINAL_BOSS } from '../content/stories.ts'
 import type { Cefr, Sense } from '../content/types.ts'
 import { db, getSettings, rememberOpenedBosses, type BossAttempt } from '../db/db.ts'
+import { finalBossPicture } from '../components/pictures.ts'
+import { openAtTop } from '../components/scrollToReveal.ts'
 import { useDevMode } from '../dev.ts'
 import { finishAttempt, minutesFor } from '../game/attempts.ts'
 import { hasPassed, type BossQuestion } from '../game/boss.ts'
@@ -177,7 +179,7 @@ export default function FinalBoss() {
     <section className="screen">
       <p className="eyebrow">Fim da viagem · {isSpanish ? 'Espanha' : 'Estados Unidos'}</p>
       <h1>🏆 Chefão Final</h1>
-      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={isSpanish ? 'ES' : 'US'} big />} />
+      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={isSpanish ? 'ES' : 'US'} big />} picture={dev ? finalBossPicture() : null} beaten={finalTrophy(attempts)} />
       <div className="card boss-intro">
         <p>A prova da viagem inteira, em 2 rounds. Cada round tem {FINAL_PER_LEVEL * 2} perguntas escritas, misturadas, sem tradução e sem dica.</p>
         <div className="final-rounds">
@@ -248,7 +250,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
   const goldBoth = thisBest >= 70 && (otherBest ?? 0) >= 70
   return (
     <section className="screen">
-      <h1>{title}</h1>
+      <h1 ref={openAtTop}>{title}</h1>
       <div className="card">
         <p><strong>{result.correct}</strong> de {result.total} acertos ({pct}%).</p>
         <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">{medal}</span><span>{roundName(result.round)}{pct >= 70 ? ' no ouro' : pct >= FINAL_FREE_FROM ? ' na prata' : ' no bronze'}</span></p>

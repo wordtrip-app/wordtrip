@@ -1,3 +1,4 @@
+import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -229,6 +230,7 @@ function Produce({ sense, accent, onAnswer, onNext }: {
   onNext: () => void
 }) {
   const [typed, setTyped] = useState('')
+  const { guard, popup } = useBlankGuard()
   const [result, setResult] = useState<boolean | null>(null)
 
   function submit() {
@@ -244,9 +246,10 @@ function Produce({ sense, accent, onAnswer, onNext }: {
       <p className="big-prompt">{sense.translationPt}</p>
       <p className="muted">{sense.definitionPt}</p>
       {result === null ? (
-        <form className="typing" onSubmit={(e) => { e.preventDefault(); submit() }}>
+        <form className="typing" onSubmit={(e) => guard(e, submit)}>
           <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra em inglês" />
           <button className="primary" type="submit">Responder</button>
+          {popup}
         </form>
       ) : (
         <div className="reveal" ref={scrollToReveal}>
@@ -269,6 +272,7 @@ function Dictation({ sense, accent, onAnswer, onNext }: {
   const example = sense.examples[1] ?? sense.examples[0]
   const full = example.text.replace('____', example.answer)
   const [typed, setTyped] = useState('')
+  const { guard, popup } = useBlankGuard()
   const [result, setResult] = useState<boolean | null>(null)
 
   useEffect(() => {
@@ -296,9 +300,10 @@ function Dictation({ sense, accent, onAnswer, onNext }: {
       </div>
       <p className="sentence">{example.text}</p>
       {result === null ? (
-        <form className="typing" onSubmit={(e) => { e.preventDefault(); submit() }}>
+        <form className="typing" onSubmit={(e) => guard(e, submit)}>
           <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
           <button className="primary" type="submit">Responder</button>
+          {popup}
         </form>
       ) : (
         <div className="reveal" ref={scrollToReveal}>

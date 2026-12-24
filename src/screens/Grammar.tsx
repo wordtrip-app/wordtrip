@@ -1,3 +1,4 @@
+import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -161,7 +162,7 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
     return (
       <section className="screen">
         <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : `📝 Gramática · ${info.label}`}</p>
-        <h1>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 📝'}</h1>
+        <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 📝'}</h1>
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (${Math.floor((right / questions.length) * 100)}%; para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           {boss && end.won && <p>O próximo desafio do grupo abriu, e este assunto entrou no treino livre.</p>}

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation } from 'react-router-dom'
 import { getSettings } from '../db/db.ts'
@@ -20,25 +20,32 @@ import { SchoolIcon } from './MotorhomeIcon.tsx'
  */
 /**
  * A page outside the Autoescola and Painel buttons that has a cover too, drawn by the page itself
- * (only on its main screen): the 🎧 Ditado's Treino livre and the map's 📋 Roteiro.
+ * (only on its main screen): the 🎧 Ditado's Treino livre, the map's 📋 Roteiro and each Who am I? deck.
  */
-export type CoverPage = { id: string; icon: string; label: string; block: BlockId | 'map' }
+export type CoverPage = { id: string; icon: string; label: string; block: BlockId | 'map' | 'whoami' | 'shop'
+  /** The page's own square picture (a Who am I? deck), instead of a wide cover. */
+  picture?: string | null
+}
+
+const COVER_BLOCKS = { panel: '🎛️ Painel', map: '🗺️ Mapa', whoami: '🕵️ Who am I?', shop: '🏪 Lojinha' }
 
 export default function PageCover({ page }: { page?: CoverPage }) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const dev = useDevMode()
   const ref = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLSpanElement>(null)
   const found = (Object.keys(BLOCKS) as BlockId[]).find((b) => BLOCKS[b].some((x) => x.to === pathname))
   const own = found && BLOCKS[found].find((x) => x.to === pathname)
+  // A Who am I? deck draws its own cover, with its picture.
+  const deckOpen = !page && pathname === '/who-am-i' && new URLSearchParams(search).has('baralho')
   const button = page ?? (own && found ? { ...own, block: found } : undefined)
   const block = button?.block
-  const src = dev && button ? coverPicture(button.id) : null
+  const src = dev && button && !deckOpen ? page?.picture ?? coverPicture(button.id) : null
   // ‹ › walk the Autoescola and Painel pages in the order of their windows.
   const state = useTripState()
   const allOpen = useAllPartsOpen()
   const orders = useLiveQuery(async () => (await getSettings()).blockOrders)
-  const near = src && state && button && block !== 'map' ? pageNeighbours(pageSequence(state.trip, allOpen, orders), button.id) : null
+  const near = src && state && button && (block === 'school' || block === 'panel') ? pageNeighbours(pageSequence(state.trip, allOpen, orders), button.id) : null
 
   useLayoutEffect(() => {
     const el = ref.current
@@ -70,9 +77,11 @@ export default function PageCover({ page }: { page?: CoverPage }) {
   if (!src || !button || !block) return null
   return (
     <div className="page-cover" ref={ref}>
-      <img src={src} alt="" />
+      {page?.picture
+        ? <div className="page-cover-square" style={{ '--picture': `url(${page.picture})` } as CSSProperties}><img src={page.picture} alt="" /></div>
+        : <img src={src} alt="" />}
       <p className="page-cover-title">
-        <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : block === 'map' ? '🗺️ Mapa' : '🎛️ Painel'} ·</small>
+        <small>{block === 'school' ? <><SchoolIcon /> Autoescola</> : COVER_BLOCKS[block]} ·</small>
         <strong>{button.icon} {button.label}</strong>
         <span ref={end} className="page-cover-info-spot" />
         {near && (

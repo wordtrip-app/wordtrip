@@ -71,7 +71,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **Prova do chefão (A1 e A2):** 20 perguntas escritas (a última cidade do trecho também), só com palavras já estudadas, cada uma com uma frase sorteada, sem tradução e sem dica.
 - **Chefão do B1 em diante:** uma **conversa** com o personagem, sorteada entre 2 ou mais
   (`bossTalks`), com 8+ falas do viajante (no B2, 10+ e com opinião e argumento). Falas de escolher e lacunas para digitar; lacuna cuja
-  palavra ainda não tem card vira de escolher (`choiceForUnstudied`).
+  palavra ainda não tem card vira de escolher (`choiceForUnstudied`). No modo desenvolvedor, os balões
+  mostram o rosto do viajante e o retrato do chefão (cinza até ser vencido) no lugar dos emojis.
 - **Vence com 70%** (`passMark` = arredondado para cima). Placar escondido durante a prova.
 - **Tentativas:** depois da 1ª derrota de uma rodada, revanche na hora; depois de **2 derrotas
   seguidas**, espera **24 h**.
@@ -87,6 +88,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   vai, passado -ed, passado irregular, particípio, -ing, plural, singular, forma base, ortografia,
   palavra trocada, fala escolhida errada. O fim da prova mostra **🔍 Onde você mais errou** (% por
   tipo), com botão para o assunto da Gramática (`/gramatica?tema=`) ou para a Oficina.
+- O resultado de toda prova abre no topo da página (`openAtTop`).
 - **Vitória:** cartão-postal, recompensa pessoal liberada, próxima cidade, ⛽, peças novas do painel
   (cartão 🆕). Na última cidade do trecho, a vitória abre a 🛂 Aduana.
 - **Refazer a prova** depois de vencer (Revisitar a cidade): sem prêmio e sem espera; as refeitas
@@ -104,7 +106,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **50 perguntas escritas** (`CUSTOMS_QUESTIONS`), sorteadas entre as palavras já estudadas de
   todas as cidades do trecho, sem tradução e sem dica, nos quatro níveis (no B1 e no B2 o chefão
   da última cidade continua sendo a conversa; a Aduana é escrita). Personagem: o fiscal do trecho
-  (`CUSTOMS_OFFICERS` em `stories.ts`), sempre com 🛂.
+  (`CUSTOMS_OFFICERS` em `stories.ts`), com 🛂 ou, no modo desenvolvedor, o retrato (cinza até passar).
 - Mesmas regras do chefão: 70%, revanche na hora e espera de 24 h depois de 2 derrotas seguidas,
   começou valeu, erros voltam para revisão, refazer depois de vencer sem prêmio.
 - **Passando:** +200 ⛽, o upgrade do motorhome do trecho e a 1ª cidade do próximo trecho abre.
@@ -116,7 +118,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 
 - Caixa própria no mapa, fora dos retráteis dos trechos, logo abaixo do Trecho 4 (`FinalStop`):
   🔒 até passar na 🛂 Aduana do B2; depois, a bandeira dos EUA (SVG, `Flag` "US"). Personagem: o
-  Tio Sam (`FINAL_BOSS` em `stories.ts`), também com a bandeira. O troféu continua 🏆. Rota
+  Tio Sam (`FINAL_BOSS` em `stories.ts`), também com a bandeira (na tela da prova, no modo desenvolvedor, o retrato dele). O troféu continua 🏆. Rota
   `/chefao-final`.
 - **2 rounds** de 100 perguntas escritas, sem tradução e sem dica: Round 1 = 50 palavras do A1 +
   50 do A2; Round 2 = 50 do B1 + 50 do B2, misturadas na ordem. Ids `final:1` e `final:2`.

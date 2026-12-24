@@ -5,3 +5,8 @@
 export function scrollToReveal(el: HTMLElement | null): void {
   el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
 }
+
+/** Ref for the title of a result: it opens at the top of the page, not where the last question was scrolled to. */
+export function openAtTop(el: HTMLElement | null): void {
+  if (el) window.scrollTo(0, 0)
+}

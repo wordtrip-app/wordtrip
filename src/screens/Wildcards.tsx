@@ -1,3 +1,4 @@
+import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -124,7 +125,7 @@ function BossRun({ challenge }: { challenge: WildcardChallenge }) {
     return (
       <section className="screen">
         <p className="eyebrow">🃏 Palavras-coringa · {challenge.verb}</p>
-        <h1>{won ? '🥇 Mini chefão vencido!' : 'Quase lá!'}</h1>
+        <h1 ref={openAtTop}>{won ? '🥇 Mini chefão vencido!' : 'Quase lá!'}</h1>
         <div className="card">
           <p><strong>{correct}</strong> de {answers.length} certas (para vencer: {passMark(answers.length)}, 70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />

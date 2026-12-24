@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 
 import { Link } from 'react-router-dom'
 import { db, getSettings } from '../db/db.ts'
 import { FEATURES, milestoneText, type FeatureId, type TripState } from '../game/features.ts'
-import { BLOCK_VISIBLE, blockButtons, moveTo, type BlockId, type BlockOrders } from '../game/practice.ts'
+import { BLOCK_VISIBLE, blockButtons, moveTo, type BlockId, type BlockOrders, type PracticeButton } from '../game/practice.ts'
 import MoreText from './MoreText.tsx'
 import { OneLine } from './OneLine.tsx'
 
@@ -26,8 +26,10 @@ async function saveOrder(block: BlockId, order: string[] | undefined) {
   })
 }
 
-export default function ButtonBlock({ block, text, trip, homeCity, dev, orders }: {
+export default function ButtonBlock({ block, text, trip, homeCity, dev, orders, extra }: {
   block: BlockId; text: string; trip: TripState; homeCity?: string; dev: boolean; orders?: BlockOrders
+  /** Always open buttons besides the block's own ones. */
+  extra?: PracticeButton[]
 }) {
   const [all, setAll] = useState(false)
   // The order being edited (ids of the open buttons); null outside the edit mode.
@@ -40,7 +42,7 @@ export default function ButtonBlock({ block, text, trip, homeCity, dev, orders }
   const dragging = useRef(false)
   const hold = useRef<{ timer: number; x: number; y: number } | null>(null)
 
-  const buttons = blockButtons(block, trip, dev, editing ?? orders?.[block])
+  const buttons = blockButtons(block, trip, dev, editing ?? orders?.[block], extra)
   // While editing, the page keeps the buttons where they were and only their CSS order changes: an
   // element moved in the page in the middle of a touch can lose the finger.
   const [frozen, setFrozen] = useState<string[]>([])
@@ -138,7 +140,7 @@ export default function ButtonBlock({ block, text, trip, homeCity, dev, orders }
   }, [dragId, block])
 
   function reset() {
-    arrange(blockButtons(block, trip, dev).filter((b) => b.status === 'open').map((b) => b.id))
+    arrange(blockButtons(block, trip, dev, undefined, extra).filter((b) => b.status === 'open').map((b) => b.id))
     void saveOrder(block, undefined)
   }
 

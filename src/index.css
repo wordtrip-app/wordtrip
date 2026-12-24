@@ -93,9 +93,12 @@ button:disabled, .button.disabled { opacity: 0.5; cursor: default; }
 .passage-inputs { gap: 8px; }
 .passage-inputs input.input-active { border-color: #d97706; box-shadow: 0 0 0 2px #fde68a; }
 .choice.choice-picked { border-color: var(--primary); font-weight: 700; }
+.passage-field { display: flex; flex-direction: column; gap: 4px; }
+.passage-meaning { font-size: 0.92rem; line-height: 1.35; }
+.passage-meaning .pt-line { display: block; }
 .passage-ref { display: flex; align-items: center; gap: 6px; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; }
-.tools button { flex: 1; padding: 8px; font-size: 0.9rem; }
+.tools button { flex: 1; padding: 8px; font-size: 0.9rem; background: var(--hero-bg); }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .choice { font-weight: 600; }
 .typing { display: flex; flex-direction: column; }
@@ -619,6 +622,8 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bubble-row { display: flex; align-items: flex-end; gap: 6px; }
 .bubble-row.mine { flex-direction: row-reverse; }
 .bubble-who { font-size: 1.4rem; line-height: 1; }
+.bubble-face { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); background: center 20% / cover; }
+.bubble-face.grey { filter: grayscale(1); }
 .bubble { position: relative; max-width: 82%; padding: 8px 34px 8px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); text-align: left; }
 .bubble-you { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
 .bubble-active { border-color: var(--primary); border-width: 2px; }
@@ -1069,21 +1074,24 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .whoami-played li:last-child { border-bottom: 0; }
 .whoami-note { font-size: 0.85rem; }
 .whoami-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; }
-.whoami-card { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.whoami-card { display: flex; flex-direction: column; gap: 10px; overflow: clip; }
 .whoami-card .verdict { margin: -16px -16px 0; }
-.whoami-title { display: flex; justify-content: space-between; align-items: center; font-size: 1.25rem; }
-.whoami-points { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-.whoami-points-label { margin: -12px 0 0; font-size: 0.85rem; text-align: right; }
-.whoami-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.whoami-grid button { height: 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 1.1rem; }
+.whoami-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; }
+.whoami-worth { font-size: 0.85rem; }
+.whoami-points { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+.whoami-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.whoami-grid button { height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 1rem; }
 .whoami-grid button.opened { background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: var(--primary); color: var(--primary); }
 .whoami-grid button.current { background: var(--primary); border-color: var(--primary); color: var(--primary-text); }
 .whoami-clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.whoami-clues li { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 0.95rem; }
+.whoami-clues li { background: var(--bg); border-radius: 10px; padding: 7px 10px; font-size: 0.92rem; line-height: 1.4; }
 .whoami-clues li span { color: var(--muted); font-weight: 700; margin-right: 6px; }
 .whoami-clues li.last { border: 2px solid var(--primary); }
 .whoami-clues li .pt-line { display: block; margin-top: 4px; font-size: 0.88rem; }
-.whoami-guess { width: 100%; padding: 12px; font-size: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+/* The guess stays at the bottom of the screen while the clues scroll. */
+.whoami-answer { display: flex; gap: 8px; }
+.whoami-answer button.primary { width: auto; margin: 0; padding: 10px 14px; }
+.whoami-guess { flex: 1; min-width: 0; padding: 10px 12px; font-size: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
 .whoami-rules { font-size: 0.85rem; margin: 0; }
 .whoami-big { font-size: 1.3rem; font-weight: 800; text-align: center; margin: 0; }
 .whoami-center { text-align: center; margin: 0; }
@@ -1382,6 +1390,10 @@ a.deck-row strong { color: var(--text); }
    frozen at the top with the page's name; the pages' own sticky bars go below it (--cover-h). */
 .page-cover { position: sticky; top: 0; z-index: 7; margin: -16px -16px 12px; background: var(--bg); box-shadow: 0 6px 10px -10px rgb(0 0 0 / 0.18); }
 .page-cover > img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
+/* A Who am I? deck: its square picture in the middle, over a blurred copy that fills the sides. */
+.page-cover-square { position: relative; overflow: hidden; border-radius: 0 0 18px 18px; }
+.page-cover-square::before { content: ''; position: absolute; inset: -24px; background: var(--picture) center / cover; filter: blur(16px) brightness(0.8); }
+.page-cover-square img { position: relative; display: block; height: clamp(112px, 20vh, 180px); aspect-ratio: 1; margin: 0 auto; object-fit: cover; }
 .page-cover-title { display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 8px 16px 10px; white-space: nowrap; overflow: hidden; }
 .page-cover-title small { font-size: calc(0.85rem * var(--fit, 1)); font-weight: 600; color: var(--muted); }
 .page-cover-title strong { font-size: calc(1.2rem * var(--fit, 1)); }
@@ -1446,14 +1458,16 @@ a.deck-row strong { color: var(--text); }
 .pack-head { display: flex; align-items: center; gap: 12px; }
 .pack-head h1 { margin: 0; }
 .pack-stamps { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 12px; }
-.pack-stamps a { text-decoration: none; }
-.pack-stamp { display: grid; gap: 4px; width: 92px; }
+.pack-stamp { display: grid; gap: 4px; width: 92px; padding: 0; border: 0; background: none; }
+.pack-stamp-big { display: grid; width: min(70vw, 300px); margin: 0 auto 18px; }
+.pack-stamp-big .pack-stamp-img { padding: 12px; }
+.pack-stamp-big .pack-stamp-emoji { font-size: 7rem; }
 .pack-stamp-img { aspect-ratio: 1; padding: 6px; background: radial-gradient(circle at 4px 4px, transparent 2.6px, #fffaf0 3px) -1px -1px / 8px 8px;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)); transform: rotate(-2deg); }
 .pack-stamp-img::before { content: ''; display: block; height: 100%; background: var(--stamp) center / cover; }
 .pack-stamp-emoji { display: grid; place-items: center; font-size: 2.4rem; color: initial; }
 .pack-stamp-emoji::before { content: none; }
-.pack-stamps a:nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
+.pack-stamp:nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
 .pack-stamp-name { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 👥 Os personagens: whole bodies on a soft floor, name below. */

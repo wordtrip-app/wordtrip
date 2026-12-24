@@ -1,3 +1,4 @@
+import { useBlankGuard } from './useBlankGuard.tsx'
 import { scrollToReveal } from './scrollToReveal.ts'
 import { useState } from 'react'
 import Flag from './Flag.tsx'
@@ -22,6 +23,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
   onNext: (correct: boolean) => void
 }) {
   const [typed, setTyped] = useState('')
+  const { guard, popup } = useBlankGuard()
   const [result, setResult] = useState<boolean | null>(null)
   const topic = ALL_TOPICS.find((t) => t.id === question.topic)!
   const choosing = mode === 'choice' || question.choiceOnly
@@ -52,7 +54,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
           ))}
         </div>
       ) : (
-        <form className="typing" onSubmit={(e) => { e.preventDefault(); submit(typed) }}>
+        <form className="typing" onSubmit={(e) => guard(e, () => submit(typed))}>
           <input
             autoFocus
             autoComplete="off"
@@ -65,6 +67,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
             aria-label="Sua resposta"
           />
           <button className="primary" type="submit">Responder</button>
+          {popup}
         </form>
       )) : (
         <div className="reveal" ref={scrollToReveal}>
