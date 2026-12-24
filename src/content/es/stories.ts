@@ -367,4 +367,214 @@ export const STORIES: Record<string, CityStory> = {
       es: 'Veracruz fue fundada en 1519 por Hernán Cortés. En los cafés de la ciudad, se golpea el vaso con la cuchara para pedir la leche del café lechero.',
     },
   },
+  'es:b2:01': {
+    boss: { name: 'Vulcanóloga Yaiza, do Teide', icon: '🧪', about: 'Dorme com um sismógrafo na mesa de cabeceira. Só leva você à cratera se explicar direito o que é impacto, vapor e grieta.' },
+    curiosity: {
+      pt: 'O Teide tem 3.715 metros e é a montanha mais alta da Espanha. Tenerife é uma das sete ilhas principais das Canárias, um arquipélago mais perto da África do que da Península.',
+      es: 'El Teide mide 3.715 metros y es la montaña más alta de España. Tenerife es una de las siete islas principales de Canarias, un archipiélago más cerca de África que de la Península.',
+    },
+  },
+  'es:b2:02': {
+    boss: { name: 'Don Ginés, dono dos camelos', icon: '🐫', about: 'Leva turistas pelo vulcão há quarenta anos e jura que já treinou astronauta. O camelo dele cospe em quem erra a concordância.' },
+    curiosity: {
+      pt: 'Em Lanzarote, a paisagem vulcânica é tão parecida com outros planetas que a Agência Espacial Europeia treina astronautas ali. O artista César Manrique ajudou a proteger a ilha.',
+      es: 'El paisaje volcánico de Lanzarote se parece tanto a otros planetas que la Agencia Espacial Europea entrena allí a astronautas. El artista César Manrique ayudó a proteger la isla.',
+    },
+  },
+  'es:b2:03': {
+    boss: { name: 'Chano, da chirigota', icon: '🥸', about: 'Canta sobre tudo e perdoa pouco: quem demora a responder vira letra de carnaval. Quer rir com você, e um pouco de você.' },
+    curiosity: {
+      pt: 'Cádiz é considerada uma das cidades mais antigas da Europa Ocidental, fundada pelos fenícios. No carnaval, grupos chamados chirigotas cantam letras de humor sobre a atualidade.',
+      es: 'Cádiz se considera una de las ciudades más antiguas de Europa Occidental, fundada por los fenicios. En su carnaval, grupos llamados chirigotas cantan letras de humor sobre la actualidad.',
+    },
+  },
+  'es:b2:04': {
+    boss: { name: 'Maestra Rocío, da escola de cavalos', icon: '🏇', about: 'Fala baixo com os cavalos e alto com os alunos. Só entrega a rédea a quem mostra calma, postura e um bom subjuntivo.' },
+    curiosity: {
+      pt: 'Jerez de la Frontera é famosa pelo vinho, pelos cavalos e pelo flamenco. A Real Escola Andaluza de Arte Equestre apresenta lá um espetáculo de cavalos com música.',
+      es: 'Jerez de la Frontera es famosa por el vino, los caballos y el flamenco. La Real Escuela Andaluza del Arte Ecuestre presenta allí un espectáculo de caballos con música.',
+    },
+  },
+  'es:b2:05': {
+    boss: { name: 'Curro, o bandoleiro aposentado', icon: '🤠', about: 'Garante que largou a vida de assaltos e hoje só rouba sobremesas. Conhece cada barranco, cada esconderijo e cada desculpa.' },
+    curiosity: {
+      pt: 'A Ponte Nova de Ronda foi terminada em 1793 e tem 98 metros de altura sobre o desfiladeiro do Tajo. As serras da região foram famosas pelos bandoleiros no século XIX.',
+      es: 'El Puente Nuevo de Ronda se terminó en 1793 y tiene 98 metros de altura sobre el Tajo. Las sierras de la zona fueron famosas por los bandoleros en el siglo XIX.',
+    },
+  },
+  'es:b2:06': {
+    boss: { name: 'Doña Macarena, da barraca da feira', icon: '👒', about: 'Recebe todo mundo como se fosse da família, mas repara em cada detalhe: a roupa, os modos e a hora em que você chegou.' },
+    curiosity: {
+      pt: 'A Praça da Espanha de Sevilha foi feita para a Exposição Ibero-Americana de 1929 e tem um banco de azulejos para cada província. Na Feira de Abril, as barracas se chamam casetas.',
+      es: 'La Plaza de España de Sevilla se hizo para la Exposición Iberoamericana de 1929 y tiene un banco de azulejos para cada provincia. En la Feria de Abril, las carpas se llaman casetas.',
+    },
+  },
+  'es:b2:07': {
+    boss: { name: 'Sábia Aixa, do pátio das flores', icon: '🪴', about: 'Rega duzentos vasos e nenhum preconceito. Acha que toda briga acaba com chá, sombra e uma boa pergunta.' },
+    curiosity: {
+      pt: 'A Mesquita-Catedral de Córdoba tem mais de 800 colunas. Em maio, os moradores abrem os pátios floridos à visita; a festa é Patrimônio Imaterial da Humanidade desde 2012.',
+      es: 'La Mezquita-Catedral de Córdoba tiene más de 800 columnas. En mayo, los vecinos abren sus patios floridos a las visitas; la fiesta es Patrimonio Inmaterial de la Humanidad desde 2012.',
+    },
+  },
+  'es:b2:08': {
+    boss: { name: 'Restaurador Leandro, do museu', icon: '🖌️', about: 'Reconhece um quadro falso pelo cheiro. Discute arte com paixão, mas muda de opinião se o argumento for bom.' },
+    curiosity: {
+      pt: 'Pablo Picasso nasceu em Málaga em 1881. A cidade tem um museu com as obras dele e também uma sede do Centro Pompidou, de Paris.',
+      es: 'Pablo Picasso nació en Málaga en 1881. La ciudad tiene un museo con sus obras y también una sede del Centro Pompidou de París.',
+    },
+  },
+  'es:b2:09': {
+    boss: { name: 'Zoraida, guardiã da Alhambra', icon: '🪞', about: 'Fecha os portões à noite e fala com as fontes. Conhece o nome de cada pátio e não deixa ninguém encostar no gesso.' },
+    curiosity: {
+      pt: 'A Alhambra foi palácio e fortaleza dos reis násridas. Granada, o último reino muçulmano da Península, se rendeu em 1492, o mesmo ano da viagem de Colombo.',
+      es: 'La Alhambra fue palacio y fortaleza de los reyes nazaríes. Granada, el último reino musulmán de la Península, se rindió en 1492, el mismo año del viaje de Colón.',
+    },
+  },
+  'es:b2:10': {
+    boss: { name: 'Profesora Amparo, do laboratório', icon: '🧬', about: 'De segunda a sábado programa robôs; no domingo, faz paella e mede o arroz com balança de laboratório. Não aceita palpite sem prova.' },
+    curiosity: {
+      pt: 'A Cidade das Artes e das Ciências, de Santiago Calatrava, fica no antigo leito do rio Turia, desviado depois da enchente de 1957. A paella nasceu na região de Valência.',
+      es: 'La Ciudad de las Artes y las Ciencias, de Santiago Calatrava, está en el antiguo cauce del río Turia, desviado tras la riada de 1957. La paella nació en la zona de Valencia.',
+    },
+  },
+  'es:b2:11': {
+    boss: { name: 'Nil, o DJ do pôr do sol', icon: '🎧', about: 'Toca até o sol nascer e dorme até o sol se pôr. Diz que a noite revela quem a pessoa é, principalmente às seis da manhã.' },
+    curiosity: {
+      pt: 'A cidade antiga de Ibiza, Dalt Vila, é Patrimônio da Humanidade desde 1999. Nos anos 60, a ilha atraiu muitos hippies, e os mercadinhos deles existem até hoje.',
+      es: 'La ciudad antigua de Ibiza, Dalt Vila, es Patrimonio de la Humanidad desde 1999. En los años sesenta, la isla atrajo a muchos hippies, y sus mercadillos siguen existiendo.',
+    },
+  },
+  'es:b2:12': {
+    boss: { name: 'Señora Bonet, da imobiliária', icon: '🏘️', about: 'Vende casa com vista para o mar mesmo quando o mar está a dez quilômetros. Negocia o contrato vírgula por vírgula.' },
+    curiosity: {
+      pt: 'A Catedral de Palma, chamada La Seu, fica ao lado do mar e tem uma das maiores rosáceas góticas do mundo. Antoni Gaudí trabalhou na reforma dela no começo do século XX.',
+      es: 'La Catedral de Palma, llamada La Seu, está junto al mar y tiene uno de los rosetones góticos más grandes del mundo. Antoni Gaudí trabajó en su reforma a principios del siglo XX.',
+    },
+  },
+  'es:b2:13': {
+    boss: { name: 'Arquiteta Montse, das obras sem fim', icon: '📐', about: 'Trabalha numa obra que começou antes de a avó dela nascer. Tem paciência com pedra e nenhuma com quem responde pela metade.' },
+    curiosity: {
+      pt: 'A construção da Sagrada Família começou em 1882. Antoni Gaudí trabalhou nela por mais de 40 anos e está enterrado na cripta da igreja.',
+      es: 'La construcción de la Sagrada Familia empezó en 1882. Antoni Gaudí trabajó en ella más de cuarenta años y está enterrado en la cripta de la iglesia.',
+    },
+  },
+  'es:b2:14': {
+    boss: { name: 'Irmão Pau, do mosteiro', icon: '🧘', about: 'Passou um ano sem falar e agora escolhe cada palavra. Escuta até o fim, espera um pouco e só então discorda.' },
+    curiosity: {
+      pt: 'O mosteiro de Montserrat guarda a imagem de La Moreneta, a Virgem negra, padroeira da Catalunha. O coro de meninos, a Escolania, é um dos mais antigos da Europa.',
+      es: 'El monasterio de Montserrat guarda la imagen de La Moreneta, la Virgen negra, patrona de Cataluña. Su coro de niños, la Escolanía, es uno de los más antiguos de Europa.',
+    },
+  },
+  'es:b2:15': {
+    boss: { name: 'Doutor Dalmau, do bigode', icon: '🥚', about: 'Atende os pacientes deitado no divã, enquanto eles ficam de pé. Interpreta sonhos, relógios moles e principalmente os seus erros.' },
+    curiosity: {
+      pt: 'Salvador Dalí viveu em Portlligat, ao lado de Cadaqués, numa casa feita de várias cabanas de pescadores. Hoje a casa é um museu e se visita com reserva.',
+      es: 'Salvador Dalí vivió en Portlligat, al lado de Cadaqués, en una casa hecha con varias barracas de pescadores. Hoy la casa es un museo y se visita con reserva.',
+    },
+  },
+  'es:b2:16': {
+    boss: { name: 'Jordi, o instrutor de esqui', icon: '🎿', about: 'Desce a montanha de costas e faz compras com a mesma velocidade. Sabe o preço de tudo dos dois lados da fronteira.' },
+    curiosity: {
+      pt: 'Andorra é um dos menores países da Europa e tem dois chefes de Estado: o bispo de Urgell e o presidente da França. A língua oficial é o catalão, mas quase todos falam espanhol.',
+      es: 'Andorra es uno de los países más pequeños de Europa y tiene dos jefes de Estado: el obispo de Urgell y el presidente de Francia. La lengua oficial es el catalán, pero casi todos hablan español.',
+    },
+  },
+  'es:b2:17': {
+    boss: { name: 'Guia Agustina, dos cercos', icon: '🧨', about: 'Conta a guerra como se tivesse estado lá e pede sempre a mesma coisa: que ninguém esqueça e que ninguém repita.' },
+    curiosity: {
+      pt: 'Zaragoza resistiu a dois cercos do exército de Napoleão, em 1808 e 1809. A Basílica do Pilar fica à beira do rio Ebro, onde sopra um vento frio e forte, o cierzo.',
+      es: 'Zaragoza resistió dos sitios del ejército de Napoleón, en 1808 y 1809. La Basílica del Pilar está a orillas del Ebro, donde sopla un viento frío y fuerte, el cierzo.',
+    },
+  },
+  'es:b2:18': {
+    boss: { name: 'Dona Begoña, da adega', icon: '🍇', about: 'Quinta geração da adega. Prova o vinho, prova o cliente e só fecha negócio depois do terceiro gole.' },
+    curiosity: {
+      pt: 'La Rioja é a região de vinhos mais famosa da Espanha. No mosteiro de San Millán, um monge escreveu nas margens de um livro algumas das palavras mais antigas da nossa família de línguas em solo espanhol.',
+      es: 'La Rioja es la región de vinos más famosa de España. En el monasterio de San Millán, un monje escribió en los márgenes de un libro algunas de las palabras más antiguas en una lengua romance de España.',
+    },
+  },
+  'es:b2:19': {
+    boss: { name: 'Doutora Edurne, do pronto-socorro', icon: '🚑', about: 'Em julho não dorme. Costura, enfaixa e dá bronca, sempre nessa ordem, em quem corre na frente de touro.' },
+    curiosity: {
+      pt: 'A festa de San Fermín vai de 6 a 14 de julho. O escritor Ernest Hemingway a tornou famosa no mundo com o romance O Sol Também se Levanta, de 1926.',
+      es: 'Las fiestas de San Fermín van del 6 al 14 de julio. El escritor Ernest Hemingway las hizo famosas en el mundo con la novela Fiesta, de 1926.',
+    },
+  },
+  'es:b2:20': {
+    boss: { name: 'Diretora Ainhoa, do festival', icon: '🎬', about: 'Corta cena, corta conversa e corta queijo. Dá um papel no próximo filme a quem defender bem a própria opinião.' },
+    curiosity: {
+      pt: 'O Festival de Cinema de San Sebastián existe desde 1953. Em basco, a cidade se chama Donostia. Nos bares do bairro antigo, os petiscos são os pintxos.',
+      es: 'El Festival de Cine de San Sebastián existe desde 1953. En euskera, la ciudad se llama Donostia. En los bares de la parte vieja, las tapas se llaman pintxos.',
+    },
+  },
+  'es:b2:21': {
+    boss: { name: 'Dom Iñaki, do estaleiro', icon: '🏭', about: 'Começou soldando navios e terminou dirigindo a empresa. Respeita quem negocia olhando nos olhos e detesta palavra bonita sem número.' },
+    curiosity: {
+      pt: 'O Museu Guggenheim de Bilbao, de Frank Gehry, abriu em 1997 e é coberto de titânio. A aranha gigante ao lado dele, Maman, é da artista Louise Bourgeois.',
+      es: 'El Museo Guggenheim de Bilbao, de Frank Gehry, abrió en 1997 y está cubierto de titanio. La araña gigante que hay al lado, Maman, es de la artista Louise Bourgeois.',
+    },
+  },
+  'es:b2:22': {
+    boss: { name: 'Arqueóloga Nela, da caverna', icon: '🏺', about: 'Escova um osso por três semanas sem reclamar. Desconfia de toda teoria, começando pelas próprias.' },
+    curiosity: {
+      pt: 'As pinturas de Altamira foram descobertas em 1879, graças a uma menina de oito anos, María, que viu os "bois" no teto. Durante anos, os especialistas não acreditaram que fossem pré-históricas.',
+      es: 'Las pinturas de Altamira se descubrieron en 1879 gracias a una niña de ocho años, María, que vio los "bueyes" en el techo. Durante años, los expertos no creyeron que fueran prehistóricas.',
+    },
+  },
+  'es:b2:23': {
+    boss: { name: 'Pastor Pelayo, do queijo azul', icon: '🐐', about: 'Fala mais com as cabras do que com gente. Defende o lobo de manhã, as ovelhas à tarde e o queijo a qualquer hora.' },
+    curiosity: {
+      pt: 'Os Picos de Europa foram, em 1918, o primeiro parque nacional da Espanha. O queijo de Cabrales amadurece em cavernas naturais da montanha.',
+      es: 'Los Picos de Europa fueron, en 1918, el primer parque nacional de España. El queso de Cabrales madura en cuevas naturales de la montaña.',
+    },
+  },
+  'es:b2:24': {
+    boss: { name: 'Uxía, a peregrina veterana', icon: '🎒', about: 'Já fez o Caminho onze vezes e ainda se perde na mesma esquina. Divide o pão, o esparadrapo e os conselhos.' },
+    curiosity: {
+      pt: 'Todos os anos, centenas de milhares de peregrinos chegam a Santiago de Compostela. Para receber o certificado, a compostela, é preciso andar pelo menos os últimos 100 quilômetros.',
+      es: 'Cada año, cientos de miles de peregrinos llegan a Santiago de Compostela. Para recibir el certificado, la compostela, hay que caminar al menos los últimos cien kilómetros.',
+    },
+  },
+  'es:b2:25': {
+    boss: { name: 'Juíza Urraca, do tribunal', icon: '⚖️', about: 'Ouve os dois lados e depois mais um. Dá a sentença em voz baixa, e ninguém nunca pediu para ela repetir.' },
+    curiosity: {
+      pt: 'As Cortes de León, de 1188, são consideradas o testemunho mais antigo do sistema parlamentar europeu. A catedral da cidade tem cerca de 1.800 metros quadrados de vitrais.',
+      es: 'Las Cortes de León, de 1188, se consideran el testimonio más antiguo del sistema parlamentario europeo. La catedral de la ciudad tiene unos 1.800 metros cuadrados de vidrieras.',
+    },
+  },
+  'es:b2:26': {
+    boss: { name: 'Catedrático Don Fermín, da universidade', icon: '🎓', about: 'Reprova com elegância e aprova com um suspiro. Exige argumento, fonte e exemplo, até para pedir um café.' },
+    curiosity: {
+      pt: 'A Universidade de Salamanca foi fundada em 1218. Na fachada há uma rã em cima de uma caveira: diz a tradição que quem a encontra sem ajuda passa nas provas.',
+      es: 'La Universidad de Salamanca se fundó en 1218. En su fachada hay una rana sobre una calavera: dice la tradición que quien la encuentra sin ayuda aprueba los exámenes.',
+    },
+  },
+  'es:b2:27': {
+    boss: { name: 'Irmã Remedios, do convento', icon: '📜', about: 'Responde cartas de desconhecidos há trinta anos. Lê o que você sente antes de você achar a palavra.' },
+    curiosity: {
+      pt: 'A muralha de Ávila tem cerca de 2,5 quilômetros e 87 torres. Na cidade nasceu, em 1515, Santa Teresa de Jesus, uma das grandes escritoras da língua espanhola.',
+      es: 'La muralla de Ávila mide unos 2,5 kilómetros y tiene 87 torres. En la ciudad nació, en 1515, Santa Teresa de Jesús, una de las grandes escritoras en lengua española.',
+    },
+  },
+  'es:b2:28': {
+    boss: { name: 'Engenheiro Marcelo, do aqueduto', icon: '🧱', about: 'Mede tudo duas vezes, até o açúcar. Admira os romanos e reclama de qualquer obra que dure menos de mil anos.' },
+    curiosity: {
+      pt: 'O aqueduto de Segóvia foi construído pelos romanos com blocos de granito sem argamassa. Diz a lenda que o diabo o fez numa noite. Tem 28 metros no ponto mais alto.',
+      es: 'El acueducto de Segovia lo construyeron los romanos con bloques de granito sin mortero. Dice la leyenda que lo hizo el diablo en una noche. Mide 28 metros en su punto más alto.',
+    },
+  },
+  'es:b2:29': {
+    boss: { name: 'Paloma, a âncora do telejornal', icon: '📺', about: 'Faz a pergunta que ninguém quer responder e espera em silêncio. Confere tudo três vezes, inclusive o seu nome.' },
+    curiosity: {
+      pt: 'O Museu do Prado abriu em 1819 e guarda As Meninas, de Velázquez. Na Porta do Sol fica o Quilômetro Zero das estradas da Espanha, e ali os madrilenhos comem as doze uvas do Ano-Novo.',
+      es: 'El Museo del Prado abrió en 1819 y guarda Las meninas, de Velázquez. En la Puerta del Sol está el Kilómetro Cero de las carreteras de España, y allí los madrileños comen las doce uvas de Nochevieja.',
+    },
+  },
+  'es:b2:30': {
+    boss: { name: 'Mestre Ramiro, da forja de espadas', icon: '⚒️', about: 'Bate o ferro e conta histórias no mesmo ritmo. É a última conversa antes de Dom Quixote, e ele quer saber se você está pronto para sonhar em espanhol.' },
+    curiosity: {
+      pt: 'Toledo é chamada de cidade das três culturas, porque cristãos, judeus e muçulmanos conviveram ali. O pintor El Greco viveu na cidade até morrer, em 1614.',
+      es: 'A Toledo la llaman la ciudad de las tres culturas, porque allí convivieron cristianos, judíos y musulmanes. El pintor El Greco vivió en la ciudad hasta su muerte, en 1614.',
+    },
+  },
 }

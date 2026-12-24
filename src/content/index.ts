@@ -133,6 +133,16 @@ import { phase47 as spanish47 } from './es/phases/47-guanajuato.ts'
 import { phase48 as spanish48 } from './es/phases/48-teotihuacan.ts'
 import { phase49 as spanish49 } from './es/phases/49-puebla.ts'
 import { phase50 as spanish50 } from './es/phases/50-veracruz.ts'
+import { phase51 as spanish51 } from './es/phases/51-tenerife.ts'
+import { phase52 as spanish52 } from './es/phases/52-lanzarote.ts'
+import { phase53 as spanish53 } from './es/phases/53-cadiz.ts'
+import { phase54 as spanish54 } from './es/phases/54-jerez.ts'
+import { phase55 as spanish55 } from './es/phases/55-ronda.ts'
+import { phase56 as spanish56 } from './es/phases/56-sevilha.ts'
+import { phase57 as spanish57 } from './es/phases/57-cordoba.ts'
+import { phase58 as spanish58 } from './es/phases/58-malaga.ts'
+import { phase59 as spanish59 } from './es/phases/59-granada.ts'
+import { phase60 as spanish60 } from './es/phases/60-valencia.ts'
 import { withNumberAccepted } from '../study/number.ts'
 import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
@@ -145,6 +155,7 @@ const spanishPhases: Phase[] = [
   spanish21, spanish22, spanish23, spanish24, spanish25, spanish26, spanish27, spanish28, spanish29, spanish30,
   spanish31, spanish32, spanish33, spanish34, spanish35, spanish36, spanish37, spanish38, spanish39, spanish40,
   spanish41, spanish42, spanish43, spanish44, spanish45, spanish46, spanish47, spanish48, spanish49, spanish50,
+  spanish51, spanish52, spanish53, spanish54, spanish55, spanish56, spanish57, spanish58, spanish59, spanish60,
 ]
 
 export const phases = isSpanish ? spanishPhases : englishPhases

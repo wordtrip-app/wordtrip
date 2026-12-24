@@ -79,7 +79,7 @@ describe('Spanish cards', () => {
       expect(e.pt).toBeTruthy()
       const a = e.answer.toLowerCase()
       expect(e.text.toLowerCase().split(/[^\p{L}_]+/u).includes(a), 'the sentence gives the answer away').toBe(false)
-      const fits = a === s.lemma || spanishSlot(s.lemma, a) !== null
+      const fits = a === s.lemma.toLowerCase() || spanishSlot(s.lemma, a) !== null
       expect(fits, `${e.answer} is a form of ${s.lemma}`).toBe(true)
       expect(before.has(a), `the definition gives "${a}" away`).toBe(false)
       // The options: three, different, and never the answer.

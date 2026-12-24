@@ -8,7 +8,7 @@ export type SpanishSlot = `es:${string}`
 
 /** Plurals that gain an accent mark, because the stress stays on the same syllable. */
 const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
-  carácter: 'caracteres', menú: 'menús', récord: 'récords',
+  carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips',
 }
 
 /** Plural: casa → casas, ciudad → ciudades, vez → veces. */
@@ -37,7 +37,7 @@ export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar'
 export const PLURAL_ONLY = new Set(['vacaciones'])
 
 /** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, encantador → encantadora, musulmán → musulmana, grande → grande. */
-export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/dor$/, 'dora').replace(/mán$/, 'mana')
+export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/([dt]or)$/, '$1a').replace(/mán$/, 'mana')
 
 /** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
 const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran',
