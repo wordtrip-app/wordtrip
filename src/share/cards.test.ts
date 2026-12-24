@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { achievementCard, APP_URL, postcardCard, weeklyCard } from './cards.ts'
+import { achievementCard, APP_URL, postcardCard, weeklyCard, withAppLink } from './cards.ts'
 
 describe('share cards', () => {
+  it('adds the link of the app to a message without one, and only then', () => {
+    expect(withAppLink('Foto do álbum!')).toBe(`Foto do álbum! ${APP_URL}`)
+    expect(withAppLink(`Duelo: ${APP_URL}#/duelo?d=x`)).toBe(`Duelo: ${APP_URL}#/duelo?d=x`)
+  })
+
   it('builds a postcard with the boss and a link to the app', () => {
     const card = postcardCard({ name: 'Buenos Aires', icon: '💃', landmark: 'Tango em San Telmo', number: 13 }, 'Don Carlitos', 'Montevidéu')
     expect(card.title).toBe('Partindo de Buenos Aires rumo a Montevidéu!')

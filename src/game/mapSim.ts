@@ -13,13 +13,15 @@ export interface SimStop {
   /** The test beaten at this stop, as saved in the attempts table (the Final Boss has two rounds). */
   ids: string[]
   label: string
+  /** City number, for the stops that are a city boss. */
+  city?: number
 }
 
 /** Every boss in the order the trip meets them: 80 cities, 4 customs and the Final Boss. */
 export function simStops(route: City[]): SimStop[] {
   const stops: SimStop[] = []
   for (const city of route) {
-    stops.push({ ids: [city.phaseId], label: `${city.number}. ${city.name}` })
+    stops.push({ ids: [city.phaseId], label: `${city.number}. ${city.name}`, city: city.number })
     if (isLegEnd(city, route)) stops.push({ ids: [customsId(city.cefr)], label: `🛂 Aduana do ${city.cefr}` })
   }
   stops.push({ ids: FINAL_ROUNDS.map((r) => finalRoundId(r.n)), label: 'Chefão Final' })
@@ -32,6 +34,12 @@ export function stopsBeaten(stops: SimStop[], attempts: BossAttempt[]): number {
   const open = stops.findIndex((s) => !s.ids.every((id) => beaten.has(id)))
   return open < 0 ? stops.length : open
 }
+
+/** How many city bosses the first `count` stops hold (the number typed in the simulator). */
+export const citiesAt = (stops: SimStop[], count: number): number => stops.slice(0, count).filter((s) => s.city !== undefined).length
+
+/** The stop right after beating city `n` (0 = nothing beaten), with a customs after it still ahead. */
+export const stopAfterCity = (stops: SimStop[], n: number): number => stops.findIndex((s) => s.city === n) + 1
 
 /** Whether the simulator stands in for this attempt (the CNH, packs and placement stay as they are). */
 export const isMapAttempt = (attempt: BossAttempt, route: City[]): boolean =>

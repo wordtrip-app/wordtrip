@@ -1,8 +1,11 @@
+import { withAppLink } from './cards.ts'
+
 // Sharing a ready-made message (the invites of the Caravana).
 
 /** Opens the phone's share sheet with the text, or WhatsApp when there is none. Returns a note to
  *  show, or '' when there is nothing to say. */
-export async function shareText(text: string): Promise<string> {
+export async function shareText(message: string): Promise<string> {
+  const text = withAppLink(message)
   try {
     if (navigator.share) {
       await navigator.share({ text })

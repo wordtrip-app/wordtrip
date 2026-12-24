@@ -8,6 +8,9 @@ export const APP_URL = typeof window !== 'undefined' && window.location.protocol
   ? new URL(import.meta.env.BASE_URL, window.location.origin).href
   : 'https://wordtrip-app.github.io/wordtrip/'
 
+/** The message with the app's link at the end, unless it already has one. Every message shared goes through here. */
+export const withAppLink = (text: string): string => (text.includes(APP_URL) ? text : `${text} ${APP_URL}`)
+
 export interface ShareCard {
   emoji: string
   eyebrow: string

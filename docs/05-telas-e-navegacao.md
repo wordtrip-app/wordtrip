@@ -378,6 +378,7 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
   arrasta). A roda sozinha rola como em qualquer página (o mapa e depois a página). Os alfinetes mantêm o
   tamanho e se afastam.
 - **🧪 Simular:** régua com as 85 provas do mapa, na ordem (80 cidades, 4 aduanas e o Chefão Final),
+  e um campo para digitar o número exato de chefões de cidade (no fim de um trecho, o botão 🛂 diz se a Aduana também foi vencida),
   para ver o app em qualquer ponto da viagem. Vale no app todo, até o ↺, mesmo trocando de tela ou
   recarregando: cadeados da Autoescola, do Painel e da Garagem, roteiro, álbum e 📢 Quadro de avisos
   (os avisos do último chefão simulado voltam como novos). Fora do mapa, uma faixa no topo lembra que

@@ -1,3 +1,5 @@
+import { withAppLink } from './cards.ts'
+
 /**
  * Shares a .txt file through the phone's share sheet, or downloads it where that isn't possible
  * (most computers). Must run straight from a tap, or the phone refuses the share sheet.
@@ -6,7 +8,7 @@ export async function shareTextFile(name: string, content: string, message: stri
   const file = new File([content], name, { type: 'text/plain' })
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], text: message })
+      await navigator.share({ files: [file], text: withAppLink(message) })
       return 'shared'
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled' // the learner closed the share sheet
