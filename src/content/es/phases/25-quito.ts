@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { quitoTalk } from '../phrases/b1-quito.ts'
 
 // City 25: Quito. The middle of the world: places, directions and measures on a line drawn on the
 // ground.
@@ -541,4 +542,5 @@ export const phase25: Phase = {
       ],
     }),
   ],
+  ...quitoTalk,
 }

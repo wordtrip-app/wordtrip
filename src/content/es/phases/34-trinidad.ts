@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { trinidadTalk } from '../phrases/b1-trinidad.ts'
 
 // City 34: Trinidad. Cobbled streets and old houses: furniture, tools, repairs and neighbors.
 
@@ -538,4 +539,5 @@ export const phase34: Phase = {
       ],
     }),
   ],
+  ...trinidadTalk,
 }

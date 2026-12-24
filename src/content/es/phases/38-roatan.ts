@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { roatanTalk } from '../phrases/b1-roatan.ts'
 
 // City 38: Roatán. A first dive on the reef: the senses, training, calm and safety.
 
@@ -529,4 +530,5 @@ export const phase38: Phase = {
       ],
     }),
   ],
+  ...roatanTalk,
 }

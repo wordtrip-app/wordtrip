@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { guanajuatoTalk } from '../phrases/b1-guanajuato.ts'
 
 // City 47: Guanajuato. A colorful city built by silver: work, factories, money and business.
 
@@ -527,4 +528,5 @@ export const phase47: Phase = {
       note: 'Na Espanha, colega também é "amigo, parceiro" (informal).',
     }),
   ],
+  ...guanajuatoTalk,
 }

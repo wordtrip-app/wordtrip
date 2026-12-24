@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { barranquillaTalk } from '../phrases/b1-barranquilla.ts'
 
 // City 28: Barranquilla. Carnival: music, costumes, dancing and applause.
 
@@ -532,4 +533,5 @@ export const phase28: Phase = {
       ],
     }),
   ],
+  ...barranquillaTalk,
 }

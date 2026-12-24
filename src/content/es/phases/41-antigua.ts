@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { antiguaTalk } from '../phrases/b1-antigua.ts'
 
 // City 41: Antigua. The world capital of Spanish classes: school, grammar and learning.
 
@@ -526,4 +527,5 @@ export const phase41: Phase = {
       ],
     }),
   ],
+  ...antiguaTalk,
 }

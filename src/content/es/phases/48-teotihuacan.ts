@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { teotihuacanTalk } from '../phrases/b1-teotihuacan.ts'
 
 // City 48: Teotihuacán. The city nobody can name: causes, theories, ideas and how to argue them.
 
@@ -536,4 +537,5 @@ export const phase48: Phase = {
       ],
     }),
   ],
+  ...teotihuacanTalk,
 }

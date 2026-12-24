@@ -1,4 +1,5 @@
-import type { Cefr, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import type { Cefr, Dialogue, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import { dialogue } from '../helpers.ts'
 import { spanishIpa } from './ipa.ts'
 
 const POS_CODE: Record<PartOfSpeech, string> = {
@@ -58,4 +59,42 @@ export const spanishSense = (cefr: Cefr) => (lemma: string, pos: PartOfSpeech, f
     area: 'general',
     note: f.note,
   }
+}
+
+interface SpanishPhraseFields {
+  /** When the phrase is used, in Spanish. */
+  definition: string
+  /** The situation in Portuguese, shown from the start. */
+  definitionPt: string
+  translationPt: string
+  english: string
+  /** The phrase in a sentence: the blank is one word of the phrase, with its own three wrong options. */
+  example: Omit<GapSentence, 'tense'> & { wrong: string[] }
+  note?: string
+  topics: Topic[]
+}
+
+/** An everyday phrase, with an id like `es:phr:queda-lejos-de-aqui`. */
+export const spanishPhrase = (cefr: Cefr) => (text: string, f: SpanishPhraseFields): Sense => ({
+  id: `es:phr:${spanishSlug(text)}`,
+  familyId: `es:fam:phr:${spanishSlug(text)}`,
+  lemma: text, pos: 'expression', cefr,
+  ipaUS: spanishIpa(text, 'latin'),
+  ipaUK: spanishIpa(text, 'spain'),
+  definition: f.definition,
+  definitionPt: f.definitionPt,
+  translationPt: f.translationPt,
+  english: f.english,
+  examples: [f.example],
+  synonyms: [],
+  topics: f.topics,
+  area: 'general',
+  kind: 'phrase',
+  note: f.note,
+})
+
+/** A city's mini-dialogue, one card with an id like `es:dlg:quito-centro`. */
+export const spanishDialogue = (key: string, title: string, f: { cefr: Cefr; summaryPt: string; topics: Topic[]; dialogue: Dialogue }): Sense => {
+  const english = dialogue(key, title, f)
+  return { ...english, id: `es:dlg:${spanishSlug(key)}`, familyId: `es:fam:dlg:${spanishSlug(key)}` }
 }

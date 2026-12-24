@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { pueblaTalk } from '../phrases/b1-puebla.ts'
 
 // City 49: Puebla. The oldest public library in the Americas: books, characters and a good crime
 // story.
@@ -528,4 +529,5 @@ export const phase49: Phase = {
       ],
     }),
   ],
+  ...pueblaTalk,
 }

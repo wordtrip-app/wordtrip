@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { losRoquesTalk } from '../phrases/b1-los-roques.ts'
 
 // City 30: Los Roques. An archipelago of white sand: sea, fishing, boats and the calm of the
 // islands.
@@ -531,4 +532,5 @@ export const phase30: Phase = {
       ],
     }),
   ],
+  ...losRoquesTalk,
 }

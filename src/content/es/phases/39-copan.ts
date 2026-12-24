@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { copanTalk } from '../phrases/b1-copan.ts'
 
 // City 39: Copán. The longest carved text of the Maya world: archaeology, signs and how we know
 // things.
@@ -526,4 +527,5 @@ export const phase39: Phase = {
       ],
     }),
   ],
+  ...copanTalk,
 }

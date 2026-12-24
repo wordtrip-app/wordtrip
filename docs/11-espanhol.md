@@ -2,7 +2,8 @@
 
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
-cidades 1 a 50 (os trechos A1, A2 e B1 inteiros, 2.500 palavras) e as Aduanas do A1, do A2 e do B1**, só
+cidades 1 a 50 (os trechos A1, A2 e B1 inteiros, 2.500 palavras, com as frases e os
+diálogos do B1) e as Aduanas do A1, do A2 e do B1**, só
 no modo desenvolvedor. Cidade nova só com ordem do dono do projeto. As 80 cidades vêm primeiro, porque são a base do resto; só depois
 delas começam a Autoescola, o Painel, a lojinha, as imagens e o mapa.
 
@@ -76,6 +77,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/es) de cada cidade, fiscais das Aduanas, Chefão Final |
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('B1')` (o nível) e `x(...)` de `helpers.ts` |
+| `phrases/<nível>-<cidade>.ts` | frases do dia a dia, mini-diálogos e conversas do chefão (a partir da cidade 22) |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts` | plural, feminino, forma curta (buen) e a forma pedida pela frase |
 | `english.ts`, `englishIpa.ts` | a palavra em inglês do card: o que falar e o IPA americano (tabela gerada por `scripts/build-english-ipa.mjs`) |
@@ -102,9 +104,24 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
   do presente; só escreva `subjuntivo` à mão quando ele fugir disso (sea, vaya, reúna).
 - **Substantivo sem plural usado** (gasolina, soledad) entra em `COLLECTIVE`, em `forms.ts`.
 
+### Frases, mini-diálogos e conversas do chefão
+
+Igual ao inglês (ver [08-conteudo.md](08-conteudo.md)): cidades 22 a 24 (fim do A2) têm 5 frases do dia a dia; **toda cidade
+do B1 tem 10 frases, 3 mini-diálogos e 3 conversas do chefão**. Por isso, a partir da cidade 25 o chefão é uma
+conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho (Veracruz) tem conversas mais longas.
+
+- **Ids:** `es:phr:<frase>` (cada frase só em uma cidade) e `es:dlg:<cidade-cena>`.
+- **Lacuna:** é sempre uma palavra da lição da cidade, e a fala repete pelo menos 3 palavras seguidas de uma
+  frase da lição. A resposta não aparece no resto da fala.
+- **Opções erradas** são escritas à mão, 3 por lacuna: nunca uma que também caberia na fala (sinônimo, outro
+  tempo que faça sentido).
+- **B2 (cidades 51 a 80), desde o começo:** cerca de 15 expressões, 1 diálogo longo e 2 conversas de
+  argumentação por cidade (3 na última).
+
 ### Como adicionar uma cidade
 
-1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `content/index.ts` (`spanishPhases`).
+1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `content/index.ts` (`spanishPhases`). No B1 e
+   no B2, também `phrases/<nível>-<cidade>.ts`.
 2. Some 1 ao trecho em `SHIPPED` (`journey.ts`) e escreva a história em `stories.ts`.
 3. Rode `build-english-ipa.mjs` (o arquivo do CMU e o comando estão no topo do script).
 4. Rode os testes (`es/spanish.test.ts` confere quantidade, formas, opções e respostas escondidas).

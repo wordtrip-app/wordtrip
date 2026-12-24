@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { lagoAtitlanTalk } from '../phrases/b1-lago-atitlan.ts'
 
 // City 42: Lake Atitlán. Weavers in every village: clothes, fabrics and shopping.
 
@@ -538,4 +539,5 @@ export const phase42: Phase = {
       ],
     }),
   ],
+  ...lagoAtitlanTalk,
 }

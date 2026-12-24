@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { santoDomingoTalk } from '../phrases/b1-santo-domingo.ts'
 
 // City 33: Santo Domingo. The first cathedral in the Americas: faith, empires and five centuries of
 // history.
@@ -530,4 +531,5 @@ export const phase33: Phase = {
       ],
     }),
   ],
+  ...santoDomingoTalk,
 }

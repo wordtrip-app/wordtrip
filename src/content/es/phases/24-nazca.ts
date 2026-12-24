@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { nazcaTalk } from '../phrases/a2-nazca.ts'
 
 // City 24: Nazca. The lines seen from a small plane: science, technology, measures and information,
 // before the second customs.
@@ -544,4 +545,5 @@ export const phase24: Phase = {
       ],
     }),
   ],
+  ...nazcaTalk,
 }

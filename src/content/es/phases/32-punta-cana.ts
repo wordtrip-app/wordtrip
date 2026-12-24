@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { puntaCanaTalk } from '../phrases/b1-punta-cana.ts'
 
 // City 32: Punta Cana. A beach hotel under the palms: booking, comfort, service and complaints.
 
@@ -529,4 +530,5 @@ export const phase32: Phase = {
       ],
     }),
   ],
+  ...puntaCanaTalk,
 }

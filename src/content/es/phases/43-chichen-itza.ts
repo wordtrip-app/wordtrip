@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { chichenItzaTalk } from '../phrases/b1-chichen-itza.ts'
 
 // City 43: Chichén Itzá. A pyramid that is a calendar: time, dates and numbers.
 
@@ -539,4 +540,5 @@ export const phase43: Phase = {
       ],
     }),
   ],
+  ...chichenItzaTalk,
 }

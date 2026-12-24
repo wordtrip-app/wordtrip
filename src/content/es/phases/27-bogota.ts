@@ -1,5 +1,6 @@
 import type { Phase } from '../../types.ts'
 import { spanishSense, x } from '../helpers.ts'
+import { bogotaTalk } from '../phrases/b1-bogota.ts'
 
 // City 27: Bogotá. The capital wakes up reading the paper: politics, university, press and public
 // opinion.
@@ -531,4 +532,5 @@ export const phase27: Phase = {
       ],
     }),
   ],
+  ...bogotaTalk,
 }
