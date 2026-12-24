@@ -246,7 +246,7 @@ const VERBS: Record<string, VerbSpec> = {
   infringir: { yo: 'infrinjo' }, restringir: { yo: 'restrinjo' }, entretener: likeTener('entre'),
   guiar: { presente: ['guío', 'guías', 'guía', 'guiamos', 'guiáis', 'guían'] },
   esquiar: { presente: ['esquío', 'esquías', 'esquía', 'esquiamos', 'esquiáis', 'esquían'] }, tropezar: { stem: 'ie' },
-  concebir: { stem: 'i', weak: 'concib' }, regular: {}, requerir: { stem: 'ie', weak: 'requir' }, confundir: {}, evadir: {}, reconstruir: withY('reconstru'),
+  concebir: { stem: 'i', weak: 'concib' }, requerir: { stem: 'ie', weak: 'requir' }, confundir: {}, evadir: {}, reconstruir: withY('reconstru'),
   fluir: withY('flu'), exhibir: {}, excavar: {}, extinguir: { yo: 'extingo' },
   roer: { preterito: ['roí', 'roíste', 'royó', 'roímos', 'roísteis', 'royeron'], gerundio: 'royendo', participio: 'roído' }, esforzar: { stem: 'ue' },
   forjar: {},

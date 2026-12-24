@@ -8,7 +8,7 @@ export type SpanishSlot = `es:${string}`
 
 /** Plurals that gain an accent mark, because the stress stays on the same syllable. */
 const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
-  carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips',
+  carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips', volumen: 'volúmenes',
 }
 
 /** Plural: casa → casas, ciudad → ciudades, vez → veces. */
