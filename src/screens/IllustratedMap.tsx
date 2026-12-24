@@ -10,7 +10,7 @@ import { phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
 import { routeProgress } from '../game/progress.ts'
 import { customsPassed } from '../game/customs.ts'
-import { simStops, stopsBeaten, type SimStop } from '../game/mapSim.ts'
+import { citiesAt, simStops, stopAfterCity, stopsBeaten, type SimStop } from '../game/mapSim.ts'
 import { endSimulation, simulateTrip } from '../db/devSimulation.ts'
 import { useSimulatedStop } from '../devSim.ts'
 import { finalTrophy } from '../game/finalBoss.ts'
@@ -176,22 +176,38 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
  */
 function Simulator({ stops, beaten }: { stops: SimStop[]; beaten: number }) {
   const simulated = useSimulatedStop()
-  // While the finger drags, only the label moves; the trip changes when it rests.
-  const [dragged, setDragged] = useState<number | null>(null)
+  // While the finger drags or the number is typed, only the slider and the field move; the trip changes after a pause.
+  const [wanted, setWanted] = useState<{ stop: number; wait: number } | null>(null)
+  // What is in the field while it is being edited (it can be empty for a moment).
+  const [typed, setTyped] = useState<string | null>(null)
   useEffect(() => {
-    if (dragged === null) return
-    const timer = window.setTimeout(() => { void simulateTrip(dragged).then(() => setDragged((d) => (d === dragged ? null : d))) }, 250)
+    if (!wanted) return
+    const timer = window.setTimeout(() => { void simulateTrip(wanted.stop).then(() => setWanted((w) => (w === wanted ? null : w))) }, wanted.wait)
     return () => window.clearTimeout(timer)
-  }, [dragged])
-  const at = dragged ?? simulated
+  }, [wanted])
+  const at = wanted?.stop ?? simulated ?? beaten
+  const cities = citiesAt(stops, at)
+  const cityStop = stopAfterCity(stops, cities)
+  const customsNext = cities > 0 && stops[cityStop]?.city === undefined
+  const type = (text: string) => {
+    setTyped(text)
+    const n = Number(text)
+    if (text !== '' && Number.isInteger(n) && n >= 0 && n <= LAST_CITY) setWanted({ stop: stopAfterCity(stops, n), wait: 500 })
+  }
   return (
     <div className="imap-sim">
       <label>
         🧪 Simular:
-        <input type="range" min={0} max={stops.length} value={at ?? beaten} onChange={(e) => setDragged(Number(e.target.value))} aria-label="Chefões vencidos" />
+        <input type="range" min={0} max={stops.length} value={at} onChange={(e) => { setTyped(null); setWanted({ stop: Number(e.target.value), wait: 250 }) }} aria-label="Chefões vencidos" />
       </label>
-      <span>{at === null ? 'sua viagem' : at === 0 ? 'nenhum chefão' : `até ${stops[at - 1].label}`}</span>
-      {simulated !== null && <button className="imap-reset" onClick={() => { setDragged(null); void endSimulation() }} aria-label="Voltar à minha viagem">↺</button>}
+      <input className="imap-sim-number" type="number" inputMode="numeric" min={0} max={LAST_CITY} value={typed ?? cities}
+        onFocus={(e) => e.target.select()} onChange={(e) => type(e.target.value)} onBlur={() => setTyped(null)} aria-label="Número de chefões vencidos" />
+      <span>{at === stops.length ? 'chefões + Final' : 'chefões'}</span>
+      {customsNext && at < stops.length && (
+        <button className="imap-reset imap-sim-customs" aria-pressed={at > cityStop} title="Aduana vencida" aria-label="Aduana vencida"
+          onClick={() => setWanted({ stop: at > cityStop ? cityStop : cityStop + 1, wait: 0 })}>🛂{at > cityStop && ' ✓'}</button>
+      )}
+      {simulated !== null && <button className="imap-reset" onClick={() => { setWanted(null); setTyped(null); void endSimulation() }} aria-label="Voltar à minha viagem">↺</button>}
     </div>
   )
 }

@@ -17,7 +17,12 @@
 .imap-sim { font-size: 13px; color: var(--imap-muted); display: flex; align-items: center; gap: 8px; }
 .imap-sim label { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .imap-sim > span { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.imap-sim input { flex: 1; min-width: 0; accent-color: var(--imap-teal); }
+.imap-sim input[type="range"] { flex: 1; min-width: 0; accent-color: var(--imap-teal); }
+/* 16px: a smaller field makes the iPhone zoom the page. */
+.imap-sim .imap-sim-number { flex: none; width: 44px; box-sizing: border-box; margin-right: -4px; padding: 3px 4px; border: 1px solid #d8ccb4; border-radius: 8px; background: #fff; color: var(--imap-ink); font-size: 16px; text-align: center; appearance: textfield; }
+.imap-sim-number::-webkit-inner-spin-button { display: none; }
+.imap-sim-customs { flex: none; white-space: nowrap; }
+.imap-sim-customs[aria-pressed="true"] { border-color: var(--imap-teal); }
 .imap-reset { border: 1px solid #d8ccb4; background: #fff; border-radius: 999px; padding: 0 8px; cursor: pointer; }
 .imap-tools { display: flex; gap: 8px; }
 .imap-tog { flex: 1; border: 1px solid #d8ccb4; background: #fff; color: var(--imap-ink); border-radius: 999px; padding: 6px 10px; font-size: 13px; cursor: pointer; }

@@ -471,7 +471,8 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   perguntas e o placar; o amigo responde as mesmas e recebe o placar com botão de revanche. Se o
   amigo ainda não tem perfil, o duelo espera o cadastro. Não dá km nem mexe nas revisões.
 - **Compartilhar:** imagens desenhadas em canvas (`src/share/`) para WhatsApp/Instagram com o
-  link do app: cartão-postal, resumo da semana, conquistas, duelo e placar.
+  link do app: cartão-postal, resumo da semana, conquistas, duelo e placar. Toda mensagem compartilhada
+  leva o link (`withAppLink` em `share/cards.ts` põe quando falta).
   No modo desenvolvedor (até sair com o mapa), as imagens são **ilustradas** (`drawArt.ts`, 1080×1350,
   fundo creme, faixa verde com o link): postal = imagem da cidade + carimbo do correio (cidade, data,
   nº) + retrato do chefão com 🏆; CNH = carteira com o rosto do viajante; trecho = mapa do trecho com

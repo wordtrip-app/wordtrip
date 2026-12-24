@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { customsPassed, pendingCustoms } from './customs.ts'
 import { finalTrophy } from './finalBoss.ts'
-import { isMapAttempt, simStops, simulatedAttempts, simulatedNotices, stopsBeaten } from './mapSim.ts'
+import { citiesAt, isMapAttempt, simStops, stopAfterCity, simulatedAttempts, simulatedNotices, stopsBeaten } from './mapSim.ts'
 import { routeCities } from './route.ts'
 import { tripState } from './features.ts'
 
@@ -28,6 +28,12 @@ describe('trip simulator', () => {
     for (const n of [0, 1, 12, 13, 84, 85]) expect(stopsBeaten(stops, simulatedAttempts(stops, n, now))).toBe(n)
     expect(finalTrophy(simulatedAttempts(stops, 85, now))).toBe(true)
     expect(tripState(simulatedAttempts(stops, 1, now), 'zero').license).toBe(true)
+  })
+
+  it('goes from a city number to its stop and back', () => {
+    expect([0, 7, 12, 13, 80].map((n) => stopAfterCity(stops, n))).toEqual([0, 7, 12, 14, 83])
+    for (const n of [0, 7, 12, 13, 80]) expect(citiesAt(stops, stopAfterCity(stops, n))).toBe(n)
+    expect(citiesAt(stops, 13)).toBe(12) // the A1 customs passed
   })
 
   it('stands in for the map only, not for packs or the CNH', () => {

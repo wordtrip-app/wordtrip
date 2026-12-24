@@ -1,4 +1,4 @@
-import { APP_URL, type ShareCard } from './cards.ts'
+import { APP_URL, withAppLink, type ShareCard } from './cards.ts'
 import { drawArt } from './drawArt.ts'
 
 // Draws a share card as a 1080×1350 picture (the 4:5 size that WhatsApp and Instagram show well)
@@ -117,7 +117,7 @@ export async function shareCard(card: ShareCard, ready?: Blob | null): Promise<'
   const file = new File([blob], `${card.file}.png`, { type: 'image/png' })
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], text: card.text })
+      await navigator.share({ files: [file], text: withAppLink(card.text) })
       return 'shared'
     } catch {
       return 'cancelled'
