@@ -14,7 +14,7 @@ import { citiesAt, simStops, stopAfterCity, stopsBeaten, type SimStop } from '..
 import { endSimulation, simulateTrip } from '../db/devSimulation.ts'
 import { useSimulatedStop } from '../devSim.ts'
 import { finalTrophy } from '../game/finalBoss.ts'
-import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
+import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/stories.ts'
 import type { Cefr, City } from '../content/types.ts'
 import {
   BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_AT, MAPS, PANORAMA_LEGS, PANORAMA_PAD, REGION_PATHS,

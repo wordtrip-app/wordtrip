@@ -6,6 +6,8 @@
   módulos das trilhas; vai dentro do bundle e funciona offline.
 - **Progresso do aluno:** IndexedDB, banco `wordtrip`, via Dexie (`src/db/db.ts`). O app pede
   `navigator.storage.persist()` para o navegador não apagar os dados com pouco espaço.
+- **Um banco por idioma:** o curso de espanhol usa `wordtrip-es` (e `wordtrip-es-dev`), escolhido por
+  `wordtrip.language` no `localStorage`; um seguro de outro idioma é recusado ([11-espanhol.md](11-espanhol.md)).
 - **Perfil de teste do modo desenvolvedor:** outro banco, `wordtrip-dev` (`src/db/devProfile.ts`).
   Ligar o modo desenvolvedor recarrega o app nesse banco; na primeira vez ele nasce como cópia da
   viagem (mesmas tabelas do seguro). Tudo o que se faz lá (estudo, revisões, chefões, compras) fica

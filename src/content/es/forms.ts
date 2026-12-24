@@ -1,0 +1,97 @@
+import { conjugate, knownVerbs, PERSONAL_TENSES, PERSONS, type PersonalTense } from './verbs.ts'
+
+// The form of a Spanish word in a sentence, as a slot: `es:v:presente:0` (yo hablo), `es:v:gerundio`,
+// `es:n:p` (plural), `es:a:fs` (feminine adjective). The study screens use it to give wrong options
+// in the same form and to explain a wrong answer.
+
+export type SpanishSlot = `es:${string}`
+
+/** Plural: casa → casas, ciudad → ciudades, vez → veces. */
+export function spanishPlural(word: string): string {
+  if (/[aeiouáéó]$/.test(word)) return `${word}s`
+  if (/z$/.test(word)) return `${word.slice(0, -1)}ces`
+  // A stressed last syllable loses its accent mark with the extra one (canción → canciones),
+  // except the one that splits two vowels (país → países).
+  const at = /[aeo][íú][ns]$/.test(word) ? -1 : word.search(/[áéíóú][ns]$/)
+  if (at >= 0) return `${word.slice(0, at)}${{ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' }[word[at]]}${word.slice(at + 1)}es`
+  return `${word}es`
+}
+
+/** Collective nouns: one word for many people or things, used in the singular. */
+export const COLLECTIVE = new Set(['gente'])
+
+/** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, grande → grande. */
+export const feminine = (word: string) => word.replace(/o$/, 'a')
+
+/** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
+const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran' }
+
+/** The forms of an adjective by slot, its own form first. */
+export function adjectiveForms(word: string): [SpanishSlot, string][] {
+  const forms: [SpanishSlot, string][] = [
+    ['es:a:fs', feminine(word)], ['es:a:mp', spanishPlural(word)], ['es:a:fp', spanishPlural(feminine(word))],
+  ]
+  if (SHORT_FORM[word]) forms.push(['es:a:short', SHORT_FORM[word]])
+  return forms.filter(([, f]) => f !== word)
+}
+
+const variants = (form: string) => form.split(' / ')
+
+/** Which form of the lemma the answer is, or null when it is the lemma itself or another word. */
+export function spanishSlot(lemma: string, answer: string): SpanishSlot | null {
+  const a = answer.toLowerCase()
+  const base = lemma.toLowerCase()
+  if (a === base) return null
+  const verb = conjugate(base)
+  if (verb) {
+    for (const tense of PERSONAL_TENSES) {
+      const person = verb[tense].findIndex((f) => variants(f).includes(a))
+      if (person >= 0) return `es:v:${tense}:${person}`
+    }
+    if (a === verb.gerundio) return 'es:v:gerundio'
+    if (a === verb.participio) return 'es:v:participio'
+    if (a === verb.imperativo) return 'es:v:imperativo'
+    return null
+  }
+  // Adjectives before nouns: "nuevos" is the masculine plural of the first, "casas" the plural of the second.
+  return adjectiveForms(base).find(([, f]) => f === a)?.[0] ?? null
+}
+
+/** Another word in the same form, or null when it has none (an unknown verb, a word that doesn't change). */
+export function inSpanishSlot(word: string, slot: SpanishSlot | null): string | null {
+  const base = word.toLowerCase()
+  if (!slot) return word
+  const [, kind, tense, person] = slot.split(':')
+  if (kind === 'v') {
+    const verb = conjugate(base)
+    if (!verb) return null
+    const form = person === undefined ? verb[tense as 'gerundio' | 'participio' | 'imperativo'] : verb[tense as PersonalTense][Number(person)]
+    return variants(form)[0] || null
+  }
+  if (COLLECTIVE.has(base)) return null
+  if (slot === 'es:a:short') return SHORT_FORM[base] ?? word
+  return adjectiveForms(base).find(([s]) => s === slot)?.[1] ?? word
+}
+
+const TENSE_PT: Record<PersonalTense, string> = { presente: 'Presente', preterito: 'Passado (pretérito)', imperfecto: 'Passado (imperfecto)', futuro: 'Futuro' }
+
+/** The slot in Portuguese, for the tip after a wrong answer: "Presente, com yo". */
+export function slotText(slot: SpanishSlot | null): string {
+  if (!slot) return 'a palavra como está no dicionário'
+  const [, kind, form, person] = slot.split(':')
+  if (kind === 'v') {
+    if (person !== undefined) return `${TENSE_PT[form as PersonalTense]}, com ${PERSONS[Number(person)]}`
+    return { gerundio: 'Gerúndio', participio: 'Particípio', imperativo: 'Imperativo, com tú' }[form] ?? form
+  }
+  return { fs: 'Feminino', mp: 'Plural', fp: 'Feminino plural', short: 'Forma curta, antes do substantivo' }[form] ?? form
+}
+
+let forms: Set<string> | undefined
+/** Every form of every verb of the course, to tell a missing accent mark from another form (hablo, habló). */
+export function isSpanishVerbForm(word: string): boolean {
+  forms ??= new Set(knownVerbs().flatMap((v) => {
+    const c = conjugate(v)!
+    return [v, ...PERSONAL_TENSES.flatMap((t) => c[t].flatMap(variants)), c.gerundio, c.participio, c.imperativo]
+  }))
+  return forms.has(word)
+}

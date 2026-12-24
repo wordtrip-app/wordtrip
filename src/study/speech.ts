@@ -1,4 +1,5 @@
 import type { Accent } from '../db/db.ts'
+import { COURSE } from '../language.ts'
 
 // Pronunciation with the browser's built-in voices (free and usually offline).
 
@@ -20,8 +21,8 @@ export function setVoiceGenders(next: VoiceGenders | undefined) {
 // Browsers don't say a voice's gender, so it is guessed from the name of the common voices
 // (Chrome, Edge/Windows, Android, iPhone/Mac). Android's Google voices only have codes
 // (en-us-x-iom-local), so the known codes are listed too. Unknown names are left for the fallback.
-const FEMALE = /-x-(sfg|iob|iog|tpc|tpf|gba|gbc|gbg)\b|female|woman|zira|aria|jenny|michelle|ana\b|emma|libby|sonia|maisie|hazel|susan|samantha|allison|ava|kate|serena|stephanie|karen|moira|tessa|victoria|nicky|joelle|zoe|fiona|martha|catherine|amy/i
-const MALE = /-x-(iol|iom|tpd|gbb|gbd|rjs)\b|\bmale|\bman\b|david|mark|guy|eric|christopher|roger|steffan|ryan|thomas|george|alex\b|daniel|arthur|oliver|fred|aaron|tom\b|rishi|gordon|lee\b|evan|nathan|reed|rocko|grandpa/i
+const FEMALE = /-x-(sfg|iob|iog|tpc|tpf|gba|gbc|gbg)\b|female|woman|zira|aria|jenny|michelle|ana\b|emma|libby|sonia|maisie|hazel|susan|samantha|allison|ava|kate|serena|stephanie|karen|moira|tessa|victoria|nicky|joelle|zoe|fiona|martha|catherine|amy|paulina|m[oó]nica|dalia|sabina|helena|laura|elvira|paloma|marisol|ang[eé]lica/i
+const MALE = /-x-(iol|iom|tpd|gbb|gbd|rjs)\b|\bmale|\bman\b|david|mark|guy|eric|christopher|roger|steffan|ryan|thomas|george|alex\b|daniel|arthur|oliver|fred|aaron|tom\b|rishi|gordon|lee\b|evan|nathan|reed|rocko|grandpa|jorge|juan|[aá]lvaro|pablo|ra[uú]l|diego|carlos/i
 
 /** The voice for an accent, of the chosen gender when one can be found. */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: string, gender: VoiceGender): SpeechSynthesisVoice | undefined {
@@ -31,12 +32,23 @@ export function pickVoice(voices: SpeechSynthesisVoice[], lang: string, gender: 
   return same.find(gender === 'female' ? isFemale : isMale) ?? same[0]
 }
 
+/**
+ * The language tag of an accent: the first one the device has a voice for (Latin American Spanish
+ * comes as es-MX, es-US or es-419, depending on the device).
+ */
+function langOf(accent: Accent): string {
+  const { tags } = COURSE.accents[accent]
+  if (tags.length === 1) return tags[0]
+  const has = new Set(window.speechSynthesis.getVoices().map((v) => v.lang.replace('_', '-')))
+  return tags.find((t) => has.has(t)) ?? tags[0]
+}
+
 const voiceFor = (accent: Accent, lang: string) => pickVoice(window.speechSynthesis.getVoices(), lang, genders[accent])
 
 /** For Ajustes: which voice an accent uses now, and whether it has the chosen gender. */
 export function voiceInUse(accent: Accent): { name: string; matched: boolean } | null {
   if (!canSpeak()) return null
-  const lang = accent === 'UK' ? 'en-GB' : 'en-US'
+  const lang = langOf(accent)
   const voice = voiceFor(accent, lang)
   if (!voice) return null
   const female = FEMALE.test(voice.name)
@@ -91,7 +103,7 @@ export function speakable(text: string): string {
 /** Speaks a text; for a single word, pass its IPA so heteronyms like live /lɪv/ come out right. */
 export function speak(text: string, accent: Accent = 'US', slow = false, ipa?: string): void {
   if (!canSpeak()) return
-  const lang = accent === 'UK' ? 'en-GB' : 'en-US'
+  const lang = langOf(accent)
   const utterance = new SpeechSynthesisUtterance(speakable(sayAs(text, ipa)))
   utterance.lang = lang
   utterance.rate = slow ? secondRate : RATE.normal
@@ -104,7 +116,7 @@ export function speak(text: string, accent: Accent = 'US', slow = false, ipa?: s
 /** Reads several lines one after the other (a whole conversation). */
 export function speakAll(lines: string[], accent: Accent = 'US'): void {
   if (!canSpeak()) return
-  const lang = accent === 'UK' ? 'en-GB' : 'en-US'
+  const lang = langOf(accent)
   const voice = voiceFor(accent, lang)
   window.speechSynthesis.cancel()
   for (const line of lines) {
@@ -124,7 +136,7 @@ export function speakWays(words: string, accent: Accent = 'US', slow = false): v
   if (!canSpeak()) return
   const ways = words.split(', or ')
   if (ways.length === 1) return speak(words, accent, slow)
-  const lang = accent === 'UK' ? 'en-GB' : 'en-US'
+  const lang = langOf(accent)
   const voice = voiceFor(accent, lang)
   window.speechSynthesis.cancel()
   ways.flatMap((way, i) => (i ? ['or', way] : [way])).forEach((part) => {

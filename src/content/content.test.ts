@@ -208,7 +208,7 @@ describe('city stories', () => {
       expect(story, city.name).toBeTruthy()
       expect(story.boss.name.length).toBeGreaterThan(3)
       expect(story.curiosity.pt.length).toBeGreaterThan(40)
-      expect(story.curiosity.en.length).toBeGreaterThan(40)
+      expect(story.curiosity.en!.length).toBeGreaterThan(40)
     }
   })
 })

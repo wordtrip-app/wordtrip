@@ -1,3 +1,4 @@
+import { COURSE, isSpanish, TROPHY } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,7 +7,7 @@ import Flag from '../components/Flag.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
 import { phases } from '../content/index.ts'
-import { FINAL_BOSS } from '../content/en/stories.ts'
+import { FINAL_BOSS } from '../content/stories.ts'
 import type { Cefr, Sense } from '../content/types.ts'
 import { db, getSettings, rememberOpenedBosses, type BossAttempt } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
@@ -174,9 +175,9 @@ export default function FinalBoss() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">Fim da viagem · Estados Unidos</p>
+      <p className="eyebrow">Fim da viagem · {isSpanish ? 'Espanha' : 'Estados Unidos'}</p>
       <h1>🏆 Chefão Final</h1>
-      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country="US" big />} />
+      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={isSpanish ? 'ES' : 'US'} big />} />
       <div className="card boss-intro">
         <p>A prova da viagem inteira, em 2 rounds. Cada round tem {FINAL_PER_LEVEL * 2} perguntas escritas, misturadas, sem tradução e sem dica.</p>
         <div className="final-rounds">
@@ -195,8 +196,8 @@ export default function FinalBoss() {
           <li>Nas {FINAL_LOCK_HOURS} horas depois da primeira tentativa, as novas só trazem palavras que ainda não caíram. Cada palavra errada volta para a revisão uma vez.</li>
         </ul>
         {finalTrophy(attempts)
-          ? <p>🏆 Chefão Final vencido! A 🗝️ Chave das Américas está no Mural. Pode refazer os rounds quando quiser para melhorar as notas.</p>
-          : <p>🏆 Com 70% nos dois rounds: <strong>+{fmt(FINAL_FUEL)} ⛽</strong> e 🗝️ a Chave das Américas no Mural.</p>}
+          ? <p>🏆 Chefão Final vencido! A 🗝️ {TROPHY} está no Mural. Pode refazer os rounds quando quiser para melhorar as notas.</p>
+          : <p>🏆 Com 70% nos dois rounds: <strong>+{fmt(FINAL_FUEL)} ⛽</strong> e 🗝️ a {TROPHY} no Mural.</p>}
         <Link className="button" to="/mapa">Voltar ao mapa</Link>
       </div>
     </section>
@@ -255,7 +256,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
         {result.trophyNow ? (
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>
-            <p>🗝️ O Tio Sam entregou a <strong>Chave das Américas</strong>: ela está no Mural de conquistas. Do Brasil a Nova York, a viagem inteira em inglês. Parabéns!</p>
+            <p>🗝️ {isSpanish ? 'Dom Quixote' : 'O Tio Sam'} entregou a <strong>{TROPHY}</strong>: ela está no Mural de conquistas. Do Brasil a {COURSE.destination}, a viagem inteira em {COURSE.name}. Parabéns!</p>
             <FinalAlbumPhoto />
           </>
         ) : goldBoth ? null : (

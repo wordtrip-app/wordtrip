@@ -1,3 +1,4 @@
+import { isCityId } from '../language.ts'
 import type { BossAttempt, Purchase, SchoolLesson, StudyDay } from '../db/db.ts'
 import { packs, phases } from '../content/index.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
@@ -47,7 +48,7 @@ export const FUEL_KINDS: { kind: FuelKind; icon: string; name: string }[] = [
 
 const cityName = new Map(phases.map((p) => [p.id, p.city]))
 /** City bosses and customs pay ⛽ (trail and pack mini-bosses don't). */
-const paysFuel = (id: string) => id.startsWith('en:') || isCustomsId(id)
+const paysFuel = (id: string) => isCityId(id) || isCustomsId(id)
 const testName = (id: string) => (isCustomsId(id) ? `Aduana do ${cefrOfCustoms(id)}` : cityName.get(id) ?? 'Chefão')
 
 function purchaseEntry(p: Purchase): FuelEntry | null {

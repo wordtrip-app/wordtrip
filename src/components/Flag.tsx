@@ -4,6 +4,8 @@ import type { Country } from '../content/countries.ts'
 const LABEL: Record<Country, string> = {
   BR: 'Português', US: 'Inglês americano', UK: 'Inglês britânico', AR: 'Argentina', CL: 'Chile', BO: 'Bolívia',
   PE: 'Peru', EC: 'Equador', CO: 'Colômbia', PA: 'Panamá', CR: 'Costa Rica', GT: 'Guatemala', MX: 'México', CA: 'Canadá',
+  ES: 'Espanha', PY: 'Paraguai', UY: 'Uruguai', VE: 'Venezuela', PR: 'Porto Rico', DO: 'República Dominicana', CU: 'Cuba',
+  NI: 'Nicarágua', HN: 'Honduras', SV: 'El Salvador', AD: 'Andorra',
 }
 
 /** Horizontal (h) or vertical (v) stripes, as [color, weight] pairs. */
@@ -17,6 +19,16 @@ const STRIPES: Partial<Record<Country, { dir: 'h' | 'v'; bands: [string, number]
   GT: { dir: 'v', bands: [['#4997d0', 1], ['#fff', 1], ['#4997d0', 1]] },
   MX: { dir: 'v', bands: [['#006847', 1], ['#fff', 1], ['#ce1126', 1]] },
   CA: { dir: 'v', bands: [['#d80621', 1], ['#fff', 2], ['#d80621', 1]] },
+  ES: { dir: 'h', bands: [['#aa151b', 1], ['#f1bf00', 2], ['#aa151b', 1]] },
+  PY: { dir: 'h', bands: [['#d52b1e', 1], ['#fff', 1], ['#0038a8', 1]] },
+  UY: { dir: 'h', bands: [['#fff', 1], ['#0038a8', 1], ['#fff', 1], ['#0038a8', 1], ['#fff', 1], ['#0038a8', 1], ['#fff', 1], ['#0038a8', 1], ['#fff', 1]] },
+  VE: { dir: 'h', bands: [['#ffcc00', 1], ['#00247d', 1], ['#cf142b', 1]] },
+  PR: { dir: 'h', bands: [['#ed0000', 1], ['#fff', 1], ['#ed0000', 1], ['#fff', 1], ['#ed0000', 1]] },
+  CU: { dir: 'h', bands: [['#002a8f', 1], ['#fff', 1], ['#002a8f', 1], ['#fff', 1], ['#002a8f', 1]] },
+  NI: { dir: 'h', bands: [['#0067c6', 1], ['#fff', 1], ['#0067c6', 1]] },
+  HN: { dir: 'h', bands: [['#0073cf', 1], ['#fff', 1], ['#0073cf', 1]] },
+  SV: { dir: 'h', bands: [['#0f47af', 1], ['#fff', 1], ['#0f47af', 1]] },
+  AD: { dir: 'v', bands: [['#10069f', 1], ['#fedd00', 1], ['#d50032', 1]] },
 }
 
 function Stripes({ dir, bands }: { dir: 'h' | 'v'; bands: [string, number][] }) {
@@ -43,6 +55,21 @@ export default function Flag({ country, big = false }: { country: Country; big?:
       {stripes && <Stripes {...stripes} />}
       {country === 'AR' && <circle cx="14" cy="10" r="2.4" fill="#f6b40e" />}
       {(country === 'EC' || country === 'MX') && <circle cx="14" cy="10" r="2.6" fill={country === 'EC' ? '#8b6b2e' : '#8a5a2b'} />}
+      {country === 'ES' && <rect x="6.5" y="7" width="4" height="5.5" rx="1" fill="#aa151b" />}
+      {country === 'PY' && <circle cx="14" cy="10" r="2" fill="none" stroke="#009b3a" strokeWidth="1" />}
+      {country === 'UY' && <><rect width="11" height="11.1" fill="#fff" /><circle cx="5.5" cy="5.5" r="3" fill="#fcd116" /></>}
+      {country === 'VE' && [9, 11.5, 14, 16.5, 19].map((x, i) => <circle key={x} cx={x} cy={i % 4 === 0 ? 10.6 : 9.4} r="0.8" fill="#fff" />)}
+      {(country === 'PR' || country === 'CU') && <><path d="M0 0 14 10 0 20z" fill={country === 'PR' ? '#0050f0' : '#cb1515'} /><circle cx="4.8" cy="10" r="2" fill="#fff" /></>}
+      {country === 'DO' && (
+        <>
+          <rect width="28" height="20" fill="#fff" />
+          <path d="M0 0h12v8H0zM16 12h12v8H16z" fill="#002d62" />
+          <path d="M16 0h12v8H16zM0 12h12v8H0z" fill="#ce1126" />
+        </>
+      )}
+      {country === 'NI' && <circle cx="14" cy="10" r="1.9" fill="none" stroke="#c8a951" strokeWidth="0.9" />}
+      {country === 'SV' && <circle cx="14" cy="10" r="1.9" fill="none" stroke="#009b3a" strokeWidth="0.9" />}
+      {country === 'HN' && [[14, 10], [10.5, 8.6], [17.5, 8.6], [10.5, 11.4], [17.5, 11.4]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="0.8" fill="#0073cf" />)}
       {country === 'CA' && <path d="M14 4.5 15.3 7.5 17.5 6.8 16.6 10 18.5 10.6 14.6 13.4 14.6 15.5 13.4 15.5 13.4 13.4 9.5 10.6 11.4 10 10.5 6.8 12.7 7.5z" fill="#d80621" />}
       {country === 'CL' && (
         <>

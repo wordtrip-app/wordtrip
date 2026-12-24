@@ -1,3 +1,5 @@
+import type { LanguageCode } from '../content/types.ts'
+import { COURSE, isSpanish, LANGUAGE, TROPHY } from '../language.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import StackedBar from '../components/StackedBar.tsx'
 import MoreText from '../components/MoreText.tsx'
@@ -40,7 +42,7 @@ import BossGoals from '../components/BossGoals.tsx'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { cityPicture } from '../components/pictures.ts'
 import { pictureLook, tripOnMap, type Look } from '../game/illustratedMap.ts'
-import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/en/stories.ts'
+import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES, type CityStory } from '../content/stories.ts'
 import { CUSTOMS_QUESTIONS, customsId, customsPassed, customsStatus, pendingCustoms } from '../game/customs.ts'
 import { bossFuelFor } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
@@ -114,7 +116,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       {muralCount > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
-      <MoreText>De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até Nova York: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. A próxima cidade já abre para estudo antes disso: basta ver todas as palavras e deixar {Math.round(BOSS_READY_SHARE * 100)}% amarelas ou verdes. Dá para estudar até {STUDY_AHEAD_LIMIT} cidades à frente do motorhome, e os chefões seguem em ordem.</MoreText>
+      <MoreText>De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até {COURSE.destination}: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. A próxima cidade já abre para estudo antes disso: basta ver todas as palavras e deixar {Math.round(BOSS_READY_SHARE * 100)}% amarelas ou verdes. Dá para estudar até {STUDY_AHEAD_LIMIT} cidades à frente do motorhome, e os chefões seguem em ordem.</MoreText>
       {locked && (
         <div className="card school-gate">
           <h2>🚧 Estrada fechada para quem ainda não tem CNH</h2>
@@ -201,7 +203,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           <summary><h2>🏆 Mural de conquistas ({muralCount})</h2></summary>
           <MonthGroups
             items={[
-              ...(trophyAt ? [{ id: 'final', at: trophyAt, node: <>🗝️ <strong>Chave das Américas</strong> <span className="muted">· Chefão Final · {trophyAt.toLocaleDateString('pt-BR')}</span></> }] : []),
+              ...(trophyAt ? [{ id: 'final', at: trophyAt, node: <>🗝️ <strong>{TROPHY}</strong> <span className="muted">· Chefão Final · {trophyAt.toLocaleDateString('pt-BR')}</span></> }] : []),
               ...badges.map((b) => ({ id: b.id, at: b.at, node: <>🥇 <strong>{b.text}</strong> <span className="muted">· {b.at.toLocaleDateString('pt-BR')}</span></> })),
               ...claimed.map((r) => ({ id: r.phaseId, at: r.claimedAt, node: <>🎁 <strong>{r.text}</strong> <span className="muted">· {route.find((c) => c.phaseId === r.phaseId)?.name} · {r.claimedAt?.toLocaleDateString('pt-BR')}</span></> })),
             ]}
@@ -355,7 +357,7 @@ function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorh
       <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : '🛂'}</span>
       <div className="trail-body">
         <strong>Aduana · fim do trecho {cefr}</strong>
-        <p className="muted trail-landmark">{CUSTOMS_OFFICERS[cefr].name} confere todo o inglês do trecho</p>
+        <p className="muted trail-landmark">{CUSTOMS_OFFICERS[cefr].name} confere todo o {COURSE.name} do trecho</p>
         {status === 'ahead' && <p className="muted">🔒 Abre quando você vencer o chefão de {last.name}.</p>}
         {status === 'current' && (
           <>
@@ -385,23 +387,23 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
   const [open, setOpen] = useState(status === 'current')
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
-      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : <Flag country="US" big />}</span>
+      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : <Flag country={isSpanish ? 'ES' : 'US'} big />}</span>
       <div className="trail-body">
         <div className="trail-head">
-          <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}><strong>Chefão Final · Estados Unidos</strong></button>
+          <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}><strong>Chefão Final · {isSpanish ? 'Espanha' : 'Estados Unidos'}</strong></button>
           <button className="trail-toggle trail-chevron" aria-hidden="true" tabIndex={-1} onClick={() => setOpen((v) => !v)}>{open ? '▾' : '▸'}</button>
         </div>
-        <button className="trail-toggle" tabIndex={-1} onClick={() => setOpen((v) => !v)}><p className="muted trail-landmark">{FINAL_BOSS.name.split(',')[0]} confere o inglês da viagem inteira</p></button>
-        {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ Chave das Américas.</p>}
+        <button className="trail-toggle" tabIndex={-1} onClick={() => setOpen((v) => !v)}><p className="muted trail-landmark">{FINAL_BOSS.name.split(',')[0]} confere o {COURSE.name} da viagem inteira</p></button>
+        {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ {TROPHY}.</p>}
         {open && status !== 'ahead' && (
           <>
-            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado na Times Square</p>}
+            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {isSpanish ? 'ao lado dos moinhos' : 'na Times Square'}</p>}
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)
               return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best !== undefined ? `${medalFor(best)} ${best}%` : 'ainda não feito'}</p>
             })}
-            {status === 'done' && <p className="muted">🗝️ Chave das Américas no Mural</p>}
+            {status === 'done' && <p className="muted">🗝️ {TROPHY} no Mural</p>}
             <Link className={`button ${status === 'current' ? 'primary trail-boss-button' : ''}`} to="/chefao-final">{status === 'current' ? '🏆 Enfrentar o Chefão Final' : '🔁 Refazer os rounds'}</Link>
           </>
         )}
@@ -410,19 +412,19 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
   )
 }
 
-/** A curiosity about the place, in Portuguese or English. */
-function Curiosity({ text }: { text: { pt: string; en: string } }) {
-  const [lang, setLang] = useState<'pt' | 'en'>('pt')
+/** A curiosity about the place, in Portuguese or in the course's language. */
+function Curiosity({ text }: { text: CityStory['curiosity'] }) {
+  const [lang, setLang] = useState<'pt' | LanguageCode>('pt')
   return (
     <div className="curiosity">
       <div className="curiosity-head">
         <strong>💡 Curiosidade</strong>
         <div className="segmented small" role="group" aria-label="Idioma">
           <button aria-pressed={lang === 'pt'} onClick={() => setLang('pt')}><Flag country="BR" /> PT</button>
-          <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}><Flag country="US" /> EN</button>
+          <button aria-pressed={lang === LANGUAGE} onClick={() => setLang(LANGUAGE)}><Flag country={isSpanish ? 'ES' : 'US'} /> {COURSE.short}</button>
         </div>
       </div>
-      <p lang={lang === 'pt' ? 'pt-BR' : 'en'}>{text[lang]}</p>
+      <p lang={lang === 'pt' ? 'pt-BR' : lang}>{text[lang]}</p>
     </div>
   )
 }

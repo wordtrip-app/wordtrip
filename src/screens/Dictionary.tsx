@@ -1,3 +1,4 @@
+import { COURSE, isSpanish } from '../language.ts'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
@@ -54,8 +55,8 @@ export default function Dictionary() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar palavra em inglês"
-          aria-label="Buscar palavra em inglês"
+          placeholder={`Buscar palavra em ${COURSE.name}`}
+          aria-label={`Buscar palavra em ${COURSE.name}`}
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
@@ -91,7 +92,7 @@ export default function Dictionary() {
         </div>
       )}
 
-      <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>
+      {!isSpanish && <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>}
     </section>
   )
 }

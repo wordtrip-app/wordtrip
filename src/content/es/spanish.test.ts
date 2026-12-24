@@ -1,0 +1,166 @@
+import { describe, expect, it, vi } from 'vitest'
+
+// The Spanish course runs in developer mode with the language switched, so the saved choice has to
+// be there before any module reads it.
+vi.hoisted(() => {
+  const saved: Record<string, string> = { 'wordtrip.devMode': '1', 'wordtrip.language': 'es' }
+  vi.stubGlobal('localStorage', { getItem: (k: string) => saved[k] ?? null, setItem: () => {}, removeItem: () => {} })
+})
+
+import { DB_NAME } from '../../db/db.ts'
+import { SpanishDictionary } from '../../dictionary/spanish.ts'
+import { featureStatus, tripState } from '../../game/features.ts'
+import { checkAnswer } from '../../study/answer.ts'
+import { errorKind } from '../../study/errorKind.ts'
+import { grammarTip } from '../../study/grammarTip.ts'
+import { distractors } from '../../study/session.ts'
+import { isCardSynonym } from '../../study/synonym.ts'
+import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
+import { allCities } from '../en/journey.ts'
+import { STORIES } from '../stories.ts'
+import { inSpanishSlot, spanishPlural, spanishSlot } from './forms.ts'
+import { spanishIpa } from './ipa.ts'
+import { conjugate } from './verbs.ts'
+
+const senses = phases.flatMap((p) => p.senses)
+
+describe('the Spanish course', () => {
+  it('serves only Spanish content, in a database of its own', () => {
+    expect(DB_NAME).toBe('wordtrip-es-dev')
+    expect(allSenses().every((s) => s.id.startsWith('es:'))).toBe(true)
+    expect([...packs, ...wildcards]).toEqual([])
+  })
+  it('plans 80 cities in legs of the English size, none of them on the English route', () => {
+    expect(cities.map((c) => c.number)).toEqual(Array.from({ length: 80 }, (_, i) => i + 1))
+    expect(['A1', 'A2', 'B1', 'B2'].map((l) => cities.filter((c) => c.cefr === l).length)).toEqual([12, 12, 26, 30])
+    const english = new Set(allCities.slice(1).map((c) => c.name))
+    expect(cities.slice(1).filter((c) => english.has(c.name))).toEqual([])
+  })
+  it('goes country by country and never comes back to one', () => {
+    const countries = cities.map((c) => (c.region.length <= 2 ? 'Brasil' : c.region))
+    // Andorra is the one detour: its roads lead to Spain or France, so the route comes back to Spain.
+    const visits = countries.filter((c) => c !== 'Andorra').filter((c, i, all) => c !== all[i - 1])
+    expect(new Set(visits).size).toBe(visits.length)
+    // Every Aduana is a border: the next leg starts in another country.
+    for (const last of [11, 23, 49]) expect(countries[last]).not.toBe(countries[last + 1])
+  })
+  it('has 50 senses, a boss and a curiosity in every city that is out', () => {
+    expect(cities.filter((c) => c.available).map((c) => c.phaseId)).toEqual(phases.map((p) => p.id))
+    for (const p of phases) {
+      expect(p.senses).toHaveLength(50)
+      expect(STORIES[p.id].boss.name).toBeTruthy()
+      expect(STORIES[p.id].curiosity.es).toBeTruthy()
+    }
+    expect(new Set(senses.map((s) => s.id)).size).toBe(senses.length)
+  })
+  it('opens the map without the CNH and the parts with the Spanish bosses', () => {
+    expect(tripState([], 'zero').license).toBe(true)
+    const won = tripState([{ phaseId: 'es:a1:01', at: new Date(), correct: 20, total: 20, passed: true }], 'zero')
+    expect(featureStatus('caravan', won)).toBe('open')
+  })
+})
+
+describe('Spanish cards', () => {
+  it.each(senses.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    for (const field of [s.definition, s.definitionPt, s.translationPt, s.english, s.ipaUS, s.ipaUK]) expect(field).toBeTruthy()
+    if (s.pos === 'noun') expect(s.gender).toBeTruthy()
+    if (s.pos === 'verb') expect(conjugate(s.lemma)).not.toBeNull()
+    expect(new Set(s.examples.map((e) => e.text)).size).toBeGreaterThanOrEqual(3)
+    const before = new Set(s.definition.toLowerCase().split(/[^\p{L}]+/u))
+    expect(before.has(s.lemma), 'the definition gives the word away').toBe(false)
+    for (const e of s.examples) {
+      expect(e.text.split('____')).toHaveLength(2)
+      expect(e.pt).toBeTruthy()
+      const a = e.answer.toLowerCase()
+      const fits = a === s.lemma || spanishSlot(s.lemma, a) !== null
+      expect(fits, `${e.answer} is a form of ${s.lemma}`).toBe(true)
+      expect(before.has(a), `the definition gives "${a}" away`).toBe(false)
+      // The options: three, different, and never the answer.
+      const wrong = distractors(s, allSenses(), Math.random, e).map((w) => w.toLowerCase())
+      expect(new Set([...wrong, a]).size).toBe(4)
+      // "aña", "hombra": the feminine of any noun is not a word, so those options are written by hand.
+      if (s.pos === 'noun' && /:f[sp]$/.test(spanishSlot(s.lemma, a) ?? '')) expect(e.wrong).toHaveLength(3)
+    }
+  })
+})
+
+describe('Spanish verbs', () => {
+  it('conjugates regular verbs, keeping the sound of the stem', () => {
+    expect(conjugate('hablar')!.presente).toEqual(['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'])
+    expect(conjugate('vivir')!.presente).toEqual(['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'])
+    expect(conjugate('llegar')!.preterito[0]).toBe('llegué')
+    expect(conjugate('hablar')!.irregular).toBe(false)
+  })
+  it('conjugates irregular ones', () => {
+    expect(conjugate('tener')!.presente).toEqual(['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'])
+    expect(conjugate('poder')!.presente).toEqual(['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'])
+    expect(conjugate('decir')!.presente).toEqual(['digo', 'dices', 'dice', 'decimos', 'decís', 'dicen'])
+    expect(conjugate('venir')!.preterito).toEqual(['vine', 'viniste', 'vino', 'vinimos', 'vinisteis', 'vinieron'])
+    expect(conjugate('querer')!.futuro[0]).toBe('querré')
+    expect(conjugate('hacer')!.participio).toBe('hecho')
+    expect(conjugate('llamarse')!.presente[0]).toBe('llamo')
+    expect(conjugate('inventado')).toBeNull()
+  })
+  it('finds and builds forms', () => {
+    expect(spanishSlot('haber', 'hay')).toBe('es:v:presente:2')
+    expect(inSpanishSlot('tener', 'es:v:presente:0')).toBe('tengo')
+    expect(spanishSlot('bueno', 'buen')).toBe('es:a:short')
+    expect(['casa', 'mujer', 'vez', 'canción', 'país'].map(spanishPlural)).toEqual(['casas', 'mujeres', 'veces', 'canciones', 'países'])
+  })
+})
+
+describe('Spanish IPA', () => {
+  it.each([
+    ['casa', 'ˈkasa', 'ˈkasa'], ['ciudad', 'sjuˈdad', 'θjuˈdad'], ['hacer', 'aˈseɾ', 'aˈθeɾ'], ['llegar', 'ʝeˈɡaɾ', 'ʝeˈɡaɾ'],
+    ['gente', 'ˈxente', 'ˈxente'], ['mujer', 'muˈxeɾ', 'muˈxeɾ'], ['año', 'ˈaɲo', 'ˈaɲo'], ['aquí', 'aˈki', 'aˈki'],
+    ['muy', 'mui̯', 'mui̯'], ['hoy', 'oi̯', 'oi̯'], ['bueno', 'ˈbweno', 'ˈbweno'], ['siempre', 'ˈsjempɾe', 'ˈsjempɾe'],
+    ['perro', 'ˈpero', 'ˈpero'], ['pero', 'ˈpeɾo', 'ˈpeɾo'], ['día', 'ˈdia', 'ˈdia'], ['también', 'tamˈbjen', 'tamˈbjen'],
+    ['guerra', 'ˈɡera', 'ˈɡera'], ['pingüino', 'pinˈɡwino', 'pinˈɡwino'], ['México', 'ˈmexiko', 'ˈmexiko'], ['examen', 'ekˈsamen', 'ekˈsamen'],
+    ['hueso', 'ˈweso', 'ˈweso'], ['cruzar', 'kɾuˈsaɾ', 'kɾuˈθaɾ'], ['me llamo', 'me ˈʝamo', 'me ˈʝamo'], ['noche', 'ˈnotʃe', 'ˈnotʃe'],
+  ])('%s', (word, latin, spain) => {
+    expect(spanishIpa(word, 'latin')).toBe(latin)
+    expect(spanishIpa(word, 'spain')).toBe(spain)
+  })
+})
+
+describe('Spanish answers', () => {
+  it('passes a missing accent mark as a slip', () => {
+    expect(checkAnswer('tambien', 'también')).toBe('typo')
+    expect(checkAnswer('aqui', 'aquí')).toBe('typo')
+    expect(checkAnswer('donde', 'dónde')).toBe('typo')
+    expect(checkAnswer('¿Dónde', 'dónde')).toBe('correct')
+  })
+  it('but not when it makes another word', () => {
+    expect(checkAnswer('tu', 'tú')).toBe('wrong')
+    expect(checkAnswer('esta', 'está')).toBe('wrong')
+    expect(checkAnswer('hablo', 'habló')).toBe('wrong')
+    expect(checkAnswer('se', 'sé')).toBe('wrong')
+    expect(checkAnswer('ano', 'año')).toBe('wrong')
+  })
+  it('names the mistake', () => {
+    expect(errorKind('tener', 'tiene', 'tengo')).toBe('conjugation')
+    expect(errorKind('nuevo', 'nuevo', 'nueva')).toBe('agreement')
+    expect(errorKind('estar', 'esta', 'está')).toBe('accent')
+    expect(errorKind('casa', 'perro', 'casa')).toBe('word')
+    expect(errorKind('ser', 'van', 'son')).toBe('word')
+    expect(errorKind('siempre', 'sienpre', 'siempre')).toBe('spelling')
+    expect(grammarTip('ser', 'van', 'son')).toBeNull()
+    expect(grammarTip('tener', 'tiene', 'tengo')?.title).toBe('Presente, com yo: tener → tengo')
+  })
+  it('takes a synonym of the card in the same form', () => {
+    const ver = senses.find((s) => s.lemma === 'ver')!
+    expect(isCardSynonym(ver, 'miro', 'veo')).toBe(true)
+    expect(isCardSynonym(ver, 'como', 'veo')).toBe(false)
+  })
+})
+
+describe('Spanish dictionary', () => {
+  it('finds a word by any of its forms', () => {
+    const dict = new SpanishDictionary()
+    expect(dict.resolve('Tengo')).toEqual(['tener'])
+    expect(dict.resolve('nuevas')).toEqual(['nuevo'])
+    expect(dict.resolve('está')).toEqual(['estar'])
+    expect(dict.resolve('zapatos')).toEqual([])
+    expect(dict.search('ca')).toEqual(['casa'])
+  })
+})

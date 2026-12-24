@@ -1,6 +1,8 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
+import { slotText, type SpanishSlot } from '../content/es/forms.ts'
+import { isSpanish } from '../language.ts'
 import { formSlot, IRREGULAR_PLURALS } from './examples.ts'
-import { canonical, levenshtein } from './answer.ts'
+import { canonical, isSpanishMisspelling, levenshtein, sameLetters } from './answer.ts'
 
 // A short lesson after a wrong answer: which form the sentence asked for ("3ª pessoa → verbo + s")
 // or, for a spelling slip, which letters were missing. Only in lessons; tests show just the answer.
@@ -18,6 +20,14 @@ function typedForm(lemma: string, typed: string) {
   return formSlot(lemma, typed)
 }
 
+/** Spanish: the person and tense, or the gender and number, that the sentence asked for. */
+function spanishTip(lemma: string, typed: string, expected: string, want: SpanishSlot | null, sameWord: boolean): GrammarTip | null {
+  if (sameWord) return { title: want ? `${slotText(want)}: ${lemma} → ${expected}` : `Aqui vai ${slotText(null)}: ${expected}` }
+  if (sameLetters(typed, expected)) return { title: `O acento muda a palavra: ${typed} não é ${expected}` }
+  if (isSpanishMisspelling(typed, expected)) return { title: 'Atenção à ortografia' }
+  return null
+}
+
 /**
  * The tip for a wrong answer, or null when there is nothing to teach (another word altogether).
  * `typed` and `expected` are compared in their standard form (case, contractions).
@@ -29,6 +39,7 @@ export function grammarTip(lemma: string, typedRaw: string, expectedRaw: string)
   if (!typed || typed === expected || base.includes(' ')) return null
   const want = formSlot(base, expected)
   const got = typedForm(base, typed)
+  if (isSpanish) return spanishTip(base, typed, expected, want as SpanishSlot | null, got !== null)
   const verb = VERB_FORMS[base]
   if (got !== null || want !== null) {
     switch (want) {

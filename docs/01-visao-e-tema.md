@@ -4,7 +4,8 @@
 
 WordTrip é um app de flashcards com repetição espaçada, no espírito do Anki, para aprender um
 idioma do zero até o nível B2 (CEFR). Começa com inglês para quem fala português; a estrutura já
-prevê outros idiomas (`LanguageCode`, ids com prefixo `en:`), e o espanhol é o próximo.
+aceita mais de um idioma (`src/language.ts`, ids com prefixo `en:` ou `es:`); o espanhol está em
+construção, só no modo desenvolvedor ([11-espanhol.md](11-espanhol.md)).
 
 Funciona como **PWA**: abre no navegador, pode ser instalado na tela inicial e roda sem internet.
 Todo o progresso fica no aparelho (IndexedDB). Não existe servidor nem conta; a única ligação

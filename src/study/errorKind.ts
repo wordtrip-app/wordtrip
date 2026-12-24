@@ -1,5 +1,6 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
-import { canonical, levenshtein } from './answer.ts'
+import { isSpanish } from '../language.ts'
+import { canonical, isSpanishMisspelling, levenshtein, sameLetters } from './answer.ts'
 import { formSlot } from './examples.ts'
 
 // Error patterns of the tests: every wrong answer of a boss or mini-boss is saved with a kind
@@ -9,6 +10,7 @@ import { formSlot } from './examples.ts'
 export type ErrorKind =
   | 'third-person' | 'extra-s' | 'past' | 'irregular-past' | 'participle' | 'ing' | 'plural' | 'singular' | 'base-form'
   | 'spelling' | 'word' | 'choice' | 'synonym'
+  | 'conjugation' | 'agreement' | 'accent'
 
 /** One wrong answer of a test, saved with the try. */
 export interface ExamMistake {
@@ -24,6 +26,8 @@ export interface ErrorKindInfo {
   label: string
   /** The Gramática topic that trains it; without one, the words go to the Oficina. */
   topic?: string
+  /** A mistake of form with no Gramática topic yet (Spanish). */
+  form?: boolean
   advice: string
 }
 
@@ -37,6 +41,10 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
   plural: { icon: '👥', label: 'Plural', topic: 'plural', advice: 'Mais de um: + s, + es, ou a forma irregular (children).' },
   singular: { icon: '👤', label: 'Plural onde era singular', topic: 'plural', advice: 'Com a, an, one, this, each, o substantivo fica no singular.' },
   'base-form': { icon: '🔤', label: 'Forma base do verbo', topic: 'future-will', advice: 'Depois de will, can, to e do/does, o verbo fica na forma base.' },
+  // Spanish
+  conjugation: { icon: '🧩', label: 'Conjugação', form: true, advice: 'O verbo certo em outra pessoa ou tempo: yo hablo, tú hablas, él habla.' },
+  agreement: { icon: '👥', label: 'Gênero e número', form: true, advice: 'Combina com o substantivo: mucho calor, mucha sed, muchos días.' },
+  accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: tú (você) e tu (seu), está (verbo) e esta.' },
   spelling: { icon: '✏️', label: 'Ortografia', advice: 'A palavra certa, com letras trocadas ou faltando.' },
   word: { icon: '🔄', label: 'Palavra trocada', advice: 'Outra palavra no lugar: vale reforçar o vocabulário.' },
   synonym: { icon: '🪞', label: 'Sinônimo', advice: 'Uma palavra parecida com a do card: vale fixar a que ele pede.' },
@@ -48,7 +56,7 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
  * word and missed the rule, so in lessons it counts as "Difícil" and it never sends the word to the
  * Oficina; the Oficina suggests a Gramática round for the rule instead (grammarBoost.ts).
  */
-export const isFormError = (kind: ErrorKind | undefined): boolean => !!kind && !!ERROR_KINDS[kind].topic
+export const isFormError = (kind: ErrorKind | undefined): boolean => !!kind && (!!ERROR_KINDS[kind].topic || !!ERROR_KINDS[kind].form)
 
 /**
  * The learner knew the word: a form mistake, or (only in lessons, see synonym.ts) a synonym written
@@ -56,11 +64,20 @@ export const isFormError = (kind: ErrorKind | undefined): boolean => !!kind && !
  */
 export const knewTheWord = (kind: ErrorKind | undefined): boolean => kind === 'synonym' || isFormError(kind)
 
+function spanishErrorKind(lemma: string, typed: string, expected: string): ErrorKind {
+  const want = formSlot(lemma, expected)
+  const got = typed === lemma ? null : formSlot(lemma, typed)
+  if (typed === lemma || got !== null) return (want ?? got)?.startsWith('es:v:') ? 'conjugation' : 'agreement'
+  if (sameLetters(typed, expected)) return 'accent'
+  return isSpanishMisspelling(typed, expected) ? 'spelling' : 'word'
+}
+
 /** The kind of a wrong typed answer, compared with the lemma of the card. */
 export function errorKind(lemma: string, typedRaw: string, expectedRaw: string): ErrorKind {
   const typed = canonical(typedRaw)
   const expected = canonical(expectedRaw)
   const base = lemma.toLowerCase()
+  if (isSpanish) return spanishErrorKind(base, typed, expected)
   if (!base.includes(' ')) {
     const want = formSlot(base, expected)
     const got = typed === base ? 'base' : formSlot(base, typed)

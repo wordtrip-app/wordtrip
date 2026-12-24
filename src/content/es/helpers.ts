@@ -1,0 +1,58 @@
+import type { Cefr, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import { spanishIpa } from './ipa.ts'
+
+const POS_CODE: Record<PartOfSpeech, string> = {
+  noun: 'n', verb: 'v', adjective: 'adj', adverb: 'adv', pronoun: 'pron', preposition: 'prep', conjunction: 'conj', interjection: 'interj', expression: 'expr',
+}
+
+/** Like the English slug, but ñ is a letter of its own: año → anho. */
+export const spanishSlug = (text: string) =>
+  text.toLowerCase().replace(/ñ/g, 'nh').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const TENSES = { p: 'presente', i: 'imperativo', inf: 'infinitivo', pp: 'pretérito' } satisfies Record<string, Tense>
+
+/** An example sentence: text with `____`, the answer, the Portuguese and the tense. */
+export const x = (text: string, answer: string, pt: string, tense: keyof typeof TENSES = 'p', more: Pick<GapSentence, 'accepted' | 'wrong'> = {}): GapSentence =>
+  ({ text, answer, pt, tense: TENSES[tense], ...more })
+
+interface SpanishFields {
+  definition: string
+  definitionPt: string
+  translationPt: string
+  /** The word in English, the bridge between the courses. */
+  english: string
+  /** Nouns: masculine or feminine, shown with the article. */
+  gender?: 'm' | 'f'
+  examples: GapSentence[]
+  /** Synonyms and antonym with their Portuguese: `{ mirar: 'olhar' }`. */
+  synonyms?: Record<string, string>
+  antonym?: [word: string, pt: string]
+  topics: Topic[]
+  /** Sense number, for words with several. */
+  n?: number
+  note?: string
+}
+
+/** Builds the Spanish senses of a level, with ids like `es:casa:n:1`; the IPA comes from the spelling (ipa.ts). */
+export const spanishSense = (cefr: Cefr) => (lemma: string, pos: PartOfSpeech, f: SpanishFields): Sense => {
+  const key = spanishSlug(lemma)
+  return {
+    id: `es:${key}:${POS_CODE[pos]}:${f.n ?? 1}`,
+    familyId: `es:fam:${key}`,
+    lemma, pos, cefr,
+    ipaUS: spanishIpa(lemma, 'latin'),
+    ipaUK: spanishIpa(lemma, 'spain'),
+    definition: f.definition,
+    definitionPt: f.definitionPt,
+    translationPt: f.translationPt,
+    english: f.english,
+    gender: f.gender,
+    examples: f.examples,
+    synonyms: Object.keys(f.synonyms ?? {}),
+    antonym: f.antonym?.[0],
+    relatedPt: { ...f.synonyms, ...(f.antonym && { [f.antonym[0]]: f.antonym[1] }) },
+    topics: f.topics,
+    area: 'general',
+    note: f.note,
+  }
+}

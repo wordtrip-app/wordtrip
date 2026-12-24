@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import NewParts from '../components/NewParts.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -6,7 +7,7 @@ import ExamGate from '../components/ExamGate.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import ShareButton from '../components/ShareButton.tsx'
 import { phases } from '../content/index.ts'
-import { CUSTOMS_OFFICERS } from '../content/en/stories.ts'
+import { CUSTOMS_OFFICERS } from '../content/stories.ts'
 import { LEGS } from '../content/legs.ts'
 import type { Cefr } from '../content/types.ts'
 import { db } from '../db/db.ts'
@@ -86,7 +87,7 @@ export default function Customs() {
                 <ShareButton card={withArt(achievementCard('leg', leg.name), traveler && { kind: 'leg', map: legMapPicture(leg.cefr), cefr: leg.cefr })} label="🛣️ Compartilhar o trecho" />
               </div>
               {next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {phases.find((p) => p.id === next.phaseId)?.arrival}</p>
-                : <p>🗽 Você chegou a Nova York! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o inglês da viagem inteira.</p>}
+                : <p>🗽 Você chegou a {COURSE.destination}! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o {COURSE.name} da viagem inteira.</p>}
             </>
           )}
           {result.missed.length > 0 && (
@@ -149,7 +150,7 @@ export default function Customs() {
       <div className="card boss-intro">
         <p>A prova do trecho {leg.name}: {CUSTOMS_QUESTIONS} perguntas escritas com as palavras das {cities.length} cidades do trecho que você já estudou.</p>
         <ul>
-          <li>Sem tradução e sem dica: só a definição em inglês e a frase.</li>
+          <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>
           <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para passar.</li>
           <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, a aduana espera {BOSS_RETRY_HOURS} horas pela revanche.</li>
           {upgrade && <li>Passando, o motorhome ganha um upgrade: {upgrade.icon} {upgrade.name}{next ? `, e a estrada para ${next.name} abre` : ''}.</li>}

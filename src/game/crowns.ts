@@ -1,3 +1,4 @@
+import { isCityId } from '../language.ts'
 import type { City } from '../content/types.ts'
 import type { BossAttempt, SchoolLesson } from '../db/db.ts'
 import { CHALLENGES as DIRECTIONS, directionsLessonId } from '../directions/trail.ts'
@@ -114,7 +115,7 @@ export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): Pla
   const school = tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:'))
   const shop = tests.filter((t) => t.block === 'shop')
   return [
-    { id: 'cities', icon: '🏆', name: 'Chefões das cidades', ...count(tests.filter((t) => t.id.startsWith('en:'))) },
+    { id: 'cities', icon: '🏆', name: 'Chefões das cidades', ...count(tests.filter((t) => isCityId(t.id))) },
     { id: 'customs', icon: '🛂', name: 'Aduanas', ...count(tests.filter((t) => t.id.startsWith('customs:'))) },
     // The two rounds make one gold: the 🏆.
     { id: 'final', icon: '🏆', name: 'Chefão Final (os 2 rounds)', gold: finalTrophy(attempts) ? 1 : 0, total: 1 },

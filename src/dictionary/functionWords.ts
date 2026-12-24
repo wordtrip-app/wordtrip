@@ -1,3 +1,5 @@
+import { isSpanish } from '../language.ts'
+
 // Grammar ("function") words: pronouns, articles, prepositions, conjunctions, auxiliaries…
 // WordNet only covers nouns, verbs, adjectives and adverbs, so these short entries (original
 // content written for WordTrip) fill the gap in the dictionary popup.
@@ -147,5 +149,6 @@ export const FUNCTION_WORDS: Record<string, FunctionWord> = {
 }
 
 export function functionWord(word: string): FunctionWord | undefined {
+  if (isSpanish) return undefined
   return Object.hasOwn(FUNCTION_WORDS, word) ? FUNCTION_WORDS[word] : undefined
 }

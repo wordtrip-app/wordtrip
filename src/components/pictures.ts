@@ -1,3 +1,4 @@
+import { isSpanish } from '../language.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
 import { BOSS_PICTURES, CITY_PICTURES, DECK_PICTURES, PACK_PICTURES } from '../content/illustratedMap.ts'
 
@@ -7,10 +8,10 @@ import { BOSS_PICTURES, CITY_PICTURES, DECK_PICTURES, PACK_PICTURES } from '../c
 export const MAP_PICTURES = `${import.meta.env.BASE_URL}mapa/`
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
-/** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
-export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${MAP_PICTURES}cidades/${pad2(n)}.webp` : null)
+/** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn (the pictures are of the English route). */
+export const cityPicture = (n: number): string | null => (!isSpanish && CITY_PICTURES.includes(n) ? `${MAP_PICTURES}cidades/${pad2(n)}.webp` : null)
 /** The boss's portrait of city n, or null while it isn't drawn. */
-export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${MAP_PICTURES}chefoes/${pad2(n)}.webp` : null)
+export const bossPicture = (n: number): string | null => (!isSpanish && BOSS_PICTURES.includes(n) ? `${MAP_PICTURES}chefoes/${pad2(n)}.webp` : null)
 
 /** A re-cut cover gets a new name (-v2): the phone caches the pictures by name (docs/07). */
 /** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/capas/. */

@@ -1,11 +1,12 @@
 import type { ErrorKind, ExamMistake } from '../study/errorKind.ts'
 import { isDevMode } from '../dev.ts'
+import { LANGUAGE } from '../language.ts'
 import Dexie, { type EntityTable } from 'dexie'
 import type { Card } from 'ts-fsrs'
 
 /** The stored FSRS card, plus whether its last answer was wrong (cards saved before 1.24 lack it). */
 export type FsrsCard = Card & { missed?: boolean }
-import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
+import type { GapSentence, LanguageCode, PartOfSpeech, VerbForms } from '../content/types.ts'
 import type { BlockOrders } from '../game/practice.ts'
 import type { Customization } from '../bodyshop/bodyshop.ts'
 
@@ -46,7 +47,7 @@ export interface Profile {
   homeCity?: string
   /** English level the traveler reported on first launch; decides where the trip starts. */
   level?: EnglishLevel
-  language: 'en'
+  language: LanguageCode
   createdAt: Date
 }
 
@@ -584,7 +585,10 @@ export const MAIN_DB_NAME = 'wordtrip'
 /** The developer mode's own test profile: nothing done there touches the real trip (docs/06). */
 export const DEV_DB_NAME = 'wordtrip-dev'
 
-export const db = new WordTripDB(isDevMode() ? DEV_DB_NAME : MAIN_DB_NAME)
+/** The other languages have databases of their own (`wordtrip-es`): their trips never mix (docs/06). */
+export const DB_NAME = (isDevMode() ? DEV_DB_NAME : MAIN_DB_NAME).replace(/^wordtrip/, LANGUAGE === 'en' ? 'wordtrip' : `wordtrip-${LANGUAGE}`)
+
+export const db = new WordTripDB(DB_NAME)
 
 /** Daily goals above this many minutes get the pomodoro offered (and on by default). */
 export const POMODORO_GOAL_MINUTES = 30

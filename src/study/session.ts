@@ -411,15 +411,20 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   // When the sentence asks for a form ("wants", "dogs"), the wrong options come in that form too.
   const slot = example ? formSlot(sense.lemma, example.answer) : null
   const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined)
-  const samePos = others.filter((s) => s.pos === sense.pos)
+  // Spanish nouns: the article and the adjectives give the gender away, so the options share it.
+  const samePos = others.filter((s) => s.pos === sense.pos && s.gender === sense.gender)
   const source = samePos.length >= 3 ? samePos : others
   const picked = new Set<string>()
-  const shuffled = [...source].sort(() => random() - 0.5)
-  for (const s of shuffled) {
-    const form = inSlot(s.lemma, slot)
-    if (!form || form === example?.answer.toLowerCase()) continue
-    picked.add(form)
-    if (picked.size === 3) break
+  const pick = (from: Sense[]) => {
+    for (const s of [...from].sort(() => random() - 0.5)) {
+      const form = inSlot(s.lemma, slot)
+      if (!form || form === example?.answer.toLowerCase()) continue
+      picked.add(form)
+      if (picked.size === 3) break
+    }
   }
+  pick(source)
+  // Too few words have that form (feminine plurals in a small course): any word of the class will do.
+  if (picked.size < 3) pick(others.filter((s) => s.pos === sense.pos))
   return [...picked]
 }

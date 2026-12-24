@@ -1,5 +1,5 @@
 import { shelfInfo } from '../game/shop.ts'
-import { getPackOfSense, getPhaseOfSense, getWildcardOfSense, phases, wildcards } from './index.ts'
+import { cities, getPackOfSense, getPhaseOfSense, getWildcardOfSense, wildcards } from './index.ts'
 
 /** Where a word comes from, shown first in "Mais sobre a palavra" (e.g. "📍 Salvador · A1 · 5/80"). */
 export interface WordOrigin {
@@ -24,7 +24,7 @@ export function wordOrigin(senseId: string): WordOrigin | undefined {
     return { title: `${shelf.icon} ${shelf.name}`, detail: `${pack.icon} ${pack.name}` }
   }
   const phase = getPhaseOfSense(senseId)
-  if (phase) return { title: `📍 ${phase.city}`, place: `${phase.cefr} · ${phase.number}/${phases.length}` }
+  if (phase) return { title: `📍 ${phase.city}`, place: `${phase.cefr} · ${phase.number}/${cities.length}` }
   return undefined
 }
 

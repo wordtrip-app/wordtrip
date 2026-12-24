@@ -16,6 +16,8 @@ const LEG_ENDS: [number, string][] = [[12, 'a1'], [24, 'a2'], [50, 'b1']]
  */
 function contentChunk(id: string): string | null {
   const path = id.replace(/\\/g, '/')
+  // Spanish: one chunk while it is small; split it by level like the English one as the cities come.
+  if (path.includes('/src/content/es/')) return 'content-es'
   if (!path.includes('/src/content/en/')) return null
   const city = path.match(/\/phases\/(\d+)-/)
   if (city) {

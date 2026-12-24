@@ -41,7 +41,7 @@ export function lastMonthWithStudy(days: StudyDay[], now: Date): string | undefi
   return days.some((d) => isStudyDay(d) && monthOf(d.date) === last) ? last : undefined
 }
 
-const isCity = (phaseId: string) => /^en:(a1|a2|b1|b2):\d+$/.test(phaseId)
+const isCity = (phaseId: string) => /^(en|es):(a1|a2|b1|b2):\d+$/.test(phaseId)
 
 /** Report for any span of days, from `first` to `last` (inclusive, `YYYY-MM-DD`). */
 function spanReport(key: string, first: string, last: string, current: boolean, days: StudyDay[], reviews: ReviewEntry[], attempts: BossAttempt[], covered: Set<string>, now: Date, lessons: SchoolLesson[]): MonthReport {

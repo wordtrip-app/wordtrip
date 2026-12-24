@@ -10,7 +10,8 @@ export interface CityStory {
     about: string
     icon: string
   }
-  curiosity: { pt: string; en: string }
+  /** In Portuguese and in the language of the course. */
+  curiosity: { pt: string; en?: string; es?: string }
 }
 
 /** The officer of the customs (🛂 Aduana) that closes each leg, with the test of the whole leg. */

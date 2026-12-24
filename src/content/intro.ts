@@ -1,8 +1,10 @@
 // The quick introduction: shown on first launch, at the top of the manual and found by its search.
 
+import { COURSE, isSpanish } from '../language.ts'
+
 export const INTRO = [
-  { icon: '🚐', text: 'Você dirige um motorhome partindo da sua cidade, no Brasil, com destino final em Nova York, nos EUA. O objetivo é levar você do nível A1 (iniciante) ao B2 (intermediário avançado, umas 4.000 palavras). Cada cidade é uma fase com 50 palavras em inglês.' },
-  { icon: '♣️', text: 'Cada card mostra uma definição em inglês e uma frase com lacuna. Primeiro você escolhe entre opções; depois que acerta algumas vezes, passa a digitar.' },
+  { icon: '🚐', text: `Você dirige um motorhome partindo da sua cidade, no Brasil, com destino final em ${COURSE.destination}, ${isSpanish ? 'na Espanha' : 'nos EUA'}. O objetivo é levar você do nível A1 (iniciante) ao B2 (intermediário avançado, umas 4.000 palavras). Cada cidade é uma fase com 50 palavras em ${COURSE.name}.` },
+  { icon: '♣️', text: `Cada card mostra uma definição em ${COURSE.name} e uma frase com lacuna. Primeiro você escolhe entre opções; depois que acerta algumas vezes, passa a digitar.` },
   { icon: '🚦', text: 'O semáforo mostra cada palavra: 🔴 descobrindo, 🟡 aprendendo, 🟢 aprendida (lembrada por 21 dias ou mais).' },
   { icon: '📅', text: 'O app decide quando cada palavra volta, bem antes de você esquecer. Basta fazer a sessão do dia, de preferência todo dia.' },
   { icon: '⚔️', text: 'Quando você já viu todas as palavras de uma cidade, 80% delas estão amarelas ou verdes e 30% estão verdes, aparece o chefão. Vencendo, você ganha um cartão-postal e segue para a próxima cidade.' },

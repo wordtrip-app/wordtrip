@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useDevMode } from '../dev.ts'
+import { isSpanish } from '../language.ts'
 import type { BlockId } from '../game/practice.ts'
 import BlockWindow from './BlockWindow.tsx'
 import MotorhomeIcon, { SchoolIcon } from './MotorhomeIcon.tsx'
@@ -17,7 +18,7 @@ export default function MapTabs({ sticky = false }: { sticky?: boolean }) {
   return (
     <>
       <nav className={`map-tabs${sticky ? ' map-tabs-sticky' : ''}`} aria-label="Mapa">
-        <NavLink to="/mapa-ilustrado" className="map-tab">🗺️ Mapa</NavLink>
+        {!isSpanish && <NavLink to="/mapa-ilustrado" className="map-tab">🗺️ Mapa</NavLink>}
         <NavLink to="/mapa" end className="map-tab">📋 Roteiro</NavLink>
         <span className="map-tabs-sep" aria-hidden="true" />
         <button className="map-tab map-tab-block" onClick={() => setBlock('school')}><SchoolIcon /> Autoescola</button>
