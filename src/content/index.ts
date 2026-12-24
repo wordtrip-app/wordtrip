@@ -95,13 +95,25 @@ import { phase09 as spanish09 } from './es/phases/09-salto.ts'
 import { phase10 as spanish10 } from './es/phases/10-punta-del-este.ts'
 import { phase11 as spanish11 } from './es/phases/11-montevideu.ts'
 import { phase12 as spanish12 } from './es/phases/12-colonia.ts'
+import { phase13 as spanish13 } from './es/phases/13-rosario.ts'
+import { phase14 as spanish14 } from './es/phases/14-salta.ts'
+import { phase15 as spanish15 } from './es/phases/15-mendoza.ts'
+import { phase16 as spanish16 } from './es/phases/16-peninsula-valdes.ts'
+import { phase17 as spanish17 } from './es/phases/17-ushuaia.ts'
+import { phase18 as spanish18 } from './es/phases/18-torres-del-paine.ts'
+import { phase19 as spanish19 } from './es/phases/19-valparaiso.ts'
+import { phase20 as spanish20 } from './es/phases/20-ilha-de-pascoa.ts'
+import { phase21 as spanish21 } from './es/phases/21-la-paz.ts'
+import { phase22 as spanish22 } from './es/phases/22-lago-titicaca.ts'
+import { phase23 as spanish23 } from './es/phases/23-arequipa.ts'
+import { phase24 as spanish24 } from './es/phases/24-nazca.ts'
 import { withNumberAccepted } from '../study/number.ts'
 import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
 
 // Only the course being studied is served: its route, packs and trails (src/language.ts).
 const englishPhases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
-const spanishPhases: Phase[] = [spanish01, spanish02, spanish03, spanish04, spanish05, spanish06, spanish07, spanish08, spanish09, spanish10, spanish11, spanish12]
+const spanishPhases: Phase[] = [spanish01, spanish02, spanish03, spanish04, spanish05, spanish06, spanish07, spanish08, spanish09, spanish10, spanish11, spanish12, spanish13, spanish14, spanish15, spanish16, spanish17, spanish18, spanish19, spanish20, spanish21, spanish22, spanish23, spanish24]
 
 export const phases = isSpanish ? spanishPhases : englishPhases
 export const cities = isSpanish ? spanishCities : allCities

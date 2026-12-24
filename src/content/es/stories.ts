@@ -101,4 +101,88 @@ export const STORIES: Record<string, CityStory> = {
       es: 'Colonia del Sacramento fue fundada por los portugueses en 1680 y cambió de manos varias veces entre Portugal y España. El barrio histórico es Patrimonio Mundial de la UNESCO desde 1995.',
     },
   },
+  'es:a2:01': {
+    boss: { name: 'Tía Norma, da milonga', icon: '🧉', about: 'Conhece todas as famílias da rua e cobra as novidades de quem chega. Passa o chimarrão e só para de perguntar quando você conta, no passado, como foi a viagem.' },
+    curiosity: {
+      pt: 'Em 27 de fevereiro de 1812, Manuel Belgrano levantou a bandeira argentina pela primeira vez, em Rosário. Também nasceram na cidade Che Guevara e Lionel Messi.',
+      es: 'El 27 de febrero de 1812, Manuel Belgrano levantó la bandera argentina por primera vez, en Rosario. También nacieron en la ciudad el Che Guevara y Lionel Messi.',
+    },
+  },
+  'es:a2:02': {
+    boss: { name: 'Don Severo, maquinista do Trem das Nuvens', icon: '🚂', about: 'Leva o trem até as nuvens há tantos anos que cumprimenta os condores pelo nome. Só apita a partida depois de conferir se você entende todos os avisos da viagem.' },
+    curiosity: {
+      pt: 'O Trem das Nuvens passa pelo viaduto La Polvorilla, a mais de 4.200 metros de altitude. Com o ar tão fino, muitos passageiros mascam folhas de coca para evitar o mal-estar.',
+      es: 'El Tren a las Nubes pasa por el viaducto La Polvorilla, a más de 4.200 metros de altitud. Con tan poco aire, muchos pasajeros mastican hojas de coca para evitar el malestar.',
+    },
+  },
+  'es:a2:03': {
+    boss: { name: 'Doña Pilar, da vinícola', icon: '🍷', about: 'Prova o vinho de olhos fechados e o espanhol de ouvidos bem abertos. Só enche a sua taça se você souber pedir, elogiar e descrever cada sabor.' },
+    curiosity: {
+      pt: 'O Aconcágua, em Mendoza, tem quase 7.000 metros e é a montanha mais alta das Américas. A uva Malbec, famosa na região, veio da França no século XIX.',
+      es: 'El Aconcagua, en Mendoza, mide casi 7.000 metros y es la montaña más alta de América. La uva Malbec, famosa en la región, llegó de Francia en el siglo XIX.',
+    },
+  },
+  'es:a2:04': {
+    boss: { name: 'Capitana Marisol, do barco das baleias', icon: '🐋', about: 'Fala com as baleias por assobio e com os turistas em espanhol rápido. Ninguém sobe no barco sem saber descrever tudo o que nada, voa ou corre por ali.' },
+    curiosity: {
+      pt: 'Entre junho e dezembro, as baleias-francas vão à Península Valdés para ter os filhotes. O lugar é Patrimônio Mundial da UNESCO desde 1999.',
+      es: 'Entre junio y diciembre, las ballenas francas van a la Península Valdés a tener sus crías. El lugar es Patrimonio Mundial de la UNESCO desde 1999.',
+    },
+  },
+  'es:a2:05': {
+    boss: { name: 'Don Fermín, guarda do velho presídio', icon: '🗝️', about: 'Ainda anda com as chaves no cinto, embora o presídio seja museu há muito tempo. Abre uma cela por resposta certa e conta a fuga mais famosa a quem acertar tudo.' },
+    curiosity: {
+      pt: 'Ushuaia teve um presídio até 1947. Os presos construíram um trenzinho para buscar lenha no bosque; hoje um trecho dele leva turistas e se chama Trem do Fim do Mundo.',
+      es: 'Ushuaia tuvo un presidio hasta 1947. Los presos construyeron un trencito para buscar leña en el bosque; hoy una parte lleva turistas y se llama Tren del Fin del Mundo.',
+    },
+  },
+  'es:a2:06': {
+    boss: { name: 'Ignacia, guarda-parque das torres', icon: '🥾', about: 'Sobe a trilha das torres antes do café da manhã. Só libera o caminho para quem souber falar de corpo, mochila e esforço sem perder o fôlego.' },
+    curiosity: {
+      pt: 'Dizem que "Paine" significa "azul" na língua dos tehuelches, como a cor dos lagos do parque. O tempo muda tanto que é comum pegar sol, chuva e neve no mesmo dia.',
+      es: 'Dicen que "Paine" significa "azul" en la lengua de los tehuelches, como el color de los lagos del parque. El tiempo cambia tanto que es normal tener sol, lluvia y nieve el mismo día.',
+    },
+  },
+  'es:a2:07': {
+    boss: { name: 'Lautaro, o muralista do morro', icon: '🎨', about: 'Pinta uma parede por semana e nunca assina. Promete pôr você no próximo mural se contar, em espanhol, uma história que mereça tinta.' },
+    curiosity: {
+      pt: 'O primeiro elevador de Valparaíso, o Concepción, funciona desde 1883. O bairro histórico é Patrimônio Mundial da UNESCO desde 2003, e o poeta Pablo Neruda teve uma casa na cidade.',
+      es: 'El primer ascensor de Valparaíso, el Concepción, funciona desde 1883. El barrio histórico es Patrimonio Mundial de la UNESCO desde 2003, y el poeta Pablo Neruda tuvo una casa en la ciudad.',
+    },
+  },
+  'es:a2:08': {
+    boss: { name: 'Vaitea, contadora de lendas', icon: '🌺', about: 'Conversa com os moais ao pôr do sol e garante que eles respondem. Faz perguntas em espanhol e só acredita em quem sabe explicar a própria teoria.' },
+    curiosity: {
+      pt: 'A Ilha de Páscoa tem quase 900 moais. Muitos têm o corpo enterrado, e por isso parecem ser só cabeças. Na língua local, a ilha se chama Rapa Nui.',
+      es: 'La Isla de Pascua tiene casi 900 moáis. Muchos tienen el cuerpo enterrado, y por eso parecen solo cabezas. En la lengua local, la isla se llama Rapa Nui.',
+    },
+  },
+  'es:a2:09': {
+    boss: { name: 'Doña Remedios, da feira', icon: '🎩', about: 'Vende de tudo na ladeira e fecha negócio até dentro do teleférico. Se você souber negociar, assinar e reclamar do imposto, ela trata você como sócio.' },
+    curiosity: {
+      pt: 'La Paz é a sede de governo mais alta do mundo, a cerca de 3.600 metros, mas a capital oficial da Bolívia é Sucre. O teleférico da cidade é transporte público desde 2014.',
+      es: 'La Paz es la sede de gobierno más alta del mundo, a unos 3.600 metros, pero la capital oficial de Bolivia es Sucre. El teleférico de la ciudad es transporte público desde 2014.',
+    },
+  },
+  'es:a2:10': {
+    boss: { name: 'Don Inti, tecelão da Ilha do Sol', icon: '🧶', about: 'Tece um gorro por conversa e escolhe as cores pelo que ouve. Se você acertar tudo, o gorro sai com o desenho do seu motorhome.' },
+    curiosity: {
+      pt: 'O Titicaca fica a cerca de 3.800 metros de altitude, entre a Bolívia e o Peru. Segundo a lenda, foi das águas dele que saiu Manco Cápac, o primeiro inca.',
+      es: 'El Titicaca está a unos 3.800 metros de altitud, entre Bolivia y Perú. Según la leyenda, de sus aguas salió Manco Cápac, el primer inca.',
+    },
+  },
+  'es:a2:11': {
+    boss: { name: 'Sor Clemencia, do mosteiro', icon: '🕯️', about: 'Vive em silêncio há anos e guardou todas as perguntas para hoje. Quer ouvir sobre amor, raiva, vergonha e perdão, e percebe na hora quando alguém mente.' },
+    curiosity: {
+      pt: 'Arequipa é chamada de "cidade branca" por causa do sillar, a pedra vulcânica das suas construções. O mosteiro de Santa Catalina é de 1579 e só abriu ao público em 1970.',
+      es: 'A Arequipa la llaman "la ciudad blanca" por el sillar, la piedra volcánica de sus edificios. El monasterio de Santa Catalina es de 1579 y solo se abrió al público en 1970.',
+    },
+  },
+  'es:a2:12': {
+    boss: { name: 'Comandante Quispe, do aviãozinho', icon: '🛩️', about: 'Faz curva fechada em cima do beija-flor e pergunta em espanhol bem na hora em que o estômago sobe. É o último chefão antes da Aduana, e ele sabe disso.' },
+    curiosity: {
+      pt: 'As linhas de Nazca têm cerca de 2.000 anos e só se veem bem do alto. A matemática alemã Maria Reiche passou décadas estudando e protegendo os desenhos. São Patrimônio Mundial desde 1994.',
+      es: 'Las líneas de Nazca tienen unos 2.000 años y solo se ven bien desde lo alto. La matemática alemana María Reiche pasó décadas estudiando y protegiendo los dibujos. Son Patrimonio Mundial desde 1994.',
+    },
+  },
 }

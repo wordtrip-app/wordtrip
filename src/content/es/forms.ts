@@ -7,12 +7,16 @@ import { conjugate, knownVerbs, PERSONAL_TENSES, PERSONS, type PersonalTense } f
 export type SpanishSlot = `es:${string}`
 
 /** Plurals that gain an accent mark, because the stress stays on the same syllable. */
-const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes' }
+const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
+  carácter: 'caracteres',
+}
 
 /** Plural: casa → casas, ciudad → ciudades, vez → veces. */
 export function spanishPlural(word: string): string {
   if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
   if (/[aeiouáéó]$/.test(word)) return `${word}s`
+  // Longer words ending in an unstressed -s stay the same: la crisis, las crisis; el cumpleaños, los cumpleaños.
+  if (/[aeiou][^aeiou]+[aeiou]s$/.test(word) && !/[áéíóú][^aeiou]*$/.test(word.slice(0, -1))) return word
   if (/z$/.test(word)) return `${word.slice(0, -1)}ces`
   // A stressed last syllable loses its accent mark with the extra one (canción → canciones),
   // except the one that splits two vowels (país → países).
@@ -22,7 +26,8 @@ export function spanishPlural(word: string): string {
 }
 
 /** Nouns used only in the singular: one word for many people or things. */
-export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar', 'salud', 'sangre', 'suerte', 'paz'])
+export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar', 'salud', 'sangre', 'suerte', 'paz',
+  'hambre', 'sed', 'fe', 'calor', 'humor', 'naturaleza', 'norte', 'sur', 'oeste'])
 
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set(['vacaciones'])
@@ -38,14 +43,14 @@ const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero
 /** Determiners with forms of their own: [feminine, plural, feminine plural]. */
 const DETERMINER: Record<string, [string, string, string]> = {
   este: ['esta', 'estos', 'estas'], ese: ['esa', 'esos', 'esas'], aquel: ['aquella', 'aquellos', 'aquellas'], mi: ['mi', 'mis', 'mis'], tu: ['tu', 'tus', 'tus'], su: ['su', 'sus', 'sus'], cada: ['cada', 'cada', 'cada'],
-  varios: ['varias', 'varios', 'varias'], ambos: ['ambas', 'ambos', 'ambas'],
+  varios: ['varias', 'varios', 'varias'], ambos: ['ambas', 'ambos', 'ambas'], cuyo: ['cuya', 'cuyos', 'cuyas'],
 }
 
 /**
  * Words that answer "which one?", "where?" or "yes or no?" instead of describing: as a wrong option
  * for another word they are never believable, so only their own cards show them.
  */
-export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'todo', 'mío', 'tuyo', 'suyo', 'nuestro', 'alguno', 'ninguno', 'cualquiera', 'tanto', 'dónde', 'cómo', 'cuándo', 'no', 'sí'])
+export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'todo', 'mío', 'tuyo', 'suyo', 'nuestro', 'alguno', 'ninguno', 'cualquiera', 'tanto', 'tal', 'quien', 'donde', 'dónde', 'cómo', 'cuándo', 'no', 'sí'])
 
 /** The forms of an adjective by slot, its own form first. */
 export function adjectiveForms(word: string): [SpanishSlot, string][] {

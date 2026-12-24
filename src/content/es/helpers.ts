@@ -9,7 +9,9 @@ const POS_CODE: Record<PartOfSpeech, string> = {
 export const spanishSlug = (text: string) =>
   text.toLowerCase().replace(/ñ/g, 'nh').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-const TENSES = { p: 'presente', i: 'imperativo', inf: 'infinitivo', pp: 'pretérito' } satisfies Record<string, Tense>
+const TENSES = {
+  p: 'presente', i: 'imperativo', inf: 'infinitivo', pp: 'pretérito', im: 'imperfecto', pf: 'pretérito perfecto', f: 'futuro',
+} satisfies Record<string, Tense>
 
 /** An example sentence: text with `____`, the answer, the Portuguese and the tense. */
 export const x = (text: string, answer: string, pt: string, tense: keyof typeof TENSES = 'p', more: Pick<GapSentence, 'accepted' | 'wrong'> = {}): GapSentence =>

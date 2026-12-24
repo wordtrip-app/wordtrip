@@ -282,8 +282,8 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
   )
 }
 
-/** The bonus photo of the album, in Times Square (developer mode, with the illustrated map). */
+/** The bonus photo of the album, in Times Square (English trip, developer mode, with the illustrated map). */
 function FinalAlbumPhoto() {
   const dev = useDevMode()
-  return dev ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
+  return dev && !isSpanish ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
 }
