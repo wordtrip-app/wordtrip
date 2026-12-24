@@ -44,6 +44,11 @@ const withY = (stem: string): VerbSpec => ({
   gerundio: `${stem}yendo`,
 })
 
+/** conducir, producir: conduzco, conduje. */
+const withDuj = (prefix: string): VerbSpec => ({
+  yo: `${prefix}duzco`, preterito: ['e', 'iste', 'o', 'imos', 'isteis', 'eron'].map((e) => `${prefix}duj${e}`),
+})
+
 /** Every verb the course conjugates; `{}` = regular. A verb must be here to have forms. */
 const VERBS: Record<string, VerbSpec> = {
   ser: {
@@ -111,10 +116,46 @@ const VERBS: Record<string, VerbSpec> = {
   levantar: {}, tocar: {}, prender: {}, apagar: {}, explicar: {}, enseñar: {}, esconder: {}, aprender: {}, cruzar: {}, viajar: {}, visitar: {},
   saludar: {}, significar: {}, existir: {}, arreglar: {}, guardar: {}, estudiar: {}, imaginar: {}, lavar: {}, respirar: {}, nadar: {}, cuidar: {},
   mejorar: {}, empeorar: {}, curar: {}, andar: { preteritoStem: 'anduv' }, gastar: {}, ahorrar: {}, escoger: { yo: 'escojo' }, mandar: {},
-  invitar: {}, disfrutar: {}, prestar: {}, saltar: {}, tratar: {}, lograr: {}, conseguir: { stem: 'i', weak: 'consig', yo: 'consigo' }, decidir: {},
+  invitar: {}, disfrutar: {}, prestar: {}, saltar: {}, tratar: {}, lograr: {}, conseguir: { stem: 'i', weak: 'consigu', yo: 'consigo' }, decidir: {},
   compartir: {}, celebrar: {}, festejar: {}, discutir: {}, aceptar: {}, rechazar: {}, preocupar: {}, funcionar: {}, crear: {}, extrañar: {},
   perdonar: {}, disculpar: {}, besar: {}, prometer: {}, faltar: {}, intentar: {},
   llegar: {}, hablar: {}, vivir: {}, llamar: {}, desear: {}, mirar: {}, entregar: {}, conversar: {}, habitar: {},
+  acordar: { stem: 'ue' }, soler: { stem: 'ue' }, soltar: { stem: 'ue' }, comprobar: { stem: 'ue' }, sonar: { stem: 'ue' }, almorzar: { stem: 'ue' },
+  morder: { stem: 'ue' }, volar: { stem: 'ue' }, colgar: { stem: 'ue' }, demostrar: { stem: 'ue' }, resolver: { stem: 'ue', participio: 'resuelto' },
+  recomendar: { stem: 'ie' }, defender: { stem: 'ie' }, negar: { stem: 'ie' }, temblar: { stem: 'ie' },
+  convertir: { stem: 'ie', weak: 'convirt' }, mentir: { stem: 'ie', weak: 'mint' }, arrepentir: { stem: 'ie', weak: 'arrepint' },
+  vestir: { stem: 'i', weak: 'vist' }, medir: { stem: 'i', weak: 'mid' }, perseguir: { stem: 'i', yo: 'persigo', weak: 'persigu' },
+  coger: { yo: 'cojo' }, recoger: { yo: 'recojo' }, proteger: { yo: 'protejo' }, exigir: { yo: 'exijo' }, dirigir: { yo: 'dirijo' }, convencer: { yo: 'convenzo' },
+  aparecer: { yo: 'aparezco' }, desaparecer: { yo: 'desaparezco' }, pertenecer: { yo: 'pertenezco' }, reconocer: { yo: 'reconozco' }, merecer: { yo: 'merezco' },
+  conducir: withDuj('con'), producir: withDuj('pro'), reducir: withDuj('re'),
+  suponer: { yo: 'supongo', preteritoStem: 'supus', futuroStem: 'supondr', participio: 'supuesto', imperativo: 'supón' },
+  proponer: { yo: 'propongo', preteritoStem: 'propus', futuroStem: 'propondr', participio: 'propuesto', imperativo: 'propón' },
+  sostener: { stem: 'ie', yo: 'sostengo', preteritoStem: 'sostuv', futuroStem: 'sostendr', imperativo: 'sostén' },
+  cubrir: { participio: 'cubierto' }, describir: { participio: 'descrito' },
+  oler: { presente: ['huelo', 'hueles', 'huele', 'olemos', 'oléis', 'huelen'] },
+  huir: { ...withY('hu'), presente: ['huyo', 'huyes', 'huye', 'huimos', 'huis', 'huyen'], preterito: ['hui', 'huiste', 'huyó', 'huimos', 'huisteis', 'huyeron'] },
+  reunir: { presente: ['reúno', 'reúnes', 'reúne', 'reunimos', 'reunís', 'reúnen'] },
+  confiar: { presente: ['confío', 'confías', 'confía', 'confiamos', 'confiáis', 'confían'] },
+  vaciar: { presente: ['vacío', 'vacías', 'vacía', 'vaciamos', 'vaciáis', 'vacían'] },
+  criar: { presente: ['crío', 'crías', 'cría', 'criamos', 'criais', 'crían'], preterito: ['crie', 'criaste', 'crio', 'criamos', 'criasteis', 'criaron'] },
+  averiguar: { preterito: ['averigüé', 'averiguaste', 'averiguó', 'averiguamos', 'averiguasteis', 'averiguaron'] },
+  sonreír: {
+    presente: ['sonrío', 'sonríes', 'sonríe', 'sonreímos', 'sonreís', 'sonríen'], preterito: ['sonreí', 'sonreíste', 'sonrió', 'sonreímos', 'sonreísteis', 'sonrieron'],
+    futuroStem: 'sonreir', gerundio: 'sonriendo', participio: 'sonreído', imperativo: 'sonríe',
+  },
+  importar: {}, suceder: {}, casar: {}, cumplir: {}, alegrar: {}, amar: {}, odiar: {}, acompañar: {}, presentar: {}, tardar: {}, partir: {},
+  manejar: {}, tirar: {}, lanzar: {}, reparar: {}, molestar: {}, avisar: {}, acercar: {}, alejar: {}, atrever: {}, revisar: {}, durar: {}, llenar: {},
+  cenar: {}, cortar: {}, cocinar: {}, añadir: {}, agregar: {}, mezclar: {}, separar: {}, aconsejar: {}, encantar: {}, echar: {}, quemar: {},
+  desayunar: {}, alimentar: {}, atacar: {}, escapar: {}, cazar: {}, sobrevivir: {}, asustar: {}, salvar: {}, liberar: {}, alcanzar: {}, abandonar: {},
+  sufrir: {}, resistir: {}, aguantar: {}, superar: {}, rodear: {}, avanzar: {}, congelar: {}, robar: {}, matar: {}, soportar: {}, castigar: {},
+  premiar: {}, practicar: {}, entrenar: {}, empujar: {}, cargar: {}, señalar: {}, indicar: {}, recorrer: {}, montar: {}, desmontar: {}, equivocar: {},
+  relajar: {}, planear: {}, planificar: {}, tapar: {}, organizar: {}, evitar: {}, pintar: {}, dibujar: {}, inventar: {}, dedicar: {}, grabar: {},
+  publicar: {}, representar: {}, sorprender: {}, interesar: {}, admirar: {}, gritar: {}, adivinar: {}, investigar: {}, afirmar: {}, ocultar: {},
+  considerar: {}, transformar: {}, jurar: {}, rezar: {}, orar: {}, temer: {}, solucionar: {}, contratar: {}, firmar: {}, votar: {}, aumentar: {},
+  controlar: {}, apoyar: {}, luchar: {}, pelear: {}, regalar: {}, coser: {}, tejer: {}, plantar: {}, limpiar: {}, ensuciar: {}, secar: {}, mojar: {},
+  mudar: {}, bañar: {}, adorar: {}, unir: {}, respetar: {}, acostumbrar: {}, engañar: {}, abrazar: {}, enojar: {}, enfadar: {}, calmar: {},
+  enamorar: {}, anunciar: {}, borrar: {}, copiar: {}, conectar: {}, desconectar: {}, despegar: {}, aterrizar: {}, girar: {}, doblar: {}, informar: {},
+  calcular: {}, desarrollar: {},
 }
 
 const ENDINGS = {

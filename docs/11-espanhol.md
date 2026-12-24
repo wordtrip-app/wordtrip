@@ -2,14 +2,16 @@
 
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
-cidades 1 a 12 (o trecho A1 inteiro, 600 palavras) e a Aduana do A1**, só no modo desenvolvedor. Cidade
+cidades 1 a 24 (os trechos A1 e A2 inteiros, 1.200 palavras) e as Aduanas do A1 e do A2**, só no modo
+desenvolvedor. Cidade
 nova só com ordem do dono do projeto. As 80 cidades vêm primeiro, porque são a base do resto; só depois
 delas começam a Autoescola, o Painel, a lojinha, as imagens e o mapa.
 
-**Fim do que está pronto:** quem passa na Aduana vê a próxima parada (Rosário) com o aviso 🚧 de que as
+**Fim do que está pronto:** quem passa na Aduana do A2 vê a próxima parada (Quito) com o aviso 🚧 de que as
 palavras dela chegam numa próxima versão. Os textos dos upgrades do motorhome são próprios de cada curso
 (`MOTORHOME_UPGRADES`, em `src/game/boss.ts`). A imagem de compartilhar o trecho sai sem mapa até o mapa
-ilustrado do espanhol existir.
+ilustrado do espanhol existir. O 📸 álbum da viagem fica escondido (Roteiro, vitória do chefão e Chefão
+Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com as imagens dele.
 
 ## Regras aprovadas
 
@@ -74,16 +76,19 @@ ilustrado do espanhol existir.
 |---|---|
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/es) de cada cidade, fiscais das Aduanas, Chefão Final |
-| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('A1')` e `x(...)` de `helpers.ts` |
+| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('A2')` (o nível) e `x(...)` de `helpers.ts` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts` | plural, feminino, forma curta (buen) e a forma pedida pela frase |
 | `english.ts`, `englishIpa.ts` | a palavra em inglês do card: o que falar e o IPA americano (tabela gerada por `scripts/build-english-ipa.mjs`) |
 | `ipa.ts` | IPA gerado da grafia: latino (z = s) e da Espanha (z = θ) |
 
 - **Ids:** `es:<palavra>:<classe>:<n>`, sem acentos e com ñ → nh (`es:anho:n:1`). Nunca mudam.
+  Duas palavras que só diferem no acento (dónde e donde, quién e quien) dividem o id: a segunda leva `n: 2`.
 - **Card:** definição simples em espanhol (sem a resposta nem um sinônimo dela), tradução, 3 frases em
   pessoas ou formas diferentes, sinônimos e antônimo com a tradução, `gender` nos substantivos,
   `english`, e uma nota curta quando há falso amigo, som ou regra que engana o brasileiro.
+- **Tempos das frases** (último valor do `x`): presente, `pp` pretérito, `im` imperfecto, `pf` pretérito
+  perfecto, `f` futuro, `i` imperativo, `inf` infinitivo. O A1 usa presente e pretérito; o A2 já mistura todos.
 - **Opções erradas** saem sozinhas, na mesma forma e no mesmo gênero. Escreva `wrong` à mão em
   pronomes, interjeições, conjunções, preposições, determinantes e perguntas (cómo, dónde), e no feminino de um
   substantivo (amiga). `FUNCTION_WORDS` (`forms.ts`) não aparecem como opção de outras palavras, e um
@@ -116,8 +121,8 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 
 ## O que falta
 
-Cidades 13 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
-Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais e retratos · turma nova ·
+Cidades 25 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
+Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais, retratos e álbum · turma nova ·
 escolha do idioma no cadastro para todos · dicionário espanhol offline (hoje só conhece as palavras do
 curso; as outras abrem o Google Tradutor ou o Wiktionary) · manual e dicas próprios · carregar só o
 conteúdo do idioma em uso, quando o arquivo do espanhol crescer.

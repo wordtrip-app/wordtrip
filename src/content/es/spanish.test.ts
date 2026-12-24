@@ -191,6 +191,38 @@ describe('the A1 customs in Spanish', () => {
   })
 })
 
+describe('the A2 customs in Spanish', () => {
+  const leg = cities.filter((c) => c.cefr === 'A2')
+  const wins = leg.map((c) => ({ phaseId: c.phaseId, at: new Date(), correct: 20, total: 20, passed: true }))
+  it('opens after the boss of Nazca, on the border with Ecuador', () => {
+    expect(leg.every((c) => c.available)).toBe(true)
+    expect(leg.at(-1)!.name).toBe('Nazca')
+    expect(customsStatus(leg, wins.slice(0, 11))).toBe('ahead')
+    expect(customsStatus(leg, wins)).toBe('current')
+    expect(CUSTOMS_OFFICERS.A2.name).toContain('Peru')
+  })
+  it('asks 50 written questions from the 600 words of the leg', () => {
+    const pool = customsPool(leg, phases, senses.map((s) => ({ senseId: s.id })))
+    expect(pool).toHaveLength(600)
+    expect(pool.every((s) => s.cefr === 'A2')).toBe(true)
+    expect(new Set(makeBossQuestions(pool, CUSTOMS_QUESTIONS).map((q) => q.sense.id)).size).toBe(50)
+  })
+})
+
+describe('Spanish forms of the A2 leg', () => {
+  it('keeps words with an unstressed last -s the same in the plural', () => {
+    expect(['crisis', 'cumpleaños', 'mes', 'gris', 'crimen', 'carácter'].map(spanishPlural))
+      .toEqual(['crisis', 'cumpleaños', 'meses', 'grises', 'crímenes', 'caracteres'])
+  })
+  it('conjugates the new irregular verbs', () => {
+    expect(conjugate('conducir')!.preterito).toEqual(['conduje', 'condujiste', 'condujo', 'condujimos', 'condujisteis', 'condujeron'])
+    expect(conjugate('huir')!.presente).toEqual(['huyo', 'huyes', 'huye', 'huimos', 'huis', 'huyen'])
+    expect(conjugate('averiguar')!.preterito[0]).toBe('averigüé')
+    expect(conjugate('conseguir')!.gerundio).toBe('consiguiendo')
+    expect(conjugate('proponer')!.imperativo).toBe('propón')
+  })
+})
+
 describe('Spanish options', () => {
   it('never offers a synonym of the answer as a wrong option', () => {
     const jamas = senses.find((s) => s.lemma === 'jamás')!
@@ -207,6 +239,6 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('jóvenes')).toEqual(['joven'])
     expect(dict.resolve('zapatos')).toEqual(['zapato'])
     expect(dict.resolve('cucharas')).toEqual([])
-    expect(dict.search('casa')).toEqual(['casa'])
+    expect(dict.search('casa')).toEqual(['casa', 'casado', 'casarse'])
   })
 })

@@ -62,6 +62,9 @@ export type Tense =
   // Spanish
   | 'presente'
   | 'pretérito'
+  | 'imperfecto'
+  | 'pretérito perfecto'
+  | 'futuro'
   | 'imperativo'
   | 'infinitivo'
 

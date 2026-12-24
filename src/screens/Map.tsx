@@ -178,7 +178,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
                 share={postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler)} /></div>} />
           </details>
         )}
-        {dev && <AlbumSection />}
+        {dev && !isSpanish && <AlbumSection />}
         {magnets.length > 0 && dev && (
           <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
