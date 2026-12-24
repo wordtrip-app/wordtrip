@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.213 | 24/12 | #299 | Conteúdo | Áudio: o app espera a voz do aparelho ficar pronta e, se nada soar, tenta de novo com outra voz; 🔊 🐢 sempre no começo da linha do outro sotaque. Modo desenvolvedor: espanhol com as cidades 2 a 5 (Jericoacoara, Olinda, Brasília e Paraty, 200 palavras) e a palavra em inglês com áudio e IPA logo abaixo da espanhola |
 | 1.212 | 24/12 | #298 | Correção | Diário: dá para escrever a 2ª e a 3ª frase da palavra. Responder em branco pergunta antes também nas provas e exercícios; resultado das provas abre no topo; Who am I? com a pista nova em cima e o palpite preso no rodapé. Modo desenvolvedor: rostos na conversa do chefão, retratos na Aduana e no Chefão Final, imagem do baralho no topo, selo amplia, 📋 Roteiro no Painel, e a Bíblia ganha dicionário e o significado de cada lacuna |
 | 1.211 | 24/12 | #297 | Novidade | Modo desenvolvedor: começo do curso de espanhol. Ajustes ganha 🗣️ Idioma da viagem; cada idioma tem banco, cadastro e rota próprios. Cidade 1 com 50 palavras, conjugação, gênero, IPA latino e da Espanha e correção de acentos; o resto mostra 🚧 Em preparo |
 | 1.210 | 23/12 | #296 | Melhoria | Toda mensagem compartilhada leva o link do app (faltava na foto do álbum); modo desenvolvedor: campo para digitar o número de chefões no 🧪 simulador, com botão 🛂 para a Aduana |

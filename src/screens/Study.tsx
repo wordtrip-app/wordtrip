@@ -13,6 +13,7 @@ import { usePomodoro } from '../study/usePomodoro.ts'
 import { markExerciseDone, markSessionDone } from '../study/practice.ts'
 import AudioPair from '../components/AudioPair.tsx'
 import MoreText from '../components/MoreText.tsx'
+import OtherPronunciation from '../components/OtherPronunciation.tsx'
 import RelatedWords from '../components/RelatedWords.tsx'
 import WordHero from '../components/WordHero.tsx'
 import { errorKind, isFormError, knewTheWord, type ErrorKind } from '../study/errorKind.ts'
@@ -25,7 +26,7 @@ import { timeUntil } from '../study/when.ts'
 import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.ts'
 import { formSlot, isSpanishSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa, ipaOf } from '../content/pronounce.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { isSpanish } from '../language.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
 import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
@@ -37,7 +38,6 @@ import { allRight, blankNumbers, blankOptions, checkBlank, sentenceOf, textWithP
 import DictationCard from '../components/DictationCard.tsx'
 import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
-import Flag from '../components/Flag.tsx'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { OneLine } from '../components/OneLine.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
@@ -253,7 +253,6 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   // One of the card's sentences, not yet seen in this round (picked once per card on screen).
   const [exampleIndex] = useState(() => pickExample(sense.examples.length, card.seenExamples))
   const example = sense.examples[exampleIndex] ?? sense.examples[0]
-  const lemmaIpa = (a: Accent) => (a === 'US' ? sense.ipaUS : sense.ipaUK)
   const other: Accent = accent === 'US' ? 'UK' : 'US'
   // The memory hook written in the Oficina, shown after answering.
   const mnemonic = useLiveQuery(() => db.mnemonics.get(sense.id), [sense.id])
@@ -511,13 +510,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
                 {origin.detail && <span className="badge">{origin.detail}</span>}
               </OneLine>
             )}
-            {sense.ipaUS && (
-              <div className="ipa-row muted">
-                <Flag country={COURSE.accents[other].flag} />
-                <span className="ipa">/{lemmaIpa(other)}/</span>
-                <AudioPair text={sense.lemma} accent={other} ipa={lemmaIpa(other)} label="Ouvir a outra pronúncia" />
-              </div>
-            )}
+            <OtherPronunciation sense={sense} accent={other} />
             {sense.note && <p className="muted">💬 {sense.note}</p>}
             {check === 'correct' && example.accepted?.length ? <p className="muted">Também valem: {[example.answer, ...example.accepted].filter((a) => a !== typed.trim()).join(', ')}.</p> : null}
             {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}

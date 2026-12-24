@@ -6,8 +6,12 @@ import { conjugate, knownVerbs, PERSONAL_TENSES, PERSONS, type PersonalTense } f
 
 export type SpanishSlot = `es:${string}`
 
+/** Plurals that gain an accent mark, because the stress stays on the same syllable. */
+const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes' }
+
 /** Plural: casa → casas, ciudad → ciudades, vez → veces. */
 export function spanishPlural(word: string): string {
+  if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
   if (/[aeiouáéó]$/.test(word)) return `${word}s`
   if (/z$/.test(word)) return `${word.slice(0, -1)}ces`
   // A stressed last syllable loses its accent mark with the extra one (canción → canciones),
@@ -17,8 +21,8 @@ export function spanishPlural(word: string): string {
   return `${word}es`
 }
 
-/** Collective nouns: one word for many people or things, used in the singular. */
-export const COLLECTIVE = new Set(['gente'])
+/** Nouns used only in the singular: one word for many people or things. */
+export const COLLECTIVE = new Set(['gente', 'dinero'])
 
 /** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, grande → grande. */
 export const feminine = (word: string) => word.replace(/o$/, 'a')
@@ -26,11 +30,21 @@ export const feminine = (word: string) => word.replace(/o$/, 'a')
 /** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
 const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran' }
 
+/** Determiners with forms of their own: [feminine, plural, feminine plural]. */
+const DETERMINER: Record<string, [string, string, string]> = {
+  este: ['esta', 'estos', 'estas'], mi: ['mi', 'mis', 'mis'], tu: ['tu', 'tus', 'tus'], su: ['su', 'sus', 'sus'], cada: ['cada', 'cada', 'cada'],
+}
+
+/**
+ * Words that answer "which one?", "where?" or "yes or no?" instead of describing: as a wrong option
+ * for another word they are never believable, so only their own cards show them.
+ */
+export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'todo', 'dónde', 'cómo', 'cuándo', 'no', 'sí'])
+
 /** The forms of an adjective by slot, its own form first. */
 export function adjectiveForms(word: string): [SpanishSlot, string][] {
-  const forms: [SpanishSlot, string][] = [
-    ['es:a:fs', feminine(word)], ['es:a:mp', spanishPlural(word)], ['es:a:fp', spanishPlural(feminine(word))],
-  ]
+  const [fs, mp, fp] = Object.hasOwn(DETERMINER, word) ? DETERMINER[word] : [feminine(word), spanishPlural(word), spanishPlural(feminine(word))]
+  const forms: [SpanishSlot, string][] = [['es:a:fs', fs], ['es:a:mp', mp], ['es:a:fp', fp]]
   if (SHORT_FORM[word]) forms.push(['es:a:short', SHORT_FORM[word]])
   return forms.filter(([, f]) => f !== word)
 }

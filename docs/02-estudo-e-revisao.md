@@ -20,7 +20,7 @@ da definição pode ser tocada para abrir o Dicionário num popup.
 errou; âncora da Oficina (se houver); o quadro da palavra (`WordHero`), com uma
 faixa de ícones sempre no mesmo lugar (🔊 e 🐢/🐆 à esquerda; ☆ 🚨 🖌️ à direita) e, embaixo, a palavra, o IPA do sotaque e a
 tradução, cada um numa linha: a letra diminui até caber e só um texto longo demais usa 2 linhas (`OneLine` com `wrap`). Com 📷 imagem do aluno (docs/04), a miniatura de 84 px fica à direita desses textos e o toque amplia; nunca aparece antes de responder nem nas provas. ☆ favorito, 🚨 (apagada; acesa = "tenho dificuldade", manda a palavra para a Oficina, docs/04) e 🖌️ (apagado; aceso = card na 🖌️ Funilaria para personalizar, docs/04; no meio do estudo ele só marca, nunca tira o aluno do card). Depois, a frase completa com tradução e o significado, com 🔊 e 🐢/🐆 ao lado de cada título; o bloco retrátil **Mais sobre
-a palavra** (primeiro a origem em pílulas, numa linha só: "📍 Salvador · A1 · 5/80", a prateleira e o pacote "🧃 Básicos · 👕 Roupas 1 · Moda", "🃏 Palavras-coringa · Desafio 2: take" ou, nas palavras do aluno, "🧤 Porta-luvas · 🔖 Achados · <baralho>", "📻 Rádio · <música>" ou "📓 Diário de bordo · achada em: …" (`ownWordOrigin`); só texto, sem atalho, para não tirar o aluno do estudo; depois IPA e áudio do outro sotaque, nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
+a palavra** (primeiro a origem em pílulas, numa linha só: "📍 Salvador · A1 · 5/80", a prateleira e o pacote "🧃 Básicos · 👕 Roupas 1 · Moda", "🃏 Palavras-coringa · Desafio 2: take" ou, nas palavras do aluno, "🧤 Porta-luvas · 🔖 Achados · <baralho>", "📻 Rádio · <música>" ou "📓 Diário de bordo · achada em: …" (`ownWordOrigin`); só texto, sem atalho, para não tirar o aluno do estudo; depois o outro sotaque e, no curso de espanhol, logo abaixo dele a palavra em inglês (`OtherPronunciation`), sempre na ordem 🔊 🐢, bandeira, palavra, IPA; nota de uso, "Também valem", conjugação dos verbos, plural dos substantivos que fogem da regra, comparação dos adjetivos, sinônimos e
 antônimo num bloco com 🔊, 🐢/🐆, IPA e tradução (`RelatedWords`), 🎙️ Treinar a pronúncia); os quatro botões de nota; e o rodapé fixo
 com "Volta em…" e **Continuar** (a cor nova fica só no selo do topo). O app lembra se o aluno prefere esse bloco aberto
 (`localStorage`). O selo do semáforo no topo do card também passa a mostrar a cor e o tom novos
@@ -276,6 +276,9 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
 ## Áudio e voz
 
 - Voz do navegador (`speechSynthesis`), grátis e normalmente offline. Velocidade normal 0,9.
+- Toda fala passa por `say` (`speech.ts`): espera até 0,8 s a lista de vozes do aparelho na primeira
+  vez e, se a voz der erro ou nada soar em 3 s, tenta **uma** vez de novo com outra voz do mesmo
+  idioma, de preferência uma instalada no aparelho.
 - Segundo botão de velocidade configurável em Ajustes (0,3–2, padrão 0,5): ícone 🐢 "Devagar"
   abaixo de 1, 🐆 "Rápido" acima.
 - Voz feminina/masculina por sotaque (padrão: americano feminino, britânico masculino). O gênero é

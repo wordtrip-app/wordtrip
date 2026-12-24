@@ -1,9 +1,11 @@
 import { State } from 'ts-fsrs'
 import { allSenses, cities, packs, phaseCards, phases, wildcards } from '../content/index.ts'
+import { FUNCTION_WORDS } from '../content/es/forms.ts'
 import type { Sense } from '../content/types.ts'
 import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
 import { explorerSenses } from '../explorer/explorer.ts'
+import { isSpanish } from '../language.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
 import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
 import { formSlot, inSlot } from './examples.ts'
@@ -410,7 +412,7 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   if (own?.length) return own.slice(0, 3)
   // When the sentence asks for a form ("wants", "dogs"), the wrong options come in that form too.
   const slot = example ? formSlot(sense.lemma, example.answer) : null
-  const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined)
+  const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined && !(isSpanish && FUNCTION_WORDS.has(s.lemma)))
   // Spanish nouns: the article and the adjectives give the gender away, so the options share it.
   const samePos = others.filter((s) => s.pos === sense.pos && s.gender === sense.gender)
   const source = samePos.length >= 3 ? samePos : others

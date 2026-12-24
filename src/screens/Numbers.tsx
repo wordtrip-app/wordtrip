@@ -7,6 +7,7 @@ import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { phraseIpa } from '../numbers/ipa.ts'
+import AudioPair from '../components/AudioPair.tsx'
 import Flag from '../components/Flag.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import RoundSize from '../components/RoundSize.tsx'
@@ -487,24 +488,14 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
             {pt && <p className="word-hero-pt">{pt}</p>}
           </div>
           <div className="ipa-row muted">
+            <AudioPair label="Ouvir a resposta" say={(slow) => speakWays(exercise.words, accent, slow)} />
             <Flag country={accent} />
             {ipa && <span className="ipa">/{ipa}/</span>}
-            {canSpeak() && (
-              <>
-                <button className="icon" onClick={() => speakWays(exercise.words, accent)} aria-label="Ouvir a resposta">🔊</button>
-                <button className="icon" onClick={() => speakWays(exercise.words, accent, true)} aria-label={`Ouvir a resposta ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-              </>
-            )}
           </div>
           <div className="ipa-row muted">
+            <AudioPair label="Ouvir a outra pronúncia" say={(slow) => speakWays(exercise.words, other, slow)} />
             <Flag country={other} />
             {otherIpa && <span className="ipa">/{otherIpa}/</span>}
-            {canSpeak() && (
-              <>
-                <button className="icon" onClick={() => speakWays(exercise.words, other)} aria-label="Ouvir a outra pronúncia">🔊</button>
-                <button className="icon" onClick={() => speakWays(exercise.words, other, true)} aria-label={`Ouvir a outra pronúncia ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-              </>
-            )}
           </div>
           {exercise.tip && <p className="muted">💡 {exercise.tip}</p>}
           {exercise.guide && <ConversionGuide id={exercise.guide} />}

@@ -404,9 +404,9 @@ export const phase01: Phase = {
       definitionPt: 'palavra para perguntar por um lugar',
       translationPt: 'onde', english: 'where', topics: ['places'],
       examples: [
-        x('¿____ está el baño, por favor?', 'Dónde', 'Onde fica o banheiro, por favor?'),
-        x('¿De ____ eres?', 'dónde', 'De onde você é?'),
-        x('No sé ____ están mis zapatos.', 'dónde', 'Não sei onde estão os meus sapatos.'),
+        x('¿____ está el baño, por favor?', 'Dónde', 'Onde fica o banheiro, por favor?', 'p', { wrong: ['Quién', 'Cuándo', 'Qué'] }),
+        x('¿De ____ eres?', 'dónde', 'De onde você é?', 'p', { wrong: ['cuándo', 'cómo', 'nada'] }),
+        x('No sé ____ están mis zapatos.', 'dónde', 'Não sei onde estão os meus sapatos.', 'p', { wrong: ['quién', 'cuándo', 'qué'] }),
       ],
       note: 'Com acento em pergunta (¿dónde?); sem acento quando liga ideias: la casa donde vivo.',
     }),

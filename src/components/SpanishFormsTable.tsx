@@ -4,7 +4,6 @@ import { conjugate, isReflexive, PERSONS, withPronoun } from '../content/es/verb
 import type { Sense } from '../content/types.ts'
 import type { Accent } from '../db/db.ts'
 import { canSpeak, speak } from '../study/speech.ts'
-import Flag from './Flag.tsx'
 
 type Row = [label: string, shown: string]
 
@@ -14,10 +13,11 @@ const FORM_LABEL: Record<string, string> = { 'es:a:fs': 'Feminino', 'es:a:mp': '
 function rowsOf(sense: Sense): { title: string; badge?: string; irregular?: boolean; rows: Row[]; more?: Row[] } | null {
   const { lemma, pos } = sense
   if (pos === 'noun') {
-    const [one, many] = sense.gender === 'f' ? ['la', 'las'] : ['el', 'los']
+    // Feminine nouns that start with a stressed a take "el" in the singular: el agua, las aguas.
+    const [one, many] = sense.gender === 'f' ? [/^ˈa/.test(sense.ipaUS) ? 'el' : 'la', 'las'] : ['el', 'los']
     return { title: 'Gênero e plural', badge: sense.gender === 'f' ? 'feminino' : 'masculino', rows: [['Singular', `${one} ${lemma}`], ...(COLLECTIVE.has(lemma) ? [] : [['Plural', `${many} ${spanishPlural(lemma)}`] as Row])] }
   }
-  if (pos === 'adjective') return { title: 'Formas', rows: [['Masculino', lemma], ...adjectiveForms(lemma).map(([slot, form]): Row => [FORM_LABEL[slot], form])] }
+  if (pos === 'adjective' && adjectiveForms(lemma).length > 0) return { title: 'Formas', rows: [['Masculino', lemma], ...adjectiveForms(lemma).map(([slot, form]): Row => [FORM_LABEL[slot], form])] }
   const verb = pos === 'verb' ? conjugate(lemma) : null
   if (!verb) return null
   return {
@@ -31,7 +31,7 @@ function rowsOf(sense: Sense): { title: string; badge?: string; irregular?: bool
   }
 }
 
-/** "Mais sobre a palavra" of a Spanish card: its forms with audio and IPA, and the word in English. */
+/** "Mais sobre a palavra" of a Spanish card: its forms with audio and IPA. */
 export default function SpanishFormsTable({ sense, accent }: { sense: Sense; accent: Accent }) {
   const forms = rowsOf(sense)
   const voice = canSpeak()
@@ -48,21 +48,17 @@ export default function SpanishFormsTable({ sense, accent }: { sense: Sense; acc
       ))}
     </dl>
   )
+  if (!forms) return null
   return (
-    <>
-      {forms && (
-        <div className="verb-forms">
-          <p className="verb-forms-title">{forms.title} {forms.badge && <span className={`badge ${forms.irregular ? 'badge-irregular' : ''}`}>{forms.badge}</span>}</p>
-          {list(forms.rows)}
-          {forms.more && (
-            <details className="more-word">
-              <summary>Outros tempos</summary>
-              {list(forms.more)}
-            </details>
-          )}
-        </div>
+    <div className="verb-forms">
+      <p className="verb-forms-title">{forms.title} {forms.badge && <span className={`badge ${forms.irregular ? 'badge-irregular' : ''}`}>{forms.badge}</span>}</p>
+      {list(forms.rows)}
+      {forms.more && (
+        <details className="more-word">
+          <summary>Outros tempos</summary>
+          {list(forms.more)}
+        </details>
       )}
-      {sense.english && <p className="muted"><Flag country="US" /> Em inglês: <strong lang="en">{sense.english}</strong></p>}
-    </>
+    </div>
   )
 }
