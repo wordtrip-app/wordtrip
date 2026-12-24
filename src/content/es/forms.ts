@@ -8,7 +8,7 @@ export type SpanishSlot = `es:${string}`
 
 /** Plurals that gain an accent mark, because the stress stays on the same syllable. */
 const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
-  carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips', volumen: 'volúmenes',
+  carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips', chef: 'chefs', régimen: 'regímenes', volumen: 'volúmenes',
 }
 
 /** Plural: casa → casas, ciudad → ciudades, vez → veces. */
@@ -31,13 +31,26 @@ export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar'
   'basura', 'plata', 'luto', 'magia', 'conciencia', 'pánico', 'supervivencia', 'surf', 'equilibrio', 'algodón', 'prensa', 'oposición', 'vigilancia', 'oxígeno', 'calma',
   'buceo', 'oscuridad', 'nostalgia', 'soledad', 'tabaco', 'confianza', 'imaginación', 'literatura', 'justicia', 'patrimonio', 'existencia', 'atmósfera', 'contaminación',
   'petróleo', 'gasolina', 'electricidad', 'consumo', 'equipaje', 'pobreza', 'turismo', 'limpieza', 'caos', 'maíz', 'harina', 'mantequilla', 'juventud',
-  'aprendizaje', 'inteligencia', 'actualidad', 'agricultura', 'ganado', 'fama', 'orgullo'])
+  'aprendizaje', 'inteligencia', 'actualidad', 'agricultura', 'ganado', 'fama', 'orgullo',
+  'magnitud', 'densidad', 'geografía', 'humedad', 'vegetación', 'escasez', 'radiación', 'aire', 'inmensidad', 'ironía', 'reputación', 'descaro',
+  'elegancia', 'lealtad', 'valentía', 'destreza', 'rebeldía', 'vértigo', 'misericordia', 'cortesía', 'amabilidad', 'simpatía', 'convivencia',
+  'tolerancia', 'diversidad', 'discriminación', 'comunidad', 'sabiduría', 'riego', 'esplendor', 'decadencia', 'piedad', 'fraternidad', 'entendimiento',
+  'creatividad', 'estética', 'yeso', 'geometría', 'melancolía', 'conservación', 'belleza', 'perfección', 'admiración', 'innovación', 'azafrán',
+  'robótica', 'alcohol', 'arrepentimiento', 'sudor', 'tranquilidad', 'rentabilidad', 'inflación', 'papeleo', 'arquitectura', 'cemento', 'urbanismo',
+  'hormigón', 'simetría', 'serenidad', 'armonía', 'devoción', 'humildad', 'gratitud', 'compasión', 'caridad', 'eternidad', 'aprecio', 'paciencia',
+  'aliento', 'pureza', 'cansancio', 'incienso', 'quietud', 'psicología', 'ansiedad', 'olvido', 'subconsciente', 'esquí', 'contrabando', 'propaganda',
+  'aceleración', 'munición', 'crueldad', 'contabilidad', 'publicidad', 'adrenalina', 'socorro', 'aburrimiento', 'tocino', 'maquinaria', 'liderazgo',
+  'productividad', 'eficacia', 'caza', 'autenticidad', 'humanidad', 'fauna', 'flora', 'leña', 'paja', 'ganadería', 'constancia', 'solidaridad', 'barro',
+  'fatiga', 'agotamiento', 'ciudadanía', 'nobleza', 'inocencia', 'culpabilidad', 'prestigio', 'coherencia', 'honestidad', 'autoestima', 'ternura',
+  'desprecio', 'rabia', 'ira', 'desesperación', 'sensibilidad', 'madurez', 'desconfianza', 'euforia', 'impaciencia', 'ingeniería', 'precisión',
+  'exactitud', 'funcionamiento', 'asombro', 'eficiencia', 'complejidad', 'abastecimiento', 'censura', 'fútbol', 'objetividad', 'realismo', 'dignidad',
+  'fidelidad', 'generosidad', 'inmortalidad', 'artesanía'])
 
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set(['vacaciones'])
 
 /** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, encantador → encantadora, musulmán → musulmana, grande → grande. */
-export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/([dt]or)$/, '$1a').replace(/mán$/, 'mana')
+export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/([dts]or)$/, '$1a').replace(/mán$/, 'mana')
 
 /** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
 const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran',

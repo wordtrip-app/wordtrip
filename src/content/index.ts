@@ -149,6 +149,20 @@ import { phase63 as spanish63 } from './es/phases/63-barcelona.ts'
 import { phase64 as spanish64 } from './es/phases/64-montserrat.ts'
 import { phase65 as spanish65 } from './es/phases/65-cadaques.ts'
 import { phase66 as spanish66 } from './es/phases/66-andorra-a-velha.ts'
+import { phase67 as spanish67 } from './es/phases/67-zaragoza.ts'
+import { phase68 as spanish68 } from './es/phases/68-la-rioja.ts'
+import { phase69 as spanish69 } from './es/phases/69-pamplona.ts'
+import { phase70 as spanish70 } from './es/phases/70-san-sebastian.ts'
+import { phase71 as spanish71 } from './es/phases/71-bilbao.ts'
+import { phase72 as spanish72 } from './es/phases/72-altamira.ts'
+import { phase73 as spanish73 } from './es/phases/73-picos-de-europa.ts'
+import { phase74 as spanish74 } from './es/phases/74-santiago.ts'
+import { phase75 as spanish75 } from './es/phases/75-leon.ts'
+import { phase76 as spanish76 } from './es/phases/76-salamanca.ts'
+import { phase77 as spanish77 } from './es/phases/77-avila.ts'
+import { phase78 as spanish78 } from './es/phases/78-segovia.ts'
+import { phase79 as spanish79 } from './es/phases/79-madrid.ts'
+import { phase80 as spanish80 } from './es/phases/80-toledo.ts'
 import { withNumberAccepted } from '../study/number.ts'
 import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
@@ -162,7 +176,8 @@ const spanishPhases: Phase[] = [
   spanish31, spanish32, spanish33, spanish34, spanish35, spanish36, spanish37, spanish38, spanish39, spanish40,
   spanish41, spanish42, spanish43, spanish44, spanish45, spanish46, spanish47, spanish48, spanish49, spanish50,
   spanish51, spanish52, spanish53, spanish54, spanish55, spanish56, spanish57, spanish58, spanish59, spanish60,
-  spanish61, spanish62, spanish63, spanish64, spanish65, spanish66,
+  spanish61, spanish62, spanish63, spanish64, spanish65, spanish66, spanish67, spanish68, spanish69, spanish70,
+  spanish71, spanish72, spanish73, spanish74, spanish75, spanish76, spanish77, spanish78, spanish79, spanish80,
 ]
 
 export const phases = isSpanish ? spanishPhases : englishPhases
