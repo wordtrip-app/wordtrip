@@ -19,8 +19,11 @@ cidade 1**, só no modo desenvolvedor. Cidade nova só com ordem do dono do proj
   tem saída por terra para a Espanha e a França); Aduana sempre na fronteira entre dois
   países. A lista das 80 cidades está em `src/content/es/journey.ts` (o teste confere a regra).
   Final: Madri (79), **Toledo (80)** e o Chefão Final **Dom Quixote e Sancho Pança**.
-- **Personagens:** turma nova (cerca de 8 viajantes e 4 pets); começar o segundo idioma libera as
-  duas turmas nos dois cursos. Ainda não feito.
+- **Personagens:** os 21 viajantes atuais mais 3 novos, divididos em 12 por curso, e 3 cachorros e
+  3 gatos para cada um, com as descrições ajustadas à viagem. Começar o segundo idioma libera as duas
+  turmas nos dois cursos. Ainda não feito.
+- **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
+  camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
 - **Ponte entre idiomas:** a base é sempre o português; cada card guarda a palavra em inglês
   (`english`), mostrada em "Mais sobre a palavra". Francês e alemão seguirão o mesmo modelo.
 
