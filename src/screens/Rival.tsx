@@ -1,3 +1,4 @@
+import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -133,6 +134,7 @@ export default function Rival() {
 function RivalQuestion({ question, accent, onAnswer, onNext }: { question: Question; accent: Accent; onAnswer: (ok: boolean) => void; onNext: (ok: boolean) => void }) {
   const { sense, example } = question
   const [typed, setTyped] = useState('')
+  const { guard, popup } = useBlankGuard()
   const [result, setResult] = useState<boolean | null>(null)
   const full = example.text.replace('____', example.answer)
 
@@ -148,9 +150,10 @@ function RivalQuestion({ question, accent, onAnswer, onNext }: { question: Quest
       <p className="translation"><Flag country="BR" /> {example.pt}</p>
       <p className="sentence">{example.text}</p>
       {result === null ? (
-        <form className="typing" onSubmit={(e) => { e.preventDefault(); submit() }}>
+        <form className="typing" onSubmit={(e) => guard(e, submit)}>
           <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
           <button className="primary" type="submit">Responder</button>
+          {popup}
         </form>
       ) : (
         <div className="reveal" ref={scrollToReveal}>

@@ -102,7 +102,10 @@ Desligada, vale o resto desta página (botões, Já sei, escolha → escrita).
 - **Responder em branco** (`looksLikeSlip`, `BlankAnswerPopup`): se nada foi escrito e nenhuma ajuda
   (Traduzir, Dica) foi pedida, o app pergunta antes de avaliar como Errei: "Voltar ao card" ou
   "Continuar como Errei". Vale nos cards, nos mini-diálogos e nos ditados (no ditado, sempre que
-  estiver em branco). Com alguma ajuda pedida, conta direto como Errei. Nas provas não pergunta.
+  estiver em branco). Com alguma ajuda pedida, conta direto como Errei. Vale também em **toda prova e
+  todo exercício de digitar** (`useBlankGuard`: chefões, Aduana, Chefão Final, nivelamento, mini
+  chefões, Números, Gramática, Oficina, rival, favoritos): "Voltar à pergunta" ou "Continuar sem
+  responder".
 - Na múltipla escolha não existe typo: opção diferente é erro.
 - Quando o aluno acerta, "Também valem" lista as outras respostas aceitas.
 
@@ -255,7 +258,11 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   passagem de 1 a 3 versículos. No lugar do significado vem a referência (📖 John 3:16; 🔊 lê o
   texto com pausa nas lacunas) e o texto tem até **2 lacunas numeradas** na ordem em que aparecem.
   A lacuna ✨ é a palavra nova do card (o sentido em si, com IPA, tradução e significado); a outra
-  só completa o versículo. Uma caixa de digitação por lacuna. A lacuna da vez fica amarela (tocar
+  só completa o versículo. Uma caixa de digitação por lacuna, com o
+  **significado em inglês** da palavra que falta em cima (`BlankMeaning`; o da ✨ é o do sentido, o da
+  outra fica em `packs/bibleMeanings.ts`, pela referência; em português também com Traduzir ou no
+  modo iniciante). Tocar em qualquer palavra do texto ou do significado abre o dicionário, de onde ela
+  vai para o Diário com a frase do versículo. A lacuna da vez fica amarela (tocar
   numa lacuna do texto troca); **Dica** mostra a 1ª letra dela e **Ver alternativas** abre 4 opções
   só para ela (a certa e 3 palavras de grafia parecida tiradas das lacunas da Bíblia); escolher
   passa sozinho para a próxima lacuna vazia. Traduzir mostra o português da passagem inteira. Cada

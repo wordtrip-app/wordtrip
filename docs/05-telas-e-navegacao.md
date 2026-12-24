@@ -130,6 +130,8 @@ dois circulinhos no lugar dos emojis.
    volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
    aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
    dos blocos no mapa ilustrado segue a mesma ordem.
+   No modo desenvolvedor, o Painel (aqui e na janela do mapa) tem também 📋 Roteiro (`ROTEIRO`), um
+   atalho depois dos botões abertos; as setas ‹ › não passam por ele.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›". A
    peça aberta por 🎫 voucher conta como instalada e sai da "Próxima"; na Aduana e no 📢 Quadro ela
    não aparece de novo como peça nova.
@@ -165,7 +167,7 @@ dois circulinhos no lugar dos emojis.
   🔁 Refazer os rounds.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
   imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data do chefão; tocar amplia) e 🧲 ímãs de
-  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada e o nome embaixo; tocar abre o pacote), os dois retráteis fechados com a contagem no título, botão
+  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada e o nome embaixo; tocar amplia, com um botão para a página do pacote), os dois retráteis fechados com a contagem no título, botão
   da lojinha e 🏆 Mural de conquistas (retrátil). No modo desenvolvedor, entre os postais e os selos,
   o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
 

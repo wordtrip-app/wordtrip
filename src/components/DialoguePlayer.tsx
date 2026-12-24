@@ -6,6 +6,8 @@ import { checkTurn, filled, hasGap, isTyped, turnOptions, type TurnResult } from
 import { canSpeak, speak } from '../study/speech.ts'
 import BlankAnswerPopup from './BlankAnswerPopup.tsx'
 import Flag from './Flag.tsx'
+import { faceTint } from './pictures.ts'
+import { useShareTraveler } from './shareArt.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Accent } from '../db/db.ts'
 import { characterIcon } from '../game/traveler.ts'
@@ -14,7 +16,7 @@ import { characterIcon } from '../game/traveler.ts'
 // traveler answers each of their own lines, choosing or typing. Used by the mini-dialogue card and
 // by the B1 bosses (which have no hint and no translation).
 
-export default function DialoguePlayer({ dialogue, typing, helpers, accent, soundEffects, dev = false, onHelp, onFinish }: {
+export default function DialoguePlayer({ dialogue, typing, helpers, accent, soundEffects, dev = false, partnerFace, onHelp, onFinish }: {
   dialogue: Dialogue
   /** The card is on typing (always true in the boss): blanks are typed, except the open ones. */
   typing: boolean
@@ -23,16 +25,19 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
   accent: Accent
   soundEffects: boolean
   dev?: boolean
+  /** The other person's portrait, in place of the emoji. */
+  partnerFace?: Face
   onHelp?: (help: 'hint' | 'translation') => void
   onFinish: (results: TurnResult[]) => void
 }) {
   // The traveler's own character speaks for "you" (the one picked in Ajustes).
   const youIcon = characterIcon(useLiveQuery(() => db.profile.get('me'))?.character ?? 'male')
+  const traveler = useShareTraveler()
   const [results, setResults] = useState<TurnResult[]>([])
   const [translated, setTranslated] = useState(false)
   const [hinted, setHinted] = useState<number | null>(null)
   const [typed, setTyped] = useState('')
-  // Study mode only: a blank "Responder" asks before counting the line as wrong.
+  // A blank "Responder" asks before counting the line as wrong.
   const [askBlank, setAskBlank] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const bottom = useRef<HTMLDivElement>(null)
@@ -67,7 +72,7 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
       <p className="translation"><Flag country="BR" /> {dialogue.scenePt}</p>
       <div className="bubbles">
         {dialogue.turns.slice(0, shownUpTo + 1).map((t, i) => (
-          <Bubble key={i} turn={t} partnerIcon={dialogue.partner.icon} youIcon={youIcon} result={answered.get(i)} active={i === current}
+          <Bubble key={i} turn={t} who={t.speaker === 'you' ? { icon: youIcon, face: traveler ? { src: traveler.face } : undefined } : { icon: dialogue.partner.icon, face: partnerFace }} result={answered.get(i)} active={i === current}
             hint={i === hinted && t.answer ? hintFor(t.answer) : undefined} showPt={translated || finished} accent={accent} />
         ))}
       </div>
@@ -85,7 +90,7 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
           {typedNow ? (
             <form className="typing" onSubmit={(e) => {
               e.preventDefault()
-              if (helpers && looksLikeSlip(typed, translated || hinted === current)) setAskBlank(true)
+              if (looksLikeSlip(typed, translated || hinted === current)) setAskBlank(true)
               else answer(typed)
             }}>
               <input ref={input} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
@@ -98,7 +103,8 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
             </div>
           )}
           {askBlank && (
-            <BlankAnswerPopup text='Você não escreveu nada. Se continuar, esta fala conta como errada e a conversa será avaliada como "Errei".' confirmLabel="Continuar como Errei"
+            <BlankAnswerPopup text={helpers ? 'Você não escreveu nada. Se continuar, esta fala conta como errada e a conversa será avaliada como "Errei".' : 'Você não escreveu nada. Se continuar, esta fala conta como errada.'}
+              title={helpers ? undefined : 'Fala não respondida'} backLabel={helpers ? undefined : 'Voltar à conversa'} confirmLabel={helpers ? 'Continuar como Errei' : 'Continuar sem responder'}
               onConfirm={() => { setAskBlank(false); answer('') }}
               onBack={() => { setAskBlank(false); input.current?.focus() }} />
           )}
@@ -108,8 +114,11 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
   )
 }
 
-function Bubble({ turn, partnerIcon, youIcon, result, active, hint, showPt, accent }: {
-  turn: DialogueTurn; partnerIcon: string; youIcon: string; result?: TurnResult; active: boolean; hint?: string; showPt: boolean; accent: Accent
+/** A round picture of who speaks; `grey` for a boss not beaten yet. */
+type Face = { src: string; grey?: boolean }
+
+function Bubble({ turn, who, result, active, hint, showPt, accent }: {
+  turn: DialogueTurn; who: { icon: string; face?: Face }; result?: TurnResult; active: boolean; hint?: string; showPt: boolean; accent: Accent
 }) {
   const mine = turn.speaker === 'you'
   const state = result ? (result.check === 'wrong' ? 'bubble-wrong' : 'bubble-ok') : ''
@@ -120,7 +129,9 @@ function Bubble({ turn, partnerIcon, youIcon, result, active, hint, showPt, acce
   else body = <span className="muted">…</span>
   return (
     <div className={`bubble-row ${mine ? 'mine' : ''}`}>
-      <span className="bubble-who" aria-hidden="true">{mine ? youIcon : partnerIcon}</span>
+      {who.face
+        ? <span className={`bubble-face ${who.face.grey ? 'grey' : ''}`} style={{ backgroundImage: `url(${who.face.src})`, backgroundColor: faceTint(who.face.src) }} aria-hidden="true" />
+        : <span className="bubble-who" aria-hidden="true">{who.icon}</span>}
       <div className={`bubble ${mine ? 'bubble-you' : 'bubble-them'} ${state} ${active ? 'bubble-active' : ''}`}>
         {body}
         {result && result.check === 'wrong' && <p className="bubble-note">✘ Você respondeu “{result.given || '…'}”</p>}

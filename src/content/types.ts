@@ -158,6 +158,9 @@ export interface PassageBlank {
   answer: string
   /** The card's new word (✨). */
   isNew: boolean
+  /** What the word means in the passage, shown above its input: in English and in Portuguese. */
+  meaning?: string
+  meaningPt?: string
 }
 
 /**

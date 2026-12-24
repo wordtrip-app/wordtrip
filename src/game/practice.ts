@@ -15,7 +15,7 @@ export type BlockOrders = Partial<Record<BlockId, string[]>>
 
 export interface PracticeButton {
   /** A panel feature, or one of the pages that are always open (Habilitação, Favoritos, Funilaria). */
-  id: FeatureId | 'license' | 'favorites' | 'bodyshop'
+  id: FeatureId | 'license' | 'favorites' | 'bodyshop' | 'roteiro'
   icon: string
   /** Short (one word when it can be): the full name stays on the page itself. */
   label: string
@@ -55,6 +55,12 @@ export const BLOCKS: Record<BlockId, PracticeButton[]> = {
   ],
 }
 
+/**
+ * A shortcut to the 📋 Roteiro in the Painel (developer mode, with the illustrated map: without it
+ * the 🗺️ Mapa tab already is the roteiro). It isn't a page of the Painel, so ‹ › don't stop there.
+ */
+export const ROTEIRO: PracticeButton = { id: 'roteiro', icon: '📋', label: 'Roteiro', to: '/mapa' }
+
 /** Where each feature lives, for the eyebrow of a locked page. */
 export function blockOf(id: FeatureId): BlockId | undefined {
   return (Object.keys(BLOCKS) as BlockId[]).find((block) => BLOCKS[block].some((b) => b.id === id))
@@ -68,12 +74,13 @@ export type PracticeEntry = PracticeButton & { status: Exclude<FeatureStatus, 'h
  * The buttons of a block, in order: open ones by importance, then locked ones by when they open.
  * Habilitação comes first while the traveler still needs the CNH; after it, it is just a refresher
  * and goes to the end of the open ones. With the traveler's own `order`, the open buttons follow it,
- * and one that opened later comes right after them; the locked ones stay at the end.
+ * and one that opened later comes right after them; the locked ones stay at the end. `extra` are
+ * always open buttons that only some screens show.
  */
-export function blockButtons(block: BlockId, trip: TripState, dev = false, order?: string[]): PracticeEntry[] {
+export function blockButtons(block: BlockId, trip: TripState, dev = false, order?: string[], extra: PracticeButton[] = []): PracticeEntry[] {
   const status = (b: PracticeButton): PracticeEntry['status'] =>
-    b.id === 'license' || b.id === 'favorites' || b.id === 'bodyshop' ? 'open' : featureStatus(b.id, trip, dev) === 'open' ? 'open' : 'locked'
-  const entries = BLOCKS[block].map((b) => ({ ...b, status: status(b) }))
+    b.id === 'license' || b.id === 'favorites' || b.id === 'bodyshop' || b.id === 'roteiro' ? 'open' : featureStatus(b.id, trip, dev) === 'open' ? 'open' : 'locked'
+  const entries = [...BLOCKS[block], ...extra].map((b) => ({ ...b, status: status(b) }))
   const opens = (b: PracticeEntry) => milestoneOrder(FEATURES.find((f) => f.id === b.id)!.opens)
   const open = entries.filter((b) => b.status === 'open')
   const license = open.filter((b) => b.id === 'license')

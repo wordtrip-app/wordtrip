@@ -1,4 +1,4 @@
-import { scrollToReveal } from '../components/scrollToReveal.ts'
+import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -342,7 +342,7 @@ function BossRun({ boss, accent, soundEffects, onExit }: { boss: Boss; accent: A
         onFinish={(score) => void save(score)}
         end={(score) => (
           <>
-            <h2>{score >= needed ? '🥇 Chefão vencido!' : 'Quase!'}</h2>
+            <h2 ref={openAtTop}>{score >= needed ? '🥇 Chefão vencido!' : 'Quase!'}</h2>
             <p><strong>{score}</strong> de {total} certas.</p>
             <p className="muted">
               {score >= needed

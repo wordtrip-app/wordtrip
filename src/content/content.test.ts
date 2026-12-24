@@ -176,6 +176,10 @@ describe('shop packs', () => {
         expect(passage.referencePt.length, s.id).toBeGreaterThan(3)
         // Each blank word appears exactly once, so the other one never gives it away.
         for (const b of passage.blanks) {
+          // The meaning above its input, in both languages and without the word itself.
+          expect(b.meaningPt, `${s.id}: "${b.answer}"`).toBeTruthy()
+          expect(b.meaning, `${s.id}: "${b.answer}"`).toBeTruthy()
+          expect(b.meaning?.toLowerCase().split(/[^a-z'-]+/), s.id).not.toContain(b.answer.toLowerCase())
           const times = passage.text.match(new RegExp(`(?<![\\w-])${b.answer}(?![\\w-])`, 'gi'))?.length ?? 0
           expect(times, `${s.id}: "${b.answer}"`).toBe(1)
         }

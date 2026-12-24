@@ -1,4 +1,4 @@
-import { scrollToReveal } from '../components/scrollToReveal.ts'
+import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { useEffect, useMemo, useState } from 'react'
@@ -122,7 +122,7 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
     return (
       <section className="screen">
         <p className="eyebrow">{challenge.icon} {challenge.name}</p>
-        <h1>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Rodada concluída! 🧭'}</h1>
+        <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Rodada concluída! 🧭'}</h1>
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           {boss && !end.won && <p>Treine mais um pouco as palavras e o Siga o caminho e tente de novo quando quiser.</p>}

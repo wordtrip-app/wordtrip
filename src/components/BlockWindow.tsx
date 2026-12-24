@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getSettings } from '../db/db.ts'
 import { useAllPartsOpen } from '../devSim.ts'
-import { blockButtons, type BlockId } from '../game/practice.ts'
+import { blockButtons, ROTEIRO, type BlockId } from '../game/practice.ts'
 import { useTripState } from '../game/useTrip.ts'
 import MotorhomeIcon, { SchoolIcon } from './MotorhomeIcon.tsx'
 import { coverCircle, coverPicture } from './pictures.ts'
@@ -33,7 +33,7 @@ function BlockSheet({ block }: { block: BlockId }) {
   const state = useTripState()
   const allOpen = useAllPartsOpen()
   if (!state) return <p>Carregando…</p>
-  const buttons = blockButtons(block, state.trip, allOpen, orders?.[block])
+  const buttons = blockButtons(block, state.trip, allOpen, orders?.[block], block === 'panel' ? [ROTEIRO] : [])
   return (
     <>
       <img className="imap-block-cover" src={coverPicture(block) ?? undefined} alt="" />

@@ -29,7 +29,9 @@ import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQuestions, nextTryAt, passMark, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
-import PassageText from '../components/PassageText.tsx'
+import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
+import { openAtTop } from '../components/scrollToReveal.ts'
+import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { allRight, blankNumbers, checkBlank } from '../study/passage.ts'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
@@ -128,6 +130,11 @@ export default function Boss() {
     setResult({ passed, correct, total, missed, mistakes, previousBest })
   }
 
+  // The boss's portrait (developer mode, with the illustrated map), grey until the boss is beaten.
+  const beaten = data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)
+  const portrait = dev ? bossPicture(city.number) : null
+  const bossFace = portrait ? { src: portrait, grey: !beaten } : undefined
+
   if (bossTalk && talk) {
     const lines = yourTurns(bossTalk).length
     const finishTalk = async (all: TurnResult[]) => {
@@ -147,7 +154,7 @@ export default function Boss() {
         <p className="eyebrow">⚔️ {title}</p>
         <p className="muted">{lines} falas suas · sem tradução e sem dica · vence com {passMark(lines)} certas</p>
         <div className="card study">
-          <DialoguePlayer dialogue={bossTalk} typing helpers={false} accent={accent} soundEffects={soundEffects} dev={dev} onFinish={setTalk} />
+          <DialoguePlayer dialogue={bossTalk} typing helpers={false} partnerFace={bossFace} accent={accent} soundEffects={soundEffects} dev={dev} onFinish={setTalk} />
           {talk !== 'playing' && (
             <div className="reveal">
               <p className={`verdict ${hasPassed(rightCount(talk), lines) ? 'ok' : 'wrong'}`}>{rightCount(talk)} de {lines} falas certas</p>
@@ -205,7 +212,7 @@ export default function Boss() {
     <section className="screen">
       <p className="eyebrow">Fase {city.number} · {city.name}</p>
       <h1>⚔️ {title}</h1>
-      {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={dev ? bossPicture(city.number) : null} beaten={data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)} />}
+      {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={portrait} beaten={beaten} />}
       <div className="card boss-intro">
         <p>{bossTalk
           ? `Uma conversa com ${bossTalk.partner.name}, numa das ${phase?.bossTalks?.length ?? 1} situações da cidade (cada tentativa sorteia uma). Você responde cerca de ${count} falas.`
@@ -263,6 +270,7 @@ function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
 }) {
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<AnswerCheck | null>(null)
+  const { guard, popup } = useBlankGuard()
   const [before, after] = question.sentence.split('____')
   const accent = useLiveQuery(getSettings)?.accent ?? 'US'
   const fullSentence = question.sentence.replace('____', question.answer)
@@ -296,10 +304,11 @@ function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
         </p>
         {dev && check === null && <p className="dev-note">🛠️ Resposta: {question.answer}</p>}
         {check === null ? (
-          <form className="typing" onSubmit={(e) => { e.preventDefault(); void submit() }}>
+          <form className="typing" onSubmit={(e) => guard(e, () => void submit())}>
             <input autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
               onChange={(e) => setTyped(e.target.value)} placeholder="Digite a palavra" aria-label="Sua resposta" />
             <button className="primary" type="submit">Responder</button>
+            {popup}
           </form>
         ) : (
           <div className="reveal">
@@ -323,8 +332,8 @@ function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
 }
 
 /**
- * Mini-boss of a Bible pack: the passage without its reference. Every blank is typed (no hint, no
- * options) and the reference is chosen among 4; the question counts only with all of them right.
+ * Mini-boss of a Bible pack: the passage without its reference. Every blank is typed from its
+ * meaning in English (no hint, no options) and the reference is chosen among 4; the question counts only with all of them right.
  */
 function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }: {
   title: string; icon: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
@@ -336,6 +345,7 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
   const [reference, setReference] = useState<string | null>(null)
   const [checks, setChecks] = useState<AnswerCheck[] | null>(null)
   const accent = useLiveQuery(getSettings)?.accent ?? 'US'
+  const { guard, popup } = useBlankGuard('Falta preencher uma lacuna. Se continuar, a pergunta conta como errada.')
   const refRight = reference === passage.reference
   const check: AnswerCheck | null = !checks ? null : allRight(checks) && refRight ? (checks.includes('typo') ? 'typo' : 'correct') : 'wrong'
 
@@ -353,11 +363,14 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
         <PassageText passage={passage} values={values} results={checks?.map((c) => c !== 'wrong')} />
         {dev && !checks && <p className="dev-note">🛠️ Resposta: {order.map((b) => passage.blanks[b].answer).join(' · ')} · {passage.reference}</p>}
         {!checks ? (
-          <form className="typing passage-inputs" onSubmit={(e) => { e.preventDefault(); if (reference) void submit() }}>
+          <form className="typing passage-inputs" onSubmit={(e) => guard(e, () => { if (reference) void submit() })}>
             {order.map((b) => (
-              <input key={b} autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={values[b]}
-                onChange={(e) => setValues((all) => all.map((x, i) => (i === b ? e.target.value : x)))}
-                placeholder={`${numbers[b]} · …`} aria-label={`Lacuna ${numbers[b]}`} />
+              <label key={b} className="passage-field">
+                <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} />
+                <input autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={values[b]}
+                  onChange={(e) => setValues((all) => all.map((x, i) => (i === b ? e.target.value : x)))}
+                  placeholder={`${numbers[b]} · …`} aria-label={`Lacuna ${numbers[b]}`} />
+              </label>
             ))}
             <span className="block-label">Qual é a referência?</span>
             <div className="choices">
@@ -366,6 +379,7 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
               ))}
             </div>
             <button className="primary" type="submit" disabled={!reference}>Responder</button>
+            {popup}
           </form>
         ) : (
           <div className="reveal">
@@ -411,7 +425,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   if (retake) {
     return (
       <section className="screen">
-        <h1>🔁 Prova refeita</h1>
+        <h1 ref={openAtTop}>🔁 Prova refeita</h1>
         <div className="card">
           <p><strong>{correct}</strong> de {total} acertos ({tryPct(correct, total)}%).</p>
           <RecordNote previousBest={previousBest} pct={tryPct(correct, total)} />
@@ -433,7 +447,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   }
   return (
     <section className="screen">
-      <h1>{passed ? '🏆 Chefão vencido!' : '💥 Não foi dessa vez'}</h1>
+      <h1 ref={openAtTop}>{passed ? '🏆 Chefão vencido!' : '💥 Não foi dessa vez'}</h1>
       <div className="card">
         {STORIES[city.phaseId] && (
           <p className="muted">

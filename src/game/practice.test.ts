@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BossAttempt } from '../db/db.ts'
 import { FEATURES, tripState } from './features.ts'
-import { BLOCKS, blockButtons, blockOf, moveTo, pageNeighbours, pageSequence } from './practice.ts'
+import { BLOCKS, blockButtons, blockOf, moveTo, pageNeighbours, pageSequence, ROTEIRO } from './practice.ts'
 
 const won = (phaseId: string): BossAttempt => ({ phaseId, at: new Date(), correct: 10, total: 10, passed: true })
 const labels = (block: 'school' | 'panel', trip: ReturnType<typeof tripState>) => blockButtons(block, trip).map((b) => b.label)
@@ -40,6 +40,12 @@ describe('Autoescola and Painel do motorhome buttons', () => {
     expect(ids(start)).toEqual([...order, 'caravan', 'workshop', 'hotel', 'reviews', 'radio'])
     const saoPaulo = tripState(['school:cnh', 'en:a1:01', 'en:a1:02'].map(won), 'zero')
     expect(ids(saoPaulo)).toEqual([...order, 'workshop', 'caravan', 'hotel', 'reviews', 'radio'])
+  })
+
+  it('adds the Roteiro shortcut after the open buttons, only where a screen asks for it', () => {
+    const ids = blockButtons('panel', tripState([], 'zero'), false, undefined, [ROTEIRO]).map((b) => b.id)
+    expect(ids.slice(0, 6)).toEqual(['favorites', 'shop', 'bodyshop', 'glovebox', 'roteiro', 'caravan'])
+    expect(pageSequence(tripState([], 'zero'), true).map((b) => b.id)).not.toContain('roteiro')
   })
 
   it('moves a button to the place of another, both ways', () => {

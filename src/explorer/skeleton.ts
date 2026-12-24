@@ -21,6 +21,14 @@ export interface SkeletonSentence {
   fixed?: GapSentence
 }
 
+/** The sentences with one of them changed; the optional 2nd and 3rd ones only start to exist when written. */
+export function withSentence(sentences: SkeletonSentence[], index: number, patch: Partial<SkeletonSentence>): SkeletonSentence[] {
+  return Array.from({ length: Math.max(sentences.length, index + 1) }, (_, i) => {
+    const sentence = sentences[i] ?? { text: '', pt: '' }
+    return i === index ? { ...sentence, ...patch } : sentence
+  })
+}
+
 /** Everything the skeleton screen holds. */
 export interface Skeleton {
   lemma: string

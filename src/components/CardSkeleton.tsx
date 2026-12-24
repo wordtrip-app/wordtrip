@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { PartOfSpeech, VerbForms } from '../content/types.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import { translateUrl, wiktionaryUrl, type DictSense } from '../dictionary/dictionary.ts'
-import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
+import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, withSentence, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
@@ -36,7 +36,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
   const [meaningAt, setMeaningAt] = useState(() => Math.max(0, meanings.findIndex((m) => m.definition === value.definition)))
   const set = (patch: Partial<Skeleton>) => onChange({ ...value, ...patch })
   const setSentence = (i: number, patch: Partial<SkeletonSentence>) =>
-    set({ sentences: value.sentences.map((s, j) => (j === i ? { ...s, ...patch } : s)) })
+    set({ sentences: withSentence(value.sentences, i, patch) })
   const voice = canSpeak()
   const lemma = value.lemma.trim()
   const knownIpa = lemma ? ipaOf(lemma, accent) : undefined

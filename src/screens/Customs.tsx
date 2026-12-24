@@ -11,6 +11,8 @@ import { CUSTOMS_OFFICERS } from '../content/stories.ts'
 import { LEGS } from '../content/legs.ts'
 import type { Cefr } from '../content/types.ts'
 import { db } from '../db/db.ts'
+import { customsPicture } from '../components/pictures.ts'
+import { openAtTop } from '../components/scrollToReveal.ts'
 import { useDevMode } from '../dev.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, hasPassed, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
@@ -71,7 +73,7 @@ export default function Customs() {
     const tryAgain = () => { setQuestions(null); setAnswers([]); setResult(null); setAttemptId(null); setRetake(false) }
     return (
       <section className="screen">
-        <h1>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : '💥 Não foi dessa vez'}</h1>
+        <h1 ref={openAtTop}>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : '💥 Não foi dessa vez'}</h1>
         <div className="card">
           {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} pediu para você revisar e voltar.`}</p>}
           <p><strong>{result.correct}</strong> de {result.total} acertos ({tryPct(result.correct, result.total)}%). Precisava de {passMark(result.total)} (70%).</p>
@@ -146,7 +148,7 @@ export default function Customs() {
     <section className="screen">
       <p className="eyebrow">Trecho {LEGS.indexOf(leg) + 1} · {leg.name}</p>
       <h1>🛂 {title}</h1>
-      <BossCharacter story={{ boss: { icon: '🛂', ...officer } }} />
+      <BossCharacter story={{ boss: { icon: '🛂', ...officer } }} picture={dev ? customsPicture(level) : null} beaten={status === 'done'} />
       <div className="card boss-intro">
         <p>A prova do trecho {leg.name}: {CUSTOMS_QUESTIONS} perguntas escritas com as palavras das {cities.length} cidades do trecho que você já estudou.</p>
         <ul>

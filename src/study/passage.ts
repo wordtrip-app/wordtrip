@@ -39,6 +39,12 @@ export function sentenceWithBlank(p: Passage, open: number): string {
   return passagePieces(p).map((piece) => ('text' in piece ? piece.text : piece.blank === open ? '____' : p.blanks[piece.blank].answer)).join('')
 }
 
+/** The sentence of the passage a word is in (saved in the Diário with it), or the whole text. */
+export function sentenceOf(text: string, word: string): string {
+  const whole = new RegExp(`(?<![\\p{L}'’-])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}'’-])`, 'iu')
+  return text.split(/(?<=[.!?;])\s+/).find((s) => whole.test(s)) ?? text
+}
+
 /** How a word ends, so the wrong options come in the same shape (-s, -ed, -ing, -ly or plain). */
 function shape(word: string): string {
   const w = word.toLowerCase()

@@ -1,3 +1,5 @@
+import { openAtTop } from '../components/scrollToReveal.ts'
+import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import ConversionGuide from '../components/ConversionGuide.tsx'
@@ -254,7 +256,7 @@ function StageRun({ stage, boss }: { stage?: NumberStage; boss: boolean }) {
     return (
       <section className="screen">
         <p className="eyebrow">{icon} {name}</p>
-        <h1>{boss ? (end.won ? (stage ? '🥇 Mini chefão vencido!' : '🥇 Chefão final vencido!') : 'Quase lá!') : 'Treino concluído! 🔢'}</h1>
+        <h1 ref={openAtTop}>{boss ? (end.won ? (stage ? '🥇 Mini chefão vencido!' : '🥇 Chefão final vencido!') : 'Quase lá!') : 'Treino concluído! 🔢'}</h1>
         <div className="card">
           <p><strong>{end.right}</strong> de {questions.length} certas{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           {boss && end.won && opened.map((o) => <p key={o.id}>Abriu: <strong>{o.icon} {o.name}</strong>.</p>)}
@@ -382,6 +384,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
   onNext: (correct: boolean, rating: NumberRating) => void
 }) {
   const [typed, setTyped] = useState('')
+  const { guard, popup } = useBlankGuard()
   const [result, setResult] = useState<boolean | null>(null)
   const [typo, setTypo] = useState(false)
   const [rating, setRating] = useState<NumberRating>(lastRating)
@@ -452,7 +455,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
           ))}
         </div>
       ) : (
-        <form className="typing" onSubmit={(e) => { e.preventDefault(); submit(typed) }}>
+        <form className="typing" onSubmit={(e) => guard(e, () => submit(typed))}>
           <input
             autoFocus
             // Times use a 00:00 mask, so the number pad is enough; prices and decimals need "." or ",".
@@ -466,6 +469,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
             aria-label="Sua resposta"
           />
           <button className="primary" type="submit">Responder</button>
+          {popup}
         </form>
       ))}
 

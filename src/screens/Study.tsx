@@ -32,8 +32,8 @@ import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
 import { canSpeak, speak, speakAll } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
-import PassageText from '../components/PassageText.tsx'
-import { allRight, blankNumbers, blankOptions, checkBlank, textWithPauses, worstGrade } from '../study/passage.ts'
+import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
+import { allRight, blankNumbers, blankOptions, checkBlank, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
 import DictationCard from '../components/DictationCard.tsx'
 import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
@@ -193,6 +193,7 @@ export default function Study() {
           key={item.card.id + index}
           item={item}
           accent={accent}
+          beginnerMode={beginnerMode}
           auto={auto}
           soundEffects={soundEffects}
           onDone={(gained, updated) => {
@@ -714,13 +715,15 @@ const BIBLE_WORDS = packs.flatMap((p) => p.senses.flatMap((s) => s.passage?.blan
 
 /**
  * A Bible passage (shop packs Bíblia 1 to 5): the reference stands where the definition goes, and
- * the text has up to two numbered blanks, one per input. Traduzir shows the Portuguese, Dica the
+ * the text has up to two numbered blanks, one per input, with the meaning of the missing word above
+ * it. Every word of the text opens in the dictionary. Traduzir shows the Portuguese, Dica the
  * first letter of the active blank and Ver alternativas 4 options for the active blank only
  * (then that blank is worth at most Bom). The card's grade is the grade of its worst blank.
  */
-function PassageCard({ item, accent, auto, soundEffects, onDone }: {
+function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   item: QueueItem
   accent: Accent
+  beginnerMode: boolean
   auto: boolean
   soundEffects: boolean
   onDone: (xp: number, updated: StudyCard) => void
@@ -742,6 +745,8 @@ function PassageCard({ item, accent, auto, soundEffects, onDone }: {
   const [startedAt] = useState(() => Date.now())
   const [answeredAt, setAnsweredAt] = useState<Date | null>(null)
   const [askBlank, setAskBlank] = useState(false)
+  // A word tapped to look it up (not for an exam).
+  const [lookup, setLookup] = useState<string | null>(null)
   const inputs = useRef<(HTMLInputElement | null)[]>([])
   const [options] = useState(() => passage.blanks.map((b) => blankOptions(b, BIBLE_WORDS)))
 
@@ -792,6 +797,9 @@ function PassageCard({ item, accent, auto, soundEffects, onDone }: {
 
   const missed = order.filter((b) => results && !results[b]).map((b) => numbers[b])
   const fullText = passage.text
+  // The sentence saved in the Diário with a tapped word: the passage's, or the meaning it was tapped in.
+  const sentenceOfTap = (word: string) =>
+    [sense.definition, ...passage.blanks.map((b) => b.meaning ?? '')].reduce((found, meaning) => sentenceWith(word, found, meaning), sentenceOf(passage.text, word))
   const reference = (
     <p className="definition passage-ref">
       {canSpeak() && <AudioPair text={checks ? fullText : textWithPauses(passage)} accent={accent} label="Ouvir a passagem" />}
@@ -801,6 +809,7 @@ function PassageCard({ item, accent, auto, soundEffects, onDone }: {
 
   return (
     <div className={`card study ${checks ? 'study-answered' : ''}`}>
+      {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} context={{ sentence: sentenceOfTap(lookup), source: `Card de ${sense.lemma}` }} />}
       <OneLine className="study-meta">
         <ToneBadge fsrs={(updated ?? card).fsrs} />
         <span className="badge">📖 passagem</span>
@@ -812,7 +821,7 @@ function PassageCard({ item, accent, auto, soundEffects, onDone }: {
         <>
           <div className="study-block">
             {reference}
-            <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} />
+            <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} onWord={setLookup} />
             {usedTranslation && <p className="pt-line">{passage.pt}</p>}
           </div>
           <div className="tools">
@@ -846,11 +855,14 @@ function PassageCard({ item, accent, auto, soundEffects, onDone }: {
             else submit()
           }}>
             {order.map((b) => (
-              <input key={b} ref={(el) => { inputs.current[b] = el }} autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false}
-                className={active === b ? 'input-active' : ''}
-                value={values[b]} onFocus={() => setActive(b)} onChange={(e) => setValue(b, e.target.value, false)}
-                placeholder={`${numbers[b]} · ${passage.blanks[b].isNew ? 'palavra nova ✨' : 'completar o versículo'}`}
-                aria-label={`Lacuna ${numbers[b]}`} />
+              <div key={b} className="passage-field">
+                <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} showPt={usedTranslation || beginnerMode} onWord={setLookup} />
+                <input ref={(el) => { inputs.current[b] = el }} autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+                  className={active === b ? 'input-active' : ''}
+                  value={values[b]} onFocus={() => setActive(b)} onChange={(e) => setValue(b, e.target.value, false)}
+                  placeholder={`${numbers[b]} · ${passage.blanks[b].isNew ? 'palavra nova ✨' : 'completar o versículo'}`}
+                  aria-label={`Lacuna ${numbers[b]}`} />
+              </div>
             ))}
             <button className="primary" type="submit">Responder</button>
           </form>
@@ -868,15 +880,15 @@ function PassageCard({ item, accent, auto, soundEffects, onDone }: {
             {correct ? `✔ Correto! ${right} de ${count}` : `✘ ${right} de ${count}: ${missed.length > 1 ? `faltaram as lacunas ${missed.join(' e ')}` : `faltou a lacuna ${missed[0]}`}`}
           </p>
           <span className="block-label">✨ palavra nova</span>
-          <WordHero sense={sense} accent={accent} inStudy />
+          <WordHero sense={sense} accent={accent} onWord={setLookup} inStudy />
           <div className="study-block">
             <span className="block-label">📖 {passage.reference} · {passage.referencePt} <AudioPair text={fullText} accent={accent} label="Ouvir a passagem" /></span>
-            <PassageText passage={passage} values={values} results={results} />
+            <PassageText passage={passage} values={values} results={results} onWord={setLookup} />
             <p className="pt-line">{passage.pt}</p>
           </div>
           <div className="study-block">
             <span className="block-label">Significado <AudioPair text={sense.definition} accent={accent} label="Ouvir o significado" /></span>
-            <p className="definition-after">{sense.definition}</p>
+            <p className="definition-after"><TappableText text={sense.definition} onWord={setLookup} /></p>
             <p className="pt-line">{sense.definitionPt}</p>
           </div>
           {(sense.forms || sense.pos === 'noun' || sense.pos === 'adjective') && (

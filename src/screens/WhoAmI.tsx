@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { InfoIcon } from '../components/Info.tsx'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
+import PageCover from '../components/PageCover.tsx'
+import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { deckPicture } from '../components/pictures.ts'
 import { PackCircle, type PackLook } from '../components/PackPicture.tsx'
@@ -166,6 +168,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
   const [translated, setTranslated] = useState(false)
   useEffect(() => { void getSettings().then((s) => { setSoundEffects(s.soundEffects); setBeginner(s.beginnerMode) }) }, [])
 
+  const hasCover = useDevMode() && !!deckPicture(deck.id)
   const card = round.cards[index]
   if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} back={back} backLabel={backLabel} />
 
@@ -201,6 +204,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
   }
 
   const nextCard = () => {
+    window.scrollTo(0, 0)
     setIndex((i) => i + 1)
     setPlay(newPlay())
     setGuess('')
@@ -216,8 +220,9 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
 
   return (
     <section className="screen">
+      <DeckCover deck={deck} />
       <div className="whoami-hud">
-        <span className="muted">{deck.icon} {deck.name} · carta {index + 1} de {round.cards.length}</span>
+        <span className="muted">{!hasCover && `${deck.icon} ${deck.name} · `}carta {index + 1} de {round.cards.length}</span>
         <span>{play.wrong.length > 0 && `❌ ${play.wrong.length} de ${MAX_WRONG}`}</span>
       </div>
       {round.training && index === 0 && <div className="tip">🏋️ Treino: todas as cartas já contaram nos últimos {REPLAY_DAYS} dias. Esta rodada não dá km.</div>}
@@ -225,9 +230,8 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
         <div className="card whoami-card">
           <div className="whoami-title">
             <strong>{deck.kind}</strong>
-            <span className="whoami-points">{points}</span>
+            <span className="muted whoami-worth">vale <span className="whoami-points">{points}</span> {points === 1 ? 'ponto' : 'pontos'}</span>
           </div>
-          <p className="muted whoami-points-label">pontos que a carta ainda vale</p>
           <div className="whoami-grid">
             {play.order.map((_, button) => (
               <button
@@ -239,19 +243,20 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
             ))}
           </div>
           {play.opened.length === 0 && <p className="muted">Toque num número para ver a primeira pista (ela é grátis).</p>}
+          {/* The newest clue on top, the first one at the end. */}
           <ul className="whoami-clues">
-            {play.opened.map((b) => <li key={b} className={b === last ? 'last' : ''}><span>{b + 1}</span>{clueOf(b)}{showPt && <em className="pt-line">{clueOfPt(b)}</em>}</li>)}
+            {[...play.opened].reverse().map((b) => <li key={b} className={b === last ? 'last' : ''}><span>{b + 1}</span>{clueOf(b)}{showPt && <em className="pt-line">{clueOfPt(b)}</em>}</li>)}
           </ul>
           {play.opened.length > 0 && translate}
+          {play.wrong.length > 0 && <p className="muted">Palpites errados: {play.wrong.join(', ')}</p>}
+          <p className="muted whoami-rules">Abrir outra pista: −{CLUE_COST} · errar: −{WRONG_COST} · {MAX_WRONG} erros ou 0 pontos: carta perdida</p>
+          <button className="link-button" onClick={() => setEnded(true)}>Parar a rodada</button>
           {play.opened.length > 0 && (
-            <form onSubmit={(e) => { e.preventDefault(); answer() }}>
-              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Your guess…" autoCapitalize="off" autoComplete="off" spellCheck={false} />
+            <form className="sticky-action whoami-answer" onSubmit={(e) => { e.preventDefault(); answer() }}>
+              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Your guess…" aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
               <button className="primary" type="submit" disabled={!guess.trim()}>Responder</button>
             </form>
           )}
-          {play.wrong.length > 0 && <p className="muted">Palpites errados: {play.wrong.join(', ')}</p>}
-          <p className="muted whoami-rules">Abrir outra pista: −{CLUE_COST} · errar: −{WRONG_COST} · {MAX_WRONG} erros ou 0 pontos: carta perdida</p>
-          <button className="button" onClick={() => setEnded(true)}>Parar a rodada</button>
         </div>
       ) : (
         <CardResult card={card} play={play} record={record} training={round.training} showPt={showPt} translate={translate} onNext={nextCard} />
@@ -270,7 +275,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
   const shown = won ? card.clues.map((_, i) => i) : play.opened.map((b) => play.order[b])
   return (
     <div className="card whoami-card">
-      <div className={`verdict ${won ? 'ok' : 'wrong'}`}>{won ? `✔️ ${card.flag ? `${card.flag} ` : ''}${card.answer}` : '✖️ Carta perdida'}</div>
+      <div className={`verdict ${won ? 'ok' : 'wrong'}`} ref={openAtTop}>{won ? `✔️ ${card.flag ? `${card.flag} ` : ''}${card.answer}` : '✖️ Carta perdida'}</div>
       {!won && <p className="whoami-big">Era: {card.flag && `${card.flag} `}{card.answer}</p>}
       {card.answerPt && <p className="pt-line whoami-center">{card.answerPt}</p>}
       {training
@@ -297,7 +302,8 @@ function RoundEnd({ deck, km, training, back, backLabel }: { deck: WhoAmIDeck; k
   const nextMedal = medalLine(deck).filter((m) => m.points > score).at(-1)
   return (
     <section className="screen">
-      <h1>{deck.icon} Fim da rodada</h1>
+      <DeckCover deck={deck} />
+      <h1 ref={openAtTop}>{deck.icon} Fim da rodada</h1>
       <div className="card">
         {!training && <p>Esta rodada: <strong>+{km} km · +{km} ⛽</strong></p>}
         <p>Placar do baralho: <strong>{score} de {deckCeiling(deck)}</strong>{medal && ` ${medal}`}{nextMedal && ` · faltam ${nextMedal.points - score} para o ${nextMedal.medal}`}</p>
@@ -309,7 +315,7 @@ function RoundEnd({ deck, km, training, back, backLabel }: { deck: WhoAmIDeck; k
 
 /**
  * A deck's own page (developer mode, with the illustrated map), like a shop pack's: its picture
- * (a tap shows it bigger), the score with the medals, the cards already played and the button
+ * frozen at the top, the score with the medals, the cards already played and the button
  * that starts a round. Cards not played yet stay hidden: their names would give the answers away.
  */
 function DeckPage({ deck, records, eyebrow, play, back, backLabel }: {
@@ -322,11 +328,9 @@ function DeckPage({ deck, records, eyebrow, play, back, backLabel }: {
   const nextMedal = medalLine(deck).filter((m) => m.points > score).at(-1)
   return (
     <section className="screen">
+      <DeckCover deck={deck} />
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <div className="pack-head">
-        <PackCircle packId={deck.id} name={deck.name} look={medal ? 'beaten' : 'owned'} big deck />
-        <h1>{deck.icon} {deck.name}</h1>
-      </div>
+      {!deckPicture(deck.id) && <h1>{deck.icon} {deck.name}</h1>}
       {deck.about && <MoreText className="">{deck.about}</MoreText>}
 
       <div className="card">
@@ -357,6 +361,14 @@ function DeckPage({ deck, records, eyebrow, play, back, backLabel }: {
       <Link className="button" to={back}>{backLabel}</Link>
     </section>
   )
+}
+
+/** The deck's square picture and name, frozen at the top while its page or a round is open (developer mode). */
+function DeckCover({ deck }: { deck: WhoAmIDeck }) {
+  const picture = deckPicture(deck.id)
+  if (!picture) return null
+  const block = SHOP_DECKS.some((d) => d.id === deck.id) ? 'shop' : 'whoami'
+  return <PageCover page={{ id: deck.id, icon: deck.icon, label: deck.name, block, picture }} />
 }
 
 /**
