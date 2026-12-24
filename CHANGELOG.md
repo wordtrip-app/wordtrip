@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.219 | 24/12 | #305 | Conteúdo | Modo desenvolvedor: espanhol com o trecho B2 completo: cidades 51 a 80 (de Tenerife a Toledo, 1.500 palavras, 450 expressões, 30 diálogos longos e 61 conversas de chefão), a 🛂 Aduana do B2 e o 🏆 Chefão Final com Dom Quixote e Sancho Pança |
 | 1.218 | 24/12 | #304 | Conteúdo | Modo desenvolvedor: espanhol com os chefões do B1 em conversa, como no inglês: 260 frases do dia a dia, 78 mini-diálogos e 78 conversas de chefão nas cidades 25 a 50, mais 15 frases no Lago Titicaca, em Arequipa e em Nazca |
 | 1.217 | 24/12 | #303 | Conteúdo | Modo desenvolvedor: espanhol com o trecho B1 completo: cidades 25 a 50 (de Quito, no Equador, a Veracruz, no México, 1.300 palavras) e a 🛂 Aduana do B1, com o Capitão Evaristo. Subjuntivo e condicional nas formas do verbo; feminino certo de encantador e musulmán |
 | 1.216 | 24/12 | #302 | Conteúdo | Modo desenvolvedor: espanhol com o trecho A2 completo: cidades 13 a 24 (Rosário, Salta, Mendoza, Península Valdés, Ushuaia, Torres del Paine, Valparaíso, Ilha de Páscoa, La Paz, Lago Titicaca, Arequipa e Nazca, 600 palavras) e a 🛂 Aduana do A2, com o Fiscal Wayra. As fotos do álbum da viagem do inglês não aparecem mais no espanhol |

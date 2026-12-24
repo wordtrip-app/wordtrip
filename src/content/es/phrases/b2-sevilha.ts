@@ -96,7 +96,7 @@ export const sevilhaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definition: 'expresión para sentir que uno no hace falta en un lugar',
       definitionPt: 'O casal só tem olhos um para o outro.',
       translationPt: 'Estar sobrando', english: 'To be a third wheel', topics: ['feelings'],
-      example: { text: 'Os dejo solos, creo que estoy de ____.', answer: 'más', wrong: ['menos', 'mal', 'nada'], pt: 'Vou deixar vocês a sós, acho que estou sobrando.' },
+      example: { text: 'Los dejo solos, creo que estoy de ____.', answer: 'más', wrong: ['menos', 'mal', 'nada'], pt: 'Vou deixar vocês a sós, acho que estou sobrando.' },
     }),
   ],
   dialogues: [
@@ -128,7 +128,7 @@ export const sevilhaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
           { speaker: 'them', text: '¿Bailas sevillanas? Son cuatro partes.', pt: 'Você dança sevilhanas? São quatro partes.' },
           { speaker: 'you', text: 'No, y ese ____ baila muy bien. ¡Que empiece él!', answer: 'chico', wrong: ['chica', 'chicos', 'cheque'], pt: 'Não, e esse rapaz dança muito bem. Que ele comece!' },
           { speaker: 'them', text: 'Es mi novio. Y es peor que tú, créeme.', pt: 'É o meu namorado. E é pior que você, acredite.' },
-          { speaker: 'you', text: '¡Ja, ja! Entonces os dejo solos, creo que estoy de ____.', answer: 'más', wrong: ['menos', 'mal', 'nada'], pt: 'Ha, ha! Então vou deixar vocês a sós, acho que estou sobrando.' },
+          { speaker: 'you', text: '¡Ja, ja! Entonces los dejo solos, creo que estoy de ____.', answer: 'más', wrong: ['menos', 'mal', 'nada'], pt: 'Ha, ha! Então vou deixar vocês a sós, acho que estou sobrando.' },
           { speaker: 'them', text: '¡Ni hablar! ¡Todos a la pista!', pt: 'Nem pensar! Todo mundo para a pista!' },
         ],
       },
