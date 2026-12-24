@@ -5,7 +5,7 @@ const LABEL: Record<Country, string> = {
   BR: 'Português', US: 'Inglês americano', UK: 'Inglês britânico', AR: 'Argentina', CL: 'Chile', BO: 'Bolívia',
   PE: 'Peru', EC: 'Equador', CO: 'Colômbia', PA: 'Panamá', CR: 'Costa Rica', GT: 'Guatemala', MX: 'México', CA: 'Canadá',
   ES: 'Espanha', PY: 'Paraguai', UY: 'Uruguai', VE: 'Venezuela', PR: 'Porto Rico', DO: 'República Dominicana', CU: 'Cuba',
-  NI: 'Nicarágua', HN: 'Honduras', SV: 'El Salvador',
+  NI: 'Nicarágua', HN: 'Honduras', SV: 'El Salvador', AD: 'Andorra',
 }
 
 /** Horizontal (h) or vertical (v) stripes, as [color, weight] pairs. */
@@ -28,6 +28,7 @@ const STRIPES: Partial<Record<Country, { dir: 'h' | 'v'; bands: [string, number]
   NI: { dir: 'h', bands: [['#0067c6', 1], ['#fff', 1], ['#0067c6', 1]] },
   HN: { dir: 'h', bands: [['#0073cf', 1], ['#fff', 1], ['#0073cf', 1]] },
   SV: { dir: 'h', bands: [['#0f47af', 1], ['#fff', 1], ['#0f47af', 1]] },
+  AD: { dir: 'v', bands: [['#10069f', 1], ['#fedd00', 1], ['#d50032', 1]] },
 }
 
 function Stripes({ dir, bands }: { dir: 'h' | 'v'; bands: [string, number][] }) {

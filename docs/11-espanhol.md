@@ -15,7 +15,8 @@ cidade 1**, só no modo desenvolvedor. Cidade nova só com ordem do dono do proj
   outro fica em Ajustes e abre o próprio cadastro.
 - **Cidades e chefões todos novos.** Capas, lojinha, Who am I?, Bíblia, Países e Capitais mantêm
   imagens e chefões, com texto próprio (nunca tradução literal do inglês).
-- **Roteiro:** país por país, sem voltar a um já visitado; Aduana sempre na fronteira entre dois
+- **Roteiro:** país por país, sem voltar a um já visitado (única exceção: o desvio a Andorra, que só
+  tem saída por terra para a Espanha e a França); Aduana sempre na fronteira entre dois
   países. A lista das 80 cidades está em `src/content/es/journey.ts` (o teste confere a regra).
   Final: Madri (79), **Toledo (80)** e o Chefão Final **Dom Quixote e Sancho Pança**.
 - **Personagens:** turma nova (cerca de 8 viajantes e 4 pets); começar o segundo idioma libera as

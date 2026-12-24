@@ -38,7 +38,8 @@ describe('the Spanish course', () => {
   })
   it('goes country by country and never comes back to one', () => {
     const countries = cities.map((c) => (c.region.length <= 2 ? 'Brasil' : c.region))
-    const visits = countries.filter((c, i) => c !== countries[i - 1])
+    // Andorra is the one detour: its roads lead to Spain or France, so the route comes back to Spain.
+    const visits = countries.filter((c) => c !== 'Andorra').filter((c, i, all) => c !== all[i - 1])
     expect(new Set(visits).size).toBe(visits.length)
     // Every Aduana is a border: the next leg starts in another country.
     for (const last of [11, 23, 49]) expect(countries[last]).not.toBe(countries[last + 1])

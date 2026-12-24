@@ -21,7 +21,7 @@ const SPANISH_LEGS: Leg[] = [
   { cefr: 'A1', name: 'Brasil, Paraguai e Uruguai', words: 600, places: 'Sua cidade (ponto de partida), Jericoacoara, Olinda, Brasília, Paraty, Gramado, Assunção, Encarnación, Salto, Punta del Este, Montevidéu e Colônia do Sacramento (fronteira)' },
   { cefr: 'A2', name: 'Da Argentina ao Peru', words: 1200, places: 'Rosário, Salta, Mendoza, Península Valdés, Ushuaia, Torres del Paine, Valparaíso, Ilha de Páscoa, La Paz, Lago Titicaca, Arequipa e Nazca (fronteira)' },
   { cefr: 'B1', name: 'Do Equador ao México', words: 2500, places: 'Quito, Salento, Bogotá, Barranquilla, Salto Ángel, Los Roques, San Juan, Punta Cana, Santo Domingo, Trinidad, Havana, Bocas del Toro, Ometepe, Roatán, Copán, El Tunco, Antigua, Atitlán, Chichén Itzá, San Cristóbal de las Casas, Oaxaca, Guadalajara, Guanajuato, Teotihuacán, Puebla e Veracruz (fronteira)' },
-  { cefr: 'B2', name: 'Espanha', words: 4000, places: 'das Ilhas Canárias à Andaluzia, à Catalunha, ao País Basco e a Castela, com Madri e Toledo no fim' },
+  { cefr: 'B2', name: 'Espanha', words: 4000, places: 'das Ilhas Canárias à Andaluzia, à Catalunha, a Andorra, ao País Basco e a Castela, com Madri e Toledo no fim' },
 ]
 
 export const LEGS = isSpanish ? SPANISH_LEGS : ENGLISH_LEGS

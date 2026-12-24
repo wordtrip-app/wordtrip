@@ -1,7 +1,8 @@
 import type { Cefr, City } from '../types.ts'
 
 // The Spanish road trip: 80 cities in the same four legs as the English one, all of them different
-// from the English route. It goes country by country and never comes back to one: Brazil, Paraguay
+// from the English route. It goes country by country and never comes back to one, except for the
+// detour from Catalonia to tiny Andorra, which has no other way out: Brazil, Paraguay
 // and Uruguay (A1), down and up South America (A2), the Caribbean, Central America and Mexico (B1)
 // and, by ship, Spain (B2). Each Aduana is on a border between countries.
 
@@ -77,13 +78,13 @@ const ROUTE: Record<Cefr, Stop[]> = {
     ['Córdoba', 'Espanha', 'Mesquita-Catedral', '🌺'],
     ['Málaga', 'Espanha', 'Museu Picasso', '🖼️'],
     ['Granada', 'Espanha', 'Alhambra', '🕌'],
-    ['Deserto de Tabernas', 'Espanha', 'Cenários de faroeste', '🤠'],
     ['Valência', 'Espanha', 'Cidade das Artes e das Ciências', '🥘'],
     ['Ibiza', 'Espanha', 'Pôr do sol na praia', '🪩'],
     ['Maiorca', 'Espanha', 'Catedral de Palma', '🏝️'],
     ['Barcelona', 'Espanha', 'Sagrada Família', '⛪'],
     ['Montserrat', 'Espanha', 'Mosteiro na montanha', '⛰️'],
     ['Cadaqués', 'Espanha', 'Casa de Salvador Dalí', '🕰️'],
+    ['Andorra-a-Velha', 'Andorra', 'Estações de esqui nos Pireneus', '⛷️'],
     ['Zaragoza', 'Espanha', 'Basílica do Pilar', '🌬️'],
     ['La Rioja', 'Espanha', 'Vinhedos', '🍷'],
     ['Pamplona', 'Espanha', 'San Fermín', '🐂'],
