@@ -65,6 +65,8 @@ export type Tense =
   | 'imperfecto'
   | 'pretérito perfecto'
   | 'futuro'
+  | 'subjuntivo'
+  | 'condicional'
   | 'imperativo'
   | 'infinitivo'
 

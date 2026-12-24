@@ -107,13 +107,45 @@ import { phase21 as spanish21 } from './es/phases/21-la-paz.ts'
 import { phase22 as spanish22 } from './es/phases/22-lago-titicaca.ts'
 import { phase23 as spanish23 } from './es/phases/23-arequipa.ts'
 import { phase24 as spanish24 } from './es/phases/24-nazca.ts'
+import { phase25 as spanish25 } from './es/phases/25-quito.ts'
+import { phase26 as spanish26 } from './es/phases/26-salento.ts'
+import { phase27 as spanish27 } from './es/phases/27-bogota.ts'
+import { phase28 as spanish28 } from './es/phases/28-barranquilla.ts'
+import { phase29 as spanish29 } from './es/phases/29-salto-angel.ts'
+import { phase30 as spanish30 } from './es/phases/30-los-roques.ts'
+import { phase31 as spanish31 } from './es/phases/31-san-juan.ts'
+import { phase32 as spanish32 } from './es/phases/32-punta-cana.ts'
+import { phase33 as spanish33 } from './es/phases/33-santo-domingo.ts'
+import { phase34 as spanish34 } from './es/phases/34-trinidad.ts'
+import { phase35 as spanish35 } from './es/phases/35-havana.ts'
+import { phase36 as spanish36 } from './es/phases/36-bocas-del-toro.ts'
+import { phase37 as spanish37 } from './es/phases/37-ometepe.ts'
+import { phase38 as spanish38 } from './es/phases/38-roatan.ts'
+import { phase39 as spanish39 } from './es/phases/39-copan.ts'
+import { phase40 as spanish40 } from './es/phases/40-el-tunco.ts'
+import { phase41 as spanish41 } from './es/phases/41-antigua.ts'
+import { phase42 as spanish42 } from './es/phases/42-lago-atitlan.ts'
+import { phase43 as spanish43 } from './es/phases/43-chichen-itza.ts'
+import { phase44 as spanish44 } from './es/phases/44-san-cristobal-de-las-casas.ts'
+import { phase45 as spanish45 } from './es/phases/45-oaxaca.ts'
+import { phase46 as spanish46 } from './es/phases/46-guadalajara.ts'
+import { phase47 as spanish47 } from './es/phases/47-guanajuato.ts'
+import { phase48 as spanish48 } from './es/phases/48-teotihuacan.ts'
+import { phase49 as spanish49 } from './es/phases/49-puebla.ts'
+import { phase50 as spanish50 } from './es/phases/50-veracruz.ts'
 import { withNumberAccepted } from '../study/number.ts'
 import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
 
 // Only the course being studied is served: its route, packs and trails (src/language.ts).
 const englishPhases: Phase[] = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
-const spanishPhases: Phase[] = [spanish01, spanish02, spanish03, spanish04, spanish05, spanish06, spanish07, spanish08, spanish09, spanish10, spanish11, spanish12, spanish13, spanish14, spanish15, spanish16, spanish17, spanish18, spanish19, spanish20, spanish21, spanish22, spanish23, spanish24]
+const spanishPhases: Phase[] = [
+  spanish01, spanish02, spanish03, spanish04, spanish05, spanish06, spanish07, spanish08, spanish09, spanish10,
+  spanish11, spanish12, spanish13, spanish14, spanish15, spanish16, spanish17, spanish18, spanish19, spanish20,
+  spanish21, spanish22, spanish23, spanish24, spanish25, spanish26, spanish27, spanish28, spanish29, spanish30,
+  spanish31, spanish32, spanish33, spanish34, spanish35, spanish36, spanish37, spanish38, spanish39, spanish40,
+  spanish41, spanish42, spanish43, spanish44, spanish45, spanish46, spanish47, spanish48, spanish49, spanish50,
+]
 
 export const phases = isSpanish ? spanishPhases : englishPhases
 export const cities = isSpanish ? spanishCities : allCities

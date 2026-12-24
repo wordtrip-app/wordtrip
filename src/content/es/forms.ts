@@ -8,7 +8,7 @@ export type SpanishSlot = `es:${string}`
 
 /** Plurals that gain an accent mark, because the stress stays on the same syllable. */
 const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
-  carácter: 'caracteres',
+  carácter: 'caracteres', menú: 'menús', récord: 'récords',
 }
 
 /** Plural: casa → casas, ciudad → ciudades, vez → veces. */
@@ -27,13 +27,17 @@ export function spanishPlural(word: string): string {
 
 /** Nouns used only in the singular: one word for many people or things. */
 export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar', 'salud', 'sangre', 'suerte', 'paz',
-  'hambre', 'sed', 'fe', 'calor', 'humor', 'naturaleza', 'norte', 'sur', 'oeste'])
+  'hambre', 'sed', 'fe', 'calor', 'humor', 'naturaleza', 'norte', 'sur', 'oeste',
+  'basura', 'plata', 'luto', 'magia', 'conciencia', 'pánico', 'supervivencia', 'surf', 'equilibrio', 'algodón', 'prensa', 'oposición', 'vigilancia', 'oxígeno', 'calma',
+  'buceo', 'oscuridad', 'nostalgia', 'soledad', 'tabaco', 'confianza', 'imaginación', 'literatura', 'justicia', 'patrimonio', 'existencia', 'atmósfera', 'contaminación',
+  'petróleo', 'gasolina', 'electricidad', 'consumo', 'equipaje', 'pobreza', 'turismo', 'limpieza', 'caos', 'maíz', 'harina', 'mantequilla', 'juventud',
+  'aprendizaje', 'inteligencia', 'actualidad', 'agricultura', 'ganado', 'fama', 'orgullo'])
 
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set(['vacaciones'])
 
-/** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, grande → grande. */
-export const feminine = (word: string) => word.replace(/o$/, 'a')
+/** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, encantador → encantadora, musulmán → musulmana, grande → grande. */
+export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/dor$/, 'dora').replace(/mán$/, 'mana')
 
 /** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
 const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran',
@@ -98,7 +102,10 @@ export function inSpanishSlot(word: string, slot: SpanishSlot | null): string | 
   return adjectiveForms(base).find(([s]) => s === slot)?.[1] ?? word
 }
 
-const TENSE_PT: Record<PersonalTense, string> = { presente: 'Presente', preterito: 'Passado (pretérito)', imperfecto: 'Passado (imperfecto)', futuro: 'Futuro' }
+const TENSE_PT: Record<PersonalTense, string> = {
+  presente: 'Presente', preterito: 'Passado (pretérito)', imperfecto: 'Passado (imperfecto)', futuro: 'Futuro',
+  condicional: 'Condicional', subjuntivo: 'Subjuntivo',
+}
 
 /** The slot in Portuguese, for the tip after a wrong answer: "Presente, com yo". */
 export function slotText(slot: SpanishSlot | null): string {
