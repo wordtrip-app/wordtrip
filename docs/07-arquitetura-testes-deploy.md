@@ -23,7 +23,7 @@
 
 `scripts/`: `build-dictionary.mjs` (gera o WordNet, roda no `predev`/`prebuild`),
 `simulate-grading.ts` (compara os botões de nota com a 🧪 avaliação automática num aluno simulado;
-`node scripts/simulate-grading.ts`) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
+`node scripts/simulate-grading.ts`), `build-english-ipa.mjs` (IPA da palavra em inglês dos cards de espanhol, docs/11) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
 rodar à mão quando entrarem verbos ou sinônimos novos).
 
 ## Padrões de código

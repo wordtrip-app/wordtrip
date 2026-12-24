@@ -1,8 +1,8 @@
 # 11 · Curso de espanhol (em construção)
 
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
-cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existe a **base do código e a
-cidade 1**, só no modo desenvolvedor. Cidade nova só com ordem do dono do projeto.
+cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código e as
+cidades 1 a 5**, só no modo desenvolvedor. Cidade nova só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -19,13 +19,32 @@ cidade 1**, só no modo desenvolvedor. Cidade nova só com ordem do dono do proj
   tem saída por terra para a Espanha e a França); Aduana sempre na fronteira entre dois
   países. A lista das 80 cidades está em `src/content/es/journey.ts` (o teste confere a regra).
   Final: Madri (79), **Toledo (80)** e o Chefão Final **Dom Quixote e Sancho Pança**.
-- **Personagens:** os 21 viajantes atuais mais 3 novos, divididos em 12 por curso, e 3 cachorros e
-  3 gatos para cada um, com as descrições ajustadas à viagem. Começar o segundo idioma libera as duas
-  turmas nos dois cursos. Ainda não feito.
+- **Variante:** espanhol latino-americano neutro como base. No último trecho (Espanha) entra o
+  `vosotros`, só para reconhecer; o `vos` é explicado na Argentina e no Uruguai. Palavra comum num
+  país e ofensiva em outro (coger, concha) leva aviso na nota do card.
+- **Personagens:** 12 por curso, mais 3 cachorros e 3 gatos (os atuais divididos), com as descrições
+  ajustadas à viagem. Estados Unidos: Beto, Davi, Rafa, Lucas, Gabriel, Júnior, Lara, Bia, Mei,
+  Jéssica, Luana, Dora. Espanha: Kenji, Paulo, Antônio, Seu Tião, Zélia, Cida, Samira, Dona Rosa,
+  Dona Tereza e 3 jovens novos (2 homens e 1 mulher). Começar o segundo idioma libera as duas turmas
+  nos dois cursos. Ainda não feito.
+- **Mapas:** 1 panorama e 12 recortes mais próximos. A1: Brasil; Paraguai e Uruguai. A2: Argentina e
+  Chile; Bolívia e Peru. B1: norte da América do Sul; Caribe; América Central; México. B2: Canárias e
+  Andaluzia; Mediterrâneo e Andorra; norte da Espanha; centro. Ainda não feito.
+- **Dicionário e Bíblia:** dicionário offline a partir do Wikcionário em espanhol (CC BY-SA, com
+  crédito; medir o tamanho antes) e Bíblia en Español Sencillo (domínio público, eBible.org,
+  `spabes`). Ainda não feito.
 - **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
   camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
 - **Ponte entre idiomas:** a base é sempre o português; cada card guarda a palavra em inglês
   (`english`), mostrada em "Mais sobre a palavra". Francês e alemão seguirão o mesmo modelo.
+
+## Um app, dois cursos
+
+- O app é um só, com um código só. **Tela ou regra comum** muda nos dois cursos no mesmo PR: abra a
+  tela nos dois idiomas antes do PR. **Conteúdo do espanhol** (palavras, imagens) é um trabalho à
+  parte. Ajuste em um idioma só precisa ser pedido assim ("só no inglês") e vira condição `isSpanish`.
+- Quem trabalha em um curso confere antes os PRs abertos do outro; o merge segue a ordem em que foram
+  abertos.
 
 ## Como o app troca de idioma (`src/language.ts`)
 
@@ -51,6 +70,7 @@ cidade 1**, só no modo desenvolvedor. Cidade nova só com ordem do dono do proj
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('A1')` e `x(...)` de `helpers.ts` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts` | plural, feminino, forma curta (buen) e a forma pedida pela frase |
+| `english.ts`, `englishIpa.ts` | a palavra em inglês do card: o que falar e o IPA americano (tabela gerada por `scripts/build-english-ipa.mjs`) |
 | `ipa.ts` | IPA gerado da grafia: latino (z = s) e da Espanha (z = θ) |
 
 - **Ids:** `es:<palavra>:<classe>:<n>`, sem acentos e com ñ → nh (`es:anho:n:1`). Nunca mudam.
@@ -58,14 +78,19 @@ cidade 1**, só no modo desenvolvedor. Cidade nova só com ordem do dono do proj
   pessoas ou formas diferentes, sinônimos e antônimo com a tradução, `gender` nos substantivos,
   `english`, e uma nota curta quando há falso amigo, som ou regra que engana o brasileiro.
 - **Opções erradas** saem sozinhas, na mesma forma e no mesmo gênero. Escreva `wrong` à mão em
-  pronomes, conjunções e preposições, e no feminino de um substantivo (amiga).
+  pronomes, conjunções, preposições, determinantes e perguntas (cómo, dónde), e no feminino de um
+  substantivo (amiga). `FUNCTION_WORDS` (`forms.ts`) não aparecem como opção de outras palavras.
+- **Frequência:** confira cada lista em `frequency.csv` do repositório `doozan/spanish_data` (CC BY-SA,
+  legendas de filmes). O grosso fica entre as mais usadas; poucas entram pelo tema da cidade (playa,
+  puerto). Nunca copie frases de lá.
 - **Verbo novo** (mesmo só como sinônimo) entra em `VERBS`, em `verbs.ts`; `{}` se for regular.
 
 ### Como adicionar uma cidade
 
 1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `content/index.ts` (`spanishPhases`).
 2. Some 1 ao trecho em `SHIPPED` (`journey.ts`) e escreva a história em `stories.ts`.
-3. Rode os testes (`es/spanish.test.ts` confere quantidade, formas, opções e respostas escondidas).
+3. Rode `build-english-ipa.mjs` (o arquivo do CMU e o comando estão no topo do script).
+4. Rode os testes (`es/spanish.test.ts` confere quantidade, formas, opções e respostas escondidas).
 
 ## Resposta digitada
 
@@ -83,7 +108,7 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 
 ## O que falta
 
-Cidades 2 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
+Cidades 6 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
 Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais e retratos · turma nova ·
 escolha do idioma no cadastro para todos · dicionário espanhol offline (hoje só conhece as palavras do
 curso; as outras abrem o Google Tradutor ou o Wiktionary) · manual e dicas próprios · carregar só o

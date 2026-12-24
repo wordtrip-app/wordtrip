@@ -26,10 +26,17 @@ interface VerbSpec {
   imperfecto?: string[]
   /** Irregular stem of the future: tendr-, har-. */
   futuroStem?: string
+  /** Stem of él and ellos in the past, and of the gerund: sint- (sintió, sintieron, sintiendo), durm-. */
+  weak?: string
   gerundio?: string
   participio?: string
   imperativo?: string
 }
+
+/** creer, leer: the i between vowels becomes y (creyó) and the others take the accent mark (creíste). */
+const vowelStem = (stem: string): VerbSpec => ({
+  preterito: ['í', 'íste', 'yó', 'ímos', 'ísteis', 'yeron'].map((e) => stem + e), gerundio: `${stem}yendo`, participio: `${stem}ído`,
+})
 
 /** Every verb the course conjugates; `{}` = regular. A verb must be here to have forms. */
 const VERBS: Record<string, VerbSpec> = {
@@ -59,6 +66,26 @@ const VERBS: Record<string, VerbSpec> = {
   saber: { yo: 'sé', preteritoStem: 'sup', futuroStem: 'sabr' },
   querer: { stem: 'ie', preteritoStem: 'quis', futuroStem: 'querr' },
   venir: { stem: 'ie', yo: 'vengo', preteritoStem: 'vin', futuroStem: 'vendr', gerundio: 'viniendo', imperativo: 'ven' },
+  creer: vowelStem('cre'), leer: vowelStem('le'),
+  oír: { ...vowelStem('o'), presente: ['oigo', 'oyes', 'oye', 'oímos', 'oís', 'oyen'], futuroStem: 'oir' },
+  traer: {
+    yo: 'traigo', preterito: ['traje', 'trajiste', 'trajo', 'trajimos', 'trajisteis', 'trajeron'], gerundio: 'trayendo', participio: 'traído',
+  },
+  poner: { yo: 'pongo', preteritoStem: 'pus', futuroStem: 'pondr', participio: 'puesto', imperativo: 'pon' },
+  salir: { yo: 'salgo', futuroStem: 'saldr', imperativo: 'sal' },
+  conocer: { yo: 'conozco' },
+  pensar: { stem: 'ie' }, entender: { stem: 'ie' }, comenzar: { stem: 'ie' }, empezar: { stem: 'ie' }, perder: { stem: 'ie' }, cerrar: { stem: 'ie' },
+  atender: { stem: 'ie' }, descender: { stem: 'ie' },
+  sentir: { stem: 'ie', weak: 'sint' }, pedir: { stem: 'i', weak: 'pid' }, seguir: { stem: 'i', yo: 'sigo', weak: 'sigu' },
+  dormir: { stem: 'ue', weak: 'durm' }, encontrar: { stem: 'ue' }, recordar: { stem: 'ue' }, volver: { stem: 'ue', participio: 'vuelto' },
+  jugar: { presente: ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'] },
+  abrir: { participio: 'abierto' }, escribir: { participio: 'escrito' },
+  continuar: { presente: ['continúo', 'continúas', 'continúa', 'continuamos', 'continuáis', 'continúan'] }, adquirir: { presente: ['adquiero', 'adquieres', 'adquiere', 'adquirimos', 'adquirís', 'adquieren'] }, detener: { stem: 'ie', yo: 'detengo', preteritoStem: 'detuv', futuroStem: 'detendr', imperativo: 'detén' }, poseer: vowelStem('pose'), morir: { stem: 'ue', weak: 'mur', participio: 'muerto' },
+  pasar: {}, dejar: {}, permitir: {}, observar: {}, reflexionar: {}, esperar: {}, aguardar: {}, necesitar: {}, llevar: {}, hallar: {}, entrar: {}, gustar: {},
+  agradar: {}, tomar: {}, beber: {}, deber: {}, regresar: {}, colocar: {}, quitar: {}, escuchar: {}, buscar: {}, ayudar: {}, colaborar: {}, comprender: {},
+  trabajar: {}, descansar: {}, bailar: {}, danzar: {}, cantar: {}, ganar: {}, terminar: {}, acabar: {}, solicitar: {}, preguntar: {}, responder: {}, contestar: {},
+  pagar: {}, cobrar: {}, comprar: {}, vender: {}, usar: {}, utilizar: {}, comer: {}, correr: {}, caminar: {}, subir: {}, bajar: {}, parar: {},
+  cambiar: {}, olvidar: {}, realizar: {}, expresar: {}, recibir: {}, ignorar: {}, callar: {}, dudar: {}, ocurrir: {},
   llegar: {}, hablar: {}, vivir: {}, llamar: {}, desear: {}, mirar: {}, entregar: {}, conversar: {}, habitar: {},
 }
 
@@ -105,16 +132,17 @@ export function conjugate(lemma: string): Conjugation | null {
   const spec = Object.hasOwn(VERBS, verb) ? VERBS[verb] : undefined
   if (!spec) return null
   const stem = verb.slice(0, -2)
-  const end = ENDINGS[verb.slice(-2) as keyof typeof ENDINGS]
+  const end = ENDINGS[verb.slice(-2).replace('í', 'i') as keyof typeof ENDINGS]
   const presente = spec.presente ?? end.presente.map((e, i) =>
     i === 0 && spec.yo ? spec.yo : (spec.stem && STRESSED.includes(i) ? changeStem(stem, spec.stem) : stem) + e)
   const preterito = spec.preterito
-    ?? (spec.preteritoStem ? STRONG_PAST.map((e) => spec.preteritoStem + e) : end.preterito.map((e) => (e === 'é' ? beforeE(stem) : stem) + e))
+    ?? (spec.preteritoStem ? STRONG_PAST.map((e) => spec.preteritoStem + e) : end.preterito.map((e, i) =>
+      (e === 'é' ? beforeE(stem) : spec.weak && (i === 2 || i === 5) ? spec.weak : stem) + e))
   const forms: Conjugation = {
     presente, preterito,
     imperfecto: spec.imperfecto ?? end.imperfecto.map((e) => stem + e),
     futuro: FUTURE.map((e) => (spec.futuroStem ?? verb) + e),
-    gerundio: spec.gerundio ?? stem + end.gerundio,
+    gerundio: spec.gerundio ?? (spec.weak ?? stem) + end.gerundio,
     participio: spec.participio ?? stem + end.participio,
     imperativo: spec.imperativo ?? presente[2],
     irregular: Object.keys(spec).length > 0,

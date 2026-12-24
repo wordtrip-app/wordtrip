@@ -100,32 +100,105 @@ export function speakable(text: string): string {
   return text.replace(/\b([ap])\.\s?m\.?(?=\W|$)/gi, (_, l: string) => `${l.toUpperCase()} M`)
 }
 
+/** What to read, line by line, and how. */
+interface Script {
+  lines: string[]
+  lang: string
+  voice?: SpeechSynthesisVoice
+  rate: number
+}
+
+/** How long to wait for the browser to list its voices, and for the first sound of a line. */
+const VOICES_WAIT = 800
+const START_WAIT = 3000
+
+// The browser lists its voices late the first time (and again after the course changes language).
+// Asking at startup makes them ready before the first tap.
+if (canSpeak()) window.speechSynthesis.getVoices()
+
+/** Runs when the voices are listed; right away when they already are, and at most after VOICES_WAIT. */
+function whenVoicesReady(run: () => void) {
+  const synth = window.speechSynthesis
+  if (synth.getVoices().length > 0) return run()
+  let done = false
+  const go = () => {
+    if (done) return
+    done = true
+    synth.removeEventListener('voiceschanged', go)
+    run()
+  }
+  synth.addEventListener('voiceschanged', go)
+  window.setTimeout(go, VOICES_WAIT)
+}
+
+/** A voice to try after another one failed: same language, better one that lives in the device. */
+export function otherVoice(voices: SpeechSynthesisVoice[], lang: string, failed?: SpeechSynthesisVoice): SpeechSynthesisVoice | undefined {
+  const code = (v: SpeechSynthesisVoice) => v.lang.slice(0, 2)
+  const rest = voices.filter((v) => v !== failed && code(v) === lang.slice(0, 2))
+  return rest.find((v) => v.localService) ?? rest[0]
+}
+
+/** Each request to speak has a number, so an old one never talks over (or retries after) a new one. */
+let request = 0
+/** Kept while they are read: some browsers forget an utterance nobody holds and stop in silence. */
+let reading: SpeechSynthesisUtterance[] = []
+
+/** Reads the script. When the first line makes no sound (a voice still downloading), tries once more with another voice. */
+function read(script: Script, id: number, retry: boolean) {
+  const synth = window.speechSynthesis
+  if (synth.speaking || synth.pending) synth.cancel()
+  reading = script.lines.map((line) => {
+    const utterance = new SpeechSynthesisUtterance(line)
+    utterance.lang = script.voice?.lang.replace('_', '-') ?? script.lang
+    utterance.rate = script.rate
+    if (script.voice) utterance.voice = script.voice
+    return utterance
+  })
+  if (retry) {
+    const again = () => {
+      window.clearTimeout(silence)
+      if (id !== request) return
+      retry = false
+      synth.cancel()
+      read({ ...script, voice: otherVoice(synth.getVoices(), script.lang, script.voice) ?? script.voice }, id, false)
+    }
+    const silence = window.setTimeout(again, START_WAIT)
+    reading[0].onstart = () => window.clearTimeout(silence)
+    reading[0].onerror = (e) => {
+      if (e.error === 'interrupted' || e.error === 'canceled') window.clearTimeout(silence)
+      else if (retry) again()
+    }
+  }
+  for (const utterance of reading) synth.speak(utterance)
+}
+
+/** Everything the app says goes through here. */
+function say(lines: string[], slow: boolean, pick: () => { lang: string; voice?: SpeechSynthesisVoice }) {
+  if (!canSpeak() || lines.length === 0) return
+  const id = ++request
+  whenVoicesReady(() => {
+    if (id === request) read({ lines: lines.map(speakable), ...pick(), rate: slow ? secondRate : RATE.normal }, id, true)
+  })
+}
+
+const inAccent = (accent: Accent) => () => {
+  const lang = langOf(accent)
+  return { lang, voice: voiceFor(accent, lang) }
+}
+
 /** Speaks a text; for a single word, pass its IPA so heteronyms like live /lɪv/ come out right. */
 export function speak(text: string, accent: Accent = 'US', slow = false, ipa?: string): void {
-  if (!canSpeak()) return
-  const lang = langOf(accent)
-  const utterance = new SpeechSynthesisUtterance(speakable(sayAs(text, ipa)))
-  utterance.lang = lang
-  utterance.rate = slow ? secondRate : RATE.normal
-  const voice = voiceFor(accent, lang)
-  if (voice) utterance.voice = voice
-  window.speechSynthesis.cancel()
-  window.speechSynthesis.speak(utterance)
+  say([sayAs(text, ipa)], slow, inAccent(accent))
+}
+
+/** Speaks American English in any course: the English word on a Spanish card. */
+export function speakEnglish(text: string, slow = false): void {
+  say([text], slow, () => ({ lang: 'en-US', voice: pickVoice(window.speechSynthesis.getVoices(), 'en-US', genders.US) }))
 }
 
 /** Reads several lines one after the other (a whole conversation). */
 export function speakAll(lines: string[], accent: Accent = 'US'): void {
-  if (!canSpeak()) return
-  const lang = langOf(accent)
-  const voice = voiceFor(accent, lang)
-  window.speechSynthesis.cancel()
-  for (const line of lines) {
-    const utterance = new SpeechSynthesisUtterance(speakable(line))
-    utterance.lang = lang
-    utterance.rate = RATE.normal
-    if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
-  }
+  say(lines, false, inAccent(accent))
 }
 
 /**
@@ -133,17 +206,5 @@ export function speakAll(lines: string[], accent: Accent = 'US'): void {
  * "or": each part is its own utterance, so a beginner doesn't hear "or" as part of the number.
  */
 export function speakWays(words: string, accent: Accent = 'US', slow = false): void {
-  if (!canSpeak()) return
-  const ways = words.split(', or ')
-  if (ways.length === 1) return speak(words, accent, slow)
-  const lang = langOf(accent)
-  const voice = voiceFor(accent, lang)
-  window.speechSynthesis.cancel()
-  ways.flatMap((way, i) => (i ? ['or', way] : [way])).forEach((part) => {
-    const utterance = new SpeechSynthesisUtterance(speakable(part))
-    utterance.lang = lang
-    utterance.rate = slow ? secondRate : RATE.normal
-    if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
-  })
+  say(words.split(', or ').flatMap((way, i) => (i ? ['or', way] : [way])), slow, inAccent(accent))
 }

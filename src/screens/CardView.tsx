@@ -2,16 +2,15 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import AudioPair from '../components/AudioPair.tsx'
+import OtherPronunciation from '../components/OtherPronunciation.tsx'
 import RelatedWords from '../components/RelatedWords.tsx'
 import WordHero from '../components/WordHero.tsx'
-import Flag from '../components/Flag.tsx'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import TappableText from '../components/TappableText.tsx'
 import VerbFormsTable from '../components/VerbFormsTable.tsx'
 import WordFormsTable from '../components/WordFormsTable.tsx'
 import WordPopup from '../components/WordPopup.tsx'
 import type { Accent } from '../db/db.ts'
-import { COURSE } from '../language.ts'
 import { db } from '../db/db.ts'
 import { allExtraWords, extraGroup } from '../favorites/extraWords.ts'
 import { useAccent } from '../favorites/useAccent.ts'
@@ -38,7 +37,6 @@ export default function CardView() {
   if (!sense) return <section className="screen"><div className="card"><p>Card não encontrado.</p>{back}</div></section>
 
   const other: Accent = accent === 'US' ? 'UK' : 'US'
-  const ipa = (a: Accent) => (a === 'US' ? sense.ipaUS : sense.ipaUK)
   const trail = extraGroup(sense.id)
 
   return (
@@ -50,13 +48,7 @@ export default function CardView() {
           {card && <ToneBadge fsrs={card.fsrs} comesBack />}
         </div>
         <WordHero sense={sense} accent={accent} onWord={setLookup} marks={!!card} />
-        {ipa(other) && (
-          <div className="ipa-row muted">
-            <Flag country={COURSE.accents[other].flag} />
-            <span className="ipa">/{ipa(other)}/</span>
-            <AudioPair text={sense.lemma} accent={other} ipa={ipa(other)} label="Ouvir a outra pronúncia" />
-          </div>
-        )}
+        <OtherPronunciation sense={sense} accent={other} />
         {sense.examples.length > 0 && (
           <div className="study-block">
             <span className="block-label">{sense.examples.length === 1 ? 'Na frase' : 'Nas frases'}</span>

@@ -18,6 +18,7 @@ import { isCardSynonym } from '../../study/synonym.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
 import { allCities } from '../en/journey.ts'
 import { STORIES } from '../stories.ts'
+import { englishIpa, englishParts } from './english.ts'
 import { inSpanishSlot, spanishPlural, spanishSlot } from './forms.ts'
 import { spanishIpa } from './ipa.ts'
 import { conjugate } from './verbs.ts'
@@ -63,6 +64,8 @@ describe('the Spanish course', () => {
 describe('Spanish cards', () => {
   it.each(senses.map((s) => [s.id, s] as const))('%s', (_id, s) => {
     for (const field of [s.definition, s.definitionPt, s.translationPt, s.english, s.ipaUS, s.ipaUK]) expect(field).toBeTruthy()
+    // Missing one? Run scripts/build-english-ipa.mjs.
+    expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
     if (s.pos === 'noun') expect(s.gender).toBeTruthy()
     if (s.pos === 'verb') expect(conjugate(s.lemma)).not.toBeNull()
     expect(new Set(s.examples.map((e) => e.text)).size).toBeGreaterThanOrEqual(3)
@@ -72,6 +75,7 @@ describe('Spanish cards', () => {
       expect(e.text.split('____')).toHaveLength(2)
       expect(e.pt).toBeTruthy()
       const a = e.answer.toLowerCase()
+      expect(e.text.toLowerCase().split(/[^\p{L}_]+/u).includes(a), 'the sentence gives the answer away').toBe(false)
       const fits = a === s.lemma || spanishSlot(s.lemma, a) !== null
       expect(fits, `${e.answer} is a form of ${s.lemma}`).toBe(true)
       expect(before.has(a), `the definition gives "${a}" away`).toBe(false)
@@ -99,9 +103,19 @@ describe('Spanish verbs', () => {
     expect(conjugate('querer')!.futuro[0]).toBe('querré')
     expect(conjugate('hacer')!.participio).toBe('hecho')
     expect(conjugate('llamarse')!.presente[0]).toBe('llamo')
+    expect(conjugate('dormir')!.preterito).toEqual(['dormí', 'dormiste', 'durmió', 'dormimos', 'dormisteis', 'durmieron'])
+    expect(conjugate('sentir')!.gerundio).toBe('sintiendo')
+    expect(conjugate('seguir')!.presente).toEqual(['sigo', 'sigues', 'sigue', 'seguimos', 'seguís', 'siguen'])
+    expect(conjugate('oír')!.preterito).toEqual(['oí', 'oíste', 'oyó', 'oímos', 'oísteis', 'oyeron'])
+    expect(conjugate('oír')!.imperfecto[0]).toBe('oía')
+    expect(conjugate('leer')!.participio).toBe('leído')
+    expect(conjugate('empezar')!.preterito[0]).toBe('empecé')
+    expect(conjugate('jugar')!.preterito[0]).toBe('jugué')
     expect(conjugate('inventado')).toBeNull()
   })
   it('finds and builds forms', () => {
+    expect(['este', 'mi', 'cada'].map((w) => inSpanishSlot(w, 'es:a:fp'))).toEqual(['estas', 'mis', 'cada'])
+    expect(spanishSlot('joven', 'jóvenes')).toBe('es:a:mp')
     expect(spanishSlot('haber', 'hay')).toBe('es:v:presente:2')
     expect(inSpanishSlot('tener', 'es:v:presente:0')).toBe('tengo')
     expect(spanishSlot('bueno', 'buen')).toBe('es:a:short')
@@ -160,7 +174,8 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('Tengo')).toEqual(['tener'])
     expect(dict.resolve('nuevas')).toEqual(['nuevo'])
     expect(dict.resolve('está')).toEqual(['estar'])
+    expect(dict.resolve('jóvenes')).toEqual(['joven'])
     expect(dict.resolve('zapatos')).toEqual([])
-    expect(dict.search('ca')).toEqual(['casa'])
+    expect(dict.search('casa')).toEqual(['casa'])
   })
 })

@@ -191,7 +191,7 @@ export const MANUAL: ManualGroup[] = [
           'Com ela desligada: no começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, a nota (automática ou nos botões) e quando a palavra volta.',
-          '**Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), nota de uso, o outro sotaque, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
+          '**Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), o outro sotaque, nota de uso, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
           'Toque na ☆ no quadro da palavra para guardá-la nos ⭐ Favoritos.',
           'Toque na 🚨 quando tiver dificuldade com a palavra: ela acende e a palavra vai para a 🔧 Oficina, na frente da fila.',
           'Pôs uma **📷 imagem sua** no card? Ela aparece ao lado da palavra depois que você responde. Toque para ampliar. Nas provas ela não aparece.',
@@ -861,7 +861,7 @@ export const MANUAL: ManualGroup[] = [
         bullets: [
           '**Tema:** automático, claro ou escuro.',
           '**Sotaque principal:** americano ou britânico. Define o áudio e o primeiro IPA mostrado.',
-          '**Vozes:** feminina ou masculina para cada sotaque (padrão: americana feminina e britânica masculina). As vozes vêm do aparelho.',
+          '**Vozes:** feminina ou masculina para cada sotaque (padrão: americana feminina e britânica masculina). As vozes vêm do aparelho. Se uma voz não soar em 3 segundos, o app tenta outra; se continuar mudo, confira o volume e se a voz do idioma está instalada no aparelho.',
           '**Velocidade da fala:** ajusta o segundo botão de áudio. O padrão é 0,5 (🐢); acima de 1, ele vira 🐆.',
           '**Sons:** efeitos de acerto e erro.',
         ],
