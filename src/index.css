@@ -96,7 +96,13 @@ button:disabled, .button.disabled { opacity: 0.5; cursor: default; }
 .passage-field { display: flex; flex-direction: column; gap: 4px; }
 .passage-meaning { font-size: 0.92rem; line-height: 1.35; }
 .passage-meaning .pt-line { display: block; }
-.passage-ref { display: flex; align-items: center; gap: 6px; }
+.passage-ref { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1rem; line-height: 1.35; }
+.passage-ref .audio-pair { flex: none; margin-left: -5px; }
+/* The passage scrolls inside its window, so a long text or its translation never stretches the page. */
+.passage-window { position: relative; max-height: max(8rem, 34dvh); overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px; margin: 4px 0;
+  border: 1px solid var(--border); border-radius: 10px; }
+.passage-window.roomy { min-height: 8rem; }
+.passage-window .passage-text { margin: 0 0 6px; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; }
 .tools button { flex: 1; padding: 8px; font-size: 0.9rem; background: var(--hero-bg); }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -211,6 +217,8 @@ button.link { border: 0; background: none; padding: 0; color: var(--primary); te
 
 /* Diário de bordo (Explorer) */
 .capture { display: flex; flex-direction: column; gap: 8px; }
+/* A long text field grows by its corner, but never shrinks below a sentence. */
+textarea { min-height: 4.6rem; resize: vertical; }
 .capture input, .capture textarea, .capture select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
 .capture .small-note { margin: -4px 0 0; font-size: 0.8rem; }
 .meaning-pt { margin: 0 0 8px 26px; }
@@ -623,7 +631,6 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .bubble-row.mine { flex-direction: row-reverse; }
 .bubble-who { font-size: 1.4rem; line-height: 1; }
 .bubble-face { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); background: center 20% / cover; }
-.bubble-face.grey { filter: grayscale(1); }
 .bubble { position: relative; max-width: 82%; padding: 8px 34px 8px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); text-align: left; }
 .bubble-you { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
 .bubble-active { border-color: var(--primary); border-width: 2px; }
@@ -1088,6 +1095,10 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .whoami-clues li span { color: var(--muted); font-weight: 700; margin-right: 6px; }
 .whoami-clues li.last { border: 2px solid var(--primary); }
 .whoami-clues li .pt-line { display: block; margin-top: 4px; font-size: 0.88rem; }
+/* After a wrong guess, over the guess field (always in view). */
+.whoami-oops { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--red); background: color-mix(in srgb, var(--red) 14%, var(--surface)); font-size: 0.95rem; line-height: 1.35; animation: whoami-oops 0.35s; }
+@keyframes whoami-oops { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .whoami-oops { animation: none; } }
 /* The guess stays at the bottom of the screen while the clues scroll. */
 .whoami-answer { display: flex; gap: 8px; }
 .whoami-answer button.primary { width: auto; margin: 0; padding: 10px 14px; }
@@ -1357,6 +1368,9 @@ a.deck-row strong { color: var(--text); }
 .image-popup-box { position: relative; width: min(88vw, 420px); }
 .image-popup-box > img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.5); }
 .image-popup-box > img.grey { filter: grayscale(1); }
+.image-popup-actions { display: grid; gap: 10px; margin-top: 14px; }
+.image-popup-actions .button { width: 100%; margin: 0; }
+.image-popup-actions .muted { color: #fff; text-align: center; margin: 0; }
 .image-popup-close { position: absolute; top: -12px; right: -12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: var(--primary); font-weight: 700; font-size: 1rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); cursor: pointer; }
 
 /* The city's postcard in the roteiro dot, and round portraits (profile style). */
@@ -1369,6 +1383,10 @@ a.deck-row strong { color: var(--text); }
 .round-photo { flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 50%; border: 3px solid var(--border); background: var(--surface) center 20% / cover; cursor: pointer; }
 .round-photo.big { width: 80px; height: 80px; border-color: var(--primary); }
 .round-photo.grey { filter: grayscale(1); }
+/* A boss's result: the portrait beside the title. */
+.result-title { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+.result-title h1 { margin: 0; }
+.result-title .round-photo { cursor: default; }
 .city-hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
 .city-hero h1 { margin: 0; }
 .boss-row { display: flex; gap: 12px; align-items: center; }
@@ -1460,14 +1478,21 @@ a.deck-row strong { color: var(--text); }
 .pack-stamps { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 12px; }
 .pack-stamp { display: grid; gap: 4px; width: 92px; padding: 0; border: 0; background: none; }
 .pack-stamp-big { display: grid; width: min(70vw, 300px); margin: 0 auto 18px; }
-.pack-stamp-big .pack-stamp-img { padding: 12px; }
+.pack-stamp-big .pack-stamp-img { padding: 14px; background: radial-gradient(circle at 8px 8px, transparent 4.6px, #fffaf0 5.2px) -1px -1px / 16px 16px; }
 .pack-stamp-big .pack-stamp-emoji { font-size: 7rem; }
+.pack-stamp-paper { position: relative; display: block; }
+.pack-stamp-paper .pack-stamp-img { display: block; }
+.pack-stamp-paper .pack-stamp-emoji { display: grid; }
+.stamp-mark { position: absolute; right: -8px; bottom: -6px; width: 70%; transform: rotate(-10deg); }
+.pack-stamp-big .stamp-mark { right: -14px; bottom: -12px; width: 56%; }
+.stamp-prize { display: flex; align-items: center; gap: 20px; margin: 14px 0; }
+.stamp-prize .pack-stamp { flex: none; width: 112px; }
 .pack-stamp-img { aspect-ratio: 1; padding: 6px; background: radial-gradient(circle at 4px 4px, transparent 2.6px, #fffaf0 3px) -1px -1px / 8px 8px;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)); transform: rotate(-2deg); }
 .pack-stamp-img::before { content: ''; display: block; height: 100%; background: var(--stamp) center / cover; }
 .pack-stamp-emoji { display: grid; place-items: center; font-size: 2.4rem; color: initial; }
 .pack-stamp-emoji::before { content: none; }
-.pack-stamp:nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
+.pack-stamps > :nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
 .pack-stamp-name { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 👥 Os personagens: whole bodies on a soft floor, name below. */

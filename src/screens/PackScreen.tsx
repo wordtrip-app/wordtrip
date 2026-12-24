@@ -1,6 +1,10 @@
 import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
-import { PackBossPortrait, PackCircle } from '../components/PackPicture.tsx'
+import ResultTitle from '../components/ResultTitle.tsx'
+import type { RoteiroTarget } from '../components/roteiroTarget.ts'
+import { stampCardOf, useShareTraveler } from '../components/shareArt.ts'
+import { packBossPicture } from '../components/pictures.ts'
+import { PackBossPortrait, PackCircle, PackStamp } from '../components/PackPicture.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -222,6 +226,10 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
   pack: Pack; answers: Answer[]; passed: boolean; correct: number; retake: boolean; previousBest?: number; retryNow: boolean; onRetry: () => void; onBack: () => void
 }) {
   const dev = useDevMode()
+  const traveler = useShareTraveler()
+  // The day on the stamp's postmark: the moment the result first shows.
+  const [today] = useState(() => new Date())
+  const portrait = dev ? packBossPicture(pack.id) : null
   const missed = answers.filter((a) => a.check === 'wrong')
   if (retake) {
     return (
@@ -244,17 +252,26 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
   }
   return (
     <section className="screen">
-      <h1 ref={openAtTop}>{passed ? '🥇 Mini-chefão vencido!' : '💥 Não foi dessa vez'}</h1>
+      <ResultTitle picture={portrait} name={pack.boss.name} beaten={passed}>{passed ? '🥇 Mini-chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
       <div className="card">
-        <p className="muted">{pack.boss.icon} {passed ? `Você venceu ${pack.boss.name}!` : `${pack.boss.name} venceu desta vez. Revise e volte para a revanche.`}</p>
+        <p className="muted">{!portrait && `${pack.boss.icon} `}{passed ? `Você venceu ${pack.boss.name}!` : `${pack.boss.name} venceu desta vez. Revise e volte para a revanche.`}</p>
         <p><strong>{correct}</strong> de {answers.length} acertos ({Math.round((correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
         <TestPatterns mistakes={missed.map(mistakeOf)} />
         <SaveNudge />
         {passed ? (
-          <div className="magnet magnet-big">
-            <span className="magnet-icon" aria-hidden="true">{dev ? '✉️' : pack.souvenir.icon}</span>
-            <span>Você ganhou o <strong>{dev ? `selo ${pack.name}` : pack.souvenir.name}</strong>! Ele já está colado no motorhome, ao lado dos cartões-postais.</span>
-          </div>
+          <>
+            {dev ? (
+              <div className="stamp-prize">
+                <PackStamp packId={pack.id} name={pack.name} icon={pack.icon} date={today} share={stampCardOf(pack, today, traveler)} />
+                <span>Você ganhou o <strong>selo {pack.name}</strong>! Ele já está colado no motorhome, ao lado dos cartões-postais.</span>
+              </div>
+            ) : (
+              <div className="magnet magnet-big">
+                <span className="magnet-icon" aria-hidden="true">{pack.souvenir.icon}</span>
+                <span>Você ganhou o <strong>{pack.souvenir.name}</strong>! Ele já está colado no motorhome, ao lado dos cartões-postais.</span>
+              </div>
+            )}
+          </>
         ) : (
           <>
             <p>{retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : 'Foram 2 derrotas seguidas: o mini-chefão espera 24 horas pela revanche.'} As palavras que escaparam já voltaram para a sua revisão:</p>
@@ -265,6 +282,7 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
         )}
         {retryNow && <button className="button primary" onClick={onRetry}>⚔️ Tentar de novo</button>}
         <button className={retryNow ? '' : 'primary'} onClick={onBack}>Voltar ao pacote</button>
+        {passed && <Link className="button" to="/mapa" state={{ stamp: pack.id } satisfies RoteiroTarget}>{dev ? '✉️ Ver nos meus selos' : '🧲 Ver nos meus ímãs'}</Link>}
       </div>
     </section>
   )

@@ -477,6 +477,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
         <p className="imap-meta">{officer.name}</p>
         <span className="imap-status">{done ? '✅ Liberada' : waiting ? '⏳ Esperando você' : '🔒 Abre depois da última cidade do trecho'}</span>
         <div className="imap-note">{officer.about}</div>
+        {customsLook(cefr, trip) !== 'locked' && <Link className="imap-go" to={`/aduana/${cefr}`}>🛂 Ir para a página da Aduana ›</Link>}
       </>
     )
   } else {
@@ -488,6 +489,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
         <p className="imap-meta">A prova da viagem inteira, do Brasil a Nova York</p>
         <span className="imap-status">{trip.finalDone ? '🏆 Vencido' : waiting ? '⏳ Esperando você' : '🔒 Depois da aduana de Nova York'}</span>
         <div className="imap-note">{FINAL_BOSS.about}</div>
+        {finalLook(trip) !== 'locked' && <Link className="imap-go" to="/chefao-final">🏆 Ir para a página do Chefão Final ›</Link>}
       </>
     )
   }

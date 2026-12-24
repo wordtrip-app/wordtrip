@@ -37,6 +37,7 @@ export interface ShareTraveler {
 /** What the illustrated picture of each card holds (picture paths are the app's own files). */
 export type ShareArt =
   | { kind: 'postcard'; picture: string; boss?: { picture: string; name: string }; city: string; number: number; date: Date; traveler: ShareTraveler }
+  | { kind: 'stamp'; picture: string; boss?: { picture: string; name: string }; pack: string; date: Date; traveler: ShareTraveler }
   | { kind: 'license'; traveler: ShareTraveler; date: Date }
   | { kind: 'leg'; map: string; cefr: string }
   | { kind: 'week'; scene: string; traveler: ShareTraveler; city: string }
@@ -59,6 +60,18 @@ export function postcardCard(city: { name: string; icon: string; landmark: strin
     lines: [city.landmark, ...(bossName ? [`Venci o chefão: ${bossName} ⚔️`] : [])],
     text: `📮 ${headline} Sigo na minha viagem de motorhome aprendendo inglês com o WordTrip!${bossName ? ` Venci ${bossName}.` : ''} Bora junto? ${APP_URL}`,
     file: `wordtrip-${slug(city.name)}`,
+  }
+}
+
+/** The ✉️ stamp of a shop pack, won by beating its mini boss. */
+export function stampCard(pack: { name: string; icon: string; boss: { name: string } }): ShareCard {
+  return {
+    emoji: pack.icon,
+    eyebrow: 'Selo da lojinha',
+    title: `Ganhei o selo ${pack.name}!`,
+    lines: [`Venci o mini chefão: ${pack.boss.name} 🥇`],
+    text: `✉️ Ganhei o selo ${pack.name} no WordTrip! Venci ${pack.boss.name} na minha viagem de motorhome aprendendo inglês. Bora junto? ${APP_URL}`,
+    file: `wordtrip-selo-${slug(pack.name)}`,
   }
 }
 

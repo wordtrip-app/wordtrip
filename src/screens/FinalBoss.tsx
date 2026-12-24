@@ -11,7 +11,7 @@ import { FINAL_BOSS } from '../content/stories.ts'
 import type { Cefr, Sense } from '../content/types.ts'
 import { db, getSettings, rememberOpenedBosses, type BossAttempt } from '../db/db.ts'
 import { finalBossPicture } from '../components/pictures.ts'
-import { openAtTop } from '../components/scrollToReveal.ts'
+import ResultTitle from '../components/ResultTitle.tsx'
 import { useDevMode } from '../dev.ts'
 import { finishAttempt, minutesFor } from '../game/attempts.ts'
 import { hasPassed, type BossQuestion } from '../game/boss.ts'
@@ -241,6 +241,7 @@ function RoundAction({ r, now, onStart, onResume }: {
 }
 
 function FinalResult({ result, attempts, senseById, onAgain }: { result: Result; attempts: BossAttempt[]; senseById: Map<string, Sense>; onAgain: () => void }) {
+  const dev = useDevMode()
   const pct = Math.round((result.correct / result.total) * 100)
   const medal = medalFor(pct)
   const other = FINAL_ROUNDS.find((r) => r.n !== result.round.n) as FinalRound
@@ -250,7 +251,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
   const goldBoth = thisBest >= 70 && (otherBest ?? 0) >= 70
   return (
     <section className="screen">
-      <h1 ref={openAtTop}>{title}</h1>
+      <ResultTitle picture={dev ? finalBossPicture() : null} name={FINAL_BOSS.name} beaten={result.trophyNow || goldBoth}>{title}</ResultTitle>
       <div className="card">
         <p><strong>{result.correct}</strong> de {result.total} acertos ({pct}%).</p>
         <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">{medal}</span><span>{roundName(result.round)}{pct >= 70 ? ' no ouro' : pct >= FINAL_FREE_FROM ? ' na prata' : ' no bronze'}</span></p>

@@ -114,8 +114,8 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
   )
 }
 
-/** A round picture of who speaks; `grey` for a boss not beaten yet. */
-type Face = { src: string; grey?: boolean }
+/** A round picture of who speaks, always in colour. */
+type Face = { src: string }
 
 function Bubble({ turn, who, result, active, hint, showPt, accent }: {
   turn: DialogueTurn; who: { icon: string; face?: Face }; result?: TurnResult; active: boolean; hint?: string; showPt: boolean; accent: Accent
@@ -130,7 +130,7 @@ function Bubble({ turn, who, result, active, hint, showPt, accent }: {
   return (
     <div className={`bubble-row ${mine ? 'mine' : ''}`}>
       {who.face
-        ? <span className={`bubble-face ${who.face.grey ? 'grey' : ''}`} style={{ backgroundImage: `url(${who.face.src})`, backgroundColor: faceTint(who.face.src) }} aria-hidden="true" />
+        ? <span className="bubble-face" style={{ backgroundImage: `url(${who.face.src})`, backgroundColor: faceTint(who.face.src) }} aria-hidden="true" />
         : <span className="bubble-who" aria-hidden="true">{who.icon}</span>}
       <div className={`bubble ${mine ? 'bubble-you' : 'bubble-them'} ${state} ${active ? 'bubble-active' : ''}`}>
         {body}

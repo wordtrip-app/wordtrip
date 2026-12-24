@@ -86,11 +86,11 @@ describe('🎫 VIP vouchers', () => {
   })
 
   it('opens the first Who am I? deck with the game voucher and single decks with their own', () => {
-    expect([...deckAccess(new Set(), [], false, [], deckVouchers([buy('voucher:whoami')])).open]).toEqual(['places'])
-    const both = deckAccess(new Set(), [], false, [], deckVouchers([buy('voucher:whoami'), buy(deckVoucherId('food'))]))
-    expect([...both.open].sort()).toEqual(['food', 'places'])
+    expect([...deckAccess(new Set(), [], false, [], deckVouchers([buy('voucher:whoami')])).open]).toEqual(['food'])
+    const both = deckAccess(new Set(), [], false, [], deckVouchers([buy('voucher:whoami'), buy(deckVoucherId('jobs'))]))
+    expect([...both.open].sort()).toEqual(['food', 'jobs'])
     // A deck voucher does not use a pick earned on the map.
-    const map = deckAccess(new Set(['customs:B1', 'en:b2:06']), [], false, [], deckVouchers([buy(deckVoucherId('food'))]))
+    const map = deckAccess(new Set(['customs:B1', 'en:b2:06']), [], false, [], deckVouchers([buy(deckVoucherId('jobs'))]))
     expect(map.choices).toBe(1)
   })
 })

@@ -4,8 +4,7 @@ import ShareButton from '../components/ShareButton.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
 import { photoOfCity } from '../game/album.ts'
 import { useActiveTime } from '../study/activeTime.ts'
-import { postcardCard } from '../share/cards.ts'
-import { useShareTraveler, withArt } from '../components/shareArt.ts'
+import { postcardCardOf, useShareTraveler } from '../components/shareArt.ts'
 import { STORIES, type CityStory } from '../content/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
@@ -17,6 +16,8 @@ import SaveNudge from '../components/SaveNudge.tsx'
 import Postcard from '../components/Postcard.tsx'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { bossPicture, cityPicture } from '../components/pictures.ts'
+import ResultTitle from '../components/ResultTitle.tsx'
+import type { RoteiroTarget } from '../components/roteiroTarget.ts'
 import NewParts from '../components/NewParts.tsx'
 import { phases } from '../content/index.ts'
 import { isLegEnd } from '../game/customs.ts'
@@ -29,6 +30,7 @@ import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQuestions, nextTryAt, passMark, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
+import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
@@ -130,10 +132,11 @@ export default function Boss() {
     setResult({ passed, correct, total, missed, mistakes, previousBest })
   }
 
-  // The boss's portrait (developer mode, with the illustrated map), grey until the boss is beaten.
+  // The boss's portrait (developer mode, with the illustrated map): grey on the page until the boss
+  // is beaten, but in colour in the conversation.
   const beaten = data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)
   const portrait = dev ? bossPicture(city.number) : null
-  const bossFace = portrait ? { src: portrait, grey: !beaten } : undefined
+  const bossFace = portrait ? { src: portrait } : undefined
 
   if (bossTalk && talk) {
     const lines = yourTurns(bossTalk).length
@@ -360,10 +363,12 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
       <p className="eyebrow">{icon} {title}</p>
       <p className="muted">Pergunta {number} de {total}</p>
       <div className="card study">
-        <PassageText passage={passage} values={values} results={checks?.map((c) => c !== 'wrong')} />
+        <PassageWindow key={checks ? 'answered' : 'asking'} pt={checks ? passage.pt : undefined}>
+          <PassageText passage={passage} values={values} results={checks?.map((c) => c !== 'wrong')} />
+        </PassageWindow>
         {dev && !checks && <p className="dev-note">🛠️ Resposta: {order.map((b) => passage.blanks[b].answer).join(' · ')} · {passage.reference}</p>}
         {!checks ? (
-          <form className="typing passage-inputs" onSubmit={(e) => guard(e, () => { if (reference) void submit() })}>
+          <form id="passage-answer" className="typing passage-inputs" onSubmit={(e) => guard(e, () => { if (reference) void submit() })}>
             {order.map((b) => (
               <label key={b} className="passage-field">
                 <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} />
@@ -378,37 +383,24 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
                 <button type="button" key={r} className={`choice ${reference === r ? 'choice-picked' : ''}`} aria-pressed={reference === r} onClick={() => setReference(r)}>{r}</button>
               ))}
             </div>
-            <button className="primary" type="submit" disabled={!reference}>Responder</button>
             {popup}
           </form>
         ) : (
           <div className="reveal">
             <p className={`verdict ${check === 'wrong' ? 'wrong' : 'ok'}`}>
-              {check === 'wrong' ? '✘ ' : '✔ '}📖 {passage.reference} · {passage.referencePt}
-              {!refRight && ` (você escolheu ${reference})`}
+              {check === 'wrong' ? '✘ Não foi dessa vez.' : '✔ Correto!'}
+              {!refRight && ` Referência errada: você escolheu ${reference}.`}
             </p>
-            {canSpeak() && <p><button className="icon" onClick={() => speak(passage.text, accent)} aria-label="Ouvir a passagem">🔊</button></p>}
-            <p className="muted">{passage.pt}</p>
+            <PassageReference passage={passage} text={passage.text} accent={accent} />
             <div className="sticky-action">
               <button className="primary" onClick={() => onAnswer({ question, typed: order.map((b) => values[b].trim()).join(' · '), check: check! })}>{number === total ? 'Ver resultado' : 'Continuar'}</button>
             </div>
           </div>
         )}
+        {!checks && <div className="sticky-action"><button className="primary" type="submit" form="passage-answer" disabled={!reference}>Responder</button></div>}
       </div>
     </section>
   )
-}
-
-/** The postcard to share; with a traveler (developer mode), the illustrated one with the city and the boss. */
-function postcardCardOf(city: City, nextName: string | undefined, date: Date, traveler: ReturnType<typeof useShareTraveler>) {
-  const boss = STORIES[city.phaseId]?.boss
-  const card = postcardCard(city, boss?.name, nextName)
-  const picture = cityPicture(city.number)
-  const face = bossPicture(city.number)
-  return withArt(card, traveler && picture ? {
-    kind: 'postcard', picture, city: city.name, number: city.number, date, traveler,
-    boss: boss && face ? { picture: face, name: boss.name } : undefined,
-  } : null)
 }
 
 function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes }: {
@@ -421,6 +413,9 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   const traveler = useShareTraveler()
   const city = cities[cityIndex]
   const next = cities[cityIndex + 1]
+  const boss = STORIES[city.phaseId]?.boss
+  const portrait = dev ? bossPicture(city.number) : null
+  const share = postcardCardOf(city, next?.name, today, traveler)
   const nextPhase = next && phases.find((p) => p.id === next.phaseId)
   if (retake) {
     return (
@@ -447,11 +442,11 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
   }
   return (
     <section className="screen">
-      <h1 ref={openAtTop}>{passed ? '🏆 Chefão vencido!' : '💥 Não foi dessa vez'}</h1>
+      <ResultTitle picture={portrait} name={boss?.name} beaten={passed}>{passed ? '🏆 Chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
       <div className="card">
-        {STORIES[city.phaseId] && (
+        {boss && (
           <p className="muted">
-            {STORIES[city.phaseId].boss.icon} {passed ? `Você venceu ${STORIES[city.phaseId].boss.name}!` : `${STORIES[city.phaseId].boss.name} venceu desta vez. Revise e volte para a revanche.`}
+            {!portrait && `${boss.icon} `}{passed ? `Você venceu ${boss.name}!` : `${boss.name} venceu desta vez. Revise e volte para a revanche.`}
           </p>
         )}
         <p><strong>{correct}</strong> de {total} acertos ({Math.round((correct / total) * 100)}%). Precisava de {passMark(total)} (70%).</p>
@@ -459,14 +454,15 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
         <SaveNudge />
         {passed ? (
           <>
-            <Postcard icon={city.icon} picture={dev ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} />
+            <Postcard icon={city.icon} picture={dev ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} share={share} />
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
             <NewParts milestone={city.phaseId} />
-            {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou uma escolha no <Link to="/who-am-i">Who am I?</Link>: abra o baralho que quiser.</p>}
+            {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">Who am I?</Link>: abra e jogue.</p>}
             <div className="row share-row">
-              <ShareButton card={postcardCardOf(city, next?.name, today, traveler)} label="📤 Compartilhar o postal" />
+              <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>
+            <Link className="button" to="/mapa" state={{ postcard: city.phaseId } satisfies RoteiroTarget}>📮 Ver nos meus cartões-postais</Link>
             {dev && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
             {legEnd ? (
               <>

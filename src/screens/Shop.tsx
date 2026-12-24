@@ -20,7 +20,7 @@ import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { featureStatus, FEATURES, type TripState } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS } from '../game/vouchers.ts'
-import { deckAccess } from '../whoami/game.ts'
+import { cardRecords, deckAccess, type CardRecord } from '../whoami/game.ts'
 import { DICTATION_PACK_PRICE, dictationPacks, dictationPackSlug } from '../dictation/packs.ts'
 import { dictationOpen } from '../dictation/store.ts'
 
@@ -38,7 +38,7 @@ export default function Shop() {
     ])
     const current = routeProgress(routeCities(profile?.homeCity), phases, cards, bosses).find((p) => p.status === 'current')
     return { fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons)), km: totalKm(days, bonusKm(bosses)), purchases, cards, leg: current?.city.cefr ?? 'B2', dictation: await dictationOpen(),
-      beaten: new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId)), picked: settings.whoAmIDecks ?? [] }
+      beaten: new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId)), picked: settings.whoAmIDecks ?? [], records: cardRecords(lessons) }
   })
   if (!data || !tripState) return <section className="screen"><p className="muted">Carregando…</p></section>
   const { fuel, km, purchases, leg } = data
@@ -140,7 +140,7 @@ export default function Shop() {
       })}
 
       {(dev || tripState.trip.license) && (
-        <VipShelf fuel={fuel} dev={dev} purchases={purchases} trip={tripState.trip} beaten={data.beaten} picked={data.picked}
+        <VipShelf fuel={fuel} dev={dev} purchases={purchases} trip={tripState.trip} beaten={data.beaten} picked={data.picked} records={data.records}
           onBought={(result, to) => (result === 'ok' ? navigate(to) : setMessage(explain(result)))} />
       )}
 
@@ -194,13 +194,13 @@ function ShelfItemHead({ id, icon, item, dev, deck = false }: { id: string; icon
  * 🎫 VIP: vouchers that open the Rádio or the Who am I? before their map milestone, and then
  * single Who am I? decks. A voucher leaves the shelf once what it opens is open.
  */
-function VipShelf({ fuel, dev, purchases, trip, beaten, picked, onBought }: {
-  fuel: number; dev: boolean; purchases: Purchase[]; trip: TripState; beaten: Set<string>; picked: string[]
+function VipShelf({ fuel, dev, purchases, trip, beaten, picked, records, onBought }: {
+  fuel: number; dev: boolean; purchases: Purchase[]; trip: TripState; beaten: Set<string>; picked: string[]; records: Map<string, CardRecord>
   onBought: (result: BuyResult, to: string) => void
 }) {
   const parts = FEATURE_VOUCHERS.filter((v) => featureStatus(v.feature, trip) !== 'open')
   const gameOpen = featureStatus('whoami', trip) === 'open'
-  const access = deckAccess(beaten, picked, false, DECKS, deckVouchers(purchases))
+  const access = deckAccess(beaten, picked, false, DECKS, deckVouchers(purchases), records)
   const decks = gameOpen ? DECKS.filter((d) => d.cards.length > 0 && !access.open.has(d.id)) : []
   const soon = gameOpen ? DECKS.filter((d) => !d.cards.length).map((d) => d.name).sort((a, b) => a.localeCompare(b, 'pt')) : []
   return (

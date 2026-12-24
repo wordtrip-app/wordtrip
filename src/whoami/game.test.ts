@@ -160,12 +160,32 @@ describe('Who am I? decks', () => {
   it('opens the first deck at the Aduana do B1 and gives one pick at cities 56, 62, 68, 74 and 80', () => {
     expect(deckAccess(new Set(), []).open.size).toBe(0)
     const b1 = deckAccess(new Set(['customs:B1']), [])
-    expect([...b1.open]).toEqual(['places'])
+    expect([...b1.open]).toEqual(['food'])
     expect(b1.choices).toBe(0)
     expect(milestoneCityNumber(b1.nextChoiceAt!)).toBe(56)
     expect(CHOICE_MILESTONES.map(milestoneCityNumber)).toEqual([56, 62, 68, 74, 80])
     const two = deckAccess(new Set(['customs:B1', 'en:b2:06', 'en:b2:12']), ['jobs'])
     expect(two.choices).toBe(1)
     expect(two.open.has('jobs')).toBe(true)
+  })
+
+  it('goes from the easiest theme to the hardest: Comida, Objetos de casa, … and Lugares dos EUA last', () => {
+    expect(DECKS.map((d) => d.id)).toEqual(['food', 'home', 'jobs', 'screen', 'business', 'places'])
+    const beaten = new Set(['customs:B1', ...CHOICE_MILESTONES])
+    const next = (picked: string[]) => deckAccess(beaten, picked, false, DECKS).choosable
+    expect(next([])).toEqual(['home'])
+    expect(next(['home'])).toEqual(['jobs', 'screen', 'business'])
+    expect(next(['home', 'jobs', 'screen'])).toEqual(['business'])
+    expect(next(['home', 'jobs', 'screen', 'business'])).toEqual(['places'])
+    expect(next(['home', 'jobs', 'screen', 'business', 'places'])).toEqual([])
+    // Objetos de casa bought with a voucher: the first pick is free among the others.
+    expect(deckAccess(beaten, [], false, DECKS, { game: false, decks: ['home'] }).choosable).toEqual(['jobs', 'screen', 'business'])
+    expect(deckAccess(new Set(['customs:B1']), [], false, DECKS).choosable).toEqual([])
+  })
+
+  it('keeps Lugares dos EUA open for who already played it', () => {
+    const played = new Map([['places:the-alamo', { best: 5 }]])
+    expect([...deckAccess(new Set(['customs:B1']), [], false, DECKS, undefined, played).open]).toEqual(['food', 'places'])
+    expect(deckAccess(new Set(), [], false, DECKS, undefined, played).open.size).toBe(0)
   })
 })

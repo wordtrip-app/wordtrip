@@ -1,6 +1,7 @@
 import type { LanguageCode } from '../content/types.ts'
 import { COURSE, isSpanish, LANGUAGE, TROPHY } from '../language.ts'
-import { useShareTraveler, withArt } from '../components/shareArt.ts'
+import type { RoteiroTarget } from '../components/roteiroTarget.ts'
+import { postcardCardOf, stampCardOf, useShareTraveler, withArt } from '../components/shareArt.ts'
 import StackedBar from '../components/StackedBar.tsx'
 import MoreText from '../components/MoreText.tsx'
 import ShareButton from '../components/ShareButton.tsx'
@@ -46,7 +47,7 @@ import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES, type CityStory } from '../conten
 import { CUSTOMS_QUESTIONS, customsId, customsPassed, customsStatus, pendingCustoms } from '../game/customs.ts'
 import { bossFuelFor } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
-import type { Cefr, City } from '../content/types.ts'
+import type { Cefr, City, Pack } from '../content/types.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // The journey map: a trail (not geographic) from the traveler's home city to New York, in four legs.
@@ -67,35 +68,40 @@ export default function JourneyMap() {
   return <MapBody data={data} />
 }
 
-/** Opening the map scrolls to the current city, once, wherever the trip is. */
-function useScrollToCurrent(target?: string) {
+/** Opening the map scrolls to the current city, once, wherever the trip is (or to the `prize` a link asked for: a postcard or a stamp). */
+function useScrollToCurrent(target?: string, prize?: string) {
   const done = useRef(false)
   useEffect(() => {
     if (done.current) return
     done.current = true
+    const won = prize && document.querySelector(`[data-prize="${prize}"]`)
+    if (won) return won.scrollIntoView({ block: 'center' })
     const city = target && document.querySelector(`[data-city="${target}"]`)
     // Under the frozen cover (developer mode) the city opens at the top, just below the cover and tabs.
     const covered = document.documentElement.classList.contains('has-page-cover')
     ;(city || document.getElementById('current-city'))?.scrollIntoView({ block: covered ? 'start' : 'center' })
-  }, [target])
+  }, [target, prize])
 }
 
 /** A city the illustrated map asked to show (📋 Ver no roteiro): its leg and its stop start open. */
-const useTargetCity = () => (useLocation().state as { city?: string } | null)?.city
+const useRoteiroTarget = () => (useLocation().state as RoteiroTarget | null) ?? {}
+const useTargetCity = () => useRoteiroTarget().city
 
 function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> }) {
-  const target = useTargetCity()
-  useScrollToCurrent(target)
+  const { city: target, postcard, stamp } = useRoteiroTarget()
+  useScrollToCurrent(target, postcard ?? stamp)
   const { route, progress, bosses, profile, rewards, badges, now } = data
   const locked = Boolean(profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses))
   const license = bosses.find((b) => b.phaseId === EXAM_ID && b.passed)
-  const beatenAt = new Map(bosses.filter((b) => b.passed).map((b) => [b.phaseId, b.at]))
+  // The first win gives the date (a test taken again later doesn't change it).
+  const beatenAt = new Map(bosses.filter((b) => b.passed).reverse().map((b) => [b.phaseId, b.at]))
   const postcards = route.filter((c) => beatenAt.has(c.phaseId))
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
   const dev = useDevMode()
   const traveler = useShareTraveler()
   const mapTrip = tripOnMap(progress.map((p) => p.status), customsPassed(bosses), finalTrophy(bosses))
   const magnets = packs.filter((p) => beatenAt.has(packBossId(p.id)))
+  const wonAt = (p: Pack) => beatenAt.get(packBossId(p.id))!
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
   const upgrades = upgradesEarned(legs.map((l) => l.stops.map((p) => p.city)), bosses)
   const currentCity = progress.find((p) => p.status === 'current')?.city
@@ -165,29 +171,32 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         {postcards.length === 0 ? (
           <p className="muted">Cada chefão vencido dá um cartão-postal, que fica colado aqui no motorhome.</p>
         ) : (
-          <details className="collection">
+          <details className="collection" open={!!postcard}>
             <summary><h3>📮 Cartões-postais ({postcards.length})</h3></summary>
             <MonthGroups items={postcards} dateOf={(c) => beatenAt.get(c.phaseId)}
-              render={(c) => <Postcard key={c.phaseId} icon={c.icon} picture={dev ? cityPicture(c.number) : null} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)} />} />
+              render={(c) => <div key={c.phaseId} data-prize={c.phaseId}><Postcard icon={c.icon} picture={dev ? cityPicture(c.number) : null} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)}
+                share={postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler)} /></div>} />
           </details>
         )}
         {dev && <AlbumSection />}
         {magnets.length > 0 && dev && (
-          <details className="collection">
+          <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
             <div className="pack-stamps">
               {magnets.map((p) => (
-                <PackStamp key={p.id} packId={p.id} name={p.name} icon={p.icon} to={`/loja/${packSlug(p)}`} />
+                <div key={p.id} data-prize={p.id}>
+                  <PackStamp packId={p.id} name={p.name} icon={p.icon} to={`/loja/${packSlug(p)}`} date={wonAt(p)} share={stampCardOf(p, wonAt(p), traveler)} />
+                </div>
               ))}
             </div>
           </details>
         )}
         {magnets.length > 0 && !dev && (
-          <details className="collection">
+          <details className="collection" open={!!stamp}>
             <summary><h3>🧲 Ímãs de geladeira ({magnets.length})</h3></summary>
             <div className="magnets">
               {magnets.map((p) => (
-                <Link key={p.id} to={`/loja/${packSlug(p)}`} className="magnet" title={`${p.souvenir.name} · ${p.name}`}>
+                <Link key={p.id} to={`/loja/${packSlug(p)}`} data-prize={p.id} className="magnet" title={`${p.souvenir.name} · ${p.name}`}>
                   <span className="magnet-icon" aria-hidden="true">{p.souvenir.icon}</span>
                   <span>{p.name}</span>
                 </Link>
