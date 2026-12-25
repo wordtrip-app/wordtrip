@@ -42,8 +42,8 @@ export const packPicture = (packId: string): string | null => (hasPackPicture(pa
 /** The portrait of a shop pack's mini-boss, or null while it isn't drawn. */
 export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
 
-/** The picture of a Who am I? deck sold in the shop (same circle as the packs), or null while it isn't drawn. */
-export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
+/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares shows the USA. */
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && !(isSpanish && deckId === 'places') ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
 
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`

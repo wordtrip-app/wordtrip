@@ -1,3 +1,4 @@
+import { GUESS_GAME } from '../language.ts'
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation } from 'react-router-dom'
@@ -27,7 +28,7 @@ export type CoverPage = { id: string; icon: string; label: string; block: BlockI
   picture?: string | null
 }
 
-const COVER_BLOCKS = { panel: '🎛️ Painel', map: '🗺️ Mapa', whoami: '🕵️ Who am I?', shop: '🏪 Lojinha' }
+const COVER_BLOCKS = { panel: '🎛️ Painel', map: '🗺️ Mapa', whoami: `🕵️ ${GUESS_GAME}`, shop: '🏪 Lojinha' }
 
 export default function PageCover({ page }: { page?: CoverPage }) {
   const { pathname, search } = useLocation()

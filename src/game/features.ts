@@ -1,5 +1,5 @@
 import type { BossAttempt, EnglishLevel } from '../db/db.ts'
-import { isCityId, isSpanish, routeId } from '../language.ts'
+import { GUESS_GAME, isCityId, isSpanish, routeId } from '../language.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
 import { DEFAULT_HOME, routeCities } from './route.ts'
@@ -41,7 +41,7 @@ const PARTS: Feature[] = [
   { id: 'hotel', icon: '🏨', name: 'Hotel', about: 'Dias de descanso ganhos com a constância: reserve e a sequência continua sem estudar.', to: '/hotel', visible: 'license', opens: 'en:a1:06' },
   { id: 'radio', icon: '📻', name: 'Rádio', about: 'Aprenda com as músicas de que você gosta: cole a letra, escolha versos e palavras e treine o baralho da música.', to: '/radio', visible: 'license', opens: 'customs:A2' },
   { id: 'reviews', icon: '🔁', name: 'Revisões', about: 'Treino sob medida com os cards da rota que você já viu: filtre por nível, cor do semáforo e tema, e escolha quantos.', to: '/revisoes', visible: 'license', opens: 'en:a1:08' },
-  { id: 'whoami', icon: '🕵️', name: 'Who am I?', about: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em inglês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.', to: '/who-am-i', visible: 'license', opens: 'customs:B1' },
+  { id: 'whoami', icon: '🕵️', name: GUESS_GAME, about: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em inglês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.', to: '/who-am-i', visible: 'license', opens: 'customs:B1' },
   { id: 'glovebox', icon: '🧤', name: 'Porta-luvas', about: 'Os seus baralhos, montados no Diário com as palavras que você encontrou por aí, com semáforo, mini chefão e medalha.', to: '/porta-luvas', visible: 'start', opens: 'start' },
   { id: 'export', icon: '📤', name: 'Exportar para Excel e SQL', about: 'Os seus dados de estudo em planilha ou banco de dados, para analisar do seu jeito.', to: '/ajustes', visible: 'en:a1:01', opens: 'en:a1:07' },
 ]
@@ -49,7 +49,7 @@ const PARTS: Feature[] = [
 /** What changes in the Spanish course. */
 const SPANISH_ABOUT: Partial<Record<FeatureId, string>> = {
   wildcards: 'Os outros sentidos de hacer, tener, echar e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
-  whoami: 'O jogo de adivinhar com o mínimo de pistas. Em preparo para o espanhol.',
+  whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em espanhol. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do espanhol comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
 }
 
@@ -102,11 +102,8 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
-/** The one part the Spanish course doesn't have yet. */
-export const inCourse = (id: FeatureId): boolean => !(isSpanish && id === 'whoami')
-
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
-export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && inCourse(f.id))
+export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
 
 /** Where a milestone falls along the route, to sort what opens. */
 export function milestoneOrder(m: Milestone): number {
@@ -122,7 +119,7 @@ export const featuresInOrder = () => [...FEATURES].sort((a, b) => milestoneOrder
 
 /** The next part still closed, in route order, for "Próxima: …" (one opened by a 🎫 voucher is skipped). */
 export function nextFeature(trip: TripState): Feature | undefined {
-  return featuresInOrder().find((f) => inCourse(f.id) && featureStatus(f, trip) !== 'open')
+  return featuresInOrder().find((f) => featureStatus(f, trip) !== 'open')
 }
 
 /**

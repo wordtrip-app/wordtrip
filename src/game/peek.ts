@@ -1,4 +1,4 @@
-import { isSpanish } from '../language.ts'
+import { COURSE, GUESS_GAME, isSpanish } from '../language.ts'
 import type { FeatureId } from './features.ts'
 
 // What a locked page shows when the traveler taps its 🔒 button: what it does and a small sample,
@@ -56,10 +56,10 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
   },
   whoami: {
     does: [
-      'Adivinhe o lugar, a profissão ou o objeto com pistas em inglês.',
+      `Adivinhe o lugar, a profissão ou o objeto com pistas em ${COURSE.name}.`,
       'Quanto menos pistas você abrir, mais pontos a carta vale.',
       'Seis baralhos de 30 cartas, com 🥇🥈🥉.',
     ],
-    sample: ['Pista 3: *I am famous for my bright lights and shows.*', 'Who am I?'],
+    sample: [isSpanish ? 'Pista 3: *Me abro como una flor cuando llueve.*' : 'Pista 3: *I am famous for my bright lights and shows.*', GUESS_GAME],
   },
 }

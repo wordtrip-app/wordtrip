@@ -14,7 +14,7 @@ import { LEGS } from '../content/legs.ts'
 import { INTRO } from '../content/intro.ts'
 import { PENALTY, WRONG_ANSWER_CAP } from '../study/scoring.ts'
 import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
-import { isSpanish } from '../language.ts'
+import { GUESS_GAME, isSpanish } from '../language.ts'
 import { plain, type ManualEntry } from './search.ts'
 import { inSpanish } from './spanish.ts'
 
@@ -302,7 +302,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'trilhas',
         title: '🛤️ Como funciona a Autoescola',
         bullets: [
-          'As trilhas ficam no bloco **🚗 Autoescola** do Início: Gramática, Coringas, Números, Direções, Ditado, IPA, Who am I? e 🪪 Habilitação.',
+          `As trilhas ficam no bloco **🚗 Autoescola** do Início: Gramática, Coringas, Números, Direções, Ditado, IPA, ${GUESS_GAME} e 🪪 Habilitação.`,
           'O bloco mostra 4 botões, os mais importantes que já abriram. **Ver todas** mostra o resto, com os trancados (🔒) no fim, na ordem em que abrem.',
           '**Mude a ordem do seu jeito:** segure um botão, arraste para o lugar que quiser e toque em ✔ Pronto. Os 4 de cima aparecem sempre. **↺ Ordem do app** volta ao padrão. Os botões com 🔒 ficam no fim e, quando abrem, entram depois dos seus.',
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
@@ -516,9 +516,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           {
             title: '🎫 VIP',
             bullets: [
-              isSpanish
-                ? `Um voucher abre o 📻 Rádio antes da hora, por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽. É só um atalho: sem voucher, ele abre pelo mapa.`
-                : `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Comida) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
+              `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ ${GUESS_GAME} (com o baralho Comida) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o ${GUESS_GAME} aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
             ],
           },
         ],
@@ -788,7 +786,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           {
             title: '💎 Platina',
             bullets: [
-              'Ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas), baralhos do 🕵️ Who am I? (🥇 = 210 de 300) e mini chefões da lojinha (todos os pacotes; pacote novo aumenta a conta).',
+              `Ouro (70% ou mais) em todas as provas da viagem e da Autoescola: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas), baralhos do 🕵️ ${GUESS_GAME} (🥇 = 210 de 300) e mini chefões da lojinha (todos os pacotes; pacote novo aumenta a conta).`,
               'Toque nas linhas das trilhas e da lojinha para ver cada prova. Oficina, Zé Ferrugem e Rádio não contam.',
               'Conquistada, não se perde mais.',
             ],
@@ -812,7 +810,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '📢 Quadro de avisos',
         bullets: [
           'No Início, logo abaixo dos números da viagem. Mostra o aviso mais urgente; "Mais N avisos" abre os outros.',
-          'Ordem: ❗ Atenção (versão nova pronta, chefão, Aduana, seguro, Google Drive, instalar o app), 🎉 Abriu (cidade, peça nova, desafio que chegou na hora recomendada, prateleira da lojinha, baralho do Who am I?), ⏰ Lembrete e 📰 Novidade do app.',
+          `Ordem: ❗ Atenção (versão nova pronta, chefão, Aduana, seguro, Google Drive, instalar o app), 🎉 Abriu (cidade, peça nova, desafio que chegou na hora recomendada, prateleira da lojinha, baralho do ${GUESS_GAME}), ⏰ Lembrete e 📰 Novidade do app.`,
           'Lembretes: IPA ou Números 5 dias sem treino com 5 revisões vencidas; desafio de Gramática, Ditado ou Direções começado e parado há 7 dias; Oficina e Zé Ferrugem.',
           'OK (ou o botão do aviso) tira o aviso. O que abriu e as novidades não voltam; lembretes voltam depois de 3, 6 e 12 dias se o motivo continuar. No máximo 1 lembrete novo por dia.',
           'O aviso some sozinho quando deixa de fazer sentido. O quadro só aparece com o app aberto: não há notificação no celular.',

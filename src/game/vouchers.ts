@@ -1,6 +1,7 @@
 import type { Purchase } from '../db/db.ts'
 import type { DeckVouchers } from '../whoami/game.ts'
-import { inCourse, type FeatureId } from './features.ts'
+import type { FeatureId } from './features.ts'
+import { GUESS_GAME } from '../language.ts'
 
 // 🎫 VIP shelf of the shop: vouchers that open a panel part (Rádio, Who am I?) before its map
 // milestone, and Who am I? decks before the next pick of the map. Without a voucher everything
@@ -8,13 +9,10 @@ import { inCourse, type FeatureId } from './features.ts'
 
 export interface FeatureVoucher { id: string; feature: Extract<FeatureId, 'radio' | 'whoami'>; icon: string; name: string; about: string; price: number }
 
-const VOUCHERS: FeatureVoucher[] = [
+export const FEATURE_VOUCHERS: FeatureVoucher[] = [
   { id: 'voucher:radio', feature: 'radio', icon: '📻', name: 'Voucher do Rádio', about: 'Abre o 📻 Rádio no painel agora. Pelo mapa, ele abre na 🛂 Aduana do A2.', price: 4000 },
-  { id: 'voucher:whoami', feature: 'whoami', icon: '🕵️', name: 'Voucher do Who am I?', about: 'Abre o 🕵️ Who am I? no painel com o baralho 🍔 Comida. Pelo mapa, ele abre na 🛂 Aduana do B1.', price: 7000 },
+  { id: 'voucher:whoami', feature: 'whoami', icon: '🕵️', name: `Voucher do ${GUESS_GAME}`, about: `Abre o 🕵️ ${GUESS_GAME} no painel com o baralho 🍔 Comida. Pelo mapa, ele abre na 🛂 Aduana do B1.`, price: 7000 },
 ]
-
-/** The vouchers on sale: the Spanish course has no Who am I? yet. */
-export const FEATURE_VOUCHERS = VOUCHERS.filter((v) => inCourse(v.feature))
 
 /** Price of a voucher that opens one Who am I? deck. */
 export const DECK_VOUCHER_PRICE = 1000

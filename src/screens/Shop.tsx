@@ -1,3 +1,4 @@
+import { GUESS_GAME } from '../language.ts'
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -18,7 +19,7 @@ import { buyDictationPack, buyPack, buyShopDeck, buySpareTire, buyVoucher, type 
 import { DECKS } from '../content/en/whoami/index.ts'
 import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { packEntry, searchShop, type ShopEntry } from '../game/shopSearch.ts'
-import { featureStatus, FEATURES, inCourse, type TripState } from '../game/features.ts'
+import { featureStatus, FEATURES, type TripState } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS } from '../game/vouchers.ts'
 import { cardRecords, deckAccess, type CardRecord } from '../whoami/game.ts'
@@ -258,7 +259,7 @@ function VipShelf({ fuel, dev, purchases, trip, beaten, picked, records, onBough
   onBought: (result: BuyResult, to: string) => void
 }) {
   const parts = FEATURE_VOUCHERS.filter((v) => featureStatus(v.feature, trip) !== 'open')
-  const gameOpen = inCourse('whoami') && featureStatus('whoami', trip) === 'open'
+  const gameOpen = featureStatus('whoami', trip) === 'open'
   const access = deckAccess(beaten, picked, false, DECKS, deckVouchers(purchases), records)
   const decks = gameOpen ? DECKS.filter((d) => d.cards.length > 0 && !access.open.has(d.id)) : []
   const soon = gameOpen ? DECKS.filter((d) => !d.cards.length).map((d) => d.name).sort((a, b) => a.localeCompare(b, 'pt')) : []
@@ -281,7 +282,7 @@ function VipShelf({ fuel, dev, purchases, trip, beaten, picked, records, onBough
           {decks.map((d) => (
             <li key={d.id} className="pack">
               <p className="pack-title"><span className="pack-icon" aria-hidden="true">{d.icon}</span> <strong>Baralho {d.name}</strong> <span className="muted">· {d.cards.length} cartas</span></p>
-              <p>Abre o baralho no 🕵️ Who am I? sem esperar a próxima escolha do mapa.</p>
+              <p>Abre o baralho no 🕵️ {GUESS_GAME} sem esperar a próxima escolha do mapa.</p>
               <div className="pack-actions">
                 <BuyButton label={`Comprar · ${fmt(DECK_VOUCHER_PRICE)} ⛽`} price={DECK_VOUCHER_PRICE} fuel={fuel} free={dev}
                   onBuy={async () => onBought(await buyVoucher(deckVoucherId(d.id), DECK_VOUCHER_PRICE, dev), `/who-am-i?baralho=${d.id}`)} />
