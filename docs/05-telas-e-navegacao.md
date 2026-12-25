@@ -303,7 +303,7 @@ lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até 
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
 graça. Só no modo desenvolvedor aparece, abaixo do 🧨 Zerar tudo, o botão 🗺️ Mapa ilustrado (em
-construção), e, no cartão dele, 🗣️ Idioma da viagem (Inglês | Espanhol; recarrega o app no banco do
+construção), e, no cartão dele, 🗣️ Idioma da viagem (Inglês | Espanhol | Francês; recarrega o app no banco do
 outro idioma, que na primeira vez abre o cadastro).
 
 ## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)

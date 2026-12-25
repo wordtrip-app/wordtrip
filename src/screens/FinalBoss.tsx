@@ -1,4 +1,4 @@
-import { COURSE, isSpanish, TROPHY } from '../language.ts'
+import { byLanguage, COURSE, isEnglish, TROPHY } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -177,9 +177,9 @@ export default function FinalBoss() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">Fim da viagem · {isSpanish ? 'Espanha' : 'Estados Unidos'}</p>
+      <p className="eyebrow">Fim da viagem · {COURSE.finalCountry.name}</p>
       <h1>🏆 Chefão Final</h1>
-      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={isSpanish ? 'ES' : 'US'} big />} picture={dev ? finalBossPicture() : null} beaten={finalTrophy(attempts)} />
+      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={COURSE.finalCountry.flag} big />} picture={dev ? finalBossPicture() : null} beaten={finalTrophy(attempts)} />
       <div className="card boss-intro">
         <p>A prova da viagem inteira, em 2 rounds. Cada round tem {FINAL_PER_LEVEL * 2} perguntas escritas, misturadas, sem tradução e sem dica.</p>
         <div className="final-rounds">
@@ -259,7 +259,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
         {result.trophyNow ? (
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>
-            <p>🗝️ {isSpanish ? 'Dom Quixote' : 'O Tio Sam'} entregou a <strong>{TROPHY}</strong>: ela está no Mural de conquistas. Do Brasil a {COURSE.destination}, a viagem inteira em {COURSE.name}. Parabéns!</p>
+            <p>🗝️ {byLanguage({ en: 'O Tio Sam', es: 'Dom Quixote', fr: "D'Artagnan" })} entregou a <strong>{TROPHY}</strong>: ela está no Mural de conquistas. Do Brasil a {COURSE.destination}, a viagem inteira em {COURSE.name}. Parabéns!</p>
             <FinalAlbumPhoto />
           </>
         ) : goldBoth ? null : (
@@ -285,5 +285,5 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
 /** The bonus photo of the album, in Times Square (English trip, developer mode, with the illustrated map). */
 function FinalAlbumPhoto() {
   const dev = useDevMode()
-  return dev && !isSpanish ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
+  return dev && isEnglish ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
 }

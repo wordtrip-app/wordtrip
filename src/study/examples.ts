@@ -1,6 +1,5 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
-import { inSpanishSlot, spanishSlot, type SpanishSlot } from '../content/es/forms.ts'
-import { isSpanish } from '../language.ts'
+import { COURSE_FORMS, isCourseSlot, type CourseSlot } from './courseForms.ts'
 
 // A card can have several example sentences. Each time it shows up (new or review) it uses one the
 // learner hasn't seen yet; once all were seen, a new round starts, never repeating the last one.
@@ -21,9 +20,8 @@ export function nextSeen(count: number, seen: number[] = [], index: number): num
 }
 
 type EnglishSlot = 'thirdPerson' | 'past' | 'pastParticiple' | 'ing' | 'plural'
-/** A form of a word: the English ones, or a Spanish one (`es:v:presente:0`, see es/forms.ts). */
-export type Slot = EnglishSlot | SpanishSlot
-export const isSpanishSlot = (slot: Slot): slot is SpanishSlot => slot.startsWith('es:')
+/** A form of a word: the English ones, or the ones of another course (`es:v:presente:0`, see courseForms.ts). */
+export type Slot = EnglishSlot | CourseSlot
 
 const first = (form: string) => form.split(' / ')[0].split(' (')[0]
 
@@ -34,7 +32,7 @@ const plural = (w: string) => IRREGULAR_PLURALS[w] ??
 
 /** Which form of the lemma the answer is ("wants" → thirdPerson), if it is not the lemma itself. */
 export function formSlot(lemma: string, answer: string): Slot | null {
-  if (isSpanish) return spanishSlot(lemma, answer)
+  if (COURSE_FORMS) return COURSE_FORMS.slotOf(lemma, answer)
   const a = answer.toLowerCase()
   if (a === lemma) return null
   const v = VERB_FORMS[lemma]
@@ -48,7 +46,7 @@ export function formSlot(lemma: string, answer: string): Slot | null {
 /** The same form of another word, so wrong options don't give the answer away; null if unknown. */
 export function inSlot(word: string, slot: Slot | null): string | null {
   if (!slot) return word
-  if (isSpanishSlot(slot)) return inSpanishSlot(word, slot)
+  if (isCourseSlot(slot)) return COURSE_FORMS?.inSlot(word, slot) ?? null
   if (slot === 'plural') return plural(word)
   const v = VERB_FORMS[word]
   return v ? first(v[slot]) : null

@@ -4,8 +4,9 @@ import { db, type ExplorerEntry } from '../db/db.ts'
 import type { DictPos } from '../dictionary/dictionary.ts'
 import { lemmaCandidates, wordPattern } from '../dictionary/lemmatize.ts'
 import { spanishFormScore } from '../dictionary/spanish.ts'
-import { spanishIpa } from '../content/es/ipa.ts'
-import { isSpanish, LANGUAGE } from '../language.ts'
+import { frenchFormScore } from '../dictionary/french.ts'
+import { isFrench, isSpanish, LANGUAGE } from '../language.ts'
+import { COURSE_FORMS } from '../study/courseForms.ts'
 
 // Explorer mode: words the learner found in podcasts, series or texts. They live in the
 // "Diário de bordo", get priority within the daily new-word limit, earn XP and stats, but do not
@@ -26,7 +27,8 @@ export function explorerSenseId(entryId: number): string {
  */
 export function makeGap(sentence: string, lemma: string): GapSentence | null {
   const target = lemma.toLowerCase()
-  if (isSpanish) return makeSpanishGap(sentence, target)
+  if (isSpanish) return makeCourseGap(sentence, target, spanishFormScore)
+  if (isFrench) return makeCourseGap(sentence, target, frenchFormScore)
   // Multi-word expressions ("pick up"): plain case-insensitive search.
   if (target.includes(' ')) {
     const at = sentence.toLowerCase().indexOf(target)
@@ -44,15 +46,15 @@ export function makeGap(sentence: string, lemma: string): GapSentence | null {
   return null
 }
 
-/** The same in Spanish, where a word has many more forms: the surest one wins ("para" is the preposition before it is parar). */
-function makeSpanishGap(sentence: string, lemma: string): GapSentence | null {
+/** The same in Spanish and French, where a word has many more forms: the surest one wins ("para" is the preposition before it is parar). */
+function makeCourseGap(sentence: string, lemma: string, formScore: (word: string, lemma: string) => number): GapSentence | null {
   const words = [...sentence.matchAll(wordPattern())]
   const [first, ...rest] = lemma.split(' ')
   let best: { score: number; start: number; end: number } | null = null
   words.forEach((m, i) => {
     // "echar de menos": only the first word changes ("echo de menos").
     if (rest.some((r, k) => words[i + 1 + k]?.[0].toLowerCase() !== r)) return
-    const score = spanishFormScore(m[0], first)
+    const score = formScore(m[0], first)
     const last = words[i + rest.length]
     if (score > (best?.score ?? 0)) best = { score, start: m.index, end: last.index + last[0].length }
   })
@@ -74,8 +76,8 @@ export function senseOfEntry(entry: ExplorerEntry): Sense | undefined {
     pos: w.pos,
     gender: w.gender,
     // Spanish is read as it is written, so the app always knows the sounds.
-    ipaUS: w.ipa ?? (isSpanish ? spanishIpa(w.lemma, 'latin') : ''),
-    ipaUK: w.ipa ?? (isSpanish ? spanishIpa(w.lemma, 'spain') : ''),
+    ipaUS: w.ipa ?? COURSE_FORMS?.ipa(w.lemma, 'US') ?? '',
+    ipaUK: w.ipa ?? COURSE_FORMS?.ipa(w.lemma, 'UK') ?? '',
     cefr: 'A1', // not used for explorer words
     definition: w.definition,
     definitionPt: w.meaningPt ?? '',

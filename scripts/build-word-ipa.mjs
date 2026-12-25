@@ -9,9 +9,12 @@
 // British transcription is derived from it with simple rules (non-rhotic, /əʊ/, /ɒ/ for "o" words).
 
 import { writeFileSync } from 'node:fs'
-import { allSenses } from '../src/content/index.ts'
+import { loadCourse } from '../src/content/course.ts'
 import { VERB_FORMS } from '../src/content/en/verbForms.ts'
 import { cmuToUs, readCmu, usToUk } from './cmu.mjs'
+
+await loadCourse()
+const { allSenses } = await import('../src/content/index.ts')
 
 const cmuPath = process.argv[2]
 if (!cmuPath) throw new Error('Pass the path to cmudict.dict')

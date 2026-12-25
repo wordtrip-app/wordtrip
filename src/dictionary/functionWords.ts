@@ -1,4 +1,4 @@
-import { isSpanish } from '../language.ts'
+import { isEnglish } from '../language.ts'
 
 // Grammar ("function") words: pronouns, articles, prepositions, conjunctions, auxiliaries…
 // WordNet only covers nouns, verbs, adjectives and adverbs, so these short entries (original
@@ -149,6 +149,6 @@ export const FUNCTION_WORDS: Record<string, FunctionWord> = {
 }
 
 export function functionWord(word: string): FunctionWord | undefined {
-  if (isSpanish) return undefined
+  if (!isEnglish) return undefined
   return Object.hasOwn(FUNCTION_WORDS, word) ? FUNCTION_WORDS[word] : undefined
 }

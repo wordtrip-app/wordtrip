@@ -1,0 +1,177 @@
+import { ELIDED, elides, shortForm } from './elision.ts'
+import { bareVerb, conjugate, knownVerbs, PERSONAL_TENSES, PERSONS, type PersonalTense } from './verbs.ts'
+
+// The form of a French word in a sentence, as a slot: `fr:v:present:0` (je parle), `fr:v:participe`
+// (parlé), `fr:v:participe:fs` (allée), `fr:a:mp` (plural), `fr:a:fs` (feminine), `fr:short` (j').
+// Same idea as es/forms.ts.
+
+export type FrenchSlot = `fr:${string}`
+
+const PLURAL: Record<string, string> = {
+  œil: 'yeux', monsieur: 'messieurs', madame: 'mesdames', mademoiselle: 'mesdemoiselles', travail: 'travaux', bijou: 'bijoux', genou: 'genoux', chou: 'choux',
+  caillou: 'cailloux', hibou: 'hiboux', joujou: 'joujoux', pneu: 'pneus', bleu: 'bleus', bal: 'bals', festival: 'festivals', carnaval: 'carnavals', final: 'finals', banal: 'banals',
+  tout: 'tous', "aujourd'hui": "aujourd'hui",
+}
+
+/** Plural: maison → maisons, bateau → bateaux, journal → journaux, temps → temps; salle de bains → salles de bains. */
+export function frenchPlural(word: string): string {
+  if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
+  if (word.includes(' ')) {
+    const words = word.split(' ')
+    const at = words.findIndex((w) => /^(?:de|du|des|à|au|aux|en|pour|par|sans|d'.+|l'.+)$/.test(w))
+    return words.map((w, i) => (at >= 0 && i >= at ? w : frenchPlural(w))).join(' ')
+  }
+  if (/[sxz]$/.test(word)) return word
+  if (/(?:eau|au|eu)$/.test(word)) return `${word}x`
+  if (/al$/.test(word)) return word.replace(/al$/, 'aux')
+  return `${word}s`
+}
+
+/** Nouns used only in the singular. */
+export const COLLECTIVE = new Set<string>([])
+/** Nouns used only in the plural. */
+export const PLURAL_ONLY = new Set<string>(['gens', 'vacances'])
+
+const FEMININE: Record<string, string> = {
+  beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', bon: 'bonne', blanc: 'blanche', long: 'longue', frais: 'fraîche', doux: 'douce', faux: 'fausse', roux: 'rousse',
+  sec: 'sèche', public: 'publique', gentil: 'gentille', gros: 'grosse', gras: 'grasse', bas: 'basse', épais: 'épaisse', fou: 'folle', favori: 'favorite', grec: 'grecque', franc: 'franche', tout: 'toute',
+}
+
+/** Feminine of an adjective, the same word when it doesn't change: petit → petite, heureux → heureuse, jeune → jeune. */
+export function feminine(word: string): string {
+  if (Object.hasOwn(FEMININE, word)) return FEMININE[word]
+  if (word.endsWith('e')) return word
+  return word.replace(/x$/, 's').replace(/f$/, 'v').replace(/er$/, 'èr').replace(/(et|el|en|on)$/, (e) => e + e.slice(-1)) + 'e'
+}
+
+/** Masculine forms used before a vowel sound: un nouvel ami, un vieil homme. */
+const BEFORE_VOWEL: Record<string, string> = { nouveau: 'nouvel', beau: 'bel', vieux: 'vieil', fou: 'fol' }
+
+/** Determiners with forms of their own: [feminine, plural, feminine plural, before a vowel]. */
+const DETERMINER: Record<string, [string, string, string, string?]> = {
+  ce: ['cette', 'ces', 'ces', 'cet'], mon: ['ma', 'mes', 'mes'], ton: ['ta', 'tes', 'tes'], son: ['sa', 'ses', 'ses'],
+  notre: ['notre', 'nos', 'nos'], votre: ['votre', 'vos', 'vos'], leur: ['leur', 'leurs', 'leurs'], un: ['une', 'des', 'des'], le: ['la', 'les', 'les'],
+  tout: ['toute', 'tous', 'toutes'], quel: ['quelle', 'quels', 'quelles'], chaque: ['chaque', 'chaque', 'chaque'],
+}
+
+/**
+ * Words that answer "who?", "which one?" or "yes or no?" instead of describing: as a wrong option
+ * for another word they are never believable, so only their own cards show them.
+ */
+export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'pas', 'où', 'comment', 'quand', 'pourquoi', 'combien', 'oui', 'non', 'ne', 'y', 'en'])
+
+/** The forms of an adjective or noun by slot, leaving out the ones equal to the word itself. */
+export function adjectiveForms(word: string): [FrenchSlot, string][] {
+  const [fs, mp, fp, vowel] = Object.hasOwn(DETERMINER, word)
+    ? DETERMINER[word]
+    : [feminine(word), frenchPlural(word), frenchPlural(feminine(word)), BEFORE_VOWEL[word]]
+  const forms: [FrenchSlot, string | undefined][] = [['fr:a:fs', fs], ['fr:a:mp', mp], ['fr:a:fp', fp], ['fr:a:vowel', vowel]]
+  return forms.filter((f): f is [FrenchSlot, string] => f[1] !== undefined && f[1] !== word)
+}
+
+/** The participle and its agreement: allé, allée, allés, allées. */
+export function participleForms(participe: string): [FrenchSlot, string][] {
+  const plural = /s$/.test(participe) ? participe : `${participe}s`
+  return [['fr:v:participe', participe], ['fr:v:participe:fs', `${participe}e`], ['fr:v:participe:mp', plural], ['fr:v:participe:fp', `${participe}es`]]
+}
+
+/** One spelling for the typed answers: œ as oe, straight apostrophes. */
+const sameSpelling = (word: string) => word.toLowerCase().replace(/œ/g, 'oe').replace(/’/g, "'")
+
+/** Which form of the lemma the answer is, or null when it is the lemma itself or another word. */
+export function frenchSlot(lemma: string, answer: string): FrenchSlot | null {
+  const a = sameSpelling(answer)
+  const base = lemma.toLowerCase()
+  if (a === sameSpelling(base)) return null
+  if (ELIDED[a]?.includes(base)) return 'fr:short'
+  const verb = conjugate(base)
+  if (!verb) return adjectiveForms(base).find(([, f]) => sameSpelling(f) === a)?.[0] ?? null
+  // The infinitive after another verb: "comment tu veux t'____" → appeler.
+  if (a === bareVerb(base)) return 'fr:v:infinitif'
+  for (const tense of PERSONAL_TENSES) {
+    const person = verb[tense].indexOf(a)
+    if (person >= 0) return `fr:v:${tense}:${person}`
+  }
+  const participle = participleForms(verb.participe).find(([, f]) => f === a)
+  if (participle) return participle[0]
+  if (a === verb.gerondif) return 'fr:v:gerondif'
+  const order = verb.imperatif.indexOf(a)
+  return order >= 0 ? `fr:v:imperatif:${order}` : null
+}
+
+/** Another word in the same form, or null when it has none (an unknown verb, a noun with no plural). */
+export function inFrenchSlot(word: string, slot: FrenchSlot | null): string | null {
+  const base = word.toLowerCase()
+  if (!slot) return word
+  if (slot === 'fr:short') return shortForm(base) ?? null
+  const [, kind, form, detail] = slot.split(':')
+  if (kind === 'v') {
+    const verb = conjugate(base)
+    if (!verb) return null
+    if (form === 'infinitif') return bareVerb(base)
+    if (form === 'gerondif') return verb.gerondif
+    if (form === 'participe') return participleForms(verb.participe).find(([s]) => s === slot)?.[1] ?? null
+    return verb[form as PersonalTense | 'imperatif'][Number(detail)] ?? null
+  }
+  if (COLLECTIVE.has(base) || PLURAL_ONLY.has(base)) return null
+  return adjectiveForms(base).find(([s]) => s === slot)?.[1] ?? word
+}
+
+const TENSE_PT: Record<string, string> = {
+  present: 'Presente', imparfait: 'Imperfeito (imparfait)', futur: 'Futuro', conditionnel: 'Condicional', subjonctif: 'Subjuntivo',
+}
+const ENDING_PT: Record<string, string> = { fs: 'feminino', mp: 'plural', fp: 'feminino plural' }
+
+/** The slot in Portuguese, for the tip after a wrong answer: "Presente, com je". */
+export function slotText(slot: FrenchSlot | null): string {
+  if (!slot) return 'a palavra como está no dicionário'
+  if (slot === 'fr:short') return 'Forma curta, antes de vogal'
+  const [, kind, form, detail] = slot.split(':')
+  if (kind === 'v') {
+    if (form === 'participe') return `Particípio${detail ? ` no ${ENDING_PT[detail]}` : ''}`
+    if (form === 'gerondif') return 'Forma em -ant'
+    if (form === 'infinitif') return 'Infinitivo'
+    if (form === 'imperatif') return `Imperativo, com ${['tu', 'nous', 'vous'][Number(detail)]}`
+    return `${TENSE_PT[form]}, com ${PERSONS[Number(detail)]}`
+  }
+  return { fs: 'Feminino', mp: 'Plural', fp: 'Feminino plural', vowel: 'Antes de vogal, no masculino' }[form] ?? form
+}
+
+let forms: Set<string> | undefined
+/** Every form of every verb of the course, to tell a missing accent mark from another form (parle, parlé). */
+export function isFrenchVerbForm(word: string): boolean {
+  forms ??= new Set(knownVerbs().flatMap((v) => {
+    const c = conjugate(v)!
+    return [v, ...PERSONAL_TENSES.flatMap((t) => c[t]), ...c.imperatif, c.gerondif, ...participleForms(c.participe).map(([, f]) => f)]
+  }))
+  return forms.has(word)
+}
+
+/** The gender of each noun of the course, filled as its cards are built (helpers.ts): "maison" and "maisons" → f. */
+const genders = new Map<string, 'm' | 'f'>()
+export function rememberGender(noun: string, gender: 'm' | 'f') {
+  genders.set(sameSpelling(noun), gender)
+  genders.set(sameSpelling(frenchPlural(noun)), gender)
+}
+export const isNoun = (word: string) => genders.has(word)
+export const genderOf = (noun: string) => genders.get(noun)
+
+const ARTICLE = /^(le|la|les|un|une|des) (.+)$|^(l')(.+)$/
+
+/**
+ * An article typed before the noun: "la maison" for "maison". Null when there is none; otherwise
+ * the noun and whether that article is right for it (le maison is not).
+ */
+export function withoutArticle(typed: string): { word: string; fits: boolean } | null {
+  const m = typed.match(ARTICLE)
+  if (!m) return null
+  const [article, word] = [m[1] ?? m[3], m[2] ?? m[4]]
+  const gender = genders.get(word)
+  if (article === "l'") return { word, fits: elides(word) }
+  if ((article === 'le' || article === 'la') && elides(word)) return { word, fits: false }
+  return { word, fits: article === 'les' || article === 'des' || !gender || (gender === 'f') === (article === 'la' || article === 'une') }
+}
+
+/** The noun with "un" or "une", which show the gender that "l'" hides: une école. */
+export const withArticle = (noun: string, gender: 'm' | 'f' | undefined): string =>
+  PLURAL_ONLY.has(noun) ? `des ${noun}` : `${gender === 'f' ? 'une' : 'un'} ${noun}`

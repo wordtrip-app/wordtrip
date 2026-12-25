@@ -1,5 +1,5 @@
 import type { EnglishLevel } from '../db/db.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage, isEnglish } from '../language.ts'
 
 // The level question on first launch and what each answer does to the start of the trip.
 
@@ -36,11 +36,18 @@ const SPANISH_LEVELS: Level[] = [
   { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio bem e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
 ]
 
-export const LEVELS = isSpanish ? SPANISH_LEVELS : ENGLISH_LEVELS
+// The French course also starts on the map. Its Autoescola is not ready yet.
+const FRENCH_LEVELS: Level[] = [
+  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei, ou sei só "bonjour" e "merci".', plan: '🗺️ O mapa já começa aberto, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'beginner', icon: '🚐', label: 'Iniciante', text: 'Entendo frases simples, mas a pronúncia me derruba.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio textos simples e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
+]
+
+export const LEVELS = byLanguage({ en: ENGLISH_LEVELS, es: SPANISH_LEVELS, fr: FRENCH_LEVELS })
 
 /** Levels that start at the Autoescola: the map stays locked until the driving test. */
-export const NEEDS_LICENSE: EnglishLevel[] = isSpanish ? [] : ['zero', 'pre']
+export const NEEDS_LICENSE: EnglishLevel[] = isEnglish ? ['zero', 'pre'] : []
 /** Levels that start with the beginner mode on. */
 export const STARTS_AS_BEGINNER: EnglishLevel[] = ['zero', 'pre', 'beginner']
 /** Levels offered the placement test. */
-export const OFFERS_PLACEMENT: EnglishLevel[] = isSpanish ? [] : ['intermediate', 'advanced']
+export const OFFERS_PLACEMENT: EnglishLevel[] = isEnglish ? ['intermediate', 'advanced'] : []

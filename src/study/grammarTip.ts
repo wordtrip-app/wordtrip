@@ -1,8 +1,10 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
-import { slotText, type SpanishSlot } from '../content/es/forms.ts'
-import { isSpanish } from '../language.ts'
+import { genderOf, withoutArticle } from '../content/fr/forms.ts'
+import { isFrench } from '../language.ts'
+import { COURSE_FORMS, type CourseForms, type CourseSlot } from './courseForms.ts'
 import { formSlot, IRREGULAR_PLURALS } from './examples.ts'
-import { canonical, isSpanishMisspelling, levenshtein, sameLetters } from './answer.ts'
+import { canonical, isMisspelling, levenshtein, sameLetters } from './answer.ts'
+import { wrongArticle } from './frenchAnswer.ts'
 
 // A short lesson after a wrong answer: which form the sentence asked for ("3ª pessoa → verbo + s")
 // or, for a spelling slip, which letters were missing. Only in lessons; tests show just the answer.
@@ -20,11 +22,20 @@ function typedForm(lemma: string, typed: string) {
   return formSlot(lemma, typed)
 }
 
-/** Spanish: the person and tense, or the gender and number, that the sentence asked for. */
-function spanishTip(lemma: string, typed: string, expected: string, want: SpanishSlot | null, sameWord: boolean): GrammarTip | null {
+/** French: "le maison". The noun is right, the article is of the other gender or lost its elision. */
+function articleTip(typed: string, noun: string): GrammarTip {
+  const shortened = /^(?:le|la) /.test(typed) && withoutArticle(`l'${noun}`)?.fits
+  if (shortened) return { title: `Antes de vogal, o artigo encurta: l'${noun}` }
+  const feminine = genderOf(noun) === 'f'
+  return { title: `${noun} é ${feminine ? 'feminino' : 'masculino'}: ${feminine ? 'une' : 'un'} ${noun}` }
+}
+
+/** Spanish and French: the person and tense, or the gender and number, that the sentence asked for. */
+function courseTip({ slotText }: CourseForms, lemma: string, typed: string, expected: string, want: CourseSlot | null, sameWord: boolean): GrammarTip | null {
   if (sameWord) return { title: want ? `${slotText(want)}: ${lemma} → ${expected}` : `Aqui vai ${slotText(null)}: ${expected}` }
+  if (isFrench && wrongArticle(typed, expected)) return articleTip(typed, expected)
   if (sameLetters(typed, expected)) return { title: `O acento muda a palavra: ${typed} não é ${expected}` }
-  if (isSpanishMisspelling(typed, expected)) return { title: 'Atenção à ortografia' }
+  if (isMisspelling(typed, expected)) return { title: 'Atenção à ortografia' }
   return null
 }
 
@@ -39,7 +50,7 @@ export function grammarTip(lemma: string, typedRaw: string, expectedRaw: string)
   if (!typed || typed === expected || base.includes(' ')) return null
   const want = formSlot(base, expected)
   const got = typedForm(base, typed)
-  if (isSpanish) return spanishTip(base, typed, expected, want as SpanishSlot | null, got !== null)
+  if (COURSE_FORMS) return courseTip(COURSE_FORMS, base, typed, expected, want as CourseSlot | null, got !== null)
   const verb = VERB_FORMS[base]
   if (got !== null || want !== null) {
     switch (want) {

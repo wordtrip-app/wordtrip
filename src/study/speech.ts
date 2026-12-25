@@ -1,5 +1,5 @@
 import type { Accent } from '../db/db.ts'
-import { COURSE } from '../language.ts'
+import { COURSE, isFrench } from '../language.ts'
 import { waysOf, WAY_WORD } from '../numbers/ways.ts'
 
 // Pronunciation with the browser's built-in voices (free and usually offline).
@@ -23,13 +23,17 @@ export function setVoiceGenders(next: VoiceGenders | undefined) {
 // (Chrome, Edge/Windows, Android, iPhone/Mac). Android's Google voices only have codes
 // (en-us-x-iom-local), so the known codes are listed too. Unknown names are left for the fallback.
 const FEMALE = /-x-(sfg|iob|iog|tpc|tpf|gba|gbc|gbg)\b|female|woman|zira|aria|jenny|michelle|ana\b|emma|libby|sonia|maisie|hazel|susan|samantha|allison|ava|kate|serena|stephanie|karen|moira|tessa|victoria|nicky|joelle|zoe|fiona|martha|catherine|amy|paulina|m[oó]nica|dalia|sabina|helena|laura|elvira|paloma|marisol|ang[eé]lica/i
+/** The French voices (France and Canada), looked up only in the French course. */
+const FRENCH_FEMALE = /am[ée]lie|audrey|aur[ée]lie|marie|c[ée]line|julie|hortense|denise|eloise|[ée]lo[ïi]se|vivienne|sylvie|caroline|chantal|virginie|brigitte/i
+const FRENCH_MALE = /nicolas|henri|jean|antoine|thierry|claude|paul\b|jacques|guillaume/i
 const MALE = /-x-(iol|iom|tpd|gbb|gbd|rjs)\b|\bmale|\bman\b|david|mark|guy|eric|christopher|roger|steffan|ryan|thomas|george|alex\b|daniel|arthur|oliver|fred|aaron|tom\b|rishi|gordon|lee\b|evan|nathan|reed|rocko|grandpa|jorge|juan|[aá]lvaro|pablo|ra[uú]l|diego|carlos/i
+
+const isFemale = (v: SpeechSynthesisVoice) => FEMALE.test(v.name) || (isFrench && FRENCH_FEMALE.test(v.name))
+const isMale = (v: SpeechSynthesisVoice) => !isFemale(v) && (MALE.test(v.name) || (isFrench && FRENCH_MALE.test(v.name)))
 
 /** The voice for an accent, of the chosen gender when one can be found. */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: string, gender: VoiceGender): SpeechSynthesisVoice | undefined {
   const same = voices.filter((v) => v.lang.replace('_', '-') === lang)
-  const isFemale = (v: SpeechSynthesisVoice) => FEMALE.test(v.name)
-  const isMale = (v: SpeechSynthesisVoice) => !isFemale(v) && MALE.test(v.name)
   return same.find(gender === 'female' ? isFemale : isMale) ?? same[0]
 }
 
@@ -52,8 +56,7 @@ export function voiceInUse(accent: Accent): { name: string; matched: boolean } |
   const lang = langOf(accent)
   const voice = voiceFor(accent, lang)
   if (!voice) return null
-  const female = FEMALE.test(voice.name)
-  const matched = genders[accent] === 'female' ? female : !female && MALE.test(voice.name)
+  const matched = genders[accent] === 'female' ? isFemale(voice) : isMale(voice)
   return { name: voice.name, matched }
 }
 

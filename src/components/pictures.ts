@@ -1,5 +1,5 @@
 import type { Cefr } from '../content/types.ts'
-import { isSpanish } from '../language.ts'
+import { isEnglish } from '../language.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
 import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, PACK_PICTURES } from '../content/illustratedMap.ts'
 
@@ -10,14 +10,14 @@ export const MAP_PICTURES = `${import.meta.env.BASE_URL}mapa/`
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
 /** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn (the pictures are of the English route). */
-export const cityPicture = (n: number): string | null => (!isSpanish && CITY_PICTURES.includes(n) ? `${MAP_PICTURES}cidades/${pad2(n)}.webp` : null)
+export const cityPicture = (n: number): string | null => (isEnglish && CITY_PICTURES.includes(n) ? `${MAP_PICTURES}cidades/${pad2(n)}.webp` : null)
 /** The boss's portrait of city n, or null while it isn't drawn. */
-export const bossPicture = (n: number): string | null => (!isSpanish && BOSS_PICTURES.includes(n) ? `${MAP_PICTURES}chefoes/${pad2(n)}.webp` : null)
+export const bossPicture = (n: number): string | null => (isEnglish && BOSS_PICTURES.includes(n) ? `${MAP_PICTURES}chefoes/${pad2(n)}.webp` : null)
 
 /** The portrait of a leg's customs officer, or null while it isn't drawn. */
-export const customsPicture = (cefr: Cefr): string | null => (!isSpanish && CUSTOMS_PICTURES.includes(cefr) ? `${MAP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
+export const customsPicture = (cefr: Cefr): string | null => (isEnglish && CUSTOMS_PICTURES.includes(cefr) ? `${MAP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
 /** The portrait of Tio Sam, the final boss of the English route. */
-export const finalBossPicture = (): string | null => (isSpanish ? null : `${MAP_PICTURES}chefoes/tio-sam.webp`)
+export const finalBossPicture = (): string | null => (isEnglish ? `${MAP_PICTURES}chefoes/tio-sam.webp` : null)
 
 /** A re-cut cover gets a new name (-v2): the phone caches the pictures by name (docs/07). */
 /** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/capas/. */
@@ -43,7 +43,7 @@ export const packPicture = (packId: string): string | null => (hasPackPicture(pa
 export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
 
 /** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares shows the USA. */
-export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && !(isSpanish && deckId === 'places') ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && (isEnglish || deckId !== 'places') ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
 
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`

@@ -1,0 +1,62 @@
+import type { Cefr, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import { rememberGender } from './forms.ts'
+import { frenchIpa } from './ipa.ts'
+
+const POS_CODE: Record<PartOfSpeech, string> = {
+  noun: 'n', verb: 'v', adjective: 'adj', adverb: 'adv', pronoun: 'pron', preposition: 'prep', conjunction: 'conj', interjection: 'interj', expression: 'expr',
+}
+
+/** Like the English slug: no accents, and œ → oe (sœur → soeur). */
+export const frenchSlug = (text: string) =>
+  text.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const TENSES = {
+  p: 'présent', pc: 'passé composé', im: 'imparfait', f: 'futur', i: 'impératif', inf: 'infinitif', c: 'conditionnel', s: 'subjonctif',
+} satisfies Record<string, Tense>
+
+/** An example sentence: text with `____`, the answer, the Portuguese and the tense. */
+export const x = (text: string, answer: string, pt: string, tense: keyof typeof TENSES = 'p', more: Pick<GapSentence, 'accepted' | 'wrong'> = {}): GapSentence =>
+  ({ text, answer, pt, tense: TENSES[tense], ...more })
+
+interface FrenchFields {
+  definition: string
+  definitionPt: string
+  translationPt: string
+  /** The word in English, the bridge between the courses. */
+  english: string
+  /** Nouns: masculine or feminine, shown with un or une. */
+  gender?: 'm' | 'f'
+  examples: GapSentence[]
+  /** Synonyms and antonym with their Portuguese: `{ regarder: 'olhar' }`. */
+  synonyms?: Record<string, string>
+  antonym?: [word: string, pt: string]
+  topics: Topic[]
+  /** Sense number, for words with several. */
+  n?: number
+  note?: string
+}
+
+/** Builds the French senses of a level, with ids like `fr:maison:n:1`; the IPA comes from the spelling (ipa.ts). */
+export const frenchSense = (cefr: Cefr) => (lemma: string, pos: PartOfSpeech, f: FrenchFields): Sense => {
+  const key = frenchSlug(lemma)
+  if (f.gender) rememberGender(lemma, f.gender)
+  return {
+    id: `fr:${key}:${POS_CODE[pos]}:${f.n ?? 1}`,
+    familyId: `fr:fam:${key}`,
+    lemma, pos, cefr,
+    ipaUS: frenchIpa(lemma, 'france'),
+    ipaUK: frenchIpa(lemma, 'quebec'),
+    definition: f.definition,
+    definitionPt: f.definitionPt,
+    translationPt: f.translationPt,
+    english: f.english,
+    gender: f.gender,
+    examples: f.examples,
+    synonyms: Object.keys(f.synonyms ?? {}),
+    antonym: f.antonym?.[0],
+    relatedPt: { ...f.synonyms, ...(f.antonym && { [f.antonym[0]]: f.antonym[1] }) },
+    topics: f.topics,
+    area: 'general',
+    note: f.note,
+  }
+}

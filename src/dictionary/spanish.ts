@@ -1,14 +1,14 @@
-import { allSenses, getSensesByLemma } from '../content/index.ts'
+import { getSensesByLemma } from '../content/index.ts'
+import type { Sense } from '../content/types.ts'
 import { adjectiveForms, spanishPlural } from '../content/es/forms.ts'
 import { bareVerb, conjugate, PERSONAL_TENSES } from '../content/es/verbs.ts'
-import { Dictionary, type DictionaryData, type DictSense } from './dictionary.ts'
+import { COURSE_ONLY, CourseDictionary } from './courseDictionary.ts'
+import type { DictionaryData, DictSense } from './dictionary.ts'
 import { normalizeWord } from './lemmatize.ts'
 
 // The dictionary of the Spanish course. It always knows the course's own words, found by any of
 // their forms ("tengo" → tener, "nuevas" → nuevo). Once the offline dictionary (Spanish Wiktionary)
 // is downloaded, it also knows the other words in use, with their forms.
-
-const COURSE_ONLY: DictionaryData = { v: 1, synsets: [], lemmas: {} }
 
 /** Pronouns glued to a verb: verlo, dámelo, diciéndonos. */
 const GLUED_PRONOUNS = /(?:me|te|se|nos|os)?(?:me|te|se|nos|os|l[aeo]s?)$/
@@ -16,20 +16,15 @@ const GLUED_PRONOUNS = /(?:me|te|se|nos|os)?(?:me|te|se|nos|os|l[aeo]s?)$/
 /** Without accents, for the search box ("arbol" finds árbol). The ñ is a letter, not an accent. */
 const fold = (text: string) => text.replace(/[áéíóúü]/g, (c) => 'aeiouu'['áéíóúü'.indexOf(c)])
 
-export class SpanishDictionary extends Dictionary {
-  private readonly courseForms = new Map<string, string[]>()
-  private searchIndex: { lemma: string; folded: string }[] | null = null
+function formsOf(s: Sense): string[] {
+  const verb = s.pos === 'verb' ? conjugate(s.lemma) : null
+  if (verb) return [...PERSONAL_TENSES.flatMap((t) => verb[t].flatMap((f) => f.split(' / '))), verb.gerundio, verb.participio, verb.imperativo]
+  return s.pos === 'noun' || s.pos === 'adjective' ? adjectiveForms(s.lemma).map(([, f]) => f) : []
+}
 
+export class SpanishDictionary extends CourseDictionary {
   constructor(offline: DictionaryData = COURSE_ONLY) {
-    const senses = allSenses().filter((s) => !s.kind)
-    super({ ...offline, lemmas: { ...Object.fromEntries(senses.map((s) => [s.lemma, []])), ...offline.lemmas } })
-    for (const s of senses) {
-      const verb = s.pos === 'verb' ? conjugate(s.lemma) : null
-      const forms = verb
-        ? [...PERSONAL_TENSES.flatMap((t) => verb[t].flatMap((f) => f.split(' / '))), verb.gerundio, verb.participio, verb.imperativo]
-        : s.pos === 'noun' || s.pos === 'adjective' ? adjectiveForms(s.lemma).map(([, f]) => f) : []
-      for (const form of new Set([s.lemma, ...forms])) this.courseForms.set(form, [...(this.courseForms.get(form) ?? []), s.lemma])
-    }
+    super(offline, formsOf, fold)
   }
 
   override resolve(word: string): string[] {
@@ -41,26 +36,6 @@ export class SpanishDictionary extends Dictionary {
   /** The Spanish Wiktionary numbers some words ("rápida₁"): the card doesn't need it. */
   override lookup(lemma: string): DictSense[] {
     return super.lookup(lemma).map((s) => ({ ...s, definition: s.definition.replace(/[₀-₉]+/g, '') }))
-  }
-
-  override search(text: string, limit = 20): string[] {
-    const typed = fold(text.trim().toLowerCase())
-    if (!typed) return []
-    this.searchIndex ??= Object.keys(this.data.lemmas)
-      .map((lemma) => ({ lemma, folded: fold(lemma) }))
-      .sort((a, b) => (a.folded < b.folded ? -1 : a.folded > b.folded ? 1 : 0))
-    const out: string[] = []
-    for (const { lemma, folded } of this.searchIndex) {
-      if (folded.startsWith(typed)) out.push(lemma)
-      if (out.length === limit) break
-    }
-    return out
-  }
-
-  /** The word itself, if it is an entry, then the words it is a form of (the course's first). */
-  private basesOf(w: string): string[] {
-    const forms = this.data.forms && Object.hasOwn(this.data.forms, w) ? this.data.forms[w] : []
-    return [...new Set([...(this.has(w) ? [w] : []), ...(this.courseForms.get(w) ?? []), ...(typeof forms === 'string' ? [forms] : forms)])]
   }
 
   /** "dámelo" → dar: takes the glued pronouns off, then the accent they brought. */

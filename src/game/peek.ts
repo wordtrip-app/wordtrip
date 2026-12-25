@@ -1,4 +1,4 @@
-import { COURSE, GUESS_GAME, isSpanish } from '../language.ts'
+import { byLanguage, COURSE, GUESS_GAME } from '../language.ts'
 import type { FeatureId } from './features.ts'
 
 // What a locked page shows when the traveler taps its 🔒 button: what it does and a small sample,
@@ -18,7 +18,7 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Conserta cada uma com âncoras, ditado e frases suas.',
       'Depois, o Zé Ferrugem desafia você com as consertadas.',
     ],
-    sample: ['🔧 3 palavras na oficina hoje', isSpanish ? '*aunque* · *rodilla* · *olvidar*' : '*although* · *borrow* · *through*'],
+    sample: ['🔧 3 palavras na oficina hoje', byLanguage({ en: '*although* · *borrow* · *through*', es: '*aunque* · *rodilla* · *olvidar*', fr: '*pourtant* · *genou* · *oublier*' })],
   },
   hotel: {
     does: [
@@ -42,9 +42,11 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Escolha os versos e as palavras que quer aprender.',
       'Treine o baralho da música, com mini chefão e 🥇🥈🥉.',
     ],
-    sample: isSpanish
-      ? ['1. La *carretera* sube y baja sin parar', '2. Y el *viento* me enseña a cantar', 'Letra inventada, só de exemplo.']
-      : ['1. The road is *winding* through the hills', '2. I keep the *engine* running still', 'Letra inventada, só de exemplo.'],
+    sample: byLanguage({
+      en: ['1. The road is *winding* through the hills', '2. I keep the *engine* running still', 'Letra inventada, só de exemplo.'],
+      es: ['1. La *carretera* sube y baja sin parar', '2. Y el *viento* me enseña a cantar', 'Letra inventada, só de exemplo.'],
+      fr: ['1. La *route* danse sous la lune', "2. Et le *vent* m'emporte vers les dunes", 'Letra inventada, só de exemplo.'],
+    }),
   },
   caravan: {
     does: [
@@ -60,6 +62,6 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Quanto menos pistas você abrir, mais pontos a carta vale.',
       'Seis baralhos de 30 cartas, com 🥇🥈🥉.',
     ],
-    sample: [isSpanish ? 'Pista 3: *Me abro como una flor cuando llueve.*' : 'Pista 3: *I am famous for my bright lights and shows.*', GUESS_GAME],
+    sample: [byLanguage({ en: 'Pista 3: *I am famous for my bright lights and shows.*', es: 'Pista 3: *Me abro como una flor cuando llueve.*', fr: "Pista 3: *Je m'ouvre comme une fleur quand il pleut.*" }), GUESS_GAME],
   },
 }

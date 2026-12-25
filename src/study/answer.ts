@@ -1,6 +1,7 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
-import { isSpanishVerbForm } from '../content/es/forms.ts'
-import { isSpanish } from '../language.ts'
+import { isFrench, isSpanish } from '../language.ts'
+import { COURSE_FORMS } from './courseForms.ts'
+import { canonicalFrench, checkFrench, plainFrench } from './frenchAnswer.ts'
 
 // Checks a typed answer. A one-word answer must be exact (a missing "s" is a grammar mistake to
 // fix, not a typo to forgive). In longer answers a one-letter slip in a long word is accepted and
@@ -39,6 +40,7 @@ const BRITISH: Record<string, string> = {
 /** The answer in one standard form, so contractions and British spellings match the card. */
 export function canonical(text: string): string {
   if (isSpanish) return normalize(text)
+  if (isFrench) return canonicalFrench(normalize(text))
   return normalize(text)
     .replace(/\bcan not\b/g, 'cannot')
     .split(' ')
@@ -73,8 +75,9 @@ const isVerb = (word: string) => {
 
 /** Spanish words that become another word without their accent mark: mí/mi, sí/si, tú/tu… */
 const ACCENT_PAIRS = new Set(['el', 'tu', 'mi', 'si', 'se', 'te', 'de', 'mas', 'aun', 'solo', 'esta', 'ano'])
+const isVerbForm = (word: string) => !!COURSE_FORMS?.isVerbForm(word)
 /** Without accent marks; ñ is a letter, not an n with a mark. */
-const plain = (w: string) => w.replace(/[áéíóúü]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u' })[c]!)
+const plain = (w: string) => isFrench ? plainFrench(w) : w.replace(/[áéíóúü]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u' })[c]!)
 
 /** Whether two words differ only in their accent marks. */
 export const sameLetters = (a: string, b: string) => plain(a) === plain(b)
@@ -84,16 +87,16 @@ export const sameLetters = (a: string, b: string) => plain(a) === plain(b)
  * ("Quase"), unless what was typed is another word (tu, si) or another form of a verb (hablo, habló).
  */
 const accentSlip = (typed: string, expected: string) =>
-  sameLetters(typed, expected) && !ACCENT_PAIRS.has(typed) && !(isSpanishVerbForm(typed) && isSpanishVerbForm(expected))
+  sameLetters(typed, expected) && !ACCENT_PAIRS.has(typed) && !(isVerbForm(typed) && isVerbForm(expected))
 
-/** Whether a wrong Spanish answer is the right word misspelled, not another word that happens to be close (van, son). */
-export const isSpanishMisspelling = (typed: string, expected: string) =>
-  !isSpanishVerbForm(typed) && levenshtein(typed, expected) <= (expected.length >= 6 ? 2 : expected.length >= 4 ? 1 : 0)
+/** Whether a wrong Spanish or French answer is the right word misspelled, not another word that happens to be close (van, son). */
+export const isMisspelling = (typed: string, expected: string) =>
+  !isVerbForm(typed) && levenshtein(typed, expected) <= (expected.length >= 6 ? 2 : expected.length >= 4 ? 1 : 0)
 
 /** A letter off in a word of a longer Spanish answer, never in its ending (person, gender, number) nor in a verb. */
 const spanishSlip = (typed: string, expected: string) =>
   accentSlip(typed, expected) ||
-  (expected.length >= 5 && !isSpanishVerbForm(expected) && typed.slice(-2) === expected.slice(-2) && levenshtein(typed, expected) <= 1)
+  (expected.length >= 5 && !isVerbForm(expected) && typed.slice(-2) === expected.slice(-2) && levenshtein(typed, expected) <= 1)
 
 /** Whether one wrong word of a longer answer can pass as a typo. */
 function forgivable(typed: string, expected: string): boolean {
@@ -108,6 +111,7 @@ export function checkAnswer(typed: string, expected: string): AnswerCheck {
   if (a === b) return 'correct'
   const aw = a.split(' ')
   const bw = b.split(' ')
+  if (isFrench) return checkFrench(a, b)
   if (isSpanish) {
     if (aw.length !== bw.length) return 'wrong'
     const slip = bw.length === 1 ? accentSlip : spanishSlip

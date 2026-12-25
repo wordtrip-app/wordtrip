@@ -14,7 +14,7 @@ import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
 import { ROTEIRO } from '../game/practice.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage, isEnglish } from '../language.ts'
 import { useAllPartsOpen } from '../devSim.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { partsKeptOpen } from '../game/vouchers.ts'
@@ -121,7 +121,7 @@ export default function Home() {
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
               <strong>Em que nível você está.</strong> {trip.needsLicense
                 ? 'Você ainda está na Autoescola: passe na prova da CNH para pegar a estrada no trecho A1.'
-                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (Brasil e América do Sul), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
+                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (${byLanguage({ en: 'Brasil e América do Sul', es: 'Brasil e América do Sul', fr: 'do Brasil ao Haiti' })}), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
             </Info>
             <Info label={<StatTile icon="🛣️" value={fmt(trip.km)} unit="km" />}>
               <strong>Quilômetros rodados.</strong> Cada resposta faz o motorhome andar: revisões, palavras novas e prática valem km fixos, que aumentam a cada trecho. Os km nunca diminuem e definem o seu nível.
@@ -205,7 +205,7 @@ export default function Home() {
       {trip && (
         <div className="card">
           <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🖌️ Funilaria, 🧤 Porta-luvas, 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças.</InfoIcon></h2>
-          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} extra={dev && !isSpanish ? [ROTEIRO] : undefined} />
+          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} extra={dev && isEnglish ? [ROTEIRO] : undefined} />
           <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />
         </div>
       )}
