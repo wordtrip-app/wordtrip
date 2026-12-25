@@ -79,7 +79,7 @@ describe('Spanish cards', () => {
       expect(e.pt).toBeTruthy()
       const a = e.answer.toLowerCase()
       expect(e.text.toLowerCase().split(/[^\p{L}_]+/u).includes(a), 'the sentence gives the answer away').toBe(false)
-      const fits = a === s.lemma || spanishSlot(s.lemma, a) !== null
+      const fits = a === s.lemma.toLowerCase() || spanishSlot(s.lemma, a) !== null
       expect(fits, `${e.answer} is a form of ${s.lemma}`).toBe(true)
       expect(before.has(a), `the definition gives "${a}" away`).toBe(false)
       // The options: three, different, and never the answer.
@@ -93,6 +93,7 @@ describe('Spanish cards', () => {
 
 describe('Spanish phrases and conversations', () => {
   const b1 = phases.filter((p) => p.cefr === 'B1')
+  const b2 = phases.filter((p) => p.cefr === 'B2')
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
   const wellFormed = (d: Dialogue, name: string) => {
     for (const t of d.turns) {
@@ -106,9 +107,9 @@ describe('Spanish phrases and conversations', () => {
     }
   }
 
-  it('has everyday phrases in the last three A2 cities and in every B1 city, with ids of their own', () => {
+  it('has everyday phrases in the last three A2 cities and in every B1 and B2 city, with ids of their own', () => {
     const phrases = phases.flatMap((p) => p.phrases ?? [])
-    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBeGreaterThanOrEqual(p.cefr === 'B1' ? 8 : p.number >= 22 ? 5 : 0)
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBeGreaterThanOrEqual(p.cefr === 'B2' ? 15 : p.cefr === 'B1' ? 8 : p.number >= 22 ? 5 : 0)
     const all = [...phrases, ...phases.flatMap((p) => p.dialogues ?? [])]
     expect(new Set(all.map((s) => s.id)).size).toBe(all.length)
     for (const s of phrases) {
@@ -133,7 +134,18 @@ describe('Spanish phrases and conversations', () => {
       }
     }
   })
-  it.each(b1.map((p) => [p.city, p] as const))('%s repeats the sentences of the lesson in its conversations', (_city, p) => {
+  it('gives every B2 city one long dialogue and two arguments with the boss, three in the last city', () => {
+    for (const p of b2) {
+      expect(p.dialogues, p.id).toHaveLength(1)
+      expect(p.bossTalks, p.id).toHaveLength(p.number === 80 ? 3 : 2)
+      for (const d of [...p.dialogues!.map((s) => s.dialogue!), ...p.bossTalks!]) {
+        wellFormed(d, p.id)
+        expect(d.turns.filter((t) => t.speaker === 'you').length, p.id).toBeGreaterThanOrEqual(10)
+      }
+      for (const d of p.bossTalks!) expect(d.partner.name).toBe(STORIES[p.id].boss.name)
+    }
+  })
+  it.each([...b1, ...b2].map((p) => [p.city, p] as const))('%s repeats the sentences of the lesson in its conversations', (_city, p) => {
     const run = (a: string[], b: string[]) => Math.max(...a.flatMap((_, i) => b.map((_, j) => { let k = 0; while (a[i + k] !== undefined && a[i + k] === b[j + k]) k++; return k })))
     for (const t of [...p.dialogues!.map((d) => d.dialogue!), ...p.bossTalks!].flatMap((d) => d.turns)) {
       if (!t.answer) continue
@@ -280,6 +292,23 @@ describe('the B1 customs in Spanish', () => {
     const pool = customsPool(leg, phases, senses.map((s) => ({ senseId: s.id })))
     expect(pool).toHaveLength(1300)
     expect(pool.every((s) => s.cefr === 'B1')).toBe(true)
+    expect(new Set(makeBossQuestions(pool, CUSTOMS_QUESTIONS).map((q) => q.sense.id)).size).toBe(50)
+  })
+})
+
+describe('the end of the Spanish route', () => {
+  const leg = cities.filter((c) => c.cefr === 'B2')
+  const wins = leg.map((c) => ({ phaseId: c.phaseId, at: new Date(), correct: 20, total: 20, passed: true }))
+  it('has the 80 cities with words and opens the last customs after Toledo', () => {
+    expect(cities.every((c) => c.available)).toBe(true)
+    expect(leg.at(-1)!.name).toBe('Toledo')
+    expect(customsStatus(leg, wins.slice(0, 29))).toBe('ahead')
+    expect(customsStatus(leg, wins)).toBe('current')
+  })
+  it('asks 50 written questions from the 1,500 words of the leg', () => {
+    const pool = customsPool(leg, phases, senses.map((s) => ({ senseId: s.id })))
+    expect(pool).toHaveLength(1500)
+    expect(pool.every((s) => s.cefr === 'B2')).toBe(true)
     expect(new Set(makeBossQuestions(pool, CUSTOMS_QUESTIONS).map((q) => q.sense.id)).size).toBe(50)
   })
 })

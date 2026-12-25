@@ -133,6 +133,36 @@ import { phase47 as spanish47 } from './es/phases/47-guanajuato.ts'
 import { phase48 as spanish48 } from './es/phases/48-teotihuacan.ts'
 import { phase49 as spanish49 } from './es/phases/49-puebla.ts'
 import { phase50 as spanish50 } from './es/phases/50-veracruz.ts'
+import { phase51 as spanish51 } from './es/phases/51-tenerife.ts'
+import { phase52 as spanish52 } from './es/phases/52-lanzarote.ts'
+import { phase53 as spanish53 } from './es/phases/53-cadiz.ts'
+import { phase54 as spanish54 } from './es/phases/54-jerez.ts'
+import { phase55 as spanish55 } from './es/phases/55-ronda.ts'
+import { phase56 as spanish56 } from './es/phases/56-sevilha.ts'
+import { phase57 as spanish57 } from './es/phases/57-cordoba.ts'
+import { phase58 as spanish58 } from './es/phases/58-malaga.ts'
+import { phase59 as spanish59 } from './es/phases/59-granada.ts'
+import { phase60 as spanish60 } from './es/phases/60-valencia.ts'
+import { phase61 as spanish61 } from './es/phases/61-ibiza.ts'
+import { phase62 as spanish62 } from './es/phases/62-maiorca.ts'
+import { phase63 as spanish63 } from './es/phases/63-barcelona.ts'
+import { phase64 as spanish64 } from './es/phases/64-montserrat.ts'
+import { phase65 as spanish65 } from './es/phases/65-cadaques.ts'
+import { phase66 as spanish66 } from './es/phases/66-andorra-a-velha.ts'
+import { phase67 as spanish67 } from './es/phases/67-zaragoza.ts'
+import { phase68 as spanish68 } from './es/phases/68-la-rioja.ts'
+import { phase69 as spanish69 } from './es/phases/69-pamplona.ts'
+import { phase70 as spanish70 } from './es/phases/70-san-sebastian.ts'
+import { phase71 as spanish71 } from './es/phases/71-bilbao.ts'
+import { phase72 as spanish72 } from './es/phases/72-altamira.ts'
+import { phase73 as spanish73 } from './es/phases/73-picos-de-europa.ts'
+import { phase74 as spanish74 } from './es/phases/74-santiago.ts'
+import { phase75 as spanish75 } from './es/phases/75-leon.ts'
+import { phase76 as spanish76 } from './es/phases/76-salamanca.ts'
+import { phase77 as spanish77 } from './es/phases/77-avila.ts'
+import { phase78 as spanish78 } from './es/phases/78-segovia.ts'
+import { phase79 as spanish79 } from './es/phases/79-madrid.ts'
+import { phase80 as spanish80 } from './es/phases/80-toledo.ts'
 import { withNumberAccepted } from '../study/number.ts'
 import { isSpanish } from '../language.ts'
 import type { City, Pack, Phase, Sense, WildcardChallenge } from './types.ts'
@@ -145,6 +175,9 @@ const spanishPhases: Phase[] = [
   spanish21, spanish22, spanish23, spanish24, spanish25, spanish26, spanish27, spanish28, spanish29, spanish30,
   spanish31, spanish32, spanish33, spanish34, spanish35, spanish36, spanish37, spanish38, spanish39, spanish40,
   spanish41, spanish42, spanish43, spanish44, spanish45, spanish46, spanish47, spanish48, spanish49, spanish50,
+  spanish51, spanish52, spanish53, spanish54, spanish55, spanish56, spanish57, spanish58, spanish59, spanish60,
+  spanish61, spanish62, spanish63, spanish64, spanish65, spanish66, spanish67, spanish68, spanish69, spanish70,
+  spanish71, spanish72, spanish73, spanish74, spanish75, spanish76, spanish77, spanish78, spanish79, spanish80,
 ]
 
 export const phases = isSpanish ? spanishPhases : englishPhases

@@ -2,13 +2,13 @@
 
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
-cidades 1 a 50 (os trechos A1, A2 e B1 inteiros, 2.500 palavras, com as frases e os
-diálogos do B1) e as Aduanas do A1, do A2 e do B1**, só
-no modo desenvolvedor. Cidade nova só com ordem do dono do projeto. As 80 cidades vêm primeiro, porque são a base do resto; só depois
-delas começam a Autoescola, o Painel, a lojinha, as imagens e o mapa.
+80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
+do B2), as quatro Aduanas e o Chefão Final**, só no modo desenvolvedor. As 80 cidades vieram primeiro,
+porque são a base do resto; a Autoescola, o Painel, a lojinha, as imagens e o mapa vêm agora, só com
+ordem do dono do projeto.
 
-**Fim do que está pronto:** quem passa na Aduana do B1 vê a próxima parada (Tenerife) com o aviso 🚧 de que as
-palavras dela chegam numa próxima versão. Os textos dos upgrades do motorhome são próprios de cada curso
+**Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
+Final, com Dom Quixote e Sancho Pança. Os textos dos upgrades do motorhome são próprios de cada curso
 (`MOTORHOME_UPGRADES`, em `src/game/boss.ts`). A imagem de compartilhar o trecho sai sem mapa até o mapa
 ilustrado do espanhol existir. O 📸 álbum da viagem fica escondido (Roteiro, vitória do chefão e Chefão
 Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com as imagens dele.
@@ -142,7 +142,7 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 
 ## O que falta
 
-Cidades 51 a 80 · Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
+Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
 Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais, retratos e álbum · turma nova ·
 escolha do idioma no cadastro para todos · dicionário espanhol offline (hoje só conhece as palavras do
 curso; as outras abrem o Google Tradutor ou o Wiktionary) · manual e dicas próprios · carregar só o
