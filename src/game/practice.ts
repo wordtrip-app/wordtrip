@@ -1,3 +1,4 @@
+import { GUESS_GAME } from '../language.ts'
 import { FEATURES, featureStatus, milestoneOrder, type FeatureId, type FeatureStatus, type TripState } from './features.ts'
 
 // The two blocks of buttons on the home screen: 🚗 Autoescola (the trails, with medals) and
@@ -38,7 +39,7 @@ export const BLOCKS: Record<BlockId, PracticeButton[]> = {
     feature('directions', 'Direções'),
     feature('dictation', 'Ditado'),
     feature('ipa', 'IPA'),
-    feature('whoami', 'Who am I?'),
+    feature('whoami', GUESS_GAME),
     LICENSE,
   ],
   panel: [

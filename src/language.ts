@@ -67,5 +67,8 @@ export const routeId = (id: string): string => id.replace(/^en:/, `${LANGUAGE}:`
 /** Whether a test id is a city of the route (`en:a1:05`), not a trail, a pack or an Aduana. */
 export const isCityId = (id: string): boolean => id.startsWith(`${LANGUAGE}:`)
 
+/** The 🕵️ guessing game, named in the language being studied. */
+export const GUESS_GAME = isSpanish ? '¿Quién soy?' : 'Who am I?'
+
 /** What the Final Boss hands over. */
 export const TROPHY = isSpanish ? 'Chave de Toledo' : 'Chave das Américas'

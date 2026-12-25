@@ -1,5 +1,6 @@
 import type { Shelf } from '../../types.ts'
-import { isSpanish } from '../../../language.ts'
+import { isSpanish, LANGUAGE } from '../../../language.ts'
+import { SPANISH_SHOP_DECKS } from '../../es/whoami/shop.ts'
 import type { WhoAmICard, WhoAmIDeck } from '../../../whoami/game.ts'
 import { COUNTRIES_1 } from './countries1.ts'
 import { COUNTRIES_2 } from './countries2.ts'
@@ -63,7 +64,7 @@ const bookCards = (cards: WhoAmICard[], pt: Record<string, CountryPt>): WhoAmICa
     return { ...c, answerPt: tr?.name, cluesPt: tr?.clues }
   })
 
-const DECKS: ShopDeck[] = ([
+const ENGLISH_SHOP_DECKS: Omit<ShopDeck, 'name'>[] = [
   { id: 'countries-1', shelf: 'basic', devOnly: true, icon: '🌍', theme: 'Países 1', title: 'Os mais famosos', subtitle: 'Who am I? com os países que todo mundo conhece', kind: COUNTRY, cards: countryCards(COUNTRIES_1, COUNTRIES_1_PT),
     about: 'Os 30 países que todo mundo conhece, com pistas em inglês bem simples: bandeira, capital, comida e futebol.' },
   { id: 'countries-2', shelf: 'daily', devOnly: true, icon: '🌏', theme: 'Países 2', title: 'Pelo mundo', subtitle: 'Who am I? com países de todos os continentes', kind: COUNTRY, cards: countryCards(COUNTRIES_2, COUNTRIES_2_PT),
@@ -78,13 +79,13 @@ const DECKS: ShopDeck[] = ([
     about: 'Capitais que derrubam até quem viaja muito: Assunção, Reykjavík, Abuja, Riad, Wellington, Katmandu e outras 24.' },
   { id: 'literature-2', shelf: 'premium', devOnly: true, icon: '📗', theme: 'Literatura 2', title: 'Clássicos', subtitle: 'Who am I? com os títulos em inglês dos grandes livros', kind: BOOK, cards: bookCards(LITERATURE_2, LITERATURE_2_PT),
     about: 'O Sol é Para Todos é To Kill a Mockingbird; A Revolução dos Bichos é Animal Farm: 30 clássicos que mudam de nome na tradução.' },
-] satisfies Omit<ShopDeck, 'name'>[]).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
+]
 
-/** The decks on the shelves: only the English course has the Who am I? so far. */
-export const SHOP_DECKS = isSpanish ? [] : DECKS
+/** The decks on the shelves, in the language being studied. */
+export const SHOP_DECKS: ShopDeck[] = (isSpanish ? SPANISH_SHOP_DECKS : ENGLISH_SHOP_DECKS).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
 
 /** The purchase id of a shop deck. */
-export const shopDeckItemId = (deckId: string) => `en:whoami:${deckId}`
+export const shopDeckItemId = (deckId: string) => `${LANGUAGE}:whoami:${deckId}`
 
 /** Shop decks out for everyone: what the 💎 Platina counts. */
 export const releasedShopDecks = SHOP_DECKS.filter((d) => !d.devOnly)

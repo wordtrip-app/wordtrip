@@ -1,4 +1,4 @@
-import { COURSE, isSpanish } from '../language.ts'
+import { COURSE, GUESS_GAME, isSpanish } from '../language.ts'
 import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
@@ -460,7 +460,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
             <NewParts milestone={city.phaseId} />
-            {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">Who am I?</Link>: abra e jogue.</p>}
+            {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">{GUESS_GAME}</Link>: abra e jogue.</p>}
             <div className="row share-row">
               <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>

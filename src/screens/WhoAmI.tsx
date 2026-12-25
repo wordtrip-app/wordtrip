@@ -16,7 +16,8 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import AudioPair from '../components/AudioPair.tsx'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, speak } from '../study/speech.ts'
-import { ANSWER_IPA } from '../content/en/whoami/ipa.ts'
+import { answerIpa } from '../whoami/ipa.ts'
+import { COURSE, GUESS_GAME, isSpanish } from '../language.ts'
 import { DECKS, deckById } from '../content/en/whoami/index.ts'
 import { ownedShopDecks, SHOP_DECKS, type ShopDeck } from '../content/en/whoami/shop.ts'
 import { SHELVES } from '../game/shop.ts'
@@ -92,9 +93,9 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🕵️ Who am I? <InfoIcon>Descubra quem é a carta com o mínimo de pistas em inglês. A carta vale 10: a 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. O placar do baralho soma a melhor marca de cada carta (até 300), e uma carta só melhora a marca 7 dias depois. 🥇 210 · 🥈 150 · 🥉 90.</InfoIcon></h1>
+      <h1 className="page-title">🕵️ {GUESS_GAME} <InfoIcon>Descubra quem é a carta com o mínimo de pistas em {COURSE.name}. A carta vale 10: a 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. O placar do baralho soma a melhor marca de cada carta (até 300), e uma carta só melhora a marca 7 dias depois. 🥇 210 · 🥈 150 · 🥉 90.</InfoIcon></h1>
       <MoreText>
-        Descubra quem é a carta com o mínimo de pistas em inglês. São 10 pistas escondidas atrás de números, embaralhadas a cada vez:
+        Descubra quem é a carta com o mínimo de pistas em {COURSE.name}. São 10 pistas escondidas atrás de números, embaralhadas a cada vez:
         toque num número, leia a pista e tente responder ou abra outra. Cada carta vale até {CARD_POINTS} km e {CARD_POINTS} ⛽: a 1ª
         pista é grátis, cada pista a mais tira {CLUE_COST} e cada palpite errado tira {WRONG_COST}. Com {MAX_WRONG} erros ou 0 pontos, a carta é perdida.
       </MoreText>
@@ -149,7 +150,7 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
       )}
       <p className="muted whoami-note">
         {medalLine({ cards: DECKS[0].cards }).map((m) => `${m.medal} ${m.points}`).join(' · ')} pontos num baralho de 30 cartas. Carta já jogada só melhora a
-        marca depois de {REPLAY_DAYS} dias; antes disso é treino, sem km. Baralhos novos: um a cada 6 cidades do B2 (56, 62, 68, 74 e 80). Objetos de casa é o segundo, Lugares dos EUA o último, e a ordem dos outros é você que escolhe.
+        marca depois de {REPLAY_DAYS} dias; antes disso é treino, sem km. Baralhos novos: um a cada 6 cidades do B2 (56, 62, 68, 74 e 80). Objetos de casa é o segundo, {DECKS.at(-1)?.name} o último, e a ordem dos outros é você que escolhe.
       </p>
     </section>
   )
@@ -276,7 +277,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
             <div className="sticky-action">
             {play.message && <p key={play.wrong.length} className="whoami-oops" role="status">✖️ {play.message}</p>}
             <form className="whoami-answer" onSubmit={(e) => { e.preventDefault(); answer() }}>
-              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Your guess…" aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
+              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder={isSpanish ? 'Tu respuesta…' : 'Your guess…'} aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
               <button className="primary" type="submit" disabled={!guess.trim()}>Responder</button>
             </form>
             </div>
@@ -303,7 +304,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
   card: WhoAmICard; play: Play; record?: CardRecord; training: boolean; showPt: boolean; translate: ReactNode; onNext: () => void
 }) {
   const accent = useAccent()
-  const ipa = ANSWER_IPA[card.answer]?.[accent === 'US' ? 0 : 1]
+  const ipa = answerIpa(card.answer, accent)
   const won = play.status === 'won'
   const value = won ? winPoints(play.opened.length, play.wrong.length) : 0
   const best = Math.max(value, record?.best ?? 0)

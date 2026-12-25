@@ -1,6 +1,7 @@
 // Reads the database and builds the 📢 Quadro de avisos notices of the trails, the panel parts, the
 // shop shelves, the Who am I? picks and the news. The rules themselves live in notices.ts.
 
+import { GUESS_GAME } from '../language.ts'
 import { DECK_MIN, inboxNoticeStep } from '../deck/deck.ts'
 import { deckVouchers } from './vouchers.ts'
 import { db, type PracticeAnswer, type PracticeSource, type SchoolLesson } from '../db/db.ts'
@@ -154,7 +155,7 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
   const picked = settings?.whoAmIDecks ?? []
   const access = deckAccess(trip.beaten, picked, false, DECKS, deckVouchers(await db.purchases.toArray()), cardRecords(await db.schoolLessons.toArray()))
   if (access.choosable.length > 0) {
-    out.push({ id: `whoami-pick:${picked.length}`, group: 'opened', icon: '🕵️', title: 'Who am I?: abra um baralho novo',
+    out.push({ id: `whoami-pick:${picked.length}`, group: 'opened', icon: '🕵️', title: `${GUESS_GAME}: abra um baralho novo`,
       text: 'Você ganhou um baralho no mapa. Toque nele para abrir.', action: { label: 'Abrir ›', to: '/who-am-i' } })
   }
 

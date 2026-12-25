@@ -4,7 +4,6 @@ import type { Cefr, Phase, Sense, Shelf } from './types.ts'
 import { DECKS } from './en/whoami/index.ts'
 import { SHOP_DECKS } from './en/whoami/shop.ts'
 import { dictationPacks } from '../dictation/packs.ts'
-import { inCourse } from '../game/features.ts'
 import { SHELVES } from '../game/shop.ts'
 import { BLOCKS } from '../game/practice.ts'
 
@@ -65,13 +64,13 @@ export function contentStats(dev = false): ContentStats {
     return { shelf: s.shelf, icon: s.icon, name: s.name, packs: shelfPacks.length, ...count(shelfPacks.flatMap((p) => p.senses)) }
   }).filter((s) => s.packs > 0)
   const wild = count(wildSenses, wildExtra)
-  const readyDecks = DECKS.filter((d) => d.cards.length > 0 && inCourse('whoami'))
+  const readyDecks = DECKS.filter((d) => d.cards.length > 0)
   const stats: ContentStats = {
     total: count([...routeSenses, ...shopSenses, ...wildSenses], wildExtra),
     route: { ...count(routeSenses), cities: phases.length, bosses: phases.length, customs: Math.max(0, legs.length - 1), legs },
     shop: { ...count(shopSenses), packs: packs.length, decks: SHOP_DECKS.filter((d) => dev || !d.devOnly).length, shelves },
     school: {
-      trails: BLOCKS.school.filter((b) => b.id !== 'whoami' || inCourse('whoami')).length, wildcardCards: wild.cards, wildcardSentences: wild.sentences,
+      trails: BLOCKS.school.length, wildcardCards: wild.cards, wildcardSentences: wild.sentences,
       whoamiDecks: readyDecks.length, whoamiCards: readyDecks.reduce((sum, d) => sum + d.cards.length, 0),
     },
     dictations: { packs: dictationPacks.length, sentences: dictationPacks.reduce((sum, p) => sum + p.sentences.length, 0) },

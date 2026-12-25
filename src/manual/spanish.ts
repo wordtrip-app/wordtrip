@@ -5,6 +5,20 @@ import type { ManualTopic } from './topics.ts'
 // words of a topic (a city, an example, the language). The other topics are the same in both courses.
 
 const SPANISH_TOPICS: Record<string, { title?: string; bullets: string[] }> = {
+  'who-am-i': {
+    title: '🕵️ ¿Quién soy?',
+    bullets: [
+      'Jogo de adivinhar: a carta diz "Soy un lugar." e você descobre quem ela é com o mínimo de pistas em espanhol. Abre ao passar na 🛂 Aduana do B1.',
+      'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
+      '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta. A cada erro, um aviso diz quantas tentativas restam.',
+      'O 🔊 de cada pista lê a frase, e a carta virada mostra como se pronuncia a resposta (🔊 🐢 e IPA), o nome em português e, quando a palavra muda de país para país, os outros nomes. Travou? **Pular esta carta**, no fim da página, deixa a carta para o fim da rodada.',
+      'Vale escrever com ou sem *el* e *la*, com ou sem acento, e um errinho de digitação passa em nomes longos. O nome de qualquer país vale: nevera, refrigerador ou heladera.',
+      '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
+      '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
+      '**Baralhos:** 🍔 Comida é o presente da Aduana do B1. Os outros abrem um a um, vencendo o chefão das cidades 56, 62, 68, 74 e 80: primeiro 🛋️ Objetos de casa; depois 👩‍⚕️ Profissões, 🎬 Filmes e séries e 💼 Negócios e finanças, na ordem que você escolher; e por último 🏞️ Lugares do mundo hispânico, o mais difícil.',
+      '**Na 🏪 Lojinha:** Países 1 a 4, Capitais 1 e 2 e Literatura 2, com o botão **Traduzir** em cada pista.',
+    ],
+  },
   habilitacao: {
     bullets: [
       'O aquecimento de quem nunca estudou espanhol. O mapa já começa aberto, porque quem fala português entende as primeiras frases: faça as aulas quando quiser.',

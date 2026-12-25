@@ -174,8 +174,8 @@ export default function App() {
             <Route path="/funilaria" element={<Bodyshop />} />
             <Route path="/funilaria/:id" element={<BodyshopEdit />} />
             <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
-            <Route path="/who-am-i" element={<EnglishOnly title="🕵️ Who am I?"><FeatureGate id="whoami"><WhoAmI /></FeatureGate></EnglishOnly>} />
-            <Route path="/baralho/:id" element={<EnglishOnly title="🕵️ Who am I?"><ShopDeckRound /></EnglishOnly>} />
+            <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />
+            <Route path="/baralho/:id" element={<ShopDeckRound />} />
             <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
             <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
             <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />

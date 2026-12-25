@@ -1,7 +1,8 @@
 import type { SchoolLesson } from '../db/db.ts'
+import { isSpanish, routeId } from '../language.ts'
 import { canonical, levenshtein } from '../study/answer.ts'
 
-// 🕵️ Who am I?: guess the card from up to 10 clues in English. The clues hide behind numbered
+// 🕵️ Who am I?: guess the card from up to 10 clues in the language being studied (¿Quién soy? in Spanish). The clues hide behind numbered
 // buttons, shuffled every time, so the first one may be the hardest or the easiest. A card is worth
 // 10 points: the first clue is free, each extra clue costs 1 and each wrong guess costs 2. A right
 // guess wins what is left (at least 1); 3 wrong guesses or 0 points lose the card. Points are km
@@ -80,9 +81,14 @@ export const isLost = (opened: number, wrong: number) => wrong >= MAX_WRONG || (
 /** What a right guess wins now (never less than 1). */
 export const winPoints = (opened: number, wrong: number) => Math.max(1, pointsLeft(opened, wrong))
 
-const bare = (text: string) => canonical(text).replace(/^(the|a|an) /, '').replace(/[.'’]/g, '').replace(/-/g, ' ').replace(/\bsaint\b/g, 'st')
+/** Without the article, dots, hyphens and, in Spanish, accent marks (the ñ stays: it is a letter). */
+const bare = (text: string) => {
+  const plain = canonical(text).replace(/[.'’]/g, '').replace(/-/g, ' ')
+  if (!isSpanish) return plain.replace(/^(the|a|an) /, '').replace(/\bsaint\b/g, 'st')
+  return plain.replace(/[áéíóúü]/g, (c) => c.normalize('NFD')[0]).replace(/,/g, '').replace(/^(el|la|los|las|un|una|unos|unas) /, '')
+}
 
-/** Whether a guess names the card: exact (without "the", dots or case), or one slip in a long name. */
+/** Whether a guess names the card: exact (without the article, dots or case), or one slip in a long name. */
 export function isRightGuess(typed: string, card: Pick<WhoAmICard, 'answer' | 'accepted'>): boolean {
   const guess = bare(typed)
   if (!guess) return false
@@ -142,7 +148,7 @@ export const SECOND_DECK = 'home'
 export const LAST_DECK = 'places'
 export const FIRST_DECK_MILESTONE = 'customs:B1'
 /** The B2 cities whose boss lets the traveler open one more deck. */
-export const CHOICE_MILESTONES = ['en:b2:06', 'en:b2:12', 'en:b2:18', 'en:b2:24', 'en:b2:30']
+export const CHOICE_MILESTONES = ['en:b2:06', 'en:b2:12', 'en:b2:18', 'en:b2:24', 'en:b2:30'].map(routeId)
 
 /** Route number of a B2 milestone city (en:b2:06 → 56), for "na cidade 56". */
 export const milestoneCityNumber = (phaseId: string) => 50 + Number(phaseId.split(':')[2])

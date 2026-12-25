@@ -190,14 +190,14 @@ describe('shop, crowns and panel', () => {
     expect(new Set(dictationPacks.flatMap((p) => p.sentences.map((s) => s.text))).size).toBe(60)
   })
 
-  it('leaves the Who am I? out: no voucher, no crown and never the next part', () => {
-    expect(FEATURE_VOUCHERS.map((v) => v.feature)).toEqual(['radio'])
+  it('counts the ¿Quién soy?: its voucher, its six decks in the crowns and the part of the panel', () => {
+    expect(FEATURE_VOUCHERS.map((v) => v.feature)).toEqual(['radio', 'whoami'])
     const tests = crownTests({ route: routeCities(), attempts: [], lessons: [], packs: [] })
-    expect(tests.some((t) => t.id.startsWith('whoami'))).toBe(false)
-    expect(platinumGroups(tests, []).map((g) => g.id)).not.toContain('whoami')
+    expect(tests.filter((t) => t.id.startsWith('whoami-deck:'))).toHaveLength(6)
+    expect(platinumGroups(tests, []).find((g) => g.id === 'whoami')?.name).toBe('Baralhos do ¿Quién soy?')
     const trip = tripState([], 'zero')
     trip.beaten = new Set(featuresInOrder().map((f) => f.opens).filter((m) => m !== 'customs:B1'))
-    expect(nextFeature(trip)).toBeUndefined()
+    expect(nextFeature(trip)?.name).toBe('¿Quién soy?')
   })
 })
 
@@ -206,9 +206,9 @@ describe('manual', () => {
     for (const [id, edits] of Object.entries(SPANISH_EDITS)) for (const [from] of edits) expect(topicsSource.includes(from), `${id}: ${from}`).toBe(true)
   })
 
-  it('never says inglês outside the Who am I?', () => {
-    const topics = MANUAL.flatMap((g) => g.topics).filter((t) => t.id !== 'who-am-i')
-    const found = topics.flatMap((t) => [...t.bullets, ...(t.sections ?? []).flatMap((s) => s.bullets)].filter((b) => /inglês|Nova York|Tio Sam/.test(b)).map((b) => `${t.id}: ${b}`))
+  it('never says inglês nor the English name of the 🕵️ game', () => {
+    const topics = MANUAL.flatMap((g) => g.topics)
+    const found = topics.flatMap((t) => [...t.bullets, ...(t.sections ?? []).flatMap((s) => s.bullets)].filter((b) => /inglês|Nova York|Tio Sam|Who am I/.test(b)).map((b) => `${t.id}: ${b}`))
     expect(found).toEqual([])
   })
 })
