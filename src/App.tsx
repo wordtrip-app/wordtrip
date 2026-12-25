@@ -136,24 +136,24 @@ export default function App() {
             <Route path="/aduana/:cefr" element={<Customs />} />
             <Route path="/chefao-final" element={<FinalBoss />} />
             <Route path="/revisitar/:phaseId" element={<Revisit />} />
-            <Route path="/diario" element={<EnglishOnly title="📓 Diário"><Journal /></EnglishOnly>} />
-            <Route path="/diario/completar/:id" element={<EnglishOnly title="📓 Diário"><ExplorerForm /></EnglishOnly>} />
+            <Route path="/diario" element={<Journal />} />
+            <Route path="/diario/completar/:id" element={<ExplorerForm />} />
             <Route path="/diario/baralho/novo" element={<EnglishOnly title="📓 Diário"><DeckBuilder /></EnglishOnly>} />
             <Route path="/diario/baralho/recebido" element={<EnglishOnly title="📓 Diário"><DeckReceived /></EnglishOnly>} />
             <Route path="/diario/baralho/:id" element={<EnglishOnly title="📓 Diário"><DeckBuilder /></EnglishOnly>} />
-            <Route path="/porta-luvas" element={<EnglishOnly title="🧤 Porta-luvas"><FeatureGate id="glovebox"><Glovebox /></FeatureGate></EnglishOnly>} />
-            <Route path="/porta-luvas/:id" element={<EnglishOnly title="🧤 Porta-luvas"><FeatureGate id="glovebox"><DeckScreen /></FeatureGate></EnglishOnly>} />
-            <Route path="/diario/passeio/novo" element={<EnglishOnly title="📓 Diário"><TripNew /></EnglishOnly>} />
-            <Route path="/diario/passeio/:id" element={<EnglishOnly title="📓 Diário"><TripNew /></EnglishOnly>} />
+            <Route path="/porta-luvas" element={<FeatureGate id="glovebox"><Glovebox /></FeatureGate>} />
+            <Route path="/porta-luvas/:id" element={<FeatureGate id="glovebox"><DeckScreen /></FeatureGate>} />
+            <Route path="/diario/passeio/novo" element={<TripNew />} />
+            <Route path="/diario/passeio/:id" element={<TripNew />} />
             <Route path="/diario/desvio/novo" element={<Navigate to="/diario/passeio/novo" replace />} />
-            <Route path="/diario/desvio/:id" element={<EnglishOnly title="📓 Diário"><DetourView /></EnglishOnly>} />
+            <Route path="/diario/desvio/:id" element={<DetourView />} />
             <Route path="/painel" element={<Dashboard />} />
             <Route path="/garagem" element={<Garage />} />
             <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
             <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
-            <Route path="/caravana" element={<EnglishOnly title="🚌 Caravana"><FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate></EnglishOnly>} />
-            <Route path="/duelo" element={<EnglishOnly title="🚌 Caravana"><DuelScreen /></EnglishOnly>} />
-            <Route path="/duelo/novo" element={<EnglishOnly title="🚌 Caravana"><DuelScreen /></EnglishOnly>} />
+            <Route path="/caravana" element={<FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate>} />
+            <Route path="/duelo" element={<DuelScreen />} />
+            <Route path="/duelo/novo" element={<DuelScreen />} />
             <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />
             <Route path="/dicionario" element={<Dictionary />} />
             <Route path="/dicionario/:word" element={<Dictionary />} />
@@ -163,9 +163,9 @@ export default function App() {
             <Route path="/gramatica/livre" element={<FeatureGate id="grammar"><GrammarFree /></FeatureGate>} />
             <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
             <Route path="/coringas" element={<FeatureGate id="wildcards"><Wildcards /></FeatureGate>} />
-            <Route path="/oficina" element={<EnglishOnly title="🔧 Oficina"><FeatureGate id="workshop"><Workshop /></FeatureGate></EnglishOnly>} />
-            <Route path="/oficina/rival" element={<EnglishOnly title="🔧 Oficina"><FeatureGate id="workshop"><Rival /></FeatureGate></EnglishOnly>} />
-            <Route path="/oficina/ancoras" element={<EnglishOnly title="🔧 Oficina"><FeatureGate id="workshop"><Anchors /></FeatureGate></EnglishOnly>} />
+            <Route path="/oficina" element={<FeatureGate id="workshop"><Workshop /></FeatureGate>} />
+            <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
+            <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />
             <Route path="/ditado" element={<Dictation />} />
             <Route path="/ditado/livre" element={<DictationFree />} />
             <Route path="/favoritos" element={<Favorites />} />
@@ -176,16 +176,16 @@ export default function App() {
             <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
             <Route path="/who-am-i" element={<EnglishOnly title="🕵️ Who am I?"><FeatureGate id="whoami"><WhoAmI /></FeatureGate></EnglishOnly>} />
             <Route path="/baralho/:id" element={<EnglishOnly title="🕵️ Who am I?"><ShopDeckRound /></EnglishOnly>} />
-            <Route path="/radio" element={<EnglishOnly title="📻 Rádio"><FeatureGate id="radio"><Radio /></FeatureGate></EnglishOnly>} />
-            <Route path="/radio/nova" element={<EnglishOnly title="📻 Rádio"><FeatureGate id="radio"><RadioNew /></FeatureGate></EnglishOnly>} />
-            <Route path="/radio/:id" element={<EnglishOnly title="📻 Rádio"><FeatureGate id="radio"><RadioSong /></FeatureGate></EnglishOnly>} />
-          <Route path="/radio/:id/letra" element={<EnglishOnly title="📻 Rádio"><FeatureGate id="radio"><RadioLyrics /></FeatureGate></EnglishOnly>} />
-          <Route path="/radio/:id/ditado" element={<EnglishOnly title="📻 Rádio"><FeatureGate id="radio"><RadioDictation /></FeatureGate></EnglishOnly>} />
+            <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
+            <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
+            <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />
+          <Route path="/radio/:id/letra" element={<FeatureGate id="radio"><RadioLyrics /></FeatureGate>} />
+          <Route path="/radio/:id/ditado" element={<FeatureGate id="radio"><RadioDictation /></FeatureGate>} />
             <Route path="/ajustes" element={<Settings />} />
             <Route path="/manual" element={<Manual />} />
             <Route path="/dicas" element={<Tips />} />
             <Route path="/instalar" element={<Install />} />
-            <Route path="/sobre" element={<EnglishOnly title="ℹ️ Sobre"><About /></EnglishOnly>} />
+            <Route path="/sobre" element={<About />} />
             <Route path="/autoescola" element={<School />} />
             <Route path="/nivelamento" element={<EnglishOnly title="📝 Prova de nivelamento"><Placement /></EnglishOnly>} />
           </Routes>

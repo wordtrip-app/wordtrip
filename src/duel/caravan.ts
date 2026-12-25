@@ -1,4 +1,5 @@
 import { type StudyDay, isStudyDay } from '../db/db.ts'
+import { COURSE } from '../language.ts'
 import { localDate } from '../study/session.ts'
 
 // Caravana: the learner's WhatsApp study group. The app writes the invite and suggests a weekly
@@ -50,7 +51,7 @@ export function challengeProgress(challenge: WeeklyChallenge, days: StudyDay[], 
 export function caravanInvite(appUrl: string, name?: string): string {
   return [
     `🚐 Bora montar uma caravana no WordTrip?${name ? ` (convite de ${name})` : ''}`,
-    'É um app grátis para aprender inglês numa viagem de motorhome até Nova York, e funciona até sem internet.',
+    `É um app grátis para aprender ${COURSE.name} numa viagem de motorhome até ${COURSE.destination}, e funciona até sem internet.`,
     '',
     'Regras da caravana:',
     '• Todo domingo cada um posta o resumo da semana (fica no Painel), e quem rodou mais km puxa a fila.',
@@ -65,11 +66,11 @@ export function caravanInvite(appUrl: string, name?: string): string {
  *  day one, even before the rest of the Caravana. */
 export function appInvite(appUrl: string, name?: string): string {
   return [
-    `👋 Oi! Estou aprendendo inglês com o WordTrip e quero te convidar.${name ? ` (convite de ${name})` : ''}`,
+    `👋 Oi! Estou aprendendo ${COURSE.name} com o WordTrip e quero te convidar.${name ? ` (convite de ${name})` : ''}`,
     '',
-    '🚐 É um app grátis de vocabulário para quem fala português: você viaja de motorhome do Brasil até Nova York, com 80 cidades do básico ao avançado. Cada cidade traz palavras novas e um chefão no fim.',
+    `🚐 É um app grátis de vocabulário para quem fala português: você viaja de motorhome do Brasil até ${COURSE.destination}, com 80 cidades do básico ao avançado. Cada cidade traz palavras novas e um chefão no fim.`,
     '',
-    '• Cards com a definição em inglês e frases de exemplo, revisados na hora certa para você não esquecer.',
+    `• Cards com a definição em ${COURSE.name} e frases de exemplo, revisados na hora certa para você não esquecer.`,
     '• Trilhas de pronúncia, gramática, números e ditado.',
     '• Funciona sem internet e não pede e-mail nem senha.',
     '',

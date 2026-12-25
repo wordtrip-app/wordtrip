@@ -49,6 +49,7 @@ const PARTS: Feature[] = [
 /** What changes in the Spanish course. */
 const SPANISH_ABOUT: Partial<Record<FeatureId, string>> = {
   wildcards: 'Os outros sentidos de hacer, tener, echar e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
+  whoami: 'O jogo de adivinhar com o mínimo de pistas. Em preparo para o espanhol.',
   ipa: 'Os sons do espanhol comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
 }
 
@@ -101,11 +102,11 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
-/** The parts the Spanish course has: the ones that need no content of their own and the Autoescola trails. */
-const IN_SPANISH: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export', 'numbers', 'directions', 'wildcards', 'ipa', 'dictation', 'grammar']
+/** The one part the Spanish course doesn't have yet. */
+export const inCourse = (id: FeatureId): boolean => !(isSpanish && id === 'whoami')
 
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
-export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isSpanish || IN_SPANISH.includes(f.id)))
+export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && inCourse(f.id))
 
 /** Where a milestone falls along the route, to sort what opens. */
 export function milestoneOrder(m: Milestone): number {
@@ -121,7 +122,7 @@ export const featuresInOrder = () => [...FEATURES].sort((a, b) => milestoneOrder
 
 /** The next part still closed, in route order, for "Próxima: …" (one opened by a 🎫 voucher is skipped). */
 export function nextFeature(trip: TripState): Feature | undefined {
-  return featuresInOrder().find((f) => featureStatus(f, trip) !== 'open')
+  return featuresInOrder().find((f) => inCourse(f.id) && featureStatus(f, trip) !== 'open')
 }
 
 /**

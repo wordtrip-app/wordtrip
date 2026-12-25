@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
 import { useDevMode } from '../dev.ts'
+import { COURSE, isSpanish } from '../language.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // ℹ️ Sobre: what the app has to offer, told like an ad. Every number comes from the content
@@ -15,25 +16,25 @@ export default function About({ onStart }: { onStart?: () => void }) {
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
-  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {leg.cefr === 'A2' ? 'da' : 'pela'} {leg.name}</span>)
+  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isSpanish ? '' : leg.cefr === 'A2' ? 'da ' : 'pela '}{isSpanish ? leg.name.charAt(0).toLowerCase() + leg.name.slice(1) : leg.name}</span>)
   return (
     <section className="screen about">
       <img className="about-cover" src={cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={655} />
       <div>
         <p className="eyebrow">Bem-vindo ao WordTrip</p>
-        <h1>Do Brasil a Nova York, palavra por palavra <MotorhomeIcon /></h1>
+        <h1>Do Brasil a {COURSE.destination}, palavra por palavra <MotorhomeIcon /></h1>
       </div>
-      <p>No WordTrip você aprende <N>{s.total.words}</N> palavras do inglês em <N>{s.total.cards}</N> cards, um para cada significado, com mais de <N>{roughly(s.total.sentences)}</N> frases para treinar. Tudo nos famosos baralhos de memorização, que trazem cada palavra de volta na hora certa, antes de você esquecer.</p>
+      <p>No WordTrip você aprende <N>{s.total.words}</N> palavras do {COURSE.name} em <N>{s.total.cards}</N> cards, um para cada significado, com mais de <N>{roughly(s.total.sentences)}</N> frases para treinar. Tudo nos famosos baralhos de memorização, que trazem cada palavra de volta na hora certa, antes de você esquecer.</p>
 
       <h2>🗺️ A viagem</h2>
       {first && (
         <p>A jornada começa na sua cidade e atravessa <N>{first.cities}</N> cidades do {first.name}, com <N>{first.cards}</N> cards.
-          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> pelo {last.name}.</>}
+          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> {isSpanish ? 'na' : 'pelo'} {last.name}.</>}
           {' '}São <N>{s.route.cities}</N> cidades, <N>{s.route.bosses}</N> chefões e <N>{s.route.customs}</N> aduanas até o 🏆 Chefão Final.</p>
       )}
 
       <h2>🚗 Autoescola</h2>
-      <p><N>{s.school.trails}</N> trilhas para ir além das palavras: gramática, números, direções, pronúncia, ditado, palavras-coringa e o jogo Who am I?, com medalhas 🥇🥈🥉 em cada desafio.</p>
+      <p><N>{s.school.trails}</N> trilhas para ir além das palavras: gramática, números, direções, pronúncia, {isSpanish ? 'ditado e palavras-coringa' : 'ditado, palavras-coringa e o jogo Who am I?'}, com medalhas 🥇🥈🥉 em cada desafio.</p>
 
       <h2>🎛️ Painel do motorhome</h2>
       <p>Na lojinha do posto, <N>{s.shop.packs}</N> pacotes temáticos em <N>{s.shop.shelves.length}</N> prateleiras somam mais <N>{s.shop.cards}</N> cards{s.shop.decks > 0 && <>, além de <N>{s.shop.decks}</N> baralhos do Who am I? para jogar</>}. E ainda Revisões, Oficina para as palavras que travam, Hotel e Caravana para estudar com os amigos.</p>

@@ -89,7 +89,7 @@ export default function Customs() {
                 <ShareButton card={withArt(achievementCard('leg', leg.name), isSpanish ? null : traveler && { kind: 'leg', map: legMapPicture(leg.cefr), cefr: leg.cefr })} label="🛣️ Compartilhar o trecho" />
               </div>
               {next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {next.available ? phases.find((p) => p.id === next.phaseId)?.arrival : '🚧 As palavras desta cidade chegam numa próxima versão do app.'}</p>
-                : <p>🗽 Você chegou a {COURSE.destination}! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o {COURSE.name} da viagem inteira.</p>}
+                : <p>{COURSE.destinationIcon} Você chegou a {COURSE.destination}! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o {COURSE.name} da viagem inteira.</p>}
             </>
           )}
           {result.missed.length > 0 && (

@@ -1,4 +1,4 @@
-import { isCityId, isSpanish } from '../language.ts'
+import { isCityId } from '../language.ts'
 import { scenePicture } from '../components/pictures.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import { Fragment, useState, type ReactNode } from 'react'
@@ -213,8 +213,7 @@ export default function Dashboard() {
       <VocabularySize />
       <FuelStatement />
       {(tests.length > 0 || trails.length > 0) && <TestsCard tests={tests} trails={trails} route={route} />}
-      {/* The totals count the trails and packs, which only the English course has. */}
-      {!isSpanish && <Crowns />}
+      <Crowns />
       <PeriodReports />
     </section>
   )

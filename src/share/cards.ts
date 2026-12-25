@@ -1,6 +1,7 @@
 // Shareable cards: what each picture says. Kept apart from the drawing so it is easy to test.
 
 import { isMasterPack } from '../game/shop.ts'
+import { COURSE } from '../language.ts'
 
 /**
  * The app's own address, taken from where it is running, so shared links follow the site if it
@@ -62,7 +63,7 @@ export function postcardCard(city: { name: string; icon: string; landmark: strin
     eyebrow: `Cartão-postal · cidade ${city.number} de 80`,
     title: headline,
     lines: [city.landmark, ...(bossName ? [`Venci o chefão: ${bossName} ⚔️`] : [])],
-    text: `📮 ${headline} Sigo na minha viagem de motorhome aprendendo inglês com o WordTrip!${bossName ? ` Venci ${bossName}.` : ''} Bora junto? ${APP_URL}`,
+    text: `📮 ${headline} Sigo na minha viagem de motorhome aprendendo ${COURSE.name} com o WordTrip!${bossName ? ` Venci ${bossName}.` : ''} Bora junto? ${APP_URL}`,
     file: `wordtrip-${slug(city.name)}`,
   }
 }
@@ -76,7 +77,7 @@ export function stampCard(pack: { id: string; name: string; icon: string; boss: 
     eyebrow: 'Selo da lojinha',
     title: `Ganhei o selo ${pack.name}!`,
     lines: [master ? `Fui aprovado por ${pack.boss.name} 🥇` : `Venci o mini chefão: ${pack.boss.name} 🥇`],
-    text: `✉️ Ganhei o selo ${pack.name} no WordTrip! ${master ? 'Fui aprovado por' : 'Venci'} ${pack.boss.name} na minha viagem de motorhome aprendendo inglês. Bora junto? ${APP_URL}`,
+    text: `✉️ Ganhei o selo ${pack.name} no WordTrip! ${master ? 'Fui aprovado por' : 'Venci'} ${pack.boss.name} na minha viagem de motorhome aprendendo ${COURSE.name}. Bora junto? ${APP_URL}`,
     file: `wordtrip-selo-${slug(pack.name)}`,
   }
 }
@@ -94,7 +95,7 @@ export function weeklyCard(w: WeekSummary): ShareCard {
   return {
     emoji: '🚐',
     eyebrow: 'Resumo da semana',
-    title: `Rumo a Nova York, passando por ${w.city}`,
+    title: `Rumo a ${COURSE.destination}, passando por ${w.city}`,
     lines: [],
     stats: [
       { value: `${w.km}`, label: 'km na semana' },
@@ -102,7 +103,7 @@ export function weeklyCard(w: WeekSummary): ShareCard {
       { value: `${w.minutes} min`, label: 'de estudo' },
       { value: `${w.learned}`, label: 'palavras 🟢' },
     ],
-    text: `🚐 Minha semana no WordTrip: ${w.km} km rodados, ${w.minutes} min de estudo e ${w.streak} ${w.streak === 1 ? 'dia seguido' : 'dias seguidos'}. Estou em ${w.city}, rumo a Nova York! ${APP_URL}`,
+    text: `🚐 Minha semana no WordTrip: ${w.km} km rodados, ${w.minutes} min de estudo e ${w.streak} ${w.streak === 1 ? 'dia seguido' : 'dias seguidos'}. Estou em ${w.city}, rumo a ${COURSE.destination}! ${APP_URL}`,
     file: 'wordtrip-semana',
   }
 }
@@ -113,22 +114,22 @@ export function achievementCard(kind: Achievement, legName?: string): ShareCard 
   if (kind === 'license') {
     return {
       emoji: '🪪', eyebrow: 'Conquista', title: 'Tirei a CNH!',
-      lines: ['Passei na prova da Autoescola do WordTrip.', 'A estrada até Nova York está liberada.'],
-      text: `🪪 Tirei a CNH no WordTrip: passei na prova da Autoescola e agora vou de motorhome até Nova York aprendendo inglês! ${APP_URL}`,
+      lines: ['Passei na prova da Autoescola do WordTrip.', `A estrada até ${COURSE.destination} está liberada.`],
+      text: `🪪 Tirei a CNH no WordTrip: passei na prova da Autoescola e agora vou de motorhome até ${COURSE.destination} aprendendo ${COURSE.name}! ${APP_URL}`,
       file: 'wordtrip-cnh',
     }
   }
   if (kind === 'sharp-ear') {
     return {
       emoji: '👂', eyebrow: 'Conquista', title: 'Ouvido afiado!',
-      lines: ['Venci o Guarda-florestal na Trilha de IPA.', 'Conheço todos os sons do inglês.'],
-      text: `👂 Ganhei o selo Ouvido afiado no WordTrip: conheço todos os sons do inglês! ${APP_URL}`,
+      lines: ['Venci o Guarda-florestal na Trilha de IPA.', `Conheço todos os sons do ${COURSE.name}.`],
+      text: `👂 Ganhei o selo Ouvido afiado no WordTrip: conheço todos os sons do ${COURSE.name}! ${APP_URL}`,
       file: 'wordtrip-ouvido-afiado',
     }
   }
   return {
     emoji: '🛣️', eyebrow: 'Conquista', title: `Trecho concluído: ${legName ?? ''}`,
-    lines: ['Passei na aduana do trecho.', 'Mais um pedaço da viagem até Nova York!'],
+    lines: ['Passei na aduana do trecho.', `Mais um pedaço da viagem até ${COURSE.destination}!`],
     text: `🛣️ Terminei o trecho ${legName ?? ''} no WordTrip e passei na aduana! ${APP_URL}`,
     file: `wordtrip-trecho-${slug(legName ?? 'trecho')}`,
   }
@@ -136,7 +137,7 @@ export function achievementCard(kind: Achievement, legName?: string): ShareCard 
 
 /** The invite to install the app as a picture (developer mode): the message goes along with it. */
 export function appInviteCard(text: string): ShareCard {
-  return { emoji: '📲', eyebrow: 'Convite', title: 'Vem viajar comigo até Nova York!', lines: ['Aprendendo inglês palavra por palavra.'], text, file: 'wordtrip-convite' }
+  return { emoji: '📲', eyebrow: 'Convite', title: `Vem viajar comigo até ${COURSE.destination}!`, lines: [`Aprendendo ${COURSE.name} palavra por palavra.`], text, file: 'wordtrip-convite' }
 }
 
 /** The invite to the caravan group as a picture (developer mode). */
@@ -148,7 +149,7 @@ export function caravanInviteCard(text: string): ShareCard {
 export function duelInviteCard(name: string, score: number, total: number, link: string): ShareCard {
   return {
     emoji: '⚔️',
-    eyebrow: 'Duelo de inglês',
+    eyebrow: `Duelo de ${COURSE.name}`,
     title: `${name} te desafiou!`,
     lines: [`Fiz ${score} de ${total}. Consegue me vencer?`, 'Abra o link e responda às mesmas perguntas.'],
     text: `⚔️ Te desafio no WordTrip! Fiz ${score} de ${total} nas palavras da minha viagem. Responda às mesmas perguntas e veja quem ganha: ${link}`,
@@ -161,7 +162,7 @@ export function duelResultCard(me: string, mine: number, them: string, theirs: n
   const verdict = mine > theirs ? 'Venci o duelo! 🏆' : mine < theirs ? `${them} venceu desta vez. Quero revanche!` : 'Deu empate! 🤝'
   return {
     emoji: mine > theirs ? '🏆' : mine < theirs ? '⚔️' : '🤝',
-    eyebrow: 'Duelo de inglês',
+    eyebrow: `Duelo de ${COURSE.name}`,
     title: `${me} ${mine} × ${theirs} ${them}`,
     lines: [verdict],
     text: `⚔️ Duelo no WordTrip: ${me} ${mine} × ${theirs} ${them}. ${verdict} ${APP_URL}`,
@@ -171,4 +172,4 @@ export function duelResultCard(me: string, mine: number, them: string, theirs: n
 
 /** The message that goes before a shared deck's file, so a friend knows what it is and how to use it. */
 export const deckInvite = (name: string, words: number): string =>
-  `Oi! 👋 Montei o baralho “${name}” no WordTrip, o app que uso para aprender inglês viajando de motorhome, e quero dividir com você: ${words === 1 ? '1 palavra' : `${words} palavras`} com frases, significados e traduções.\n\n1. Abra o app (é grátis): ${APP_URL}\n2. Salve o arquivo do baralho que mando junto.\n3. No app, vá em 📓 Diário → 📂 Carregar baralho recebido.`
+  `Oi! 👋 Montei o baralho “${name}” no WordTrip, o app que uso para aprender ${COURSE.name} viajando de motorhome, e quero dividir com você: ${words === 1 ? '1 palavra' : `${words} palavras`} com frases, significados e traduções.\n\n1. Abra o app (é grátis): ${APP_URL}\n2. Salve o arquivo do baralho que mando junto.\n3. No app, vá em 📓 Diário → 📂 Carregar baralho recebido.`

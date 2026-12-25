@@ -1,10 +1,14 @@
+import { SPANISH_STOPWORDS } from '../content/es/commonWords.ts'
+import { wordPattern } from '../dictionary/lemmatize.ts'
+import { pickSpanishLemma } from '../dictionary/spanish.ts'
+import { isSpanish } from '../language.ts'
 import type { Light } from '../study/scheduler.ts'
 
 // "Desvio": the learner pastes a text (article, news, lyrics…) and the app filters out the words
 // they already know, leaving a list of words to learn from that text. Pure functions, no DB.
 
 /** Very common function words that would only add noise to the list. */
-const STOPWORDS = new Set(
+const STOPWORDS = new Set(isSpanish ? SPANISH_STOPWORDS :
   `a an the and or but if then so than that this these those there here of in on at to for from by with
   about as into over under up down out off i me my mine you your yours he him his she her hers it its we
   us our ours they them their theirs who whom whose which what when where why how is am are was were be
@@ -53,7 +57,7 @@ export interface AnalyzeHelpers {
 export function splitSentences(text: string): string[] {
   return text
     .replace(/\s+/g, ' ')
-    .split(/(?<=[.!?])\s+(?=["“A-Z0-9])/)
+    .split(isSpanish ? /(?<=[.!?])\s+(?=["“«¿¡—A-ZÁÉÍÓÚÑ0-9])/ : /(?<=[.!?])\s+(?=["“A-Z0-9])/)
     .map((s) => s.trim())
     .filter(Boolean)
 }
@@ -61,6 +65,7 @@ export function splitSentences(text: string): string[] {
 /** Picks the base form to study: "soaring" → soar, but "news" stays "news". */
 export function pickLemma(word: string, bases: string[]): string | undefined {
   if (bases.length === 0) return undefined
+  if (isSpanish) return pickSpanishLemma(word, bases)
   const w = word.toLowerCase()
   const inflected = /(ing|ed)$/.test(w)
   if (bases.includes(w) && !inflected) return w
@@ -68,15 +73,22 @@ export function pickLemma(word: string, bases: string[]): string | undefined {
   return others.length ? others.sort((a, b) => a.length - b.length)[0] : bases[0]
 }
 
+/** The words of the text written in lowercase somewhere: they are not names. */
+const lowercaseWords = (text: string): string[] =>
+  isSpanish ? (text.match(wordPattern()) ?? []).filter((w) => w[0] === w[0].toLowerCase()) : (text.match(/\b[a-z][a-z'’-]*/g) ?? [])
+
+/** Whether the text used a form of a verb: moving, decided; hablando, decidió (the base is a verb). */
+const isVerbForm = (word: string, lemma: string) => lemma !== word && (isSpanish ? /[aeií]r(?:se)?$/.test(lemma) : /(ing|ed)$/.test(word))
+
 export function analyzeText(text: string, helpers: AnalyzeHelpers): Analysis {
   const sentences = splitSentences(text)
-  const lowercaseSeen = new Set((text.match(/\b[a-z][a-z'’-]*/g) ?? []).map((w) => w.toLowerCase()))
+  const lowercaseSeen = new Set(lowercaseWords(text).map((w) => w.toLowerCase()))
   const counts = new Map<string, { count: number; sentence: string; posHint?: 'v' }>()
   const unknown = new Set<string>()
   let totalWords = 0
 
   for (const sentence of sentences) {
-    const re = /[A-Za-z][A-Za-z'’-]*/g
+    const re = wordPattern()
     let first = true
     for (let m = re.exec(sentence); m; m = re.exec(sentence)) {
       const token = m[0].replace(/[’]/g, "'").replace(/'s$/, '')
@@ -93,7 +105,7 @@ export function analyzeText(text: string, helpers: AnalyzeHelpers): Analysis {
         if (!capitalized) unknown.add(lower)
         continue
       }
-      const verbForm = lemma !== lower && /(ing|ed)$/.test(lower) ? ('v' as const) : undefined
+      const verbForm = isVerbForm(lower, lemma) ? ('v' as const) : undefined
       const entry = counts.get(lemma)
       if (entry) {
         entry.posHint ??= verbForm

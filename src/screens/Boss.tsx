@@ -476,7 +476,7 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             ) : next ? (
               <p>🚧 Próxima parada: <strong>{next.icon} {next.name}</strong>. As palavras dessa cidade chegam numa próxima versão do app.</p>
             ) : (
-              <p>🗽 Você chegou a {COURSE.destination}! A viagem inteira está completa.</p>
+              <p>{COURSE.destinationIcon} Você chegou a {COURSE.destination}! A viagem inteira está completa.</p>
             )}
           </>
         ) : (

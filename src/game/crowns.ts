@@ -1,10 +1,11 @@
-import { isCityId } from '../language.ts'
+import { isCityId, isSpanish } from '../language.ts'
 import type { City } from '../content/types.ts'
 import type { BossAttempt, SchoolLesson } from '../db/db.ts'
 import { CHALLENGES as DIRECTIONS, directionsLessonId } from '../directions/trail.ts'
 import { EXAM_ID, EXAM_QUESTIONS } from '../school/quiz.ts'
 import { CITY_BOSS_QUESTIONS } from './boss.ts'
 import { CUSTOMS_QUESTIONS, customsId } from './customs.ts'
+import { inCourse } from './features.ts'
 import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalRoundId, finalTrophy } from './finalBoss.ts'
 import { PACK_BOSS_QUESTIONS, packBossId, SHELVES, shelfInfo } from './shop.ts'
 import type { Shelf } from '../content/types.ts'
@@ -24,7 +25,7 @@ export const TRAIL_DEFAULT_SIZE = 10
 /** Weight of each block in the 💯 bar (they add up to 1). */
 export const COMPLETION_BLOCKS = [
   { id: 'trip', icon: '🗺️', name: 'Viagem', weight: 0.6, about: 'Chefões das cidades, Aduanas e Chefão Final' },
-  { id: 'school', icon: '🏫', name: 'Autoescola e trilhas', weight: 0.25, about: 'CNH, mini chefões das trilhas e baralhos do Who am I?' },
+  { id: 'school', icon: '🏫', name: 'Autoescola e trilhas', weight: 0.25, about: isSpanish ? 'CNH e mini chefões das trilhas' : 'CNH, mini chefões das trilhas e baralhos do Who am I?' },
   { id: 'shop', icon: '🏪', name: 'Lojinha', weight: 0.15, about: 'Mini chefões dos pacotes (pacote não comprado conta 0%)' },
 ] as const
 
@@ -98,6 +99,7 @@ export const whoAmITestId = (deckId: string) => `whoami-deck:${deckId}`
 
 /** The Who am I? decks that have cards (the shop's too, once out for everyone), with their score as a share of the ceiling. */
 function whoAmITests(lessons: SchoolLesson[], shopDecks: WhoAmIDeck[]): CrownTest[] {
+  if (!inCourse('whoami')) return []
   const records = cardRecords(lessons)
   return [...DECKS, ...shopDecks].filter((d) => d.cards.length).map((d) => {
     const best = deckScore(d, records) / deckCeiling(d)
@@ -123,7 +125,7 @@ export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): Pla
     { id: 'final', icon: '🏆', name: 'Chefão Final (os 2 rounds)', gold: finalTrophy(attempts) ? 1 : 0, total: 1 },
     // The CNH counts once, as the first line inside the Autoescola.
     { id: 'school', icon: '🥇', name: 'Mini chefões da Autoescola', ...count(school), parts: partsOf(school) },
-    { id: 'whoami', icon: '🕵️', name: 'Baralhos do Who am I?', ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) },
+    ...(inCourse('whoami') ? [{ id: 'whoami', icon: '🕵️', name: 'Baralhos do Who am I?', ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) }] : []),
     { id: 'packs', icon: '🏪', name: 'Mini chefões da lojinha', ...count(shop), parts: partsOf(shop) },
   ]
 }

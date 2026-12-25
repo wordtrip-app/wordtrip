@@ -672,7 +672,7 @@ function LanguageSwitch() {
         options={[{ value: 'en', label: 'Inglês' }, { value: 'es', label: 'Espanhol' }]}
         onChange={(to) => { if (to !== LANGUAGE) switchLanguage(to) }}
       />
-      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção: as 80 cidades estão prontas, e as partes que faltam mostram 🚧 Em preparo.</MoreText>
+      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos, e as partes que faltam mostram 🚧 Em preparo.</MoreText>
     </div>
   )
 }

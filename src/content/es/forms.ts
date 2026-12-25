@@ -37,6 +37,13 @@ export function spanishPlural(word: string): string {
   return `${word}es`
 }
 
+/** The likely gender of a noun, from its ending: la ventana, la canción, la ciudad; el libro, el problema, el viaje. */
+export function guessGender(noun: string): 'm' | 'f' {
+  const word = noun.toLowerCase().split(' ')[0]
+  if (/(?:[eo]ma|grama|ista|día|mapa|planeta)$/.test(word)) return 'm'
+  return /(?:a|ción|sión|dad|tad|tud|umbre|itis|triz)$/.test(word) ? 'f' : 'm'
+}
+
 /** Nouns used only in the singular: one word for many people or things. */
 export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar', 'salud', 'sangre', 'suerte', 'paz',
   'hambre', 'sed', 'fe', 'calor', 'humor', 'naturaleza', 'norte', 'sur', 'oeste',

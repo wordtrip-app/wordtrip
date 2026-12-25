@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import { APP_URL, withAppLink, type ShareCard } from './cards.ts'
 import { drawArt } from './drawArt.ts'
 
@@ -90,7 +91,7 @@ export function drawCard(card: ShareCard): HTMLCanvasElement {
 
   ctx.fillStyle = '#ccfbf1'
   ctx.font = `500 34px ${FONT}`
-  ctx.fillText('De motorhome até Nova York, aprendendo inglês', W / 2, H - 95)
+  ctx.fillText(`De motorhome até ${COURSE.destination}, aprendendo ${COURSE.name}`, W / 2, H - 95)
   ctx.font = `400 28px ${FONT}`
   ctx.fillText(APP_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, H - 50)
   return canvas

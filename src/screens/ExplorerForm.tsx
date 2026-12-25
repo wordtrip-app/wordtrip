@@ -15,6 +15,7 @@ import { newSkeleton, skeletonOfWord, skeletonProblems, wordOfSkeleton, type Ske
 import { deletePicture } from '../pictures/store.ts'
 import { LEAVE_UNSAVED_WARNING, mayLeave, useExamGuard } from '../game/examGuard.ts'
 import { useAccent } from '../favorites/useAccent.ts'
+import { COURSE } from '../language.ts'
 
 /** Completes an inbox word (or edits one) in the "esqueleto do card", or picks the route's sense. */
 export default function ExplorerForm() {
@@ -80,7 +81,7 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
     <section className="screen" onInput={() => setTouched(true)} onClick={() => setTouched(true)}>
       <h1>Completar a palavra <InfoIcon>
         Monte o seu card como ele aparece no estudo: a palavra e a tradução, a frase (a palavra vira a lacuna), o significado
-        em inglês e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
+        em {COURSE.name} e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
         Até 3 frases: no estudo, o card mostra uma de cada vez, como os cards da rota.<br />
         Os links 🔎 Wiktionary e 🌐 Google Tradutor abrem sites de fora do app, que ajudam a achar o significado, a IPA e a tradução.
       </InfoIcon></h1>
@@ -93,7 +94,7 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
         </div>
       )}
 
-      {!dict && status !== 'checking' && (
+      {status !== 'ready' && status !== 'checking' && (
         <div className="card">
           <DictionaryDownload status={status} onDownload={download} />
           <p className="muted">Sem o dicionário, você ainda pode escrever o significado no card.</p>

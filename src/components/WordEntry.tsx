@@ -53,9 +53,8 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
     const card = senseId ? await db.cards.where('senseId').equals(senseId).first() : undefined
     return { entry, card }
   }, [lemma])
-  // A word outside the route and the packs, found in the dictionary: it can go to the Diário (which
-  // the Spanish course does not have yet).
-  const canSave = !isSpanish && routeSenses.length === 0 && senses.length > 0 && journal !== undefined && !journal.entry
+  // A word outside the route and the packs, found in the dictionary: it can go to the Diário.
+  const canSave = routeSenses.length === 0 && senses.length > 0 && journal !== undefined && !journal.entry
 
   // Goes to the Diário's inbox with the sentence of the card; the learner completes it later.
   async function addToJournal() {
@@ -174,7 +173,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
       })}
 
       <p className="dict-links">
-        {!isSpanish && routeSenses.length > 0 && journal !== undefined && !journal.entry && <button className="link" onClick={() => void addOtherSense()}>+ Diário de bordo (outro sentido)</button>}
+        {routeSenses.length > 0 && journal !== undefined && !journal.entry && <button className="link" onClick={() => void addOtherSense()}>+ Diário de bordo (outro sentido)</button>}
         {compact && <Link to={`/dicionario/${encodeURIComponent(lemma)}`}>Abrir no Dicionário</Link>}
         <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">Wiktionary (online) ↗</a>
       </p>

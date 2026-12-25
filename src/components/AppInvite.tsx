@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { db } from '../db/db.ts'
 import { appInvite } from '../duel/caravan.ts'
+import { COURSE } from '../language.ts'
 import { APP_URL, appInviteCard } from '../share/cards.ts'
 import { scenePicture } from './pictures.ts'
 import ShareButton from './ShareButton.tsx'
@@ -21,7 +22,7 @@ export default function AppInvite() {
   return (
     <div className="card">
       <h2>📲 Convide um amigo para o WordTrip</h2>
-      <p className="muted">Mande o app para quem também quer aprender inglês. A mensagem leva um resumo do app e o link para instalar.</p>
+      <p className="muted">Mande o app para quem também quer aprender {COURSE.name}. A mensagem leva um resumo do app e o link para instalar.</p>
       <pre className="invite-preview">{invite}</pre>
       {traveler
         ? <ShareButton card={{ ...appInviteCard(invite), art: { kind: 'invite', scene, traveler } }} label="📤 Enviar o convite" />

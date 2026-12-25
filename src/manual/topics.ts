@@ -16,7 +16,7 @@ import { PENALTY, WRONG_ANSWER_CAP } from '../study/scoring.ts'
 import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
 import { isSpanish } from '../language.ts'
 import { plain, type ManualEntry } from './search.ts'
-import { SPANISH_TOPICS } from './spanish.ts'
+import { inSpanish } from './spanish.ts'
 
 // The in-app manual (screen "📘 Manual"): groups of short topics, each a few bullets.
 // It explains how the app works today: no history, no "this changed in version X".
@@ -516,7 +516,9 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           {
             title: '🎫 VIP',
             bullets: [
-              `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Comida) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
+              isSpanish
+                ? `Um voucher abre o 📻 Rádio antes da hora, por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽. É só um atalho: sem voucher, ele abre pelo mapa.`
+                : `Aparece com a CNH: vouchers que abrem uma peça antes da hora. 📻 Rádio por ${fmt(FEATURE_VOUCHERS[0].price)} ⛽ e 🕵️ Who am I? (com o baralho Comida) por ${fmt(FEATURE_VOUCHERS[1].price)} ⛽. Com o Who am I? aberto, cada baralho pronto custa ${fmt(DECK_VOUCHER_PRICE)} ⛽, sem gastar as escolhas do mapa. É só um atalho: sem voucher, tudo abre pelo mapa.`,
             ],
           },
         ],
@@ -961,7 +963,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
 ]
 
 export const MANUAL = isSpanish
-  ? ENGLISH_MANUAL.map((group) => ({ ...group, topics: group.topics.map((topic): ManualTopic => ({ ...topic, ...SPANISH_TOPICS[topic.id] })) }))
+  ? ENGLISH_MANUAL.map((group) => ({ ...group, topics: group.topics.map(inSpanish) }))
   : ENGLISH_MANUAL
 
 /** The id a topic gets on the screen (also its anchor). */

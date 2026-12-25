@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
 import { useEffect, useState } from 'react'
@@ -88,7 +89,7 @@ export default function Rival() {
         <h1>{RIVAL.icon} {RIVAL.name} te desafiou!</h1>
         <div className="card">
           <p className="rival-taunt">“{taunt(challenge.round, senses.map((s) => s.lemma))}”</p>
-          <p>São as <strong>{senses.length} palavras</strong> que você mais tem errado. Leia a frase em português e digite a palavra que falta em inglês. Acertando {Math.round(RIVAL_PASS * 100)}%, você ganha <strong>{RIVAL_FUEL} ⛽</strong> e uma conquista no Mural. Pode tentar quantas vezes quiser; as palavras continuam nas revisões normais.</p>
+          <p>São as <strong>{senses.length} palavras</strong> que você mais tem errado. Leia a frase em português e digite a palavra que falta em {COURSE.name}. Acertando {Math.round(RIVAL_PASS * 100)}%, você ganha <strong>{RIVAL_FUEL} ⛽</strong> e uma conquista no Mural. Pode tentar quantas vezes quiser; as palavras continuam nas revisões normais.</p>
           <button className="button primary" onClick={accept}>⚔️ Aceitar o desafio</button>
           <Link className="button" to="/oficina">Agora não</Link>
         </div>

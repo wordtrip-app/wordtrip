@@ -16,6 +16,7 @@ import { explorerSenseId, POS_FROM_DICT, senseOfEntry } from '../explorer/explor
 import { gapOf, newSkeleton, sentenceWords, skeletonProblems, wordOfSkeleton, type Skeleton } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { mayLeave, useExamGuard } from '../game/examGuard.ts'
+import { COURSE } from '../language.ts'
 import { lightOf, type Light } from '../study/scheduler.ts'
 import { createTripDeck, discardTripDraft, saveTripDraft, type TripPick } from '../trip/store.ts'
 import { countWords, cutWords, rankWords, TRIP_LIST_STEP, TRIP_PRESETS, TRIP_TITLE_MAX, TRIP_WORD_LIMIT, tripDeckName, tripTitle } from '../trip/trip.ts'
@@ -51,7 +52,8 @@ export default function TripNew() {
   if (tripId !== undefined && !trip) {
     return <section className="screen"><p>Passeio não encontrado.</p><Link className="button" to="/diario">Voltar ao Diário</Link></section>
   }
-  if (!dictionary.dict) {
+  // Spanish always has the course's words, but a text needs the whole dictionary.
+  if (!dictionary.dict || dictionary.status !== 'ready') {
     return (
       <section className="screen">
         <h1>🛣️ Fazer um passeio</h1>
@@ -235,7 +237,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
       <section className="screen">
         <p><Link to="/diario">‹ Diário</Link></p>
         <h1>🛣️ Fazer um passeio <InfoIcon>
-          Cole um texto ou PDF em inglês (até {TRIP_WORD_LIMIT.toLocaleString('pt-BR')} palavras) de um assunto que você gosta. O app tira as palavras
+          Cole um texto ou PDF em {COURSE.name} (até {TRIP_WORD_LIMIT.toLocaleString('pt-BR')} palavras) de um assunto que você gosta. O app tira as palavras
           que você já sabe ou estuda e mostra as novas, das que mais aparecem no texto para as outras. Você escolhe de {DECK_MIN} a {DECK_MAX} e
           elas viram um baralho do 🧤 Porta-luvas com o nome do texto. As que sobrarem ficam nas 📋 Sobras do texto, para o próximo baralho.
         </InfoIcon></h1>
@@ -243,7 +245,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
           <label htmlFor="trip-title"><strong>Título</strong></label>
           <input id="trip-title" value={title} maxLength={TRIP_TITLE_MAX} onChange={(e) => setTitle(e.target.value)} placeholder={placeholder} />
           <p className="muted small-note">Até {TRIP_TITLE_MAX} letras. Em branco, fica “{placeholder}”.</p>
-          <label htmlFor="trip-text"><strong>Texto</strong> <span className="muted">(em inglês)</span></label>
+          <label htmlFor="trip-text"><strong>Texto</strong> <span className="muted">(em {COURSE.name})</span></label>
           <textarea id="trip-text" value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Cole uma notícia, um artigo, um capítulo…" />
           <p className={`small-note ${typedWords > TRIP_WORD_LIMIT ? 'warning' : 'muted'}`}>
             {typedWords.toLocaleString('pt-BR')} de {TRIP_WORD_LIMIT.toLocaleString('pt-BR')} palavras
@@ -279,10 +281,10 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
         <summary><strong>❓ Como usar</strong></summary>
         <ul>
           <li>Escolha de {DECK_MIN} a {DECK_MAX} palavras: elas viram o baralho “{nextDeck}” no 🧤 Porta-luvas.</li>
-          <li>Ordem: as que mais aparecem no texto, depois as que o app já traduz, depois as mais comuns em inglês. Nomes próprios ficam de fora.</li>
+          <li>Ordem: as que mais aparecem no texto, depois as que o app já traduz, depois as mais comuns em {COURSE.name}. Nomes próprios ficam de fora.</li>
           <li>O app propõe o card de cada palavra (o primeiro sentido do dicionário e a frase do texto). ✏️ abre o esqueleto do card para conferir ou mudar.</li>
           <li>📍 = a palavra já está numa cidade: você estuda o card da rota, adiantado.</li>
-          <li>Palavra que o dicionário não tem fica em vermelho: abra ✏️ e escreva o significado em inglês.</li>
+          <li>Palavra que o dicionário não tem fica em vermelho: abra ✏️ e escreva o significado em {COURSE.name}.</li>
           <li>As que você não escolher ficam nas 📋 Sobras deste texto, para o próximo baralho. Elas não vão para os 🔖 Achados.</li>
         </ul>
       </details>

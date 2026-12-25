@@ -6,11 +6,13 @@ import type { Accent } from '../db/db.ts'
 import { canSpeak, speak } from '../study/speech.ts'
 
 type Row = [label: string, shown: string]
+/** What the table reads from a card. */
+type Word = Pick<Sense, 'lemma' | 'pos' | 'gender' | 'ipaUS'>
 
 const FORM_LABEL: Record<string, string> = { 'es:a:fs': 'Feminino', 'es:a:mp': 'Plural', 'es:a:fp': 'Fem. plural', 'es:a:short': 'Antes do nome' }
 
 /** The rows of a Spanish word: the article and plural of a noun, the forms of an adjective or a verb. */
-function rowsOf(sense: Sense): { title: string; badge?: string; irregular?: boolean; rows: Row[]; more?: Row[] } | null {
+function rowsOf(sense: Word): { title: string; badge?: string; irregular?: boolean; rows: Row[]; more?: Row[] } | null {
   const { lemma, pos } = sense
   if (pos === 'noun') {
     // Feminine nouns that start with a stressed a take "el" in the singular: el agua, las aguas.
@@ -36,7 +38,7 @@ function rowsOf(sense: Sense): { title: string; badge?: string; irregular?: bool
 }
 
 /** "Mais sobre a palavra" of a Spanish card: its forms with audio and IPA. */
-export default function SpanishFormsTable({ sense, accent }: { sense: Sense; accent: Accent }) {
+export default function SpanishFormsTable({ sense, accent }: { sense: Word; accent: Accent }) {
   const forms = rowsOf(sense)
   const voice = canSpeak()
   const list = (rows: Row[]) => (

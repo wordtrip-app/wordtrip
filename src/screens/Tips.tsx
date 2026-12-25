@@ -28,9 +28,8 @@ const TIPS = [
   },
   {
     icon: '👂',
-    englishOnly: true,
-    title: 'Aprenda a ouvir os sons do inglês',
-    text: 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
+    title: `Aprenda a ouvir os sons do ${COURSE.name}`,
+    text: isSpanish ? 'O espanhol parece fácil porque lembra o português, e é aí que mora o sotaque: o rr que treme, o j raspado, as vogais que nunca são nasais. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ˈpero/) e perceber a diferença entre "pero" e "perro".' : 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
   },
   {
     icon: '🤝',
@@ -67,7 +66,7 @@ export default function Tips() {
       <p className="muted">Algumas dicas para aproveitar o WordTrip ao máximo e chegar a {COURSE.destination}.</p>
       <div className="card">
         <ul className="intro-list tips">
-          {TIPS.filter((t) => !(isSpanish && t.englishOnly)).map((t) => (
+          {TIPS.map((t) => (
             <li key={t.title}>
               <span aria-hidden="true">{t.icon}</span>
               <span><strong>{t.title}.</strong> {t.text}</span>

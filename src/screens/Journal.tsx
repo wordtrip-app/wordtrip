@@ -10,6 +10,7 @@ import { DECK_MIN, DECK_SHELVES, decksOf, draftsOf, leftoverCount, shelfGroups, 
 import { deleteTrip } from '../trip/store.ts'
 import { useFeature } from '../game/useTrip.ts'
 import { captureWord, deleteEntry, explorerSenseId, groupByLetter, senseOfEntry } from '../explorer/explorer.ts'
+import { COURSE } from '../language.ts'
 import { lightOf } from '../study/scheduler.ts'
 
 /** "Diário de bordo": words the learner found on their own (Explorer mode). */
@@ -73,7 +74,7 @@ export default function Journal() {
       <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
         <h2>✍️ Encontrou uma palavra nova?</h2>
         <MoreText>Num podcast, série ou leitura. Anote agora e complete depois, se estiver com pressa.</MoreText>
-        <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="Palavra em inglês" aria-label="Palavra em inglês" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+        <input value={word} onChange={(e) => setWord(e.target.value)} placeholder={`Palavra em ${COURSE.name}`} aria-label={`Palavra em ${COURSE.name}`} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
         <textarea value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Frase onde você viu (opcional)" aria-label="Frase onde você viu" rows={2} />
         <p className="muted small-note">Se a frase tiver a palavra, ela vira a lacuna do card.</p>
         <div className="row">
@@ -119,7 +120,7 @@ export default function Journal() {
 
       <div className="card">
         <h2>🛣️ Fazer um passeio</h2>
-        <MoreText>Cole um texto ou PDF em inglês (até 1.500 palavras) de um assunto que você gosta e transforme as palavras novas dele em baralhos sobre o assunto.</MoreText>
+        <MoreText>Cole um texto ou PDF em {COURSE.name} (até 1.500 palavras) de um assunto que você gosta e transforme as palavras novas dele em baralhos sobre o assunto.</MoreText>
         <Link className="button" to="/diario/passeio/novo">Importar um texto ›</Link>
         {radio === 'open' && <p className="muted small-note">🎵 Música? Use o <Link to="/radio">📻 Rádio</Link>, feito para letras.</p>}
         {detours && detours.length > 0 && (

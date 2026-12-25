@@ -1,9 +1,13 @@
+import { guessGender } from '../content/es/forms.ts'
+import { conjugate } from '../content/es/verbs.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
 import { synonymPt } from '../content/wordPt.ts'
 import type { Accent, ExplorerWord } from '../db/db.ts'
 import type { DictSense } from '../dictionary/dictionary.ts'
 import { IRREGULAR_VERBS } from '../dictionary/irregular.ts'
+import { wordPattern } from '../dictionary/lemmatize.ts'
+import { COURSE, isSpanish } from '../language.ts'
 import { makeGap, POS_FROM_DICT } from './explorer.ts'
 
 // The "esqueleto do card": the learner builds their own card in the same layout as the study
@@ -38,8 +42,10 @@ export interface Skeleton {
   definition: string
   meaningPt: string
   pos: PartOfSpeech
-  /** Only for verbs; filled by `guessVerbForms` and editable. */
+  /** Only for English verbs; filled by `guessVerbForms` and editable. The Spanish ones come from the app's conjugation. */
   forms?: VerbForms
+  /** Only for Spanish nouns: guessed from the ending, for the learner to check. */
+  gender?: 'm' | 'f'
   synonyms: string[]
   synonym: string
   synonymPt: string
@@ -49,7 +55,7 @@ export interface Skeleton {
 
 /** The words of a sentence, with where each one starts (for tapping the blank). */
 export function sentenceWords(sentence: string): { word: string; at: number }[] {
-  const re = /[A-Za-z][A-Za-z'’-]*/g
+  const re = wordPattern()
   const out: { word: string; at: number }[] = []
   for (let m = re.exec(sentence); m; m = re.exec(sentence)) out.push({ word: m[0], at: m.index })
   return out
@@ -114,11 +120,17 @@ export function guessVerbForms(lemma: string, regular = false): VerbForms {
   }
 }
 
-/** What still blocks saving: the meaning in English and a first sentence with its blank. */
+/** What the app fills in once the class of the word is known: an English verb's forms, a Spanish noun's gender. */
+export function withPos(s: Skeleton, pos: PartOfSpeech): Skeleton {
+  if (isSpanish) return { ...s, pos, gender: pos === 'noun' ? (s.gender ?? guessGender(s.lemma.trim())) : undefined }
+  return { ...s, pos, forms: pos === 'verb' ? (s.forms ?? guessVerbForms(s.lemma)) : s.forms }
+}
+
+/** What still blocks saving: the meaning in the course's language and a first sentence with its blank. */
 export function skeletonProblems(s: Skeleton): string[] {
   const problems: string[] = []
   if (!s.lemma.trim()) problems.push('Escreva a palavra.')
-  if (!s.definition.trim()) problems.push('Escreva o significado em inglês.')
+  if (!s.definition.trim()) problems.push(`Escreva o significado em ${COURSE.name}.`)
   if (!s.sentences[0]?.text.trim()) problems.push('Escreva uma frase com a palavra.')
   s.sentences.forEach((sentence, i) => {
     if (sentence.text.trim() && !gapOf(sentence, s.lemma)) problems.push(`Frase ${i + 1}: toque na palavra que vira a lacuna.`)
@@ -146,6 +158,7 @@ export function wordOfSkeleton(s: Skeleton): ExplorerWord {
     synonyms: synonyms.slice(0, 4),
     ipa: s.ipa.trim().replace(/^\/|\/$/g, '') || undefined,
     forms: s.pos === 'verb' ? s.forms : undefined,
+    gender: s.pos === 'noun' ? s.gender : undefined,
     antonym: antonym || undefined,
     relatedPt: Object.keys(relatedPt).length ? relatedPt : undefined,
   }
@@ -163,7 +176,8 @@ export function skeletonOfWord(w: ExplorerWord): Skeleton {
     definition: w.definition,
     meaningPt: w.meaningPt ?? '',
     pos: w.pos,
-    forms: w.forms ?? (w.pos === 'verb' ? guessVerbForms(w.lemma) : undefined),
+    forms: w.forms ?? (w.pos === 'verb' && !isSpanish ? guessVerbForms(w.lemma) : undefined),
+    gender: w.gender,
     synonyms: w.synonyms,
     synonym,
     synonymPt: w.relatedPt?.[synonym] ?? '',
@@ -178,10 +192,8 @@ export function withMeaning(s: Skeleton, meaning: DictSense | undefined): Skelet
   const pos = POS_FROM_DICT[meaning.pos]
   const synonym = meaning.synonyms[0] ?? ''
   return {
-    ...s,
+    ...withPos(s, pos),
     definition: meaning.definition,
-    pos,
-    forms: pos === 'verb' ? (s.forms ?? guessVerbForms(s.lemma)) : s.forms,
     synonyms: meaning.synonyms,
     synonym,
     synonymPt: synonym ? (synonymPt(synonym, pos) ?? '') : '',
@@ -191,10 +203,11 @@ export function withMeaning(s: Skeleton, meaning: DictSense | undefined): Skelet
 /** A new skeleton for a word: the app's IPA and translation when it knows them, the first meaning of the dictionary. */
 export function newSkeleton(lemma: string, sentence: string, meanings: DictSense[], accent: Accent, translation?: string): Skeleton {
   const first = meanings[0]
-  const pos: PartOfSpeech = first ? POS_FROM_DICT[first.pos] : 'noun'
+  // Without a meaning, a Spanish infinitive still says it is a verb.
+  const pos: PartOfSpeech = first ? POS_FROM_DICT[first.pos] : isSpanish && conjugate(lemma) ? 'verb' : 'noun'
   const base: Skeleton = {
     lemma,
-    ipa: ipaOf(lemma, accent) ?? '',
+    ipa: isSpanish ? '' : ipaOf(lemma, accent) ?? '',
     translationPt: translation ?? synonymPt(lemma, pos) ?? '',
     sentences: [{ text: sentence || first?.example || '', pt: '' }],
     definition: '',
@@ -206,5 +219,5 @@ export function newSkeleton(lemma: string, sentence: string, meanings: DictSense
     antonym: '',
     antonymPt: '',
   }
-  return meanings.length ? withMeaning(base, first) : base
+  return meanings.length ? withMeaning(base, first) : withPos(base, pos)
 }

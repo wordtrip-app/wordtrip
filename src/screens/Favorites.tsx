@@ -16,6 +16,7 @@ import { extraGroup } from '../favorites/extraWords.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { useSeenSenses, type SeenSense } from '../favorites/useSeenSenses.ts'
 import { TOPIC_PT } from '../game/preview.ts'
+import { COURSE } from '../language.ts'
 import { checkBest } from '../study/answer.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
@@ -84,7 +85,7 @@ function Search({ seen, accent }: { seen: SeenSense[]; accent: Accent }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar palavra já vista (inglês ou português)"
+          placeholder={`Buscar palavra já vista (${COURSE.name} ou português)`}
           aria-label="Buscar palavra já vista"
           autoCapitalize="off"
           autoCorrect="off"

@@ -1,3 +1,4 @@
+import { isSpanish } from '../language.ts'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -43,7 +44,7 @@ export default function Grammar() {
   const topic = topicInfo(params.get('tema') ?? '')?.id
   const mode = params.get('modo') as Mode | null
   const kind = params.get('tipo') as ErrorKind | null
-  if (topic && mode === 'suas' && kind && ERROR_KINDS[kind]?.topic === topic) return <Run key={`${topic}-${kind}`} topic={topic} boss={false} own={kind} />
+  if (topic && mode === 'suas' && kind && (ERROR_KINDS[kind]?.topic === topic || (isSpanish && ERROR_KINDS[kind]?.topic))) return <Run key={`${topic}-${kind}`} topic={topic} boss={false} own={kind} />
   if (topic && (mode === 'treino' || mode === 'chefao')) return <Run key={`${topic}-${mode}`} topic={topic} boss={mode === 'chefao'} />
   return <Trail />
 }
@@ -128,10 +129,10 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
   useEffect(() => {
     if (!own) return
     void db.reviews.toArray().then((reviews) => {
-      const { sentences } = ownSentencesFor(own, reviews, new Map(allSenses().map((x) => [x.id, x])), new Date())
-      setOwnQuestions(ownRound(own, sentences))
+      const { sentences } = ownSentencesFor(own, reviews, new Map(allSenses().map((x) => [x.id, x])), new Date(), topic)
+      setOwnQuestions(ownRound(own, sentences, Math.random, topic))
     })
-  }, [own, round])
+  }, [own, round, topic])
   const questions: OwnQuestion[] = generated ?? ownQuestions ?? []
   const [index, setIndex] = useState(0)
   const [right, setRight] = useState(0)

@@ -12,6 +12,7 @@ import { searchSenses } from '../favorites/favorites.ts'
 import { useSeenSenses } from '../favorites/useSeenSenses.ts'
 import { TOPIC_PT } from '../game/preview.ts'
 import { groupByTopic } from '../game/stats.ts'
+import { COURSE } from '../language.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { lightOf, type Light } from '../study/scheduler.ts'
 
@@ -102,7 +103,7 @@ function Search() {
   return (
     <div className="card">
       <form className="search" onSubmit={(e) => { e.preventDefault(); if (found[0]) navigate(editPath(found[0].id)) }}>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar palavra já vista (inglês ou português)"
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Buscar palavra já vista (${COURSE.name} ou português)`}
           aria-label="Buscar palavra para personalizar" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
       </form>
       {query && (

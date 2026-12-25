@@ -2,6 +2,10 @@
 // verse becomes a numbered sentence, repeated verses are dropped, and the learner picks which
 // words or expressions of each verse become cards. Pure functions, no React and no database.
 
+import { SPANISH_SONG_WORDS } from '../content/es/commonWords.ts'
+import { LETTERS, wordPattern } from '../dictionary/lemmatize.ts'
+import { isSpanish } from '../language.ts'
+
 /** A song needs at least this many cards to become a deck, and at most this many. */
 export const SONG_MIN_CARDS = 10
 export const SONG_MAX_CARDS = 30
@@ -13,7 +17,7 @@ export interface Genre {
 }
 
 /** The radio's stations. Ids are stored with each song: never change or reuse one. */
-export const GENRES: Genre[] = [
+const ENGLISH_GENRES: Genre[] = [
   { id: 'pop', icon: '🎤', name: 'Pop' },
   { id: 'rock', icon: '🎸', name: 'Rock' },
   { id: 'folk', icon: '🪕', name: 'Folk' },
@@ -28,6 +32,26 @@ export const GENRES: Genre[] = [
   { id: 'other', icon: '🎶', name: 'Outros' },
 ]
 
+/** The stations of the Spanish course: the genres of its countries come in. */
+const SPANISH_GENRES: Genre[] = [
+  { id: 'pop', icon: '🎤', name: 'Pop' },
+  { id: 'rock', icon: '🎸', name: 'Rock' },
+  { id: 'balada', icon: '🥀', name: 'Baladas e boleros' },
+  { id: 'urbano', icon: '📀', name: 'Reguetón e urbano' },
+  { id: 'salsa', icon: '🪇', name: 'Salsa, merengue e bachata' },
+  { id: 'cumbia', icon: '🪘', name: 'Cumbia e vallenato' },
+  { id: 'ranchera', icon: '🎺', name: 'Rancheras e mariachi' },
+  { id: 'tango', icon: '🪗', name: 'Tango e milonga' },
+  { id: 'flamenco', icon: '💃', name: 'Flamenco e rumba' },
+  { id: 'folk', icon: '🪕', name: 'Folclore e canção de autor' },
+  { id: 'hiphop', icon: '🥁', name: 'Hip-hop e Rap' },
+  { id: 'gospel', icon: '🕊️', name: 'Gospel' },
+  { id: 'soundtrack', icon: '🎻', name: 'Trilhas sonoras e musicais' },
+  { id: 'other', icon: '🎶', name: 'Outros' },
+]
+
+export const GENRES = isSpanish ? SPANISH_GENRES : ENGLISH_GENRES
+
 export function genreOf(id: string): Genre {
   return GENRES.find((g) => g.id === id) ?? GENRES[GENRES.length - 1]
 }
@@ -35,6 +59,7 @@ export function genreOf(id: string): Genre {
 export interface Verse {
   /** 1-based number of the verse among the distinct ones. */
   n: number
+  /** The verse in the language of the course (the field was named before the Spanish one). */
   en: string
   /** The learner's translation of the verse, when given. */
   pt?: string
@@ -59,7 +84,7 @@ export function verseKey(line: string): string {
   return line
     .toLowerCase()
     .replace(/[’`]/g, "'")
-    .replace(/[^a-z0-9' ]+/g, ' ')
+    .replace(new RegExp(`[^${LETTERS}0-9' ]+`, 'g'), ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -93,7 +118,7 @@ export function parseSong(lyrics: string, translation = ''): Verse[] {
 
 /**
  * Splits lyrics pasted with the translation under each verse (as lyrics sites show them): the
- * sung lines alternate, English first. Labels and empty lines are left out.
+ * sung lines alternate, the original first. Labels and empty lines are left out.
  */
 export function splitInterleaved(text: string): { lyrics: string; translation: string } {
   const sung = text
@@ -124,7 +149,7 @@ export interface Token {
 /** The words of a verse, with their positions ("we're" stays one word). */
 export function tokenize(verse: string): Token[] {
   const tokens: Token[] = []
-  const re = /[A-Za-z][A-Za-z'’-]*/g
+  const re = wordPattern()
   for (let m = re.exec(verse); m; m = re.exec(verse)) {
     tokens.push({ text: m[0], start: m.index, end: m.index + m[0].length })
   }
@@ -139,7 +164,7 @@ export function gapOf(verse: string, tokens: Token[], from: number, to: number):
 }
 
 /** Very common words that are never suggested (they are still selectable). */
-const COMMON = new Set(
+const COMMON = new Set(isSpanish ? SPANISH_SONG_WORDS :
   `a an the and or but if so than that this these those there here of in on at to for from by with as
   into up down out off i me my you your he him his she her it its we us our they them their who what
   when where why how is am are was were be been have has had do does did not no yes will would can could

@@ -1,5 +1,7 @@
 import { originalOf } from '../bodyshop/overlay.ts'
 import type { Phase, Sense } from '../content/types.ts'
+import { isSpanish, LANGUAGE } from '../language.ts'
+import { distractors } from '../study/session.ts'
 
 // Duelo por link: a friendly challenge that needs no server. The challenger answers 10 questions;
 // the link carries those questions (with their options) and the challenger's score, so the friend
@@ -61,7 +63,9 @@ export function makeDuelQuestions(studied: Set<string>, phases: Phase[], rng: ()
     const example = Math.floor(rng() * sense.examples.length)
     const answer = sense.examples[example].answer
     const capital = answer[0] !== answer[0].toLowerCase()
-    const wrong = wrongOptions(sense, route, rng).map((w) => (capital ? w[0].toUpperCase() + w.slice(1) : w))
+    // Spanish options come in the form and gender of the sentence, as in the study session.
+    const picked = isSpanish ? distractors(sense, route, rng, sense.examples[example]) : wrongOptions(sense, route, rng)
+    const wrong = picked.map((w) => (capital ? w[0].toUpperCase() + w.slice(1) : w))
     return { senseId: sense.id, example, options: shuffle([...wrong, answer], rng) }
   })
 }
@@ -89,6 +93,9 @@ export function decodeDuel(text: string): Duel | null {
     return null
   }
 }
+
+/** Whether the duel was made in the course that is open (the ids of its words start with the language). */
+export const isDuelOfCourse = (duel: Duel) => duel.questions.every((q) => q.senseId.startsWith(`${LANGUAGE}:`))
 
 /** The link a friend opens to answer the duel. */
 export const duelLink = (appUrl: string, duel: Duel) => `${appUrl}#/duelo?d=${encodeDuel(duel)}`

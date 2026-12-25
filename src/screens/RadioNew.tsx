@@ -18,6 +18,7 @@ import {
 } from '../radio/radio.ts'
 import { createSong, deleteSongDraft, saveSongDraft, type SongPick } from '../radio/store.ts'
 import { db } from '../db/db.ts'
+import { COURSE, isSpanish } from '../language.ts'
 
 /** Suggested site to find lyrics with their translation (opens outside the app). */
 const LYRICS_SITE = 'https://www.letras.mus.br/'
@@ -33,7 +34,7 @@ interface Span {
   /** Which dictionary meaning is used (index in the lookup). */
   meaning: number
   translation: string
-  /** The learner's own meaning in English, when the dictionary has none, and its translation. */
+  /** The learner's own meaning in the course's language, when the dictionary has none, and its translation. */
   definition: string
   meaningPt: string
   /** The card's full skeleton, when the learner opened ✏️ to fill more than the quick fields. */
@@ -296,7 +297,8 @@ export default function RadioNew() {
     navigate(`/radio/${id}`, { replace: true })
   }
 
-  if (!dict)
+  // Spanish always has the course's words, but a song needs the whole dictionary.
+  if (!dict || status !== 'ready')
     return (
       <section className="screen">
         <p className="eyebrow">📻 Rádio · Nova música</p>
@@ -340,11 +342,11 @@ export default function RadioNew() {
           <summary><strong>❓ Como usar</strong></summary>
           <ul>
             <li>O app já marca até {SUGGESTED_DEFAULT} versos, cada um com uma palavra que ele ainda não ensina, sem repetir palavra. Mude à vontade.</li>
-            <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão (strike + a + deal).</li>
+            <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão ({isSpanish ? 'echar + de + menos' : 'strike + a + deal'}).</li>
             <li>📍 = a palavra já está numa cidade: vem com a tradução da rota e não pede nada. Se na música o sentido for outro, desmarque "Estudar o card da rota" e crie o seu.</li>
             <li>As outras pedem o sentido e a tradução. ↻ outro sentido mostra os sentidos do dicionário: escolha o que combina com a música.</li>
-            <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em inglês (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>
-            <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em inglês) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
+            <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em {COURSE.name} (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>
+            <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em {COURSE.name}) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
             <li>💾 Salvar rascunho guarda tudo como está para continuar depois (em 📝 Rascunhos, na página do Rádio). ✔ Confirmar cria o baralho; se faltar algum significado, o app leva até ele.</li>
             <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
           </ul>
@@ -420,7 +422,7 @@ export default function RadioNew() {
       <p className="eyebrow">📻 Rádio · Nova música</p>
       <h1>
         Cole a letra{' '}
-        <InfoIcon>Cole a letra em inglês e a tradução. Na próxima tela, cada verso vira uma frase numerada (os repetidos aparecem uma vez) e você escolhe as palavras que viram cards. O app não traz letras prontas: a letra fica só no seu aparelho e no seu backup.</InfoIcon>
+        <InfoIcon>Cole a letra em {COURSE.name} e a tradução. Na próxima tela, cada verso vira uma frase numerada (os repetidos aparecem uma vez) e você escolhe as palavras que viram cards. O app não traz letras prontas: a letra fica só no seu aparelho e no seu backup.</InfoIcon>
       </h1>
       <p className="card muted">
         🔎 Procurando a letra? O <a href={LYRICS_SITE} target="_blank" rel="noreferrer">Letras (letras.mus.br) ↗</a> mostra a música com a tradução.
@@ -447,11 +449,11 @@ export default function RadioNew() {
         {interleaved ? (
           <>
             <label htmlFor="song-lyrics"><strong>Letra com a tradução</strong></label>
-            <textarea id="song-lyrics" rows={12} value={lyrics} onChange={(e) => setLyrics(e.target.value)} placeholder={'Verso em inglês\nTradução do verso\nVerso em inglês\nTradução do verso'} />
+            <textarea id="song-lyrics" rows={12} value={lyrics} onChange={(e) => setLyrics(e.target.value)} placeholder={`Verso em ${COURSE.name}\nTradução do verso\nVerso em ${COURSE.name}\nTradução do verso`} />
           </>
         ) : (
           <>
-            <label htmlFor="song-lyrics"><strong>Letra em inglês</strong></label>
+            <label htmlFor="song-lyrics"><strong>Letra em {COURSE.name}</strong></label>
             <textarea id="song-lyrics" rows={8} value={lyrics} onChange={(e) => setLyrics(e.target.value)} />
             <label htmlFor="song-translation"><strong>Tradução</strong> <span className="muted">(uma linha para cada verso)</span></label>
             <textarea id="song-translation" rows={8} value={translation} onChange={(e) => setTranslation(e.target.value)} />
@@ -521,7 +523,7 @@ function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: Ve
           ) : (
             <>
               <p className="muted">O dicionário não tem esta palavra ou expressão: escreva o significado.</p>
-              <label className="radio-field">Significado em inglês (obrigatório)
+              <label className="radio-field">Significado em {COURSE.name} (obrigatório)
                 <textarea className={`radio-translation${missing ? ' radio-missing' : ''}`} rows={2} value={span.definition}
                   onChange={(e) => onChange({ ...span, definition: e.target.value })} />
               </label>

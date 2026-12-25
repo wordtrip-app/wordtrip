@@ -2,9 +2,11 @@ import { useState } from 'react'
 import type { PartOfSpeech, VerbForms } from '../content/types.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import { translateUrl, wiktionaryUrl, type DictSense } from '../dictionary/dictionary.ts'
-import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, withSentence, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
+import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, withPos, withSentence, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
+import { COURSE, isSpanish } from '../language.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
+import SpanishFormsTable from './SpanishFormsTable.tsx'
 
 const POS_OPTIONS: [PartOfSpeech, string][] = [
   ['noun', 'substantivo'],
@@ -40,7 +42,8 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
   const voice = canSpeak()
   const lemma = value.lemma.trim()
   const knownIpa = lemma ? ipaOf(lemma, accent) : undefined
-  const ipa = value.ipa.trim().replace(/^\/|\/$/g, '')
+  // Spanish is read as it is written: the app's IPA follows the word being typed.
+  const ipa = isSpanish ? (knownIpa ?? '') : value.ipa.trim().replace(/^\/|\/$/g, '')
   const say = (text: string, slow = false) => voice && text.trim() && speak(text, accent, slow)
   const audio = (text: string, label: string) => voice && (
     <span className="inline-audio">
@@ -56,7 +59,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
   }
 
   function setPos(pos: PartOfSpeech) {
-    set({ pos, forms: pos === 'verb' ? (value.forms ?? guessVerbForms(lemma)) : value.forms })
+    onChange(withPos(value, pos))
   }
 
   const sentenceBlock = (i: number) => {
@@ -127,8 +130,8 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
       <div className="study-block">
         <span className="block-label">Significado</span>
         <textarea className={`skeleton-slot ${value.definition.trim() ? '' : 'radio-missing'}`} rows={2} value={value.definition}
-          onChange={(e) => set({ definition: e.target.value })} aria-label="Significado em inglês"
-          placeholder="Significado em inglês (obrigatório)" />
+          onChange={(e) => set({ definition: e.target.value })} aria-label={`Significado em ${COURSE.name}`}
+          placeholder={`Significado em ${COURSE.name} (obrigatório)`} />
         <p className="skeleton-links">
           {meanings.length > 1 && <button type="button" className="link-button" onClick={otherMeaning}>↻ outro sentido</button>}
           <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
@@ -145,7 +148,15 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
             <button type="button" key={pos} className="chip" aria-pressed={value.pos === pos} onClick={() => setPos(pos)}>{label}</button>
           ))}
         </div>
-        {value.pos === 'verb' && (
+        {isSpanish && value.pos === 'noun' && (
+          <div className="chips radio-presets">
+            {([['m', 'el (masculino)'], ['f', 'la (feminino)']] as const).map(([gender, label]) => (
+              <button type="button" key={gender} className="chip" aria-pressed={value.gender === gender} onClick={() => set({ gender })}>{label}</button>
+            ))}
+          </div>
+        )}
+        {isSpanish && <SpanishFormsTable sense={{ lemma, pos: value.pos, gender: value.gender, ipaUS: ipa }} accent={accent} />}
+        {!isSpanish && value.pos === 'verb' && (
           <>
             <div className="chips radio-presets">
               <button type="button" className="chip" aria-pressed={!forms.irregular} onClick={() => set({ forms: guessVerbForms(lemma, true) })}>regular</button>

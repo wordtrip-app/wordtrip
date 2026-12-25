@@ -36,7 +36,7 @@ export function cutWords(text: string, limit = TRIP_WORD_LIMIT): { text: string;
 
 /**
  * The choice order: more times in the text first, then words the app already translates, then the
- * more common in English (more dictionary meanings), then alphabetical.
+ * more common in the language (more dictionary meanings), then alphabetical.
  */
 export function rankWords<T extends TripWord>(words: T[], translates: (lemma: string) => boolean, commonness: (lemma: string) => number): T[] {
   const facts = new Map(words.map((w) => [w.lemma, { pt: translates(w.lemma) ? 1 : 0, common: commonness(w.lemma) }]))

@@ -2,6 +2,7 @@ import motorhomeIcon from '../assets/motorhome-3d.webp'
 import cover from '../assets/cover.webp'
 import { APP_URL, type ShareArt, type ShareCard, type ShareTraveler } from './cards.ts'
 import { wrap } from './draw.ts'
+import { COURSE } from '../language.ts'
 import { faceTint } from '../components/pictures.ts'
 
 // The illustrated share pictures (developer mode until the illustrated map is released): the same
@@ -111,7 +112,7 @@ function header(ctx: Ctx, icon: HTMLImageElement) {
 function footer(ctx: Ctx) {
   ctx.fillStyle = GREEN
   ctx.fillRect(0, H - 120, W, 120)
-  text(ctx, 'De motorhome até Nova York, aprendendo inglês', W / 2, H - 70, 32, { weight: 700, color: '#e6fffa' })
+  text(ctx, `De motorhome até ${COURSE.destination}, aprendendo ${COURSE.name}`, W / 2, H - 70, 32, { weight: 700, color: '#e6fffa' })
   text(ctx, APP_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, H - 30, 26, { color: '#b7e4da' })
 }
 
@@ -306,7 +307,7 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
       ctx.beginPath(); ctx.roundRect(124, 350, 292, 352, 22); ctx.fill()
       ctx.restore()
       fill(ctx, p[art.traveler.face], 130, 356, 280, 340, 18)
-      const rows: [string, string][] = [['NOME', art.traveler.name], ['VEÍCULO', `Motorhome ${art.traveler.motorhome}`], ['DESTINO', 'Nova York 🗽'], ['EMISSÃO', art.date.toLocaleDateString('pt-BR')]]
+      const rows: [string, string][] = [['NOME', art.traveler.name], ['VEÍCULO', `Motorhome ${art.traveler.motorhome}`], ['DESTINO', `${COURSE.destination} ${COURSE.destinationIcon}`], ['EMISSÃO', art.date.toLocaleDateString('pt-BR')]]
       rows.forEach(([label, value], i) => {
         text(ctx, label, 460, 380 + i * 92, 24, { color: '#3f6b62', align: 'left', weight: 600 })
         text(ctx, value, 460, 418 + i * 92, i === 0 ? 44 : 32, { weight: 800, align: 'left', width: 500 })
@@ -368,8 +369,8 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
     }
     case 'invite': {
       polaroid(ctx, p, art.scene, art.traveler, 270, 125, 540, names(art.traveler), 0.035)
-      const y = text(ctx, 'Vem viajar comigo até Nova York!', W / 2, 1000, 56, { weight: 800, width: 960 })
-      text(ctx, 'Aprendendo inglês palavra por palavra.', W / 2, y + 4, 34, { color: MUTED })
+      const y = text(ctx, `Vem viajar comigo até ${COURSE.destination}!`, W / 2, 1000, 56, { weight: 800, width: 960 })
+      text(ctx, `Aprendendo ${COURSE.name} palavra por palavra.`, W / 2, y + 4, 34, { color: MUTED })
       break
     }
     case 'album': {

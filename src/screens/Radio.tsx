@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { InfoIcon } from '../components/Info.tsx'
 import { db } from '../db/db.ts'
+import { COURSE } from '../language.ts'
 import { songMedal } from '../radio/boss.ts'
 import { stationsOf } from '../radio/radio.ts'
 
@@ -49,7 +50,7 @@ export default function Radio() {
       )}
       {songs && songs.length === 0 && (
         <div className="card">
-          <p>Nenhuma música ainda. Cole a letra de uma canção em inglês e transforme os versos em cards.</p>
+          <p>Nenhuma música ainda. Cole a letra de uma canção em {COURSE.name} e transforme os versos em cards.</p>
         </div>
       )}
       {stations.length > 0 && (

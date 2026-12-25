@@ -6,9 +6,15 @@ import { ERROR_KINDS } from '../study/errorKind.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 import { OWN_MIN, OWN_ROUND, ownSentencesFor } from '../workshop/ownSentences.ts'
 import { allSenses } from '../content/index.ts'
+import { TOPICS } from '../grammar/exercises.ts'
+import { RULE_TOPICS } from '../grammar/rules.ts'
+import { isSpanish } from '../language.ts'
 
 // The Oficina's "🩺 Reforço sob medida": the rules (-s, -ed…) the traveler keeps missing, each with
 // a Gramática round on that topic. Nothing shows while no rule keeps coming back.
+
+/** "Conjugação · Pretérito": the Spanish kinds are broad, so the topic says what to train. */
+const topicLabel = (id: string) => [...TOPICS, ...RULE_TOPICS].find((t) => t.id === id)?.label ?? ''
 
 export default function GrammarBoosts() {
   const boosts = useLiveQuery(async () => {
@@ -16,18 +22,18 @@ export default function GrammarBoosts() {
     const now = new Date()
     const senses = new Map(allSenses().map((x) => [x.id, x]))
     // Each rule also says which of the learner's card sentences can make a round of their own.
-    return grammarBoosts(formMistakes(reviews, attempts), lessons, now).map((b) => ({ ...b, own: ownSentencesFor(b.kind, reviews, senses, now) }))
+    return grammarBoosts(formMistakes(reviews, attempts), lessons, now).map((b) => ({ ...b, own: ownSentencesFor(b.kind, reviews, senses, now, b.topic) }))
   })
   if (!boosts?.length) return null
   return (
     <div className="card">
       <h2>🩺 Reforço sob medida</h2>
-      <MoreText>Erros de forma (a palavra certa, com -s, -ed… no lugar errado) não trazem a palavra para a Oficina: o que precisa de reforço é a regra. Acerte 80% numa rodada e o aviso some.</MoreText>
+      <MoreText>Erros de forma ({isSpanish ? 'a palavra certa em outra pessoa, tempo, gênero ou número' : 'a palavra certa, com -s, -ed… no lugar errado'}) não trazem a palavra para a Oficina: o que precisa de reforço é a regra. Acerte 80% numa rodada e o aviso some.</MoreText>
       {boosts.map((b) => {
         const info = ERROR_KINDS[b.kind]
         return (
-          <div key={b.kind} className="grammar-tip">
-            <p><strong>{info.icon} {info.label}:</strong> {b.count} erros em 30 dias. {info.advice}</p>
+          <div key={`${b.kind}-${b.topic}`} className="grammar-tip">
+            <p><strong>{info.icon} {info.label}{isSpanish && ` · ${topicLabel(b.topic)}`}:</strong> {b.count} erros em 30 dias. {info.advice}</p>
             <div className="own-buttons">
             {b.own.sentences.length >= OWN_MIN && (
               <>
