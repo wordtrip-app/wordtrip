@@ -3,8 +3,8 @@
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
 80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
-do B2), as quatro Aduanas, o Chefão Final, a lojinha (73 pacotes e 3 ditados), a Autoescola e o Painel do
-motorhome inteiros**, só no modo desenvolvedor. O resto (Who am I?, imagens e mapa) só com ordem do dono do projeto.
+do B2), as quatro Aduanas, o Chefão Final, a lojinha (73 pacotes e 3 ditados), a Autoescola, o Painel do
+motorhome e o jogo ¿Quién soy? inteiros**, só no modo desenvolvedor. O resto (imagens e mapa) só com ordem do dono do projeto.
 
 **Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
 Final, com Dom Quixote e Sancho Pança. Os textos dos upgrades do motorhome são próprios de cada curso
@@ -80,6 +80,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 | `phrases/<nível>-<cidade>.ts` | frases do dia a dia, mini-diálogos e conversas do chefão (a partir da cidade 22) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)` e `passage(...)` de `packs/helpers.ts` |
 | `wildcards/<verbo>.ts` | os 8 desafios das Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
+| `whoami/<baralho>.ts` | os 13 baralhos do ¿Quién soy?, com `card(...)` e `cards(...)` de `whoami/helpers.ts` (nos da lojinha, cada pista é "espanhol \| português") |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts` | plural, feminino, forma curta (buen) e a forma pedida pela frase |
 | `english.ts`, `englishIpa.ts` | a palavra em inglês do card: o que falar e o IPA americano (tabela gerada por `scripts/build-english-ipa.mjs`) |
@@ -147,7 +148,8 @@ Os 73 temas do inglês ganham versão em espanhol, **todos prontos (v1.224)**: �
   (`REDRAW_IN_SPANISH`, em `components/pictures.ts`).
 - **Bíblia:** texto da `spabes` (cópia do corpus `BibleNLP/ebible`, no GitHub), só com erros de digitação corrigidos e
   cortes no começo ou no fim do trecho; tradução nossa. A palavra nova sai do próprio texto, sem repetir entre as Bíblias.
-- **Escondidos no espanhol, até existirem:** 🎫 VIP, baralhos do Who am I? e 🎧 ditados temáticos.
+- **Também à venda:** 7 baralhos do ¿Quién soy? (abaixo), 3 🎧 ditados temáticos e a 🎫 VIP com os vouchers do Rádio, do
+  jogo e dos baralhos.
 - **Pacote novo:** arquivo em `packs/`, importe em `packs/index.ts`, verbos em `VERBS`, nomes sem plural em `COLLECTIVE`
   ou só no plural em `PLURAL_ONLY`, rode `build-english-ipa.mjs` e os testes.
 
@@ -229,15 +231,33 @@ As telas são as mesmas do inglês; o que muda no espanhol:
   assunto. Erro de acento não tem assunto de Gramática. "Suas frases" traz as do card, sem variações.
 - **🚌 Caravana e duelo:** convites falam de espanhol e Toledo. No duelo, as opções erradas vêm na mesma forma e
   no mesmo gênero da certa. Link de duelo do outro idioma mostra um aviso para trocar o idioma da viagem.
-- **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel) e, no 🎫 VIP, só o
-  voucher do Rádio.
-- **💎 Platina e 💯:** contam as provas do espanhol, sem o Who am I?. **ℹ️ Sobre** e as dicas de estudo têm texto do curso.
+- **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel) e a 🎫 VIP
+  completa.
+- **💎 Platina e 💯:** contam as provas do espanhol e os baralhos do ¿Quién soy?. **ℹ️ Sobre** e as dicas de estudo têm texto do curso.
 - **Manual do app:** o que muda em cada tópico está em `src/manual/spanish.ts` (`SPANISH_TOPICS` troca o tópico
   inteiro; `SPANISH_EDITS`, só um trecho).
 
+## 🕵️ ¿Quién soy?
+
+É o Who am I? do inglês ([04-trilhas-e-praticas.md](04-trilhas-e-praticas.md)): mesmas regras, pontos, medalhas e marcos do
+mapa. O nome do jogo em cada curso é `GUESS_GAME` (`src/language.ts`). São 13 baralhos de 30 cartas com 10 pistas, em
+`src/content/es/whoami/`, com os mesmos ids do inglês (o banco é outro). A compra na lojinha é `es:whoami:<id>`.
+
+- **Do mapa (6):** Comida, Objetos de casa, Profissões, Filmes e séries, Negócios e finanças e, por último, **Lugares do
+  mundo hispânico** no lugar de Lugares dos EUA: pontos famosos da Espanha e dos países de língua espanhola das Américas,
+  com México e Caribe. As pistas não têm tradução, como no inglês; a carta virada mostra o nome em português e os outros
+  nomes da coisa pelos países (`answerPt`).
+- **Da lojinha (7, só no modo desenvolvedor):** Países 1 a 4, Capitais 1 e 2 e Literatura 2 (16 clássicos de língua
+  espanhola e 14 do mundo, pelo título em espanhol), com pistas traduzidas e bandeira.
+- **Pistas próprias:** nunca tradução literal do inglês, da mais difícil para a mais fácil, e nenhuma traz a resposta (o
+  teste confere). Os filmes usam o título da América Latina, e o da Espanha também vale.
+- **Resposta:** o artigo (el, la, los, las) e os acentos não contam; o ñ conta. Nome de outro país vale (`accepted`).
+- **IPA da resposta:** calculada pelo app nos dois sotaques (`answerIpa`, em `src/whoami/ipa.ts`); os nomes estrangeiros,
+  que não se leem como em espanhol, ficam em `ipa.ts` do conteúdo (`FOREIGN_IPA`).
+
 ## O que falta
 
-Who am I? (13 baralhos) · imagens novas de Escola 2, Feriados 2 e Política 1 · mapa ilustrado, postais, retratos
+imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · mapa ilustrado, postais, retratos
 e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
 idioma certo, quando o espanhol for liberado · carregar só o conteúdo do idioma em uso, quando o arquivo do
 espanhol crescer.

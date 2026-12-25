@@ -85,6 +85,7 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 
 ## 🕵️ Who am I? (`src/whoami/`, conteúdo em `content/en/whoami/`, tela `WhoAmI`, `/who-am-i`)
 
+- No curso de espanhol o jogo se chama **¿Quién soy?** e tem baralhos próprios ([11-espanhol.md](11-espanhol.md)).
 - Jogo de adivinhar no estilo Perfil. Peça do painel (`whoami`): aparece trancada com a CNH e abre
   ao passar na 🛂 Aduana do B1 (`customs:B1`).
 - 6 baralhos de 30 cartas (`DECKS`), dos temas mais fáceis para o mais difícil: 🍔 Comida, 🛋️ Objetos

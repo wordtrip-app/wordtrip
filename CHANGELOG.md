@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.227 | 25/12 | #313 | Conteúdo | Modo desenvolvedor: o jogo Who am I? em espanhol, o ¿Quién soy?, com 13 baralhos (390 cartas): Lugares do mundo hispânico no lugar dos EUA, Países 1 a 4, Capitais 1 e 2 e Literatura 2 na lojinha, e os vouchers da VIP |
 | 1.226 | 25/12 | #312 | Conteúdo | Modo desenvolvedor: Painel do motorhome do espanhol completo: Diário, Porta-luvas, Passeio, Oficina (600 âncoras do A1 e reforço por tempo verbal, gênero e plural), Caravana, duelo e Rádio com 14 estações, mais 3 ditados temáticos, voucher do Rádio, Platina e Sobre |
 | 1.225 | 25/12 | #311 | Conteúdo | Modo desenvolvedor: Autoescola do espanhol completa: 10 aulas e CNH, números (11 baralhos), direções, gramática (35 desafios), 34 sons, ditado com Acentos e ñ e 8 palavras-coringa (de hacer a echar) |
 | 1.224 | 25/12 | #310 | Conteúdo | Modo desenvolvedor: lojinha do espanhol completa, com as prateleiras Especiais e Premium: mais 41 pacotes (1.230 cards), com as Bíblias 3 a 5. O inglês das expressões é o que um nativo diz, com nota quando as duas línguas usam a mesma imagem |
