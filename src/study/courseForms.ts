@@ -24,7 +24,7 @@ export interface CourseForms {
   isVerb: (lemma: string) => boolean
   /** Words never offered as a wrong option for another one. */
   functionWords: Set<string>
-  ipa: (text: string, accent: Accent) => string
+  ipa: (text: string, accent: Accent, verb?: boolean) => string
 }
 
 const spanish: CourseForms = {
@@ -44,7 +44,7 @@ const french: CourseForms = {
   isVerbForm: fr.isFrenchVerbForm,
   isVerb: (lemma) => conjugateFrench(lemma) !== null,
   functionWords: fr.FUNCTION_WORDS,
-  ipa: (text, accent) => frenchIpa(text, accent === 'US' ? 'france' : 'quebec'),
+  ipa: (text, accent, verb) => frenchIpa(text, accent === 'US' ? 'france' : 'quebec', verb),
 }
 
 /** The forms of the course in use; null in English, whose few forms live in examples.ts. */

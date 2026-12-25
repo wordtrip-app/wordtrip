@@ -17,7 +17,7 @@ export default function CourseFormsTable({ sense, accent }: { sense: FormWord; a
           <dt>{label}</dt>
           <dd>
             {voice ? <button className="verb-form-say" onClick={() => speak(shown.replace(' / ', ', '), accent)} aria-label={`Ouvir ${shown}`}>🔊 {shown}</button> : shown}
-            <span className="verb-form-ipa">/{shown.split(' / ').map((f) => COURSE_FORMS?.ipa(f, accent)).join(', ')}/</span>
+            <span className="verb-form-ipa">/{shown.split(' / ').map((f) => COURSE_FORMS?.ipa(f, accent, sense.pos === 'verb')).join(', ')}/</span>
           </dd>
         </div>
       ))}

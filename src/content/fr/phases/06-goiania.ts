@@ -124,7 +124,7 @@ export const phase06: Phase = {
             ['ça **sent** mauvais', 'está cheirando mal'],
           ]),
           block('Como a pessoa está: se sentir', 'Para saúde e emoção, entra o "me".', [
-            ['je me **sens** bien', 'eu me sinto bem'],
+            ['je me **sens** bien', 'eu me sinto bem', 'ʒə mə sɑ̃ bjɛ̃'],
           ]),
         ],
       },

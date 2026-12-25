@@ -69,6 +69,16 @@ const likeOuvrir = (stem: string): VerbSpec => ({
   present: ['re', 'res', 're', 'rons', 'rez', 'rent'].map((e) => stem + e), participe: `${stem}ert`, imperatif: ['re', 'rons', 'rez'].map((e) => stem + e),
 })
 
+/** craindre, peindre, éteindre…: the d falls (je crains, nous craignons). Stem without -ndre. */
+const likeCraindre = (stem: string): VerbSpec => ({
+  present: ['ns', 'ns', 'nt', 'gnons', 'gnez', 'gnent'].map((e) => stem + e), participe: `${stem}nt`,
+})
+
+/** vaincre, convaincre: vainc, nous vainquons. */
+const likeVaincre = (prefix: string): VerbSpec => ({
+  present: ['vaincs', 'vaincs', 'vainc', 'vainquons', 'vainquez', 'vainquent'].map((f) => prefix + f), participe: `${prefix}vaincu`,
+})
+
 /** Every verb the course conjugates; `{}` = regular. A verb must be here to have forms. */
 const VERBS: Record<string, VerbSpec> = {
   être: {
@@ -129,7 +139,7 @@ const VERBS: Record<string, VerbSpec> = {
     impersonal: true, present: ['', '', 'pleut', '', '', ''], imparfaitStem: 'pleuv', futurStem: 'pleuvr', participe: 'plu', gerondif: 'pleuvant',
     subjonctif: ['', '', 'pleuve', '', '', ''], imperatif: [],
   },
-  connaître: likeConnaitre('conn'), disparaître: likeConnaitre('dispar'),
+  connaître: likeConnaitre('conn'), disparaître: likeConnaitre('dispar'), apparaître: likeConnaitre('appar'), paraître: likeConnaitre('par'),
   mettre: likeMettre(''), permettre: likeMettre('per'), promettre: likeMettre('pro'),
   apprendre: likePrendre('ap'), comprendre: likePrendre('com'),
   tenir: likeVenir('t'), revenir: likeVenir('rev', true), devenir: likeVenir('dev', true),
@@ -146,6 +156,31 @@ const VERBS: Record<string, VerbSpec> = {
   choisir: {}, réserver: {}, gagner: {}, inviter: {}, sauter: {}, danser: {}, chanter: {}, fêter: {}, raconter: {}, rêver: {}, amuser: {}, lancer: {},
   couper: {}, goûter: {}, compter: {}, commander: {}, étudier: {}, expliquer: {}, utiliser: {}, cuisiner: {}, quitter: {}, continuer: {},
   remercier: {}, manquer: {}, décider: {}, embrasser: {},
+  sourire: { present: ['souris', 'souris', 'sourit', 'sourions', 'souriez', 'sourient'], participe: 'souri' },
+  fuir: { present: ['fuis', 'fuis', 'fuit', 'fuyons', 'fuyez', 'fuient'], participe: 'fui' },
+  battre: { present: ['bats', 'bats', 'bat', 'battons', 'battez', 'battent'], participe: 'battu' },
+  suffire: { present: ['suffis', 'suffis', 'suffit', 'suffisons', 'suffisez', 'suffisent'], participe: 'suffi' },
+  valoir: { present: ['vaux', 'vaux', 'vaut', 'valons', 'valez', 'valent'], futurStem: 'vaudr', participe: 'valu', subjonctif: ['vaille', 'vailles', 'vaille', 'valions', 'valiez', 'vaillent'] },
+  taire: { present: ['tais', 'tais', 'tait', 'taisons', 'taisez', 'taisent'], participe: 'tu' },
+  craindre: likeCraindre('crai'), plaindre: likeCraindre('plai'), peindre: likeCraindre('pei'), éteindre: likeCraindre('étei'),
+  contrôler: {}, corriger: {}, vaincre: likeVaincre(''), convaincre: likeVaincre('con'), traduire: likeConduire('tradui'),
+  prévenir: likeVenir('prév'), obtenir: likeVenir('obt'), appartenir: likeVenir('appart'), surprendre: likePrendre('sur'),
+  reconnaître: likeConnaitre('reconn'), découvrir: likeOuvrir('découv'), souffrir: likeOuvrir('souff'), mentir: likePartir('ment'),
+  enlever: { mute: 'enlèv' }, élever: { mute: 'élèv' }, amener: { mute: 'amèn' }, emmener: { mute: 'emmèn' }, peser: { mute: 'pès' },
+  rappeler: { mute: 'rappell' }, jeter: { mute: 'jett' }, protéger: { mute: 'protèg' }, sécher: { mute: 'sèch' }, inquiéter: { mute: 'inquièt' }, libérer: { mute: 'libèr' },
+  ennuyer: { mute: 'ennui' }, essuyer: { mute: 'essui' }, nettoyer: { mute: 'nettoi' }, appuyer: { mute: 'appui' },
+  présenter: {}, remplir: {}, signer: {}, sembler: {}, exister: {}, accepter: {}, refuser: {}, accompagner: {}, vérifier: {}, ajouter: {}, déranger: {},
+  voler: {}, allumer: {}, réussir: {}, imaginer: {}, inventer: {}, fonctionner: {}, annoncer: {}, retrouver: {}, supposer: {}, approcher: {}, tuer: {},
+  punir: {}, enfermer: {}, accuser: {}, avouer: {}, juger: {}, défendre: {}, jurer: {}, empêcher: {}, pardonner: {}, échapper: {}, conseiller: {},
+  emprunter: {}, prêter: {}, rendre: {}, proposer: {}, intéresser: {}, partager: {}, noter: {}, exploser: {}, brûler: {}, sauver: {}, trembler: {},
+  menacer: {}, éviter: {}, risquer: {}, crier: {}, attraper: {}, casser: {}, naviguer: {}, pêcher: {}, plonger: {}, flotter: {}, couler: {}, attacher: {},
+  glisser: {}, admirer: {}, ramasser: {}, briller: {}, bouger: {}, rater: {}, apporter: {}, grimper: {}, avancer: {}, reculer: {}, reposer: {},
+  dépêcher: {}, ralentir: {}, respecter: {}, durer: {}, tromper: {}, remarquer: {}, supporter: {}, planter: {}, arroser: {}, grandir: {}, marier: {},
+  nourrir: {}, caresser: {}, soigner: {}, ressembler: {}, occuper: {}, prier: {}, regretter: {}, dépenser: {}, louer: {}, emporter: {}, réparer: {},
+  échanger: {}, profiter: {}, livrer: {}, traiter: {}, assurer: {}, mélanger: {}, griller: {}, verser: {}, éplucher: {}, avaler: {}, mordre: {},
+  remplacer: {}, rapporter: {}, débarrasser: {}, ranger: {}, déposer: {}, dessiner: {}, coller: {}, déguiser: {}, créer: {}, applaudir: {}, moquer: {},
+  frapper: {}, deviner: {}, organiser: {}, résister: {}, diriger: {}, obéir: {}, souhaiter: {}, transformer: {}, représenter: {}, oser: {}, mériter: {},
+  prouver: {}, récolter: {}, agacer: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */
