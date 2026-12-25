@@ -24,10 +24,36 @@ import { phase21 } from './phases/21-gustavia.ts'
 import { phase22 } from './phases/22-marigot.ts'
 import { phase23 } from './phases/23-jacmel.ts'
 import { phase24 } from './phases/24-cap-haitien.ts'
+import { phase25 } from './phases/25-trois-rivieres.ts'
+import { phase26 } from './phases/26-mont-tremblant.ts'
+import { phase27 } from './phases/27-baie-saint-paul.ts'
+import { phase28 } from './phases/28-saguenay.ts'
+import { phase29 } from './phases/29-tadoussac.ts'
+import { phase30 } from './phases/30-perce.ts'
+import { phase31 } from './phases/31-caraquet.ts'
+import { phase32 } from './phases/32-iles-de-la-madeleine.ts'
+import { phase33 } from './phases/33-saint-pierre-et-miquelon.ts'
+import { phase34 } from './phases/34-casablanca.ts'
+import { phase35 } from './phases/35-fez.ts'
+import { phase36 } from './phases/36-merzouga.ts'
+import { phase37 } from './phases/37-marrakech.ts'
+import { phase38 } from './phases/38-saint-louis.ts'
+import { phase39 } from './phases/39-dakar.ts'
+import { phase40 } from './phases/40-yamoussoukro.ts'
+import { phase41 } from './phases/41-abidjan.ts'
+import { phase42 } from './phases/42-ganvie.ts'
+import { phase43 } from './phases/43-baobabs.ts'
+import { phase44 } from './phases/44-nosy-be.ts'
+import { phase45 } from './phases/45-piton-de-la-fournaise.ts'
+import { phase46 } from './phases/46-le-morne.ts'
+import { phase47 } from './phases/47-la-digue.ts'
+import { phase48 } from './phases/48-lac-assal.ts'
+import { phase49 } from './phases/49-el-jem.ts'
+import { phase50 } from './phases/50-sidi-bou-said.ts'
 
 // Everything the French course teaches, in a file of its own: the app loads only the one in use (content/course.ts).
 
-const phases = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24]
+const phases = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50]
 
 // The shop packs and the Palavras-coringa come later.
 export const course: CourseContent = { phases, cities: frenchCities, packs: [], wildcards: [], extraExamples: {} }

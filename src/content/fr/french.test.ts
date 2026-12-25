@@ -10,7 +10,7 @@ vi.hoisted(() => {
 import { DB_NAME } from '../../db/db.ts'
 import { FrenchDictionary } from '../../dictionary/french.ts'
 import { makeGap } from '../../explorer/explorer.ts'
-import { makeBossQuestions, MOTORHOME_UPGRADES } from '../../game/boss.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine } from '../../game/boss.ts'
 import { CUSTOMS_QUESTIONS, customsPool } from '../../game/customs.ts'
 import { featuresOpenedBy, tripState } from '../../game/features.ts'
 import { FRENCH_EDITS } from '../../manual/french.ts'
@@ -27,6 +27,7 @@ import { englishIpa, englishParts } from '../es/english.ts'
 import { spanishCities } from '../es/journey.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
 import { CUSTOMS_OFFICERS, STORIES } from '../stories.ts'
+import type { Dialogue } from '../types.ts'
 import { elides, startAfter } from './elision.ts'
 import { frenchRows } from './formRows.ts'
 import { feminine, frenchPlural, frenchSlot, inFrenchSlot } from './forms.ts'
@@ -73,10 +74,10 @@ describe('the French course', () => {
     expect(featuresOpenedBy('fr:a1:02')).toEqual([])
     expect(featuresOpenedBy('fr:a1:03').map((f) => f.id)).toEqual(['sync'])
   })
-  it.each(['A1', 'A2'])('has the whole %s leg, and its Aduana asks 50 words from its 12 cities', (leg) => {
-    expect(phases.filter((p) => p.cefr === leg)).toHaveLength(12)
+  it.each([['A1', 12], ['A2', 12], ['B1', 26]] as const)('has the whole %s leg, and its Aduana asks 50 words from its %i cities', (leg, size) => {
+    expect(phases.filter((p) => p.cefr === leg)).toHaveLength(size)
     const pool = customsPool(cities.filter((c) => c.cefr === leg), phases, senses.map((s) => ({ senseId: s.id })))
-    expect(pool).toHaveLength(600)
+    expect(pool).toHaveLength(size * 50)
     expect(makeBossQuestions(pool, CUSTOMS_QUESTIONS)).toHaveLength(50)
   })
   it('has a boss of its own in every city', () => {
@@ -138,8 +139,8 @@ describe('French phrases', () => {
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
   const phrases = phases.flatMap((p) => p.phrases ?? [])
 
-  it('come in fives in the last three A2 cities, with ids of their own', () => {
-    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.number >= 22 ? 5 : 0)
+  it('come in fives in the last three A2 cities and in tens in the B1, with ids of their own', () => {
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.cefr === 'B1' ? 10 : p.number >= 22 ? 5 : 0)
     expect(new Set([...senses, ...phrases].map((s) => s.id)).size).toBe(senses.length + phrases.length)
   })
   it.each(phrases.map((s) => [s.lemma, s] as const))('%s', (_text, s) => {
@@ -156,6 +157,44 @@ describe('French phrases', () => {
       expect(text.split('**').length % 2, text).toBe(1)
       expect(text).not.toMatch(/[[\]|]/)
     }
+  })
+})
+
+describe('French conversations', () => {
+  const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
+  const b1 = phases.filter((p) => p.cefr === 'B1')
+  const wellFormed = (d: Dialogue, name: string) => {
+    for (const t of d.turns) {
+      expect(t.pt.length, t.text).toBeGreaterThan(1)
+      const blanks = t.text.split('____').length - 1
+      if (t.speaker === 'them') { expect(blanks, t.text).toBe(0); continue }
+      expect(new Set(t.wrong).size, t.text).toBe(3)
+      expect(blanks, t.text).toBe(t.answer ? 1 : 0)
+      for (const w of t.wrong!) expect([t.text, t.answer, ...(t.accepted ?? [])], `${name}: ${w}`).not.toContain(w)
+      if (t.answer) expect(words(t.text), `${name}: gives "${t.answer}" away`).not.toContain(t.answer.toLowerCase())
+    }
+  }
+
+  it.each(b1.map((p) => [p.city, p] as const))('%s has three mini-dialogues and three boss conversations, made of the sentences of its lesson', (_city, p) => {
+    expect(p.dialogues).toHaveLength(3)
+    expect(p.bossTalks).toHaveLength(3)
+    for (const d of p.dialogues!) wellFormed(d.dialogue!, d.id)
+    for (const d of p.bossTalks!) {
+      wellFormed(d, p.id)
+      expect(d.partner.name).toBe(STORIES[p.id].boss.name)
+      expect(d.turns.filter((t) => t.speaker === 'you').length).toBeGreaterThanOrEqual(8)
+    }
+    const lessons = [...p.senses, ...p.phrases!].flatMap((s) => s.examples).map((e) => e.text.replace('____', `[${e.answer}]`).toLowerCase())
+    for (const t of [...p.dialogues!.map((d) => d.dialogue!), ...p.bossTalks!].flatMap((d) => d.turns)) {
+      if (!t.answer) continue
+      const said = t.text.replace('____', `[${t.answer}]`).toLowerCase()
+      expect(lessons.some((l) => said.includes(l)), `"${t.text}" should repeat a sentence of the lesson`).toBe(true)
+      expect(senseOfLine(p, t), t.text).toBeDefined()
+    }
+  })
+  it('gives every conversation an id of its own', () => {
+    const ids = b1.flatMap((p) => p.dialogues!.map((d) => d.id))
+    expect(new Set(ids).size).toBe(ids.length)
   })
 })
 
@@ -279,7 +318,7 @@ describe('the French dictionary', () => {
     expect(dict.resolve('nouvelle')).toEqual(['nouveau'])
     expect(dict.resolve("aujourd'hui")).toEqual(["aujourd'hui"])
     expect(dict.resolve('xyz')).toEqual([])
-    expect(dict.search('tres')).toEqual(['très'])
+    expect(dict.search('tres')[0]).toBe('très')
   })
   it('makes the blank of a sentence', () => {
     expect(makeGap("J'habite à Lyon.", 'habiter')).toEqual({ text: "J'____ à Lyon.", answer: 'habite' })
