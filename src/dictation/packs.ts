@@ -2,6 +2,8 @@
 // by the browser's voice. Sentences and translations are original content written for WordTrip.
 // No digits and no quotes, so what is heard can only be written one way.
 
+import { isSpanish } from '../language.ts'
+
 export interface DictationPack {
   /** e.g. `en:dict:airport`. Never change an id once shipped. */
   id: string
@@ -19,7 +21,7 @@ export const MASTERED_ACCURACY = 0.9
 
 const s = (text: string, pt: string) => ({ text, pt })
 
-export const dictationPacks: DictationPack[] = [
+const englishPacks: DictationPack[] = [
   {
     id: 'en:dict:airport',
     icon: '✈️',
@@ -105,6 +107,9 @@ export const dictationPacks: DictationPack[] = [
     ],
   },
 ]
+
+/** The themed dictations of the course being studied (only the English one has them so far). */
+export const dictationPacks = isSpanish ? [] : englishPacks
 
 export const dictationPackSlug = (p: DictationPack) => p.id.replace(/^en:dict:/, '')
 

@@ -96,7 +96,7 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
 }
 
 /** The parts that work without content of their own, so the Spanish course has them too. */
-const IN_SPANISH: FeatureId[] = ['reviews', 'hotel', 'sync', 'export']
+const IN_SPANISH: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export']
 
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isSpanish || IN_SPANISH.includes(f.id)))
