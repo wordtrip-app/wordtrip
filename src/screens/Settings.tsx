@@ -1,4 +1,5 @@
 import { COURSE, isEnglish, LANGUAGE, switchLanguage } from '../language.ts'
+import { HAS_MAP } from '../content/illustratedMap.ts'
 import type { Country } from '../content/countries.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
 import MoreText from '../components/MoreText.tsx'
@@ -639,7 +640,7 @@ function InsuranceCard() {
 /** 🗺️ The illustrated map, still being built: only in developer mode, below "Zerar tudo". */
 function IllustratedMapButton() {
   const dev = useDevMode()
-  if (!dev || !isEnglish) return null
+  if (!dev || !HAS_MAP) return null
   return <Link className="button" to="/mapa-ilustrado">🗺️ Mapa ilustrado (em construção)</Link>
 }
 

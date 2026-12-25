@@ -1,23 +1,25 @@
 import type { Cefr } from '../content/types.ts'
 import { isEnglish } from '../language.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
-import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, PACK_PICTURES } from '../content/illustratedMap.ts'
+import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
 
 // The pictures of the illustrated map (public/mapa/), used by the map and by the roteiro, the city
 // and boss pages. They are cached on the phone the first time they show (docs/07).
 
 export const MAP_PICTURES = `${import.meta.env.BASE_URL}mapa/`
+/** The pictures of the trip being studied: its maps, cities and bosses. */
+export const TRIP_PICTURES = `${MAP_PICTURES}${MAP_FOLDER}`
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
-/** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn (the pictures are of the English route). */
-export const cityPicture = (n: number): string | null => (isEnglish && CITY_PICTURES.includes(n) ? `${MAP_PICTURES}cidades/${pad2(n)}.webp` : null)
+/** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
+export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${TRIP_PICTURES}cidades/${pad2(n)}.webp` : null)
 /** The boss's portrait of city n, or null while it isn't drawn. */
-export const bossPicture = (n: number): string | null => (isEnglish && BOSS_PICTURES.includes(n) ? `${MAP_PICTURES}chefoes/${pad2(n)}.webp` : null)
+export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${TRIP_PICTURES}chefoes/${pad2(n)}.webp` : null)
 
 /** The portrait of a leg's customs officer, or null while it isn't drawn. */
-export const customsPicture = (cefr: Cefr): string | null => (isEnglish && CUSTOMS_PICTURES.includes(cefr) ? `${MAP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
-/** The portrait of Tio Sam, the final boss of the English route. */
-export const finalBossPicture = (): string | null => (isEnglish ? `${MAP_PICTURES}chefoes/tio-sam.webp` : null)
+export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.includes(cefr) ? `${TRIP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
+/** The portrait of the Final Boss, or null while it isn't drawn. */
+export const finalBossPicture = (): string | null => (FINAL_BOSS_PICTURE ? `${TRIP_PICTURES}chefoes/${FINAL_BOSS_PICTURE}` : null)
 
 /** A re-cut cover gets a new name (-v2): the phone caches the pictures by name (docs/07). */
 /** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/capas/. */

@@ -88,7 +88,7 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
   `BASE_PATH`). Ícones em `public/icons/` (alfinete de mapa com o motorhome, gerados de uma imagem 2048 px) e `public/favicon.png`.
 - Imagens do 🗺️ Mapa ilustrado em `public/mapa/` (webp: mapas, `cidades/NN.webp`,
   `chefoes/NN.webp`, `chefoes/aduana-a1.webp`…, `chefoes/tio-sam.webp`, retratos e cartões
-  480×480). Ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` na
+  480×480; as do espanhol em `public/mapa/es/`, com os mesmos nomes de pasta). Ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` na
   primeira vez que aparecem (`runtimeCaching`, CacheFirst). Por isso **imagem alterada ganha nome
   novo** (ex.: `b1b-v2.webp`): com o mesmo nome, o celular continua mostrando a antiga do cache.
 - Links compartilhados usam a própria origem do app (`APP_URL` em `share/cards.ts`), então seguem o

@@ -4,12 +4,12 @@ Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, 
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
 80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
 do B2), as quatro Aduanas, o Chefão Final, a lojinha (73 pacotes e 3 ditados), a Autoescola, o Painel do
-motorhome e o jogo ¿Quién soy? inteiros**, só no modo desenvolvedor. O resto (imagens e mapa) só com ordem do dono do projeto.
+motorhome, o jogo ¿Quién soy? e o mapa ilustrado inteiros**, só no modo desenvolvedor. O resto (as imagens das cidades e dos chefões) só com ordem do dono do projeto.
 
 **Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
 Final, com Dom Quixote e Sancho Pança. Os textos dos upgrades do motorhome são próprios de cada curso
-(`MOTORHOME_UPGRADES`, em `src/game/boss.ts`). A imagem de compartilhar o trecho sai sem mapa até o mapa
-ilustrado do espanhol existir. O 📸 álbum da viagem fica escondido (Roteiro, vitória do chefão e Chefão
+(`MOTORHOME_UPGRADES`, em `src/game/boss.ts`). A imagem de compartilhar o trecho usa o mapa em que o trecho
+termina (`SHARE_MAPS`). O 📸 álbum da viagem fica escondido (Roteiro, vitória do chefão e Chefão
 Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com as imagens dele.
 
 ## Regras aprovadas
@@ -255,8 +255,24 @@ mapa. O nome do jogo em cada curso é `GUESS_GAME` (`src/language.ts`). São 13 
 - **IPA da resposta:** calculada pelo app nos dois sotaques (`answerIpa`, em `src/whoami/ipa.ts`); os nomes estrangeiros,
   que não se leem como em espanhol, ficam em `ipa.ts` do conteúdo (`FOREIGN_IPA`).
 
+## 🗺️ Mapa ilustrado
+
+Mesma tela e mesmas regras do inglês ([05-telas-e-navegacao.md](05-telas-e-navegacao.md)), com o simulador 🧪, o número da
+cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.ts`, lidas nos rascunhos do dono do projeto, e imagens em
+`public/mapa/es/`.
+
+- **Panorama e 8 mapas, todos em pé** por causa do celular, com o norte para cima: A1 1–5 (Brasil) e 6–12 (Gramado, Paraguai
+  e Uruguai); A2 13–24; B1 25–35 (Andes e Caribe) e 36–50 (Panamá ao México); B2 51–59 (Canárias e Andaluzia), 60–66
+  (Mediterrâneo e Andorra) e 67–80 (norte e centro). Pode esticar e cortar, desde que fique reconhecível.
+- **Panorama:** Atlântico encurtado e Espanha maior; Canadá, França e África viram mar, para sobrar espaço para a faixa. O
+  alfinete do Chefão Final é menor (`small`) e fica ao lado dos moinhos.
+- **Jipe** no lugar do motorhome (alfinete, pílula do trecho e janela da cidade). Na cidade atual ele fica em `STAND`, um ponto
+  livre calculado para uma tela de 390 px.
+- **Sem imagem ainda:** a cidade, o chefão, o fiscal e o Chefão Final mostram o emoji e "Imagem ainda não feita". O aviso 📢 de
+  imagens novas no mapa só volta quando as 80 cidades tiverem imagem. O 📸 Álbum não aparece.
+
 ## O que falta
 
-imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · mapa ilustrado, postais, retratos
+imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
 e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
 idioma certo, quando o espanhol for liberado.

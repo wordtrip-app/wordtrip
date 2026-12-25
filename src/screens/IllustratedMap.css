@@ -57,6 +57,11 @@
 .imap-pin.locked .imap-face { background: linear-gradient(160deg, #e4e1dc, #cfcac2); font-size: 13px; }
 .imap-pin.big { width: 50px; height: 70px; z-index: 6; }
 .imap-pin.big .imap-face { left: 7.5px; top: 6px; width: 35px; height: 35px; font-size: 20px; }
+.imap-pin.small { width: 32px; height: 45px; z-index: 6; }
+.imap-pin.small .imap-face { left: 5px; top: 4px; width: 22px; height: 22px; font-size: 12px; }
+/* A small pin keeps a finger-sized target. */
+.imap-pin.small::after { content: ''; position: absolute; inset: -6px -8px 0; }
+.imap-trip-icon { width: 20px; height: 20px; border-radius: 50%; vertical-align: -5px; }
 .imap-pin.van { z-index: 5; animation: imap-bob 1.6s ease-in-out infinite; }
 @keyframes imap-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -5px; } }
 .imap-tack { position: absolute; width: 22px; height: 28px; transform: translate(-50%, -100%); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }

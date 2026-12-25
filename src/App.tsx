@@ -73,7 +73,8 @@ import { applySpareTires } from './shop/store.ts'
 import { autoSync } from './sync/sync.ts'
 import { resetOldNumbersTrail } from './numbers/store.ts'
 import OnlyIn from './components/OnlyIn.tsx'
-import { GUESS_GAME, isEnglish } from './language.ts'
+import { GUESS_GAME } from './language.ts'
+import { HAS_MAP } from './content/illustratedMap.ts'
 import type { LanguageCode } from './content/types.ts'
 import PageCover from './components/PageCover.tsx'
 import SimulationBar from './components/SimulationBar.tsx'
@@ -95,8 +96,8 @@ const ONLY_ENGLISH: LanguageCode[] = ['en']
 export default function App() {
   const { pathname } = useLocation()
   // Developer mode: the 🗺️ Mapa tab opens the illustrated map, the roteiro is a tab inside it.
-  // The illustrated map is of the English route; the other trips show only the roteiro.
-  const illustrated = useDevMode() && isEnglish
+  // A trip without its illustrated map yet (French) shows only the roteiro.
+  const illustrated = useDevMode() && HAS_MAP
   useLongText()
   useEffect(() => { void getSettings().then((s) => { setVoiceGenders(s.voices); setSecondRate(s.secondRate) }) }, [])
   // Wrapped in an object so "still loading" (undefined) differs from "no profile yet".
@@ -134,7 +135,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/estudar" element={<Study />} />
             <Route path="/mapa" element={<JourneyMap />} />
-            <Route path="/mapa-ilustrado" element={isEnglish ? <DevOnly><IllustratedMap /></DevOnly> : <Navigate to="/mapa" replace />} />
+            <Route path="/mapa-ilustrado" element={HAS_MAP ? <DevOnly><IllustratedMap /></DevOnly> : <Navigate to="/mapa" replace />} />
             <Route path="/personagens" element={<DevOnly><Characters /></DevOnly>} />
             <Route path="/personagens/escolher" element={<DevOnly><CharactersPick /></DevOnly>} />
             <Route path="/chefao/:phaseId" element={<Boss />} />
