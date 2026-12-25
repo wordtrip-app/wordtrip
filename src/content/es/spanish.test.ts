@@ -8,6 +8,7 @@ vi.hoisted(() => {
 })
 
 import { DB_NAME } from '../../db/db.ts'
+import type { DictionaryData } from '../../dictionary/dictionary.ts'
 import { SpanishDictionary } from '../../dictionary/spanish.ts'
 import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine } from '../../game/boss.ts'
 import { CUSTOMS_QUESTIONS, customsPool, customsStatus } from '../../game/customs.ts'
@@ -382,5 +383,32 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('zapatos')).toEqual(['zapato'])
     expect(dict.resolve('cucharones')).toEqual([])
     expect(dict.search('casa')).toEqual(['casa', 'casado', 'casarse'])
+    expect(dict.search('arbol')).toContain('árbol')
+  })
+
+  it('takes the glued pronouns off a verb', () => {
+    const dict = new SpanishDictionary()
+    expect(dict.resolve('verlo')).toEqual(['ver'])
+    expect(dict.resolve('diciéndonos')).toEqual(['decir'])
+  })
+
+  it('joins the downloaded dictionary with the words of the course', () => {
+    // A slice of the real file (scripts/data/spanish-dictionary.json.gz).
+    const data: DictionaryData = {
+      v: 1,
+      synsets: [['n', 'Cuchara grande, usada para servir.', '', ['cazo']], ['n', 'Parte abierta en un muro.', '', []], ['v', 'Ceder gratuitamente.', '', []]],
+      lemmas: { cucharón: [0], ventana: [1], dar: [2] },
+      forms: { cucharones: 'cucharón', tengo: ['tener', 'tenerse'], da: 'dar' },
+      pt: { ventana: 'janela' },
+    }
+    const dict = new SpanishDictionary(data)
+    expect(dict.resolve('cucharones')).toEqual(['cucharón'])
+    expect(dict.lookup('cucharón')[0].pos).toBe('n')
+    expect(dict.resolve('Tengo')[0]).toBe('tener')
+    expect(dict.resolve('dámelo')).toContain('dar')
+    expect(dict.translation('ventana')).toBe('janela')
+    // In the course, but with no definition in the downloaded file.
+    expect(dict.has('sonreír')).toBe(true)
+    expect(dict.lookup('sonreír')).toEqual([])
   })
 })

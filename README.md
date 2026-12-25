@@ -58,7 +58,8 @@ I'm building this app with **AI-assisted development using [Claude Code](https:/
 
 - **Flashcard content** (definitions, example sentences, translations) is original, written for this project.
 - **Offline dictionary**: [WordNet 3.1](https://wordnet.princeton.edu/), © Princeton University, used under the [WordNet License](https://wordnet.princeton.edu/license-and-commercial-use). It is generated at build time from the `wordnet-db` npm package (`scripts/build-dictionary.mjs`) and downloaded by the app on demand.
-- **Wiktionary** is linked (online only), not copied.
+- **Offline Spanish dictionary** (`scripts/data/spanish-dictionary.json.gz`): adapted from the [Spanish Wiktionary](https://es.wiktionary.org/), by its contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), through the [kaikki.org](https://kaikki.org/eswiktionary/) extract. Words were selected with the frequency list of [wordfreq](https://github.com/rspeer/wordfreq) and usage notes were shortened (`scripts/build-spanish-dictionary.mjs`).
+- The **English Wiktionary** is linked (online only), not copied.
 
 ## License
 
@@ -69,6 +70,7 @@ the author.
 - **Code**: [PolyForm Noncommercial License 1.0.0](LICENSE).
 - **Original flashcard content** (`src/content/`): [CC BY-NC 4.0](CONTENT-LICENSE.md).
 - **WordNet data** keeps its own license (see above).
+- **Spanish dictionary data**: CC BY-SA 4.0 (see above).
 
 This makes the project *source-available* rather than open source in the OSI sense. Versions
 published before this change remain available under the MIT license.

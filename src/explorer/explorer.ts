@@ -10,7 +10,7 @@ import { lemmaCandidates } from '../dictionary/lemmatize.ts'
 
 export const EXPLORER_PREFIX = 'ex:'
 
-export const POS_FROM_DICT: Record<DictPos, PartOfSpeech> = { n: 'noun', v: 'verb', a: 'adjective', r: 'adverb' }
+export const POS_FROM_DICT: Record<DictPos, PartOfSpeech> = { n: 'noun', v: 'verb', a: 'adjective', r: 'adverb', o: 'expression' }
 
 /** Sense id of an explorer entry's own word. */
 export function explorerSenseId(entryId: number): string {

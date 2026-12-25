@@ -2,11 +2,12 @@ import { LANGUAGE } from '../language.ts'
 import { functionWord } from './functionWords.ts'
 import { lemmaCandidates, normalizeWord } from './lemmatize.ts'
 
-// Offline English dictionary (WordNet 3.1). The data file (~5 MB compressed) is NOT part of the
-// app bundle: it is downloaded on demand and kept in the browser's Cache Storage, so after the
+// Offline dictionary: WordNet 3.1 for English, the Spanish Wiktionary for Spanish (see spanish.ts).
+// The data file (~5 MB compressed) is NOT part of the app bundle: it is downloaded on demand and kept in the browser's Cache Storage, so after the
 // first download it works offline. See scripts/build-dictionary.mjs for the file format.
 
-export type DictPos = 'n' | 'v' | 'a' | 'r'
+/** `o` is any other class (only in Spanish: pronouns, interjections, abbreviations…). */
+export type DictPos = 'n' | 'v' | 'a' | 'r' | 'o'
 
 export interface DictSense {
   pos: DictPos
@@ -20,12 +21,16 @@ export interface DictionaryData {
   v: number
   synsets: [DictPos, string, string, string[]][]
   lemmas: Record<string, number[]>
+  /** Spanish only: inflected form → its base form(s), most common first. */
+  forms?: Record<string, string | string[]>
+  /** Spanish only: Portuguese translations of the few words that have one. */
+  pt?: Record<string, string>
 }
 
-export const POS_LABEL: Record<DictPos, string> = { n: 'substantivo', v: 'verbo', a: 'adjetivo', r: 'advérbio' }
+export const POS_LABEL: Record<DictPos, string> = { n: 'substantivo', v: 'verbo', a: 'adjetivo', r: 'advérbio', o: 'outra classe' }
 
 export class Dictionary {
-  private readonly data: DictionaryData
+  readonly data: DictionaryData
   private sortedLemmas: string[] | null = null
 
   constructor(data: DictionaryData) {
@@ -43,6 +48,11 @@ export class Dictionary {
       const [pos, definition, example, words] = this.data.synsets[i]
       return { pos, definition, example, synonyms: words.filter((w) => w.toLowerCase() !== lemma).slice(0, 4) }
     })
+  }
+
+  /** The word in Portuguese, when the dictionary has it. */
+  translation(lemma: string): string | undefined {
+    return this.data.pt && Object.hasOwn(this.data.pt, lemma) ? this.data.pt[lemma] : undefined
   }
 
   /** Dictionary lemmas for a word as it appears in a text ("went" → ["go"], "charges" → ["charge"]). */
@@ -72,10 +82,10 @@ export class Dictionary {
 
 // ---- Download and cache ------------------------------------------------------------------------
 
-const DATA_URL = `${import.meta.env.BASE_URL}data/en/dictionary.json`
+const DATA_URL = `${import.meta.env.BASE_URL}data/${LANGUAGE}/dictionary.json`
 export const DICTIONARY_CACHE = 'wordtrip-dictionary-v1'
 /** Approximate size shown to the learner before downloading. */
-export const DOWNLOAD_SIZE_MB = 5
+export const DOWNLOAD_SIZE_MB = LANGUAGE === 'es' ? '4,4' : '5'
 
 let instance: Dictionary | null = null
 let loading: Promise<Dictionary | null> | null = null

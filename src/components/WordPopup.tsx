@@ -42,7 +42,9 @@ export default function WordPopup({ word, onClose, context }: { word: string; on
         {dict && !shown && isSpanish && (
           <>
             <h2 className="lemma">{word}</h2>
-            <p className="muted">Esta palavra ainda não é um card do curso. Dá para ver fora do app:</p>
+            {status === 'ready'
+              ? <p className="muted">Esta palavra não está no dicionário offline. Dá para ver fora do app:</p>
+              : <><p className="muted">Esta palavra não é um card do curso.</p><DictionaryDownload status={status} onDownload={download} /></>}
             <p className="dict-links">
               <a href={translateUrl(word)} target="_blank" rel="noreferrer">Google Tradutor ↗</a>
               <a href={wiktionaryUrl(word)} target="_blank" rel="noreferrer">Wiktionary (online) ↗</a>

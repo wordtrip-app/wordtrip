@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.220 | 24/12 | #306 | Novidade | Modo desenvolvedor: dicionário offline do espanhol (Wikcionário, 4,4 MB): 50 mil palavras com definição em espanhol, país e uso (⚠️ vulgar), achadas por conjugação, plural, pronome grudado (dámelo) ou sem acento |
 | 1.219 | 24/12 | #305 | Conteúdo | Modo desenvolvedor: espanhol com o trecho B2 completo: cidades 51 a 80 (de Tenerife a Toledo, 1.500 palavras, 450 expressões, 30 diálogos longos e 61 conversas de chefão), a 🛂 Aduana do B2 e o 🏆 Chefão Final com Dom Quixote e Sancho Pança |
 | 1.218 | 24/12 | #304 | Conteúdo | Modo desenvolvedor: espanhol com os chefões do B1 em conversa, como no inglês: 260 frases do dia a dia, 78 mini-diálogos e 78 conversas de chefão nas cidades 25 a 50, mais 15 frases no Lago Titicaca, em Arequipa e em Nazca |
 | 1.217 | 24/12 | #303 | Conteúdo | Modo desenvolvedor: espanhol com o trecho B1 completo: cidades 25 a 50 (de Quito, no Equador, a Veracruz, no México, 1.300 palavras) e a 🛂 Aduana do B1, com o Capitão Evaristo. Subjuntivo e condicional nas formas do verbo; feminino certo de encantador e musulmán |

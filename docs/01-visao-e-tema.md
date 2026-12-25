@@ -87,5 +87,6 @@ O aluno é um viajante que dirige um motorhome da sua cidade até Nova York.
 ## Licença e conteúdo
 
 Código sob PolyForm Noncommercial 1.0.0 (`LICENSE`); conteúdo original dos cards (`src/content/`)
-sob CC BY-NC 4.0 (`CONTENT-LICENSE.md`); dados do WordNet com a licença do WordNet. Definições,
+sob CC BY-NC 4.0 (`CONTENT-LICENSE.md`); dados do WordNet com a licença do WordNet; dicionário do espanhol
+(`scripts/data/`) sob CC BY-SA 4.0, do Wikcionário. Definições,
 frases e traduções são escritas para o WordTrip, não copiadas de outras fontes.

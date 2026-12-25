@@ -5,21 +5,28 @@ import { SpanishDictionary } from './spanish.ts'
 
 export type DictionaryStatus = 'checking' | 'missing' | 'downloading' | 'ready' | 'error'
 
-// Spanish: nothing to download, the dictionary is the course's own words.
-const spanish = isSpanish ? new SpanishDictionary() : null
+// Spanish: the course's own words work before any download.
+const courseWords = isSpanish ? new SpanishDictionary() : null
+let fullSpanish: SpanishDictionary | null = null
 
-/** Loads the offline dictionary if it was downloaded; exposes `download()` otherwise. */
+/** The downloaded data as the course uses it: in Spanish, together with the course's words. */
+function ofCourse(downloaded: Dictionary): Dictionary {
+  if (!isSpanish) return downloaded
+  return (fullSpanish ??= new SpanishDictionary(downloaded.data))
+}
+
+/** Loads the offline dictionary if it was downloaded; exposes `download()` otherwise. In Spanish, `dict`
+ * is never null: until the download it only has the course's words. */
 export function useDictionary() {
-  const [dict, setDict] = useState<Dictionary | null>(spanish)
-  const [status, setStatus] = useState<DictionaryStatus>(spanish ? 'ready' : 'checking')
+  const [dict, setDict] = useState<Dictionary | null>(fullSpanish ?? courseWords)
+  const [status, setStatus] = useState<DictionaryStatus>(fullSpanish ? 'ready' : 'checking')
 
   useEffect(() => {
-    if (isSpanish) return
     let alive = true
     loadDictionary()
       .then((d) => {
         if (!alive) return
-        setDict(d)
+        if (d) setDict(ofCourse(d))
         setStatus(d ? 'ready' : 'missing')
       })
       .catch(() => alive && setStatus('missing'))
@@ -31,7 +38,7 @@ export function useDictionary() {
   const download = useCallback(async () => {
     setStatus('downloading')
     try {
-      setDict(await downloadDictionary())
+      setDict(ofCourse(await downloadDictionary()))
       setStatus('ready')
     } catch {
       setStatus('error')

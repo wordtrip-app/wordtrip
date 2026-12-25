@@ -41,6 +41,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
   )
   const senses = dict.lookup(lemma)
   const grammar = functionWord(lemma)
+  const translation = routeSenses.length === 0 ? dict.translation(lemma) : undefined
   const navigate = useNavigate()
   const accent = useAccent()
   // The pronunciation in the accent chosen in Ajustes (route words only; the dictionary has no IPA).
@@ -52,8 +53,9 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
     const card = senseId ? await db.cards.where('senseId').equals(senseId).first() : undefined
     return { entry, card }
   }, [lemma])
-  // A word outside the route and the packs, found in the dictionary: it can go to the Diário.
-  const canSave = routeSenses.length === 0 && senses.length > 0 && journal !== undefined && !journal.entry
+  // A word outside the route and the packs, found in the dictionary: it can go to the Diário (which
+  // the Spanish course does not have yet).
+  const canSave = !isSpanish && routeSenses.length === 0 && senses.length > 0 && journal !== undefined && !journal.entry
 
   // Goes to the Diário's inbox with the sentence of the card; the learner completes it later.
   async function addToJournal() {
@@ -140,6 +142,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
           <p className="dict-example">"{grammar.example}"</p>
         </section>
       )}
+      {translation && <p><strong>{translation}</strong></p>}
       {senses.length === 0 && !grammar && !isSpanish && <p className="muted">Essa palavra não está no dicionário offline.</p>}
       {posOrder.map((pos) => {
         const list = senses.filter((s) => s.pos === pos)

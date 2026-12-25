@@ -2,6 +2,9 @@
 // Output: public/data/en/dictionary.json, downloaded by the app on demand (not bundled),
 // generated at build time (see the `prebuild` script) and not committed.
 //
+// Also unpacks the Spanish one, made from the Spanish Wiktionary by build-spanish-dictionary.mjs,
+// into public/data/es/dictionary.json.
+//
 // Format (compact, synsets stored once):
 // {
 //   v: 1,
@@ -11,6 +14,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { createRequire } from 'node:module'
+import { gunzipSync } from 'node:zlib'
 
 const require = createRequire(import.meta.url)
 const dictDir = join(dirname(require.resolve('wordnet-db/package.json')), 'dict')
@@ -60,3 +64,7 @@ writeFileSync(
   JSON.stringify({ v: 1, source: 'WordNet 3.1, Princeton University', synsets, lemmas: Object.fromEntries(lemmas) }),
 )
 console.log(`dictionary: ${lemmas.size} lemmas, ${synsets.length} senses`)
+
+const spanishFile = new URL('../public/data/es/dictionary.json', import.meta.url)
+mkdirSync(new URL('.', spanishFile), { recursive: true })
+writeFileSync(spanishFile, gunzipSync(readFileSync(new URL('data/spanish-dictionary.json.gz', import.meta.url))))
