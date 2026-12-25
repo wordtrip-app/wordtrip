@@ -92,7 +92,14 @@ export default function Dictionary() {
         </div>
       )}
 
+      {status !== 'ready' && (
+        <div className="card">
+          <p className="muted">Por enquanto, a busca só conhece as palavras do curso.</p>
+          <DictionaryDownload status={status} onDownload={download} />
+        </div>
+      )}
       {!isSpanish && <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>}
+      {isSpanish && status === 'ready' && <p className="muted credits">Definições: Wikcionario en español, CC BY-SA 4.0.</p>}
     </section>
   )
 }

@@ -39,8 +39,9 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Mapas:** 1 panorama e 12 recortes mais próximos. A1: Brasil; Paraguai e Uruguai. A2: Argentina e
   Chile; Bolívia e Peru. B1: norte da América do Sul; Caribe; América Central; México. B2: Canárias e
   Andaluzia; Mediterrâneo e Andorra; norte da Espanha; centro. Ainda não feito.
-- **Dicionário e Bíblia:** dicionário offline a partir do Wikcionário em espanhol (CC BY-SA, com
-  crédito; medir o tamanho antes) e Bíblia en Español Sencillo (domínio público, eBible.org,
+- **Dicionário:** offline, a partir do Wikcionário em espanhol (CC BY-SA, com crédito na tela). Ver
+  "Dicionário offline", abaixo.
+- **Bíblia:** Bíblia en Español Sencillo (domínio público, eBible.org,
   `spabes`). Ainda não feito.
 - **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
   camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
@@ -140,10 +141,25 @@ conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho
 Slot `US` = Latino (`es-MX`, `es-US`, `es-419`…, o primeiro que o aparelho tiver) e slot `UK` =
 Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra versão do banco.
 
+## Dicionário offline
+
+- **Conteúdo:** 50 mil palavras em uso (as da lista de frequência `wordfreq`, sem nomes próprios), 107
+  mil sentidos e 81 mil formas (conjugações, femininos e plurais). Download de 4,4 MB, uma vez só.
+- **Antes de baixar:** a busca já conhece as palavras do curso; a página Dicionário e o popup de uma
+  palavra de fora oferecem o download (`SpanishDictionary`, em `src/dictionary/spanish.ts`).
+- **Busca:** acha pela forma (`cucharones` → cucharón), com pronome grudado (`dámelo` → dar) e sem
+  acento (`arbol` → árbol).
+- **Cada sentido:** definição em espanhol, com uso e países na frente: "(coloquial; México)",
+  "(⚠️ vulgar)". Sentidos antigos vão para o fim. Umas 7 mil palavras têm tradução em português, sem
+  os palavrões; ela aparece só em palavra de fora do curso.
+- **Limites:** poucos exemplos (8% dos sentidos). Umas 50 palavras do curso não têm definição lá (como
+  sonreír); para elas vale a do card. "Guardar no Diário" fica escondido até o Diário existir em espanhol.
+- **Dados:** `scripts/data/spanish-dictionary.json.gz`, versionado e aberto em `public/data/es/` no
+  `predev`/`prebuild`. Para atualizar, rode `scripts/build-spanish-dictionary.mjs` (fontes e comando no topo).
+
 ## O que falta
 
 Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
 Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais, retratos e álbum · turma nova ·
-escolha do idioma no cadastro para todos · dicionário espanhol offline (hoje só conhece as palavras do
-curso; as outras abrem o Google Tradutor ou o Wiktionary) · manual e dicas próprios · carregar só o
+escolha do idioma no cadastro para todos · manual e dicas próprios · carregar só o
 conteúdo do idioma em uso, quando o arquivo do espanhol crescer.
