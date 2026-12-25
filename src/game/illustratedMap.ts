@@ -4,7 +4,7 @@
 import type { Cefr } from '../content/types.ts'
 import type { CityStatus } from './progress.ts'
 import type { Notice } from './notices.ts'
-import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, STAND, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
+import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
 
 export const LAST_CITY = 80
 
@@ -151,12 +151,6 @@ export function sidePx(view: LegView, n: number, s: Size): Point {
   if (MAPS[view].pinsOnLandmarks) return [m[0] + 30, m[1]]
   const away = roadPx(view, n, s)[0] > m[0] ? -1 : 1 // across the landmark from the city pin
   return [m[0] + away * PIN_SIDE, m[1] + 6]
-}
-
-/** Where the motorhome stands at city n: beside the landmark, unless the map gives it a clearer spot. */
-export function standPx(view: LegView, n: number, s: Size): Point {
-  const given = STAND?.[view]?.[n]
-  return given ? toPx(given, s) : sidePx(view, n, s)
 }
 
 const bezier = (a: Point, c1: Point, c2: Point, b: Point, t: number): Point => {

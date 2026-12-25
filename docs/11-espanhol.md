@@ -266,8 +266,8 @@ cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.t
   (Mediterrâneo e Andorra) e 67–80 (norte e centro). Pode esticar e cortar, desde que fique reconhecível.
 - **Panorama:** Atlântico encurtado e Espanha maior; Canadá, França e África viram mar, para sobrar espaço para a faixa. O
   alfinete do Chefão Final é menor (`small`) e fica ao lado dos moinhos.
-- **Jipe** no lugar do motorhome (alfinete, pílula do trecho e janela da cidade). Na cidade atual ele fica em `STAND`, um ponto
-  livre calculado para uma tela de 390 px.
+- **Jipe** no lugar do motorhome (alfinete, pílula do trecho e janela da cidade). Ele fica
+  em `SIDE`, o lugar que o alfinete da cidade ocupa depois do chefão vencido (regra em [08-conteudo.md](08-conteudo.md)).
 - **Sem imagem ainda:** a cidade, o chefão, o fiscal e o Chefão Final mostram o emoji e "Imagem ainda não feita". O aviso 📢 de
   imagens novas no mapa só volta quando as 80 cidades tiverem imagem. O 📸 Álbum não aparece.
 

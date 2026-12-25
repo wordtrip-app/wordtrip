@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.232 | 25/12 | #318 | Correção | Modo desenvolvedor: no mapa do espanhol, o jipe fica exatamente onde o alfinete da cidade vai ficar depois do chefão vencido, como no inglês. A regra dos três lugares (📌, motorhome e cidade) está escrita no manual para os próximos idiomas |
 | 1.231 | 25/12 | #317 | Conteúdo | Modo desenvolvedor: trecho A2 do francês completo, com as cidades 13 a 24 (de Caiena a Cap-Haïtien, 600 palavras, 15 frases do dia a dia, chefões e curiosidades) e a Aduana do porto de Cap-Haïtien. |
 | 1.230 | 25/12 | #316 | Novidade | Modo desenvolvedor: mapa ilustrado do espanhol, com panorama e 8 mapas em pé, rota, alfinetes das 80 cidades, Aduanas, jipe, simulador e botões entre mapas, nas posições dos rascunhos do dono do projeto. A tela do mapa passa a ter um mapa por idioma; o do inglês não muda |
 | 1.229 | 25/12 | #315 | Conteúdo | Modo desenvolvedor: trecho A1 do francês completo, com as cidades 2 a 12 (550 palavras, chefões e curiosidades) e a Aduana do Oiapoque. O card do francês ganha o retrátil 💬 Explicação, com um bloco por ideia e exemplos com áudio e IPA |

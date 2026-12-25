@@ -364,8 +364,8 @@ espanhol está em [11-espanhol.md](11-espanhol.md).
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
   visível. Termina no alfinete 🛂 da aduana, na fronteira de saída do trecho.
 - **Alfinetes:** o da cidade (número dentro) fica na rota, à esquerda do monumento; o motorhome
-  🚐, à direita. Chefão vencido: o alfinete da cidade passa para o lugar do motorhome e o 📌 fica
-  na rota. Botões 📍 Cidades e 📌 Alfinetes escondem cada camada; ao lado, **📸 Álbum** (também no
+  🚐, à direita. Chefão vencido: o alfinete da cidade passa para o lugar exato onde estava o motorhome e o 📌 fica
+  na rota (os dois lugares de cada cidade estão explicados em [08-conteudo.md](08-conteudo.md)). Botões 📍 Cidades e 📌 Alfinetes escondem cada camada; ao lado, **📸 Álbum** (também no
   panorama) abre o álbum da viagem numa janela (só no inglês).
 - **Sem spoiler:** imagem da cidade colorida até onde o motorhome chegou ou aberta para estudo; do chefão, só depois de
   vencido. A 1ª cidade de um trecho (13, 25, 51), o

@@ -22,7 +22,7 @@ import {
 } from '../content/illustratedMap.ts'
 import {
   LAST_CITY, citiesOf, cityOnMap, customsVanPx, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
-  roadPx, sidePx, standPx, tripOnMap, type Look, type TripOnMap,
+  roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
 } from '../game/illustratedMap.ts'
 import { bossPicture, cityPicture, customsPicture, finalBossPicture, MAP_PICTURES, TRIP_PICTURES } from '../components/pictures.ts'
 import { COURSE, isEnglish } from '../language.ts'
@@ -357,7 +357,7 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
         const state = cityOnMap(n, trip)
         const city = route[n - 1]
         return (
-          <CityPins key={n} n={n} state={state} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)} stand={standPx(view, n, size)}
+          <CityPins key={n} n={n} state={state} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)}
             showCity={showCities} showTack={showTacks} onOpen={() => open({ kind: 'city', n })} />
         )
       })}
@@ -365,13 +365,13 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
   )
 }
 
-function CityPins({ n, state, city, look, road, side, stand, showCity, showTack, onOpen }: {
-  n: number; state: ReturnType<typeof cityOnMap>; city: City; look: Look; road: Point; side: Point; stand: Point; showCity: boolean; showTack: boolean; onOpen: () => void
+function CityPins({ n, state, city, look, road, side, showCity, showTack, onOpen }: {
+  n: number; state: ReturnType<typeof cityOnMap>; city: City; look: Look; road: Point; side: Point; showCity: boolean; showTack: boolean; onOpen: () => void
 }) {
   return (
     <>
       {state === 'beaten' && showTack && <Tack at={road} />}
-      {state === 'current' && <Van at={stand} onClick={onOpen} />}
+      {state === 'current' && <Van at={side} onClick={onOpen} />}
       {showCity && (
         <button className={`imap-pin ${look}`} style={at(state === 'beaten' ? side : road)} onClick={onOpen} title={`${n} · ${city.name}`}>
           <Drop fill="#fdf3e1" line="#b8875a" number={n} />
