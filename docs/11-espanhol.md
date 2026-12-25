@@ -3,8 +3,8 @@
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
 80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
-do B2), as quatro Aduanas e o Chefão Final**, só no modo desenvolvedor. As 80 cidades vieram primeiro,
-porque são a base do resto; a Autoescola, o Painel, a lojinha, as imagens e o mapa vêm agora, só com
+do B2), as quatro Aduanas, o Chefão Final e as duas primeiras prateleiras da lojinha**, só no modo desenvolvedor. As 80 cidades vieram primeiro,
+porque são a base do resto; a Autoescola, o Painel, o resto da lojinha, as imagens e o mapa vêm agora, só com
 ordem do dono do projeto.
 
 **Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
@@ -42,7 +42,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Dicionário:** offline, a partir do Wikcionário em espanhol (CC BY-SA, com crédito na tela). Ver
   "Dicionário offline", abaixo.
 - **Bíblia:** Bíblia en Español Sencillo (domínio público, eBible.org,
-  `spabes`). Ainda não feito.
+  `spabes`). Feitas as Bíblias 1 e 2 (ver "Lojinha").
 - **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
   camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
 - **Ponte entre idiomas:** a base é sempre o português; cada card guarda a palavra em inglês
@@ -79,6 +79,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 | `stories.ts` | chefão e curiosidade (pt/es) de cada cidade, fiscais das Aduanas, Chefão Final |
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('B1')` (o nível) e `x(...)` de `helpers.ts` |
 | `phrases/<nível>-<cidade>.ts` | frases do dia a dia, mini-diálogos e conversas do chefão (a partir da cidade 22) |
+| `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)` e `passage(...)` de `packs/helpers.ts` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts` | plural, feminino, forma curta (buen) e a forma pedida pela frase |
 | `english.ts`, `englishIpa.ts` | a palavra em inglês do card: o que falar e o IPA americano (tabela gerada por `scripts/build-english-ipa.mjs`) |
@@ -127,6 +128,23 @@ conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho
 3. Rode `build-english-ipa.mjs` (o arquivo do CMU e o comando estão no topo do script).
 4. Rode os testes (`es/spanish.test.ts` confere quantidade, formas, opções e respostas escondidas).
 
+### Lojinha
+
+Os 73 temas do inglês ganham versão em espanhol, em 2 lotes. **Prontos (v1.221): as prateleiras 🧃 Básicos (12) e
+🥨 Do dia a dia (20)**, 32 pacotes de 30 cards. Faltam ☕ Especiais (26) e 🎁 Premium (15), que mostram "Em breve".
+
+- **Ids:** `es:pack:<slug>`, com o **mesmo slug do inglês**: é por ele que a imagem do pacote e a do chefão são achadas.
+  Tema, prateleira, ícone, nome e imagem do chefão são os do inglês; os textos são próprios.
+- **Palavras:** por frequência, com **1 frase** cada (nível A2). Nenhuma repete a rota nem outro pacote (o teste confere);
+  só a Bíblia pode repetir a rota, e por isso o id dos cards dela é `es:bible:…`.
+- **Palavra que muda de país** leva nota (geladeira: nevera, refrigerador, heladera). As expressões do Namoro 2 são do
+  próprio espanhol, e os Feriados 1 são os hispânicos (Reis Magos, doze uvas, Dia dos Inocentes).
+- **Bíblia:** texto da `spabes` (cópia do corpus `BibleNLP/ebible`, no GitHub), só com erros de digitação corrigidos e
+  cortes no começo ou no fim do trecho; tradução nossa. A palavra nova sai do próprio texto, sem repetir entre as Bíblias.
+- **Escondidos no espanhol, até existirem:** 🎫 VIP, baralhos do Who am I? e 🎧 ditados temáticos.
+- **Pacote novo:** arquivo em `packs/`, importe em `packs/index.ts`, verbos em `VERBS`, nomes sem plural em `COLLECTIVE`
+  ou só no plural em `PLURAL_ONLY`, rode `build-english-ipa.mjs` e os testes.
+
 ## Resposta digitada
 
 - `¿` e `¡` não contam. Palavra única precisa ser exata, com uma tolerância: **só o acento errado ou
@@ -159,7 +177,7 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 
 ## O que falta
 
-Autoescola (IPA, gramática, números, direções, coringas, ditado) · Diário, Porta-luvas,
-Oficina, Caravana e Rádio em espanhol · lojinha · mapa ilustrado, postais, retratos e álbum · turma nova ·
+Autoescola (IPA, gramática, números, direções, coringas, ditado) · Who am I? (13 baralhos) · Diário, Porta-luvas,
+Oficina, Caravana e Rádio em espanhol · lojinha: prateleiras Especiais e Premium, ditados e VIP · mapa ilustrado, postais, retratos e álbum · turma nova ·
 escolha do idioma no cadastro para todos · manual e dicas próprios · carregar só o
 conteúdo do idioma em uso, quando o arquivo do espanhol crescer.

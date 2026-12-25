@@ -10,6 +10,7 @@ import { packs, phases } from '../content/index.ts'
 import { LEGS } from '../content/legs.ts'
 import { db, getSettings, type Purchase } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
+import { isSpanish } from '../language.ts'
 import { routeProgress, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { routeCities } from '../game/route.ts'
@@ -139,12 +140,13 @@ export default function Shop() {
         )
       })}
 
-      {(dev || tripState.trip.license) && (
+      {/* The vouchers open the Rádio and the Who am I?, which the Spanish course doesn't have yet. */}
+      {!isSpanish && (dev || tripState.trip.license) && (
         <VipShelf fuel={fuel} dev={dev} purchases={purchases} trip={tripState.trip} beaten={data.beaten} picked={data.picked} records={data.records}
           onBought={(result, to) => (result === 'ok' ? navigate(to) : setMessage(explain(result)))} />
       )}
 
-      <details className="card shelf">
+      {dictationPacks.length > 0 && <details className="card shelf">
         <summary><h2>🎧 Ditados temáticos <span className="muted">· {fmt(DICTATION_PACK_PRICE)} ⛽ cada</span></h2></summary>
         <MoreText className="">Vinte frases de uma situação da viagem, lidas em voz alta para você escrever. Cada rodada traz 10 frases, começando pelas que você ainda não domina.</MoreText>
         {dictationsLeft === 0 && <p className="muted">Você já tem todos os ditados. Eles estão no 🧳 Bagageiro.</p>}
@@ -167,7 +169,7 @@ export default function Shop() {
             })}
           </ul>
         )}
-      </details>
+      </details>}
     </section>
   )
 }

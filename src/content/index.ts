@@ -80,6 +80,7 @@ import { phase78 } from './en/phases/78-wall-street.ts'
 import { phase79 } from './en/phases/79-times-square.ts'
 import { phase80 } from './en/phases/80-empire-state-building.ts'
 import { packs as englishPacks } from './en/packs/index.ts'
+import { packs as spanishPacks } from './es/packs/index.ts'
 import { wildcards as englishWildcards } from './en/wildcards/index.ts'
 import { EXTRA_EXAMPLES } from './en/examples/index.ts'
 import { spanishCities } from './es/journey.ts'
@@ -182,7 +183,7 @@ const spanishPhases: Phase[] = [
 
 export const phases = isSpanish ? spanishPhases : englishPhases
 export const cities = isSpanish ? spanishCities : allCities
-export const packs = isSpanish ? [] : englishPacks
+export const packs = isSpanish ? spanishPacks : englishPacks
 export const wildcards = isSpanish ? [] : englishWildcards
 
 /** Packs out for everyone (not `devOnly`): what the 💎/💯 totals and the content counts read. */

@@ -26,7 +26,7 @@ import { timeUntil } from '../study/when.ts'
 import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.ts'
 import { formSlot, isSpanishSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa, ipaOf } from '../content/pronounce.ts'
-import { isSpanish } from '../language.ts'
+import { isSpanish, LANGUAGE } from '../language.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
 import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
@@ -82,7 +82,7 @@ export default function Study() {
   const packSlug = params.get('pacote')
   // 🃏 Palavras-coringa challenges study like shop packs (?coringa=get).
   const wildcardVerb = params.get('coringa')
-  const packId = packSlug ? `en:pack:${packSlug}` : wildcardVerb ? `en:wild:${wildcardVerb}` : undefined
+  const packId = packSlug ? `${LANGUAGE}:pack:${packSlug}` : wildcardVerb ? `en:wild:${wildcardVerb}` : undefined
   // "Revisões": the filters travel in the URL; the cards are drawn again on every start.
   const roundKey = kind === 'custom' ? params.toString() : ''
   // A shop pack's session goes back to the pack's page.

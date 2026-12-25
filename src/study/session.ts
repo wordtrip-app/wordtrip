@@ -5,6 +5,7 @@ import type { Sense } from '../content/types.ts'
 import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
 import { explorerSenses } from '../explorer/explorer.ts'
+import { conjugate } from '../content/es/verbs.ts'
 import { isSpanish } from '../language.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
 import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
@@ -415,7 +416,10 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined && !(isSpanish && (FUNCTION_WORDS.has(s.lemma) || sense.synonyms.includes(s.lemma) || s.synonyms.includes(sense.lemma))))
   // Spanish nouns: the article and the adjectives give the gender away, so the options share it.
   const samePos = others.filter((s) => s.pos === sense.pos && s.gender === sense.gender)
-  const source = samePos.length >= 3 ? samePos : others
+  // Spanish expressions: "dar calabazas" comes with other expressions that start with a verb.
+  const startsWithVerb = (s: Sense) => conjugate(s.lemma.split(' ')[0]) !== null
+  const alike = isSpanish && sense.pos === 'expression' ? samePos.filter((s) => startsWithVerb(s) === startsWithVerb(sense)) : samePos
+  const source = [alike, samePos, others].find((list) => list.length >= 3) ?? others
   const picked = new Set<string>()
   const pick = (from: Sense[]) => {
     for (const s of [...from].sort(() => random() - 0.5)) {

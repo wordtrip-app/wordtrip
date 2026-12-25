@@ -9,8 +9,8 @@ import type { AutoGrade } from './autoGrade.ts'
 /** A piece of the passage: plain text, or the blank with that index in `passage.blanks`. */
 export type PassagePiece = { text: string } | { blank: number }
 
-// A whole word, not part of another one ("rest" in "restores").
-const wordAt = (answer: string) => new RegExp(`(?<![\\w-])${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`)
+// A whole word, not part of another one ("rest" in "restores", "vid" in "vida"), accents included.
+const wordAt = (answer: string) => new RegExp(`(?<![\\p{L}\\d_-])${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d_-])`, 'u')
 
 /** Where each blank sits in the text: the first time its word appears, in reading order. */
 export function blankStarts(p: Passage): number[] {

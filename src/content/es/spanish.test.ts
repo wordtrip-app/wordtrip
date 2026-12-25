@@ -16,11 +16,13 @@ import { featureStatus, tripState } from '../../game/features.ts'
 import { checkAnswer } from '../../study/answer.ts'
 import { errorKind } from '../../study/errorKind.ts'
 import { grammarTip } from '../../study/grammarTip.ts'
+import { blankOptions, blankStarts } from '../../study/passage.ts'
 import { distractors } from '../../study/session.ts'
 import { isCardSynonym } from '../../study/synonym.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
 import type { Dialogue } from '../types.ts'
 import { allCities } from '../en/journey.ts'
+import { packs as englishPacks } from '../en/packs/index.ts'
 import { CUSTOMS_OFFICERS, STORIES } from '../stories.ts'
 import { englishIpa, englishParts } from './english.ts'
 import { inSpanishSlot, spanishPlural, spanishSlot } from './forms.ts'
@@ -33,7 +35,8 @@ describe('the Spanish course', () => {
   it('serves only Spanish content, in a database of its own', () => {
     expect(DB_NAME).toBe('wordtrip-es-dev')
     expect(allSenses().every((s) => s.id.startsWith('es:'))).toBe(true)
-    expect([...packs, ...wildcards]).toEqual([])
+    expect(wildcards).toEqual([])
+    expect(packs.every((p) => p.id.startsWith('es:pack:'))).toBe(true)
   })
   it('plans 80 cities in legs of the English size, none of them on the English route', () => {
     expect(cities.map((c) => c.number)).toEqual(Array.from({ length: 80 }, (_, i) => i + 1))
@@ -89,6 +92,76 @@ describe('Spanish cards', () => {
       // "aña", "hombra": the feminine of any noun is not a word, so those options are written by hand.
       if (s.pos === 'noun' && /:f[sp]$/.test(spanishSlot(s.lemma, a) ?? '')) expect(e.wrong).toHaveLength(3)
     }
+  })
+})
+
+describe('Spanish shop packs', () => {
+  const all = packs.flatMap((p) => p.senses)
+  const words = all.filter((s) => s.kind !== 'passage')
+  const passages = all.filter((s) => s.kind === 'passage')
+  const tokens = (t: string) => t.toLowerCase().split(/[^\p{L}_]+/u)
+
+  it('has packs of 30 words, with the slug, shelf and theme of an English pack', () => {
+    for (const p of packs) {
+      const english = englishPacks.find((e) => e.id.replace('en:', 'es:') === p.id)
+      expect(english, p.id).toBeTruthy()
+      expect([p.shelf, p.theme], p.id).toEqual([english!.shelf, english!.theme])
+      expect(p.senses, p.id).toHaveLength(30)
+      expect(p.devOnly, p.id).toBe(true)
+      for (const text of [p.title, p.subtitle, p.about, p.souvenir.icon, p.souvenir.name, p.boss.icon, p.boss.name, p.boss.about]) expect(text, p.id).toBeTruthy()
+      expect(`${p.about} ${p.boss.about}`, p.id).not.toMatch(/inglês/)
+    }
+    expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
+  })
+  it('teaches words that are neither on the route nor in another pack', () => {
+    const route = new Set(senses.map((s) => s.lemma.toLowerCase()))
+    expect(words.filter((s) => route.has(s.lemma.toLowerCase())).map((s) => s.lemma)).toEqual([])
+    expect(new Set(words.map((s) => s.lemma.toLowerCase())).size).toBe(words.length)
+    expect(new Set([...senses, ...all].map((s) => s.id)).size).toBe(senses.length + all.length)
+  })
+  it.each(words.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    for (const field of [s.definition, s.definitionPt, s.translationPt, s.english, s.ipaUS, s.ipaUK]) expect(field).toBeTruthy()
+    expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
+    if (s.pos === 'noun') expect(s.gender).toBeTruthy()
+    if (s.pos === 'verb') expect(conjugate(s.lemma)).not.toBeNull()
+    expect(s.examples).toHaveLength(1)
+    const [e] = s.examples
+    expect(e.text.split('____')).toHaveLength(2)
+    expect(e.text).not.toMatch(/\d/)
+    expect(e.pt).toBeTruthy()
+    const answer = e.answer.toLowerCase()
+    expect(answer === s.lemma.toLowerCase() || spanishSlot(s.lemma, answer) !== null, `${e.answer} is a form of ${s.lemma}`).toBe(true)
+    for (const text of [s.definition, e.text]) expect(tokens(text).filter((w) => w === s.lemma.toLowerCase() || w === answer), text).toEqual([])
+    const wrong = distractors(s, allSenses(), Math.random, e).map((w) => w.toLowerCase())
+    expect(new Set([...wrong, answer]).size).toBe(4)
+  })
+  it.each(passages.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    const p = s.passage!
+    for (const field of [p.reference, p.referencePt, p.text, p.pt, s.english, s.definition]) expect(field).toBeTruthy()
+    expect(englishIpa(s.english!)).toBeTruthy()
+    if (s.pos === 'verb') expect(conjugate(s.lemma)).not.toBeNull()
+    const [fresh] = p.blanks
+    expect(fresh.isNew).toBe(true)
+    const answer = fresh.answer.toLowerCase()
+    expect(answer === s.lemma.toLowerCase() || spanishSlot(s.lemma, answer) !== null, `${answer} is a form of ${s.lemma}`).toBe(true)
+    expect(blankStarts(p).every((at) => at >= 0)).toBe(true)
+    // Each blank's word is in the text only once, so the text never gives it away.
+    for (const b of p.blanks) {
+      expect(tokens(p.text).filter((w) => w === b.answer.toLowerCase()), b.answer).toHaveLength(1)
+      expect(tokens(b.meaning!), b.answer).not.toContain(b.answer.toLowerCase())
+      expect(new Set(blankOptions(b, passages.flatMap((x) => x.passage!.blanks.map((y) => y.answer)))).size).toBe(4)
+    }
+  })
+  it('offers expressions with a verb as options for one', () => {
+    const wrong = distractors(all.find((s) => s.lemma === 'dar calabazas')!)
+    expect(wrong.map((w) => conjugate(w.split(' ')[0]) !== null)).toEqual([true, true, true])
+  })
+  it('never repeats a Bible passage or its new word', () => {
+    expect(new Set(passages.map((s) => s.passage!.reference)).size).toBe(passages.length)
+    expect(new Set(passages.map((s) => s.lemma)).size).toBe(passages.length)
+  })
+  it('knows the plural of compound nouns', () => {
+    expect(['tarjeta de crédito', 'oso polar', 'coche cama', 'primer tiempo', 'recién nacido'].map(spanishPlural)).toEqual(['tarjetas de crédito', 'osos polares', 'coches cama', 'primeros tiempos', 'recién nacidos'])
   })
 })
 
@@ -381,8 +454,8 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('está')).toEqual(['estar'])
     expect(dict.resolve('jóvenes')).toEqual(['joven'])
     expect(dict.resolve('zapatos')).toEqual(['zapato'])
-    expect(dict.resolve('cucharones')).toEqual([])
-    expect(dict.search('casa')).toEqual(['casa', 'casado', 'casarse'])
+    expect(dict.resolve('alfileres')).toEqual([])
+    expect(dict.search('casa')).toEqual(['casa', 'casa rural', 'casado', 'casarse'])
     expect(dict.search('arbol')).toContain('árbol')
   })
 
@@ -396,14 +469,14 @@ describe('Spanish dictionary', () => {
     // A slice of the real file (scripts/data/spanish-dictionary.json.gz).
     const data: DictionaryData = {
       v: 1,
-      synsets: [['n', 'Cuchara grande, usada para servir.', '', ['cazo']], ['n', 'Parte abierta en un muro.', '', []], ['v', 'Ceder gratuitamente.', '', []]],
-      lemmas: { cucharón: [0], ventana: [1], dar: [2] },
-      forms: { cucharones: 'cucharón', tengo: ['tener', 'tenerse'], da: 'dar' },
+      synsets: [['n', 'Clavo de metal muy fino, usado para sujetar telas.', '', ['aguja']], ['n', 'Parte abierta en un muro.', '', []], ['v', 'Ceder gratuitamente.', '', []]],
+      lemmas: { alfiler: [0], ventana: [1], dar: [2] },
+      forms: { alfileres: 'alfiler', tengo: ['tener', 'tenerse'], da: 'dar' },
       pt: { ventana: 'janela' },
     }
     const dict = new SpanishDictionary(data)
-    expect(dict.resolve('cucharones')).toEqual(['cucharón'])
-    expect(dict.lookup('cucharón')[0].pos).toBe('n')
+    expect(dict.resolve('alfileres')).toEqual(['alfiler'])
+    expect(dict.lookup('alfiler')[0].pos).toBe('n')
     expect(dict.resolve('Tengo')[0]).toBe('tener')
     expect(dict.resolve('dámelo')).toContain('dar')
     expect(dict.translation('ventana')).toBe('janela')

@@ -1,6 +1,6 @@
 // Builds src/content/es/englishIpa.ts: the American IPA of the English word shown on each Spanish card.
 //
-// Usage (needs Node 22+), after adding a Spanish city or phrase:
+// Usage (needs Node 22+), after adding a Spanish city, phrase or shop pack:
 //   curl -o /tmp/cmudict.dict https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
 //   node --experimental-strip-types --no-warnings scripts/build-english-ipa.mjs /tmp/cmudict.dict
 //
@@ -9,6 +9,7 @@
 import { readdirSync, writeFileSync } from 'node:fs'
 import { englishParts } from '../src/content/es/english.ts'
 import { WORD_IPA } from '../src/content/en/wordIpa.ts'
+import { packs as spanishPacks } from '../src/content/es/packs/index.ts'
 import { allSenses } from '../src/content/index.ts'
 import { cmuToUs, readCmu } from './cmu.mjs'
 
@@ -20,6 +21,11 @@ const OVERRIDES = {
   'to close': 'kloʊz', close: 'kloʊs', 'to use': 'juːz', a: 'ə', 'Mr.': 'ˈmɪstɚ', that: 'ðæt', café: 'kæˈfeɪ',
   goosebumps: 'ˈɡuːsˌbʌmps', 'Finger-licking': 'ˈfɪŋɡɚˌlɪkɪŋ', overthink: 'ˌoʊvɚˈθɪŋk',
   contest: 'ˈkɑːntest', protest: 'ˈproʊtest', record: 'ˈrekɚd', 'to address': 'əˈdres', 'to combine': 'kəmˈbaɪn', 'to sow': 'soʊ', 'to suspect': 'səˈspekt',
+  midfielder: 'ˈmɪdˌfiːldɚ', midfield: 'ˈmɪdˌfiːld', offside: 'ˌɑːfˈsaɪd', crossbar: 'ˈkrɑːsˌbɑːr', DIY: 'ˌdiː aɪ ˈwaɪ', bandoneon: 'bænˈdoʊniən', castanet: 'ˌkæstəˈnet',
+  'singer-songwriter': 'ˌsɪŋɚˈsɑːŋˌraɪtɚ', neckline: 'ˈnekˌlaɪn', 'polka-dot': 'ˈpoʊkəˌdɑːt', godson: 'ˈɡɑːdˌsʌn', 'great-great-grandfather': 'ˌɡreɪtˌɡreɪtˈɡrænˌfɑːðɚ',
+  'great-grandson': 'ˌɡreɪtˈɡrænˌsʌn', 'great-uncle': 'ˈɡreɪtˌʌŋkəl', nape: 'neɪp', chickpea: 'ˈtʃɪkˌpiː', taximeter: 'ˈtæksiˌmiːtɚ', sacristy: 'ˈsækrɪsti', 'band-aid': 'ˈbændˌeɪd',
+  soreness: 'ˈsɔːrnəs', widowhood: 'ˈwɪdoʊˌhʊd', lovesickness: 'ˈlʌvˌsɪknəs', nougat: 'ˈnuːɡət', 'red-haired': 'ˌredˈherd', sideburn: 'ˈsaɪdˌbɝːn', straightener: 'ˈstreɪtənɚ',
+  'check-out': 'ˈtʃekˌaʊt', Quran: 'kəˈrɑːn', Santería: 'ˌsæntəˈriːə', strainer: 'ˈstreɪnɚ', sauté: 'soʊˈteɪ', 'flip-flop': 'ˈflɪpˌflɑːp', hem: 'hem', crochet: 'kroʊˈʃeɪ',
   beanie: 'ˈbiːni', 'high-pitched': 'ˌhaɪˈpɪtʃt', 'plant-based': 'ˈplæntˌbeɪst', 'second-hand': 'ˌsekəndˈhænd', 'self-interested': 'ˌselfˈɪntrəstɪd',
 }
 
@@ -46,12 +52,14 @@ function partIpa(part) {
   return [plain((verb && courseIpa(first, true)) || wordIpa(first)), ...rest.map(wordIpa)].join(' ')
 }
 
-const dir = new URL('../src/content/es/phases/', import.meta.url)
 const table = new Map()
+const add = (senses) => { for (const sense of senses) for (const part of englishParts(sense.english)) table.set(part, partIpa(part)) }
+const dir = new URL('../src/content/es/phases/', import.meta.url)
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
   const phase = Object.values(await import(new URL(file, dir)))[0]
-  for (const sense of [...phase.senses, ...(phase.phrases ?? [])]) for (const part of englishParts(sense.english)) table.set(part, partIpa(part))
+  add([...phase.senses, ...(phase.phrases ?? [])])
 }
+for (const pack of spanishPacks) add(pack.senses)
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 

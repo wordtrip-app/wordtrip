@@ -1,5 +1,6 @@
 import type { Cefr, Pack, Shelf } from '../content/types.ts'
 import { cities, packs } from '../content/index.ts'
+import { isSpanish } from '../language.ts'
 import { legStartKm } from './km.ts'
 import { type Purchase, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
@@ -38,8 +39,8 @@ export const SHELVES: ShelfInfo[] = [
 export const COMING_SOON: Record<Shelf, string[]> = {
   basic: [],
   daily: [],
-  special: [],
-  premium: [],
+  special: isSpanish ? ['pacotes novos em espanhol'] : [],
+  premium: isSpanish ? ['pacotes novos em espanhol'] : [],
 }
 
 /** The spare tire ("estepe"): covers one missed day so the streak is not lost. */
@@ -176,7 +177,7 @@ export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttem
 export const packBossId = (packId: string) => `pack:${packId}`
 
 /** The short name of a pack in links: `en:pack:sports` → `sports`. */
-export const packSlug = (pack: Pack) => pack.id.replace(/^en:pack:/, '')
+export const packSlug = (pack: Pack) => pack.id.replace(/^[a-z]+:pack:/, '')
 
 /** ⛽ amounts in Brazilian style: 1500 → "1.500". */
 export const fmt = (n: number) => n.toLocaleString('pt-BR')

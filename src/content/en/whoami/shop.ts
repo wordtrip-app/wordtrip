@@ -1,4 +1,5 @@
 import type { Shelf } from '../../types.ts'
+import { isSpanish } from '../../../language.ts'
 import type { WhoAmICard, WhoAmIDeck } from '../../../whoami/game.ts'
 import { COUNTRIES_1 } from './countries1.ts'
 import { COUNTRIES_2 } from './countries2.ts'
@@ -62,7 +63,7 @@ const bookCards = (cards: WhoAmICard[], pt: Record<string, CountryPt>): WhoAmICa
     return { ...c, answerPt: tr?.name, cluesPt: tr?.clues }
   })
 
-export const SHOP_DECKS: ShopDeck[] = ([
+const DECKS: ShopDeck[] = ([
   { id: 'countries-1', shelf: 'basic', devOnly: true, icon: '🌍', theme: 'Países 1', title: 'Os mais famosos', subtitle: 'Who am I? com os países que todo mundo conhece', kind: COUNTRY, cards: countryCards(COUNTRIES_1, COUNTRIES_1_PT),
     about: 'Os 30 países que todo mundo conhece, com pistas em inglês bem simples: bandeira, capital, comida e futebol.' },
   { id: 'countries-2', shelf: 'daily', devOnly: true, icon: '🌏', theme: 'Países 2', title: 'Pelo mundo', subtitle: 'Who am I? com países de todos os continentes', kind: COUNTRY, cards: countryCards(COUNTRIES_2, COUNTRIES_2_PT),
@@ -78,6 +79,9 @@ export const SHOP_DECKS: ShopDeck[] = ([
   { id: 'literature-2', shelf: 'premium', devOnly: true, icon: '📗', theme: 'Literatura 2', title: 'Clássicos', subtitle: 'Who am I? com os títulos em inglês dos grandes livros', kind: BOOK, cards: bookCards(LITERATURE_2, LITERATURE_2_PT),
     about: 'O Sol é Para Todos é To Kill a Mockingbird; A Revolução dos Bichos é Animal Farm: 30 clássicos que mudam de nome na tradução.' },
 ] satisfies Omit<ShopDeck, 'name'>[]).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
+
+/** The decks on the shelves: only the English course has the Who am I? so far. */
+export const SHOP_DECKS = isSpanish ? [] : DECKS
 
 /** The purchase id of a shop deck. */
 export const shopDeckItemId = (deckId: string) => `en:whoami:${deckId}`

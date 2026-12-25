@@ -149,12 +149,12 @@ export default function App() {
             <Route path="/diario/desvio/:id" element={<EnglishOnly title="📓 Diário"><DetourView /></EnglishOnly>} />
             <Route path="/painel" element={<Dashboard />} />
             <Route path="/garagem" element={<Garage />} />
-            <Route path="/loja" element={<EnglishOnly title="🏪 Lojinha"><FeatureGate id="shop"><Shop /></FeatureGate></EnglishOnly>} />
-            <Route path="/bagageiro" element={<EnglishOnly title="🏪 Lojinha"><FeatureGate id="shop"><Luggage /></FeatureGate></EnglishOnly>} />
+            <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
+            <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
             <Route path="/caravana" element={<EnglishOnly title="🚌 Caravana"><FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate></EnglishOnly>} />
             <Route path="/duelo" element={<EnglishOnly title="🚌 Caravana"><DuelScreen /></EnglishOnly>} />
             <Route path="/duelo/novo" element={<EnglishOnly title="🚌 Caravana"><DuelScreen /></EnglishOnly>} />
-            <Route path="/loja/:slug" element={<EnglishOnly title="🏪 Lojinha"><FeatureGate id="shop"><PackScreen /></FeatureGate></EnglishOnly>} />
+            <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />
             <Route path="/dicionario" element={<Dictionary />} />
             <Route path="/dicionario/:word" element={<Dictionary />} />
             <Route path="/numeros" element={<EnglishOnly title="🔢 Números"><Numbers /></EnglishOnly>} />

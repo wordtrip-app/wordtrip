@@ -278,6 +278,21 @@ const VERBS: Record<string, VerbSpec> = {
   cuestionar: {}, ensayar: {}, mencionar: {}, citar: {}, evaluar: { presente: ['evalúo', 'evalúas', 'evalúa', 'evaluamos', 'evaluáis', 'evalúan'] }, refutar: {}, despreciar: {}, envidiar: {}, vengar: {}, decepcionar: {}, desahogar: {},
   detestar: {}, añorar: {}, resignar: {}, canalizar: {}, filtrar: {}, perdurar: {}, abarcar: {}, perforar: {}, desgastar: {}, bombear: {}, difundir: {},
   aferrar: {}, culminar: {}, vagar: {}, devorar: {}, arrebatar: {},
+  // Shop packs
+  recortar: {}, bordar: {}, coleccionar: {}, acampar: {}, tararear: {}, silbar: {}, afinar: {}, ronronear: {}, lamer: {}, arañar: {}, vacunar: {}, mimar: {}, abrochar: {},
+  regañar: {}, reconciliar: {}, estornudar: {}, toser: {}, persignar: {}, recetar: {}, estirar: {}, trotar: {}, amamantar: {}, gatear: {}, independizar: {}, facturar: {},
+  hospedar: {}, sanar: {}, proclamar: {}, apartar: {}, sonrojar: {}, bostezar: {}, hornear: {}, asar: {}, amasar: {}, rebanar: {}, sazonar: {},
+  maullar: { presente: ['maúllo', 'maúllas', 'maúlla', 'maullamos', 'maulláis', 'maúllan'] },
+  malcriar: { presente: ['malcrío', 'malcrías', 'malcría', 'malcriamos', 'malcriáis', 'malcrían'] },
+  rugir: { yo: 'rujo' }, reprobar: { stem: 'ue' }, precalentar: { stem: 'ie' },
+  gruñir: { preterito: ['gruñí', 'gruñiste', 'gruñó', 'gruñimos', 'gruñisteis', 'gruñeron'], gerundio: 'gruñendo' },
+  teñir: { stem: 'i', weak: 'tiñ', preterito: ['teñí', 'teñiste', 'tiñó', 'teñimos', 'teñisteis', 'tiñeron'], gerundio: 'tiñendo' },
+  maldecir: { stem: 'i', yo: 'maldigo', preterito: pastJ('maldi'), gerundio: 'maldiciendo' },
+  sofreír: {
+    presente: ['sofrío', 'sofríes', 'sofríe', 'sofreímos', 'sofreís', 'sofríen'], preterito: ['sofreí', 'sofreíste', 'sofrió', 'sofreímos', 'sofreísteis', 'sofrieron'],
+    futuroStem: 'sofreir', gerundio: 'sofriendo', participio: 'sofrito', imperativo: 'sofríe',
+    subjuntivo: ['sofría', 'sofrías', 'sofría', 'sofriamos', 'sofriáis', 'sofrían'],
+  },
 }
 
 const ENDINGS = {

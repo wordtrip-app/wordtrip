@@ -8,11 +8,21 @@ export type SpanishSlot = `es:${string}`
 
 /** Plurals that gain an accent mark, because the stress stays on the same syllable. */
 const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
+  caries: 'caries', bíceps: 'bíceps', kosher: 'kosher', champú: 'champús', clip: 'clips', primer: 'primeros', recién: 'recién',
   carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips', chef: 'chefs', régimen: 'regímenes', volumen: 'volúmenes',
 }
 
-/** Plural: casa → casas, ciudad → ciudades, vez → veces. */
+/** Nouns that stay the same after another noun: coches cama, horas pico, tarjetas llave. */
+const SECOND_NOUN = new Set(['cama', 'llave', 'despertador', 'pico', 'mate'])
+
+/** Plural: casa → casas, ciudad → ciudades, vez → veces; tarjeta de crédito → tarjetas de crédito, oso polar → osos polares. */
 export function spanishPlural(word: string): string {
+  if (word.includes(' ')) {
+    const words = word.split(' ')
+    // What comes after the first preposition stays as it is.
+    const at = words.findIndex((w) => /^(de|del|a|al|en|para|con|sin)$/.test(w))
+    return words.map((w, i) => ((at >= 0 && i >= at) || (i > 0 && SECOND_NOUN.has(w)) ? w : spanishPlural(w))).join(' ')
+  }
   if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
   if (/[aeiouáéó]$/.test(word)) return `${word}s`
   // Longer words ending in an unstressed -s stay the same: la crisis, las crisis; el cumpleaños, los cumpleaños.
@@ -44,13 +54,21 @@ export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar'
   'fatiga', 'agotamiento', 'ciudadanía', 'nobleza', 'inocencia', 'culpabilidad', 'prestigio', 'coherencia', 'honestidad', 'autoestima', 'ternura',
   'desprecio', 'rabia', 'ira', 'desesperación', 'sensibilidad', 'madurez', 'desconfianza', 'euforia', 'impaciencia', 'ingeniería', 'precisión',
   'exactitud', 'funcionamiento', 'asombro', 'eficiencia', 'complejidad', 'abastecimiento', 'censura', 'fútbol', 'objetividad', 'realismo', 'dignidad',
-  'fidelidad', 'generosidad', 'inmortalidad', 'artesanía'])
+  'fidelidad', 'generosidad', 'inmortalidad', 'artesanía',
+  // Shop packs
+  'ajedrez', 'bricolaje', 'jardinería', 'alfarería', 'plastilina', 'senderismo', 'ganchillo', 'póquer', 'flamenco', 'pelaje', 'ropa interior', 'crianza', 'parentesco',
+  'San Valentín', 'desamor', 'brócoli', 'perejil', 'cilantro', 'Semana Santa', 'marfil', 'presión arterial', 'flexibilidad', 'ritmo cardíaco', 'percusión',
+  'familia política', 'niñez', 'adolescencia', 'pubertad', 'mayoría de edad', 'adultez', 'mediana edad', 'vejez', 'viudez', 'custodia', 'maternidad', 'mal de amores',
+  'calefacción', 'ortografía', 'Papá Noel', 'Día de los Inocentes', 'Año Nuevo', 'Viernes Santo', 'cuaresma', 'confeti', 'avena', 'aceite de oliva', 'carne molida',
+  'papel higiénico', 'equipaje de mano', 'exceso de equipaje', 'desfase horario', 'caspa', 'media pensión', 'cristianismo', 'judaísmo', 'islam', 'budismo', 'hinduismo',
+  'Corán', 'Torá', 'Buda', 'Ramadán', 'karma', 'Pachamama', 'santería', 'mal humor', 'desánimo', 'entusiasmo', 'asco', 'empatía', 'pereza', 'vista al mar'])
 
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set(['vacaciones'])
+export const PLURAL_ONLY = new Set(['vacaciones', 'tortolitos', 'fuegos artificiales', 'Reyes Magos', 'papas fritas', 'grandes almacenes', 'rebajas', 'objetos perdidos',
+  'recién casados', 'bodas de plata', 'cenizas', 'sobras'])
 
-/** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, encantador → encantadora, musulmán → musulmana, grande → grande. */
-export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/([dts]or)$/, '$1a').replace(/mán$/, 'mana')
+/** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, encantador → encantadora, musulmán → musulmana, gruñón → gruñona, grande → grande. */
+export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/([dts]or)$/, '$1a').replace(/mán$/, 'mana').replace(/ñón$/, 'ñona')
 
 /** Short forms before a masculine noun: buen amigo, primer día; "gran" goes before any noun. */
 const SHORT_FORM: Record<string, string> = { bueno: 'buen', malo: 'mal', primero: 'primer', tercero: 'tercer', grande: 'gran',
