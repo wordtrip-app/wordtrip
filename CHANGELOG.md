@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.229 | 25/12 | #315 | Conteúdo | Modo desenvolvedor: trecho A1 do francês completo, com as cidades 2 a 12 (550 palavras, chefões e curiosidades) e a Aduana do Oiapoque. O card do francês ganha o retrátil 💬 Explicação, com um bloco por ideia e exemplos com áudio e IPA |
 | 1.228 | 25/12 | #314 | Novidade | Modo desenvolvedor: começo do curso de francês, com a rota de 80 cidades até Paris e a cidade 1 (50 palavras, conjugação, gênero, IPA da França e do Quebec, regras de acento e de artigo na resposta). O app passa a carregar só o conteúdo do idioma em uso |
 | 1.227 | 25/12 | #313 | Conteúdo | Modo desenvolvedor: o jogo Who am I? em espanhol, o ¿Quién soy?, com 13 baralhos (390 cartas): Lugares do mundo hispânico no lugar dos EUA, Países 1 a 4, Capitais 1 e 2 e Literatura 2 na lojinha, e os vouchers da VIP |
 | 1.226 | 25/12 | #312 | Conteúdo | Modo desenvolvedor: Painel do motorhome do espanhol completo: Diário, Porta-luvas, Passeio, Oficina (600 âncoras do A1 e reforço por tempo verbal, gênero e plural), Caravana, duelo e Rádio com 14 estações, mais 3 ditados temáticos, voucher do Rádio, Platina e Sobre |

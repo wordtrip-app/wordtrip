@@ -28,13 +28,13 @@ export function frenchPlural(word: string): string {
 }
 
 /** Nouns used only in the singular. */
-export const COLLECTIVE = new Set<string>([])
+export const COLLECTIVE = new Set<string>(['faim', 'soif', 'santé', 'paix', 'sang', 'avenir'])
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set<string>(['gens', 'vacances'])
+export const PLURAL_ONLY = new Set<string>(['gens', 'vacances', 'lunettes'])
 
 const FEMININE: Record<string, string> = {
   beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', bon: 'bonne', blanc: 'blanche', long: 'longue', frais: 'fraîche', doux: 'douce', faux: 'fausse', roux: 'rousse',
-  sec: 'sèche', public: 'publique', gentil: 'gentille', gros: 'grosse', gras: 'grasse', bas: 'basse', épais: 'épaisse', fou: 'folle', favori: 'favorite', grec: 'grecque', franc: 'franche', tout: 'toute',
+  sec: 'sèche', public: 'publique', gentil: 'gentille', gros: 'grosse', gras: 'grasse', bas: 'basse', épais: 'épaisse', fou: 'folle', inquiet: 'inquiète', complet: 'complète', secret: 'secrète', discret: 'discrète', pareil: 'pareille', favori: 'favorite', grec: 'grecque', franc: 'franche', tout: 'toute',
 }
 
 /** Feminine of an adjective, the same word when it doesn't change: petit → petite, heureux → heureuse, jeune → jeune. */
@@ -51,14 +51,14 @@ const BEFORE_VOWEL: Record<string, string> = { nouveau: 'nouvel', beau: 'bel', v
 const DETERMINER: Record<string, [string, string, string, string?]> = {
   ce: ['cette', 'ces', 'ces', 'cet'], mon: ['ma', 'mes', 'mes'], ton: ['ta', 'tes', 'tes'], son: ['sa', 'ses', 'ses'],
   notre: ['notre', 'nos', 'nos'], votre: ['votre', 'vos', 'vos'], leur: ['leur', 'leurs', 'leurs'], un: ['une', 'des', 'des'], le: ['la', 'les', 'les'],
-  tout: ['toute', 'tous', 'toutes'], quel: ['quelle', 'quels', 'quelles'], chaque: ['chaque', 'chaque', 'chaque'],
+  tout: ['toute', 'tous', 'toutes'], quel: ['quelle', 'quels', 'quelles'], chaque: ['chaque', 'chaque', 'chaque'], plusieurs: ['plusieurs', 'plusieurs', 'plusieurs'],
 }
 
 /**
  * Words that answer "who?", "which one?" or "yes or no?" instead of describing: as a wrong option
  * for another word they are never believable, so only their own cards show them.
  */
-export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'pas', 'où', 'comment', 'quand', 'pourquoi', 'combien', 'oui', 'non', 'ne', 'y', 'en'])
+export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'pas', 'où', 'comment', 'quand', 'pourquoi', 'combien', 'oui', 'non', 'ne', 'y', 'en', 'autre', 'même', 'aucun', 'que', 'qui', 'quoi', 'si', 'ou'])
 
 /** The forms of an adjective or noun by slot, leaving out the ones equal to the word itself. */
 export function adjectiveForms(word: string): [FrenchSlot, string][] {
@@ -71,6 +71,7 @@ export function adjectiveForms(word: string): [FrenchSlot, string][] {
 
 /** The participle and its agreement: allé, allée, allés, allées. */
 export function participleForms(participe: string): [FrenchSlot, string][] {
+  if (participe === 'dû') return [['fr:v:participe', 'dû'], ['fr:v:participe:fs', 'due'], ['fr:v:participe:mp', 'dus'], ['fr:v:participe:fp', 'dues']]
   const plural = /s$/.test(participe) ? participe : `${participe}s`
   return [['fr:v:participe', participe], ['fr:v:participe:fs', `${participe}e`], ['fr:v:participe:mp', plural], ['fr:v:participe:fp', `${participe}es`]]
 }

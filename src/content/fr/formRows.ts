@@ -1,7 +1,7 @@
 import type { FormRow, FormTable, FormWord } from '../formRows.ts'
 import { elides } from './elision.ts'
 import { adjectiveForms, COLLECTIVE, frenchPlural, PLURAL_ONLY, withArticle } from './forms.ts'
-import { conjugate, isReflexive, PERSONS, withPronoun } from './verbs.ts'
+import { conjugate, isReflexive, PERSONAL_TENSES, PERSONS, withPronoun } from './verbs.ts'
 
 const FORM_LABEL: Record<string, string> = { 'fr:a:fs': 'Feminino', 'fr:a:mp': 'Plural', 'fr:a:fp': 'Fem. plural', 'fr:a:vowel': 'Antes de vogal' }
 
@@ -26,6 +26,14 @@ export function frenchRows({ lemma, pos, gender }: FormWord): FormTable | null {
   }
   const verb = pos === 'verb' ? conjugate(lemma) : null
   if (!verb) return null
+  // il pleut, il faut: only il exists.
+  if (!verb.present[0]) {
+    const [present, imparfait, futur, conditionnel, subjonctif] = PERSONAL_TENSES.map((t) => `il ${verb[t][2]}`)
+    return {
+      title: 'Só com il', badge: 'verbo impessoal', irregular: true, rows: [['Presente', present]],
+      more: [['Passado', `il a ${verb.participe}`], ['Imperfeito', imparfait], ['Futuro', futur], ['Condicional', conditionnel], ['Subjuntivo', `qu'${subjonctif}`]],
+    }
+  }
   const reflexive = isReflexive(lemma)
   const past = verb.auxiliary === 'être' || reflexive ? `je ${reflexive ? 'me ' : ''}suis ${verb.participe}` : `j'ai ${verb.participe}`
   return {

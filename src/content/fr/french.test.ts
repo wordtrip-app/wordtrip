@@ -11,6 +11,7 @@ import { DB_NAME } from '../../db/db.ts'
 import { FrenchDictionary } from '../../dictionary/french.ts'
 import { makeGap } from '../../explorer/explorer.ts'
 import { makeBossQuestions, MOTORHOME_UPGRADES } from '../../game/boss.ts'
+import { CUSTOMS_QUESTIONS, customsPool } from '../../game/customs.ts'
 import { featuresOpenedBy, tripState } from '../../game/features.ts'
 import { FRENCH_EDITS } from '../../manual/french.ts'
 import { MANUAL } from '../../manual/topics.ts'
@@ -72,6 +73,13 @@ describe('the French course', () => {
     expect(featuresOpenedBy('fr:a1:02')).toEqual([])
     expect(featuresOpenedBy('fr:a1:03').map((f) => f.id)).toEqual(['sync'])
   })
+  it('has the whole A1 leg, and its Aduana asks 50 words from its 12 cities', () => {
+    expect(phases).toHaveLength(12)
+    expect(senses).toHaveLength(600)
+    const pool = customsPool(cities.filter((c) => c.cefr === 'A1'), phases, senses.map((s) => ({ senseId: s.id })))
+    expect(pool).toHaveLength(600)
+    expect(makeBossQuestions(pool, CUSTOMS_QUESTIONS)).toHaveLength(50)
+  })
   it('asks 20 questions in the boss of the first city', () => {
     expect(makeBossQuestions(phases[0].senses, 20)).toHaveLength(20)
   })
@@ -101,6 +109,21 @@ describe('French cards', () => {
       // "l'____" would tell the only word with a vowel: the options start like the answer.
       const start = startAfter(e.text.split('____')[0])
       if (start) for (const w of [...options, a]) expect(elides(w), `${e.text}: ${w}`).toBe(start === 'vowel')
+    }
+  })
+  it.each(senses.map((s) => [s.id, s] as const))('explains %s', (_id, s) => {
+    const { lead, blocks } = s.explanation!
+    expect(blocks.length).toBeGreaterThanOrEqual(1)
+    expect(blocks.length).toBeLessThanOrEqual(3)
+    for (const { title, text, rows } of blocks) {
+      expect(title && text).toBeTruthy()
+      expect(rows.length).toBeGreaterThanOrEqual(1)
+      for (const [french, pt, ipa] of rows) expect(french && pt && (ipa ?? 'rules')).toBeTruthy()
+    }
+    // A lone ** would show up on the screen, and [ ] / | are leftovers of a draft.
+    for (const text of [lead, ...blocks.flatMap((b) => [b.title, b.text, ...b.rows.map(([french]) => french)])]) {
+      expect(text.split('**').length % 2, text).toBe(1)
+      expect(text).not.toMatch(/[[\]|]/)
     }
   })
   it('shows the short form in one of the sentences of a word that has it', () => {
@@ -134,6 +157,11 @@ describe('French verbs', () => {
     expect(conjugate('parler')!.imperatif).toEqual(['parle', 'parlons', 'parlez'])
     expect(conjugate('inventé')).toBeNull()
   })
+  it('conjugates the verbs that only have "il"', () => {
+    expect(conjugate('pleuvoir')!.present.filter(Boolean)).toEqual(['pleut'])
+    expect(conjugate('falloir')!.participe).toBe('fallu')
+    expect(frenchRows(sense('falloir'))!.rows.map(([, f]) => f)).toContain('il faut')
+  })
   it('finds and builds forms', () => {
     expect(frenchSlot('aller', 'allées')).toBe('fr:v:participe:fp')
     expect(frenchSlot('je', "J'")).toBe('fr:short')
@@ -156,6 +184,10 @@ describe('French IPA', () => {
     ['maison', 'mɛzɔ̃', 'mɛzɔ̃'], ['petit', 'pəti', 'pətsi'], ['tu', 'ty', 'tsy'], ['dire', 'diʁ', 'dziʁ'], ['ville', 'vil', 'vɪl'], ['femme', 'fam', 'fam'],
     ["aujourd'hui", 'oʒuʁdɥi', 'oʒuʁdzɥi'], ['parlent', 'paʁl', 'paʁl'], ['parlé', 'paʁle', 'paʁle'], ['est', 'ɛ', 'ɛ'], ['famille', 'famij', 'famij'], ['œil', 'œj', 'œj'],
     ['deux', 'dø', 'dø'], ['chien', 'ʃjɛ̃', 'ʃjɛ̃'], ['bonne', 'bɔn', 'bɔn'], ['eau', 'o', 'o'], ["j'habite", 'ʒabit', 'ʒabɪt'],
+    // Two words with one spelling: the one of the cards.
+    ['fils', 'fis', 'fɪs'], ['bus', 'bys', 'bʏs'], ['content', 'kɔ̃tɑ̃', 'kɔ̃tɑ̃'], ['peut-être', 'pøtɛtʁ', 'pøtɛtʁ'],
+    // Liaison and the inverted question.
+    ["c'est ouvert", 'sɛt‿uvɛʁ', 'sɛt‿uvɛʁ'], ['un et deux', 'œ̃ e dø', 'œ̃ e dø'], ['vas-y', 'vazi', 'vazi'],
     ['les enfants', 'lez‿ɑ̃fɑ̃', 'lez‿ɑ̃fɑ̃'], ['des maisons', 'de mɛzɔ̃', 'de mɛzɔ̃'],
   ])('%s', (word, france, quebec) => {
     expect(frenchIpa(word, 'france')).toBe(france)

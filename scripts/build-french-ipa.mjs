@@ -23,6 +23,7 @@ const SOUND = {
 
 /** Words that Lexique lists with another word's pronunciation, or in a way the cards don't use. */
 const OVERRIDES = {
+  ai: 'e', 'week-end': 'wikɛnd', 'peut-être': 'pøtɛtʁ', courrai: 'kuʁʁe', sus: 'sy', goiânia: 'ɡɔjanja',
   je: 'ʒə', me: 'mə', te: 'tə', se: 'sə', le: 'lə', de: 'də', ne: 'nə', ce: 'sə', que: 'kə',
   est: 'ɛ', es: 'ɛ', les: 'le', des: 'de', mes: 'me', tes: 'te', ses: 'se', ces: 'se', et: 'e', plus: 'ply', tous: 'tu', entriez: 'ɑ̃tʁije', entrions: 'ɑ̃tʁijɔ̃', "aujourd'hui": 'oʒuʁdɥi',
 }
@@ -33,7 +34,8 @@ for (const line of text.split(/\r?\n/).slice(1)) {
   const [word, phon, , , , , , , films] = line.split('\t')
   if (!word || !phon) continue
   const said = [...phon].map((c) => SOUND[c] ?? c).join('')
-  const frequency = Number(films)
+  // Some copies of Lexique write the decimals with a comma.
+  const frequency = Number(films.replace(',', '.'))
   const known = lexique.get(word)
   if (!known || frequency > known.frequency) lexique.set(word, { said, frequency })
 }
@@ -58,6 +60,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
   const phase = Object.values(await import(new URL(file, dir)))[0]
   for (const s of [...phase.senses, ...(phase.phrases ?? [])]) {
     for (const w of [s.lemma, ...s.synonyms, s.antonym ?? '', ...s.examples.map((e) => e.answer)]) add(OVERRIDES[w.toLowerCase()] ? '' : w.replace(/['’]/g, ' '))
+    // The examples of the Explicação, unless they bring their own IPA.
+    for (const [french, , ipa] of (s.explanation?.blocks ?? []).flatMap((b) => b.rows)) if (!ipa) add(french.replace(/[*'’]/g, (c) => (c === '*' ? '' : ' ')))
     if (s.pos === 'noun') add(frenchPlural(s.lemma))
     if (s.pos === 'adjective') for (const [, form] of adjectiveForms(s.lemma)) add(form)
   }
@@ -68,7 +72,8 @@ const table = []
 const unknown = []
 for (const word of [...words].sort((a, b) => a.localeCompare(b, 'fr'))) {
   const rule = ruleIpa(word, hasSilentEnt(word))
-  const said = OVERRIDES[word] ?? (lexique.has(word) ? spelled(word, lexique.get(word).said) : undefined)
+  const plain = word.replace(/œ/g, 'oe')
+  const said = OVERRIDES[word] ?? (lexique.has(plain) ? spelled(word, lexique.get(plain).said) : undefined)
   if (said === undefined) unknown.push(`${word} /${rule}/`)
   else if (OVERRIDES[word] ? said !== rule : loose(said) !== loose(rule)) table.push(`  ${JSON.stringify(word)}: '${said}',${process.env.SHOW_RULE ? ` // ${rule}` : ''}`)
 }

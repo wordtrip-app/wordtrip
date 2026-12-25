@@ -645,6 +645,17 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .more-word { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
 .more-word summary { cursor: pointer; font-weight: 600; color: var(--primary); }
 .more-word[open] summary { margin-bottom: 8px; }
+.explanation { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); background: color-mix(in srgb, var(--primary) 5%, var(--surface)); }
+.explanation p { margin: 0; }
+.explanation section { margin-top: 18px; }
+.explanation h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.35; }
+.explanation ul { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.explanation li { display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 4px; }
+.explanation li + li { border-top: 1px solid var(--border); }
+.explanation li > div { min-width: 0; }
+.explanation-french { font-size: 1.05rem; }
+.explanation-french strong { color: var(--primary); }
+.explanation-ipa { font-size: 0.95rem; color: var(--muted); }
 .sticky-action { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 5; padding: 8px 0 4px;
   background: linear-gradient(to bottom, transparent, var(--surface) 30%); }
 .sticky-action.on-page { background: linear-gradient(to bottom, transparent, var(--bg) 30%); }

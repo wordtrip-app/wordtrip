@@ -32,6 +32,8 @@ interface VerbSpec {
   imperatif?: string[]
   /** Its past uses être: je suis allé. */
   etre?: true
+  /** Only il: il faut, il pleut. The other persons are empty. */
+  impersonal?: true
 }
 
 /** venir, devenir, revenir, tenir… */
@@ -47,6 +49,24 @@ const likePrendre = (prefix: string): VerbSpec => ({
 /** partir, sortir, dormir…: the last consonant of the stem falls in the singular (je pars, nous partons). */
 const likePartir = (stem: string, etre?: true): VerbSpec => ({
   present: ['s', 's', 't'].map((e) => stem.slice(0, -1) + e).concat(['ons', 'ez', 'ent'].map((e) => stem + e)), etre,
+})
+
+/** mettre, permettre, promettre… */
+const likeMettre = (prefix: string): VerbSpec => ({
+  present: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'].map((f) => prefix + f), participe: `${prefix}mis`,
+})
+
+/** conduire, construire, traduire…: stem without -re. */
+const likeConduire = (stem: string): VerbSpec => ({ present: ['s', 's', 't', 'sons', 'sez', 'sent'].map((e) => stem + e), participe: `${stem}t` })
+
+/** connaître, disparaître…: stem without -aître. */
+const likeConnaitre = (stem: string): VerbSpec => ({
+  present: ['ais', 'ais', 'aît', 'aissons', 'aissez', 'aissent'].map((e) => stem + e), participe: `${stem}u`,
+})
+
+/** ouvrir, offrir…: they take the present of the verbs in -er. */
+const likeOuvrir = (stem: string): VerbSpec => ({
+  present: ['re', 'res', 're', 'rons', 'rez', 'rent'].map((e) => stem + e), participe: `${stem}ert`, imperatif: ['re', 'rons', 'rez'].map((e) => stem + e),
 })
 
 /** Every verb the course conjugates; `{}` = regular. A verb must be here to have forms. */
@@ -88,6 +108,44 @@ const VERBS: Record<string, VerbSpec> = {
   parler: {}, aimer: {}, habiter: {}, regarder: {}, donner: {}, désirer: {}, adorer: {}, détester: {}, réaliser: {}, discuter: {}, ignorer: {},
   rentrer: { etre: true }, arriver: { etre: true }, entrer: { etre: true },
   appeler: { mute: 'appell' }, posséder: { mute: 'possèd' }, finir: {},
+  devoir: { present: ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'], futurStem: 'devr', participe: 'dû', imperatif: [] },
+  croire: { present: ['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'], participe: 'cru' },
+  boire: { present: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'], participe: 'bu' },
+  recevoir: { present: ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'], futurStem: 'recevr', participe: 'reçu' },
+  lire: { present: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'], participe: 'lu' },
+  écrire: { present: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'], participe: 'écrit' },
+  rire: { present: ['ris', 'ris', 'rit', 'rions', 'riez', 'rient'], participe: 'ri' },
+  suivre: { present: ['suis', 'suis', 'suit', 'suivons', 'suivez', 'suivent'], participe: 'suivi' },
+  plaire: { present: ['plais', 'plais', 'plaît', 'plaisons', 'plaisez', 'plaisent'], participe: 'plu' },
+  courir: { present: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'], futurStem: 'courr', participe: 'couru' },
+  mourir: { present: ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'], futurStem: 'mourr', participe: 'mort', etre: true },
+  naître: { present: ['nais', 'nais', 'naît', 'naissons', 'naissez', 'naissent'], participe: 'né', etre: true },
+  asseoir: { present: ['assieds', 'assieds', 'assied', 'asseyons', 'asseyez', 'asseyent'], futurStem: 'assiér', participe: 'assis' },
+  falloir: {
+    impersonal: true, present: ['', '', 'faut', '', '', ''], imparfaitStem: 'fall', futurStem: 'faudr', participe: 'fallu', gerondif: '',
+    subjonctif: ['', '', 'faille', '', '', ''], imperatif: [],
+  },
+  pleuvoir: {
+    impersonal: true, present: ['', '', 'pleut', '', '', ''], imparfaitStem: 'pleuv', futurStem: 'pleuvr', participe: 'plu', gerondif: 'pleuvant',
+    subjonctif: ['', '', 'pleuve', '', '', ''], imperatif: [],
+  },
+  connaître: likeConnaitre('conn'), disparaître: likeConnaitre('dispar'),
+  mettre: likeMettre(''), permettre: likeMettre('per'), promettre: likeMettre('pro'),
+  apprendre: likePrendre('ap'), comprendre: likePrendre('com'),
+  tenir: likeVenir('t'), revenir: likeVenir('rev', true), devenir: likeVenir('dev', true),
+  sortir: likePartir('sort', true), dormir: likePartir('dorm'), sentir: likePartir('sent'), servir: likePartir('serv'),
+  ouvrir: likeOuvrir('ouv'), offrir: likeOuvrir('off'),
+  conduire: likeConduire('condui'), construire: likeConduire('construi'), détruire: likeConduire('détrui'),
+  acheter: { mute: 'achèt' }, lever: { mute: 'lèv' }, préférer: { mute: 'préfèr' }, espérer: { mute: 'espèr' }, répéter: { mute: 'répèt' },
+  payer: { mute: 'pai' }, essayer: { mute: 'essai' }, envoyer: { mute: 'envoi', futurStem: 'enverr' },
+  passer: { etre: true }, rester: { etre: true }, tomber: { etre: true }, monter: { etre: true }, descendre: { etre: true }, retourner: { etre: true },
+  penser: {}, poser: {}, terminer: {}, bosser: {}, trouver: {}, attendre: {}, observer: {}, réfléchir: {}, oublier: {}, demander: {}, chercher: {}, aider: {}, travailler: {}, écouter: {},
+  entendre: {}, commencer: {}, répondre: {}, perdre: {}, fermer: {}, montrer: {}, manger: {}, jouer: {}, nager: {}, laisser: {}, changer: {},
+  porter: {}, garder: {}, préparer: {}, pleurer: {}, marcher: {}, tourner: {}, arrêter: {}, traverser: {}, rencontrer: {}, visiter: {}, rouler: {},
+  toucher: {}, tirer: {}, pousser: {}, respirer: {}, guérir: {}, réveiller: {}, coucher: {}, laver: {}, habiller: {}, vendre: {}, coûter: {},
+  choisir: {}, réserver: {}, gagner: {}, inviter: {}, sauter: {}, danser: {}, chanter: {}, fêter: {}, raconter: {}, rêver: {}, amuser: {}, lancer: {},
+  couper: {}, goûter: {}, compter: {}, commander: {}, étudier: {}, expliquer: {}, utiliser: {}, cuisiner: {}, quitter: {}, continuer: {},
+  remercier: {}, manquer: {}, décider: {}, embrasser: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */
@@ -128,6 +186,8 @@ export function conjugate(lemma: string): Conjugation | null {
   const stem = verb.replace(/(?:er|ir|re)$/, '')
   const kind = verb.endsWith('er') ? 'er' : verb.endsWith('ir') ? 'ir' : 're'
   const endings = { er: PRESENT_ER, ir: PRESENT_IR, re: PRESENT_RE }[kind]
+  // il faut: the other persons don't exist.
+  const said = (forms: string[]) => (spec.impersonal ? forms.map((f, i) => (i === 2 ? f : '')) : forms)
   const present = spec.present ?? endings.map((e, i) => join(spec.mute && MUTE.includes(i) ? spec.mute : stem, e))
   // The nous form gives the stem of the imperfect: nous parlons → je parlais, nous finissons → je finissais.
   const nous = present[3].replace(/ons$/, '')
@@ -140,9 +200,9 @@ export function conjugate(lemma: string): Conjugation | null {
   const participe = spec.participe ?? stem + { er: 'é', ir: 'i', re: 'u' }[kind]
   const out: Conjugation = {
     present,
-    imparfait: IMPARFAIT.map(imparfait),
-    futur: FUTUR.map((e) => futur + e),
-    conditionnel: IMPARFAIT.map((e) => futur + e),
+    imparfait: said(IMPARFAIT.map(imparfait)),
+    futur: said(FUTUR.map((e) => futur + e)),
+    conditionnel: said(IMPARFAIT.map((e) => futur + e)),
     subjonctif: spec.subjonctif ?? [`${ils}e`, `${ils}es`, `${ils}e`, imparfait('ions'), imparfait('iez'), `${ils}ent`],
     // With tu, the verbs in -er lose the s: parle !
     imperatif: spec.imperatif ?? [kind === 'er' ? present[1].replace(/s$/, '') : present[1], present[3], present[4]],

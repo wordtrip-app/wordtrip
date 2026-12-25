@@ -2,7 +2,7 @@
 
 Terceiro idioma do WordTrip, ensinado **a partir do português**, no modelo do espanhol
 ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo desenvolvedor. O resto mostra
+código, o roteiro das 80 cidades e o trecho A1 completo (12 cidades, 600 palavras, com a Aduana)**, só no modo desenvolvedor. O resto mostra
 "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
@@ -51,8 +51,14 @@ código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo dese
 - **Ids:** `fr:<palavra>:<classe>:<n>`, sem acentos e com œ → oe (`fr:soeur:n:1`). Nunca mudam. Duas palavras que só
   diferem no acento (ou, où) dividem a base do id: se a classe for a mesma, a segunda leva `n: 2`.
 - **Card:** definição simples em francês (sem a resposta), tradução, 3 frases em pessoas ou formas diferentes, sinônimos e
-  antônimo com a tradução, `gender` nos substantivos (**un** ou **une**), `english` e uma nota curta quando algo engana
-  o brasileiro.
+  antônimo com a tradução, `gender` nos substantivos (**un** ou **une**), `english` e a `explanation`.
+- **💬 Explicação** (`explanation`, obrigatória, no lugar da `note`; só no francês): retrátil próprio logo abaixo do Significado
+  (`ExplanationFold.tsx`), fora de "Mais sobre a palavra". Começa aberto e lembra a escolha no aparelho. Formato:
+  - `lead`: uma ou duas frases com o essencial, para quem parte do zero;
+  - `blocks`: 1 ou 2 (no máximo 3) `block(título, texto curto, exemplos)`, **um por ideia**;
+  - cada exemplo é `['je **parle**', 'eu falo']`, e a tela põe 🔊, 🐢 e o IPA. O terceiro valor, opcional, é um IPA escrito à
+    mão, quando a ligação entre as palavras foge da regra;
+  - `**negrito**` destaca palavra ou letra; letra solta leva também aspas (**"ch"**).
 - **Tempos das frases** (último valor do `x`): `p` présent, `pc` passé composé, `im` imparfait, `f` futur, `i` impératif,
   `inf` infinitif, `c` conditionnel, `s` subjonctif.
 - **Pontuação francesa:** espaço antes de `?`, `!`, `:` e `;`, e aspas « ».
@@ -61,10 +67,12 @@ código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo dese
 
 ### Como adicionar uma cidade
 
-1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `course.ts`.
+1. `phases/NN-<cidade>.ts` com 50 sentidos, cada um com a sua `explanation`; importe em `course.ts`.
 2. Some 1 ao trecho em `SHIPPED` (`journey.ts`) e escreva a história em `stories.ts`.
 3. Verbo novo, mesmo só como sinônimo, entra em `verbs.ts`.
 4. Rode `build-french-ipa.mjs` (Lexique 3.83) e `build-english-ipa.mjs` (CMU). Fontes e comandos estão no topo dos scripts.
+   Confira o IPA dos exemplos da Explicação com palavras de grafia igual e som diferente (fils, bus, content): a correção
+   vai em `OVERRIDES`.
 5. Rode os testes (`fr/french.test.ts`).
 
 ## Resposta digitada (`src/study/frenchAnswer.ts`)
@@ -88,5 +96,5 @@ código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo dese
 
 ## O que falta
 
-cidades 2 a 80 e as Aduanas · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+cidades 13 a 80 (A2, B1 e B2) e as suas Aduanas · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Qui suis-je ? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.
