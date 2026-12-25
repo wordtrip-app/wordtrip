@@ -15,6 +15,7 @@ import { db } from '../db/db.ts'
 import { translateUrl, wiktionaryUrl } from '../dictionary/dictionary.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import { gapOf, sentenceWords, type SkeletonSentence } from '../explorer/skeleton.ts'
+import { LEAVE_UNSAVED_WARNING, useExamGuard } from '../game/examGuard.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, speak } from '../study/speech.ts'
 import { correctionFormUrl } from '../suggestions.ts'
@@ -53,6 +54,9 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
   const [editing, setEditing] = useState<Set<number>>(() => new Set(Object.keys(saved.row?.sentences ?? {}).map(Number)))
   const [problems, setProblems] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
+  // Leaving with changes not saved asks first (tab bar and the phone's Back).
+  const [start] = useState(() => JSON.stringify([draft, anchor]))
+  useExamGuard(!saving && JSON.stringify([draft, anchor]) !== start, false, LEAVE_UNSAVED_WARNING)
   const suggestions = useMemo(() => suggestSentences(original, allSenses(), dict?.lookup(sense.lemma.toLowerCase()) ?? []), [original, dict, sense.lemma])
   const [nextSuggestion, setNextSuggestion] = useState(0)
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }))

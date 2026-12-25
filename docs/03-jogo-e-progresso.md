@@ -135,7 +135,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **Pausa na metade:** ao chegar a 50 respostas, o app pergunta se quer pausar ou seguir. Pausado,
   o round guarda as respostas (`answered`, `correct`, `mistakes`, `paused`) e pode ser retomado em
   até **24 h do começo da tentativa**; depois disso conta como deixado no meio. Retomado, não pausa
-  de novo (sair então conta como perdida).
+  de novo (sair então conta como perdida). O botão voltar do celular e a barra de
+  baixo perguntam antes de sair, em toda prova (`useExamGuard`); trocar de app não pergunta.
 - **Sem repetir palavra em 24 h:** a 1ª tentativa de um round abre uma janela de 24 h; as palavras
   de todas as tentativas dessa janela (`senseIds`) ficam fora das novas. A próxima tentativa
   depois da janela abre outra, e aí as palavras podem voltar. Assim cada erro conta uma vez por
@@ -217,7 +218,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 | Grupo | Avisos |
 |---|---|
 | ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou conflito; leva a Ajustes) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
-| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? |
+| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? · 10 ou mais palavras esperando em 📥 Para completar (volta a cada dezena, `inboxNoticeStep`) |
 | ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem mini chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
 | 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |
 
@@ -272,7 +273,10 @@ dentro do grupo, a ordem em que os motivos são montados.
   `en:bible:`, para não colidir com a mesma palavra do mapa. O **mini chefão** desses pacotes
   esconde a referência: digitar as lacunas (sem dica e sem alternativas) e escolher a referência
   entre 4; a pergunta só vale com tudo certo. Vence com 70%, como os outros. Os mini chefões são
-  personagens bíblicos do tema: Jesus, o rei Davi, Moisés, o profeta Jonas e o apóstolo Paulo.
+  personagens bíblicos do tema: Jesus, o rei Davi, Moisés, o profeta Jonas e o apóstolo Paulo. Por
+  respeito, nesses pacotes o app nunca diz "mini chefão", "adversário" nem "venci" (`isMasterPack`):
+  é o **Mestre** ("Mestre · Bíblia 1 · …", "Seu mestre"), a prova é "a prova do mestre" e a vitória é
+  "Fui aprovado por Jesus", também nas imagens de compartilhar.
 - **Baralhos do 🕵️ Who am I? na prateleira** (`content/en/whoami/shop.ts`, `SHOP_DECKS`): Países 1
   a 4, um em cada prateleira, pelo preço dela (🌍 1 nos Básicos, 🌏 2 no Do dia a dia, 🎌 3 nos
   Especiais, 🇺🇳 4 na Premium; 30 países cada, pistas cada vez mais difíceis). Comprou, jogou: abre
@@ -280,6 +284,11 @@ dentro do grupo, a ordem em que os motivos são montados.
   `/baralho/<id>` (regras do Who am I?, docs/04); no Bagageiro, com o placar e "🕵️ Jogar o baralho";
   com o jogo aberto, aparecem também no fim da página do Who am I?, em "🏪 Baralhos da lojinha".
   Id em `purchases`: `en:whoami:<baralho>`.
+- **🔎 Busca** no topo da lojinha (`shopSearch.ts`, `ShopSearch`): a cada letra, até 8 sugestões de
+  pacotes e baralhos pelo título, pelo tema ou por uma palavra que o pacote ensina, em inglês (ou
+  espanhol) ou em português, sem ligar para acento; diz qual palavra foi achada. Tocar abre a prateleira
+  e rola até o pacote, ou abre a página dele se já foi comprado. Cartas dos baralhos do Who am I? não
+  aparecem pelo nome (seriam a resposta).
 - Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro** (`/bagageiro`, botão no topo da
   lojinha), agrupado pelas mesmas prateleiras (retráteis, fechadas, com "N pacotes" ao lado). Cada
   pacote mostra ícone e nome; com o mini chefão vencido, a linha "🥇 melhor nota 85%"; depois a

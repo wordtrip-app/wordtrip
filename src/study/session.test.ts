@@ -143,7 +143,7 @@ describe('multiple choice', () => {
 })
 
 describe('pack quota', () => {
-  const base = { goal: 15, packNewToday: 0, sessionFinished: true, recovery: false, started: true }
+  const base = { goal: 15, packNewToday: 0, sessionFinished: true, recovery: false, studied: 12 }
   it('is as big as the route new words, at least 5', () => {
     expect(packDailyLimit(10)).toBe(5)
     expect(packDailyLimit(15)).toBe(5)
@@ -151,8 +151,13 @@ describe('pack quota', () => {
     expect(packDailyLimit(100)).toBe(30)
   })
   it('gives 10 new words the first time, even before the daily session or in recovery', () => {
-    expect(packNewRoom({ ...base, started: false, sessionFinished: false })).toEqual({ room: 10 })
-    expect(packNewRoom({ ...base, started: false, recovery: true, packNewToday: 5 })).toEqual({ room: 10 })
+    expect(packNewRoom({ ...base, studied: 0, sessionFinished: false })).toEqual({ room: 10 })
+    expect(packNewRoom({ ...base, studied: 0, recovery: true, packNewToday: 5 })).toEqual({ room: 10 })
+  })
+  it('keeps the rest of the tasting when the first session stopped halfway', () => {
+    expect(packNewRoom({ ...base, studied: 2, sessionFinished: false })).toEqual({ room: 8 })
+    expect(packNewRoom({ ...base, studied: 9, packNewToday: 9 })).toEqual({ room: 1 })
+    expect(packNewRoom({ ...base, studied: 10, sessionFinished: false })).toEqual({ room: 0, block: 'session' })
   })
   it('opens only after the daily session', () => {
     expect(packNewRoom({ ...base, sessionFinished: false })).toEqual({ room: 0, block: 'session' })

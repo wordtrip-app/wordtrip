@@ -7,11 +7,12 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCardOf, useShareTraveler } from '../components/shareArt.ts'
 import { STORIES, type CityStory } from '../content/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
-import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
+import AudioPair from '../components/AudioPair.tsx'
+import { canSpeak, speak } from '../study/speech.ts'
 import SaveNudge from '../components/SaveNudge.tsx'
 import Postcard from '../components/Postcard.tsx'
 import ImagePopup from '../components/ImagePopup.tsx'
@@ -290,20 +291,18 @@ function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
       {/* The score stays hidden until the end, so the traveler keeps going without doing the math. */}
       <p className="muted">Pergunta {number} de {total}</p>
       <div className="card study">
+        {/* The voices come first in each line; the second speed and the sentence only after answering. */}
         <p className="definition">
+          {check
+            ? <AudioPair text={question.sense.definition} accent={accent} label="Ouvir o significado" />
+            : canSpeak() && <span className="audio-pair"><button type="button" className="icon" onClick={() => speak(question.sense.definition, accent)} aria-label="Ouvir o significado">🔊</button></span>}
           {question.sense.definition}
-          {canSpeak() && <span className="inline-audio"><button className="icon" onClick={() => speak(question.sense.definition, accent)} aria-label="Ouvir o significado">🔊</button></span>}
         </p>
         <p className="sentence">
+          {check && <AudioPair text={fullSentence} accent={accent} label="Ouvir a frase" />}
           {before}
           <span className={`gap ${check ? (check === 'wrong' ? 'gap-wrong' : 'gap-ok') : ''}`}>{check ? question.answer : '____'}</span>
           {after}
-          {check && canSpeak() && (
-            <span className="inline-audio">
-              <button className="icon" onClick={() => speak(fullSentence, accent)} aria-label="Ouvir a frase">🔊</button>
-              <button className="icon" onClick={() => speak(fullSentence, accent, true)} aria-label={`Ouvir a frase ${secondLabel().toLowerCase()}`}>{secondIcon()}</button>
-            </span>
-          )}
         </p>
         {dev && check === null && <p className="dev-note">🛠️ Resposta: {question.answer}</p>}
         {check === null ? (
@@ -348,6 +347,8 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
   const [reference, setReference] = useState<string | null>(null)
   const [checks, setChecks] = useState<AnswerCheck[] | null>(null)
   const accent = useLiveQuery(getSettings)?.accent ?? 'US'
+  // Each question opens at its top, with no input focused (the keyboard would cover the passage).
+  useEffect(() => { window.scrollTo(0, 0) }, [])
   const { guard, popup } = useBlankGuard('Falta preencher uma lacuna. Se continuar, a pergunta conta como errada.')
   const refRight = reference === passage.reference
   const check: AnswerCheck | null = !checks ? null : allRight(checks) && refRight ? (checks.includes('typo') ? 'typo' : 'correct') : 'wrong'
@@ -372,7 +373,7 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
             {order.map((b) => (
               <label key={b} className="passage-field">
                 <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} />
-                <input autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={values[b]}
+                <input autoCapitalize="off" autoCorrect="off" spellCheck={false} value={values[b]}
                   onChange={(e) => setValues((all) => all.map((x, i) => (i === b ? e.target.value : x)))}
                   placeholder={`${numbers[b]} · …`} aria-label={`Lacuna ${numbers[b]}`} />
               </label>

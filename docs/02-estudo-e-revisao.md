@@ -28,7 +28,8 @@ com "Volta em…" e **Continuar** (a cor nova fica só no selo do topo). O app l
 
 O áudio da resposta toca sozinho depois do efeito sonoro. Heterônimos (*live*, *read*, *lead*,
 *tear*, *wind*, *wound*, *bow*) são enviados à voz com grafia alternativa conforme o IPA
-(`sayAs` em `speech.ts`). "a.m./p.m." são lidos como letras, sem pausa.
+(`sayAs` em `speech.ts`). "a.m./p.m." são lidos como letras, sem pausa. Palavras em caixa alta que o
+  leitor soletraria (LORD, GOD, I AM, EXIT, STOP, SALE…) vão para a voz em minúsculas (`CAPITALS`).
 
 ### Frases que mudam
 
@@ -220,7 +221,7 @@ que a tela mostra.
 | `mixed` · Sessão do dia | revisões do dia + novas, espalhadas (`interleave`); a partir de Medellín, 1 ditado a cada 6 cards (até 3) |
 | `reviews` · Só revisão | todas as revisões vencidas, sem limite |
 | `new` · Só novas | novas dentro da meta (desligado no modo recuperação) |
-| `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); a **1ª sessão** do pacote sempre traz uma **degustação de 10**, a qualquer hora |
+| `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); os **10 primeiros cards** do pacote são uma **degustação**, a qualquer hora (se a sessão parar no meio, o resto da degustação continua liberado). Revisões e novas vêm embaralhadas; na Bíblia, as passagens novas são sorteadas entre todas as que faltam |
 | `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`, ou do desafio coringa, com `coringa=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
 | `custom` · 🔁 Revisões | cards já respondidos (mapa, lojinha, Coringas, Porta-luvas, Rádio) que passam nos filtros (nível, semáforo, tema, origem), 10 a 50 divididos por igual entre as origens, sorteados e embaralhados a cada vez (ou os de maior risco primeiro, embaralhados), valendo como revisão; filtros na URL (`nivel`, `cor`, `tema`, `origem`, `oficina`, `n`, `fracos`) |
 | `detour` · baralho do 🧤 Porta-luvas (Achados ou Passeio), música do 📻 Rádio ou desvio antigo (`desvio=<id>`, `voltar=` volta à página) | revisões do baralho + até 10 novas da **cota extra** (abaixo), com a degustação de 10 na 1ª sessão, como os pacotes |
@@ -265,7 +266,9 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   vai para o Diário com a frase do versículo. A lacuna da vez fica amarela (tocar
   numa lacuna do texto troca); **Dica** mostra a 1ª letra dela e **Ver alternativas** abre 4 opções
   só para ela (a certa e 3 palavras de grafia parecida tiradas das lacunas da Bíblia); escolher
-  passa sozinho para a próxima lacuna vazia. Traduzir mostra o português da passagem inteira. O texto fica
+  passa sozinho para a próxima lacuna vazia. Traduzir mostra o português da passagem com
+  as mesmas lacunas no lugar das respostas (`ptWithBlanks`; as palavras a esconder ficam em
+  `packs/biblePtBlanks.ts`). O card abre no topo, sem teclado: o aluno lê antes de tocar numa lacuna. O texto fica
   numa janela com rolagem própria (`PassageWindow`), que não cresce com a tradução, e Responder fica
   preso no rodapé; vale também no mini chefão. Cada
   lacuna recebe a nota da avaliação automática (digitada de memória = Fácil; com alternativas no

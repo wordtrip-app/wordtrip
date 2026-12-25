@@ -20,7 +20,7 @@ import { InfoIcon } from '../components/Info.tsx'
 import { markExamMisses } from '../study/examMiss.ts'
 import { useDevMode } from '../dev.ts'
 import { hasPassed, makeBossQuestions, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
-import { fmt, fuelBonus, fuelLeft, ownsPack, PACK_BOSS_QUESTIONS, packBossId, packPrice, packProgress, packSlug, shelfInfo } from '../game/shop.ts'
+import { fmt, fuelBonus, fuelLeft, isMasterPack, ownsPack, PACK_BOSS_QUESTIONS, packBossId, packBossWords, packPrice, packProgress, packSlug, shelfInfo } from '../game/shop.ts'
 import { buyPack } from '../shop/store.ts'
 import { LIGHTS } from '../study/lights.ts'
 import { bestPct, tryPct } from '../game/testStats.ts'
@@ -60,7 +60,8 @@ export default function PackScreen() {
   if (!pack) return <section className="screen"><p>Pacote não encontrado.</p><Link to="/loja">Voltar à lojinha</Link></section>
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const bossId = packBossId(pack.id)
-  const title = `Mini-chefão · ${pack.name}`
+  const words = packBossWords(pack.id)
+  const title = `${words.boss} · ${pack.name}`
   // The prize: a fridge magnet, or (developer mode, with the illustrated map) the pack's ✉️ stamp.
   const prize = dev ? <>✉️ selo {pack.name}</> : <>{pack.souvenir.icon} {pack.souvenir.name}</>
 
@@ -94,6 +95,7 @@ export default function PackScreen() {
       <BossQuestionCard
         key={answers.length}
         title={title}
+        icon={words.icon}
         question={questions[answers.length]}
         number={answers.length + 1}
         total={questions.length}
@@ -135,7 +137,7 @@ export default function PackScreen() {
       {!owned ? (
         <div className="card">
           <h2>🛒 Este pacote ainda não é seu</h2>
-          <MoreText className="">São {pack.senses.length} palavras de nível A2, com frase de exemplo, pronúncia e tradução. Elas entram na sua repetição espaçada com a etiqueta 🏪 e têm um mini-chefão que dá {dev ? 'um selo' : 'um ímã de geladeira'} para o motorhome.</MoreText>
+          <MoreText className="">São {pack.senses.length} palavras de nível A2, com frase de exemplo, pronúncia e tradução. Elas entram na sua repetição espaçada com a etiqueta 🏪 e têm {isMasterPack(pack.id) ? 'a prova de um mestre' : 'um mini-chefão'} que dá {dev ? 'um selo' : 'um ímã de geladeira'} para o motorhome.</MoreText>
           {message && <p className="shop-message" role="status">{message}</p>}
           <BuyButton label={`Comprar · ${fmt(packPrice(pack))} ⛽`} price={packPrice(pack)} fuel={fuel} free={dev}
             onBuy={async () => {
@@ -172,33 +174,33 @@ export default function PackScreen() {
           </div>
 
           <div className="card">
-            <h2>⚔️ {title}</h2>
+            <h2>{words.icon} {title}</h2>
             <div className="boss-character">
               {dev ? <PackBossPortrait packId={pack.id} name={pack.boss.name} icon={pack.boss.icon} beaten={!!beaten} /> : <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>}
               <div>
-                <p className="muted">Seu adversário</p>
+                <p className="muted">{words.role}</p>
                 <strong>{pack.boss.name}</strong>
                 <p>{pack.boss.about}</p>
               </div>
             </div>
             {beaten ? (
               <>
-                <p>🥇 Você venceu o mini-chefão em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{prize}</strong>, que está colado no motorhome.</p>
+                <p>🥇 {isMasterPack(pack.id) ? `Você foi aprovado por ${pack.boss.name.split(',')[0]}` : 'Você venceu o mini-chefão'} em {beaten.at.toLocaleDateString('pt-BR')} · melhor nota: <strong>{bestPct(bossId, attempts)}%</strong>. Você ganhou o <strong>{prize}</strong>, que está colado no motorhome.</p>
                 <p>Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
                 <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
               </>
             ) : (
               <>
-                {leftLastTry(bossId, attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
+                {leftLastTry(bossId, attempts) && <p className="muted">{words.left}</p>}
                 <p>{PACK_BOSS_QUESTIONS} perguntas escritas com as palavras do pacote, sem tradução e sem dica. Acerte {passMark(PACK_BOSS_QUESTIONS)} (70%) e ganhe o <strong>{prize}</strong>.</p>
                 {dev ? (
                   <button className="primary" onClick={() => void start()}>🛠️ Enfrentar (modo desenvolvedor)</button>
                 ) : !progress.bossReady ? (
-                  <BossGoals who="o mini-chefão" showNow progress={{ goals: progress.goals, seen: progress.seen, learning: progress.counts.learning, learned: progress.counts.learned }} />
+                  <BossGoals who={words.who} showNow progress={{ goals: progress.goals, seen: progress.seen, learning: progress.counts.learning, learned: progress.counts.learned }} />
                 ) : tryAt && tryAt > now ? (
-                  <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}.</p>
+                  <p className="muted">⏳ {words.retry} {timeUntil(tryAt, now)}.</p>
                 ) : (
-                  <ExamGate label="Enfrentar o mini-chefão" minutes={minutesFor(count)} onStart={start} />
+                  <ExamGate label={words.face} minutes={minutesFor(count)} onStart={start} />
                 )}
               </>
             )}
@@ -230,6 +232,7 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
   // The day on the stamp's postmark: the moment the result first shows.
   const [today] = useState(() => new Date())
   const portrait = dev ? packBossPicture(pack.id) : null
+  const words = packBossWords(pack.id)
   const missed = answers.filter((a) => a.check === 'wrong')
   if (retake) {
     return (
@@ -252,9 +255,9 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
   }
   return (
     <section className="screen">
-      <ResultTitle picture={portrait} name={pack.boss.name} beaten={passed}>{passed ? '🥇 Mini-chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
+      <ResultTitle picture={portrait} name={pack.boss.name} beaten={passed}>{passed ? words.won : '💥 Não foi dessa vez'}</ResultTitle>
       <div className="card">
-        <p className="muted">{!portrait && `${pack.boss.icon} `}{passed ? `Você venceu ${pack.boss.name}!` : `${pack.boss.name} venceu desta vez. Revise e volte para a revanche.`}</p>
+        <p className="muted">{!portrait && `${pack.boss.icon} `}{(passed ? words.wonBy : words.lostTo)(pack.boss.name)}</p>
         <p><strong>{correct}</strong> de {answers.length} acertos ({Math.round((correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
         <TestPatterns mistakes={missed.map(mistakeOf)} />
         <SaveNudge />
@@ -274,13 +277,13 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
           </>
         ) : (
           <>
-            <p>{retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : 'Foram 2 derrotas seguidas: o mini-chefão espera 24 horas pela revanche.'} As palavras que escaparam já voltaram para a sua revisão:</p>
+            <p>{retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : words.wait} As palavras que escaparam já voltaram para a sua revisão:</p>
             <ul className="missed">
               {missed.map((a) => <li key={a.question.sense.id}><strong>{a.question.answer}</strong> <span className="muted">· {a.question.sense.translationPt}</span></li>)}
             </ul>
           </>
         )}
-        {retryNow && <button className="button primary" onClick={onRetry}>⚔️ Tentar de novo</button>}
+        {retryNow && <button className="button primary" onClick={onRetry}>{words.again}</button>}
         <button className={retryNow ? '' : 'primary'} onClick={onBack}>Voltar ao pacote</button>
         {passed && <Link className="button" to="/mapa" state={{ stamp: pack.id } satisfies RoteiroTarget}>{dev ? '✉️ Ver nos meus selos' : '🧲 Ver nos meus ímãs'}</Link>}
       </div>

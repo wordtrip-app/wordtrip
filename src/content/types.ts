@@ -166,6 +166,8 @@ export interface PassageBlank {
   /** What the word means in the passage, shown above its input: in English and in Portuguese. */
   meaning?: string
   meaningPt?: string
+  /** The words of `pt` that translate it (a pattern: `a|b` when there are two forms), left out of the translation until the card is answered. */
+  ptWords?: string
 }
 
 /**

@@ -4,6 +4,7 @@ import { STORIES } from '../content/stories.ts'
 import { MAPS } from '../content/illustratedMap.ts'
 import { db } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
+import { isMasterPack } from '../game/shop.ts'
 import { mainPetOf, travelerOf } from '../game/traveler.ts'
 import { postcardCard, stampCard, type ShareCard, type ShareTraveler } from '../share/cards.ts'
 import { bossPicture, cityPicture, MAP_PICTURES, packBossPicture, packPicture, petPicture, travelerPicture } from './pictures.ts'
@@ -50,6 +51,6 @@ export function stampCardOf(pack: Pick<Pack, 'id' | 'name' | 'icon' | 'boss'>, d
   const picture = packPicture(pack.id)
   const face = packBossPicture(pack.id)
   return withArt(stampCard(pack), traveler && picture ? {
-    kind: 'stamp', picture, pack: pack.name, date, traveler, boss: face ? { picture: face, name: pack.boss.name } : undefined,
+    kind: 'stamp', master: isMasterPack(pack.id), picture, pack: pack.name, date, traveler, boss: face ? { picture: face, name: pack.boss.name } : undefined,
   } : null)
 }

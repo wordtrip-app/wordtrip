@@ -46,3 +46,16 @@ export function cmuToUs(phones) {
   }
   return parts.map((p) => p.ipa).join('')
 }
+
+/** US IPA → UK IPA, by rules. Good for most words; the content's own transcriptions win where they exist. */
+export function usToUk(us, spelling) {
+  let uk = us
+    .replace(/ɝː/g, 'ɜː').replace(/ɚ/g, 'ə').replace(/oʊ/g, 'əʊ')
+    .replace(/ɪr(?![aeiouæɑɔʊʌəɪ])/g, 'ɪə').replace(/er(?![aeiouæɑɔʊʌəɪ])/g, 'eə').replace(/ʊr(?![aeiouæɑɔʊʌəɪ])/g, 'ʊə')
+  if ((/o/.test(spelling) && !/(ar|al|au|aw|ough)/.test(spelling)) || /(^|[^a-z])(w|qu)a[^r]/.test(spelling)) uk = uk.replace(/ɑː(?!r)/g, 'ɒ')
+  // "Bath" words: /æ/ before f, s, θ is /ɑː/ in British English (after, class, path).
+  uk = uk.replace(/æ(?=(f|s|θ)(?!ʃ))/g, 'ɑː')
+  // Non-rhotic: drop r when no vowel follows.
+  uk = uk.replace(/r(?![aeiouæɑɔʊʌəɜɪ])/g, '').replace(/ɑːː/g, 'ɑː').replace(/ɔːː/g, 'ɔː')
+  return uk
+}

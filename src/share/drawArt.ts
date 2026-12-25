@@ -279,9 +279,9 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
     }
     case 'stamp': {
       postageStamp(ctx, p[art.picture], 210, 130, 660, -0.03)
-      stamp(ctx, ['MINI CHEFÃO', date(art.date), 'VENCIDO 🥇'], 850, 250, true, 'rgba(29, 59, 111, 0.85)')
+      stamp(ctx, art.master ? ['MESTRE', date(art.date), 'APROVADO 🥇'] : ['MINI CHEFÃO', date(art.date), 'VENCIDO 🥇'], 850, 250, true, 'rgba(29, 59, 111, 0.85)')
       if (art.boss) circle(ctx, p[art.boss.picture], 225, 800, 125)
-      let y = text(ctx, art.boss ? `Venci ${art.boss.name.split(',')[0]}!` : card.title, 400, 900, 62, { weight: 800, align: 'left', width: 610 })
+      let y = text(ctx, art.boss ? `${art.master ? 'Fui aprovado por' : 'Venci'} ${art.boss.name.split(',')[0]}!` : card.title, 400, 900, 62, { weight: 800, align: 'left', width: 610 })
       y = text(ctx, card.title, 400, y + 6, 34, { color: MUTED, align: 'left', width: 610 })
       circle(ctx, p[art.traveler.face], 444, y + 50, 40)
       text(ctx, names(art.traveler), 500, y + 62, 30, { weight: 700, align: 'left', width: 520 })

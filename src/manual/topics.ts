@@ -125,7 +125,7 @@ export const MANUAL: ManualGroup[] = [
           'Os acertos ficam escondidos. No fim aparecem o total, o percentual e o resultado.',
           'Nenhuma prova repete pergunta na mesma rodada.',
           'As perguntas usam sempre o card original do app. O que você mudou na 🖌️ Funilaria vale só no estudo e nos treinos.',
-          'Nos chefões, na CNH, no nivelamento e nos pacotes, **sair da tela da prova** (barra de baixo, recarregar ou fechar o app) conta como tentativa perdida. Olhar outro app rapidinho e voltar não conta.',
+          'Nos chefões, na CNH, no nivelamento e nos pacotes, **sair da tela da prova** (botão voltar, barra de baixo, recarregar ou fechar o app) conta como tentativa perdida. O app pergunta antes de sair. Olhar outro app rapidinho e voltar não conta.',
           'Nos mini chefões das trilhas não há limite de tentativas: sair no meio só faz recomeçar do zero.',
           'Toda palavra errada num chefão volta para o 🔴, mesmo se você vencer, e conta nas palavras mais difíceis e nas regras da Oficina. Erro de forma (-s, -ed…) não manda a palavra para a Oficina.',
           'No fim aparece **🔍 Onde você mais errou**, com os erros separados por tipo e atalhos para treinar na 📝 Gramática ou na 🔧 Oficina.',
@@ -406,6 +406,7 @@ export const MANUAL: ManualGroup[] = [
           'Jogo de adivinhar: a carta diz "I am a place." e você descobre quem ela é com o mínimo de pistas em inglês. Abre ao passar na 🛂 Aduana do B1.',
           'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
           '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta. A cada erro, um aviso diz quantas tentativas restam.',
+          'O 🔊 de cada pista lê a frase, e a carta virada mostra como se pronuncia a resposta (🔊 🐢 e IPA). Travou? **Pular esta carta**, no fim da página, deixa a carta para o fim da rodada.',
           'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
           '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
           '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
@@ -486,7 +487,8 @@ export const MANUAL: ManualGroup[] = [
               'Na prateleira, cada pacote mostra o tema e o nível, o título em negrito e um subtítulo, em ordem de tema (Animais 1, Animais 2, Esportes 1…). O ⓘ ao lado do título da lojinha resume tudo isso.',
               'Pacote comprado sai da prateleira e vai para o **🧳 Bagageiro**, no topo da lojinha, separado pelas mesmas prateleiras. Lá o botão de abrir tem as cores invertidas (fundo claro); a cor forte fica para comprar.',
               'Os pacotes são um estudo extra, com a **cota extra** de palavras novas: do mesmo tamanho das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia e dividida com as 🃏 Palavras-coringa, o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
-              'A primeira sessão de um pacote traz 10 palavras de degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
+              '**🔎 Busca:** no topo da lojinha, digite uma palavra (em inglês ou português) ou um tema e veja qual pacote ensina.',
+              'As 10 primeiras palavras de um pacote são uma degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
               `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
             ],
           },
@@ -621,7 +623,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'baralhos',
         title: '🎴 Montar baralhos',
         bullets: [
-          'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando você junta 10 prontas.',
+          'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando 10 palavras guardadas esperam em 📥 Para completar.',
           'No card 🎴 Montar baralho, as prontas fora de baralho ficam por letra, em ordem alfabética, com o semáforo e o tom (frágil ou firme). Ao lado da letra: quantas palavras e o % de acertos.',
           'Os baralhos vão para o **🧤 Porta-luvas**, no 🎛️ Painel, na prateleira 🔖 Achados, onde você estuda e faz o mini chefão.',
           'Em **🗂️ Meus baralhos**, no Diário, você renomeia, tira ou põe palavras e exclui um baralho. A palavra tirada volta para as prontas com todo o histórico e pode ir para outro baralho. Cada palavra sua fica em um baralho só.',
@@ -631,7 +633,7 @@ export const MANUAL: ManualGroup[] = [
         id: 'compartilhar-baralho',
         title: '📤 Compartilhar um baralho',
         bullets: [
-          'Na página do baralho, no 🧤 Porta-luvas, **📤 Compartilhar o baralho** cria um arquivo e abre o compartilhar do celular (no computador, o arquivo é baixado). Vão as palavras, frases, significados e traduções. Seu progresso, âncoras, imagens, gravações e onde você achou cada palavra ficam com você.',
+          'Na página do baralho, no 🧤 Porta-luvas, **📤 Compartilhar o baralho** tem dois passos: **1. Enviar a mensagem**, um convite com o link do app, e **2. Enviar o arquivo** do baralho (no computador, ele é baixado). Vão as palavras, frases, significados e traduções. Seu progresso, âncoras, imagens, gravações e onde você achou cada palavra ficam com você.',
           'Para carregar um baralho que você recebeu, salve o arquivo no aparelho e use **📂 Carregar baralho recebido**, em 🗂️ Meus baralhos, no Diário. O app mostra tudo antes de guardar: dá para trocar o nome e desmarcar palavras.',
           'O baralho entra nos 🔖 Achados e as palavras novas começam do zero. Palavra 📍 da rota usa o card da rota, mesmo de uma cidade em que você ainda não chegou. Palavra que você já tem no Diário vem desmarcada. Com menos de 10 marcadas, elas vão para as prontas, fora de baralho.',
         ],
@@ -706,7 +708,7 @@ export const MANUAL: ManualGroup[] = [
           {
             title: '🚦 Suas palavras e 🏷️ Por tema',
             bullets: [
-              'Suas palavras por cor e, em Por tema, separadas por tema com o percentual de acertos (✔️).',
+              'Suas palavras por cor e, em Por tema, separadas por tema com o percentual de acertos (✔️). Cada palavra entra num tema só, o principal dela.',
               'Toque numa barra para ampliar: o amarelo e o verde se dividem em **frágil** (claro) e **firme** (escuro), com a legenda de quanto é frágil ou firme e quando essas palavras voltam. Toque de novo para voltar às três cores.',
             ],
           },

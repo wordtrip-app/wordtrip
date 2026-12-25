@@ -275,7 +275,8 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
   "Descobrindo · volta em minutos ou horas", "39% frágeis · volta em até 7 dias" etc. (% dentro da
   cor). Tocar de novo volta às 3 cores. Os quadros de contagem seguem com 3 cores.
 - 🏷️ Por tema: cada tema com ícone (`TOPIC_ICON`; exceção aprovada à regra de não repetir emoji)
-  e resumo curto em letra menor, sem quebrar linha: "23 palavras · 95% ✔️".
+  e resumo curto em letra menor, sem quebrar linha: "23 palavras · 95% ✔️". Cada palavra conta uma vez
+  só, no primeiro tema dela, e as sem tema entram em 📓 Outras: a soma bate com 🚦 Suas palavras.
 - 📅 Revisões dos próximos dias: a coluna de hoje mostra em tom claro as revisões que não cabem na
   meta do dia; elas somam, também em tom claro, na coluna de amanhã (o total fica em cima). Tocar
   numa barra destaca o dia (as outras ficam apagadas) e mostra embaixo "Segunda · 30 revisões" e a

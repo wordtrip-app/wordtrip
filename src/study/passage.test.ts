@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Passage } from '../content/types.ts'
-import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceOf, sentenceWithBlank, textWithPauses, worstGrade } from './passage.ts'
+import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceOf, sentenceWithBlank, ptWithBlanks, textWithPauses, worstGrade } from './passage.ts'
 
 const john: Passage = {
   reference: 'John 3:16',
@@ -65,6 +65,11 @@ describe('Bible passage grade and numbers', () => {
 
   it('numbers each blank by its place in the text', () => {
     expect(blankNumbers(john)).toEqual([2, 1])
+  })
+
+  it('leaves the answers out of the translation shown before answering', () => {
+    const p = { ...john, pt: 'para que todo aquele não pereça, mas tenha a vida eterna.', blanks: [{ ...john.blanks[0], ptWords: 'eterna' }, { ...john.blanks[1], ptWords: 'pereça' }] }
+    expect(ptWithBlanks(p)).toBe('para que todo aquele não ____¹, mas tenha a vida ____².')
   })
 
   it('reads the passage with a pause where each blank is', () => {

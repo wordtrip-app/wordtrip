@@ -222,7 +222,7 @@ export function groupByTopic<T>(items: T[], senseOf: (item: T) => Sense, names: 
 }
 
 export interface TopicStats {
-  topic: Topic
+  topic: Topic | 'other'
   total: number
   counts: Record<Light, number>
   answers: number
@@ -231,28 +231,28 @@ export interface TopicStats {
   firm: FirmCounts
 }
 
-/** Cards and answers per topic, the topics with the most cards first. */
+/** Cards and answers per topic, the topics with the most cards first. A word counts once, in its main (first) topic, so the topics add up to the words; the ones without a topic (the learner's own) go in 'other'. */
 export function topicStats(cards: StudyCard[], reviews: ReviewEntry[], senses: Map<string, Sense>): TopicStats[] {
-  const stats = new Map<Topic, TopicStats>()
-  const get = (topic: Topic) => {
+  const stats = new Map<Topic | 'other', TopicStats>()
+  const get = (topic: Topic | 'other') => {
     let s = stats.get(topic)
     if (!s) stats.set(topic, (s = { topic, total: 0, counts: { discovering: 0, learning: 0, learned: 0 }, answers: 0, correct: 0, firm: { learning: 0, learned: 0 } }))
     return s
   }
   for (const card of cards) {
-    for (const topic of senses.get(card.senseId)?.topics ?? []) {
-      const s = get(topic)
-      s.total++
-      addLight(s.counts, card.fsrs)
-      addFirm(s.firm, card.fsrs)
-    }
+    const sense = senses.get(card.senseId)
+    if (!sense) continue
+    const s = get(sense.topics?.[0] ?? 'other')
+    s.total++
+    addLight(s.counts, card.fsrs)
+    addFirm(s.firm, card.fsrs)
   }
   for (const r of reviews) {
-    for (const topic of senses.get(r.senseId)?.topics ?? []) {
-      const s = get(topic)
-      s.answers++
-      if (r.correct) s.correct++
-    }
+    const sense = senses.get(r.senseId)
+    if (!sense) continue
+    const s = get(sense.topics?.[0] ?? 'other')
+    s.answers++
+    if (r.correct) s.correct++
   }
   return [...stats.values()].filter((s) => s.total > 0).sort((a, b) => b.total - a.total)
 }

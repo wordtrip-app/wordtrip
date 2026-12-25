@@ -27,4 +27,10 @@ describe('voice gender', () => {
     expect(speakable("It's 3:00 p.m.")).toBe("It's 3:00 P M")
     expect(speakable('I am happy.')).toBe('I am happy.')
   })
+  it('reads words in capitals as words, not letter by letter', () => {
+    expect(speakable('The LORD is my shepherd')).toBe('The Lord is my shepherd')
+    expect(speakable("The Lord GOD says: hear the LORD's word")).toBe("The Lord God says: hear the Lord's word")
+    expect(speakable('God said to Moses, I AM WHO I AM')).toBe('God said to Moses, I am who I am')
+    expect(speakable('I saw it on CNN, near the ATM')).toBe('I saw it on CNN, near the ATM')
+  })
 })

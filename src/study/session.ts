@@ -182,7 +182,7 @@ export function packWords(id: string | undefined): Sense[] | undefined {
 /** New words a shop-pack session brings at most. */
 export const PACK_NEW_PER_SESSION = 10
 
-/** A pack's first session always brings this many new words, even before the daily session (a taste of what was bought). */
+/** The first words of a pack are free of the daily session and of the quota (a taste of what was bought), even in more than one session. */
 export const PACK_TASTING = 10
 
 /** The fewest new pack words a day allows, whatever the goal. */
@@ -205,17 +205,18 @@ export interface PackNewInput {
   /** The daily session is finished (or has nothing left for today). */
   sessionFinished: boolean
   recovery: boolean
-  /** The learner already studied a word of this pack. */
-  started: boolean
+  /** How many words of this pack the learner already studied. */
+  studied: number
 }
 
 /**
- * How many new words a pack session brings: the tasting the first time; otherwise, only after
- * the daily session, what is left of the pack quota (never in recovery mode).
+ * How many new words a pack session brings: what is left of its tasting; after that, only when the
+ * daily session is done, what is left of the pack quota (never in recovery mode).
  */
 export function packNewRoom(input: PackNewInput): { room: number; block?: PackBlock } {
   const left = Math.max(0, packDailyLimit(input.goal) - input.packNewToday)
-  if (!input.started) return { room: Math.min(PACK_NEW_PER_SESSION, Math.max(PACK_TASTING, left)) }
+  const tasting = Math.max(0, PACK_TASTING - input.studied)
+  if (tasting > 0) return { room: Math.min(PACK_NEW_PER_SESSION, tasting) }
   if (input.recovery) return { room: 0, block: 'recovery' }
   if (!input.sessionFinished) return { room: 0, block: 'session' }
   if (left === 0) return { room: 0, block: 'quota' }
@@ -226,10 +227,10 @@ export function packNewRoom(input: PackNewInput): { room: number; block?: PackBl
 export async function packPlan(pack: { senses: Sense[] }, now: Date): Promise<{ room: number; block?: PackBlock; limit: number; doneToday: number }> {
   const [settings, plan, today, seen] = await Promise.all([getSettings(), dayPlan(now), db.days.get(localDate(now)), db.cards.toCollection().primaryKeys()])
   const seenIds = new Set(seen)
-  const started = pack.senses.some((s) => seenIds.has(`${s.id}#meaning`))
+  const studied = pack.senses.filter((s) => seenIds.has(`${s.id}#meaning`)).length
   const doneToday = today?.packNewCards ?? 0
   const sessionFinished = !!today?.sessionDone || (plan.reviewsPlanned === 0 && plan.newRemaining === 0)
-  const result = packNewRoom({ goal: settings.cardsPerDay, packNewToday: doneToday, sessionFinished, recovery: plan.recovery, started })
+  const result = packNewRoom({ goal: settings.cardsPerDay, packNewToday: doneToday, sessionFinished, recovery: plan.recovery, studied })
   return { ...result, limit: packDailyLimit(settings.cardsPerDay), doneToday }
 }
 
@@ -322,11 +323,13 @@ async function buildPackQueue(packId: string | undefined, now: Date): Promise<Qu
     .map((card) => ({ card, sense: byId.get(card.senseId) as Sense, isNew: false }))
   const [{ room }, seen] = await Promise.all([packPlan(pack, now), db.cards.toCollection().primaryKeys()])
   const seenIds = new Set(seen)
-  const fresh: QueueItem[] = pack.senses
-    .filter((s) => !seenIds.has(`${s.id}#meaning`))
-    .slice(0, room)
+  const unseen = pack.senses.filter((s) => !seenIds.has(`${s.id}#meaning`))
+  // Words come in the pack's order (the most common first) and show up shuffled; the passages of a
+  // Bible pack have no such order, so any of them may come.
+  const picked = shuffled(unseen[0]?.passage ? shuffled(unseen).slice(0, room) : unseen.slice(0, room))
+  const fresh: QueueItem[] = picked
     .map((sense) => ({ card: newStudyCard(sense.id, 'pack', now), sense, isNew: true }))
-  return [...reviews, ...fresh]
+  return [...shuffled(reviews), ...fresh]
 }
 
 /** Spreads the new words evenly among the reviews (10 reviews + 5 new → two reviews, one new…). */

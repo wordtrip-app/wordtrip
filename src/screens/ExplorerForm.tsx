@@ -13,6 +13,7 @@ import { useDictionary } from '../dictionary/useDictionary.ts'
 import { explorerSenseId } from '../explorer/explorer.ts'
 import { newSkeleton, skeletonOfWord, skeletonProblems, wordOfSkeleton, type Skeleton } from '../explorer/skeleton.ts'
 import { deletePicture } from '../pictures/store.ts'
+import { LEAVE_UNSAVED_WARNING, mayLeave, useExamGuard } from '../game/examGuard.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 
 /** Completes an inbox word (or edits one) in the "esqueleto do card", or picks the route's sense. */
@@ -44,6 +45,13 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
   const [skeleton, setSkeleton] = useState<Skeleton>(() =>
     entry.custom ? skeletonOfWord(entry.custom) : newSkeleton(current, entry.sentence ?? '', dict?.lookup(current) ?? [], accent))
 
+  // Leaving with something filled in and not saved asks first (tab bar, Voltar and the phone's Back).
+  const [start] = useState(() => JSON.stringify([routeChoice, skeleton]))
+  const [touched, setTouched] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const unsaved = touched && !saving && JSON.stringify([routeChoice, skeleton]) !== start
+  useExamGuard(unsaved, false, LEAVE_UNSAVED_WARNING)
+
   const routeSenses = getRouteSensesByLemma(current)
   const cards = useLiveQuery(() => db.cards.where('senseId').anyOf(routeSenses.map((s) => s.id)).toArray(), [current])
   const meanings = dict ? dict.lookup(skeleton.lemma.trim().toLowerCase()) : []
@@ -58,6 +66,7 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
 
   async function save() {
     if (!canSave || entry.id === undefined) return
+    setSaving(true)
     const base = { ...entry, status: 'ready' as const }
     if (routeChoice) {
       await db.explorer.put({ ...base, senseId: routeChoice, custom: undefined })
@@ -68,7 +77,7 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
   }
 
   return (
-    <section className="screen">
+    <section className="screen" onInput={() => setTouched(true)} onClick={() => setTouched(true)}>
       <h1>Completar a palavra <InfoIcon>
         Monte o seu card como ele aparece no estudo: a palavra e a tradução, a frase (a palavra vira a lacuna), o significado
         em inglês e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
@@ -119,7 +128,7 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
 
       {routeChoice === null && problems.length > 0 && <p className="muted small-note">Falta: {problems.join(' ')}</p>}
       <button className="primary" onClick={() => void save()} disabled={!canSave}>✔ Salvar palavra</button>
-      <button onClick={onDone} className="button">Voltar</button>
+      <button onClick={() => { if (mayLeave()) onDone() }} className="button">Voltar</button>
     </section>
   )
 }

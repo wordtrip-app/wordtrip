@@ -96,7 +96,7 @@ button:disabled, .button.disabled { opacity: 0.5; cursor: default; }
 .passage-field { display: flex; flex-direction: column; gap: 4px; }
 .passage-meaning { font-size: 0.92rem; line-height: 1.35; }
 .passage-meaning .pt-line { display: block; }
-.passage-ref { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1rem; line-height: 1.35; }
+.passage-ref { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1rem; line-height: 1.35; white-space: nowrap; }
 .passage-ref .audio-pair { flex: none; margin-left: -5px; }
 /* The passage scrolls inside its window, so a long text or its translation never stretches the page. */
 .passage-window { position: relative; max-height: max(8rem, 34dvh); overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px; margin: 4px 0;
@@ -473,8 +473,9 @@ details.leg[open] > summary { margin-bottom: 12px; }
 .verb-form-ipa { font-weight: 400; color: var(--muted); font-family: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif; font-size: 0.9rem; }
 
 /* Painel */
-.stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.stat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .stat-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; background: var(--bg); border-radius: 12px; padding: 10px 4px; font-size: 0.85rem; }
+.stat-tiles .stat-tile > span:last-child { font-size: 0.85rem; }
 .stat-number { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .stat-tile.state-discovering .stat-number { color: var(--red); }
 .stat-tile.state-learning .stat-number { color: var(--yellow); }
@@ -540,6 +541,10 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .license-badge .share-button, .card .share-button { margin-top: 8px; }
 
 /* Lojinha do posto (shop) */
+.shop-search { margin-bottom: 12px; }
+.shop-search .suggestions { margin-top: 6px; }
+.shop-search a.suggestion { color: var(--text); text-decoration: none; }
+.shop-hit-word { display: block; font-size: 0.9rem; }
 .shop-balance { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .shop-balance-number { font-size: 1.8rem; font-weight: 700; }
 .shop-message { font-weight: 600; color: var(--primary); }
@@ -1093,6 +1098,8 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .whoami-clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .whoami-clues li { background: var(--bg); border-radius: 10px; padding: 7px 10px; font-size: 0.92rem; line-height: 1.4; }
 .whoami-clues li span { color: var(--muted); font-weight: 700; margin-right: 6px; }
+.whoami-clues .clue-audio { min-height: 0; padding: 4px 6px 4px 0; margin: -4px 0; font-size: 0.85rem; line-height: 1; vertical-align: baseline; }
+.whoami-say { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .whoami-clues li.last { border: 2px solid var(--primary); }
 .whoami-clues li .pt-line { display: block; margin-top: 4px; font-size: 0.88rem; }
 /* After a wrong guess, over the guess field (always in view). */

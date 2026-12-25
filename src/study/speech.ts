@@ -94,10 +94,15 @@ export function sayAs(text: string, ipa?: string): string {
 
 /**
  * Text as the voice should read it. "a.m." and "p.m." are sent as letters ("A M"): with the dots,
- * many voices stop as if the sentence ended ("seven a. … m.").
+ * many voices stop as if the sentence ended ("seven a. … m."). Words in capitals ("the LORD", an EXIT
+ * sign) go in small letters, or the voice spells them; real acronyms (CNN, ATM) stay as they are.
  */
+const CAPITALS = /\b(?:LORD|GOD|I AM(?: WHO I AM)?|EXIT|STOP|SALE|PUSH|PULL|ALTO|PARE)\b/g
+
 export function speakable(text: string): string {
-  return text.replace(/\b([ap])\.\s?m\.?(?=\W|$)/gi, (_, l: string) => `${l.toUpperCase()} M`)
+  return text
+    .replace(CAPITALS, (words) => (words === 'I AM' || words.startsWith('I AM ') ? words.toLowerCase().replace(/\bi\b/g, 'I') : words[0] + words.slice(1).toLowerCase()))
+    .replace(/\b([ap])\.\s?m\.?(?=\W|$)/gi, (_, l: string) => `${l.toUpperCase()} M`)
 }
 
 /** What to read, line by line, and how. */
