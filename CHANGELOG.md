@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.224 | 25/12 | #310 | Conteúdo | Modo desenvolvedor: lojinha do espanhol completa, com as prateleiras Especiais e Premium: mais 41 pacotes (1.230 cards), com as Bíblias 3 a 5. O inglês das expressões é o que um nativo diz, com nota quando as duas línguas usam a mesma imagem |
 | 1.223 | 25/12 | #309 | Melhoria | Card da Bíblia mais limpo: versículos numerados, um por linha, janela com altura ajustável e um campo de resposta por vez, também na prova do mestre. Lojinha com painéis pequenos de combustível e estepe, Bagageiro em verde pastel e as prateleiras visíveis ao abrir |
 | 1.222 | 25/12 | #308 | Correção | Voltar depois do Roteiro não quebra mais a tela, e o botão voltar do celular pergunta antes de sair de qualquer prova ou de uma edição não salva. Bíblia: tradução sem entregar as lacunas, sem abrir o teclado, degustação de 10, passagens sorteadas e "Mestre" no lugar de mini chefão. 🔊 no começo das linhas das provas; Who am I? com áudio, IPA e Pular; 🔎 busca na lojinha; Por tema conta cada palavra uma vez; aviso de 10 palavras para completar; mensagem com o link ao compartilhar um baralho |
 | 1.221 | 25/12 | #307 | Conteúdo | Modo desenvolvedor: lojinha do espanhol com as prateleiras Básicos e Do dia a dia: 32 pacotes (960 cards), com as Bíblias 1 e 2 na Bíblia en Español Sencillo. Plural certo de nomes compostos (tarjetas de crédito) e opções erradas mais parecidas nas expressões com verbo |

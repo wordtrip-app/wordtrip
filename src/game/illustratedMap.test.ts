@@ -1,3 +1,4 @@
+import { packBossPicture, packPicture } from '../components/pictures.ts'
 import { describe, expect, it } from 'vitest'
 import { packs } from '../content/index.ts'
 import { SHOP_DECKS } from '../content/en/whoami/shop.ts'
@@ -206,6 +207,11 @@ describe('shop pack pictures', () => {
     // Every listed picture belongs to a published pack.
     const slugs = packs.map((p) => p.id.replace(/^[a-z]+:pack:/, ''))
     for (const p of PACK_PICTURES) expect(slugs).toContain(p)
+  })
+
+  it('keeps the drawings about the US out of the Spanish packs with another subject', () => {
+    expect([packPicture('es:pack:school-2'), packBossPicture('es:pack:politics-1')]).toEqual([null, null])
+    expect([packPicture('en:pack:school-2'), packPicture('es:pack:school-1')]).not.toContain(null)
   })
 
   it('lists exactly the shop decks drawn in public/mapa/baralhos', () => {

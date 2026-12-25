@@ -1,6 +1,5 @@
 import type { Cefr, Pack, Shelf } from '../content/types.ts'
 import { cities, packs } from '../content/index.ts'
-import { isSpanish } from '../language.ts'
 import { legStartKm } from './km.ts'
 import { type Purchase, type StudyCard, type StudyDay, isStudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
@@ -39,8 +38,8 @@ export const SHELVES: ShelfInfo[] = [
 export const COMING_SOON: Record<Shelf, string[]> = {
   basic: [],
   daily: [],
-  special: isSpanish ? ['pacotes novos em espanhol'] : [],
-  premium: isSpanish ? ['pacotes novos em espanhol'] : [],
+  special: [],
+  premium: [],
 }
 
 /** The spare tire ("estepe"): covers one missed day so the streak is not lost. */

@@ -3,8 +3,8 @@
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
 80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
-do B2), as quatro Aduanas, o Chefão Final e as duas primeiras prateleiras da lojinha**, só no modo desenvolvedor. As 80 cidades vieram primeiro,
-porque são a base do resto; a Autoescola, o Painel, o resto da lojinha, as imagens e o mapa vêm agora, só com
+do B2), as quatro Aduanas, o Chefão Final e os 73 pacotes da lojinha**, só no modo desenvolvedor. As 80 cidades vieram primeiro,
+porque são a base do resto; a Autoescola, o Painel, as imagens e o mapa vêm agora, só com
 ordem do dono do projeto.
 
 **Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
@@ -42,7 +42,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Dicionário:** offline, a partir do Wikcionário em espanhol (CC BY-SA, com crédito na tela). Ver
   "Dicionário offline", abaixo.
 - **Bíblia:** Bíblia en Español Sencillo (domínio público, eBible.org,
-  `spabes`). Feitas as Bíblias 1 e 2 (ver "Lojinha").
+  `spabes`). Feitas as Bíblias 1 a 5 (ver "Lojinha").
 - **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
   camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
 - **Ponte entre idiomas:** a base é sempre o português; cada card guarda a palavra em inglês
@@ -130,8 +130,8 @@ conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho
 
 ### Lojinha
 
-Os 73 temas do inglês ganham versão em espanhol, em 2 lotes. **Prontos (v1.221): as prateleiras 🧃 Básicos (12) e
-🥨 Do dia a dia (20)**, 32 pacotes de 30 cards. Faltam ☕ Especiais (26) e 🎁 Premium (15), que mostram "Em breve".
+Os 73 temas do inglês ganham versão em espanhol, **todos prontos (v1.224)**: 🧃 Básicos (12), 🥨 Do dia a dia (20),
+☕ Especiais (26) e 🎁 Premium (15), 73 pacotes de 30 cards.
 
 - **Ids:** `es:pack:<slug>`, com o **mesmo slug do inglês**: é por ele que a imagem do pacote e a do chefão são achadas.
   Tema, prateleira, ícone, nome e imagem do chefão são os do inglês; os textos são próprios.
@@ -139,6 +139,12 @@ Os 73 temas do inglês ganham versão em espanhol, em 2 lotes. **Prontos (v1.221
   só a Bíblia pode repetir a rota, e por isso o id dos cards dela é `es:bible:…`.
 - **Palavra que muda de país** leva nota (geladeira: nevera, refrigerador, heladera). As expressões do Namoro 2 são do
   próprio espanhol, e os Feriados 1 são os hispânicos (Reis Magos, doze uvas, Dia dos Inocentes).
+- **Inglês das expressões:** a linha do inglês é o que um falante diria na mesma situação, nunca a tradução ao pé da
+  letra (`ser uña y carne` → "to be joined at the hip"). Quando o inglês usa a mesma imagem (`perder la cabeza` → "to lose
+  your head"), uma nota avisa. Se a imagem do espanhol for curiosa, a nota traz o sentido ao pé da letra.
+- **Assunto trocado:** Escola 2 (colégio e universidade), Feriados 2 (festas do mundo hispânico) e Política 1 (eleições e
+  imprensa) eram sobre os EUA. As imagens deles também, então ficam com o emoji até haver desenho novo
+  (`REDRAW_IN_SPANISH`, em `components/pictures.ts`).
 - **Bíblia:** texto da `spabes` (cópia do corpus `BibleNLP/ebible`, no GitHub), só com erros de digitação corrigidos e
   cortes no começo ou no fim do trecho; tradução nossa. A palavra nova sai do próprio texto, sem repetir entre as Bíblias.
 - **Escondidos no espanhol, até existirem:** 🎫 VIP, baralhos do Who am I? e 🎧 ditados temáticos.
@@ -178,6 +184,6 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 ## O que falta
 
 Autoescola (IPA, gramática, números, direções, coringas, ditado) · Who am I? (13 baralhos) · Diário, Porta-luvas,
-Oficina, Caravana e Rádio em espanhol · lojinha: prateleiras Especiais e Premium, ditados e VIP · mapa ilustrado, postais, retratos e álbum · turma nova ·
+Oficina, Caravana e Rádio em espanhol · lojinha: ditados, VIP e imagens novas de Escola 2, Feriados 2 e Política 1 · mapa ilustrado, postais, retratos e álbum · turma nova ·
 escolha do idioma no cadastro para todos · manual e dicas próprios · carregar só o
 conteúdo do idioma em uso, quando o arquivo do espanhol crescer.
