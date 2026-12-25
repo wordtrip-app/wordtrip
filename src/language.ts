@@ -1,23 +1,30 @@
+import type { Country } from './content/countries.ts'
 import type { LanguageCode } from './content/types.ts'
 import { isDevMode } from './dev.ts'
 
 // The language being studied. Each language is a course of its own: its content, its route and its
 // progress (another database, see db/db.ts), like two profiles that never mix. It is read once when
 // the app opens; changing it reloads the app, so every module can treat it as a constant.
-// Portuguese is always the base language. Spanish is being built: only developer mode opens it.
+// Portuguese is always the base language. Spanish and French are being built: only developer mode opens them.
 
 const KEY = 'wordtrip.language'
 
 function savedLanguage(): LanguageCode {
   try {
-    return isDevMode() && localStorage.getItem(KEY) === 'es' ? 'es' : 'en'
+    const saved = localStorage.getItem(KEY)
+    return isDevMode() && (saved === 'es' || saved === 'fr') ? saved : 'en'
   } catch {
     return 'en'
   }
 }
 
 export const LANGUAGE: LanguageCode = savedLanguage()
+export const isEnglish = LANGUAGE === 'en'
 export const isSpanish = LANGUAGE === 'es'
+export const isFrench = LANGUAGE === 'fr'
+
+/** What each course uses, picked once: a new language has to say what it does here. */
+export const byLanguage = <T>(options: Record<LanguageCode, T>): T => options[LANGUAGE]
 
 /** Opens the app in another language (its first time shows the setup screen of that course). */
 export function switchLanguage(to: LanguageCode): void {
@@ -34,8 +41,10 @@ interface Course {
   /** Where the trip ends. */
   destination: string
   destinationIcon: string
+  /** The country where the trip ends, with its preposition ("na Espanha"). */
+  finalCountry: { flag: Country; name: string; inIt: string }
   /** The two accents. The learner's data keeps the slots `US` and `UK` in every language (db/db.ts). */
-  accents: Record<'US' | 'UK', { flag: 'US' | 'UK' | 'MX' | 'ES'; label: string; about: string; adjective: string; tags: string[]; hello: string }>
+  accents: Record<'US' | 'UK', { flag: Country; label: string; about: string; adjective: string; tags: string[]; hello: string }>
   /** Read aloud in Ajustes to test the speed. */
   sample: string
 }
@@ -43,6 +52,7 @@ interface Course {
 const COURSES: Record<LanguageCode, Course> = {
   en: {
     name: 'inglês', short: 'EN', destination: 'Nova York', destinationIcon: '🗽',
+    finalCountry: { flag: 'US', name: 'Estados Unidos', inIt: 'nos EUA' },
     accents: {
       US: { flag: 'US', label: 'Americano (US)', about: 'O dos filmes, das séries e da maior parte da internet.', adjective: 'americana', tags: ['en-US'], hello: 'Hello! Nice to meet you.' },
       UK: { flag: 'UK', label: 'Britânico (UK)', about: 'O da Inglaterra, comum em escolas e provas internacionais.', adjective: 'britânica', tags: ['en-GB'], hello: 'Hello! Lovely to meet you.' },
@@ -51,11 +61,21 @@ const COURSES: Record<LanguageCode, Course> = {
   },
   es: {
     name: 'espanhol', short: 'ES', destination: 'Toledo', destinationIcon: '🗡️',
+    finalCountry: { flag: 'ES', name: 'Espanha', inIt: 'na Espanha' },
     accents: {
       US: { flag: 'MX', label: 'Latino', about: 'O da América Latina: z e c (em ce, ci) soam como s. É o de quase toda a viagem.', adjective: 'latina', tags: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR'], hello: '¡Hola! Mucho gusto.' },
       UK: { flag: 'ES', label: 'Da Espanha', about: 'O de Madri: z e c (em ce, ci) soam com a língua entre os dentes. É o do último trecho.', adjective: 'da Espanha', tags: ['es-ES'], hello: '¡Hola! Encantado de conocerte.' },
     },
     sample: '¿Dónde está la estación de tren?',
+  },
+  fr: {
+    name: 'francês', short: 'FR', destination: 'Paris', destinationIcon: '🗼',
+    finalCountry: { flag: 'FR', name: 'França', inIt: 'na França' },
+    accents: {
+      US: { flag: 'FR', label: 'Da França', about: 'O de Paris, o mais usado em cursos, filmes e provas.', adjective: 'da França', tags: ['fr-FR'], hello: 'Bonjour ! Enchanté.' },
+      UK: { flag: 'QC', label: 'Do Quebec', about: 'O do Canadá: tu soa quase "tsu" e as vogais são mais abertas.', adjective: 'do Quebec', tags: ['fr-CA'], hello: 'Bonjour ! Ça me fait plaisir.' },
+    },
+    sample: 'Où est la gare ?',
   },
 }
 
@@ -68,7 +88,7 @@ export const routeId = (id: string): string => id.replace(/^en:/, `${LANGUAGE}:`
 export const isCityId = (id: string): boolean => id.startsWith(`${LANGUAGE}:`)
 
 /** The 🕵️ guessing game, named in the language being studied. */
-export const GUESS_GAME = isSpanish ? '¿Quién soy?' : 'Who am I?'
+export const GUESS_GAME = byLanguage({ en: 'Who am I?', es: '¿Quién soy?', fr: 'Qui suis-je ?' })
 
 /** What the Final Boss hands over. */
-export const TROPHY = isSpanish ? 'Chave de Toledo' : 'Chave das Américas'
+export const TROPHY = byLanguage({ en: 'Chave das Américas', es: 'Chave de Toledo', fr: 'Chave de Paris' })

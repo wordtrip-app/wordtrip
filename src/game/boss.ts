@@ -1,6 +1,6 @@
 import { originalOf } from '../bodyshop/overlay.ts'
 import type { City, Dialogue, DialogueTurn, Passage, Phase, Sense } from '../content/types.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { referenceOptions } from '../study/passage.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { customsId } from './customs.ts'
@@ -33,7 +33,18 @@ const SPANISH_UPGRADE_TEXTS = [
   'Pronto para entrar em grande estilo em Toledo.',
 ]
 
-export const MOTORHOME_UPGRADES = isSpanish ? ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: SPANISH_UPGRADE_TEXTS[i] })) : ENGLISH_UPGRADES
+const FRENCH_UPGRADE_TEXTS = [
+  'Agora dá para acampar em qualquer praia do Caribe.',
+  'Para passear pelo Canadá, pela África e pelas ilhas do Índico.',
+  'Energia limpa para rodar a Europa inteira.',
+  'Pronto para entrar em grande estilo em Paris.',
+]
+
+export const MOTORHOME_UPGRADES = byLanguage({
+  en: ENGLISH_UPGRADES,
+  es: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: SPANISH_UPGRADE_TEXTS[i] })),
+  fr: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: FRENCH_UPGRADE_TEXTS[i] })),
+})
 
 export interface BossQuestion {
   sense: Sense

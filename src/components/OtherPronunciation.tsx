@@ -8,7 +8,7 @@ import Flag from './Flag.tsx'
 
 /**
  * The first lines of "Mais sobre a palavra": the word in the other accent and, right below it on
- * the Spanish cards, the word in English. Always in this order: 🔊 🐢, flag, word, IPA.
+ * the Spanish and French cards, the word in English. Always in this order: 🔊 🐢, flag, word, IPA.
  */
 export default function OtherPronunciation({ sense, accent }: { sense: Sense; accent: Accent }) {
   const ipa = accent === 'US' ? sense.ipaUS : sense.ipaUK

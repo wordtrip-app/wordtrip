@@ -14,8 +14,9 @@ import { LEGS } from '../content/legs.ts'
 import { INTRO } from '../content/intro.ts'
 import { PENALTY, WRONG_ANSWER_CAP } from '../study/scoring.ts'
 import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
-import { GUESS_GAME, isSpanish } from '../language.ts'
+import { byLanguage, GUESS_GAME } from '../language.ts'
 import { plain, type ManualEntry } from './search.ts'
+import { inFrench } from './french.ts'
 import { inSpanish } from './spanish.ts'
 
 // The in-app manual (screen "📘 Manual"): groups of short topics, each a few bullets.
@@ -960,9 +961,10 @@ const ENGLISH_MANUAL: ManualGroup[] = [
   },
 ]
 
-export const MANUAL = isSpanish
-  ? ENGLISH_MANUAL.map((group) => ({ ...group, topics: group.topics.map(inSpanish) }))
-  : ENGLISH_MANUAL
+/** How each course words a topic. */
+const inCourse = byLanguage<(topic: ManualTopic) => ManualTopic>({ en: (topic) => topic, es: inSpanish, fr: inFrench })
+
+export const MANUAL = ENGLISH_MANUAL.map((group) => ({ ...group, topics: group.topics.map(inCourse) }))
 
 /** The id a topic gets on the screen (also its anchor). */
 export const topicId = (group: ManualGroup, topic: ManualTopic) => `${group.id}-${topic.id}`

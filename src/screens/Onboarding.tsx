@@ -8,7 +8,7 @@ import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
-import { COURSE, isSpanish, LANGUAGE } from '../language.ts'
+import { byLanguage, COURSE, isFrench, LANGUAGE } from '../language.ts'
 import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
 import { TeamPicker } from './Characters.tsx'
@@ -24,7 +24,8 @@ const ACCENTS = (['US', 'UK'] as const).map((value) => ({ value, ...COURSE.accen
 
 export default function Onboarding() {
   // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
-  const [showAbout, setShowAbout] = useState(true)
+  // The numbers and parts it lists don't exist in the French course yet.
+  const [showAbout, setShowAbout] = useState(!isFrench)
   const [step, setStep] = useState(0)
   // Every step opens at its top.
   useEffect(() => { window.scrollTo(0, 0) }, [step])
@@ -124,7 +125,7 @@ export default function Onboarding() {
             <input value={homeCity} onChange={(e) => setHomeCity(e.target.value)} placeholder="Ex.: Santo André" />
           </label>
           <HomeCityWarning name={homeCity} />
-          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {isSpanish ? 'Jericoacoara, Olinda' : 'São Paulo, Rio de Janeiro'} e outras cidades até {COURSE.destination}.</p>
+          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba' })} e outras cidades até {COURSE.destination}.</p>
           <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}

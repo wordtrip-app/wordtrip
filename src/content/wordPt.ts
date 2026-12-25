@@ -1,5 +1,5 @@
 import { spanishDictionary } from '../dictionary/spanish.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SYNONYM_PT } from './en/synonymPt.ts'
 import { allSenses, packs } from './index.ts'
 import type { PartOfSpeech, Sense } from './types.ts'
@@ -19,9 +19,9 @@ const lemmaIndex = () => {
 
 /** Portuguese for a synonym or antonym shown on a card: its own card's translation when it is a
  * word of the content (same part of speech first), otherwise the hand-written table (English) or
- * the offline dictionary (Spanish). */
+ * the offline dictionary (Spanish). The French cards bring theirs written (`relatedPt`). */
 export function synonymPt(word: string, pos: PartOfSpeech): string | undefined {
   const senses = lemmaIndex().get(word.toLowerCase())
   if (senses?.length) return (senses.find((s) => s.pos === pos) ?? senses[0]).translationPt
-  return isSpanish ? spanishDictionary().translation(word.toLowerCase()) : SYNONYM_PT[word]
+  return byLanguage<() => string | undefined>({ en: () => SYNONYM_PT[word], es: () => spanishDictionary().translation(word.toLowerCase()), fr: () => undefined })()
 }

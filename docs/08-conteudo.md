@@ -3,7 +3,7 @@
 Todo o conteúdo é **original**, escrito para o WordTrip (definições, frases, traduções, diálogos,
 histórias), e fica em `src/content/` sob CC BY-NC 4.0. Nada é copiado de dicionários ou corpora.
 
-O conteúdo do espanhol (`src/content/es/`) está em [11-espanhol.md](11-espanhol.md).
+O conteúdo do espanhol (`src/content/es/`) está em [11-espanhol.md](11-espanhol.md), e o do francês (`src/content/fr/`), em [12-frances.md](12-frances.md).
 
 ## Onde fica cada coisa (`src/content/en/`)
 

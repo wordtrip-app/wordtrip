@@ -1,9 +1,11 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
 import { spanishSlot } from '../content/es/forms.ts'
 import { conjugate } from '../content/es/verbs.ts'
-import { isSpanish } from '../language.ts'
-import { canonical, isSpanishMisspelling, levenshtein, sameLetters } from './answer.ts'
+import { isFrench, isSpanish } from '../language.ts'
+import { canonical, isMisspelling, levenshtein, sameLetters } from './answer.ts'
+import { COURSE_FORMS, isVerbSlot, type CourseSlot } from './courseForms.ts'
 import { formSlot } from './examples.ts'
+import { wrongArticle } from './frenchAnswer.ts'
 
 // Error patterns of the tests: every wrong answer of a boss or mini-boss is saved with a kind
 // (3rd person without -s, irregular past…), so the app can say which rule trips the learner most
@@ -28,12 +30,12 @@ export interface ErrorKindInfo {
   label: string
   /** The Gramática topic that trains it; without one, the words go to the Oficina. */
   topic?: string
-  /** A mistake of form with no Gramática topic of its own (Spanish). */
+  /** A mistake of form with no Gramática topic of its own (Spanish, and French until it has the Gramática). */
   form?: boolean
   advice: string
 }
 
-export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
+const KINDS: Record<ErrorKind, ErrorKindInfo> = {
   'third-person': { icon: '🔁', label: '3ª pessoa sem -s', topic: 'present-simple', advice: 'Com he, she, it, o verbo ganha -s: she works.' },
   'extra-s': { icon: '🚫', label: '-s onde não vai', topic: 'present-negative', advice: "Com I, you, we, they e depois de can, will, to, don't/doesn't, o verbo fica sem -s." },
   past: { icon: '⏪', label: 'Passado com -ed', topic: 'past-simple', advice: 'Ação terminada: verbo regular + ed (walked).' },
@@ -52,6 +54,15 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
   synonym: { icon: '🪞', label: 'Sinônimo', advice: 'Uma palavra parecida com a do card: vale fixar a que ele pede.' },
   choice: { icon: '💬', label: 'Fala escolhida errada', advice: 'Na conversa, a fala menos natural: vale rever as frases da cidade.' },
 }
+
+/** What changes in the French course, which has no Gramática yet: these mistakes point to no topic. */
+const FRENCH_KINDS: Partial<Record<ErrorKind, ErrorKindInfo>> = {
+  conjugation: { icon: '🧩', label: 'Conjugação', form: true, advice: 'O verbo certo em outra pessoa ou tempo: je parle, vous parlez, j\'ai parlé.' },
+  agreement: { icon: '👥', label: 'Gênero e número', form: true, advice: 'Combina com o substantivo: un petit café, une petite maison, des petits cafés.' },
+  accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: où (onde) e ou (ou), parle (fala) e parlé (falado).' },
+}
+
+export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = isFrench ? { ...KINDS, ...FRENCH_KINDS } : KINDS
 
 /** The Gramática topic of each tense of the Spanish verb (the participle comes after haber: he hablado). */
 const TENSE_TOPIC: Record<string, string> = {
@@ -90,12 +101,13 @@ export const isFormError = (kind: ErrorKind | undefined): boolean => !!kind && (
  */
 export const knewTheWord = (kind: ErrorKind | undefined): boolean => kind === 'synonym' || isFormError(kind)
 
-function spanishErrorKind(lemma: string, typed: string, expected: string): ErrorKind {
+function courseErrorKind(lemma: string, typed: string, expected: string): ErrorKind {
   const want = formSlot(lemma, expected)
   const got = typed === lemma ? null : formSlot(lemma, typed)
-  if (typed === lemma || got !== null) return (want ?? got)?.startsWith('es:v:') ? 'conjugation' : 'agreement'
+  if (typed === lemma || got !== null) return isVerbSlot((want ?? got) as CourseSlot | null) ? 'conjugation' : 'agreement'
+  if (isFrench && wrongArticle(typed, expected)) return 'agreement'
   if (sameLetters(typed, expected)) return 'accent'
-  return isSpanishMisspelling(typed, expected) ? 'spelling' : 'word'
+  return isMisspelling(typed, expected) ? 'spelling' : 'word'
 }
 
 /** The kind of a wrong typed answer, compared with the lemma of the card. */
@@ -103,7 +115,7 @@ export function errorKind(lemma: string, typedRaw: string, expectedRaw: string):
   const typed = canonical(typedRaw)
   const expected = canonical(expectedRaw)
   const base = lemma.toLowerCase()
-  if (isSpanish) return spanishErrorKind(base, typed, expected)
+  if (COURSE_FORMS) return courseErrorKind(base, typed, expected)
   if (!base.includes(' ')) {
     const want = formSlot(base, expected)
     const got = typed === base ? 'base' : formSlot(base, typed)

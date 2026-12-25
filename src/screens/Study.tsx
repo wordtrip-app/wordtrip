@@ -25,9 +25,10 @@ import { applyKnownShortcut, applyReview, applySuperEasy } from '../study/schedu
 import { AUTO_LABEL, AUTO_SCORE, autoGrade, autoRating, autoReason, type AutoGrade, type AutoGradeInput } from '../study/autoGrade.ts'
 import { timeUntil } from '../study/when.ts'
 import { BANDS, FORM_ERROR_START, finalScore, toRating } from '../study/scoring.ts'
-import { formSlot, isSpanishSlot, nextSeen, pickExample } from '../study/examples.ts'
+import { isCourseSlot } from '../study/courseForms.ts'
+import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa, ipaOf } from '../content/pronounce.ts'
-import { isSpanish, LANGUAGE } from '../language.ts'
+import { isEnglish, LANGUAGE } from '../language.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
 import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
@@ -898,7 +899,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
 /** The IPA of the answer as written in the sentence (read → /red/ in the past), for the voice. */
 function answerIpa(sense: Sense, answer: string, accent: Accent): string | undefined {
   if (answer.toLowerCase() === sense.lemma.toLowerCase()) return accent === 'US' ? sense.ipaUS : sense.ipaUK
-  if (isSpanish) return ipaOf(answer, accent)
+  if (!isEnglish) return ipaOf(answer, accent)
   const slot = formSlot(sense.lemma, answer)
-  return slot && slot !== 'plural' && !isSpanishSlot(slot) ? formIpa(sense.lemma, slot, accent) : undefined
+  return slot && slot !== 'plural' && !isCourseSlot(slot) ? formIpa(sense.lemma, slot, accent) : undefined
 }

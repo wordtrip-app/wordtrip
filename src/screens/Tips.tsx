@@ -1,4 +1,4 @@
-import { COURSE, isSpanish } from '../language.ts'
+import { byLanguage, COURSE } from '../language.ts'
 import { Link } from 'react-router-dom'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
@@ -29,7 +29,11 @@ const TIPS = [
   {
     icon: '👂',
     title: `Aprenda a ouvir os sons do ${COURSE.name}`,
-    text: isSpanish ? 'O espanhol parece fácil porque lembra o português, e é aí que mora o sotaque: o rr que treme, o j raspado, as vogais que nunca são nasais. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ˈpero/) e perceber a diferença entre "pero" e "perro".' : 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
+    text: byLanguage({
+      en: 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
+      es: 'O espanhol parece fácil porque lembra o português, e é aí que mora o sotaque: o rr que treme, o j raspado, as vogais que nunca são nasais. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ˈpero/) e perceber a diferença entre "pero" e "perro".',
+      fr: 'O francês escreve muitas letras que não fala, e tem sons que não existem no português: o u de "tu", o eu de "deux" e o r raspado na garganta. Ouça o 🔊 de cada card antes de ler e repita em voz alta. O IPA (as letras entre barras, como /ty/) mostra o que se fala de verdade: petit termina em /i/, sem o t.',
+    }),
   },
   {
     icon: '🤝',
@@ -54,7 +58,7 @@ const TIPS = [
   {
     icon: '🛡️',
     title: 'Renove o seguro do motorhome',
-    text: 'Salve o seguro (backup) em Ajustes sempre que terminar algo importante: uma sessão, uma aula, um chefão. É o mesmo cuidado de salvar um texto no Word: o navegador já guarda tudo, mas um seguro recente garante que nada se perde se o celular travar, quebrar ou for trocado. Depois do chefão do Rio de Janeiro dá para ligar também a sincronização com o Google Drive, que leva a viagem para a sua conta e para o computador; toque em sincronizar nesses mesmos momentos.',
+    text: `Salve o seguro (backup) em Ajustes sempre que terminar algo importante: uma sessão, uma aula, um chefão. É o mesmo cuidado de salvar um texto no Word: o navegador já guarda tudo, mas um seguro recente garante que nada se perde se o celular travar, quebrar ou for trocado. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba' })} dá para ligar também a sincronização com o Google Drive, que leva a viagem para a sua conta e para o computador; toque em sincronizar nesses mesmos momentos.`,
   },
 ]
 

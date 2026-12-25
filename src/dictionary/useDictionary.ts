@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
-import { isSpanish } from '../language.ts'
+import { byLanguage, isFrench, isSpanish } from '../language.ts'
 import { downloadDictionary, loadDictionary, type Dictionary } from './dictionary.ts'
+import { frenchDictionary } from './french.ts'
 import { spanishDictionary, loadSpanishData } from './spanish.ts'
 
 export type DictionaryStatus = 'checking' | 'missing' | 'downloading' | 'ready' | 'error'
 
-/** Whether the Spanish dictionary in use already has the downloaded data. */
-let offlineReady = false
+/** Whether the dictionary in use is complete: the Spanish one after its download; the French one has nothing to download yet. */
+let offlineReady = isFrench
 
 /** The downloaded data as the course uses it: in Spanish, together with the course's words. */
 function ofCourse(downloaded: Dictionary): Dictionary {
@@ -15,13 +16,14 @@ function ofCourse(downloaded: Dictionary): Dictionary {
   return loadSpanishData(downloaded.data)
 }
 
-/** Loads the offline dictionary if it was downloaded; exposes `download()` otherwise. In Spanish, `dict`
- * is never null: until the download it only has the course's words. */
+/** Loads the offline dictionary if it was downloaded; exposes `download()` otherwise. In Spanish and French,
+ * `dict` is never null: without a download it only has the course's words. */
 export function useDictionary() {
-  const [dict, setDict] = useState<Dictionary | null>(() => (isSpanish ? spanishDictionary() : null))
+  const [dict, setDict] = useState<Dictionary | null>(() => byLanguage<() => Dictionary | null>({ en: () => null, es: spanishDictionary, fr: frenchDictionary })())
   const [status, setStatus] = useState<DictionaryStatus>(offlineReady ? 'ready' : 'checking')
 
   useEffect(() => {
+    if (isFrench) return
     let alive = true
     loadDictionary()
       .then((d) => {

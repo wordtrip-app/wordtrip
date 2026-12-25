@@ -6,7 +6,7 @@
 // the first time a sense is studied.
 
 /** The languages the app teaches, always from Portuguese (see src/language.ts). */
-export type LanguageCode = 'en' | 'es'
+export type LanguageCode = 'en' | 'es' | 'fr'
 
 export type Cefr = 'A1' | 'A2' | 'B1' | 'B2'
 
@@ -69,6 +69,15 @@ export type Tense =
   | 'condicional'
   | 'imperativo'
   | 'infinitivo'
+  // French
+  | 'présent'
+  | 'passé composé'
+  | 'imparfait'
+  | 'futur'
+  | 'impératif'
+  | 'infinitif'
+  | 'conditionnel'
+  | 'subjonctif'
 
 /** A sentence with exactly one blank, written as `____`. */
 export interface GapSentence {
@@ -116,11 +125,11 @@ export interface Sense {
   /** Short Portuguese gloss shown after answering. */
   translationPt: string
   examples: GapSentence[]
-  /** Spanish nouns: masculine or feminine. */
+  /** Spanish and French nouns: masculine or feminine. */
   gender?: 'm' | 'f'
-  /** Spanish cards: the word in English, the bridge between the courses. */
+  /** Spanish and French cards: the word in English, the bridge between the courses. */
   english?: string
-  /** Only for English verbs (Spanish ones: es/verbs.ts). */
+  /** Only for English verbs (the others: es/verbs.ts and fr/verbs.ts). */
   forms?: VerbForms
   synonyms: string[]
   antonym?: string

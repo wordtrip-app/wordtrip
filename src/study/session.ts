@@ -1,14 +1,14 @@
 import { State } from 'ts-fsrs'
 import { allSenses, cities, packs, phaseCards, phases, wildcards } from '../content/index.ts'
-import { FUNCTION_WORDS } from '../content/es/forms.ts'
 import type { Sense } from '../content/types.ts'
 import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
 import { explorerSenses } from '../explorer/explorer.ts'
-import { conjugate } from '../content/es/verbs.ts'
-import { isSpanish } from '../language.ts'
+import { elides, startAfter } from '../content/fr/elision.ts'
+import { isFrench } from '../language.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
 import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
+import { COURSE_FORMS } from './courseForms.ts'
 import { formSlot, inSlot } from './examples.ts'
 import { cardKmKind } from '../game/km.ts'
 import { matchesFilters, pickRound, type RoundRequest } from './customRound.ts'
@@ -416,18 +416,21 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   if (own?.length) return own.slice(0, 3)
   // When the sentence asks for a form ("wants", "dogs"), the wrong options come in that form too.
   const slot = example ? formSlot(sense.lemma, example.answer) : null
-  const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined && !(isSpanish && (FUNCTION_WORDS.has(s.lemma) || sense.synonyms.includes(s.lemma) || s.synonyms.includes(sense.lemma))))
-  // Spanish nouns: the article and the adjectives give the gender away, so the options share it.
+  const others = pool.filter((s) => s.lemma !== sense.lemma && s.kind === undefined && !(COURSE_FORMS && (COURSE_FORMS.functionWords.has(s.lemma) || sense.synonyms.includes(s.lemma) || s.synonyms.includes(sense.lemma))))
+  // Spanish and French nouns: the article and the adjectives give the gender away, so the options share it.
   const samePos = others.filter((s) => s.pos === sense.pos && s.gender === sense.gender)
-  // Spanish expressions: "dar calabazas" comes with other expressions that start with a verb.
-  const startsWithVerb = (s: Sense) => conjugate(s.lemma.split(' ')[0]) !== null
-  const alike = isSpanish && sense.pos === 'expression' ? samePos.filter((s) => startsWithVerb(s) === startsWithVerb(sense)) : samePos
+  // Expressions of these courses: "dar calabazas" comes with other expressions that start with a verb.
+  const startsWithVerb = (s: Sense) => !!COURSE_FORMS?.isVerb(s.lemma.split(' ')[0])
+  const alike = COURSE_FORMS && sense.pos === 'expression' ? samePos.filter((s) => startsWithVerb(s) === startsWithVerb(sense)) : samePos
   const source = [alike, samePos, others].find((list) => list.length >= 3) ?? others
+  // French: "l'____" only takes a vowel and "la ____" a consonant, so the options share that too.
+  const start = isFrench && example ? startAfter(example.text.split('____')[0]) : null
+  const fits = (form: string) => start === null || elides(form) === (start === 'vowel')
   const picked = new Set<string>()
-  const pick = (from: Sense[]) => {
+  const pick = (from: Sense[], accepts = fits) => {
     for (const s of [...from].sort(() => random() - 0.5)) {
       const form = inSlot(s.lemma, slot)
-      if (!form || form === example?.answer.toLowerCase()) continue
+      if (!form || form === example?.answer.toLowerCase() || !accepts(form)) continue
       picked.add(form)
       if (picked.size === 3) break
     }
@@ -435,5 +438,6 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   pick(source)
   // Too few words have that form (feminine plurals in a small course): any word of the class will do.
   if (picked.size < 3) pick(others.filter((s) => s.pos === sense.pos))
+  if (picked.size < 3 && start !== null) pick(others, () => true)
   return [...picked]
 }

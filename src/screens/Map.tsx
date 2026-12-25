@@ -1,5 +1,5 @@
 import type { LanguageCode } from '../content/types.ts'
-import { COURSE, isSpanish, LANGUAGE, TROPHY } from '../language.ts'
+import { byLanguage, COURSE, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
 import type { RoteiroTarget } from '../components/roteiroTarget.ts'
 import { postcardCardOf, stampCardOf, useShareTraveler, withArt } from '../components/shareArt.ts'
 import StackedBar from '../components/StackedBar.tsx'
@@ -182,7 +182,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
                 share={postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler)} /></div>} />
           </details>
         )}
-        {dev && !isSpanish && <AlbumSection />}
+        {dev && isEnglish && <AlbumSection />}
         {magnets.length > 0 && dev && (
           <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
@@ -400,17 +400,17 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
   const [open, setOpen] = useState(status === 'current')
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
-      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : <Flag country={isSpanish ? 'ES' : 'US'} big />}</span>
+      <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : <Flag country={COURSE.finalCountry.flag} big />}</span>
       <div className="trail-body">
         <div className="trail-head">
-          <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}><strong>Chefão Final · {isSpanish ? 'Espanha' : 'Estados Unidos'}</strong></button>
+          <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}><strong>Chefão Final · {COURSE.finalCountry.name}</strong></button>
           <button className="trail-toggle trail-chevron" aria-hidden="true" tabIndex={-1} onClick={() => setOpen((v) => !v)}>{open ? '▾' : '▸'}</button>
         </div>
         <button className="trail-toggle" tabIndex={-1} onClick={() => setOpen((v) => !v)}><p className="muted trail-landmark">{FINAL_BOSS.name.split(',')[0]} confere o {COURSE.name} da viagem inteira</p></button>
         {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ {TROPHY}.</p>}
         {open && status !== 'ahead' && (
           <>
-            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {isSpanish ? 'ao lado dos moinhos' : 'na Times Square'}</p>}
+            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {byLanguage({ en: 'na Times Square', es: 'ao lado dos moinhos', fr: 'ao pé da Torre Eiffel' })}</p>}
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)
@@ -434,7 +434,7 @@ function Curiosity({ text }: { text: CityStory['curiosity'] }) {
         <strong>💡 Curiosidade</strong>
         <div className="segmented small" role="group" aria-label="Idioma">
           <button aria-pressed={lang === 'pt'} onClick={() => setLang('pt')}><Flag country="BR" /> PT</button>
-          <button aria-pressed={lang === LANGUAGE} onClick={() => setLang(LANGUAGE)}><Flag country={isSpanish ? 'ES' : 'US'} /> {COURSE.short}</button>
+          <button aria-pressed={lang === LANGUAGE} onClick={() => setLang(LANGUAGE)}><Flag country={COURSE.finalCountry.flag} /> {COURSE.short}</button>
         </div>
       </div>
       <p lang={lang === 'pt' ? 'pt-BR' : lang}>{text[lang]}</p>

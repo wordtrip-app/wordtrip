@@ -1,6 +1,6 @@
 // The four legs of the journey (80 cities, 50 words each), one per CEFR level. Shown in the manual. Word counts are cumulative targets.
 
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 
 export interface Leg {
   cefr: 'A1' | 'A2' | 'B1' | 'B2'
@@ -24,4 +24,11 @@ const SPANISH_LEGS: Leg[] = [
   { cefr: 'B2', name: 'Espanha', words: 4000, places: 'das Ilhas Canárias à Andaluzia, à Catalunha, a Andorra, ao País Basco e a Castela, com Madri e Toledo no fim' },
 ]
 
-export const LEGS = isSpanish ? SPANISH_LEGS : ENGLISH_LEGS
+const FRENCH_LEGS: Leg[] = [
+  { cefr: 'A1', name: 'Brasil', words: 600, places: 'Sua cidade (ponto de partida), Florianópolis, Curitiba, Petrópolis, Capitólio, Goiânia, Jalapão, Chapada Diamantina, Maragogi, Natal, Belém e Macapá (a caminho da ponte do Oiapoque, a fronteira)' },
+  { cefr: 'A2', name: 'Da Guiana Francesa ao Haiti', words: 1200, places: 'Caiena, Kourou, Saint-Laurent-du-Maroni, Fort-de-France, Monte Pelée, Les Saintes, La Soufrière, Deshaies, Gustavia, Marigot, Jacmel e Cap-Haïtien (fronteira)' },
+  { cefr: 'B1', name: 'Do Canadá à Tunísia', words: 2500, places: 'Trois-Rivières, Mont-Tremblant, Baie-Saint-Paul, Saguenay, Tadoussac, Percé, Caraquet, Ilhas da Madalena, Saint-Pierre e Miquelon, Casablanca, Fez, Merzouga, Marrakech, Saint-Louis, Dakar, Yamoussoukro, Abidjan, Ganvié, Avenida dos Baobás, Nosy Be, Piton de la Fournaise, Le Morne, La Digue, Lago Assal, El Jem e Sidi Bou Saïd (fronteira)' },
+  { cefr: 'B2', name: 'Europa', words: 4000, places: 'Mônaco, Suíça, Luxemburgo, Bélgica e a França inteira, com o tour final por Paris: Montmartre, Notre-Dame, Louvre e Torre Eiffel' },
+]
+
+export const LEGS = byLanguage({ en: ENGLISH_LEGS, es: SPANISH_LEGS, fr: FRENCH_LEGS })

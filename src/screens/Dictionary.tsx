@@ -1,4 +1,4 @@
-import { COURSE, isSpanish } from '../language.ts'
+import { COURSE, isEnglish, isFrench, isSpanish } from '../language.ts'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
@@ -98,7 +98,8 @@ export default function Dictionary() {
           <DictionaryDownload status={status} onDownload={download} />
         </div>
       )}
-      {!isSpanish && <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>}
+      {isEnglish && <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>}
+      {isFrench && <p className="muted">Por enquanto, o dicionário só conhece as palavras do curso.</p>}
       {isSpanish && status === 'ready' && <p className="muted credits">Definições: Wikcionario en español, CC BY-SA 4.0.</p>}
     </section>
   )

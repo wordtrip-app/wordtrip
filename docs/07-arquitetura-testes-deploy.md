@@ -4,8 +4,9 @@
 
 | Pasta | O que tem |
 |---|---|
-| `main.tsx`, `App.tsx` | entrada, `HashRouter`, rotas, barra de baixo, migrações ao abrir |
-| `content/` | modelo (`types.ts`), helpers de construção (`helpers.ts`), índice (`index.ts`), trechos (`legs.ts`), países (`countries.ts`), IPA de palavras (`pronounce.ts`), tradução de sinônimos (`wordPt.ts`); `en/` com todo o conteúdo em inglês (ver docs/08) |
+| `main.tsx`, `start.tsx`, `App.tsx` | entrada em dois passos (carrega o conteúdo do idioma, depois as telas), `HashRouter`, rotas, barra de baixo, migrações ao abrir |
+| `testSetup.ts` | nos testes, carrega o conteúdo do idioma na primeira vez que alguém pede |
+| `content/` | modelo (`types.ts`), helpers de construção (`helpers.ts`), índice (`index.ts`), trechos (`legs.ts`), países (`countries.ts`), IPA de palavras (`pronounce.ts`), tradução de sinônimos (`wordPt.ts`); `course.ts` (carrega o curso em uso); `en/`, `es/` e `fr/` com o conteúdo de cada idioma (docs/08, 11 e 12) |
 | `db/` | Dexie (`db.ts`), backup (`backup.ts`), exportação CSV/SQL (`dataExport.ts`) |
 | `study/` | FSRS e semáforo, nota, checagem de respostas, montagem das sessões, frases que mudam, dica gramatical, tipos de erro, diálogos, voz, pomodoro, tempo ativo, registro de prática |
 | `game/` | km, progresso das cidades, chefões, bônus, tentativas, guarda de prova, painel (`features.ts`), nivelamento, lojinha, hotel, estatísticas, relatórios, provas, recados, 📢 quadro de avisos (`notices.ts`, `news.ts`), mini chefões das trilhas |
@@ -19,12 +20,12 @@
 | `screens/` | uma tela por rota |
 | `components/` | peças reutilizáveis (Fold, Info, FeatureGate, Recommend, LightBadge, TrafficLight, DialoguePlayer, DictationCard, StreakCalendar…) |
 | `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, versão |
-| `language.ts` | idioma da viagem: lido na abertura, troca recarrega o app ([11-espanhol.md](11-espanhol.md)) |
+| `language.ts` | idioma da viagem: lido na abertura, troca recarrega o app ([11-espanhol.md](11-espanhol.md)); `byLanguage` escolhe o que muda por curso |
 
 `scripts/`: `build-dictionary.mjs` (gera o WordNet e abre o dicionário do espanhol, roda no `predev`/`prebuild`),
 `build-spanish-dictionary.mjs` (refaz os dados do dicionário do espanhol, à mão, docs/11),
 `simulate-grading.ts` (compara os botões de nota com a 🧪 avaliação automática num aluno simulado;
-`node scripts/simulate-grading.ts`), `build-english-ipa.mjs` (IPA da palavra em inglês dos cards de espanhol, docs/11) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
+`node scripts/simulate-grading.ts`), `build-english-ipa.mjs` (IPA da palavra em inglês dos cards de espanhol e de francês), `build-french-ipa.mjs` (palavras do francês que fogem das regras de IPA, docs/12) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
 rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mjs` (o mesmo para as respostas do Who am I?).
 
 ## Padrões de código
@@ -64,19 +65,21 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
 - `vite-plugin-pwa` com `registerType: 'prompt'` (`src/pwa/update.ts`): com internet, a versão
   nova baixa em segundo plano e entra na próxima abertura do app (fechado de verdade) ou na hora,
   pelo aviso 🆙 "Versão nova pronta" do 📢 Quadro de avisos ("Atualizar agora" recarrega). Com o
-  app aberto, confere versão nova a cada hora e sempre que ele volta à tela. O conteúdo de `src/content/en/` sai em **um arquivo por nível** (`content-a1`,
-  `content-a2`, `content-b1`, `content-b2`) mais `content-shared` (pacotes, IPA, formas verbais
-  etc.), separado do código do app (`contentChunk` em `vite.config.ts`). O nível vem do nome do
-  arquivo: número da cidade em `phases/NN-*.ts` (até 12 A1, até 24 A2, até 50 B1, depois B2) e
-  prefixo em `examples/` e `phrases/` (`b2-*.ts`). Cidade nova segue essas regras e cai no arquivo
-  certo sozinha. Os imports continuam estáticos: tudo é baixado e precacheado na instalação e
-  funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, B1, tem ~1,5 MB).
+  app aberto, confere versão nova a cada hora e sempre que ele volta à tela.
+  O conteúdo é separado do código do app (`contentChunk`, em `vite.config.ts`) e **o app só lê o do idioma em uso**
+  (`src/content/course.ts`): `content-*` tem o que o curso ensina (cidades, frases, pacotes, coringas) e `words-<idioma>`,
+  o que várias telas usam (formas, IPA, histórias). O inglês sai em um arquivo por nível (`content-a1` a `content-b2`)
+  mais `content-packs`; o espanhol, em `content-es`; o francês, em `content-fr`. O nível vem do nome do arquivo: número da
+  cidade em `phases/NN-*.ts` (até 12 A1, até 24 A2, até 50 B1, depois B2) e prefixo em `examples/` e `phrases/`
+  (`b2-*.ts`). Cidade nova cai no arquivo certo sozinha. Todos os idiomas são baixados na instalação, então tudo (até
+  trocar de idioma) funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, `content-es`, tem ~3,7 MB:
+  se crescer, separe por nível). `strictExecutionOrder` fica ligado: sem ele o app não abre, porque os arquivos se
+  importam em círculo.
   O dicionário (`data/**`) e o pdf.js ficam fora do precache. Imagens ficam em `src/assets/`
-  (WebP leve; a capa `cover.webp` tem ~80 KB) e entram no precache (`webp` em `globPatterns`). Quando entrar um segundo idioma,
-  separar também por idioma.
+  (WebP leve; a capa `cover.webp` tem ~80 KB) e entram no precache (`webp` em `globPatterns`).
 - **Quando algo quebra:** um `ErrorBoundary` (`components/ErrorBoundary.tsx`) envolve as telas
   (em `App.tsx`, zerado a cada troca de rota, com a barra de baixo funcionando) e o app inteiro
-  (em `main.tsx`). Em vez de tela em branco, mostra "🛠️ Esta tela travou", o erro em uma linha e
+  (em `start.tsx`). Em vez de tela em branco, mostra "🛠️ Esta tela travou", o erro em uma linha e
   três botões: voltar ao início, recarregar e 🧹 Atualizar o app (`recovery/refreshApp.ts`: tira
   o service worker e os caches do app e recarrega; não mexe no IndexedDB nem no cache do
   dicionário). Se nada aparecer em 15 s (código do app que nem carregou, banco que não abre), o

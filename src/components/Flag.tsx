@@ -6,6 +6,8 @@ const LABEL: Record<Country, string> = {
   PE: 'Peru', EC: 'Equador', CO: 'Colômbia', PA: 'Panamá', CR: 'Costa Rica', GT: 'Guatemala', MX: 'México', CA: 'Canadá',
   ES: 'Espanha', PY: 'Paraguai', UY: 'Uruguai', VE: 'Venezuela', PR: 'Porto Rico', DO: 'República Dominicana', CU: 'Cuba',
   NI: 'Nicarágua', HN: 'Honduras', SV: 'El Salvador', AD: 'Andorra',
+  FR: 'França', QC: 'Quebec', HT: 'Haiti', MA: 'Marrocos', SN: 'Senegal', CI: 'Costa do Marfim', BJ: 'Benin', MG: 'Madagascar', MU: 'Maurício',
+  SC: 'Seicheles', DJ: 'Djibuti', TN: 'Tunísia', MC: 'Mônaco', CH: 'Suíça', LU: 'Luxemburgo', BE: 'Bélgica',
 }
 
 /** Horizontal (h) or vertical (v) stripes, as [color, weight] pairs. */
@@ -29,6 +31,14 @@ const STRIPES: Partial<Record<Country, { dir: 'h' | 'v'; bands: [string, number]
   HN: { dir: 'h', bands: [['#0073cf', 1], ['#fff', 1], ['#0073cf', 1]] },
   SV: { dir: 'h', bands: [['#0f47af', 1], ['#fff', 1], ['#0f47af', 1]] },
   AD: { dir: 'v', bands: [['#10069f', 1], ['#fedd00', 1], ['#d50032', 1]] },
+  FR: { dir: 'v', bands: [['#000091', 1], ['#fff', 1], ['#e1000f', 1]] },
+  HT: { dir: 'h', bands: [['#00209f', 1], ['#d21034', 1]] },
+  SN: { dir: 'v', bands: [['#00853f', 1], ['#fdef42', 1], ['#e31b23', 1]] },
+  CI: { dir: 'v', bands: [['#ff8200', 1], ['#fff', 1], ['#009a44', 1]] },
+  MU: { dir: 'h', bands: [['#ea2839', 1], ['#1a206d', 1], ['#ffd500', 1], ['#00a551', 1]] },
+  MC: { dir: 'h', bands: [['#ce1126', 1], ['#fff', 1]] },
+  LU: { dir: 'h', bands: [['#ed2939', 1], ['#fff', 1], ['#00a1de', 1]] },
+  BE: { dir: 'v', bands: [['#000', 1], ['#fae042', 1], ['#ed2939', 1]] },
 }
 
 function Stripes({ dir, bands }: { dir: 'h' | 'v'; bands: [string, number][] }) {
@@ -88,6 +98,30 @@ export default function Flag({ country, big = false }: { country: Country; big?:
           <circle cx="21" cy="15" r="2" fill="#da121a" />
         </>
       )}
+      {country === 'QC' && (
+        <>
+          <rect width="28" height="20" fill="#003da5" />
+          <path d="M14 0v20M0 10h28" stroke="#fff" strokeWidth="4" />
+          {[[6, 4], [22, 4], [6, 16], [22, 16]].map(([x, y]) => <path key={`${x}-${y}`} d={`M${x} ${y - 2.6}l1.1 2.2 1.4-.6-.9 2h-3.2l-.9-2 1.4.6z`} fill="#fff" />)}
+        </>
+      )}
+      {country === 'HT' && <><rect x="10" y="6.5" width="8" height="7" fill="#fff" /><circle cx="14" cy="10" r="2" fill="#016a16" /></>}
+      {country === 'MA' && <><rect width="28" height="20" fill="#c1272d" /><path d="M14 5.5 16.7 13.7 9.7 8.6h8.6l-7 5.1z" fill="none" stroke="#006233" strokeWidth="1" /></>}
+      {country === 'SN' && <path d="M14 7 14.9 9.2 17.2 9.3 15.4 10.8 16 13 14 11.7 12 13 12.6 10.8 10.8 9.3 13.1 9.2z" fill="#00853f" />}
+      {country === 'BJ' && <><rect width="11" height="20" fill="#008751" /><rect x="11" width="17" height="10" fill="#fcd116" /><rect x="11" y="10" width="17" height="10" fill="#e8112d" /></>}
+      {country === 'MG' && <><rect width="28" height="20" fill="#fff" /><rect x="9" width="19" height="10" fill="#fc3d32" /><rect x="9" y="10" width="19" height="10" fill="#007e3a" /></>}
+      {country === 'SC' && (
+        <>
+          <rect width="28" height="20" fill="#003d88" />
+          <path d="M0 20 9.3 0h9.4z" fill="#fcd955" />
+          <path d="M0 20 18.7 0H28v6.7z" fill="#d92223" />
+          <path d="M0 20 28 6.7v6.6z" fill="#fff" />
+          <path d="M0 20 28 13.3V20z" fill="#007a39" />
+        </>
+      )}
+      {country === 'DJ' && <><rect width="28" height="10" fill="#6ab2e7" /><rect y="10" width="28" height="10" fill="#12ad2b" /><path d="M0 0 15 10 0 20z" fill="#fff" /><circle cx="5" cy="10" r="1.8" fill="#d7141a" /></>}
+      {country === 'TN' && <><rect width="28" height="20" fill="#e70013" /><circle cx="14" cy="10" r="5" fill="#fff" /><circle cx="14" cy="10" r="3.4" fill="#e70013" /><circle cx="15.2" cy="10" r="2.7" fill="#fff" /><circle cx="15.4" cy="10" r="1.2" fill="#e70013" /></>}
+      {country === 'CH' && <><rect width="28" height="20" fill="#da291c" /><path d="M14 4v12M8 10h12" stroke="#fff" strokeWidth="3.6" /></>}
       {country === 'BR' && (
         <>
           <rect width="28" height="20" fill="#009c3b" />

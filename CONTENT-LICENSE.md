@@ -10,3 +10,7 @@ indicate if changes were made.
 
 The WordNet data used by the offline dictionary is not covered by this license; it keeps the
 [WordNet License](https://wordnet.princeton.edu/license-and-commercial-use).
+
+The table of French pronunciation exceptions (`src/content/fr/ipaExceptions.ts`) comes from
+[Lexique 3.83](http://www.lexique.org) (Boris New and Christophe Pallier) and keeps its
+[CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/).

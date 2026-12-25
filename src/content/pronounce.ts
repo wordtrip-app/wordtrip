@@ -1,7 +1,6 @@
 import type { Accent } from '../db/db.ts'
-import { isSpanish } from '../language.ts'
 import { getSensesByLemma } from './index.ts'
-import { spanishIpa } from './es/ipa.ts'
+import { COURSE_FORMS } from '../study/courseForms.ts'
 import { FORM_IPA, WORD_IPA, type FormKey, type IpaPair } from './en/wordIpa.ts'
 
 // IPA for words shown around a card (verb forms, synonyms, antonyms), in the learner's accent.
@@ -12,7 +11,7 @@ const pick = (pair: IpaPair | undefined, accent: Accent) => pair && (accent === 
 export function ipaOf(word: string, accent: Accent): string | undefined {
   const sense = getSensesByLemma(word).find((s) => s.ipaUS)
   if (sense) return accent === 'US' ? sense.ipaUS : sense.ipaUK
-  if (isSpanish) return spanishIpa(word, accent === 'US' ? 'latin' : 'spain')
+  if (COURSE_FORMS) return COURSE_FORMS.ipa(word, accent)
   return pick(WORD_IPA[word], accent)
 }
 

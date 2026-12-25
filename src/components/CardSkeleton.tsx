@@ -4,9 +4,9 @@ import { ipaOf } from '../content/pronounce.ts'
 import { translateUrl, wiktionaryUrl, type DictSense } from '../dictionary/dictionary.ts'
 import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, withPos, withSentence, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { COURSE, isEnglish, isSpanish } from '../language.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
-import SpanishFormsTable from './SpanishFormsTable.tsx'
+import CourseFormsTable from './CourseFormsTable.tsx'
 
 const POS_OPTIONS: [PartOfSpeech, string][] = [
   ['noun', 'substantivo'],
@@ -43,7 +43,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
   const lemma = value.lemma.trim()
   const knownIpa = lemma ? ipaOf(lemma, accent) : undefined
   // Spanish is read as it is written: the app's IPA follows the word being typed.
-  const ipa = isSpanish ? (knownIpa ?? '') : value.ipa.trim().replace(/^\/|\/$/g, '')
+  const ipa = !isEnglish ? (knownIpa ?? '') : value.ipa.trim().replace(/^\/|\/$/g, '')
   const say = (text: string, slow = false) => voice && text.trim() && speak(text, accent, slow)
   const audio = (text: string, label: string) => voice && (
     <span className="inline-audio">
@@ -155,8 +155,8 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
             ))}
           </div>
         )}
-        {isSpanish && <SpanishFormsTable sense={{ lemma, pos: value.pos, gender: value.gender, ipaUS: ipa }} accent={accent} />}
-        {!isSpanish && value.pos === 'verb' && (
+        {!isEnglish && <CourseFormsTable sense={{ lemma, pos: value.pos, gender: value.gender, ipaUS: ipa }} accent={accent} />}
+        {isEnglish && value.pos === 'verb' && (
           <>
             <div className="chips radio-presets">
               <button type="button" className="chip" aria-pressed={!forms.irregular} onClick={() => set({ forms: guessVerbForms(lemma, true) })}>regular</button>

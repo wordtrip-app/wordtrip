@@ -1,25 +1,8 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
 import './index.css'
-import App from './App.tsx'
-import ErrorBoundary from './components/ErrorBoundary.tsx'
+import { loadCourse } from './content/course.ts'
 import { applyTheme, getTheme } from './theme.ts'
-import { startUpdates } from './pwa/update.ts'
-import { startCustomizations } from './bodyshop/store.ts'
 
+// The app in two steps: first the content of the language in use, then the screens, which read it as
+// soon as they are imported. If either fails, index.html offers to refresh the app.
 applyTheme(getTheme())
-startUpdates()
-startCustomizations()
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    {/* HashRouter keeps deep links working on GitHub Pages and offline. */}
-    <HashRouter>
-      {/* Last line of defense: an error outside the screens (e.g. the database not opening). */}
-      <ErrorBoundary>
-        <App />
-      </ErrorBoundary>
-    </HashRouter>
-  </StrictMode>,
-)
+void loadCourse().then(() => import('./start.tsx'))

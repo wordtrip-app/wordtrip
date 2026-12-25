@@ -2,15 +2,15 @@ import type { Sense } from '../content/types.ts'
 import { adjectiveForms, COMPARISON_TIPS, NOUN_PLURALS, PLURAL_BADGE, PLURAL_TIPS, pluralNote } from '../content/en/wordForms.ts'
 import type { IpaPair } from '../content/en/wordIpa.ts'
 import type { Accent } from '../db/db.ts'
-import { isSpanish } from '../language.ts'
+import { isEnglish } from '../language.ts'
 import { canSpeak, speak } from '../study/speech.ts'
-import SpanishFormsTable from './SpanishFormsTable.tsx'
+import CourseFormsTable from './CourseFormsTable.tsx'
 
 type Row = { label: string; shown: string; said: string; ipa?: string }
 
 /** "Mais sobre a palavra": the plural of a noun that breaks the rule, or an adjective's comparison. */
 export default function WordFormsTable({ sense, accent }: { sense: Sense; accent: Accent }) {
-  if (isSpanish) return <SpanishFormsTable sense={sense} accent={accent} />
+  if (!isEnglish) return <CourseFormsTable sense={sense} accent={accent} />
   const pick = (pair: IpaPair) => (accent === 'US' ? pair[0] : pair[1])
   const lemmaIpa = accent === 'US' ? sense.ipaUS : sense.ipaUK
 

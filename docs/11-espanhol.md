@@ -45,7 +45,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
   camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
 - **Ponte entre idiomas:** a base é sempre o português; cada card guarda a palavra em inglês
-  (`english`), mostrada em "Mais sobre a palavra". Francês e alemão seguirão o mesmo modelo.
+  (`english`), mostrada em "Mais sobre a palavra". O francês segue o mesmo modelo ([12-frances.md](12-frances.md)).
 
 ## Um app, dois cursos
 
@@ -66,7 +66,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - Banco: `wordtrip-es` (`wordtrip-es-dev` no modo desenvolvedor). Um seguro de outro idioma é recusado.
 - Marcos no código seguem escritos com `en:a1:05`; `routeId()` troca o prefixo. "É cidade da rota?"
   se pergunta a `isCityId()`.
-- Página que ainda não tem conteúdo em espanhol fica dentro de `EnglishOnly` (`App.tsx`), que mostra
+- Página que ainda não tem conteúdo em espanhol fica dentro de `OnlyIn` (`App.tsx`), que mostra
   "🚧 Em preparo". Ao criar o conteúdo, tire a página de lá. A **CNH é opcional** (conta como tirada: um
   brasileiro já lê as frases da primeira cidade) e a prova de nivelamento não é oferecida.
 
@@ -123,7 +123,7 @@ conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho
 
 ### Como adicionar uma cidade
 
-1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `content/index.ts` (`spanishPhases`). No B1 e
+1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `content/es/course.ts`. No B1 e
    no B2, também `phrases/<nível>-<cidade>.ts`.
 2. Some 1 ao trecho em `SHIPPED` (`journey.ts`) e escreva a história em `stories.ts`.
 3. Rode `build-english-ipa.mjs` (o arquivo do CMU e o comando estão no topo do script).
@@ -259,5 +259,4 @@ mapa. O nome do jogo em cada curso é `GUESS_GAME` (`src/language.ts`). São 13 
 
 imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · mapa ilustrado, postais, retratos
 e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
-idioma certo, quando o espanhol for liberado · carregar só o conteúdo do idioma em uso, quando o arquivo do
-espanhol crescer.
+idioma certo, quando o espanhol for liberado.

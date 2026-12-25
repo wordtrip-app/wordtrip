@@ -1,4 +1,5 @@
-import { COURSE, isSpanish, LANGUAGE, switchLanguage } from '../language.ts'
+import { COURSE, isEnglish, LANGUAGE, switchLanguage } from '../language.ts'
+import type { Country } from '../content/countries.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
 import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -51,7 +52,8 @@ function Segmented<T extends string>({ value, options, onChange, label }: {
   )
 }
 
-const VOICE_FLAG = { US: '🇺🇸', UK: '🇬🇧', MX: '🇲🇽', ES: '🇪🇸' }
+/** The flag of each accent's voice; an emoji, because the segments take only text (Quebec has none: Canada's). */
+const VOICE_FLAG: Partial<Record<Country, string>> = { US: '🇺🇸', UK: '🇬🇧', MX: '🇲🇽', ES: '🇪🇸', FR: '🇫🇷', QC: '🇨🇦' }
 
 export default function Settings() {
   const settings = useLiveQuery(getSettings)
@@ -637,7 +639,7 @@ function InsuranceCard() {
 /** 🗺️ The illustrated map, still being built: only in developer mode, below "Zerar tudo". */
 function IllustratedMapButton() {
   const dev = useDevMode()
-  if (!dev || isSpanish) return null
+  if (!dev || !isEnglish) return null
   return <Link className="button" to="/mapa-ilustrado">🗺️ Mapa ilustrado (em construção)</Link>
 }
 
@@ -655,7 +657,7 @@ function DevProfileReset() {
   )
   return (
     <div className="row">
-      {!isSpanish && <button className="button" onClick={() => setAsking('copy')}>🔄 Copiar minha viagem</button>}
+      {isEnglish && <button className="button" onClick={() => setAsking('copy')}>🔄 Copiar minha viagem</button>}
       <button className="button" onClick={() => setAsking('zero')}>🧹 Começar do zero</button>
     </div>
   )
@@ -669,10 +671,10 @@ function LanguageSwitch() {
       <Segmented
         label="Idioma da viagem"
         value={LANGUAGE}
-        options={[{ value: 'en', label: 'Inglês' }, { value: 'es', label: 'Espanhol' }]}
+        options={[{ value: 'en', label: 'Inglês' }, { value: 'es', label: 'Espanhol' }, { value: 'fr', label: 'Francês' }]}
         onChange={(to) => { if (to !== LANGUAGE) switchLanguage(to) }}
       />
-      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos, e as partes que faltam mostram 🚧 Em preparo.</MoreText>
+      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos, e as partes que faltam mostram 🚧 Em preparo. O francês está no começo: por enquanto, só a primeira cidade.</MoreText>
     </div>
   )
 }
