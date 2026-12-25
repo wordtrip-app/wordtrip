@@ -73,12 +73,15 @@ describe('the French course', () => {
     expect(featuresOpenedBy('fr:a1:02')).toEqual([])
     expect(featuresOpenedBy('fr:a1:03').map((f) => f.id)).toEqual(['sync'])
   })
-  it('has the whole A1 leg, and its Aduana asks 50 words from its 12 cities', () => {
-    expect(phases).toHaveLength(12)
-    expect(senses).toHaveLength(600)
-    const pool = customsPool(cities.filter((c) => c.cefr === 'A1'), phases, senses.map((s) => ({ senseId: s.id })))
+  it.each(['A1', 'A2'])('has the whole %s leg, and its Aduana asks 50 words from its 12 cities', (leg) => {
+    expect(phases.filter((p) => p.cefr === leg)).toHaveLength(12)
+    const pool = customsPool(cities.filter((c) => c.cefr === leg), phases, senses.map((s) => ({ senseId: s.id })))
     expect(pool).toHaveLength(600)
     expect(makeBossQuestions(pool, CUSTOMS_QUESTIONS)).toHaveLength(50)
+  })
+  it('has a boss of its own in every city', () => {
+    const bosses = phases.map((p) => STORIES[p.id].boss)
+    expect(new Set(bosses.map((b) => b.name)).size).toBe(phases.length)
   })
   it('asks 20 questions in the boss of the first city', () => {
     expect(makeBossQuestions(phases[0].senses, 20)).toHaveLength(20)
@@ -131,6 +134,31 @@ describe('French cards', () => {
   })
 })
 
+describe('French phrases', () => {
+  const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
+  const phrases = phases.flatMap((p) => p.phrases ?? [])
+
+  it('come in fives in the last three A2 cities, with ids of their own', () => {
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.number >= 22 ? 5 : 0)
+    expect(new Set([...senses, ...phrases].map((s) => s.id)).size).toBe(senses.length + phrases.length)
+  })
+  it.each(phrases.map((s) => [s.lemma, s] as const))('%s', (_text, s) => {
+    const [e] = s.examples
+    expect(s.kind).toBe('phrase')
+    for (const field of [s.definition, s.definitionPt, s.translationPt, s.ipaUS, s.explanation?.lead, e.pt]) expect(field).toBeTruthy()
+    expect(e.text.split('____')).toHaveLength(2)
+    expect(words(s.lemma)).toContain(e.answer.toLowerCase())
+    expect(words(e.text)).not.toContain(e.answer.toLowerCase())
+    expect(new Set([...e.wrong!, e.answer]).size).toBe(4)
+    expect(words(s.definition)).not.toContain(e.answer.toLowerCase())
+    expect(englishIpa(s.english!), s.english).toBeTruthy()
+    for (const text of [s.explanation!.lead, ...s.explanation!.blocks.flatMap((b) => [b.title, b.text, ...b.rows.map(([french]) => french)])]) {
+      expect(text.split('**').length % 2, text).toBe(1)
+      expect(text).not.toMatch(/[[\]|]/)
+    }
+  })
+})
+
 describe('French verbs', () => {
   it('conjugates regular verbs, keeping the sound of the stem', () => {
     expect(conjugate('parler')!.present).toEqual(['parle', 'parles', 'parle', 'parlons', 'parlez', 'parlent'])
@@ -155,6 +183,16 @@ describe('French verbs', () => {
     expect(conjugate('dire')!.futur[0]).toBe('dirai')
     expect(conjugate('savoir')!.imperatif).toEqual(['sache', 'sachons', 'sachez'])
     expect(conjugate('parler')!.imperatif).toEqual(['parle', 'parlons', 'parlez'])
+    expect(conjugate('craindre')!.present).toEqual(['crains', 'crains', 'craint', 'craignons', 'craignez', 'craignent'])
+    expect(conjugate('peindre')!.participe).toBe('peint')
+    expect(conjugate('convaincre')!.present).toEqual(['convaincs', 'convaincs', 'convainc', 'convainquons', 'convainquez', 'convainquent'])
+    expect(conjugate('valoir')!.present).toEqual(['vaux', 'vaux', 'vaut', 'valons', 'valez', 'valent'])
+    expect(conjugate('valoir')!.subjonctif[0]).toBe('vaille')
+    expect(conjugate('battre')!.present.slice(0, 4)).toEqual(['bats', 'bats', 'bat', 'battons'])
+    expect(conjugate('mourir')!.futur[0]).toBe('mourrai')
+    expect(conjugate('naître')!.participe).toBe('né')
+    expect(conjugate('essuyer')!.present.slice(2, 4)).toEqual(['essuie', 'essuyons'])
+    expect(conjugate('jeter')!.present.slice(2, 4)).toEqual(['jette', 'jetons'])
     expect(conjugate('inventé')).toBeNull()
   })
   it('conjugates the verbs that only have "il"', () => {
@@ -167,7 +205,7 @@ describe('French verbs', () => {
     expect(frenchSlot('je', "J'")).toBe('fr:short')
     expect(frenchSlot('nouveau', 'nouvel')).toBe('fr:a:vowel')
     expect(inFrenchSlot('venir', 'fr:v:participe:fs')).toBe('venue')
-    expect(['maison', 'bateau', 'journal', 'temps', 'cheveu', 'grand-mère', 'salle de bains'].map(frenchPlural)).toEqual(['maisons', 'bateaux', 'journaux', 'temps', 'cheveux', 'grand-mères', 'salles de bains'])
+    expect(['maison', 'bateau', 'journal', 'temps', 'cheveu', 'grand-mère', 'salle de bains'].map(frenchPlural)).toEqual(['maisons', 'bateaux', 'journaux', 'temps', 'cheveux', 'grands-mères', 'salles de bains'])
     expect(['petit', 'bon', 'heureux', 'cher', 'actif', 'jeune', 'nouveau'].map(feminine)).toEqual(['petite', 'bonne', 'heureuse', 'chère', 'active', 'jeune', 'nouvelle'])
   })
   it('shows un or une, and the pronoun of a reflexive verb', () => {
@@ -192,6 +230,10 @@ describe('French IPA', () => {
   ])('%s', (word, france, quebec) => {
     expect(frenchIpa(word, 'france')).toBe(france)
     expect(frenchIpa(word, 'quebec')).toBe(quebec)
+  })
+  it('tells "le sens" from "je sens"', () => {
+    expect(['le sens', 'je me sens bien'].map((t) => frenchIpa(t, 'france'))).toEqual(['lə sɑ̃s', 'ʒə mə sɑ̃ bjɛ̃'])
+    expect(frenchIpa('sens', 'france', true)).toBe('sɑ̃')
   })
 })
 
@@ -237,7 +279,7 @@ describe('the French dictionary', () => {
     expect(dict.resolve('nouvelle')).toEqual(['nouveau'])
     expect(dict.resolve("aujourd'hui")).toEqual(["aujourd'hui"])
     expect(dict.resolve('xyz')).toEqual([])
-    expect(dict.search('tre')).toEqual(['très'])
+    expect(dict.search('tres')).toEqual(['très'])
   })
   it('makes the blank of a sentence', () => {
     expect(makeGap("J'habite à Lyon.", 'habiter')).toEqual({ text: "J'____ à Lyon.", answer: 'habite' })

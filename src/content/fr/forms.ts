@@ -10,7 +10,7 @@ export type FrenchSlot = `fr:${string}`
 const PLURAL: Record<string, string> = {
   œil: 'yeux', monsieur: 'messieurs', madame: 'mesdames', mademoiselle: 'mesdemoiselles', travail: 'travaux', bijou: 'bijoux', genou: 'genoux', chou: 'choux',
   caillou: 'cailloux', hibou: 'hiboux', joujou: 'joujoux', pneu: 'pneus', bleu: 'bleus', bal: 'bals', festival: 'festivals', carnaval: 'carnavals', final: 'finals', banal: 'banals',
-  tout: 'tous', "aujourd'hui": "aujourd'hui",
+  'grand-mère': 'grands-mères', 'grand-père': 'grands-pères', tout: 'tous', "aujourd'hui": "aujourd'hui",
 }
 
 /** Plural: maison → maisons, bateau → bateaux, journal → journaux, temps → temps; salle de bains → salles de bains. */
@@ -28,7 +28,8 @@ export function frenchPlural(word: string): string {
 }
 
 /** Nouns used only in the singular. */
-export const COLLECTIVE = new Set<string>(['faim', 'soif', 'santé', 'paix', 'sang', 'avenir'])
+export const COLLECTIVE = new Set<string>(['faim', 'soif', 'santé', 'paix', 'sang', 'avenir', 'justice', 'poussière', 'chaleur', 'enfance', 'jeunesse', 'bonheur', 'confiance', 'courage', 'gloire', 'magie',
+  'indépendance', 'luxe', 'or', 'nord', 'repos', 'ail', 'beurre', 'farine', 'poivre', 'miel'])
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set<string>(['gens', 'vacances', 'lunettes'])
 
@@ -51,14 +52,15 @@ const BEFORE_VOWEL: Record<string, string> = { nouveau: 'nouvel', beau: 'bel', v
 const DETERMINER: Record<string, [string, string, string, string?]> = {
   ce: ['cette', 'ces', 'ces', 'cet'], mon: ['ma', 'mes', 'mes'], ton: ['ta', 'tes', 'tes'], son: ['sa', 'ses', 'ses'],
   notre: ['notre', 'nos', 'nos'], votre: ['votre', 'vos', 'vos'], leur: ['leur', 'leurs', 'leurs'], un: ['une', 'des', 'des'], le: ['la', 'les', 'les'],
-  tout: ['toute', 'tous', 'toutes'], quel: ['quelle', 'quels', 'quelles'], chaque: ['chaque', 'chaque', 'chaque'], plusieurs: ['plusieurs', 'plusieurs', 'plusieurs'],
+  tout: ['toute', 'tous', 'toutes'], quel: ['quelle', 'quels', 'quelles'], chaque: ['chaque', 'chaque', 'chaque'], celui: ['celle', 'ceux', 'celles'], plusieurs: ['plusieurs', 'plusieurs', 'plusieurs'],
 }
 
 /**
  * Words that answer "who?", "which one?" or "yes or no?" instead of describing: as a wrong option
  * for another word they are never believable, so only their own cards show them.
  */
-export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'pas', 'où', 'comment', 'quand', 'pourquoi', 'combien', 'oui', 'non', 'ne', 'y', 'en', 'autre', 'même', 'aucun', 'que', 'qui', 'quoi', 'si', 'ou'])
+export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'pas', 'où', 'comment', 'quand', 'pourquoi', 'combien', 'oui', 'non', 'ne', 'y', 'en', 'autre', 'même', 'aucun', 'que', 'qui', 'quoi', 'si', 'ou',
+  'dont', 'ni', 'car', 'ceci', 'voici', 'lorsque', 'puisque', 'selon', 'dès', 'sauf', 'hors', 'parmi', 'durant'])
 
 /** The forms of an adjective or noun by slot, leaving out the ones equal to the word itself. */
 export function adjectiveForms(word: string): [FrenchSlot, string][] {

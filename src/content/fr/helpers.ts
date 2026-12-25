@@ -63,3 +63,35 @@ export const frenchSense = (cefr: Cefr) => (lemma: string, pos: PartOfSpeech, f:
     explanation: f.explanation,
   }
 }
+
+interface FrenchPhraseFields {
+  /** When the phrase is used, in French. */
+  definition: string
+  /** The situation in Portuguese, shown from the start. */
+  definitionPt: string
+  translationPt: string
+  english: string
+  /** The phrase in a sentence: the blank is one word of the phrase, with its own three wrong options. */
+  example: Omit<GapSentence, 'tense'> & { wrong: string[] }
+  explanation: Explanation
+  topics: Topic[]
+}
+
+/** An everyday phrase, with an id like `fr:phr:ca-va-aller`. */
+export const frenchPhrase = (cefr: Cefr) => (text: string, f: FrenchPhraseFields): Sense => ({
+  id: `fr:phr:${frenchSlug(text)}`,
+  familyId: `fr:fam:phr:${frenchSlug(text)}`,
+  lemma: text, pos: 'expression', cefr,
+  ipaUS: frenchIpa(text, 'france'),
+  ipaUK: frenchIpa(text, 'quebec'),
+  definition: f.definition,
+  definitionPt: f.definitionPt,
+  translationPt: f.translationPt,
+  english: f.english,
+  examples: [f.example],
+  synonyms: [],
+  topics: f.topics,
+  area: 'general',
+  kind: 'phrase',
+  explanation: f.explanation,
+})

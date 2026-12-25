@@ -101,4 +101,88 @@ export const STORIES: Record<string, CityStory> = {
       fr: "La ligne de l'équateur traverse Macapá. Dans le stade de la ville, le « Zerão », elle passe près de la ligne du milieu du terrain : on dit que chaque équipe défend un hémisphère.",
     },
   },
+  'fr:a2:01': {
+    boss: { name: 'Madame Clotilde, do guichê da prefeitura', icon: '👩🏾‍💼', about: 'Tem um carimbo para cada coisa e um formulário para pedir o carimbo. Só libera a sua ficha se você responder a tudo em francês, sem rasurar.' },
+    curiosity: {
+      pt: 'No carnaval de Caiena, a rainha é a Touloulou: uma mulher fantasiada da cabeça aos pés, com máscara e luvas. Ninguém sabe quem ela é. No baile, é ela quem tira os homens para dançar, e eles não podem recusar.',
+      fr: "Au carnaval de Cayenne, la reine est la Touloulou : une femme déguisée de la tête aux pieds, avec un masque et des gants. Personne ne sait qui elle est. Au bal, c'est elle qui invite les hommes à danser, et ils ne peuvent pas refuser.",
+    },
+  },
+  'fr:a2:02': {
+    boss: { name: 'Doutor Orbital, chefe da contagem regressiva', icon: '👨🏿‍🚀', about: 'Conta de dez a zero até para fritar um ovo. O foguete só sobe quando todas as respostas estiverem certas, e ele já está no três.' },
+    curiosity: {
+      pt: 'Kourou fica perto da linha do Equador. Ali a Terra gira mais depressa, e isso dá um empurrão de graça aos foguetes. O primeiro Ariane partiu de lá na véspera do Natal de 1979.',
+      fr: "Kourou est près de l'équateur. Là, la Terre tourne plus vite, et cela donne un coup de pouce gratuit aux fusées. La première Ariane est partie de là la veille de Noël 1979.",
+    },
+  },
+  'fr:a2:03': {
+    boss: { name: 'Guardião Lucien, das chaves perdidas', icon: '👮🏾‍♂️', about: 'Guarda um molho com cem chaves e esqueceu qual abre cada porta. Interroga em francês todo visitante, para ver se alguém confessa que sabe.' },
+    curiosity: {
+      pt: 'Milhares de condenados chegavam da França por Saint-Laurent-du-Maroni. Henri Charrière, o Papillon, passou por esse presídio e contou a sua história num livro famoso, que virou filme.',
+      fr: 'Des milliers de condamnés arrivaient de France par Saint-Laurent-du-Maroni. Henri Charrière, dit Papillon, est passé par ce bagne et a raconté son histoire dans un livre célèbre, devenu un film.',
+    },
+  },
+  'fr:a2:04': {
+    boss: { name: 'Mademoiselle Aurore, bibliotecária do silêncio', icon: '👩🏿‍🏫', about: 'Ouve uma página virar a três ruas de distância. Só empresta o livro mais raro a quem prova, em voz baixa, que entende cada frase.' },
+    curiosity: {
+      pt: 'A Biblioteca Schoelcher foi construída em Paris. Depois, foi desmontada, atravessou o oceano de navio e foi montada de novo em Fort-de-France, onde abriu em 1893.',
+      fr: "La bibliothèque Schoelcher a été construite à Paris. Ensuite, elle a été démontée, elle a traversé l'océan en bateau et elle a été remontée à Fort-de-France, où elle a ouvert en 1893.",
+    },
+  },
+  'fr:a2:05': {
+    boss: { name: 'Professor Basalto, o vulcanólogo', icon: '👨🏽‍🔬', about: 'Dorme ao lado do sismógrafo e acorda com qualquer espirro da montanha. Quer saber se você entenderia, em francês, uma ordem de evacuação.' },
+    curiosity: {
+      pt: 'Em 8 de maio de 1902, a Monte Pelée destruiu a cidade de Saint-Pierre em poucos minutos e matou quase 30 mil pessoas. Um dos raros sobreviventes, Cyparis, estava preso numa cela de paredes grossas.',
+      fr: 'Le 8 mai 1902, la montagne Pelée a détruit la ville de Saint-Pierre en quelques minutes et a tué presque 30 000 personnes. Un des rares survivants, Cyparis, était enfermé dans une cellule aux murs épais.',
+    },
+  },
+  'fr:a2:06': {
+    boss: { name: 'Capitão Anselme, do veleiro remendado', icon: '🧔🏾‍♂️', about: 'O barco dele tem mais remendo do que vela, mas nunca afundou. Só leva a bordo quem entende as ordens em francês antes que a onda chegue.' },
+    curiosity: {
+      pt: "O doce típico de Les Saintes é uma tortinha chamada « tourment d'amour », tormento de amor. Conta-se que as mulheres da ilha a preparavam enquanto esperavam os maridos voltarem da pesca.",
+      fr: "Le gâteau typique des Saintes est une petite tarte qui s'appelle « tourment d'amour ». On raconte que les femmes de l'île la préparaient en attendant leurs maris partis à la pêche.",
+    },
+  },
+  'fr:a2:07': {
+    boss: { name: 'Tio Raymond, guia do nevoeiro', icon: '👨🏿‍🌾', about: 'Sobe o vulcão de chinelo e some na neblina a cada curva. Vai gritando as instruções em francês lá da frente, e quem não entende fica para trás.' },
+    curiosity: {
+      pt: 'La Soufrière é o ponto mais alto das Pequenas Antilhas, com 1.467 metros. Os moradores a chamam de « la vieille dame », a velha senhora, e ela ainda solta fumaça.',
+      fr: "La Soufrière est le point le plus haut des Petites Antilles, avec 1 467 mètres. Les habitants l'appellent « la vieille dame », et elle fume encore.",
+    },
+  },
+  'fr:a2:08': {
+    boss: { name: 'Mamie Fleurette, jardineira de colibris', icon: '👵🏿', about: 'Conhece cada flor pelo nome e cada família da ilha pelos segredos. Antes de abrir o portão, quer saber em francês quem é quem na sua.' },
+    curiosity: {
+      pt: 'O jardim botânico de Deshaies fica numa antiga propriedade de Coluche, um humorista muito querido na França. E a cidade serve de cenário para uma série de TV inglesa, em que há sempre um crime no paraíso.',
+      fr: 'Le jardin botanique de Deshaies se trouve dans une ancienne propriété de Coluche, un humoriste très aimé en France. Et la ville sert de décor à une série télé anglaise, où il y a toujours un crime au paradis.',
+    },
+  },
+  'fr:a2:09': {
+    boss: { name: 'Monsieur Gaspard, joalheiro do porto', icon: '🤵🏼', about: 'Olha primeiro para os seus sapatos, depois para você. Atende só em francês e finge que não ouviu quando alguém pede desconto.' },
+    curiosity: {
+      pt: 'São Bartolomeu foi da Suécia por quase cem anos, até 1878. Por isso a capital se chama Gustavia, em homenagem ao rei Gustavo III, e ainda há placas de rua em sueco.',
+      fr: "Saint-Barthélemy a été suédoise pendant presque cent ans, jusqu'en 1878. C'est pourquoi la capitale s'appelle Gustavia, en l'honneur du roi Gustave III, et il y a encore des plaques de rue en suédois.",
+    },
+  },
+  'fr:a2:10': {
+    boss: { name: 'Tante Yolande, rainha das especiarias', icon: '👩🏿‍🍳', about: 'Prova tudo com a mesma colher e adivinha de onde você vem pelo jeito de pedir pimenta. Uma palavra errada e ela dobra a dose.' },
+    curiosity: {
+      pt: 'A ilha de São Martinho é dividida entre a França e os Países Baixos desde 1648. Dá para tomar café num país e almoçar no outro sem mostrar o passaporte.',
+      fr: "L'île de Saint-Martin est partagée entre la France et les Pays-Bas depuis 1648. On peut prendre le café dans un pays et déjeuner dans l'autre sans montrer son passeport.",
+    },
+  },
+  'fr:a2:11': {
+    boss: { name: 'Mestre Ti-Jo, o fazedor de máscaras', icon: '👨🏿‍🎨', about: 'Faz uma máscara para cada mentira que ouve, e o ateliê já não tem parede livre. Pergunta tudo em francês, de olho na sua expressão.' },
+    curiosity: {
+      pt: 'Os artesãos de Jacmel são famosos pelas máscaras de papel machê: dragões, zebras, diabos e frutas gigantes. No carnaval, elas saem do ateliê e tomam as ruas da cidade.',
+      fr: "Les artisans de Jacmel sont célèbres pour leurs masques en papier mâché : des dragons, des zèbres, des diables et des fruits géants. Au carnaval, ils sortent de l'atelier et envahissent les rues de la ville.",
+    },
+  },
+  'fr:a2:12': {
+    boss: { name: 'General Toussine, sentinela da Citadelle', icon: '💂🏿‍♀️', about: 'Guarda a fortaleza no alto da montanha e nunca deixou passar um inimigo nem um erro de concordância. É a última porta antes do navio.' },
+    curiosity: {
+      pt: 'O Haiti ficou independente em 1804, depois de uma revolução feita por pessoas escravizadas. A Citadelle Laferrière foi construída logo depois, no alto de uma montanha, para defender a liberdade do novo país.',
+      fr: "Haïti est devenu indépendant en 1804, après une révolution menée par des personnes esclaves. La Citadelle Laferrière a été construite juste après, en haut d'une montagne, pour défendre la liberté du nouveau pays.",
+    },
+  },
 }

@@ -119,12 +119,15 @@ const LIAISON: Record<string, string> = { les: 'z', des: 'z', ces: 'z', mes: 'z'
 /** No liaison before these: "un et deux". */
 const NO_LIAISON = /^(?:et|ou|à)$/
 
-/** The IPA of a word or phrase, without slashes: "les enfants" → lez‿ɑ̃fɑ̃. */
-export function frenchIpa(text: string, accent: FrenchAccent): string {
+/** The IPA of a word or phrase, without slashes: "les enfants" → lez‿ɑ̃fɑ̃. `verb`: the text is a verb form. */
+export function frenchIpa(text: string, accent: FrenchAccent, verb = false): string {
   const words = text.replace(/[?!.,;:"()«»…—]/g, ' ').replace(/’/g, "'").split(/\s+/).filter(Boolean)
   return words.map((w, i) => {
-    const link = LIAISON[w.toLowerCase()]
+    // "d'un enfant" joins like "un enfant".
+    const link = LIAISON[w.toLowerCase()] ?? LIAISON[w.toLowerCase().replace(/^(?:d|qu)'/, '')]
     const next = words[i + 1]
-    return tokenIpa(w, accent) + (next === undefined ? '' : link && elides(next) && !NO_LIAISON.test(next.toLowerCase()) ? `${link}‿` : ' ')
+    // "Je sens" (sentir) loses the s that "le sens" says.
+    const said = w.toLowerCase() === 'sens' && (verb || /^(?:je|tu|me|te)$/i.test(words[i - 1] ?? '')) ? 'sɑ̃' : tokenIpa(w, accent)
+    return said + (next === undefined ? '' : link && elides(next) && !NO_LIAISON.test(next.toLowerCase()) ? `${link}‿` : ' ')
   }).join('')
 }
