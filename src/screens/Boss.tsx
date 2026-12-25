@@ -7,7 +7,7 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { postcardCardOf, useShareTraveler } from '../components/shareArt.ts'
 import { STORIES, type CityStory } from '../content/stories.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
@@ -32,10 +32,10 @@ import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQuestions, nextTryAt, passMark, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
-import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
+import PassageText, { BlankFields } from '../components/PassageText.tsx'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
-import { allRight, blankNumbers, checkBlank } from '../study/passage.ts'
+import { allRight, blankOrder, checkBlank, nextEmptyBlank } from '../study/passage.ts'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
 import { bestPct, tryPct } from '../game/testStats.ts'
@@ -341,9 +341,12 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
   title: string; icon: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
 }) {
   const passage = question.passage!
-  const numbers = blankNumbers(passage)
-  const order = passage.blanks.map((_, i) => i).sort((a, b) => numbers[a] - numbers[b])
+  const order = blankOrder(passage)
   const [values, setValues] = useState<string[]>(() => passage.blanks.map(() => ''))
+  const [active, setActive] = useState(order[0])
+  const input = useRef<HTMLInputElement>(null)
+  const pick = (b: number) => { setActive(b); input.current?.focus() }
+  const nextBlank = values[active].trim() ? nextEmptyBlank(passage, values, active) : undefined
   const [reference, setReference] = useState<string | null>(null)
   const [checks, setChecks] = useState<AnswerCheck[] | null>(null)
   const accent = useLiveQuery(getSettings)?.accent ?? 'US'
@@ -364,20 +367,18 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
       <p className="eyebrow">{icon} {title}</p>
       <p className="muted">Pergunta {number} de {total}</p>
       <div className="card study">
-        <PassageWindow key={checks ? 'answered' : 'asking'} pt={checks ? passage.pt : undefined}>
-          <PassageText passage={passage} values={values} results={checks?.map((c) => c !== 'wrong')} />
+        <PassageWindow key={checks ? 'answered' : 'asking'}>
+          <PassageText passage={passage} values={values} active={checks ? undefined : active} onPick={checks ? undefined : pick}
+            results={checks?.map((c) => c !== 'wrong')} translation={checks ? 'full' : undefined} hideVerses={!checks} />
         </PassageWindow>
         {dev && !checks && <p className="dev-note">🛠️ Resposta: {order.map((b) => passage.blanks[b].answer).join(' · ')} · {passage.reference}</p>}
         {!checks ? (
-          <form id="passage-answer" className="typing passage-inputs" onSubmit={(e) => guard(e, () => { if (reference) void submit() })}>
-            {order.map((b) => (
-              <label key={b} className="passage-field">
-                <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} />
-                <input autoCapitalize="off" autoCorrect="off" spellCheck={false} value={values[b]}
-                  onChange={(e) => setValues((all) => all.map((x, i) => (i === b ? e.target.value : x)))}
-                  placeholder={`${numbers[b]} · …`} aria-label={`Lacuna ${numbers[b]}`} />
-              </label>
-            ))}
+          <form id="passage-answer" className="typing passage-inputs" onSubmit={(e) => {
+            if (nextBlank !== undefined) { e.preventDefault(); pick(nextBlank) }
+            else guard(e, () => { if (reference) void submit() })
+          }}>
+            <BlankFields passage={passage} values={values} active={active} onActive={pick} inputRef={input}
+              onType={(b, v) => setValues((all) => all.map((x, i) => (i === b ? v : x)))} />
             <span className="block-label">Qual é a referência?</span>
             <div className="choices">
               {question.references!.map((r) => (
@@ -398,7 +399,7 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
             </div>
           </div>
         )}
-        {!checks && <div className="sticky-action"><button className="primary" type="submit" form="passage-answer" disabled={!reference}>Responder</button></div>}
+        {!checks && <div className="sticky-action"><button className="primary" type="submit" form="passage-answer" disabled={nextBlank === undefined && !reference}>{nextBlank !== undefined ? 'Próxima lacuna' : 'Responder'}</button></div>}
       </div>
     </section>
   )

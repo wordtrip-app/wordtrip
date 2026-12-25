@@ -157,6 +157,8 @@ export interface Passage {
   pt: string
   /** Each blank is the first time its word appears in `text` (word boundary, same case). */
   blanks: PassageBlank[]
+  /** How each verse after the first starts, in `text` and in `pt` (passages of several verses). */
+  verseStarts?: [text: string[], pt: string[]]
 }
 
 export interface PassageBlank {

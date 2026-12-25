@@ -9,8 +9,9 @@
   --red: #dc2626;
   --yellow: #ca8a04;
   --green: #16a34a;
-  --owned: #ccfbf1;
-  --owned-text: #115e59;
+  --owned: #e3ede6;
+  --owned-text: #3a5f50;
+  --panel: #f1f5f4;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
@@ -26,8 +27,9 @@
     --primary: #2dd4bf;
     --primary-text: #042f2e;
     --border: #1e293b;
-    --owned: #134e4a;
-    --owned-text: #99f6e4;
+    --owned: #20332e;
+    --owned-text: #b5cfc3;
+    --panel: #0c1526;
     color-scheme: dark;
   }
 }
@@ -39,8 +41,9 @@
     --primary: #2dd4bf;
     --primary-text: #042f2e;
     --border: #1e293b;
-    --owned: #134e4a;
-    --owned-text: #99f6e4;
+    --owned: #20332e;
+    --owned-text: #b5cfc3;
+    --panel: #0c1526;
     color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -86,23 +89,38 @@ button:disabled, .button.disabled { opacity: 0.5; cursor: default; }
 .gap-ok { color: var(--green); border-color: var(--green); }
 .gap-wrong { color: var(--red); border-color: var(--red); }
 /* Bible passages: numbered blanks, the active one in yellow (alternatives and Dica act on it). */
-.passage-text { line-height: 1.9; }
 .gap-number { font-size: 0.7em; margin-left: 2px; color: var(--muted); letter-spacing: 0; }
 .gap[role="button"] { cursor: pointer; }
 .gap-active { background: #fef3c7; color: #0f172a; border-color: #d97706; border-radius: 4px; }
 .passage-inputs { gap: 8px; }
-.passage-inputs input.input-active { border-color: #d97706; box-shadow: 0 0 0 2px #fde68a; }
+.passage-inputs input { font-size: 1rem; padding: 9px 12px; }
+.passage-inputs input.input-active { border-color: #d97706; box-shadow: 0 0 0 2px color-mix(in srgb, #fbbf24 45%, transparent); }
 .choice.choice-picked { border-color: var(--primary); font-weight: 700; }
-.passage-field { display: flex; flex-direction: column; gap: 4px; }
-.passage-meaning { font-size: 0.92rem; line-height: 1.35; }
+.passage-field { display: flex; flex-direction: column; gap: 6px; }
+.passage-field .choices { margin: 0; }
+.passage-field .choice { padding: 8px; font-size: 0.95rem; }
+.passage-meaning { font-size: 0.9rem; line-height: 1.35; }
 .passage-meaning .pt-line { display: block; }
-.passage-ref { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1rem; line-height: 1.35; white-space: nowrap; }
+.blank-tabs { display: flex; gap: 6px; }
+.blank-tabs button { flex: 1; padding: 6px; font-size: 0.84rem; border-radius: 10px; border: 1px solid var(--border); background: none; color: var(--muted); }
+.blank-tabs button.on { background: #fef3c7; border-color: #d97706; color: #0f172a; font-weight: 600; }
+.passage-tools { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px; align-items: center; }
+.passage-tools button:not(.info-trigger) { padding: 8px 4px; font-size: 0.86rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.passage-ref { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.95rem; line-height: 1.35; white-space: nowrap; }
+.passage-ref .muted { font-size: 1em; }
 .passage-ref .audio-pair { flex: none; margin-left: -5px; }
-/* The passage scrolls inside its window, so a long text or its translation never stretches the page. */
-.passage-window { position: relative; max-height: max(8rem, 34dvh); overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px; margin: 4px 0;
-  border: 1px solid var(--border); border-radius: 10px; }
-.passage-window.roomy { min-height: 8rem; }
-.passage-window .passage-text { margin: 0 0 6px; }
+/* The passage scrolls inside its window (a slightly darker panel), so a long text or its translation
+   never stretches the page. The handle at the bottom changes the height. */
+.passage-window { margin: 4px 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.passage-scroll { max-height: max(6rem, 32dvh); overflow-y: auto; overscroll-behavior: contain; padding: 8px 12px; }
+.passage-verse { position: relative; padding-left: 20px; }
+.passage-verse.no-number { padding-left: 0; }
+.passage-verse + .passage-verse { margin-top: 6px; }
+.study .passage-verse .sentence { margin: 0; font-size: 1rem; line-height: 1.65; text-align: justify; hyphens: auto; }
+.study .passage-verse .pt-line { margin: 0; text-align: justify; hyphens: auto; font-size: 0.88rem; line-height: 1.45; }
+.verse-number { position: absolute; left: 0; top: 0.35em; font-size: 0.72rem; line-height: 1.5; font-weight: 700; color: var(--primary); }
+.passage-grip { display: grid; place-items: center; height: 24px; border-top: 1px solid var(--border); cursor: ns-resize; touch-action: none; }
+.passage-grip span { width: 36px; height: 4px; border-radius: 999px; background: var(--muted); opacity: 0.55; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; }
 .tools button { flex: 1; padding: 8px; font-size: 0.9rem; background: var(--hero-bg); }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -545,8 +563,25 @@ button.bar-button { width: 100%; height: 12px; padding: 0; border: 0; }
 .shop-search .suggestions { margin-top: 6px; }
 .shop-search a.suggestion { color: var(--text); text-decoration: none; }
 .shop-hit-word { display: block; font-size: 0.9rem; }
-.shop-balance { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-.shop-balance-number { font-size: 1.8rem; font-weight: 700; }
+.shop { gap: 10px; }
+.shop .shop-search { margin-bottom: 0; }
+.shop-status { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shop-status > * { display: flex; align-items: center; gap: 7px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; line-height: 1.2; text-align: left; }
+.shop-status .status-icon, .shelf-icon { font-size: 1.35rem; }
+.shop-status strong { display: block; white-space: nowrap; }
+.shop-status small { color: var(--muted); font-size: 0.76rem; }
+.status-buy { margin-left: auto; padding: 4px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--primary); font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.shop-tire { padding: 12px 14px; }
+.shop-tire p { margin-top: 0; }
+.shop-luggage { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 14px; background: var(--owned); color: var(--owned-text); text-decoration: none; font-weight: 600; }
+.shop-luggage small { font-weight: 400; font-size: 0.84rem; }
+.shop details.shelf { padding: 10px 14px; border-radius: 14px; }
+.shop details.shelf > summary { display: flex; align-items: center; gap: 10px; list-style: none; }
+.shop details.shelf > summary::-webkit-details-marker { display: none; }
+.shop details.shelf > summary::after { content: '▸'; margin-left: auto; color: var(--muted); }
+.shop details.shelf[open] > summary::after { content: '▾'; }
+.shop details.shelf > summary h2 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.shop details.shelf > summary h2 small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 .shop-message { font-weight: 600; color: var(--primary); }
 .shelf-locked { opacity: 0.75; }
 .packs { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 16px; }

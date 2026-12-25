@@ -427,6 +427,10 @@ Mapa das Américas em estilo de parque de diversões (imagens em `public/mapa/`)
 - **Explicações** com ⓘ (`InfoIcon`/`Info`): tocar abre um balão; nada de textos longos soltos. O
   balão é igual nos dois temas: painel cinza-claro (#f1f5f9), texto escuro e links no verde do tema
   claro, mesmo com o app no escuro.
+- **Página da lojinha**, de cima para baixo: 🔎 busca, dois painéis pequenos lado a lado (⛽ para gastar e
+  🛞 estepes; tocar no estepe abre a explicação e a compra), 🧳 Bagageiro em verde pastel (`--owned`) e as
+  prateleiras fechadas, cada uma com ícone, nome, quantos pacotes estão à venda e o preço
+  (`ShelfSummary`). Assim as prateleiras já aparecem ao abrir a página.
 - **Prateleiras da lojinha:** o ⓘ do título "🏪 Lojinha do posto" guarda o resumo da página, "📦 Cada
   pacote tem 30 palavras", a regra dos níveis e "📖 Ver no manual →" (tópico Lojinha). Cada pacote
   ou baralho: círculo de 64 px com a imagem (modo desenvolvedor; fora dele, o emoji no lugar) e, ao
