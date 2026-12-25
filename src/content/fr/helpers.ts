@@ -1,4 +1,4 @@
-import type { Cefr, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import type { Cefr, Explanation, ExplanationBlock, ExplanationRow, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
 import { rememberGender } from './forms.ts'
 import { frenchIpa } from './ipa.ts'
 
@@ -18,6 +18,9 @@ const TENSES = {
 export const x = (text: string, answer: string, pt: string, tense: keyof typeof TENSES = 'p', more: Pick<GapSentence, 'accepted' | 'wrong'> = {}): GapSentence =>
   ({ text, answer, pt, tense: TENSES[tense], ...more })
 
+/** A block of the "💬 Explicação": a title, a short text and examples with audio, `['je **parle**', 'eu falo']`. */
+export const block = (title: string, text: string, rows: ExplanationRow[]): ExplanationBlock => ({ title, text, rows })
+
 interface FrenchFields {
   definition: string
   definitionPt: string
@@ -33,7 +36,7 @@ interface FrenchFields {
   topics: Topic[]
   /** Sense number, for words with several. */
   n?: number
-  note?: string
+  explanation: Explanation
 }
 
 /** Builds the French senses of a level, with ids like `fr:maison:n:1`; the IPA comes from the spelling (ipa.ts). */
@@ -57,6 +60,6 @@ export const frenchSense = (cefr: Cefr) => (lemma: string, pos: PartOfSpeech, f:
     relatedPt: { ...f.synonyms, ...(f.antonym && { [f.antonym[0]]: f.antonym[1] }) },
     topics: f.topics,
     area: 'general',
-    note: f.note,
+    explanation: f.explanation,
   }
 }

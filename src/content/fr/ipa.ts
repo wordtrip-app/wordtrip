@@ -84,12 +84,19 @@ function wordIpa(word: string): string {
 }
 
 /** What changes in Quebec, on top of the pronunciation of France. */
-const quebec = (ipa: string) => ipa
+export const quebec = (ipa: string) => ipa
   .replace(/t(?=[iyjɥ])/g, 'ts').replace(/d(?=[iyjɥ])/g, 'dz')
   .replace(/([iyu])(?=[pbtdkɡfslmnɲʃ]+$)/, (v) => ({ i: 'ɪ', y: 'ʏ', u: 'ʊ' })[v]!)
 
 /** Short words that join the next one: l'école is said as one word. */
 const APOSTROPHE = /^((?:[cdjlmnst]|(?:jus|lors|puis|quel)?qu)['’])(.+)$/i
+
+/** The last consonant of a verb wakes up before its pronoun: fait-il /fɛtil/, vas-y /vazi/. */
+function joinInverted(verb: string, pronoun?: string): string {
+  if (!pronoun) return ''
+  if (/^(?:ils?|elles?|on)$/.test(pronoun) && /[td]$/.test(verb) && verb !== 't') return 't'
+  return /^(?:y|en)$/.test(pronoun) && /[sz]$/.test(verb) ? 'z' : ''
+}
 
 function tokenIpa(token: string, accent: FrenchAccent): string {
   const joined = token.match(APOSTROPHE)
@@ -98,11 +105,19 @@ function tokenIpa(token: string, accent: FrenchAccent): string {
     return ({ qu: 'k', c: 's', j: 'ʒ', jusqu: 'ʒysk', lorsqu: 'lɔʁsk', puisqu: 'pɥisk', quelqu: 'kɛlk' }[start] ?? start) + tokenIpa(joined[2], accent)
   }
   const parts = Object.hasOwn(IPA_EXCEPTIONS, token.toLowerCase()) ? [token] : token.split('-')
-  return parts.filter(Boolean).map((p) => (accent === 'quebec' ? quebec(wordIpa(p)) : wordIpa(p))).join('')
+  return parts.filter(Boolean).map((p, i, all) => {
+    // est-ce /ɛs/, a-t-il /atil/.
+    const said = i > 0 && p === 'ce' ? 's' : p === 't' ? 't' : wordIpa(p)
+    return (accent === 'quebec' ? quebec(said) : said) + joinInverted(p, all[i + 1])
+  }).join('')
 }
 
 /** Consonants that are said only before a vowel (liaison) in the words that always join the next one. */
-const LIAISON: Record<string, string> = { les: 'z', des: 'z', ces: 'z', mes: 'z', tes: 'z', ses: 'z', nos: 'z', vos: 'z', nous: 'z', vous: 'z', ils: 'z', elles: 'z', un: 'n', on: 'n', mon: 'n', ton: 'n', son: 'n' }
+const LIAISON: Record<string, string> = { les: 'z', des: 'z', ces: 'z', mes: 'z', tes: 'z', ses: 'z', nos: 'z', vos: 'z', nous: 'z', vous: 'z', ils: 'z', elles: 'z', un: 'n', on: 'n', mon: 'n', ton: 'n', son: 'n',
+  en: 'n', aucun: 'n', rien: 'n', aux: 'z', deux: 'z', trois: 'z', très: 'z', dans: 'z', chez: 'z', sans: 'z', sous: 'z', leurs: 'z', quels: 'z', quelles: 'z', quelques: 'z', plusieurs: 'z',
+  autres: 'z', petits: 'z', petites: 'z', grands: 'z', grandes: 'z', vieux: 'z', beaux: 'z', belles: 'z', petit: 't', grand: 't', tout: 't', quand: 't', "c'est": 't' }
+/** No liaison before these: "un et deux". */
+const NO_LIAISON = /^(?:et|ou|à)$/
 
 /** The IPA of a word or phrase, without slashes: "les enfants" → lez‿ɑ̃fɑ̃. */
 export function frenchIpa(text: string, accent: FrenchAccent): string {
@@ -110,6 +125,6 @@ export function frenchIpa(text: string, accent: FrenchAccent): string {
   return words.map((w, i) => {
     const link = LIAISON[w.toLowerCase()]
     const next = words[i + 1]
-    return tokenIpa(w, accent) + (next === undefined ? '' : link && elides(next) ? `${link}‿` : ' ')
+    return tokenIpa(w, accent) + (next === undefined ? '' : link && elides(next) && !NO_LIAISON.test(next.toLowerCase()) ? `${link}‿` : ' ')
   }).join('')
 }

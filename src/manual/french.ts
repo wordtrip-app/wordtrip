@@ -21,6 +21,7 @@ export const FRENCH_EDITS: Record<string, [from: string, to: string][]> = {
   provas: [['Erro de forma (-s, -ed…)', 'Erro de forma (o verbo em outra pessoa ou tempo, o gênero, o plural)']],
   card: [
     ['a definição em inglês e', 'a definição em francês e'],
+    ['o outro sotaque, nota de uso,', 'o outro sotaque,'],
     ['plural especial (life → lives, incontáveis)', 'o gênero e o plural dos substantivos (une maison, des maisons)'],
     ['comparação dos adjetivos (big → bigger → the biggest)', 'as formas dos adjetivos (nouveau, nouvelle, nouvel)'],
   ],
@@ -43,6 +44,9 @@ const TYPED_ANSWER = [
   'Pode digitar o artigo junto: **la maison** vale por maison. Mas **le maison** é erro de gênero, e a correção mostra o certo.',
 ]
 
+/** The fold that only the French card has, at the end of the topic of the card. */
+const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, ensina o que engana quem fala português: um bloco por ideia, com exemplos para ouvir (🔊 e 🐢) e o som escrito (IPA). Toque no título para fechar ou abrir: o app lembra a sua escolha.'
+
 /** A topic of the manual as the French course shows it. */
 export function inFrench(topic: ManualTopic): ManualTopic {
   if (NOT_YET.includes(topic.id)) {
@@ -52,7 +56,7 @@ export function inFrench(topic: ManualTopic): ManualTopic {
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {
     ...topic,
-    bullets: [...topic.bullets.map(edit), ...(topic.id === 'nota' ? TYPED_ANSWER : [])],
+    bullets: [...topic.bullets.map(edit), ...(topic.id === 'nota' ? TYPED_ANSWER : topic.id === 'card' ? [EXPLANATION] : [])],
     ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
   }
 }

@@ -8,6 +8,7 @@ import { db, getSettings, type Accent, type StudyCard } from '../db/db.ts'
 import { checkBest, hintFor, looksLikeSlip, type AnswerCheck } from '../study/answer.ts'
 import { grammarTip, letterDiff } from '../study/grammarTip.ts'
 import { useActiveTime } from '../study/activeTime.ts'
+import ExplanationFold from '../components/ExplanationFold.tsx'
 import { PomodoroChip, RestStop } from '../components/Pomodoro.tsx'
 import { usePomodoro } from '../study/usePomodoro.ts'
 import { markExerciseDone, markSessionDone } from '../study/practice.ts'
@@ -504,6 +505,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
             <p className="definition-after"><TappableText text={sense.definition} onWord={setLookup} /></p>
             {definitionPt}
           </div>
+          <ExplanationFold sense={sense} accent={accent} />
 
           <details className="more-word" open={moreOpen} onToggle={(e) => rememberMore((e.target as HTMLDetailsElement).open)}>
             <summary>Mais sobre a palavra</summary>

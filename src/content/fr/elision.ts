@@ -8,6 +8,7 @@ const NO_ELISION = /^(?:onze|onzième|oui|ouistiti|un$|y[aeo])/
 /** Whether the word before this one is shortened (l'ami, j'habite), or is not (le héros, le yaourt). */
 export function elides(word: string): boolean {
   const w = word.toLowerCase()
+  if (w === 'yeux') return true
   if (NO_ELISION.test(w) && w !== 'un') return false
   if (w.startsWith('h')) return !H_ASPIRE.test(w)
   return /^[aeiouyàâäéèêëîïôöùûüœæ]/.test(w)

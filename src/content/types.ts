@@ -144,11 +144,30 @@ export interface Sense {
   kind?: 'phrase' | 'dialogue' | 'passage'
   /** A short tip (how a phrase is used, a common trap), shown after answering. */
   note?: string
+  /** French cards, in place of the note: the "💬 Explicação" fold. */
+  explanation?: Explanation
   /** Only for mini-dialogues. */
   dialogue?: Dialogue
   /** Only for Bible passages (shop packs Bíblia 1 to 5): the sense is the passage's new word. */
   passage?: Passage
 }
+
+/** The "💬 Explicação" of a French card, in Portuguese. In every text, `**…**` is shown in bold. */
+export interface Explanation {
+  /** What the learner needs to know, in one or two sentences. */
+  lead: string
+  /** One idea per block. */
+  blocks: ExplanationBlock[]
+}
+
+export interface ExplanationBlock {
+  title: string
+  text: string
+  rows: ExplanationRow[]
+}
+
+/** An example with audio; `ipa` only when the spelling can't tell it (the "six" of "six amis"). */
+export type ExplanationRow = [french: string, pt: string, ipa?: string]
 
 /**
  * A Bible passage card: the text with up to two blanks, in the order they appear. One blank is the

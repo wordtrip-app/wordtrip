@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import ExplanationFold from '../components/ExplanationFold.tsx'
 import AudioPair from '../components/AudioPair.tsx'
 import OtherPronunciation from '../components/OtherPronunciation.tsx'
 import RelatedWords from '../components/RelatedWords.tsx'
@@ -76,6 +77,7 @@ export default function CardView() {
             {sense.definitionPt && <p className="pt-line">{sense.definitionPt}</p>}
           </div>
         )}
+        <ExplanationFold sense={sense} accent={accent} />
         {sense.note && <p className="muted">💬 {sense.note}</p>}
         {sense.forms && <VerbFormsTable lemma={sense.lemma} forms={sense.forms} accent={accent} />}
         <WordFormsTable sense={sense} accent={accent} />
