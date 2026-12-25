@@ -12,6 +12,9 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 "Desafio N", a medalha da melhor nota ao lado do assunto e uma linha cinza com a nota ou o progresso (ver docs/03). Treinos livres têm quantidade escolhida: mínimo 10
 (ou tudo, se houver menos), máximo o disponível, até 50 (`roundSize.ts`).
 
+**Espanhol:** as mesmas trilhas, com conteúdo próprio em subpastas `es/`; o que muda está em
+[11-espanhol.md](11-espanhol.md), seção Autoescola.
+
 ## 🚗 Autoescola e CNH (`src/school/`)
 
 - Para quem se declarou "do zero" ou "pré-iniciante": o mapa fica trancado (cidades com cadeado)

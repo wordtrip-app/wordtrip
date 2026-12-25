@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db, DEFAULT_SETTINGS, type SchoolLesson } from '../db/db.ts'
-import { mainWords } from './deck.ts'
+import { mainWords } from './ways.ts'
 import { phraseIpa } from './ipa.ts'
 import { answerNumberCard, resetOldNumbersTrail, saveNumberBoss } from './store.ts'
 import {

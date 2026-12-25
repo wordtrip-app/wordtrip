@@ -6,6 +6,7 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import type { Accent } from '../db/db.ts'
 import { isRight, TOPICS, type GrammarMode, type GrammarQuestion as Question } from '../grammar/exercises.ts'
 import { NOTHING, RULE_TOPICS } from '../grammar/rules.ts'
+import { isSpanish } from '../language.ts'
 import { recordPractice } from '../study/practice.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
@@ -50,7 +51,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
       {result === null ? (choosing ? (
         <div className="ipa-options">
           {question.options.map((o) => (
-            <button key={o} className="choice" onClick={() => submit(o)}>{o === NOTHING ? 'sem artigo' : o}</button>
+            <button key={o} className="choice" onClick={() => submit(o)}>{answerLabel(o)}</button>
           ))}
         </div>
       ) : (
@@ -100,5 +101,6 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
   )
 }
 
-const answerLabel = (answer: string) => (answer === NOTHING ? 'sem artigo' : answer)
+/** "No word at all": an article in English, the a before people in Spanish. */
+const answerLabel = (answer: string) => (answer !== NOTHING ? answer : isSpanish ? 'sem preposição' : 'sem artigo')
 

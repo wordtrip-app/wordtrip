@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -161,7 +162,7 @@ function WordCard({ q, accent, onAnswer, onNext, last }: { q: WordQ; accent: Acc
   }
   return (
     <div className="card study">
-      {q.kind === 'see-pt' && <><p className="definition">Como se diz em inglês?</p><p className="big-prompt school-prompt"><span aria-hidden="true">{q.word.emoji}</span> {q.word.pt}</p></>}
+      {q.kind === 'see-pt' && <><p className="definition">Como se diz em {COURSE.name}?</p><p className="big-prompt school-prompt"><span aria-hidden="true">{q.word.emoji}</span> {q.word.pt}</p></>}
       {q.kind === 'see-en' && <><p className="definition">O que significa?</p><p className="big-prompt school-prompt">{q.word.en}</p></>}
       {q.kind === 'listen' && (
         <>

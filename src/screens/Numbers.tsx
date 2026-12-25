@@ -34,6 +34,8 @@ import { checkAnswer } from '../study/answer.ts'
 import { canSpeak, speak, speakWays, secondIcon, secondLabel } from '../study/speech.ts'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { timeUntil } from '../study/when.ts'
+import { waysOf, WAY_WORD } from '../numbers/ways.ts'
+import { COURSE } from '../language.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
@@ -93,7 +95,7 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
       <h1 className="page-title">🔢 Trilha dos números <InfoIcon>6 desafios (Números, Preços, Horas, Datas, Medidas e Contas), cada um aberto ao vencer o anterior. Cada nível é um baralho de 30 cards com semáforo; com 24 em 🟡 ou 🟢, aparece o mini chefão do nível. Vencendo os 6, abre o Chefão dos números.</InfoIcon></h1>
-      <MoreText>Números, horas, datas, preços, medidas e contas em inglês, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o mini chefão ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
+      <MoreText>Números, horas, datas, preços, medidas e contas em {COURSE.name}, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o mini chefão ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
       {NUMBER_CHALLENGES.map((c) => <ChallengeBlock key={c.number} challenge={c} isOpen={isOpen} early={early} lessons={lessons} cards={cards} dev={dev} />)}
       <div className={`card ipa-stage ${finalReady ? '' : 'locked'}`}>
         <h2>{finalReady ? FINAL_BOSS.icon : '🔒'} {FINAL_BOSS.name}</h2>
@@ -402,7 +404,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
 
   const ipa = phraseIpa(exercise.words, accent)
   const otherIpa = phraseIpa(exercise.words, other)
-  const ways = exercise.words.split(', or ')
+  const ways = waysOf(exercise.words)
   const pt = exercise.pt ?? portugueseFor(exercise.reveal ?? exercise.shown) ?? portugueseFor(exercise.answer)
   const autoRated = auto && rate && answered ? numberAutoRating(numberGradeInput(result === true, exercise.mode === 'type', typo)) : null
   const chosen: NumberRating = autoRated ? autoRated.rating : result ? rating : 'wrong'
@@ -481,7 +483,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
           <div className="word-hero">
             {ways.map((way, i) => (
               <div key={i}>
-                {i > 0 && <p className="muted way-or">ou (or)</p>}
+                {i > 0 && <p className="muted way-or">ou ({WAY_WORD})</p>}
                 <p className="lemma number-words">{way}</p>
               </div>
             ))}

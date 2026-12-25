@@ -1,13 +1,15 @@
 import { createEmptyCard, Rating } from 'ts-fsrs'
 import type { Accent, IpaCard } from '../db/db.ts'
 import { scheduleFsrs } from '../study/scheduler.ts'
+import { isSpanish } from '../language.ts'
+import { SPANISH_CONFUSABLE } from './es/sounds.ts'
 import { MINIMAL_PAIRS, soundById, SOUNDS, type Example, type Sound } from './sounds.ts'
 
 // Ear training with spaced repetition: every IPA sound is a card scheduled by FSRS.
 // Questions always show IPA symbols in large type, so the learner links symbol ↔ sound.
 
 /** Sounds that are easy to mix up, used to build wrong options. */
-export const CONFUSABLE: Record<string, string[]> = {
+const ENGLISH_CONFUSABLE: Record<string, string[]> = {
   'i-long': ['i-short', 'e'], 'i-short': ['i-long', 'e'], e: ['ae', 'i-short'], ae: ['e', 'uh', 'a-long'],
   'a-long': ['uh', 'ae', 'o-long'], 'o-short': ['o-long', 'uh', 'a-long'], 'o-long': ['ou', 'er', 'a-long'],
   'u-short': ['u-long', 'uh'], 'u-long': ['u-short', 'ou'], uh: ['ae', 'a-long', 'o-long'], er: ['o-long', 'uh', 'e'],
@@ -18,6 +20,8 @@ export const CONFUSABLE: Record<string, string[]> = {
   ch: ['sh', 'j'], j: ['ch', 'zh'], sh: ['ch', 'zh', 's'], zh: ['j', 'sh'], w: ['v', 'l'], y: ['j', 'zh'], v: ['w'],
   'p-k': ['t-d'], s: ['z', 'sh', 'th-voiceless'], z: ['s', 'zh'],
 }
+
+export const CONFUSABLE = isSpanish ? SPANISH_CONFUSABLE : ENGLISH_CONFUSABLE
 
 export const NEW_SOUNDS_PER_SESSION = 4
 export const SESSION_SIZE = 10

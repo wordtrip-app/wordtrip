@@ -46,8 +46,14 @@ const PARTS: Feature[] = [
   { id: 'export', icon: '📤', name: 'Exportar para Excel e SQL', about: 'Os seus dados de estudo em planilha ou banco de dados, para analisar do seu jeito.', to: '/ajustes', visible: 'en:a1:01', opens: 'en:a1:07' },
 ]
 
+/** What changes in the Spanish course. */
+const SPANISH_ABOUT: Partial<Record<FeatureId, string>> = {
+  wildcards: 'Os outros sentidos de hacer, tener, echar e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
+  ipa: 'Os sons do espanhol comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
+}
+
 /** The parts, with their milestones on the route of the language being studied. */
-export const FEATURES: Feature[] = PARTS.map((f) => ({ ...f, visible: routeId(f.visible), opens: routeId(f.opens) }))
+export const FEATURES: Feature[] = PARTS.map((f) => ({ ...f, about: (isSpanish && SPANISH_ABOUT[f.id]) || f.about, visible: routeId(f.visible), opens: routeId(f.opens) }))
 
 /** What the trip has reached: the driving licence and the beaten bosses. */
 export interface TripState {
@@ -59,8 +65,8 @@ export interface TripState {
 
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
-  // Only travelers who start from zero take the CNH exam; the others start with it. The Spanish
-  // course has no Autoescola yet, so everyone starts with it there.
+  // Only travelers who start from zero take the CNH exam; the others start with it. In the
+  // Spanish course the CNH is optional: everyone starts with the map open.
   const license = isSpanish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))
   return { license, beaten }
 }
@@ -95,8 +101,8 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
-/** The parts that work without content of their own, so the Spanish course has them too. */
-const IN_SPANISH: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export']
+/** The parts the Spanish course has: the ones that need no content of their own and the Autoescola trails. */
+const IN_SPANISH: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export', 'numbers', 'directions', 'wildcards', 'ipa', 'dictation', 'grammar']
 
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isSpanish || IN_SPANISH.includes(f.id)))
@@ -132,7 +138,7 @@ export function ipaStageMilestone(stageIndex: number): Milestone {
  * When each grammar topic is recommended inside 📝 Gramática (every topic is open; before this
  * point the topic shows "Recomendado ao…"). Topics not listed have no recommendation.
  */
-export const GRAMMAR_TOPIC_OPENS: Record<string, Milestone> = {
+const ENGLISH_TOPIC_OPENS: Record<string, Milestone> = {
   // Tempos verbais
   'present-simple': 'start', 'present-negative': 'start', 'present-continuous': 'en:a1:05', 'past-simple': 'en:a1:08',
   'future-will': 'en:a1:12', 'going-to': 'en:a2:06', 'present-perfect': 'en:a2:12',
@@ -145,7 +151,23 @@ export const GRAMMAR_TOPIC_OPENS: Record<string, Milestone> = {
   'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start',
 }
 
-export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPENS[topic] ?? 'en:a1:02'
+/** The Spanish topics, near the first cities whose sentences use them. */
+const SPANISH_TOPIC_OPENS: Record<string, Milestone> = {
+  // Tempos verbais
+  'presente': 'start', 'presente-irregular': 'start', 'gerundio': 'es:a1:04', 'ir-a': 'es:a1:06', 'preterito': 'es:a1:08', 'imperfecto': 'es:a2:01',
+  'futuro': 'es:a2:05', 'perfecto': 'es:a2:08', 'imperativo': 'es:b1:01', 'subjuntivo': 'es:b1:04', 'condicional': 'es:b1:12',
+  // Regrinhas
+  'gender': 'start', 'articles': 'start', 'plural': 'start', 'ser-estar': 'es:a1:02', 'hay-estar': 'es:a1:03', 'muy-mucho': 'es:a1:04', 'possessive': 'es:a1:05', 'gustar': 'es:a1:06',
+  'apocope': 'es:a1:09', 'prepositions': 'es:a1:12', 'por-para': 'es:a2:02', 'comparative': 'es:a2:04', 'tu-usted': 'es:a2:06', 'indefinite': 'es:a2:08', 'pronouns': 'es:a2:11',
+  // Conectivos
+  'link-basic': 'start', 'link-sequence': 'es:a1:12', 'link-contrast': 'es:a2:07', 'link-talk': 'es:a2:12', 'link-formal': 'es:b1:12',
+  // Armadilhas: useful from day one
+  'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start', 'country-words': 'start',
+}
+
+export const GRAMMAR_TOPIC_OPENS = isSpanish ? SPANISH_TOPIC_OPENS : ENGLISH_TOPIC_OPENS
+
+export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPENS[topic] ?? routeId('en:a1:02')
 
 /** The route cities whose boss the traveler still has to beat to reach a milestone ("Faltam 2 cidades"). */
 export function citiesUntil(m: Milestone, trip: TripState, homeCity?: string): string[] {

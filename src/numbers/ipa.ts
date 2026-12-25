@@ -1,4 +1,6 @@
+import { spanishIpa } from '../content/es/ipa.ts'
 import type { Accent } from '../db/db.ts'
+import { isSpanish } from '../language.ts'
 
 // IPA for every word the numbers trail says (numbers, ordinals, times, prices, dates, measures,
 // math and colors), so a whole answer can be shown with its pronunciation. [US, UK]; one value = both.
@@ -69,6 +71,11 @@ export function wordIpa(word: string, accent: Accent): string | undefined {
  * keeping the commas. Null when a word is missing, so a half-written line is never shown.
  */
 export function phraseIpa(text: string, accent: Accent): string | null {
+  if (isSpanish) {
+    // A whole sentence (the quiz cards) goes without it, like in English.
+    if (/[.?!]$/.test(text)) return null
+    return text.split(/\s*,\s*/).map((chunk) => spanishIpa(chunk, accent === 'UK' ? 'spain' : 'latin')).join(', ') || null
+  }
   const parts: string[] = []
   for (const chunk of text.split(/\s*,\s*/)) {
     const words = chunk.split(/[\s-]+/).map((w) => w.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '')).filter(Boolean)

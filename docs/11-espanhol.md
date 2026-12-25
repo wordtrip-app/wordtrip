@@ -3,8 +3,8 @@
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
 80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
-do B2), as quatro Aduanas, o Chefão Final e os 73 pacotes da lojinha**, só no modo desenvolvedor. As 80 cidades vieram primeiro,
-porque são a base do resto; a Autoescola, o Painel, as imagens e o mapa vêm agora, só com
+do B2), as quatro Aduanas, o Chefão Final, os 73 pacotes da lojinha e a Autoescola inteira**, só no modo desenvolvedor.
+As 80 cidades vieram primeiro, porque são a base do resto; o Painel, as imagens e o mapa vêm agora, só com
 ordem do dono do projeto.
 
 **Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
@@ -68,8 +68,8 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - Marcos no código seguem escritos com `en:a1:05`; `routeId()` troca o prefixo. "É cidade da rota?"
   se pergunta a `isCityId()`.
 - Página que ainda não tem conteúdo em espanhol fica dentro de `EnglishOnly` (`App.tsx`), que mostra
-  "🚧 Em preparo". Ao criar o conteúdo, tire a página de lá. Enquanto não há Autoescola em espanhol,
-  a CNH conta como tirada e a prova de nivelamento não é oferecida.
+  "🚧 Em preparo". Ao criar o conteúdo, tire a página de lá. A **CNH é opcional** (conta como tirada: um
+  brasileiro já lê as frases da primeira cidade) e a prova de nivelamento não é oferecida.
 
 ## Conteúdo (`src/content/es/`)
 
@@ -80,6 +80,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('B1')` (o nível) e `x(...)` de `helpers.ts` |
 | `phrases/<nível>-<cidade>.ts` | frases do dia a dia, mini-diálogos e conversas do chefão (a partir da cidade 22) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)` e `passage(...)` de `packs/helpers.ts` |
+| `wildcards/<verbo>.ts` | os 8 desafios das Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts` | plural, feminino, forma curta (buen) e a forma pedida pela frase |
 | `english.ts`, `englishIpa.ts` | a palavra em inglês do card: o que falar e o IPA americano (tabela gerada por `scripts/build-english-ipa.mjs`) |
@@ -151,6 +152,30 @@ Os 73 temas do inglês ganham versão em espanhol, **todos prontos (v1.224)**: �
 - **Pacote novo:** arquivo em `packs/`, importe em `packs/index.ts`, verbos em `VERBS`, nomes sem plural em `COLLECTIVE`
   ou só no plural em `PLURAL_ONLY`, rode `build-english-ipa.mjs` e os testes.
 
+## Autoescola
+
+As sete trilhas estão prontas (v1.225). As regras, telas e chefões são os do inglês ([04-trilhas-e-praticas.md](04-trilhas-e-praticas.md));
+o conteúdo é próprio e fica numa subpasta `es/` de cada trilha (`src/numbers/es/`…). O módulo da trilha escolhe pelo
+idioma e exporta com os mesmos nomes. Nos dados, o campo `en` quer dizer "a palavra no idioma estudado". Os ids dos
+desafios são os do inglês quando o assunto é o mesmo: o banco é outro, então o progresso não se mistura.
+
+- **Habilitação:** 10 aulas (alfabeto com ñ, ser e estar no lugar do to be) e a prova da CNH, sem trancar o mapa.
+- **Números:** os mesmos 11 baralhos. O preço segue o sotaque (peso ou euro). Horas e preços têm mais de uma forma certa:
+  `numbers/ways.ts` guarda todas e aceita qualquer uma. "Conversões" virou **Medidas 2: na feira e na estrada** (libra de meio
+  quilo, cuadra, números de sapato), porque os países do espanhol já usam o sistema métrico.
+- **Direções:** os mesmos 5 mapas e desenhos, com palavras, rotas e nomes de lugares em espanhol.
+- **Gramática:** 35 desafios próprios: 11 tempos (o subjuntivo entra), 15 regrinhas, 5 conectivos e 4 armadilhas, com
+  🌎 Palavras perigosas por país. Tú, usted e ustedes nas frases; vosotros e vos só para reconhecer.
+- **IPA:** 34 sons e 36 pares mínimos (pero × perro), nos mesmos 5 desafios do camping.
+- **Ditado:** "Contrações" virou **🖋️ Acentos e ñ**. As frases do espanhol são mais curtas: médias têm 7 ou 8 palavras e
+  longas, 9 ou mais. Acento esquecido vale "quase", como na resposta digitada.
+- **Palavras-coringa:** hacer, tener, dar, poner, quedar, dejar, llevar e echar, de 17 a 20 cards cada: outros sentidos do
+  verbo (`n: 2` em diante) e expressões (`es:hacer-falta:expr:1`). O sentido 1 e 2 ou 3 expressões dos pacotes entram por
+  `fromRoute`, com 3 frases a mais. Em expressão só o verbo é conjugado (hace falta, hacen falta) e, nas de -se, o
+  pronome fica fora da lacuna; quem sabe isso é o `verbAndRest`, em `forms.ts`. O inglês segue a regra da lojinha: o que
+  um nativo diz.
+- **Manual do app:** os tópicos dessas trilhas têm texto próprio em `src/manual/spanish.ts`.
+
 ## Resposta digitada
 
 - `¿` e `¡` não contam. Palavra única precisa ser exata, com uma tolerância: **só o acento errado ou
@@ -183,7 +208,7 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
 
 ## O que falta
 
-Autoescola (IPA, gramática, números, direções, coringas, ditado) · Who am I? (13 baralhos) · Diário, Porta-luvas,
+Who am I? (13 baralhos) · Diário, Porta-luvas,
 Oficina, Caravana e Rádio em espanhol · lojinha: ditados, VIP e imagens novas de Escola 2, Feriados 2 e Política 1 · mapa ilustrado, postais, retratos e álbum · turma nova ·
-escolha do idioma no cadastro para todos · manual e dicas próprios · carregar só o
+escolha do idioma no cadastro para todos · resto do manual e dicas próprios · carregar só o
 conteúdo do idioma em uso, quando o arquivo do espanhol crescer.

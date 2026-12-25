@@ -1,4 +1,6 @@
 import type { PracticeAnswer, SchoolLesson } from '../db/db.ts'
+import { isSpanish } from '../language.ts'
+import { SPANISH_GROUPS } from './es/trail.ts'
 import type { GrammarTopic } from './exercises.ts'
 import type { RuleTopic } from './rules.ts'
 
@@ -26,7 +28,7 @@ export interface GrammarGroup {
 
 const c = (topic: Topic, short: string): GrammarChallenge => ({ topic, short })
 
-export const GROUPS: GrammarGroup[] = [
+const ENGLISH_GROUPS: GrammarGroup[] = [
   {
     id: 'tenses', icon: '⏳', name: 'Tempos verbais',
     about: 'Com os verbos da sua rota, do presente que você já usa desde o começo até o present perfect.',
@@ -80,6 +82,8 @@ export const GROUPS: GrammarGroup[] = [
     ],
   },
 ]
+
+export const GROUPS = isSpanish ? SPANISH_GROUPS : ENGLISH_GROUPS
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 10

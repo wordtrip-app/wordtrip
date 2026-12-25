@@ -1,9 +1,17 @@
 import type { GuideId } from './guides.ts'
 import { distinct } from '../game/distinct.ts'
-import {
-  dateToWords, formatPrice, formatTime, MONTHS_PT, measureToWords, numberToWords, OPERATIONS, priceToWords,
-  timeToWords, UNITS, yearToWords,
-} from './words.ts'
+import { COURSE, isSpanish } from '../language.ts'
+import { checkAnswer } from '../study/answer.ts'
+import { SPANISH_COLORS, SPANISH_PHRASES } from './es/exercises.ts'
+import * as spanish from './es/words.ts'
+import { ENGLISH_PHRASES } from './phrases.ts'
+import { joinWays } from './ways.ts'
+import * as english from './words.ts'
+
+const { dateToWords, formatPrice, formatTime, MONTHS_PT, measureToWords, numberToWords, priceToWords, timeToWords, UNITS, yearToWords } = isSpanish ? spanish : english
+const OPERATIONS: readonly { symbol: string; words: string }[] = isSpanish ? spanish.OPERATIONS : english.OPERATIONS
+const SAY = isSpanish ? SPANISH_PHRASES : ENGLISH_PHRASES
+const digits = (n: number) => (isSpanish ? spanish.formatNumber(n) : n.toLocaleString('en-US'))
 
 // Random practice questions for numbers, times, prices, dates, measures and spoken math.
 
@@ -84,7 +92,7 @@ const digitsOnly = (text: string) => text.replace(/\D/g, '')
 
 /** Reads "$1,299.99", "1299.99" or "1299,99" as cents. */
 export function parsePrice(text: string): number | null {
-  const t = text.replace(/[$£\s]/g, '')
+  const t = text.replace(/[$£€\s]/g, '')
   let normalized: string
   if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(t)) normalized = t.replace(/,/g, '')
   else if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) normalized = t.replace(/\./g, '').replace(',', '.')
@@ -118,7 +126,7 @@ export function makeFirstNumbersExercise(uk: boolean, rng: Rng = Math.random): E
   if (roll < 0.88) return numberExercise(rng, int(rng, 1, 10) * 100, uk)
   const [n, words] = pick(rng, BIG_NAMES.slice(1))
   return {
-    category: 'numbers', instruction: 'Como se diz este número?', shown: n.toLocaleString('en-US'), mode: 'choice',
+    category: 'numbers', instruction: 'Como se diz este número?', shown: digits(n), mode: 'choice',
     answer: words, options: choices(rng, words, BIG_NAMES.map(([, w]) => w)), words,
     tip: 'thousand = mil · million = milhão · billion = bilhão (mil milhões) · trillion = trilhão',
   }
@@ -129,7 +137,7 @@ function numberExercise(rng: Rng, n: number, uk: boolean): Exercise {
   if (rng() < 0.5) {
     return {
       category: 'numbers', instruction: 'Ouça e digite o número em algarismos.', shown: '', speech: words,
-      mode: 'type', answer: n.toLocaleString('en-US'), check: (t) => digitsOnly(t) === String(n), words,
+      mode: 'type', answer: digits(n), check: (t) => digitsOnly(t) === String(n), words,
     }
   }
   // Classic confusions: 13/30, 15/50, one digit off, a zero more or less.
@@ -137,7 +145,7 @@ function numberExercise(rng: Rng, n: number, uk: boolean): Exercise {
   if (n >= 13 && n <= 19) confusions.push((n - 10) * 10)
   if (n % 10 === 0 && n >= 30 && n <= 90) confusions.push(n / 10 + 10)
   return {
-    category: 'numbers', instruction: 'Como se diz este número?', shown: n.toLocaleString('en-US'), mode: 'choice',
+    category: 'numbers', instruction: 'Como se diz este número?', shown: digits(n), mode: 'choice',
     answer: words, options: choices(rng, words, confusions.filter((c) => c <= 999_999_999).map((c) => numberToWords(c, uk))),
     words,
   }
@@ -146,42 +154,41 @@ function numberExercise(rng: Rng, n: number, uk: boolean): Exercise {
 /** Noon and midnight: 12:00 has its own words, besides "twelve o'clock". */
 function noonQuestion(rng: Rng): Exercise {
   const noon = rng() < 0.5
-  const answer = noon ? 'noon' : 'midnight'
-  const words = noon ? "noon, or midday, or twelve p.m." : 'midnight, or twelve a.m.'
+  const [answer, other] = noon ? [SAY.noon, SAY.midnight] : [SAY.midnight, SAY.noon]
+  const words = noon ? SAY.noonWays : SAY.midnightWays
   if (rng() < 0.4) {
     return {
-      category: 'times', instruction: 'Ouça e digite a hora.', shown: '', speech: `It's ${answer}.`,
+      category: 'times', instruction: 'Ouça e digite a hora.', shown: '', speech: SAY.time(answer),
       mode: 'type', answer: '12:00', check: (t) => digitsOnly(t) !== '' && ['1200', '0000', '2400'].includes(digitsOnly(t).padStart(4, '0')),
-      words, tip: 'noon (ou midday) = meio-dia; midnight = meia-noite.',
+      words, tip: SAY.noonTip,
     }
   }
   return {
     category: 'times', instruction: `Como se diz ${noon ? 'meio-dia' : 'meia-noite'}?`, shown: noon ? '12:00' : '00:00', mode: 'choice', answer,
-    options: choices(rng, answer, [noon ? 'midnight' : 'noon', 'half past twelve', 'a quarter to one', 'twelve thirty']), words,
-    tip: 'noon (ou midday) = meio-dia; midnight = meia-noite. Também se diz "twelve o\'clock".',
+    options: choices(rng, answer, [other, ...SAY.notNoon]), words, tip: SAY.noonTip,
   }
 }
 
-function timeQuestion(rng: Rng, level: Level): Exercise {
+function timeQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
   if (rng() < 0.12) return noonQuestion(rng)
   const h = int(rng, 1, 12)
   const m = level === 1 ? pick(rng, [0, 15, 30, 45]) : level === 2 ? int(rng, 0, 11) * 5 : int(rng, 0, 59)
-  const { digital, traditional } = timeToWords(h, m)
+  const { digital, traditional } = timeToWords(h, m, uk)
   const shown = formatTime(h, m)
   // A comma and "or" make the voice pause between the two ways of saying it.
-  const both = digital === traditional ? digital : `${digital}, or ${traditional}`
+  const both = digital === traditional ? digital : joinWays(digital, traditional)
   if (rng() < 0.5) {
     const said = rng() < 0.5 ? digital : traditional
     return {
-      category: 'times', instruction: 'Ouça e digite a hora.', shown: '', speech: `It's ${said}.`,
+      category: 'times', instruction: 'Ouça e digite a hora.', shown: '', speech: SAY.time(said),
       mode: 'type', answer: shown, check: (t) => digitsOnly(t).replace(/^0/, '') === digitsOnly(shown), words: both,
-      tip: 'Em inglês, "half past seven" = 7:30 e "a quarter to eight" = 7:45.',
+      tip: SAY.timeTip(uk),
     }
   }
   const useTraditional = m !== 0 && rng() < 0.6
   const answer = useTraditional ? traditional : digital
   const others = [[h, (m + 15) % 60], [h % 12 + 1, m], [h, (m + 30) % 60], [h === 1 ? 12 : h - 1, m]].map(([hh, mm]) => {
-    const w = timeToWords(hh, mm)
+    const w = timeToWords(hh, mm, uk)
     return useTraditional ? w.traditional : w.digital
   })
   return {
@@ -196,9 +203,9 @@ function priceQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
   const words = priceToWords(cents, uk)
   const shown = formatPrice(cents, uk)
   return {
-    category: 'prices', instruction: 'Ouça o preço e digite o valor (ex.: 12.99).', shown: '', speech: `It costs ${words}.`,
+    category: 'prices', instruction: `Ouça o preço e digite o valor (ex.: ${isSpanish ? '12,50' : '12.99'}).`, shown: '', speech: SAY.price(words),
     mode: 'type', answer: shown, check: (t) => parsePrice(t) === cents, words,
-    tip: `Na fala do dia a dia também se diz só os números: "twelve ninety-nine" = ${uk ? '£' : '$'}12.99.`,
+    tip: SAY.priceTip(uk),
   }
 }
 
@@ -211,9 +218,9 @@ function dateQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
     dateToWords(month, day > 3 ? day - 2 : day + 3, uk), dateToWords((month + 11) % 12, day, uk),
   ]
   return {
-    category: 'dates', instruction: 'Como se diz esta data em inglês?', shown: `${day} de ${MONTHS_PT[month]}`,
+    category: 'dates', instruction: `Como se diz esta data em ${COURSE.name}?`, shown: `${day} de ${MONTHS_PT[month]}`,
     mode: 'choice', answer, options: choices(rng, answer, others), words: answer,
-    tip: uk ? undefined : 'Nos EUA a data escrita vem com o mês primeiro: 3/7 é 7 de março!',
+    tip: SAY.dateTip(uk),
   }
 }
 
@@ -223,7 +230,7 @@ function measureQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
   const answer = measureToWords(amount, unit, uk)
   const others = shuffle(rng, UNITS.filter((u) => u !== unit)).slice(0, 3).map((u) => measureToWords(amount, u, uk))
   return {
-    category: 'measures', instruction: 'Como se diz esta medida?', shown: `${amount.toLocaleString('en-US')} ${unit.symbol}`,
+    category: 'measures', instruction: 'Como se diz esta medida?', shown: `${digits(amount)} ${unit.symbol}`,
     mode: 'choice', answer, options: choices(rng, answer, others), words: answer,
     tip: `${unit.symbol} = ${unit.pt}`,
   }
@@ -247,12 +254,12 @@ function mathQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
     result = int(rng, 1, level === 3 ? 20 : 10)
     a = b * result
   }
-  const question = `What is ${numberToWords(a, uk)} ${op.words} ${numberToWords(b, uk)}?`
+  const said = `${numberToWords(a, uk)} ${op.words} ${numberToWords(b, uk)}`
   return {
-    category: 'math', instruction: 'Ouça a conta e digite o resultado.', shown: '', speech: question, mode: 'type',
+    category: 'math', instruction: 'Ouça a conta e digite o resultado.', shown: '', speech: SAY.question(said), mode: 'type',
     answer: String(result), check: (t) => digitsOnly(t) === String(result) && t.trim() !== '',
-    words: `${numberToWords(a, uk)} ${op.words} ${numberToWords(b, uk)} is ${numberToWords(result, uk)}`,
-    tip: 'plus = mais · minus = menos · times = vezes · divided by = dividido por',
+    words: SAY.sum(said, numberToWords(result, uk), result),
+    tip: SAY.mathTip,
   }
 }
 
@@ -271,8 +278,10 @@ export function makeYearExercise(uk: boolean, rng: Rng = Math.random): Exercise 
   return { category: 'numbers', instruction: 'Como se diz este ano?', shown: String(year), mode: 'choice', answer: words, options: choices(rng, words, others), words, tip }
 }
 
+type Color = [string, string, string, string]
+
 /** Colors: [American spelling, British spelling, Portuguese, CSS color]. Basic ones first. */
-export const COLORS: [string, string, string, string][] = [
+const ENGLISH_COLORS: Color[] = [
   ['red', 'red', 'vermelho', '#dc2626'],
   ['blue', 'blue', 'azul', '#2563eb'],
   ['green', 'green', 'verde', '#16a34a'],
@@ -295,6 +304,7 @@ export const COLORS: [string, string, string, string][] = [
   ['dark red', 'dark red', 'vermelho-escuro', '#7f1d1d'],
   ['light green', 'light green', 'verde-claro', '#86efac'],
 ]
+export const COLORS = isSpanish ? SPANISH_COLORS : ENGLISH_COLORS
 const BASIC_COLORS = 11
 
 /** Level 1: pick the name of a basic color. Level 2: more shades. Level 3: type the name. */
@@ -303,12 +313,15 @@ function colorQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
   const color = pick(rng, pool)
   const name = (c: (typeof COLORS)[number]) => (uk ? c[1] : c[0])
   const answer = name(color)
-  const base = { category: 'colors' as const, shown: '', swatch: color[3], words: `It's ${answer}.`, tip: `${answer} = ${color[2]}` }
+  const base = { category: 'colors' as const, shown: '', swatch: color[3], words: SAY.color(answer), tip: `${answer} = ${color[2]}` }
   if (level === 3) {
     const spellings = new Set([color[0], color[1]])
     return {
-      ...base, instruction: 'Que cor é esta? Digite o nome em inglês.', mode: 'type', answer,
-      check: (t) => spellings.has(t.trim().toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ')),
+      ...base, instruction: `Que cor é esta? Digite o nome em ${COURSE.name}.`, mode: 'type', answer,
+      check: (t) => {
+        const typed = t.trim().toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ')
+        return [...spellings].some((s) => s === typed || (isSpanish && checkAnswer(typed, s) === 'typo'))
+      },
     }
   }
   return { ...base, instruction: 'Que cor é esta?', mode: 'choice', answer, options: choices(rng, answer, pool.map(name)) }
@@ -316,7 +329,7 @@ function colorQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
 
 const GENERATORS: Record<Category, (rng: Rng, level: Level, uk: boolean) => Exercise> = {
   numbers: numberQuestion,
-  times: (rng, level) => timeQuestion(rng, level),
+  times: timeQuestion,
   prices: priceQuestion,
   dates: dateQuestion,
   measures: measureQuestion,

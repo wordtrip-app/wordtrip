@@ -20,7 +20,7 @@ import { grammarTip } from '../../study/grammarTip.ts'
 import { blankOptions, blankStarts } from '../../study/passage.ts'
 import { distractors } from '../../study/session.ts'
 import { isCardSynonym } from '../../study/synonym.ts'
-import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
+import { allSenses, cities, getWildcardOfSense, packs, phases, wildcards } from '../index.ts'
 import type { Dialogue } from '../types.ts'
 import { allCities } from '../en/journey.ts'
 import { packs as englishPacks } from '../en/packs/index.ts'
@@ -36,7 +36,7 @@ describe('the Spanish course', () => {
   it('serves only Spanish content, in a database of its own', () => {
     expect(DB_NAME).toBe('wordtrip-es-dev')
     expect(allSenses().every((s) => s.id.startsWith('es:'))).toBe(true)
-    expect(wildcards).toEqual([])
+    expect(wildcards.every((c) => c.id.startsWith('es:wild:'))).toBe(true)
     expect(packs.every((p) => p.id.startsWith('es:pack:'))).toBe(true)
   })
   it('plans 80 cities in legs of the English size, none of them on the English route', () => {
@@ -130,7 +130,8 @@ describe('Spanish shop packs', () => {
     expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
     if (s.pos === 'noun') expect(s.gender).toBeTruthy()
     if (s.pos === 'verb') expect(conjugate(s.lemma)).not.toBeNull()
-    expect(s.examples).toHaveLength(1)
+    // The ones the Palavras-coringa share gain its three sentences.
+    expect(s.examples).toHaveLength(getWildcardOfSense(s.id) ? 4 : 1)
     const [e] = s.examples
     expect(e.text.split('____')).toHaveLength(2)
     expect(e.text).not.toMatch(/\d/)

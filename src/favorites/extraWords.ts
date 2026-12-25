@@ -1,9 +1,11 @@
 import type { Sense } from '../content/types.ts'
 import { ipaOf } from '../content/pronounce.ts'
+import { spanishSlug } from '../content/es/helpers.ts'
 import type { PracticeAnswer, SchoolLesson } from '../db/db.ts'
 import { CHALLENGES } from '../directions/trail.ts'
 import { COLORS } from '../numbers/exercises.ts'
 import { LESSONS } from '../school/lessons.ts'
+import { isSpanish } from '../language.ts'
 import { schoolIpa } from '../school/ipa.ts'
 
 // Words of the side trails (Autoescola lessons, colors, Direções), shaped like word senses so the
@@ -14,7 +16,7 @@ const LESSON_PREFIX = 'school:'
 const COLOR_PREFIX = 'color:'
 const DIRECTIONS_PREFIX = 'dir:'
 
-const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const slug = (text: string) => isSpanish ? spanishSlug(text) : text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 function ipaPair(en: string): [string, string] {
   const bare = en.replace(/^(the|a|an) /, '')

@@ -157,17 +157,17 @@ export default function App() {
             <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />
             <Route path="/dicionario" element={<Dictionary />} />
             <Route path="/dicionario/:word" element={<Dictionary />} />
-            <Route path="/numeros" element={<EnglishOnly title="🔢 Números"><Numbers /></EnglishOnly>} />
-            <Route path="/ipa" element={<EnglishOnly title="🏕️ Trilha de IPA"><Ipa /></EnglishOnly>} />
-            <Route path="/gramatica" element={<EnglishOnly title="📝 Gramática"><FeatureGate id="grammar"><Grammar /></FeatureGate></EnglishOnly>} />
-            <Route path="/gramatica/livre" element={<EnglishOnly title="📝 Gramática"><FeatureGate id="grammar"><GrammarFree /></FeatureGate></EnglishOnly>} />
-            <Route path="/direcoes" element={<EnglishOnly title="🧭 Direções"><FeatureGate id="directions"><Directions /></FeatureGate></EnglishOnly>} />
-            <Route path="/coringas" element={<EnglishOnly title="🃏 Palavras-coringa"><FeatureGate id="wildcards"><Wildcards /></FeatureGate></EnglishOnly>} />
+            <Route path="/numeros" element={<Numbers />} />
+            <Route path="/ipa" element={<Ipa />} />
+            <Route path="/gramatica" element={<FeatureGate id="grammar"><Grammar /></FeatureGate>} />
+            <Route path="/gramatica/livre" element={<FeatureGate id="grammar"><GrammarFree /></FeatureGate>} />
+            <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
+            <Route path="/coringas" element={<FeatureGate id="wildcards"><Wildcards /></FeatureGate>} />
             <Route path="/oficina" element={<EnglishOnly title="🔧 Oficina"><FeatureGate id="workshop"><Workshop /></FeatureGate></EnglishOnly>} />
             <Route path="/oficina/rival" element={<EnglishOnly title="🔧 Oficina"><FeatureGate id="workshop"><Rival /></FeatureGate></EnglishOnly>} />
             <Route path="/oficina/ancoras" element={<EnglishOnly title="🔧 Oficina"><FeatureGate id="workshop"><Anchors /></FeatureGate></EnglishOnly>} />
-            <Route path="/ditado" element={<EnglishOnly title="🎧 Ditado"><Dictation /></EnglishOnly>} />
-            <Route path="/ditado/livre" element={<EnglishOnly title="🎧 Ditado"><DictationFree /></EnglishOnly>} />
+            <Route path="/ditado" element={<Dictation />} />
+            <Route path="/ditado/livre" element={<DictationFree />} />
             <Route path="/favoritos" element={<Favorites />} />
             <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />
             <Route path="/card/:id" element={<CardView />} />
@@ -186,7 +186,7 @@ export default function App() {
             <Route path="/dicas" element={<Tips />} />
             <Route path="/instalar" element={<Install />} />
             <Route path="/sobre" element={<EnglishOnly title="ℹ️ Sobre"><About /></EnglishOnly>} />
-            <Route path="/autoescola" element={<EnglishOnly title="🪪 Habilitação"><School /></EnglishOnly>} />
+            <Route path="/autoescola" element={<School />} />
             <Route path="/nivelamento" element={<EnglishOnly title="📝 Prova de nivelamento"><Placement /></EnglishOnly>} />
           </Routes>
         </ErrorBoundary>

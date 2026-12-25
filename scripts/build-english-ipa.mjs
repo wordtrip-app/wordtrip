@@ -1,6 +1,6 @@
 // Builds src/content/es/englishIpa.ts: the American IPA of the English word shown on each Spanish card.
 //
-// Usage (needs Node 22+), after adding a Spanish city, phrase or shop pack:
+// Usage (needs Node 22+), after adding a Spanish city, phrase, shop pack or wildcard:
 //   curl -o /tmp/cmudict.dict https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
 //   node --experimental-strip-types --no-warnings scripts/build-english-ipa.mjs /tmp/cmudict.dict
 //
@@ -10,6 +10,7 @@ import { readdirSync, writeFileSync } from 'node:fs'
 import { englishParts } from '../src/content/es/english.ts'
 import { WORD_IPA } from '../src/content/en/wordIpa.ts'
 import { packs as spanishPacks } from '../src/content/es/packs/index.ts'
+import { wildcards as spanishWildcards } from '../src/content/es/wildcards/index.ts'
 import { allSenses } from '../src/content/index.ts'
 import { cmuToUs, readCmu } from './cmu.mjs'
 
@@ -33,7 +34,7 @@ const OVERRIDES = {
   'alcohol-free': 'ˌælkəhɑːlˈfriː', 'go-karting': 'ˈɡoʊˌkɑːrtɪŋ', "optician's": 'ɑːpˈtɪʃənz', "cleaner's": 'ˈkliːnɚz', beatitude: 'biˈætɪˌtuːd', syllogism: 'ˈsɪləˌdʒɪzəm',
   counterargument: 'ˈkaʊntɚˌɑːrɡjəmənt', prehistory: 'ˌpriːˈhɪstəri', caliphate: 'ˈkælɪˌfeɪt', reconquest: 'riːˈkɑːŋkwest', conquistador: 'kɑːŋˈkiːstəˌdɔːr', skydiver: 'ˈskaɪˌdaɪvɚ',
   audiobook: 'ˈɔːdioʊˌbʊk', bow: 'boʊ', transfer: 'ˈtrænsfɝː', subject: 'ˈsʌbdʒɪkt', 'to leave on read': 'liːv ɑːn red', 'public address system': 'ˌpʌblɪk əˈdres ˌsɪstəm',
-  'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
+  'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 
 const missing = new Set()
@@ -67,6 +68,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
   add([...phase.senses, ...(phase.phrases ?? [])])
 }
 for (const pack of spanishPacks) add(pack.senses)
+for (const challenge of spanishWildcards) add(challenge.senses)
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 

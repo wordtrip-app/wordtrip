@@ -1,8 +1,11 @@
+import { isSpanish } from '../language.ts'
+import { SPANISH_GUIDES } from './es/guides.ts'
+
 // Conversion tables for the Medidas cards: shown folded under the answer, so the card keeps only
 // the line about its own number. Each guide has the formula, a small table and, when there is a
 // well-known one, a trick to convert in your head.
 
-export type GuideId = 'distance' | 'length' | 'height' | 'weight' | 'volume' | 'temperature' | 'speed'
+export type GuideId = 'distance' | 'length' | 'height' | 'weight' | 'volume' | 'temperature' | 'speed' | 'shoes' | 'time'
 
 export interface Guide {
   title: string
@@ -13,7 +16,7 @@ export interface Guide {
   trick?: string
 }
 
-export const GUIDES: Record<GuideId, Guide> = {
+const ENGLISH_GUIDES: Partial<Record<GuideId, Guide>> = {
   distance: {
     title: 'Quilômetros e milhas',
     formula: ['milhas × 1,6 = km', 'km × 0,6 ≈ milhas (ou divida por 1,6)'],
@@ -64,6 +67,8 @@ export const GUIDES: Record<GuideId, Guide> = {
     trick: 'As placas dos EUA são em milhas por hora: 60 mph ≈ 100 km/h é a referência para lembrar.',
   },
 }
+
+export const GUIDES = isSpanish ? SPANISH_GUIDES : ENGLISH_GUIDES
 
 /** Which table a Medidas card folds under its answer, by the card id. */
 export function guideOf(id: string): GuideId | undefined {

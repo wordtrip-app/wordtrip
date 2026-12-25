@@ -10,7 +10,7 @@
 | `study/` | FSRS e semáforo, nota, checagem de respostas, montagem das sessões, frases que mudam, dica gramatical, tipos de erro, diálogos, voz, pomodoro, tempo ativo, registro de prática |
 | `game/` | km, progresso das cidades, chefões, bônus, tentativas, guarda de prova, painel (`features.ts`), nivelamento, lojinha, hotel, estatísticas, relatórios, provas, recados, 📢 quadro de avisos (`notices.ts`, `news.ts`), mini chefões das trilhas |
 | `school/` | Autoescola: aulas, IPA das aulas, quiz e CNH, níveis do cadastro |
-| `numbers/`, `ipa/`, `directions/`, `grammar/`, `dictation/` | as trilhas: dados, geradores de perguntas, regras de abertura |
+| `numbers/`, `ipa/`, `directions/`, `grammar/`, `dictation/` | as trilhas: dados, geradores de perguntas, regras de abertura; o conteúdo do espanhol fica na subpasta `es/` de cada uma |
 | `workshop/` | Oficina e rival |
 | `favorites/`, `explorer/`, `detour/`, `deck/`, `trip/`, `dictionary/` | favoritos, Diário (esqueleto do card), análise de texto, baralhos do Porta-luvas, Passeios, WordNet |
 | `duel/`, `share/`, `recordings/`, `pictures/`, `voice/`, `audio/` | duelo e caravana, imagens para compartilhar, export de gravações (.zip), imagens do aluno nos cards, microfone, efeitos sonoros |

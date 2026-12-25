@@ -4,15 +4,19 @@ import { VERB_FORMS } from '../content/en/verbForms.ts'
 import type { VerbForms } from '../content/types.ts'
 import { checkAnswer } from '../study/answer.ts'
 import { NOTHING, RULE_SENTENCES, RULE_TOPICS, type RuleTopic } from './rules.ts'
+import { isSpanish } from '../language.ts'
+import { makeSpanishQuestion, SPANISH_TOPICS, type SpanishTense } from './es/tenses.ts'
 import { estar, future, gerund, mainVerb, past, present, type Person } from './portuguese.ts'
 
 // "Treino de gramática": free practice of verb tenses, generated from the verbs of the route.
 // Each question is a short sentence with a time marker ("yesterday", "right now") and a blank
 // for the verb in the right form, so the learner practices choosing the tense, not memorizing.
 
-export type GrammarTopic =
+type EnglishTense =
   | 'present-simple' | 'present-negative' | 'past-simple' | 'present-continuous'
   | 'future-will' | 'going-to' | 'present-perfect'
+
+export type GrammarTopic = EnglishTense | SpanishTense
 
 export interface TopicInfo {
   id: GrammarTopic
@@ -22,7 +26,7 @@ export interface TopicInfo {
   rule: string
 }
 
-export const TOPICS: TopicInfo[] = [
+const ENGLISH_TOPICS: (TopicInfo & { id: EnglishTense })[] = [
   { id: 'present-simple', label: 'Presente simples', icon: '🔁', rule: 'Hábitos e fatos. Com he/she/it, o verbo ganha -s: she works, he goes.' },
   { id: 'present-negative', label: 'Negativa no presente', icon: '🚫', rule: "Use don't + verbo; com he/she/it, doesn't + verbo (sem -s): she doesn't work." },
   { id: 'past-simple', label: 'Passado simples', icon: '⏪', rule: 'Ações terminadas. Regulares ganham -ed; irregulares têm forma própria (go → went).' },
@@ -31,6 +35,9 @@ export const TOPICS: TopicInfo[] = [
   { id: 'going-to', label: 'Futuro com going to', icon: '🗓️', rule: 'Planos já decididos: am/is/are going to + verbo (we are going to travel).' },
   { id: 'present-perfect', label: 'Present perfect', icon: '✅', rule: 'Experiências e ações recentes, sem data: have/has + particípio (she has seen).' },
 ]
+
+/** The tenses of the language being studied. */
+export const TOPICS: TopicInfo[] = isSpanish ? SPANISH_TOPICS : ENGLISH_TOPICS
 
 export type GrammarMode = 'choice' | 'type'
 
@@ -83,7 +90,7 @@ const SUBJECTS: Subject[] = [
 ]
 
 /** Time markers: English, Portuguese. */
-const MARKERS: Record<GrammarTopic, [string, string][]> = {
+const MARKERS: Record<EnglishTense, [string, string][]> = {
   'present-simple': [['every day', 'todo dia'], ['on Sundays', 'aos domingos'], ['usually', 'normalmente'], ['every morning', 'toda manhã']],
   'present-negative': [['on weekends', 'nos fins de semana'], ['very often', 'com frequência'], ['in the morning', 'de manhã']],
   'past-simple': [['yesterday', 'ontem'], ['last week', 'semana passada'], ['two days ago', 'há dois dias'], ['last night', 'ontem à noite']],
@@ -145,7 +152,7 @@ export function grammarVerbs(): Verb[] {
  * Answers for one topic: [main answer, ...alternatives], plus wrong forms for the options.
  * Phrasal verbs work as-is, because their forms already carry the particle ("checks in").
  */
-function formsFor(topic: GrammarTopic, verb: Verb, subject: Subject): { right: string[]; wrong: string[] } {
+function formsFor(topic: EnglishTense, verb: Verb, subject: Subject): { right: string[]; wrong: string[] } {
   const f = verb.forms
   const third = variants(f.thirdPerson)[0]
   const pasts = variants(f.past)
@@ -191,6 +198,10 @@ function formsFor(topic: GrammarTopic, verb: Verb, subject: Subject): { right: s
 }
 
 export function makeQuestion(topic: GrammarTopic, rng: Rng = Math.random): GrammarQuestion {
+  return isSpanish ? makeSpanishQuestion(topic as SpanishTense, rng) : makeEnglishQuestion(topic as EnglishTense, rng)
+}
+
+function makeEnglishQuestion(topic: EnglishTense, rng: Rng): GrammarQuestion {
   const verb = pick(rng, grammarVerbs())
   const subject = pick(rng, SUBJECTS)
   const [marker, markerPt] = pick(rng, MARKERS[topic])
@@ -206,10 +217,10 @@ export function makeQuestion(topic: GrammarTopic, rng: Rng = Math.random): Gramm
 }
 
 /** The Portuguese version of the sentence, built with the tiny conjugator. */
-function translate(topic: GrammarTopic, verb: Verb, subject: Subject, marker: string, markerPt: string): string {
+function translate(topic: EnglishTense, verb: Verb, subject: Subject, marker: string, markerPt: string): string {
   const { verb: v, rest } = verb.ptVerb
   const p = subject.person
-  const groups: Record<GrammarTopic, string> = {
+  const groups: Record<EnglishTense, string> = {
     'present-simple': present(v, p),
     'present-negative': `não ${present(v, p)}`,
     'past-simple': past(v, p),
@@ -222,10 +233,18 @@ function translate(topic: GrammarTopic, verb: Verb, subject: Subject, marker: st
   return marker === 'usually' ? `${subject.pt} ${markerPt} ${verbGroup}.` : `${subject.pt} ${verbGroup} ${markerPt}.`
 }
 
-/** Typed answers are compared without case or extra spaces; contractions count as right. */
+const withoutAccents = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+
+/**
+ * Typed answers are compared without case or extra spaces; contractions count as right. In Spanish
+ * a missing accent mark also passes, unless it makes another word (hablo/habló).
+ */
 export function isRight(question: GrammarQuestion, typed: string, mode: GrammarMode): boolean {
   if (mode === 'choice') return question.accepted.includes(typed)
-  return question.accepted.some((a) => checkAnswer(typed, a) === 'correct')
+  return question.accepted.some((a) => {
+    const verdict = checkAnswer(typed, a)
+    return verdict === 'correct' || (isSpanish && verdict === 'typo' && withoutAccents(typed.trim().toLowerCase()) === withoutAccents(a.toLowerCase()))
+  })
 }
 
 export const isRuleTopic = (topic: string): topic is RuleTopic => RULE_TOPICS.some((r) => r.id === topic)
@@ -242,7 +261,7 @@ export function makeRuleQuestion(topic: RuleTopic, index: number): GrammarQuesti
   const options = sentence.options ? [...sentence.options].sort((a, b) => a.localeCompare(b)) : info.options
   return {
     topic, choiceOnly: true, text: sentence.text, hint: sentence.hint ?? '', answer: sentence.answer, accepted: [sentence.answer],
-    options, full: filled.charAt(0).toUpperCase() + filled.slice(1), translation: sentence.pt, note: sentence.note,
+    options, full: filled.replace(/^[¿¡]?./, (start) => start.toUpperCase()), translation: sentence.pt, note: sentence.note,
     compare: topic === 'pronunciation' ? sentence.options?.map(word) : undefined,
   }
 }

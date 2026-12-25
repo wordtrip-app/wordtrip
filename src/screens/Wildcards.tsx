@@ -20,6 +20,7 @@ import { minutesFor } from '../game/attempts.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import { firmCounts } from '../game/stats.ts'
+import { isSpanish } from '../language.ts'
 import { mistakeOf } from '../study/errorKind.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { markExerciseDone } from '../study/practice.ts'
@@ -27,7 +28,7 @@ import { packDailyLimit } from '../study/session.ts'
 import { BOSS_PASS, BOSS_QUESTIONS, challengeOpen, wildcardLessonId, wildcardProgress, wildcardSlug } from '../wildcards/trail.ts'
 import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
 
-// 🃏 Palavras-coringa (Autoescola): the other senses of get, take… and their phrasal verbs, one
+// 🃏 Palavras-coringa (Autoescola): the other senses of get, take… (hacer, tener…) and their phrasal verbs, one
 // challenge per verb. The words are cards studied like a shop pack's (see src/wildcards/trail.ts).
 // URLs: /coringas · ?desafio=get&modo=chefao
 
@@ -54,7 +55,7 @@ function Trail() {
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
       <h1 className="page-title">🃏 Palavras-coringa <InfoIcon>É grátis. As palavras novas usam a cota extra, dividida com a lojinha, o Rádio e o Porta-luvas: até {packDailyLimit(goal)} por dia, liberadas depois da Sessão do dia (a primeira vez de cada desafio traz 10 para começar). As revisões entram na Sessão do dia com o selo 🃏. Mais no <Link to="/manual?topico=autoescola-coringas">manual</Link>.</InfoIcon></h1>
-      <MoreText>Oito verbos que servem para quase tudo. Cada desafio traz os outros sentidos do verbo e os phrasal verbs mais comuns. As palavras entram na sua revisão, como as dos pacotes, e o mini chefão abre quando você já viu todas.
+      <MoreText>Oito verbos que servem para quase tudo. Cada desafio traz os outros sentidos do verbo e {isSpanish ? 'as expressões' : 'os phrasal verbs'} mais comuns. As palavras entram na sua revisão, como as dos pacotes, e o mini chefão abre quando você já viu todas.
       </MoreText>
       {wildcards.map((c, i) => {
         const open = challengeOpen(i, beaten)

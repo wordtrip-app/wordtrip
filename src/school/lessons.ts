@@ -1,8 +1,12 @@
+import { isSpanish } from '../language.ts'
+import { SPANISH_LESSONS } from './es/lessons.ts'
+
 // Autoescola: first lessons for learners starting from zero. Each item pairs the English word
 // with Portuguese and an emoji, so no English definition is needed yet. Passing the driving test
 // ("prova da CNH") opens the map.
 
 export interface SchoolItem {
+  /** The word in the language studied. */
   en: string
   pt: string
   emoji: string
@@ -17,7 +21,7 @@ export interface Lesson {
   items: SchoolItem[]
 }
 
-export const LESSONS: Lesson[] = [
+const ENGLISH_LESSONS: Lesson[] = [
   {
     id: 'alphabet',
     title: 'Alfabeto',
@@ -231,3 +235,5 @@ export const LESSONS: Lesson[] = [
     ],
   },
 ]
+
+export const LESSONS = isSpanish ? SPANISH_LESSONS : ENGLISH_LESSONS

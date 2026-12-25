@@ -1,6 +1,9 @@
 // The sounds of English (IPA), compared with Brazilian Portuguese.
 // Where American and British English use different symbols, both are given.
 
+import { isSpanish } from '../language.ts'
+import { SPANISH_PAIR_IPA, SPANISH_PAIRS, SPANISH_SOUNDS } from './es/sounds.ts'
+
 export type SoundKind = 'vowel' | 'diphthong' | 'consonant'
 
 /** How close the sound is to something in Portuguese. */
@@ -34,7 +37,7 @@ export const PT_MATCH: Record<PtMatch, { icon: string; label: string }> = {
 
 const ex = (word: string, us: string, uk = us): Example => ({ word, us, uk })
 
-export const SOUNDS: Sound[] = [
+const ENGLISH_SOUNDS: Sound[] = [
   // Vowels
   { id: 'i-long', us: 'iː', uk: 'iː', kind: 'vowel', match: 'close', pt: 'Como o "i" de "vida", só que mais longo e com os lábios esticados, como num sorriso.',
     examples: [ex('see', 'siː'), ex('sheep', 'ʃiːp'), ex('eat', 'iːt')] },
@@ -141,6 +144,9 @@ export const SOUNDS: Sound[] = [
     examples: [ex('zoo', 'zuː'), ex('is', 'ɪz'), ex('dogs', 'dɑːɡz', 'dɒɡz')] },
 ]
 
+/** The sounds of the language being studied. */
+export const SOUNDS = isSpanish ? SPANISH_SOUNDS : ENGLISH_SOUNDS
+
 export interface MinimalPair {
   a: string
   b: string
@@ -152,7 +158,7 @@ export interface MinimalPair {
 }
 
 /** Transcriptions of the minimal-pair words: [US, UK]. */
-export const PAIR_IPA: Record<string, [string, string]> = {
+const ENGLISH_PAIR_IPA: Record<string, [string, string]> = {
   sheep: ['ʃiːp', 'ʃiːp'], ship: ['ʃɪp', 'ʃɪp'], heel: ['hiːl', 'hiːl'], hill: ['hɪl', 'hɪl'],
   seat: ['siːt', 'siːt'], sit: ['sɪt', 'sɪt'], bad: ['bæd', 'bæd'], bed: ['bed', 'bed'],
   man: ['mæn', 'mæn'], men: ['men', 'men'], cap: ['kæp', 'kæp'], cup: ['kʌp', 'kʌp'],
@@ -168,10 +174,12 @@ export const PAIR_IPA: Record<string, [string, string]> = {
   sing: ['sɪŋ', 'sɪŋ'], sin: ['sɪn', 'sɪn'], win: ['wɪn', 'wɪn'], wing: ['wɪŋ', 'wɪŋ'],
 }
 
+export const PAIR_IPA = isSpanish ? SPANISH_PAIR_IPA : ENGLISH_PAIR_IPA
+
 export const pairIpa = (word: string, accent: 'US' | 'UK') => PAIR_IPA[word]?.[accent === 'US' ? 0 : 1]
 
 /** Pairs of words that differ by one sound: the core of ear training. */
-export const MINIMAL_PAIRS: MinimalPair[] = [
+const ENGLISH_PAIRS: MinimalPair[] = [
   { a: 'sheep', b: 'ship', sounds: ['i-long', 'i-short'], ptA: 'ovelha', ptB: 'navio' },
   { a: 'heel', b: 'hill', sounds: ['i-long', 'i-short'], ptA: 'calcanhar', ptB: 'colina' },
   { a: 'seat', b: 'sit', sounds: ['i-long', 'i-short'], ptA: 'assento', ptB: 'sentar' },
@@ -199,6 +207,8 @@ export const MINIMAL_PAIRS: MinimalPair[] = [
   { a: 'sing', b: 'sin', sounds: ['ng', 'ng'], ptA: 'cantar', ptB: 'pecado' },
   { a: 'win', b: 'wing', sounds: ['ng', 'ng'], ptA: 'ganhar', ptB: 'asa' },
 ]
+
+export const MINIMAL_PAIRS = isSpanish ? SPANISH_PAIRS : ENGLISH_PAIRS
 
 export function soundById(id: string): Sound | undefined {
   return SOUNDS.find((s) => s.id === id)
