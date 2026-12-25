@@ -10,20 +10,22 @@ export type SpanishSlot = `es:${string}`
 const PLURAL: Record<string, string> = { joven: 'jóvenes', examen: 'exámenes', imagen: 'imágenes', orden: 'órdenes', origen: 'orígenes', crimen: 'crímenes',
   caries: 'caries', bíceps: 'bíceps', kosher: 'kosher', champú: 'champús', clip: 'clips', primer: 'primeros', recién: 'recién',
   carácter: 'caracteres', menú: 'menús', récord: 'récords', chip: 'chips', chef: 'chefs', régimen: 'regímenes', volumen: 'volúmenes',
+  chat: 'chats', ticket: 'tickets', mitin: 'mítines', eslogan: 'eslóganes', barman: 'bármanes', páncreas: 'páncreas', ninot: 'ninots', crack: 'cracks', influencer: 'influencers',
+  spoiler: 'spoilers', tráiler: 'tráilers', pódcast: 'pódcast', piercing: 'piercings', 'me gusta': 'me gusta', 'fuera de serie': 'fuera de serie',
 }
 
 /** Nouns that stay the same after another noun: coches cama, horas pico, tarjetas llave. */
-const SECOND_NOUN = new Set(['cama', 'llave', 'despertador', 'pico', 'mate'])
+const SECOND_NOUN = new Set(['cama', 'llave', 'despertador', 'pico', 'mate', 'luz', 'web', 'avión', 'robot', 'espía', 'fuente', 'turista', 'policía', 'invernadero', 'antirrobo', 'IP'])
 
 /** Plural: casa → casas, ciudad → ciudades, vez → veces; tarjeta de crédito → tarjetas de crédito, oso polar → osos polares. */
 export function spanishPlural(word: string): string {
+  if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
   if (word.includes(' ')) {
     const words = word.split(' ')
     // What comes after the first preposition stays as it is.
-    const at = words.findIndex((w) => /^(de|del|a|al|en|para|con|sin)$/.test(w))
+    const at = words.findIndex((w) => /^(de|del|a|al|en|para|por|bajo|con|sin)$/.test(w))
     return words.map((w, i) => ((at >= 0 && i >= at) || (i > 0 && SECOND_NOUN.has(w)) ? w : spanishPlural(w))).join(' ')
   }
-  if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
   if (/[aeiouáéó]$/.test(word)) return `${word}s`
   // Longer words ending in an unstressed -s stay the same: la crisis, las crisis; el cumpleaños, los cumpleaños.
   if (/[aeiou][^aeiou]+[aeiou]s$/.test(word) && !/[áéíóú][^aeiou]*$/.test(word.slice(0, -1))) return word
@@ -61,11 +63,29 @@ export const COLLECTIVE = new Set(['gente', 'dinero', 'ropa', 'leche', 'azúcar'
   'familia política', 'niñez', 'adolescencia', 'pubertad', 'mayoría de edad', 'adultez', 'mediana edad', 'vejez', 'viudez', 'custodia', 'maternidad', 'mal de amores',
   'calefacción', 'ortografía', 'Papá Noel', 'Día de los Inocentes', 'Año Nuevo', 'Viernes Santo', 'cuaresma', 'confeti', 'avena', 'aceite de oliva', 'carne molida',
   'papel higiénico', 'equipaje de mano', 'exceso de equipaje', 'desfase horario', 'caspa', 'media pensión', 'cristianismo', 'judaísmo', 'islam', 'budismo', 'hinduismo',
-  'Corán', 'Torá', 'Buda', 'Ramadán', 'karma', 'Pachamama', 'santería', 'mal humor', 'desánimo', 'entusiasmo', 'asco', 'empatía', 'pereza', 'vista al mar'])
+  'Corán', 'Torá', 'Buda', 'Ramadán', 'karma', 'Pachamama', 'santería', 'mal humor', 'desánimo', 'entusiasmo', 'asco', 'empatía', 'pereza', 'vista al mar',
+  'reanimación', 'dopaje', 'gimnasia', 'natación', 'atletismo', 'esgrima', 'tiro con arco', 'boxeo', 'yudo', 'halterofilia', 'voleibol', 'puntualidad',
+  'disponibilidad', 'trabajo en equipo', 'teletrabajo', 'desempleo', 'seguridad social', 'mano de obra', 'acoso laboral', 'educación física', 'selectividad',
+  'Día de Muertos', 'papel picado', 'Grito de Dolores', 'Cinco de Mayo', 'San Fermín', 'tomatina', 'Feria de Abril', 'Noche de San Juan', 'Inti Raymi',
+  'atención al cliente', 'megafonía', 'primera clase', 'clase ejecutiva', 'clase turista', 'modo avión', 'colorete', 'acné', 'banca en línea', 'calderilla',
+  'cuesta de enero', 'dinero negro', 'cobertura', 'wifi', 'programación', 'código abierto', 'almacenamiento en la nube', 'fibra óptica', 'ancho de banda',
+  'ciberseguridad', 'suplantación de identidad', 'reconocimiento facial', 'inteligencia artificial', 'aprendizaje automático', 'vandalismo', 'perjurio',
+  'legítima defensa', 'falta de pruebas', 'libertad bajo fianza', 'libertad condicional', 'cadena perpetua', 'letra pequeña', 'postureo', 'salseo', 'neta',
+  'posta', 'buena onda', 'arte callejero', 'ciencia ficción', 'cine mudo', 'cámara lenta', 'ley seca', 'voto por correo', 'desinformación', 'fotosíntesis',
+  'hidrógeno', 'helio', 'dióxido de carbono', 'médula espinal', 'tapeo', 'tequila', 'vodka', 'reguetón', 'minigolf', 'karting', 'realidad virtual',
+  'teología', 'eucaristía', 'Trinidad', 'Espíritu Santo', 'redención', 'juicio final', 'purgatorio', 'más allá', 'clero', 'monoteísmo', 'apologética',
+  'sentido de la vida', 'libre albedrío', 'moralidad', 'ética', 'problema del mal', 'ateísmo', 'teísmo', 'deísmo', 'panteísmo', 'politeísmo', 'materialismo',
+  'naturalismo', 'relativismo', 'humanismo', 'escepticismo', 'carga de la prueba', 'Big Bang', 'ajuste fino', 'creacionismo', 'salud mental', 'bienestar',
+  'insomnio', 'claustrofobia', 'paranoia', 'desintoxicación', 'autocuidado', 'autocontrol', 'atención plena', 'resiliencia', 'autoayuda', 'cambio climático',
+  'calentamiento global', 'efecto invernadero', 'capa de ozono', 'energía renovable', 'reciclaje', 'lluvia ácida', 'deforestación', 'reforestación',
+  'deshielo', 'nivel del mar', 'biodiversidad', 'prehistoria', 'Edad de Piedra', 'Edad Media', 'Renacimiento', 'arqueología', 'reconquista', 'esclavitud',
+  'abolición', 'Revolución Industrial', 'sufragio', 'Guerra Fría', 'Muro de Berlín', 'carrera espacial', 'prosa', 'realismo mágico', 'algodón de azúcar',
+  'metabolismo'])
 
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set(['vacaciones', 'tortolitos', 'fuegos artificiales', 'Reyes Magos', 'papas fritas', 'grandes almacenes', 'rebajas', 'objetos perdidos',
-  'recién casados', 'bodas de plata', 'cenizas', 'sobras'])
+  'recién casados', 'bodas de plata', 'cenizas', 'sobras', 'primeros auxilios', 'cuidados intensivos', 'juegos olímpicos', 'recursos humanos', 'gastos de envío', 'pestañas postizas', 'vacas flacas', 'datos móviles',
+  'esposas', 'Fallas', 'dibujos animados', 'palomitas', 'bolos', 'derechos civiles'])
 
 /** Feminine of an adjective, the same word when it doesn't change: nuevo → nueva, encantador → encantadora, musulmán → musulmana, gruñón → gruñona, grande → grande. */
 export const feminine = (word: string) => word.replace(/o$/, 'a').replace(/([dts]or)$/, '$1a').replace(/mán$/, 'mana').replace(/ñón$/, 'ñona')

@@ -27,6 +27,13 @@ const OVERRIDES = {
   soreness: 'ˈsɔːrnəs', widowhood: 'ˈwɪdoʊˌhʊd', lovesickness: 'ˈlʌvˌsɪknəs', nougat: 'ˈnuːɡət', 'red-haired': 'ˌredˈherd', sideburn: 'ˈsaɪdˌbɝːn', straightener: 'ˈstreɪtənɚ',
   'check-out': 'ˈtʃekˌaʊt', Quran: 'kəˈrɑːn', Santería: 'ˌsæntəˈriːə', strainer: 'ˈstreɪnɚ', sauté: 'soʊˈteɪ', 'flip-flop': 'ˈflɪpˌflɑːp', hem: 'hem', crochet: 'kroʊˈʃeɪ',
   beanie: 'ˈbiːni', 'high-pitched': 'ˌhaɪˈpɪtʃt', 'plant-based': 'ˈplæntˌbeɪst', 'second-hand': 'ˌsekəndˈhænd', 'self-interested': 'ˌselfˈɪntrəstɪd',
+  IV: 'ˌaɪ ˈviː', IP: 'ˌaɪ ˈpiː', eardrum: 'ˈɪrˌdrʌm', windpipe: 'ˈwɪndˌpaɪp', "bull's-eye": 'ˈbʊlzˌaɪ', 'take-home': 'ˈteɪkˌhoʊm', 'parent-teacher': 'ˌperəntˈtiːtʃɚ', 'cut-paper': 'ˈkʌtˌpeɪpɚ',
+  piñata: 'pɪnˈjɑːtə', tamale: 'təˈmɑːli', 'sugar-free': 'ˌʃʊɡɚˈfriː', 'co-pilot': 'ˈkoʊˌpaɪlət', moneylender: 'ˈmʌniˌlendɚ', 'safe-deposit': 'ˈseɪf dɪˌpɑːzɪt', ringtone: 'ˈrɪŋˌtoʊn',
+  breathalyzer: 'ˈbreθəˌlaɪzɚ', 'b-day': 'ˈbiːˌdeɪ', 'binge-watching': 'ˈbɪndʒˌwɑːtʃɪŋ', clapperboard: 'ˈklæpɚˌbɔːrd', 'mail-in': 'ˈmeɪlˌɪn', 'finger-licking': 'ˈfɪŋɡɚˌlɪkɪŋ', sangria: 'sæŋˈɡriːə',
+  'alcohol-free': 'ˌælkəhɑːlˈfriː', 'go-karting': 'ˈɡoʊˌkɑːrtɪŋ', "optician's": 'ɑːpˈtɪʃənz', "cleaner's": 'ˈkliːnɚz', beatitude: 'biˈætɪˌtuːd', syllogism: 'ˈsɪləˌdʒɪzəm',
+  counterargument: 'ˈkaʊntɚˌɑːrɡjəmənt', prehistory: 'ˌpriːˈhɪstəri', caliphate: 'ˈkælɪˌfeɪt', reconquest: 'riːˈkɑːŋkwest', conquistador: 'kɑːŋˈkiːstəˌdɔːr', skydiver: 'ˈskaɪˌdaɪvɚ',
+  audiobook: 'ˈɔːdioʊˌbʊk', bow: 'boʊ', transfer: 'ˈtrænsfɝː', subject: 'ˈsʌbdʒɪkt', 'to leave on read': 'liːv ɑːn red', 'public address system': 'ˌpʌblɪk əˈdres ˌsɪstəm',
+  'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 
 const missing = new Set()

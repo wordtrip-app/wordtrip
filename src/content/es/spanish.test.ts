@@ -167,7 +167,8 @@ describe('Spanish shop packs', () => {
     expect(new Set(passages.map((s) => s.lemma)).size).toBe(passages.length)
   })
   it('knows the plural of compound nouns', () => {
-    expect(['tarjeta de crédito', 'oso polar', 'coche cama', 'primer tiempo', 'recién nacido'].map(spanishPlural)).toEqual(['tarjetas de crédito', 'osos polares', 'coches cama', 'primeros tiempos', 'recién nacidos'])
+    expect(['tarjeta de crédito', 'oso polar', 'coche cama', 'primer tiempo', 'recién nacido', 'baja por maternidad', 'año luz', 'me gusta'].map(spanishPlural))
+      .toEqual(['tarjetas de crédito', 'osos polares', 'coches cama', 'primeros tiempos', 'recién nacidos', 'bajas por maternidad', 'años luz', 'me gusta'])
   })
 })
 
@@ -461,7 +462,7 @@ describe('Spanish dictionary', () => {
     expect(dict.resolve('jóvenes')).toEqual(['joven'])
     expect(dict.resolve('zapatos')).toEqual(['zapato'])
     expect(dict.resolve('alfileres')).toEqual([])
-    expect(dict.search('casa')).toEqual(['casa', 'casa rural', 'casado', 'casarse'])
+    expect(dict.search('casa')).toEqual(['casa', 'casa de cambio', 'casa rural', 'casado', 'casarse'])
     expect(dict.search('arbol')).toContain('árbol')
   })
 

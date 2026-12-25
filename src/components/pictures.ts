@@ -34,10 +34,13 @@ export const coverPicture = (id: string): string | null => (COVERS[id] ? `${MAP_
 export const coverCircle = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id].replace(/-v\d+$/, '')}-c.webp` : null)
 
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
+/** Packs about another subject in Spanish: the drawing shows the US (flags, turkey), so they stay without one. */
+const REDRAW_IN_SPANISH = ['es:pack:school-2', 'es:pack:holidays-2', 'es:pack:politics-1']
+const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId)) && !REDRAW_IN_SPANISH.includes(packId)
 /** The scene of a shop pack (square, shown round on the shelf), in public/mapa/pacotes/, or null while it isn't drawn. */
-export const packPicture = (packId: string): string | null => (PACK_PICTURES.includes(packFile(packId)) ? `${MAP_PICTURES}pacotes/${packFile(packId)}.webp` : null)
+export const packPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}.webp` : null)
 /** The portrait of a shop pack's mini-boss, or null while it isn't drawn. */
-export const packBossPicture = (packId: string): string | null => (PACK_PICTURES.includes(packFile(packId)) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
+export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
 
 /** The picture of a Who am I? deck sold in the shop (same circle as the packs), or null while it isn't drawn. */
 export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)

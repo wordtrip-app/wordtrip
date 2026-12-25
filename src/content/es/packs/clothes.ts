@@ -73,7 +73,7 @@ export const clothesPack: PackSource = {
       ['Mi tío siempre lleva camisas ____.', 'Meu tio sempre usa camisas xadrez.'], { note: 'Só a estampa. O jogo é ajedrez.' }),
     expr('de lunares', 'de bolinhas', 'polka-dot', 'con círculos pequeños repartidos por la tela', 'com círculos pequenos espalhados pelo tecido',
       ['Las bailaoras usan vestidos ____.', 'As dançarinas de flamenco usam vestidos de bolinhas.']),
-    expr('pasado de moda', 'fora de moda', 'old-fashioned', 'que se usaba antes y ya no', 'que se usava antes e agora não mais',
+    expr('pasado de moda', 'fora de moda', 'out of style', 'que se usaba antes y ya no', 'que se usava antes e agora não mais',
       ['Ese sombrero está ____, pero a mí me gusta.', 'Esse chapéu está fora de moda, mas eu gosto.']),
     verb('abrochar', 'abotoar, afivelar', 'to fasten', 'cerrar una prenda con botones o algo parecido', 'fechar uma peça com botões ou algo parecido',
       ['¿Me ____ el vestido por detrás?', 'Você fecha o meu vestido atrás?', 'p', 'abrochas'], { antonym: ['desabrochar', 'desabotoar'] }),

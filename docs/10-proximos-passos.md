@@ -106,8 +106,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 - ✅ **Manual em inglês** quando o beta em inglês terminar, antes do espanhol, mantendo as duas
   versões.
 - ✅ **Espanhol:** começou em 24/12, só no modo desenvolvedor (base do código, as 80 cidades,
-  as quatro Aduanas, o Chefão Final e as prateleiras Básicos e Do dia a dia da lojinha; as Especiais e Premium são o
-  segundo lote, já aprovado, depois do teste do primeiro). O resto do curso só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
+  as quatro Aduanas, o Chefão Final e os 73 pacotes da lojinha). O resto do curso só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
 - 💭 Publicar o app no Google (sair do modo de teste) se mais pessoas forem sincronizar; hoje cada
