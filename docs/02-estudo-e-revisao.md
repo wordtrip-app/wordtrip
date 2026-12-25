@@ -259,18 +259,23 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   passagem de 1 a 3 versículos. No lugar do significado vem a referência (🔊 🐢 📖 John 3:16 · João 3:16, `PassageReference`; 🔊 lê o
   texto com pausa nas lacunas) e o texto tem até **2 lacunas numeradas** na ordem em que aparecem.
   A lacuna ✨ é a palavra nova do card (o sentido em si, com IPA, tradução e significado); a outra
-  só completa o versículo. Uma caixa de digitação por lacuna, com o
-  **significado em inglês** da palavra que falta em cima (`BlankMeaning`; o da ✨ é o do sentido, o da
-  outra fica em `packs/bibleMeanings.ts`, pela referência; em português também com Traduzir ou no
-  modo iniciante). Tocar em qualquer palavra do texto ou do significado abre o dicionário, de onde ela
-  vai para o Diário com a frase do versículo. A lacuna da vez fica amarela (tocar
-  numa lacuna do texto troca); **Dica** mostra a 1ª letra dela e **Ver alternativas** abre 4 opções
-  só para ela (a certa e 3 palavras de grafia parecida tiradas das lacunas da Bíblia); escolher
-  passa sozinho para a próxima lacuna vazia. Traduzir mostra o português da passagem com
-  as mesmas lacunas no lugar das respostas (`ptWithBlanks`; as palavras a esconder ficam em
-  `packs/biblePtBlanks.ts`). O card abre no topo, sem teclado: o aluno lê antes de tocar numa lacuna. O texto fica
-  numa janela com rolagem própria (`PassageWindow`), que não cresce com a tradução, e Responder fica
-  preso no rodapé; vale também no mini chefão. Cada
+  só completa o versículo. Cada versículo fica numa linha própria, com o número de verdade e texto
+  justificado (`passageVerses`; onde cada um começa está em `packs/bibleVerses.ts`). Os campos vêm
+  **um por vez** (`BlankFields`): botões 1 e 2 (✔ quando preenchido), o **significado em inglês** da
+  palavra que falta (o da ✨ é o do sentido, o da outra fica em `packs/bibleMeanings.ts`, pela
+  referência; em português também com Traduzir ou no modo iniciante) e a caixa de digitação. Com a
+  outra lacuna vazia, o botão de baixo diz "Próxima lacuna" e leva a ela; depois vira Responder.
+  Tocar em qualquer palavra do texto ou do significado abre o dicionário, de onde ela vai para o
+  Diário com a frase do versículo. A lacuna da vez fica amarela (tocar numa lacuna do texto também
+  troca); **Dica** mostra a 1ª letra dela e **Alternativas** troca a caixa por 4 opções só para ela
+  (a certa e 3 palavras de grafia parecida tiradas das lacunas da Bíblia); escolher passa sozinho para
+  a próxima lacuna vazia. O ⓘ ao lado explica as regras. Traduzir mostra o português embaixo de cada
+  versículo com as mesmas lacunas no lugar das respostas (`ptWithBlanks`; as palavras a esconder ficam
+  em `packs/biblePtBlanks.ts`). O card abre no topo, sem teclado: o aluno lê antes de tocar numa
+  lacuna. O texto fica numa janela com rolagem própria e fundo um pouco diferente do card
+  (`PassageWindow`), com uma alça embaixo para mudar a altura (mínimo de umas 3 linhas, máximo 70% da
+  tela; guardada no aparelho em `wordtrip.passageHeight`). Vale também no mini chefão, onde os números
+  dos versículos só aparecem depois de responder, porque entregariam a referência. Cada
   lacuna recebe a nota da avaliação automática (digitada de memória = Fácil; com alternativas no
   máximo Bom; cada ajuda desce um degrau; nunca Super Fácil) e o **card fica com a nota da lacuna
   pior**. Depois de responder: "✔ Correto! 2 de 2" ou "✘ 1 de 2: faltou a lacuna 1", a palavra

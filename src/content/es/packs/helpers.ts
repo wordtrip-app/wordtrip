@@ -1,4 +1,5 @@
 import { PT_BLANKS } from './biblePtBlanks.ts'
+import { VERSE_STARTS } from './bibleVerses.ts'
 import type { GapSentence, PartOfSpeech, Passage, Sense, Topic } from '../../types.ts'
 import { sentenceWithBlank } from '../../../study/passage.ts'
 import { spanishSense, x } from '../helpers.ts'
@@ -43,6 +44,7 @@ export function passage(
 ): Sense {
   const [newPt, otherPt] = PT_BLANKS[reference] ?? []
   const p: Passage = {
+    verseStarts: VERSE_STARTS[reference],
     reference, referencePt, text, pt,
     blanks: [
       { answer: newWord, isNew: true, meaning: definition, meaningPt: definitionPt, ptWords: newPt },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Passage } from '../content/types.ts'
-import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceOf, sentenceWithBlank, ptWithBlanks, textWithPauses, worstGrade } from './passage.ts'
+import { allRight, blankNumbers, blankOptions, checkBlank, passagePieces, referenceOptions, sentenceOf, sentenceWithBlank, ptWithBlanks, passageVerses, textWithPauses, verseNumbers, worstGrade } from './passage.ts'
 
 const john: Passage = {
   reference: 'John 3:16',
@@ -14,6 +14,26 @@ describe('Bible passages', () => {
   it('numbers the blanks in reading order, whatever their order in the data', () => {
     const blanks = passagePieces(john).filter((p) => 'blank' in p)
     expect(blanks).toEqual([{ blank: 1 }, { blank: 0 }])
+  })
+
+  it('reads the verse numbers of a reference', () => {
+    expect(verseNumbers('John 3:16')).toEqual([16])
+    expect(verseNumbers('1 John 4:7-9')).toEqual([7, 8, 9])
+    expect(verseNumbers('Exodus 20:3, 12-15')).toEqual([3, 12, 13, 14, 15])
+  })
+
+  it('cuts the passage into verses, each with its blanks and its translation', () => {
+    const p: Passage = {
+      reference: 'Psalm 23:1-2', referencePt: 'Salmos 23:1-2', verseStarts: [['He makes'], ['Ele me faz']],
+      text: 'The LORD is my shepherd. He makes me lie down in green pastures.', pt: 'O Senhor é o meu pastor. Ele me faz deitar em pastos verdes.',
+      blanks: [{ answer: 'pastures', isNew: true, ptWords: 'pastos' }, { answer: 'shepherd', isNew: false, ptWords: 'pastor' }],
+    }
+    const verses = passageVerses(p)
+    expect(verses).toEqual([
+      { number: 1, pieces: [{ text: 'The LORD is my ' }, { blank: 1 }, { text: '. ' }], pt: 'O Senhor é o meu pastor.' },
+      { number: 2, pieces: [{ text: 'He makes me lie down in green ' }, { blank: 0 }, { text: '.' }], pt: 'Ele me faz deitar em pastos verdes.' },
+    ])
+    expect(ptWithBlanks(p, verses[1].pt)).toBe('Ele me faz deitar em ____² verdes.')
   })
 
   it('opens one blank and fills the other for the word card sentence', () => {

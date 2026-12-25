@@ -1,5 +1,5 @@
 import { formSlot } from '../study/examples.ts'
-import { passagePieces, ptWithBlanks } from '../study/passage.ts'
+import { passagePieces, passageVerses, ptWithBlanks, verseNumbers } from '../study/passage.ts'
 import { describe, expect, it } from 'vitest'
 import { allSenses, cities, packs, phaseCards, phases } from './index.ts'
 import { TOPICS } from './types.ts'
@@ -184,6 +184,7 @@ describe('shop packs', () => {
           expect(times, `${s.id}: "${b.answer}"`).toBe(1)
         }
         // The translation shown before answering leaves out every blank's word.
+        expect(passageVerses(passage).filter((v) => v.pt).map((v) => v.number), s.id).toEqual(verseNumbers(passage.reference))
         expect(passage.blanks.every((b) => b.ptWords && !ptWithBlanks({ ...passage, blanks: [b] }).includes(passage.pt)), s.id).toBe(true)
         expect(passagePieces(passage).filter((x) => 'blank' in x)).toHaveLength(passage.blanks.length)
       }

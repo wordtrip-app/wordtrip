@@ -1,4 +1,5 @@
 import { PT_BLANKS } from './biblePtBlanks.ts'
+import { VERSE_STARTS } from './bibleVerses.ts'
 import { sense } from '../../helpers.ts'
 import type { PartOfSpeech, Passage, Sense, Tense, Topic } from '../../types.ts'
 import { SECOND_BLANK_MEANINGS } from './bibleMeanings.ts'
@@ -37,7 +38,7 @@ export function passage(
     { answer: newWord, isNew: true, meaning: definition, meaningPt: definitionPt, ptWords: newPt },
     ...(otherWord ? [{ answer: otherWord, isNew: false, meaning, meaningPt, ptWords: otherPt }] : []),
   ]
-  const p: Passage = { reference, referencePt, text, pt, blanks }
+  const p: Passage = { reference, referencePt, text, pt, blanks, verseStarts: VERSE_STARTS[reference] }
   const base = sense(lemma, pos, ipaUS, ipaUK, {
     cefr: 'B1', definition, definitionPt, translationPt,
     examples: [{ text: sentenceWithBlank(p, 0), answer: newWord, pt }],

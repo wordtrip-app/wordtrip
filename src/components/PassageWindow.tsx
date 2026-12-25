@@ -1,34 +1,55 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { canSpeak } from '../study/speech.ts'
 import type { Passage } from '../content/types.ts'
 import type { Accent } from '../db/db.ts'
 import AudioPair from './AudioPair.tsx'
 import { OneLine } from './OneLine.tsx'
 
+// The height the learner chose, kept on this device for the next passages.
+const HEIGHT_KEY = 'wordtrip.passageHeight'
+/** The window never closes: about three lines of text always show. */
+const MIN_HEIGHT = 96
+const maxHeight = () => Math.max(MIN_HEIGHT, Math.round(window.innerHeight * 0.7))
+const fit = (height: number) => Math.min(maxHeight(), Math.max(MIN_HEIGHT, Math.round(height)))
+
+function savedHeight(): number | null {
+  const saved = Number(localStorage.getItem(HEIGHT_KEY))
+  return saved > 0 ? fit(saved) : null
+}
+
 /**
  * The text of a Bible passage in a window that scrolls inside, so a long text never stretches the
- * page. `roomy`: a short text already leaves room for the translation. When the translation (`pt`) is opened, the window keeps its size and scrolls to it.
+ * page. A short text takes only the room it needs; when the text is longer than the smallest window,
+ * the handle at the bottom changes the height (dragging, or ↑ ↓ on a keyboard).
  */
-export default function PassageWindow({ children, pt, roomy = false }: { children: ReactNode; pt?: string; roomy?: boolean }) {
+export default function PassageWindow({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
-  const translation = useRef<HTMLParagraphElement>(null)
-  const heightBefore = useRef<number | null>(null)
-  useLayoutEffect(() => {
-    const el = box.current
-    if (!el) return
-    if (!pt) {
-      heightBefore.current = el.offsetHeight
-    } else if (heightBefore.current !== null && translation.current) {
-      el.style.height = `${heightBefore.current}px`
-      // A line of the passage stays in view above the translation.
-      el.scrollTo({ top: translation.current.offsetTop - 40, behavior: 'smooth' })
-      heightBefore.current = null
-    }
-  })
+  const drag = useRef<{ y: number; height: number } | null>(null)
+  const [height, setHeight] = useState(savedHeight)
+  const [resizable, setResizable] = useState(false)
+  useLayoutEffect(() => { setResizable((box.current?.scrollHeight ?? 0) > MIN_HEIGHT) }, [children])
+
+  const change = (next: number) => { setHeight(fit(next)); localStorage.setItem(HEIGHT_KEY, String(fit(next))) }
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { y: e.clientY, height: box.current?.clientHeight ?? MIN_HEIGHT }
+  }
+  const onMove = (e: PointerEvent) => { if (drag.current) change(drag.current.height + e.clientY - drag.current.y) }
+  const onEnd = () => { drag.current = null }
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
+    e.preventDefault()
+    change((box.current?.clientHeight ?? MIN_HEIGHT) + (e.key === 'ArrowDown' ? 24 : -24))
+  }
   return (
-    <div className={`passage-window ${roomy ? 'roomy' : ''}`} ref={box} tabIndex={0} role="group" aria-label="Texto da passagem">
-      {children}
-      {pt && <p className="pt-line" ref={translation}>{pt}</p>}
+    <div className="passage-window">
+      <div className="passage-scroll" ref={box} tabIndex={0} role="group" aria-label="Texto da passagem" style={height ? { maxHeight: height } : undefined}>
+        {children}
+      </div>
+      {resizable && (
+        <div className="passage-grip" role="separator" aria-orientation="horizontal" aria-label="Ajustar a altura do texto" tabIndex={0}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onEnd} onPointerCancel={onEnd} onKeyDown={onKey}><span /></div>
+      )}
     </div>
   )
 }

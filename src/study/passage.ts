@@ -94,9 +94,16 @@ const WORST_LAST: AutoGrade[] = ['superEasy', 'easy', 'good', 'hard', 'again']
 export const worstGrade = (grades: AutoGrade[]): AutoGrade =>
   grades.reduce((worst, g) => (WORST_LAST.indexOf(g) > WORST_LAST.indexOf(worst) ? g : worst), 'superEasy')
 
+/** The blanks in reading order (blank "1" first), as indexes of `passage.blanks`. */
+export const blankOrder = (p: Passage): number[] => passagePieces(p).flatMap((piece) => ('blank' in piece ? [piece.blank] : []))
+
+/** The next blank still empty after `active`, if any. */
+export const nextEmptyBlank = (p: Passage, values: string[], active: number): number | undefined =>
+  blankOrder(p).find((b) => b !== active && !values[b].trim())
+
 /** The blank numbers (1, 2, in reading order) of each blank in `passage.blanks`. */
 export function blankNumbers(p: Passage): number[] {
-  const order = passagePieces(p).flatMap((piece) => ('blank' in piece ? [piece.blank] : []))
+  const order = blankOrder(p)
   return p.blanks.map((_, i) => order.indexOf(i) + 1)
 }
 
@@ -111,9 +118,58 @@ const SUPERSCRIPT = ['', '¹', '²', '³']
  * The Portuguese translation while the card is still open: the words that translate each blank are
  * left out, with the blank's number ("para que não ____¹"), so it never gives the answers away.
  */
-export function ptWithBlanks(p: Passage): string {
+export function ptWithBlanks(p: Passage, pt = p.pt): string {
   const numbers = blankNumbers(p)
-  return p.blanks.reduce((pt, blank, i) => (blank.ptWords
-    ? pt.replace(new RegExp(`(?<![\\p{L}-])(?:${blank.ptWords})(?![\\p{L}-])`, 'giu'), `____${SUPERSCRIPT[numbers[i]]}`)
-    : pt), p.pt)
+  return p.blanks.reduce((text, blank, i) => (blank.ptWords
+    ? text.replace(new RegExp(`(?<![\\p{L}-])(?:${blank.ptWords})(?![\\p{L}-])`, 'giu'), `____${SUPERSCRIPT[numbers[i]]}`)
+    : text), pt)
+}
+
+/** One verse of a passage: its number, its text cut at the blanks and its translation. */
+export interface PassageVerse { number: number; pieces: PassagePiece[]; pt: string }
+
+/** The verse numbers of a reference: "Psalm 23:1-4" → 1, 2, 3, 4; "Exodus 20:3, 12-15" → 3, 12, 13, 14, 15. */
+export function verseNumbers(reference: string): number[] {
+  return reference.slice(reference.lastIndexOf(':') + 1).split(',').flatMap((part) => {
+    const [first, last = first] = part.split('-').map(Number)
+    return Array.from({ length: last - first + 1 }, (_, i) => first + i)
+  })
+}
+
+/** Cuts a text where each of the `starts` begins, in order. */
+function cutAt(text: string, starts: string[]): string[] {
+  const cuts: number[] = [0]
+  for (const s of starts) {
+    const at = text.indexOf(s, cuts[cuts.length - 1] + 1)
+    if (at > 0) cuts.push(at)
+  }
+  return cuts.map((from, i) => text.slice(from, cuts[i + 1]))
+}
+
+/** The passage verse by verse, each one with its translation, so they can be shown line by line. */
+export function passageVerses(p: Passage): PassageVerse[] {
+  const [starts, ptStarts] = p.verseStarts ?? [[], []]
+  const numbers = verseNumbers(p.reference)
+  const pts = cutAt(p.pt, ptStarts)
+  const pieces = passagePieces(p)
+  return cutAt(p.text, starts).map((verse, i) => {
+    // Takes from the pieces of the whole passage as many letters as this verse has.
+    let left = verse.length
+    const own: PassagePiece[] = []
+    while (left > 0 && pieces.length > 0) {
+      const piece = pieces[0]
+      if ('blank' in piece) {
+        left -= p.blanks[piece.blank].answer.length
+        own.push(pieces.shift()!)
+      } else if (piece.text.length <= left) {
+        left -= piece.text.length
+        own.push(pieces.shift()!)
+      } else {
+        own.push({ text: piece.text.slice(0, left) })
+        pieces[0] = { text: piece.text.slice(left) }
+        left = 0
+      }
+    }
+    return { number: numbers[i], pieces: own, pt: (pts[i] ?? '').trim() }
+  })
 }

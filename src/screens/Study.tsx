@@ -12,6 +12,7 @@ import { PomodoroChip, RestStop } from '../components/Pomodoro.tsx'
 import { usePomodoro } from '../study/usePomodoro.ts'
 import { markExerciseDone, markSessionDone } from '../study/practice.ts'
 import AudioPair from '../components/AudioPair.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import MoreText from '../components/MoreText.tsx'
 import OtherPronunciation from '../components/OtherPronunciation.tsx'
 import RelatedWords from '../components/RelatedWords.tsx'
@@ -34,8 +35,8 @@ import { canSpeak, speak, speakAll } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
-import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
-import { allRight, blankNumbers, blankOptions, checkBlank, ptWithBlanks, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
+import PassageText, { BlankFields } from '../components/PassageText.tsx'
+import { allRight, blankNumbers, blankOptions, blankOrder, checkBlank, nextEmptyBlank, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
 import DictationCard from '../components/DictationCard.tsx'
 import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
@@ -724,10 +725,11 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
 }) {
   const { sense, card, isNew } = item
   const passage = sense.passage!
+  const pack = getPackOfSense(sense.id)
   const count = passage.blanks.length
   const numbers = blankNumbers(passage)
   // Blank indexes in reading order (blank "1" first).
-  const order = passage.blanks.map((_, i) => i).sort((a, b) => numbers[a] - numbers[b])
+  const order = blankOrder(passage)
   const [values, setValues] = useState<string[]>(() => passage.blanks.map(() => ''))
   const [active, setActive] = useState(order[0])
   const [opened, setOpened] = useState<boolean[]>(() => passage.blanks.map(() => false))
@@ -741,7 +743,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
   const [askBlank, setAskBlank] = useState(false)
   // A word tapped to look it up (not for an exam).
   const [lookup, setLookup] = useState<string | null>(null)
-  const inputs = useRef<(HTMLInputElement | null)[]>([])
+  const input = useRef<HTMLInputElement>(null)
   const [options] = useState(() => passage.blanks.map((b) => blankOptions(b, BIBLE_WORDS)))
 
   // The card opens at its top, with no input focused: the text comes first, and the phone's keyboard
@@ -770,7 +772,9 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
     setValues((all) => all.map((x, i) => (i === b ? v : x)))
     setChosen((all) => all.map((x, i) => (i === b ? picked : x)))
   }
-  const pick = (b: number) => { setActive(b); if (!opened[b]) inputs.current[b]?.focus() }
+  // The same input serves every blank, so the focus stays when the blank changes.
+  const pick = (b: number) => { setActive(b); input.current?.focus() }
+  const nextBlank = values[active].trim() ? nextEmptyBlank(passage, values, active) : undefined
 
   function submit() {
     const all = passage.blanks.map((b, i) => checkBlank(b, values[i], !chosen[i]))
@@ -802,66 +806,56 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
       {lookup && <WordPopup word={lookup} onClose={() => setLookup(null)} context={{ sentence: sentenceOfTap(lookup), source: `Card de ${sense.lemma}` }} />}
       <OneLine className="study-meta">
         <ToneBadge fsrs={(updated ?? card).fsrs} />
-        <span className="badge">📖 passagem</span>
         {isNew && <span className="badge badge-new">nova</span>}
-        <span className="badge">🏪 Lojinha</span>
+        {pack && <span className="badge">{pack.icon} {pack.theme}</span>}
       </OneLine>
 
       {!checks && (
         <>
           <div className="study-block">
             <PassageReference passage={passage} text={textWithPauses(passage)} accent={accent} />
-            <PassageWindow roomy pt={usedTranslation ? ptWithBlanks(passage) : undefined}>
-              <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} onWord={setLookup} />
+            <PassageWindow>
+              <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} onWord={setLookup} translation={usedTranslation ? 'open' : undefined} />
             </PassageWindow>
           </div>
-          <div className="tools">
+          <div className="passage-tools">
             <button onClick={() => setUsedTranslation(true)} disabled={usedTranslation}>Traduzir</button>
             <button onClick={() => setHints((all) => all.map((x, i) => x || i === active))} disabled={hints[active]}>Dica</button>
-            <button onClick={() => setOpened((all) => all.map((x, i) => x || i === active))} disabled={opened[active]}>Ver alternativas</button>
+            <button onClick={() => setOpened((all) => all.map((x, i) => x || i === active))} disabled={opened[active]}>Alternativas</button>
+            <InfoIcon label="Como responder">
+              {count > 1
+                ? 'Complete as lacunas na ordem que quiser: toque nos botões 1 e 2 ou na lacuna do texto para trocar. Dica e Alternativas valem só para a lacuna em amarelo, e com alternativas ela vale no máximo Bom. A nota é a da lacuna pior. Puxe a alça embaixo do texto para mudar a altura da janela.'
+                : 'Complete a lacuna. Com alternativas, ela vale no máximo Bom. Puxe a alça embaixo do texto para mudar a altura da janela.'}
+            </InfoIcon>
           </div>
-          <MoreText>
-            {count > 1
-              ? 'Complete as lacunas na ordem que quiser: toque numa lacuna do texto para trocar. Dica e Ver alternativas valem só para a lacuna em amarelo, e com alternativas ela vale no máximo Bom. A nota é a da lacuna pior.'
-              : 'Complete a lacuna. Com alternativas, ela vale no máximo Bom.'}
-          </MoreText>
-          {opened[active] && (
-            <>
-              <span className="block-label">Escolha a lacuna {numbers[active]}</span>
-              <div className="choices">
-                {options[active].map((o) => (
-                  <button key={o} className={`choice ${values[active] === o && chosen[active] ? 'choice-picked' : ''}`} onClick={() => {
-                    setValue(active, o, true)
-                    // Moves on to the next blank still empty, if any.
-                    const nextBlank = order.find((b) => b !== active && !values[b].trim())
-                    if (nextBlank !== undefined) setActive(nextBlank)
-                  }}>{o}</button>
-                ))}
-              </div>
-            </>
-          )}
           <form id="passage-answer" className="typing passage-inputs" onSubmit={(e) => {
             e.preventDefault()
-            if (values.some((v) => !v.trim()) && !usedHint && !usedTranslation && !usedOptions) setAskBlank(true)
+            if (nextBlank !== undefined) pick(nextBlank)
+            else if (values.some((v) => !v.trim()) && !usedHint && !usedTranslation && !usedOptions) setAskBlank(true)
             else submit()
           }}>
-            {order.map((b) => (
-              <div key={b} className="passage-field">
-                <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} showPt={usedTranslation || beginnerMode} onWord={setLookup} />
-                <input ref={(el) => { inputs.current[b] = el }} autoCapitalize="off" autoCorrect="off" spellCheck={false}
-                  className={active === b ? 'input-active' : ''}
-                  value={values[b]} onFocus={() => setActive(b)} onChange={(e) => setValue(b, e.target.value, false)}
-                  placeholder={`${numbers[b]} · ${passage.blanks[b].isNew ? 'palavra nova ✨' : 'completar o versículo'}`}
-                  aria-label={`Lacuna ${numbers[b]}`} />
-              </div>
-            ))}
+            <BlankFields passage={passage} values={values} active={active} onActive={pick} onType={(b, v) => setValue(b, v, false)}
+              inputRef={input} showPt={usedTranslation || beginnerMode} onWord={setLookup}>
+              {opened[active] && (
+                <div className="choices">
+                  {options[active].map((o) => (
+                    <button key={o} type="button" className={`choice ${values[active] === o && chosen[active] ? 'choice-picked' : ''}`} onClick={() => {
+                      setValue(active, o, true)
+                      // Moves on to the next blank still empty, if any.
+                      const next = nextEmptyBlank(passage, values, active)
+                      if (next !== undefined) setActive(next)
+                    }}>{o}</button>
+                  ))}
+                </div>
+              )}
+            </BlankFields>
           </form>
           {askBlank && (
             <BlankAnswerPopup text='Falta preencher uma lacuna. Se continuar, ela conta como errada e o card fica "Errei".' confirmLabel="Continuar como Errei"
               onConfirm={() => { setAskBlank(false); submit() }}
-              onBack={() => { setAskBlank(false); inputs.current[order.find((b) => !values[b].trim()) ?? order[0]]?.focus() }} />
+              onBack={() => { setAskBlank(false); pick(order.find((b) => !values[b].trim()) ?? order[0]) }} />
           )}
-          <div className="sticky-action"><button className="primary" type="submit" form="passage-answer">Responder</button></div>
+          <div className="sticky-action"><button className="primary" type="submit" form="passage-answer">{nextBlank !== undefined ? 'Próxima lacuna' : 'Responder'}</button></div>
         </>
       )}
 
@@ -874,8 +868,8 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
           <WordHero sense={sense} accent={accent} onWord={setLookup} inStudy />
           <div className="study-block">
             <PassageReference passage={passage} text={passage.text} accent={accent} />
-            <PassageWindow pt={passage.pt}>
-              <PassageText passage={passage} values={values} results={results} onWord={setLookup} />
+            <PassageWindow>
+              <PassageText passage={passage} values={values} results={results} onWord={setLookup} translation="full" />
             </PassageWindow>
           </div>
           <div className="study-block">

@@ -33,6 +33,7 @@ export default function Shop() {
   const navigate = useNavigate()
   const dev = useDevMode()
   const [message, setMessage] = useState<string | null>(null)
+  const [tireOpen, setTireOpen] = useState(false)
   const tripState = useTripState()
   const data = useLiveQuery(async () => {
     const [days, purchases, cards, bosses, profile, lessons, settings] = await Promise.all([
@@ -52,7 +53,7 @@ export default function Shop() {
     result === 'no-fuel' ? 'Combustível insuficiente.' : result === 'full' ? `Você já tem ${SPARE_TIRE.max} estepes.` : result === 'owned' ? 'Você já tem este pacote.' : null
 
   return (
-    <section className="screen">
+    <section className="screen shop">
       <p className="eyebrow page-title">⛽ Parada no posto</p>
       <h1 className="page-title">🏪 Lojinha do posto <InfoIcon>
         <span className="info-lines">
@@ -65,31 +66,35 @@ export default function Shop() {
 
       <ShopSearch dev={dev} purchases={purchases} />
 
-      <div className="card shop-balance">
-        <span className="shop-balance-number">⛽ {fmt(fuel)}</span>
-        <span className="muted">de combustível para gastar. Cada km rodado vira 1 ⛽.</span>
+      <div className="shop-status">
+        <div><span className="status-icon" aria-hidden="true">⛽</span><span><strong>{fmt(fuel)}</strong><small>para gastar</small></span></div>
+        <button type="button" aria-expanded={tireOpen} onClick={() => setTireOpen(!tireOpen)}>
+          <span className="status-icon" aria-hidden="true">{SPARE_TIRE.icon}</span>
+          <span><strong>{spares} de {SPARE_TIRE.max}</strong><small>estepes</small></span>
+          <span className="status-buy">{spares < SPARE_TIRE.max ? `+ ${fmt(SPARE_TIRE.price)} ⛽` : 'ⓘ'}</span>
+        </button>
       </div>
 
-      {ownedCount > 0 && (
-        <Link className="button primary owned" to="/bagageiro">🧳 Bagageiro <span className="on-primary-muted">· {ownedCount} {ownedCount === 1 ? 'pacote comprado' : 'pacotes comprados'}</span></Link>
+      {tireOpen && (
+        <div className="card shop-tire">
+          <p>Imprevisto na estrada? O estepe cobre um dia sem estudo e a sua sequência de dias continua. Ele entra sozinho: no dia seguinte à falha, o app troca o pneu para você.</p>
+          {spares < SPARE_TIRE.max ? (
+            <BuyButton label={`Comprar estepe · ${fmt(SPARE_TIRE.price)} ⛽`} price={SPARE_TIRE.price} fuel={fuel} free={dev}
+              onBuy={async () => {
+                const result = await buySpareTire(dev)
+                setMessage(result === 'ok' ? '🛞 Estepe guardado no motorhome!' : explain(result))
+              }} />
+          ) : <p className="muted">Você já tem os {SPARE_TIRE.max} estepes que cabem no motorhome.</p>}
+        </div>
       )}
 
       {message && <p className="shop-message" role="status">{message}</p>}
 
-      <div className="card shop-item">
-        <h2>{SPARE_TIRE.icon} {SPARE_TIRE.name}</h2>
-        <MoreText className="">Imprevisto na estrada? O estepe cobre um dia sem estudo e a sua sequência de dias continua. Ele entra sozinho: no dia seguinte à falha, o app troca o pneu para você.</MoreText>
-        <p className="muted">Você tem {spares} de {SPARE_TIRE.max} estepes. {fmt(SPARE_TIRE.price)} ⛽ cada.</p>
-        {spares < SPARE_TIRE.max && (
-          <BuyButton label={`Comprar estepe · ${fmt(SPARE_TIRE.price)} ⛽`} price={SPARE_TIRE.price} fuel={fuel} free={dev}
-            onBuy={async () => {
-              const result = await buySpareTire(dev)
-              setMessage(result === 'ok' ? '🛞 Estepe guardado no motorhome!' : explain(result))
-            }} />
-        )}
-      </div>
+      {ownedCount > 0 && (
+        <Link className="shop-luggage" to="/bagageiro"><span>🧳 Bagageiro</span><small>{ownedCount} {ownedCount === 1 ? 'pacote comprado' : 'pacotes comprados'} ›</small></Link>
+      )}
 
-      {SHELVES.map((shelf, index) => {
+      {SHELVES.map((shelf) => {
         const early = !dev && !shelfOnTime(shelf.shelf, leg, km)
         // Packs still being prepared (devOnly) only show in developer mode.
         const all = packs.filter((p) => p.shelf === shelf.shelf && (dev || !p.devOnly))
@@ -103,7 +108,7 @@ export default function Shop() {
         const legInfo = LEGS.find((l) => l.cefr === shelf.opensAt)
         return (
           <details key={shelf.shelf} className="card shelf">
-            <summary><h2>Prateleira {index + 1} · {shelf.icon} {shelf.name} <span className="muted">· {fmt(shelf.price)} ⛽ cada</span></h2></summary>
+            <ShelfSummary icon={shelf.icon} name={shelf.name} detail={`${countOf(items.length, 'pacote')} · ${fmt(shelf.price)} ⛽ cada`} />
             {early && <Recommend when={`chegar ao trecho ${shelf.opensAt}${legInfo ? ` (${legInfo.name})` : ''} ou ter ${fmt(shelfKm(shelf.shelf))} km`} why="As palavras destes pacotes são de um nível mais avançado." />}
             {items.length > 0 && (
               <ul className="packs">
@@ -150,7 +155,7 @@ export default function Shop() {
       )}
 
       {dictationPacks.length > 0 && <details className="card shelf">
-        <summary><h2>🎧 Ditados temáticos <span className="muted">· {fmt(DICTATION_PACK_PRICE)} ⛽ cada</span></h2></summary>
+        <ShelfSummary icon="🎧" name="Ditados temáticos" detail={`${countOf(dictationsLeft, 'ditado')} · ${fmt(DICTATION_PACK_PRICE)} ⛽ cada`} />
         <MoreText className="">Vinte frases de uma situação da viagem, lidas em voz alta para você escrever. Cada rodada traz 10 frases, começando pelas que você ainda não domina.</MoreText>
         {dictationsLeft === 0 && <p className="muted">Você já tem todos os ditados. Eles estão no 🧳 Bagageiro.</p>}
         {dictationsLeft > 0 && (
@@ -175,6 +180,13 @@ export default function Shop() {
       </details>}
     </section>
   )
+}
+
+const countOf = (n: number, noun: string) => (n === 0 ? `nenhum ${noun} à venda` : `${n} ${noun}${n === 1 ? '' : 's'}`)
+
+/** The closed look of a shelf: its icon, its name and a small line with how many are for sale and the price. */
+function ShelfSummary({ icon, name, detail }: { icon: string; name: string; detail: string }) {
+  return <summary><span className="shelf-icon" aria-hidden="true">{icon}</span><h2>{name}<small>{detail}</small></h2></summary>
 }
 
 const shelfItemId = (id: string) => `shelf-item-${id.replace(/:/g, '-')}`
@@ -254,7 +266,7 @@ function VipShelf({ fuel, dev, purchases, trip, beaten, picked, records, onBough
   const soon = gameOpen ? DECKS.filter((d) => !d.cards.length).map((d) => d.name).sort((a, b) => a.localeCompare(b, 'pt')) : []
   return (
     <details className="card shelf">
-      <summary><h2>🎫 VIP <span className="muted">· vouchers</span></h2></summary>
+      <ShelfSummary icon="🎫" name="VIP" detail="vouchers que abrem peças antes da hora" />
       <MoreText className="">Quer abrir uma peça antes da hora? Troque ⛽ por um voucher. Sem voucher, ela abre normalmente pelo mapa.</MoreText>
       {parts.length + decks.length > 0 && (
         <ul className="packs">

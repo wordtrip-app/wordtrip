@@ -1,4 +1,4 @@
-import { ptWithBlanks } from '../../study/passage.ts'
+import { passageVerses, ptWithBlanks, verseNumbers } from '../../study/passage.ts'
 import { describe, expect, it, vi } from 'vitest'
 
 // The Spanish course runs in developer mode with the language switched, so the saved choice has to
@@ -115,6 +115,7 @@ describe('Spanish shop packs', () => {
     expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
   })
   it('leaves the answers of every Bible passage out of its translation until the card is answered', () => {
+    for (const { passage: p } of passages) expect(passageVerses(p!).filter((v) => v.pt).map((v) => v.number), p!.reference).toEqual(verseNumbers(p!.reference))
     const open = passages.filter(({ passage: p }) => p!.blanks.some((b) => !b.ptWords || ptWithBlanks({ ...p!, blanks: [b] }) === p!.pt))
     expect(open.map((s) => s.id)).toEqual([])
   })

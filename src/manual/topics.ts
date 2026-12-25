@@ -489,6 +489,7 @@ export const MANUAL: ManualGroup[] = [
               'Os pacotes são um estudo extra, com a **cota extra** de palavras novas: do mesmo tamanho das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia e dividida com as 🃏 Palavras-coringa, o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
               '**🔎 Busca:** no topo da lojinha, digite uma palavra (em inglês ou português) ou um tema e veja qual pacote ensina.',
               'As 10 primeiras palavras de um pacote são uma degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
+              '**📖 Pacotes da Bíblia:** o card é uma passagem com 1 ou 2 lacunas, respondidas uma por vez. Puxe a alça embaixo do texto para mudar a altura da janela. A prova é com um mestre: complete as lacunas e escolha a referência.',
               `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
             ],
           },
