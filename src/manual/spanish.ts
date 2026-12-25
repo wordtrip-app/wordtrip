@@ -1,7 +1,10 @@
-// What the in-app manual says differently in the Spanish course, by topic id: the Autoescola trails,
-// whose challenges and examples are its own. The other topics are the same in both courses.
+import type { ManualTopic } from './topics.ts'
 
-export const SPANISH_TOPICS: Record<string, { title?: string; bullets: string[] }> = {
+// What the in-app manual says differently in the Spanish course, by topic id. SPANISH_TOPICS has the
+// Autoescola trails, whose challenges and examples are its own; SPANISH_EDITS changes only a few
+// words of a topic (a city, an example, the language). The other topics are the same in both courses.
+
+const SPANISH_TOPICS: Record<string, { title?: string; bullets: string[] }> = {
   habilitacao: {
     bullets: [
       'O aquecimento de quem nunca estudou espanhol. O mapa já começa aberto, porque quem fala português entende as primeiras frases: faça as aulas quando quiser.',
@@ -78,4 +81,52 @@ export const SPANISH_TOPICS: Record<string, { title?: string; bullets: string[] 
       'Os símbolos seguem o sotaque escolhido nos Ajustes: o z de zapato é /s/ no Latino e /θ/ no da Espanha.',
     ],
   },
+}
+
+/** Words of the English manual changed in a topic: [what it says, what it says in Spanish]. */
+export const SPANISH_EDITS: Record<string, [from: string, to: string][]> = {
+  chefoes: [['o feirante do pastel em São Paulo, o Boto-cor-de-rosa em Manaus, o dançarino de tango em Buenos Aires…', 'o bugueiro em Jericoacoara, a dona da fábrica de chocolate em Gramado, o maquinista do Trem das Nuvens em Salta…']],
+  'chefao-final': [
+    ['nos Estados Unidos: o Tio Sam confere todo o inglês da viagem', 'na Espanha: Dom Quixote e Sancho Pança conferem todo o espanhol da viagem'],
+    ['Chave das Américas', 'Chave de Toledo'],
+  ],
+  card: [
+    ['a definição em inglês e', 'a definição em espanhol e'],
+    ['plural especial (life → lives, incontáveis)', 'o artigo e o plural dos substantivos (la leche, los viajes)'],
+    ['comparação dos adjetivos (big → bigger → the biggest)', 'as formas dos adjetivos (bueno, buena, buen)'],
+  ],
+  revisoes: [['vencer o chefão de Manaus', 'vencer o chefão de Encarnación']],
+  hotel: [['abre no chefão dos Lençóis Maranhenses', 'abre no chefão de Gramado']],
+  oficina: [
+    ['Erro de digitação e erro de forma (-s, -ed…) não contam.', 'Erro de digitação e erro de forma (o verbo em outra pessoa ou tempo, o gênero, o plural) não contam.'],
+    ['No A1, cada palavra traz uma 💡 sugestão.', 'No A1, cada palavra traz uma 💡 sugestão. Como o espanhol é parecido com o português, a âncora costuma prender o que muda: o som, uma letra, o gênero ou o sentido.'],
+    ['quando o mesmo erro de forma (como a 3ª pessoa sem -s) se repete', 'quando o mesmo erro de forma (como o pretérito de um verbo, ou o feminino) se repete'],
+    ['Algumas vêm como estão no card; as outras são variações delas, com outra pessoa, a negativa e a pergunta (no presente simples). Depois de cada resposta aparece a frase original do card.', 'Elas vêm como estão no card, e as que faltam para 10 são frases novas do mesmo assunto.'],
+  ],
+  lojinha: [['(em inglês ou português)', '(em espanhol ou português)']],
+  radio: [['o significado em inglês', 'o significado em espanhol']],
+  diario: [['uma palavra em inglês', 'uma palavra em espanhol']],
+  completar: [
+    ['(com a IPA quando o app conhece)', '(com a IPA, que o app calcula sozinho)'],
+    ['**Significado** em inglês', '**Significado** em espanhol'],
+    ['as formas do verbo (o app sugere, regular ou irregular)', 'o gênero do substantivo (el ou la: o app sugere, confira), as formas que o app já conjuga'],
+  ],
+  passeio: [['um texto ou PDF em inglês', 'um texto ou PDF em espanhol']],
+  aparencia: [
+    ['americano ou britânico', 'latino ou da Espanha'],
+    ['americana feminina e britânica masculina', 'latina feminina e da Espanha masculina'],
+  ],
+}
+
+/** A topic of the manual as the Spanish course shows it. */
+export function inSpanish(topic: ManualTopic): ManualTopic {
+  const own = SPANISH_TOPICS[topic.id]
+  if (own) return { ...topic, ...own }
+  const edits = SPANISH_EDITS[topic.id] ?? []
+  const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
+  return {
+    ...topic,
+    bullets: topic.bullets.map(edit),
+    ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
+  }
 }

@@ -1,3 +1,4 @@
+import { LETTERS } from '../dictionary/lemmatize.ts'
 import { isCityId } from '../language.ts'
 import type { BossAttempt, ReviewEntry, Struggle, StudyCard, WorkshopSession } from '../db/db.ts'
 import { knewTheWord } from '../study/errorKind.ts'
@@ -136,8 +137,10 @@ export function workshopReason(
   return null
 }
 
+const NOT_WORD = new RegExp(`[^${LETTERS}' -]`, 'g')
+
 /** Does the learner's own sentence use the word (any of its forms)? */
 export function usesWord(sentence: string, forms: string[]): boolean {
-  const text = ` ${sentence.toLowerCase().replace(/[^a-z' -]/g, ' ')} `
+  const text = ` ${sentence.toLowerCase().replace(NOT_WORD, ' ')} `
   return forms.some((f) => f && text.includes(` ${f.toLowerCase()} `))
 }

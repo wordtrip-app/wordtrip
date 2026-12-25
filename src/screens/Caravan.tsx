@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { db } from '../db/db.ts'
+import { COURSE } from '../language.ts'
 import { caravanInvite, challengeOf, challengeProgress } from '../duel/caravan.ts'
 import { outcomeOf } from '../duel/duel.ts'
 import { fmt } from '../game/shop.ts'
@@ -36,7 +37,7 @@ export default function Caravan() {
     <section className="screen">
       <p className="eyebrow page-title">🚌 Caravana</p>
       <h1 className="page-title">Viajar junto é melhor <InfoIcon>Para estudar com os amigos: convite para o app, mensagem pronta para montar o grupo, desafio da semana e duelo por link (10 perguntas, só diversão: não mexe nas revisões nem dá km).</InfoIcon></h1>
-      <MoreText className="">Chame os amigos que também estão aprendendo inglês para uma caravana: um grupo no WhatsApp onde cada um posta o seu progresso, cumpre o desafio da semana e manda duelos por link.</MoreText>
+      <MoreText className="">Chame os amigos que também estão aprendendo {COURSE.name} para uma caravana: um grupo no WhatsApp onde cada um posta o seu progresso, cumpre o desafio da semana e manda duelos por link.</MoreText>
 
       <AppInvite />
 

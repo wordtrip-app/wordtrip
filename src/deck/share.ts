@@ -2,6 +2,7 @@ import { getPhaseOfSense, getSense } from '../content/index.ts'
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
 import type { Detour, ExplorerEntry, ExplorerWord } from '../db/db.ts'
 import { MAX_SENTENCES } from '../explorer/skeleton.ts'
+import { COURSE, isSpanish, LANGUAGE } from '../language.ts'
 import { DECK_MAX, DECK_MIN, DECK_NAME_MAX } from './deck.ts'
 
 // 📤 Sharing a 🧤 Porta-luvas deck as a file, and 📂 reading one received. Pure rules, no React and
@@ -30,7 +31,7 @@ export interface SharedDeck {
 /** The word as it travels: only the card's own fields. */
 const ownWord = (w: ExplorerWord): ExplorerWord => ({
   lemma: w.lemma, pos: w.pos, definition: w.definition, gap: w.gap, moreGaps: w.moreGaps, translationPt: w.translationPt,
-  meaningPt: w.meaningPt, synonyms: w.synonyms, ipa: w.ipa, forms: w.forms, antonym: w.antonym, relatedPt: w.relatedPt,
+  meaningPt: w.meaningPt, synonyms: w.synonyms, ipa: w.ipa, forms: w.forms, gender: w.gender, antonym: w.antonym, relatedPt: w.relatedPt,
 })
 
 /** The words of a deck that can be shared. */
@@ -41,7 +42,7 @@ export function sharedWords(entries: ExplorerEntry[]): SharedWord[] {
 /** The text of the deck's file. */
 export function encodeDeck(name: string, entries: ExplorerEntry[], from?: string): string {
   const hello = `Baralho do WordTrip: ${name.replace(/\s+/g, ' ')}. Para usar, salve este arquivo e, no WordTrip, abra Diário > Meus baralhos > Carregar baralho recebido.`
-  const data = { app: 'wordtrip', kind: 'deck', version: DECK_FILE_VERSION, name, from: from?.trim().slice(0, FROM_MAX) || undefined, words: sharedWords(entries) }
+  const data = { app: 'wordtrip', kind: 'deck', version: DECK_FILE_VERSION, ...(isSpanish ? { language: LANGUAGE } : {}), name, from: from?.trim().slice(0, FROM_MAX) || undefined, words: sharedWords(entries) }
   return `${hello}\n\n${JSON.stringify(data)}\n`
 }
 
@@ -90,6 +91,7 @@ function readWord(v: unknown): ExplorerWord | undefined {
     synonyms: (Array.isArray(v.synonyms) ? v.synonyms : []).flatMap((s) => text(s, 80) ?? []).slice(0, 4),
     ipa: text(v.ipa, 80),
     forms: pos === 'verb' ? readForms(v.forms) : undefined,
+    gender: pos === 'noun' && (v.gender === 'm' || v.gender === 'f') ? v.gender : undefined,
     antonym: text(v.antonym, 80),
     relatedPt: Object.keys(relatedPt).length ? relatedPt : undefined,
   }
@@ -110,6 +112,8 @@ export function decodeDeck(content: string): SharedDeck {
   if (!isObject(data) || data.app !== 'wordtrip' || data.kind !== 'deck') throw new Error(NOT_A_DECK)
   if (typeof data.version !== 'number') throw new Error(BROKEN)
   if (data.version > DECK_FILE_VERSION) throw new Error('Este baralho foi feito numa versão mais nova do WordTrip. Atualize o app e tente de novo.')
+  // Decks of the English course carry no language (the first ones were made before the Spanish course).
+  if ((data.language ?? 'en') !== LANGUAGE) throw new Error(`Este baralho é de outro idioma: a sua viagem agora é de ${COURSE.name}.`)
   if (!Array.isArray(data.words) || data.words.length === 0 || data.words.length > DECK_MAX) throw new Error(BROKEN)
   const words: SharedWord[] = []
   const routeIds = new Set<string>()

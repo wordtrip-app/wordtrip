@@ -1,4 +1,5 @@
 import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, hasPassed } from '../game/boss.ts'
+import { LETTERS } from '../dictionary/lemmatize.ts'
 import { checkAnswer, type AnswerCheck } from '../study/answer.ts'
 
 // The song's mini-boss and "Complete a letra". Pure functions, no React and no database.
@@ -49,6 +50,8 @@ export function songNextTryAt(tries: SongTry[] = [], now: Date): Date | null {
   return retry > now ? retry : now
 }
 
+const LETTER = new RegExp(`[${LETTERS}]`)
+
 /** A piece of a verse in "Complete a letra": plain text, or a blank with its answer. */
 export type LyricPart = { text: string } | { answer: string }
 
@@ -64,7 +67,7 @@ export function lyricParts(verse: string, answers: string[]): LyricPart[] {
     let from = 0
     for (let at = lower.indexOf(target, from); at >= 0; at = lower.indexOf(target, from)) {
       const end = at + target.length
-      const wholeWord = !/[a-z]/.test(lower[at - 1] ?? '') && !/[a-z]/.test(lower[end] ?? '')
+      const wholeWord = !LETTER.test(lower[at - 1] ?? '') && !LETTER.test(lower[end] ?? '')
       if (wholeWord && !found.some((f) => at < f.end && end > f.start)) {
         found.push({ start: at, end })
         break

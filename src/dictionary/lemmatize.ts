@@ -1,4 +1,11 @@
+import { isSpanish } from '../language.ts'
 import { IRREGULAR } from './irregular.ts'
+
+/** The letters of a word in the course's language, for a character class (Spanish has accents and the ñ). */
+export const LETTERS = isSpanish ? 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ' : 'A-Za-z'
+
+/** Matches each word of a text ("we're" and "well-known" are one word). A new one every time, since it keeps its place. */
+export const wordPattern = () => new RegExp(`[${LETTERS}][${LETTERS}'’-]*`, 'g')
 
 // Suffix rules (inspired by WordNet's "morphy"): [ending, replacement].
 const RULES: [string, string][] = [

@@ -193,6 +193,8 @@ export interface ExplorerWord {
   ipa?: string
   /** Only for verbs, from "Mais sobre a palavra". */
   forms?: VerbForms
+  /** Only for Spanish nouns. */
+  gender?: 'm' | 'f'
   antonym?: string
   /** The learner's Portuguese for the synonym and the antonym. */
   relatedPt?: Record<string, string>

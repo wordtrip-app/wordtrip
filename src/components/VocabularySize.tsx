@@ -46,7 +46,7 @@ export default function VocabularySize() {
         <summary><span className="summary-line"><span>🚗 Autoescola · {s.school.trails} trilhas</span><span className="muted">{cardsText(s.school.wildcardCards)}</span></span></summary>
         <table className="vocab-table"><tbody>
           <tr><td>🃏 Palavras-coringa</td><td className="vocab-n"><strong>{fmtCount(s.school.wildcardCards)}</strong> cards · {fmtCount(s.school.wildcardSentences)} frases</td></tr>
-          <tr><td>🕵️ Who am I? · {s.school.whoamiDecks} {s.school.whoamiDecks === 1 ? 'baralho' : 'baralhos'}</td><td className="vocab-n"><strong>{fmtCount(s.school.whoamiCards)}</strong> cartas</td></tr>
+          {s.school.whoamiDecks > 0 && <tr><td>🕵️ Who am I? · {s.school.whoamiDecks} {s.school.whoamiDecks === 1 ? 'baralho' : 'baralhos'}</td><td className="vocab-n"><strong>{fmtCount(s.school.whoamiCards)}</strong> cartas</td></tr>}
         </tbody></table>
       </details>
       {own && (own.decks > 0 || own.songs > 0) && (

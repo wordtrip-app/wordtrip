@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import type { SchoolLesson, WorkshopSession } from '../db/db.ts'
 
 // The Oficina rival 🧰: the Oficina repairs, Zé Ferrugem tests. When ten repaired words pile up, he
@@ -49,7 +50,7 @@ export const rivalBadges = (lessons: SchoolLesson[]) =>
 
 const TAUNTS = [
   (w: string) => `Ô motorista! Ainda tropeçando em ${w}? No meu motorhome até o papagaio sabe essas. Duvido você acertar 7 de 10!`,
-  (w: string) => `Olha quem voltou… Agora é ${w} que te deixa na mão? Meu motorhome enferrujado anda mais que o seu inglês. Aposta?`,
+  (w: string) => `Olha quem voltou… Agora é ${w} que te deixa na mão? Meu motorhome enferrujado anda mais que o seu ${COURSE.name}. Aposta?`,
   (w: string) => `Fiquei sabendo que ${w} andam te dando trabalho. Vem cá que eu te mostro como se faz. Valendo combustível!`,
   (w: string) => `De novo eu! Juntei mais dez palavras que você vive errando, começando por ${w}. Quero ver passar dessa vez!`,
 ]

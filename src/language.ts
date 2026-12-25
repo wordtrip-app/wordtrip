@@ -33,6 +33,7 @@ interface Course {
   short: string
   /** Where the trip ends. */
   destination: string
+  destinationIcon: string
   /** The two accents. The learner's data keeps the slots `US` and `UK` in every language (db/db.ts). */
   accents: Record<'US' | 'UK', { flag: 'US' | 'UK' | 'MX' | 'ES'; label: string; about: string; adjective: string; tags: string[]; hello: string }>
   /** Read aloud in Ajustes to test the speed. */
@@ -41,7 +42,7 @@ interface Course {
 
 const COURSES: Record<LanguageCode, Course> = {
   en: {
-    name: 'inglês', short: 'EN', destination: 'Nova York',
+    name: 'inglês', short: 'EN', destination: 'Nova York', destinationIcon: '🗽',
     accents: {
       US: { flag: 'US', label: 'Americano (US)', about: 'O dos filmes, das séries e da maior parte da internet.', adjective: 'americana', tags: ['en-US'], hello: 'Hello! Nice to meet you.' },
       UK: { flag: 'UK', label: 'Britânico (UK)', about: 'O da Inglaterra, comum em escolas e provas internacionais.', adjective: 'britânica', tags: ['en-GB'], hello: 'Hello! Lovely to meet you.' },
@@ -49,7 +50,7 @@ const COURSES: Record<LanguageCode, Course> = {
     sample: 'Where is the train station?',
   },
   es: {
-    name: 'espanhol', short: 'ES', destination: 'Toledo',
+    name: 'espanhol', short: 'ES', destination: 'Toledo', destinationIcon: '🗡️',
     accents: {
       US: { flag: 'MX', label: 'Latino', about: 'O da América Latina: z e c (em ce, ci) soam como s. É o de quase toda a viagem.', adjective: 'latina', tags: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR'], hello: '¡Hola! Mucho gusto.' },
       UK: { flag: 'ES', label: 'Da Espanha', about: 'O de Madri: z e c (em ce, ci) soam com a língua entre os dentes. É o do último trecho.', adjective: 'da Espanha', tags: ['es-ES'], hello: '¡Hola! Encantado de conocerte.' },

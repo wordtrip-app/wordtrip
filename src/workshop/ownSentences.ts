@@ -1,9 +1,11 @@
 import type { GapSentence, Sense } from '../content/types.ts'
 import { VERB_FORMS } from '../content/en/verbForms.ts'
+import { spanishSlot } from '../content/es/forms.ts'
+import { conjugate } from '../content/es/verbs.ts'
 import { makeSession, variants, type GrammarQuestion, type GrammarTopic } from '../grammar/exercises.ts'
 import type { RuleTopic } from '../grammar/rules.ts'
 import { formSlot } from '../study/examples.ts'
-import { ERROR_KINDS, type ErrorKind } from '../study/errorKind.ts'
+import { ERROR_KINDS, topicOfMistake, type ErrorKind } from '../study/errorKind.ts'
 
 // "Treinar com as suas frases" (Oficina → 🩺 Reforço sob medida): a training round built from the
 // sentences of the cards where the learner keeps making the same form mistake. A few come exactly
@@ -24,14 +26,19 @@ export const OWN_MIN = 3
 
 type Rng = () => number
 
+const isSpanishVerb = (lemma: string) => conjugate(lemma.split(' ')[0]) !== null
+
 /** A question of this round (its `source` and `origin` say where it came from). */
 export type OwnQuestion = GrammarQuestion
 
 /** The kinds whose sentences get variations (the present simple). */
 const VARIED: ErrorKind[] = ['third-person', 'extra-s']
 
-/** The card answers that train a kind: the same form that was missed. */
-function trains(kind: ErrorKind, lemma: string, answer: string): boolean {
+/** The card answers that train a kind: the same form that was missed (in Spanish, a form of the same topic). */
+function trains(kind: ErrorKind, lemma: string, answer: string, topic?: string): boolean {
+  if (kind === 'conjugation') return isSpanishVerb(lemma) && topicOfMistake(kind, lemma, answer) === topic
+  // "gender": only a form that shows it (mucha, not mucho) is worth typing.
+  if (kind === 'agreement') return !isSpanishVerb(lemma) && spanishSlot(lemma, answer) !== null && topicOfMistake(kind, lemma, answer) === topic
   const slot = formSlot(lemma, answer)
   switch (kind) {
     case 'third-person': return slot === 'thirdPerson'
@@ -130,12 +137,12 @@ function original(example: GapSentence, sense: Pick<Sense, 'lemma' | 'translatio
 }
 
 /** The card sentences that train a kind, from the senses most missed first. */
-export function ownSentences(kind: ErrorKind, senseIds: string[], senses: Map<string, Sense>): { sense: Sense; example: GapSentence }[] {
+export function ownSentences(kind: ErrorKind, senseIds: string[], senses: Map<string, Sense>, topic = ERROR_KINDS[kind].topic): { sense: Sense; example: GapSentence }[] {
   const out: { sense: Sense; example: GapSentence }[] = []
   for (const id of senseIds) {
     const sense = senses.get(id)
     if (!sense) continue
-    for (const example of sense.examples) if (example.text.includes('____') && trains(kind, sense.lemma.toLowerCase(), example.answer)) out.push({ sense, example })
+    for (const example of sense.examples) if (example.text.includes('____') && trains(kind, sense.lemma.toLowerCase(), example.answer, topic)) out.push({ sense, example })
   }
   return out
 }
@@ -164,8 +171,8 @@ function shuffle<T>(rng: Rng, items: T[]): T[] {
  * The round: up to 4 card sentences as they are, then variations (present simple), each card
  * sentence at most twice in all, then generated sentences of the topic to fill 10. Shuffled.
  */
-export function ownRound(kind: ErrorKind, sentences: { sense: Sense; example: GapSentence }[], rng: Rng = Math.random): OwnQuestion[] {
-  const topic = ERROR_KINDS[kind].topic as GrammarTopic | RuleTopic
+export function ownRound(kind: ErrorKind, sentences: { sense: Sense; example: GapSentence }[], rng: Rng = Math.random, topicId = ERROR_KINDS[kind].topic): OwnQuestion[] {
+  const topic = topicId as GrammarTopic | RuleTopic
   const seen = new Set<string>()
   const unique = sentences.filter(({ example }) => !seen.has(example.text) && seen.add(example.text))
   const picked = unique.slice(0, OWN_ORIGINALS)
@@ -206,11 +213,12 @@ export function ownSentencesFor(
   reviews: { senseId: string; at: Date; correct: boolean; errorKind?: ErrorKind }[],
   senses: Map<string, Sense>,
   now: Date,
+  topic = ERROR_KINDS[kind].topic,
 ): { sentences: { sense: Sense; example: GapSentence }[]; words: string[] } {
   const wrong = reviews.filter((r) => !r.correct && r.errorKind === kind)
   const recent = wrong.filter((r) => r.at.getTime() >= now.getTime() - OWN_WINDOW * DAY)
-  let sentences = ownSentences(kind, missedSenses(kind, recent.map((r) => ({ ...r, kind: r.errorKind }))), senses)
-  if (sentences.length < OWN_MIN) sentences = ownSentences(kind, missedSenses(kind, wrong.map((r) => ({ ...r, kind: r.errorKind }))), senses)
+  let sentences = ownSentences(kind, missedSenses(kind, recent.map((r) => ({ ...r, kind: r.errorKind }))), senses, topic)
+  if (sentences.length < OWN_MIN) sentences = ownSentences(kind, missedSenses(kind, wrong.map((r) => ({ ...r, kind: r.errorKind }))), senses, topic)
   const words = [...new Set(sentences.map((s) => s.example.answer))]
   return { sentences, words }
 }

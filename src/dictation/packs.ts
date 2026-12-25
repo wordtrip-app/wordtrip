@@ -3,6 +3,7 @@
 // No digits and no quotes, so what is heard can only be written one way.
 
 import { isSpanish } from '../language.ts'
+import { SPANISH_DICTATION_PACKS } from './es/packs.ts'
 
 export interface DictationPack {
   /** e.g. `en:dict:airport`. Never change an id once shipped. */
@@ -109,9 +110,9 @@ const englishPacks: DictationPack[] = [
 ]
 
 /** The themed dictations of the course being studied (only the English one has them so far). */
-export const dictationPacks = isSpanish ? [] : englishPacks
+export const dictationPacks = isSpanish ? SPANISH_DICTATION_PACKS : englishPacks
 
-export const dictationPackSlug = (p: DictationPack) => p.id.replace(/^en:dict:/, '')
+export const dictationPackSlug = (p: DictationPack) => p.id.replace(/^\w+:dict:/, '')
 
 /** The id a sentence's dictations are saved under, e.g. `en:dict:airport#3`. */
 export const sentenceId = (p: DictationPack, index: number) => `${p.id}#${index}`

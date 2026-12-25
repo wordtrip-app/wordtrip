@@ -1,4 +1,6 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
+import { spanishSlot } from '../content/es/forms.ts'
+import { conjugate } from '../content/es/verbs.ts'
 import { isSpanish } from '../language.ts'
 import { canonical, isSpanishMisspelling, levenshtein, sameLetters } from './answer.ts'
 import { formSlot } from './examples.ts'
@@ -26,7 +28,7 @@ export interface ErrorKindInfo {
   label: string
   /** The Gramática topic that trains it; without one, the words go to the Oficina. */
   topic?: string
-  /** A mistake of form with no Gramática topic yet (Spanish). */
+  /** A mistake of form with no Gramática topic of its own (Spanish). */
   form?: boolean
   advice: string
 }
@@ -42,13 +44,37 @@ export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = {
   singular: { icon: '👤', label: 'Plural onde era singular', topic: 'plural', advice: 'Com a, an, one, this, each, o substantivo fica no singular.' },
   'base-form': { icon: '🔤', label: 'Forma base do verbo', topic: 'future-will', advice: 'Depois de will, can, to e do/does, o verbo fica na forma base.' },
   // Spanish
-  conjugation: { icon: '🧩', label: 'Conjugação', form: true, advice: 'O verbo certo em outra pessoa ou tempo: yo hablo, tú hablas, él habla.' },
-  agreement: { icon: '👥', label: 'Gênero e número', form: true, advice: 'Combina com o substantivo: mucho calor, mucha sed, muchos días.' },
+  conjugation: { icon: '🧩', label: 'Conjugação', topic: 'presente', advice: 'O verbo certo em outra pessoa ou tempo: yo hablo, tú hablas, él habla.' },
+  agreement: { icon: '👥', label: 'Gênero e número', topic: 'gender', advice: 'Combina com o substantivo: mucho calor, mucha sed, muchos días.' },
   accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: tú (você) e tu (seu), está (verbo) e esta.' },
   spelling: { icon: '✏️', label: 'Ortografia', advice: 'A palavra certa, com letras trocadas ou faltando.' },
   word: { icon: '🔄', label: 'Palavra trocada', advice: 'Outra palavra no lugar: vale reforçar o vocabulário.' },
   synonym: { icon: '🪞', label: 'Sinônimo', advice: 'Uma palavra parecida com a do card: vale fixar a que ele pede.' },
   choice: { icon: '💬', label: 'Fala escolhida errada', advice: 'Na conversa, a fala menos natural: vale rever as frases da cidade.' },
+}
+
+/** The Gramática topic of each tense of the Spanish verb (the participle comes after haber: he hablado). */
+const TENSE_TOPIC: Record<string, string> = {
+  presente: 'presente', preterito: 'preterito', imperfecto: 'imperfecto', futuro: 'futuro', condicional: 'condicional',
+  subjuntivo: 'subjuntivo', gerundio: 'gerundio', participio: 'perfecto', imperativo: 'imperativo',
+}
+
+/**
+ * The Gramática topic that trains one mistake. In English the kind says it all; in Spanish the kind
+ * is broader (any tense is "Conjugação"), so the form that was asked for picks the topic.
+ */
+export function topicOfMistake(kind: ErrorKind, lemma?: string, expected?: string): string | undefined {
+  const usual = ERROR_KINDS[kind].topic
+  if (!isSpanish || !lemma || !expected) return usual
+  const slot = spanishSlot(lemma, expected)
+  if (kind === 'conjugation') {
+    // The infinitive was asked for: voy a comer, quiero comer.
+    if (!slot) return 'ir-a'
+    const topic = TENSE_TOPIC[slot.split(':')[2]] ?? usual
+    return topic === 'presente' && conjugate(lemma.toLowerCase().split(' ')[0])?.irregular ? 'presente-irregular' : topic
+  }
+  if (kind === 'agreement') return slot === 'es:a:short' ? 'apocope' : /:[mf]p$/.test(slot ?? '') ? 'plural' : 'gender'
+  return usual
 }
 
 /**

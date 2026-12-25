@@ -3,9 +3,8 @@
 Segundo idioma do WordTrip, ensinado **a partir do português**. Mesmo prédio, outra decoração: mesmos
 cards, FSRS, chefões, Autoescola e Painel, com conteúdo próprio. Hoje existem a **base do código, as
 80 cidades (os trechos A1, A2, B1 e B2 inteiros, 4.000 palavras, com as frases e os diálogos do B1 e
-do B2), as quatro Aduanas, o Chefão Final, os 73 pacotes da lojinha e a Autoescola inteira**, só no modo desenvolvedor.
-As 80 cidades vieram primeiro, porque são a base do resto; o Painel, as imagens e o mapa vêm agora, só com
-ordem do dono do projeto.
+do B2), as quatro Aduanas, o Chefão Final, a lojinha (73 pacotes e 3 ditados), a Autoescola e o Painel do
+motorhome inteiros**, só no modo desenvolvedor. O resto (Who am I?, imagens e mapa) só com ordem do dono do projeto.
 
 **Fim da viagem:** depois de Toledo (80) vem a Aduana do B2, com a Dona Leocádia, e ela abre o 🏆 Chefão
 Final, com Dom Quixote e Sancho Pança. Os textos dos upgrades do motorhome são próprios de cada curso
@@ -202,13 +201,43 @@ Espanha (`es-ES`). Os nomes dos slots são os do inglês para não criar outra v
   "(⚠️ vulgar)". Sentidos antigos vão para o fim. Umas 7 mil palavras têm tradução em português, sem
   os palavrões; ela aparece só em palavra de fora do curso.
 - **Limites:** poucos exemplos (8% dos sentidos). Umas 50 palavras do curso não têm definição lá (como
-  sonreír); para elas vale a do card. "Guardar no Diário" fica escondido até o Diário existir em espanhol.
+  sonreír); para elas vale a do card. **📓 Guardar no Diário** funciona como no inglês.
 - **Dados:** `scripts/data/spanish-dictionary.json.gz`, versionado e aberto em `public/data/es/` no
   `predev`/`prebuild`. Para atualizar, rode `scripts/build-spanish-dictionary.mjs` (fontes e comando no topo).
 
+## Painel do motorhome
+
+As telas são as mesmas do inglês; o que muda no espanhol:
+
+- **Texto e formas:** palavra com acento e ñ é uma palavra só (`wordPattern`, em `src/dictionary/lemmatize.ts`).
+  Achar a palavra numa frase usa a conjugação e os plurais do app (`spanishFormScore`): "hablé" vira a lacuna de
+  hablar, "echo de menos" a de echar de menos, e a própria palavra ganha da forma de outra ("para" antes de parar).
+- **📓 Diário e 🧤 Porta-luvas:** a IPA é calculada pelo app nos dois sotaques, sem campo para escrever. O
+  substantivo pede o gênero, **el** ou **la**: o app sugere pela terminação (`guessGender`). O verbo mostra a
+  conjugação do app, sem os campos de regular e irregular. Baralho compartilhado leva o idioma; de outro idioma, é recusado.
+- **🛣️ Passeio:** tira as palavras básicas (`src/content/es/commonWords.ts`) e escolhe a base
+  (`pickSpanishLemma`): palavra do curso fica como está, plural vira singular (casas → casa) e, na dúvida, vale a
+  palavra que o curso ensina (enseña → enseñar). Passeio e Rádio pedem o dicionário offline baixado.
+- **📻 Rádio:** 14 estações próprias: Pop, Rock, Baladas e boleros, Reguetón e urbano, Salsa, merengue e bachata,
+  Cumbia e vallenato, Rancheras e mariachi, Tango e milonga, Flamenco e rumba, Folclore e canção de autor, Hip-hop
+  e Rap, Gospel, Trilhas sonoras e Outros.
+- **🔧 Oficina:** 600 âncoras sugeridas, uma por palavra do A1 (`src/content/es/anchorsA1.ts`). Como o espanhol
+  é parecido com o português, a âncora prende o que muda: o som, uma letra, o gênero ou o sentido. A frase
+  própria aceita qualquer forma da palavra.
+- **🩺 Reforço sob medida:** os erros de Conjugação e de Gênero e número são largos; a forma pedida diz o assunto
+  da Gramática (`topicOfMistake`): "hablé" → Pretérito, "tienes" → Presente que muda, "buen" → apócope. O aviso conta por
+  assunto. Erro de acento não tem assunto de Gramática. "Suas frases" traz as do card, sem variações.
+- **🚌 Caravana e duelo:** convites falam de espanhol e Toledo. No duelo, as opções erradas vêm na mesma forma e
+  no mesmo gênero da certa. Link de duelo do outro idioma mostra um aviso para trocar o idioma da viagem.
+- **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel) e, no 🎫 VIP, só o
+  voucher do Rádio.
+- **💎 Platina e 💯:** contam as provas do espanhol, sem o Who am I?. **ℹ️ Sobre** e as dicas de estudo têm texto do curso.
+- **Manual do app:** o que muda em cada tópico está em `src/manual/spanish.ts` (`SPANISH_TOPICS` troca o tópico
+  inteiro; `SPANISH_EDITS`, só um trecho).
+
 ## O que falta
 
-Who am I? (13 baralhos) · Diário, Porta-luvas,
-Oficina, Caravana e Rádio em espanhol · lojinha: ditados, VIP e imagens novas de Escola 2, Feriados 2 e Política 1 · mapa ilustrado, postais, retratos e álbum · turma nova ·
-escolha do idioma no cadastro para todos · resto do manual e dicas próprios · carregar só o
-conteúdo do idioma em uso, quando o arquivo do espanhol crescer.
+Who am I? (13 baralhos) · imagens novas de Escola 2, Feriados 2 e Política 1 · mapa ilustrado, postais, retratos
+e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
+idioma certo, quando o espanhol for liberado · carregar só o conteúdo do idioma em uso, quando o arquivo do
+espanhol crescer.

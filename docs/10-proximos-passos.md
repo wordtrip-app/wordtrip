@@ -106,7 +106,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 - ✅ **Manual em inglês** quando o beta em inglês terminar, antes do espanhol, mantendo as duas
   versões.
 - ✅ **Espanhol:** começou em 24/12, só no modo desenvolvedor (base do código, as 80 cidades,
-  as quatro Aduanas, o Chefão Final, os 73 pacotes da lojinha e a Autoescola). O resto do curso só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
+  as quatro Aduanas, o Chefão Final, a lojinha, a Autoescola e o Painel do motorhome). O resto do curso só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
 - 💭 Publicar o app no Google (sair do modo de teste) se mais pessoas forem sincronizar; hoje cada
@@ -114,6 +114,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 ## Limitações conhecidas
 
+- **ℹ️ Sobre:** o texto diz 3 aduanas, nos dois idiomas, mas a viagem tem 4 (`contentStats` não conta a do B2).
 - **Passeios:** o app propõe o sentido mais comum de cada palavra; em textos com gírias ou
   expressões ("drive me up the wall") ele erra. Dá para conferir no ✏️ antes de criar o baralho.
 - **Dicionário offline (WordNet):** não traz tradução em português nem expressões idiomáticas; a

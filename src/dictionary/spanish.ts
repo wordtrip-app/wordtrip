@@ -1,7 +1,7 @@
-import { allSenses } from '../content/index.ts'
-import { adjectiveForms } from '../content/es/forms.ts'
-import { conjugate, PERSONAL_TENSES } from '../content/es/verbs.ts'
-import { Dictionary, type DictionaryData } from './dictionary.ts'
+import { allSenses, getSensesByLemma } from '../content/index.ts'
+import { adjectiveForms, spanishPlural } from '../content/es/forms.ts'
+import { bareVerb, conjugate, PERSONAL_TENSES } from '../content/es/verbs.ts'
+import { Dictionary, type DictionaryData, type DictSense } from './dictionary.ts'
 import { normalizeWord } from './lemmatize.ts'
 
 // The dictionary of the Spanish course. It always knows the course's own words, found by any of
@@ -38,6 +38,11 @@ export class SpanishDictionary extends Dictionary {
     return found.length > 0 ? found : this.withoutPronouns(w)
   }
 
+  /** The Spanish Wiktionary numbers some words ("rápida₁"): the card doesn't need it. */
+  override lookup(lemma: string): DictSense[] {
+    return super.lookup(lemma).map((s) => ({ ...s, definition: s.definition.replace(/[₀-₉]+/g, '') }))
+  }
+
   override search(text: string, limit = 20): string[] {
     const typed = fold(text.trim().toLowerCase())
     if (!typed) return []
@@ -69,4 +74,38 @@ export class SpanishDictionary extends Dictionary {
     }
     return []
   }
+}
+
+let current: SpanishDictionary | null = null
+
+/** The dictionary in use: the course's own words until the offline one is loaded. */
+export const spanishDictionary = (): SpanishDictionary => (current ??= new SpanishDictionary())
+
+/** Puts the downloaded dictionary in use, together with the course's words. */
+export function loadSpanishData(data: DictionaryData): SpanishDictionary {
+  if (current?.data.synsets !== data.synsets) current = new SpanishDictionary(data)
+  return current!
+}
+
+/**
+ * How surely a word of a text is a form of the lemma: 3 = the lemma itself, 2 = its first base
+ * ("dámelo" → dar), 1 = another of its bases ("para" → parar), 0 = another word.
+ */
+export function spanishFormScore(word: string, lemma: string): number {
+  const w = normalizeWord(word)
+  if (w === lemma) return 3
+  if (w === spanishPlural(lemma)) return 2
+  const at = spanishDictionary().resolve(w).findIndex((base) => bareVerb(base) === bareVerb(lemma))
+  return at < 0 ? 0 : at === 0 ? 2 : 1
+}
+
+/** The base form to study: "casas" → casa, "hablando" → hablar; a word with an entry of its own stays ("vino", "vacaciones"). */
+export function pickSpanishLemma(word: string, bases: string[]): string | undefined {
+  const w = normalizeWord(word)
+  const inCourse = (lemma: string) => getSensesByLemma(lemma).length > 0
+  if (inCourse(w)) return w
+  // The Wiktionary also has entries such as "casas": the singular is the word to study.
+  const singular = bases.find((b) => b !== w && (spanishPlural(b) === w || adjectiveForms(b).some(([, form]) => form === w)))
+  // "enseña" is also a rare word for a flag: a form of a course word is the likelier one.
+  return singular ?? bases.find(inCourse) ?? bases[0]
 }

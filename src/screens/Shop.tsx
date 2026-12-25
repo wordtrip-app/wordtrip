@@ -10,7 +10,6 @@ import { packs, phases } from '../content/index.ts'
 import { LEGS } from '../content/legs.ts'
 import { db, getSettings, type Purchase } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
-import { isSpanish } from '../language.ts'
 import { routeProgress, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { routeCities } from '../game/route.ts'
@@ -19,7 +18,7 @@ import { buyDictationPack, buyPack, buyShopDeck, buySpareTire, buyVoucher, type 
 import { DECKS } from '../content/en/whoami/index.ts'
 import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { packEntry, searchShop, type ShopEntry } from '../game/shopSearch.ts'
-import { featureStatus, FEATURES, type TripState } from '../game/features.ts'
+import { featureStatus, FEATURES, inCourse, type TripState } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS } from '../game/vouchers.ts'
 import { cardRecords, deckAccess, type CardRecord } from '../whoami/game.ts'
@@ -148,8 +147,7 @@ export default function Shop() {
         )
       })}
 
-      {/* The vouchers open the Rádio and the Who am I?, which the Spanish course doesn't have yet. */}
-      {!isSpanish && (dev || tripState.trip.license) && (
+      {(dev || tripState.trip.license) && (
         <VipShelf fuel={fuel} dev={dev} purchases={purchases} trip={tripState.trip} beaten={data.beaten} picked={data.picked} records={data.records}
           onBought={(result, to) => (result === 'ok' ? navigate(to) : setMessage(explain(result)))} />
       )}
@@ -260,7 +258,7 @@ function VipShelf({ fuel, dev, purchases, trip, beaten, picked, records, onBough
   onBought: (result: BuyResult, to: string) => void
 }) {
   const parts = FEATURE_VOUCHERS.filter((v) => featureStatus(v.feature, trip) !== 'open')
-  const gameOpen = featureStatus('whoami', trip) === 'open'
+  const gameOpen = inCourse('whoami') && featureStatus('whoami', trip) === 'open'
   const access = deckAccess(beaten, picked, false, DECKS, deckVouchers(purchases), records)
   const decks = gameOpen ? DECKS.filter((d) => d.cards.length > 0 && !access.open.has(d.id)) : []
   const soon = gameOpen ? DECKS.filter((d) => !d.cards.length).map((d) => d.name).sort((a, b) => a.localeCompare(b, 'pt')) : []

@@ -13,6 +13,7 @@ import { allSenses, getSense } from '../content/index.ts'
 import type { GapSentence, Sense, VerbForms } from '../content/types.ts'
 import { db } from '../db/db.ts'
 import { translateUrl, wiktionaryUrl } from '../dictionary/dictionary.ts'
+import { COURSE } from '../language.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import { gapOf, sentenceWords, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { LEAVE_UNSAVED_WARNING, useExamGuard } from '../game/examGuard.ts'
@@ -171,7 +172,7 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
         <div className="study-block">
           <span className="block-label">Significado</span>
           <textarea className="skeleton-slot" rows={2} value={draft.definition} onChange={(e) => set({ definition: e.target.value })}
-            aria-label="Significado em inglês" placeholder="Significado em inglês" />
+            aria-label={`Significado em ${COURSE.name}`} placeholder={`Significado em ${COURSE.name}`} />
           {restoreLink(draft.definition.trim() !== original.definition, () => set({ definition: original.definition }))}
           <p className="skeleton-links">
             <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>

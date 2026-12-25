@@ -1,3 +1,4 @@
+import { isSpanish } from '../language.ts'
 import type { FeatureId } from './features.ts'
 
 // What a locked page shows when the traveler taps its 🔒 button: what it does and a small sample,
@@ -17,7 +18,7 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Conserta cada uma com âncoras, ditado e frases suas.',
       'Depois, o Zé Ferrugem desafia você com as consertadas.',
     ],
-    sample: ['🔧 3 palavras na oficina hoje', '*although* · *borrow* · *through*'],
+    sample: ['🔧 3 palavras na oficina hoje', isSpanish ? '*aunque* · *rodilla* · *olvidar*' : '*although* · *borrow* · *through*'],
   },
   hotel: {
     does: [
@@ -41,7 +42,9 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Escolha os versos e as palavras que quer aprender.',
       'Treine o baralho da música, com mini chefão e 🥇🥈🥉.',
     ],
-    sample: ['1. The road is *winding* through the hills', '2. I keep the *engine* running still', 'Letra inventada, só de exemplo.'],
+    sample: isSpanish
+      ? ['1. La *carretera* sube y baja sin parar', '2. Y el *viento* me enseña a cantar', 'Letra inventada, só de exemplo.']
+      : ['1. The road is *winding* through the hills', '2. I keep the *engine* running still', 'Letra inventada, só de exemplo.'],
   },
   caravan: {
     does: [

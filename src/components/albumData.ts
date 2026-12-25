@@ -1,3 +1,4 @@
+import { COURSE } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Profile } from '../db/db.ts'
 import { ALBUM, albumDates, albumLayout, firstUnbeaten, photoLook, shadowOf, type AlbumPhoto, type PhotoLook, type Team } from '../game/album.ts'
@@ -52,9 +53,9 @@ export function albumCard(item: AlbumItem, team: Team, names: string, taken: num
   const s = shadowOf(item.photo)
   return {
     emoji: '📸', eyebrow: 'Álbum da viagem', title: item.photo.place, lines: [names],
-    text: `📸 ${names} em ${item.photo.place}, na viagem de motorhome até Nova York aprendendo inglês com o WordTrip!`,
+    text: `📸 ${names} em ${item.photo.place}, na viagem de motorhome até ${COURSE.destination} aprendendo ${COURSE.name} com o WordTrip!`,
     file: `wordtrip-album-${item.photo.id}`,
-    art: { kind: 'album', scene: scenePictureOf(item.photo), figures: albumLayout(item.photo, team), night: item.photo.night, shadow: s, caption: `${names} · ${item.photo.place}`, sub: `📸 Foto ${taken} de ${ALBUM.length} da viagem até Nova York` },
+    art: { kind: 'album', scene: scenePictureOf(item.photo), figures: albumLayout(item.photo, team), night: item.photo.night, shadow: s, caption: `${names} · ${item.photo.place}`, sub: `📸 Foto ${taken} de ${ALBUM.length} da viagem até ${COURSE.destination}` },
   }
 }
 

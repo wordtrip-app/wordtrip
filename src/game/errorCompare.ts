@@ -1,5 +1,5 @@
 import type { BossAttempt, ReviewEntry } from '../db/db.ts'
-import { ERROR_KINDS, type ErrorKind } from '../study/errorKind.ts'
+import { isFormError, type ErrorKind } from '../study/errorKind.ts'
 
 // "Padrões de erros" on the Dashboard: the grammar mistakes (3rd person, plural, -ed…) and the
 // spelling slips of the tests side by side with the ones of everyday study, so the learner sees
@@ -48,7 +48,7 @@ export const COMPARE_DAYS = 30
 const DAY = 24 * 60 * 60 * 1000
 
 /** Grammar mistakes and spelling slips; another word or a dialogue choice is not a pattern. */
-export const isPatternKind = (kind: ErrorKind | undefined): kind is ErrorKind => !!kind && (!!ERROR_KINDS[kind].topic || kind === 'spelling')
+export const isPatternKind = (kind: ErrorKind | undefined): kind is ErrorKind => !!kind && (isFormError(kind) || kind === 'spelling')
 
 /**
  * Every pattern mistake with its date and source: everyday answers (reviews with an errorKind,

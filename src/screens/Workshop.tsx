@@ -6,6 +6,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { SUGGESTED_ANCHORS } from '../content/en/anchorsA1.ts'
+import { SPANISH_ANCHORS } from '../content/es/anchorsA1.ts'
+import { makeGap } from '../explorer/explorer.ts'
+import { COURSE, isSpanish } from '../language.ts'
 import CardPictureField from '../components/CardPictureField.tsx'
 import Flag from '../components/Flag.tsx'
 import { useEffect, useRef, useState } from 'react'
@@ -183,7 +186,7 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
   const [text, setText] = useState<string | null>(null)
   const value = text ?? saved?.text ?? ''
   /** The A1 words come with a suggested anchor, as an example; from A2 on, the learner writes their own. */
-  const suggestion = SUGGESTED_ANCHORS[sense.id]
+  const suggestion = (isSpanish ? SPANISH_ANCHORS : SUGGESTED_ANCHORS)[sense.id]
 
   async function save() {
     const trimmed = value.trim()
@@ -198,10 +201,14 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
       {returned && <p className="tip">🔙 Esta palavra já passou pela Oficina e voltou porque travou de novo. Se a âncora não ajudou, troque por outra.</p>}
       <p className="muted">{sense.definition}</p>
       <p>
-        Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor.
+        {isSpanish
+          ? <>Ligue a palavra a uma imagem em português, quanto mais absurda melhor. Se ela é quase igual à nossa, prenda o que <strong>muda</strong>: o som, uma letra, o gênero ou o sentido.</>
+          : <>Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor.</>}
         {suggestion
           ? ' Veja a sugestão abaixo: use do jeito que está, adapte ou invente a sua. A âncora que você mesmo cria costuma grudar mais.'
-          : <> Exemplo: <em>borrow</em> (pegar emprestado) soa como "<em>borracha</em>": imagine alguém pegando sua borracha emprestada e nunca devolvendo.</>}
+          : isSpanish
+            ? <> Exemplo: <em>rodilla</em> (joelho) lembra "<em>rodinha</em>": imagine alguém andando sobre duas rodinhas no lugar dos joelhos.</>
+            : <> Exemplo: <em>borrow</em> (pegar emprestado) soa como "<em>borracha</em>": imagine alguém pegando sua borracha emprestada e nunca devolvendo.</>}
       </p>
       {suggestion && (
         <div className="tip">
@@ -213,7 +220,7 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
         className="workshop-text"
         value={value}
         onChange={(e) => setText(e.target.value)}
-        placeholder={`${sense.lemma} soa como… imagine…`}
+        placeholder={`${sense.lemma} ${isSpanish ? 'lembra' : 'soa como'}… imagine…`}
         rows={3}
         aria-label="Sua âncora"
       />
@@ -242,12 +249,12 @@ function Produce({ sense, accent, onAnswer, onNext }: {
 
   return (
     <div className="card study">
-      <h2>✍️ Como se diz em inglês?</h2>
+      <h2>✍️ Como se diz em {COURSE.name}?</h2>
       <p className="big-prompt">{sense.translationPt}</p>
       <p className="muted">{sense.definitionPt}</p>
       {result === null ? (
         <form className="typing" onSubmit={(e) => guard(e, submit)}>
-          <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra em inglês" />
+          <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label={`A palavra em ${COURSE.name}`} />
           <button className="primary" type="submit">Responder</button>
           {popup}
         </form>
@@ -329,7 +336,8 @@ function OwnSentence({ sense, onAnswer, onNext }: { sense: Sense; onAnswer: (ok:
   const [result, setResult] = useState<boolean | null>(null)
 
   function submit() {
-    const ok = usesWord(text, formsOf(sense))
+    // Spanish: any form of the word counts, from the app's own conjugation.
+    const ok = usesWord(text, formsOf(sense)) || (isSpanish && makeGap(text, sense.lemma) !== null)
     setResult(ok)
     onAnswer(ok)
   }

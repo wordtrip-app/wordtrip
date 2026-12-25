@@ -2,7 +2,10 @@ import { getSense } from '../content/index.ts'
 import type { GapSentence, PartOfSpeech, Sense } from '../content/types.ts'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import type { DictPos } from '../dictionary/dictionary.ts'
-import { lemmaCandidates } from '../dictionary/lemmatize.ts'
+import { lemmaCandidates, wordPattern } from '../dictionary/lemmatize.ts'
+import { spanishFormScore } from '../dictionary/spanish.ts'
+import { spanishIpa } from '../content/es/ipa.ts'
+import { isSpanish, LANGUAGE } from '../language.ts'
 
 // Explorer mode: words the learner found in podcasts, series or texts. They live in the
 // "Diário de bordo", get priority within the daily new-word limit, earn XP and stats, but do not
@@ -23,6 +26,7 @@ export function explorerSenseId(entryId: number): string {
  */
 export function makeGap(sentence: string, lemma: string): GapSentence | null {
   const target = lemma.toLowerCase()
+  if (isSpanish) return makeSpanishGap(sentence, target)
   // Multi-word expressions ("pick up"): plain case-insensitive search.
   if (target.includes(' ')) {
     const at = sentence.toLowerCase().indexOf(target)
@@ -30,7 +34,7 @@ export function makeGap(sentence: string, lemma: string): GapSentence | null {
     const answer = sentence.slice(at, at + target.length)
     return { text: sentence.slice(0, at) + '____' + sentence.slice(at + target.length), answer }
   }
-  const re = /[A-Za-z][A-Za-z'’-]*/g
+  const re = wordPattern()
   for (let m = re.exec(sentence); m; m = re.exec(sentence)) {
     const word = m[0]
     if (word.toLowerCase() === target || lemmaCandidates(word).includes(target)) {
@@ -38,6 +42,23 @@ export function makeGap(sentence: string, lemma: string): GapSentence | null {
     }
   }
   return null
+}
+
+/** The same in Spanish, where a word has many more forms: the surest one wins ("para" is the preposition before it is parar). */
+function makeSpanishGap(sentence: string, lemma: string): GapSentence | null {
+  const words = [...sentence.matchAll(wordPattern())]
+  const [first, ...rest] = lemma.split(' ')
+  let best: { score: number; start: number; end: number } | null = null
+  words.forEach((m, i) => {
+    // "echar de menos": only the first word changes ("echo de menos").
+    if (rest.some((r, k) => words[i + 1 + k]?.[0].toLowerCase() !== r)) return
+    const score = spanishFormScore(m[0], first)
+    const last = words[i + rest.length]
+    if (score > (best?.score ?? 0)) best = { score, start: m.index, end: last.index + last[0].length }
+  })
+  if (!best) return null
+  const { start, end } = best as { start: number; end: number }
+  return { text: `${sentence.slice(0, start)}____${sentence.slice(end)}`, answer: sentence.slice(start, end) }
 }
 
 /** The sense studied for an entry: the route sense, or one built from the learner's word. */
@@ -51,8 +72,10 @@ export function senseOfEntry(entry: ExplorerEntry): Sense | undefined {
     familyId: `${EXPLORER_PREFIX}fam:${w.lemma.toLowerCase()}`,
     lemma: w.lemma,
     pos: w.pos,
-    ipaUS: w.ipa ?? '',
-    ipaUK: w.ipa ?? '',
+    gender: w.gender,
+    // Spanish is read as it is written, so the app always knows the sounds.
+    ipaUS: w.ipa ?? (isSpanish ? spanishIpa(w.lemma, 'latin') : ''),
+    ipaUK: w.ipa ?? (isSpanish ? spanishIpa(w.lemma, 'spain') : ''),
     cefr: 'A1', // not used for explorer words
     definition: w.definition,
     definitionPt: w.meaningPt ?? '',
@@ -93,7 +116,7 @@ export async function captureWord(word: string, sentence?: string, source?: stri
  */
 export function sentenceWith(word: string, sentence: string, definition: string): string {
   const target = word.toLowerCase()
-  const has = (text: string) => (text.toLowerCase().match(/[a-z][a-z'’-]*/g) ?? ([] as string[])).includes(target)
+  const has = (text: string) => (text.toLowerCase().match(wordPattern()) ?? ([] as string[])).includes(target)
   return has(sentence) || !has(definition) ? sentence : definition
 }
 
@@ -119,7 +142,7 @@ export function groupByLetter<T>(items: T[], wordOf: (item: T) => string): { let
   const order = (l: string) => (l === '#' ? 'ZZ' : l)
   return [...groups]
     .sort(([a], [b]) => (order(a) < order(b) ? -1 : 1))
-    .map(([letter, list]) => ({ letter, items: [...list].sort((a, b) => wordOf(a).localeCompare(wordOf(b), 'en', { sensitivity: 'base' })) }))
+    .map(([letter, list]) => ({ letter, items: [...list].sort((a, b) => wordOf(a).localeCompare(wordOf(b), LANGUAGE, { sensitivity: 'base' })) }))
 }
 
 /** Removes an entry. A word of the learner's own also loses its card; a route word stays on the route. */

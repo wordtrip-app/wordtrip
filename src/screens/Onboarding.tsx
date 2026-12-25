@@ -24,7 +24,7 @@ const ACCENTS = (['US', 'UK'] as const).map((value) => ({ value, ...COURSE.accen
 
 export default function Onboarding() {
   // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
-  const [showAbout, setShowAbout] = useState(!isSpanish)
+  const [showAbout, setShowAbout] = useState(true)
   const [step, setStep] = useState(0)
   // Every step opens at its top.
   useEffect(() => { window.scrollTo(0, 0) }, [step])

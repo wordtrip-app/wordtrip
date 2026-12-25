@@ -13,7 +13,7 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 (ou tudo, se houver menos), máximo o disponível, até 50 (`roundSize.ts`).
 
 **Espanhol:** as mesmas trilhas, com conteúdo próprio em subpastas `es/`; o que muda está em
-[11-espanhol.md](11-espanhol.md), seção Autoescola.
+[11-espanhol.md](11-espanhol.md), seções Autoescola e Painel do motorhome.
 
 ## 🚗 Autoescola e CNH (`src/school/`)
 
