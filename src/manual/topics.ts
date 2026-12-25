@@ -14,7 +14,9 @@ import { LEGS } from '../content/legs.ts'
 import { INTRO } from '../content/intro.ts'
 import { PENALTY, WRONG_ANSWER_CAP } from '../study/scoring.ts'
 import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
+import { isSpanish } from '../language.ts'
 import { plain, type ManualEntry } from './search.ts'
+import { SPANISH_TOPICS } from './spanish.ts'
 
 // The in-app manual (screen "📘 Manual"): groups of short topics, each a few bullets.
 // It explains how the app works today: no history, no "this changed in version X".
@@ -48,7 +50,7 @@ const pass = pct(BOSS_PASS_SHARE)
 const ready = pct(BOSS_READY_SHARE)
 const green = pct(BOSS_GREEN_SHARE)
 
-export const MANUAL: ManualGroup[] = [
+const ENGLISH_MANUAL: ManualGroup[] = [
   {
     id: 'viagem',
     title: '🗺️ A viagem',
@@ -957,6 +959,10 @@ export const MANUAL: ManualGroup[] = [
     ],
   },
 ]
+
+export const MANUAL = isSpanish
+  ? ENGLISH_MANUAL.map((group) => ({ ...group, topics: group.topics.map((topic): ManualTopic => ({ ...topic, ...SPANISH_TOPICS[topic.id] })) }))
+  : ENGLISH_MANUAL
 
 /** The id a topic gets on the screen (also its anchor). */
 export const topicId = (group: ManualGroup, topic: ManualTopic) => `${group.id}-${topic.id}`

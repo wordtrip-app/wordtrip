@@ -2,13 +2,18 @@
 // countries…), plus the classic traps: embarrassing pronunciations and false friends.
 // Hand-written sentences with translations, answered by choosing.
 
-export type RuleTopic = 'prep-time' | 'prep-place' | 'a-an' | 'plural' | 'the-places' | 'much-many' | 'for-since' | 'make-do' | 'say-tell'
+import { isSpanish } from '../language.ts'
+import { SPANISH_RULE_SENTENCES, SPANISH_RULE_TOPICS, type SpanishRuleTopic } from './es/rules.ts'
+import { choose, friend, link, NOTHING, number, pair, polite, s, type RuleSentence } from './sentence.ts'
+
+export { NOTHING, type RuleSentence }
+
+type EnglishRuleTopic = 'prep-time' | 'prep-place' | 'a-an' | 'plural' | 'the-places' | 'much-many' | 'for-since' | 'make-do' | 'say-tell'
   | 'possessive' | 'possessive-2' | 'comparative' | 'superlative'
   | 'pronunciation' | 'false-friends' | 'polite'
   | 'link-basic' | 'link-sequence' | 'link-contrast' | 'link-talk' | 'link-formal'
 
-/** Shown instead of a word when the right answer is "no word at all". */
-export const NOTHING = '(nada)'
+export type RuleTopic = EnglishRuleTopic | SpanishRuleTopic
 
 export interface RuleInfo {
   id: RuleTopic
@@ -19,7 +24,7 @@ export interface RuleInfo {
   options: string[]
 }
 
-export const RULE_TOPICS: RuleInfo[] = [
+const ENGLISH_RULE_TOPICS: RuleInfo[] = [
   {
     id: 'prep-time', label: 'in / on / at (tempo)', icon: '⏰', options: ['in', 'on', 'at'],
     rule: 'at para horas e momentos (at 7, at night); on para dias e datas (on Monday, on May 5th); in para meses, anos, estações e partes do dia (in July, in 2026, in the morning).',
@@ -106,46 +111,10 @@ export const RULE_TOPICS: RuleInfo[] = [
   },
 ]
 
-export interface RuleSentence {
-  /** Sentence with one blank (____), or a whole sentence when the question is about one word in it. */
-  text: string
-  answer: string
-  pt: string
-  /** This sentence's own choices (pronunciation and false friends). */
-  options?: string[]
-  /** Shown above the choices, e.g. "O que quer dizer actually aqui?". */
-  hint?: string
-  /** Shown after answering: why, and what the trap means. */
-  note?: string
-}
+/** The topics of the language being studied. */
+export const RULE_TOPICS: RuleInfo[] = isSpanish ? SPANISH_RULE_TOPICS : ENGLISH_RULE_TOPICS
 
-const s = (text: string, answer: string, pt: string): RuleSentence => ({ text, answer, pt })
-
-/** "Quero ir à praia." → which one do you mean: beach /biːtʃ/ or bitch /bɪtʃ/? */
-const pair = (text: string, pt: string, right: string, wrong: string, note: string): RuleSentence =>
-  ({ text, answer: right, pt, options: [right, wrong], hint: `Você quer dizer: ${pt}`, note })
-
-/** "Actually, I'm from Santos." → what does actually mean here? */
-const friend = (text: string, word: string, pt: string, right: string, trap: string, note: string): RuleSentence =>
-  ({ text, answer: right, pt, options: [right, trap], hint: `O que quer dizer "${word}" nesta frase?`, note })
-
-/** A linking-word sentence with its own three choices (the right one and two that don't fit). */
-/** A request or reply: the polite way and the one that sounds rude, with why. */
-const polite = (text: string, right: string, rude: string, pt: string, note: string): RuleSentence =>
-  ({ text, answer: right, pt, options: [right, rude], hint: 'Qual soa educado?', note })
-
-/** Singular or plural: the right form and the other one. */
-const number = (text: string, right: string, wrong: string, pt: string, note?: string): RuleSentence =>
-  ({ text, answer: right, pt, options: [right, wrong], note })
-
-const link = (text: string, answer: string, wrong: [string, string], pt: string, note?: string): RuleSentence =>
-  ({ text, answer, pt, options: [answer, ...wrong], note })
-
-/** A sentence with its own choices: the right one and others that don't fit the grammar. */
-const choose = (text: string, answer: string, wrong: string[], pt: string, note?: string): RuleSentence =>
-  ({ text, answer, pt, options: [answer, ...wrong], note })
-
-export const RULE_SENTENCES: Record<RuleTopic, RuleSentence[]> = {
+const ENGLISH_SENTENCES: Record<EnglishRuleTopic, RuleSentence[]> = {
   'prep-time': [
     s('The bus leaves ____ 7 o’clock.', 'at', 'O ônibus sai às 7 horas.'),
     s('We arrive in Salvador ____ Monday.', 'on', 'Chegamos a Salvador na segunda-feira.'),
@@ -479,3 +448,5 @@ export const RULE_SENTENCES: Record<RuleTopic, RuleSentence[]> = {
     link('The app works offline. ____, it never shows ads.', 'Moreover', ['Nevertheless', 'Whereas'], 'O app funciona offline. Ademais, nunca mostra anúncios.'),
   ],
 }
+
+export const RULE_SENTENCES = (isSpanish ? SPANISH_RULE_SENTENCES : ENGLISH_SENTENCES) as Record<RuleTopic, RuleSentence[]>

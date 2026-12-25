@@ -4,6 +4,7 @@ import { GUIDES, type GuideId } from '../numbers/guides.ts'
 
 export default function ConversionGuide({ id, open = false }: { id: GuideId; open?: boolean }) {
   const g = GUIDES[id]
+  if (!g) return null
   return (
     <details className="more-word conversion-guide" open={open}>
       <summary>📋 {g.title}: tabela e truque</summary>

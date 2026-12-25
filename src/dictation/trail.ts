@@ -1,5 +1,6 @@
 import type { SchoolLesson } from '../db/db.ts'
 import { reached, type Milestone, type TripState } from '../game/features.ts'
+import { isSpanish, routeId } from '../language.ts'
 import { words, type DictationItem } from './dictation.ts'
 
 // The dictation trail: eight stages from short sentences to two sentences in a row, each one
@@ -31,7 +32,14 @@ const count = (item: DictationItem) => words(item.text).length
 /** I'm, don't, it's, can't, we're, I've, you'll, she'd… */
 export const hasContraction = (text: string) => /\b[a-z]+['’](m|s|t|re|ve|ll|d)\b/i.test(text)
 
-export const STAGES: DictationStage[] = [
+/** Spanish has no contractions; what the ear doesn't tell there is the accent mark and the ñ. */
+const ACCENTS: DictationStage = {
+  id: 'accents', icon: '🖋️', name: 'Acentos e ñ', opens: 'en:a1:08', slow: true,
+  about: 'también, está, mañana… O acento marca a sílaba forte: ouça onde a voz sobe. Acento esquecido vale, menos quando muda a palavra (año, habló).',
+  fits: (d) => /[áéíóúñü]/i.test(d.text) && count(d) <= 12,
+}
+
+const ENGLISH_STAGES: DictationStage[] = [
   { id: 'short', icon: '🚲', name: 'Frases curtas', opens: 'en:a1:04', slow: true,
     about: 'Frases de 4 a 6 palavras. Ouça quantas vezes quiser, inclusive devagar 🐢.',
     fits: (d) => count(d) >= 4 && count(d) <= 6 },
@@ -57,6 +65,15 @@ export const STAGES: DictationStage[] = [
     about: 'Um trechinho de duas frases de uma vez só.',
     fits: (d) => count(d) >= 4 && count(d) <= 8 },
 ]
+
+/** The stages that change in Spanish. Its sentences are shorter, so a long one starts at 9 words. */
+const SPANISH_CHANGES: Record<string, Partial<DictationStage>> = {
+  medium: { about: 'Frases de 7 ou 8 palavras: segure a frase inteira na cabeça antes de escrever.', fits: (d) => count(d) >= 7 && count(d) <= 8 },
+  contractions: ACCENTS,
+  long: { about: 'Frases de 9 palavras ou mais. Dica: escreva em pedaços, ouvindo de novo.', fits: (d) => count(d) >= 9 },
+}
+
+export const STAGES = isSpanish ? ENGLISH_STAGES.map((s) => ({ ...s, ...SPANISH_CHANGES[s.id] })).map((s) => ({ ...s, opens: routeId(s.opens) })) : ENGLISH_STAGES
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 8
@@ -107,7 +124,7 @@ export type FreeMode = 'mixed' | 'topic' | 'hardest'
 export const FREE_MODES: { id: FreeMode; icon: string; name: string; afterStage: string }[] = [
   { id: 'mixed', icon: '🎧', name: 'Treino livre', afterStage: 'short' },
   { id: 'topic', icon: '🗂️', name: 'o filtro Tema', afterStage: 'medium' },
-  { id: 'hardest', icon: '🎯', name: 'Só as que mais errei', afterStage: 'contractions' },
+  { id: 'hardest', icon: '🎯', name: 'Só as que mais errei', afterStage: isSpanish ? 'accents' : 'contractions' },
 ]
 export const freeModeOpen = (mode: FreeMode, lessons: SchoolLesson[]) =>
   stageBeaten(FREE_MODES.find((m) => m.id === mode)!.afterStage, lessons)

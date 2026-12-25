@@ -9,11 +9,13 @@ import { Link } from 'react-router-dom'
 import NewParts from '../components/NewParts.tsx'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { db, getSettings, type Accent } from '../db/db.ts'
+import { COURSE, isSpanish } from '../language.ts'
 import { nextTryAt } from '../game/boss.ts'
+import { NEEDS_LICENSE } from '../school/levels.ts'
 import { LESSONS, type Lesson } from '../school/lessons.ts'
 import { EXAM_ID, EXAM_PASS_SHARE, EXAM_QUESTIONS, hasLicense, LESSON_PASS_SHARE, makeExam, makeLessonQuiz, passed, type SchoolQuestion } from '../school/quiz.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
-import { schoolIpa } from '../school/ipa.ts'
+import { schoolIpa, schoolSpeech } from '../school/ipa.ts'
 import { timeUntil } from '../study/when.ts'
 import ExamGate from '../components/ExamGate.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -21,6 +23,9 @@ import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/at
 
 // Autoescola: first lessons (alphabet, greetings, numbers…) and the driving test that opens the
 // map for learners starting from zero. Always open afterwards, for a refresher.
+
+/** In the Spanish course the map is open from the start, so the CNH opens nothing. */
+const MAP_OPENS = NEEDS_LICENSE.length > 0
 
 type View = { kind: 'list' } | { kind: 'lesson'; lesson: Lesson } | { kind: 'exam'; attemptId: number }
 
@@ -46,11 +51,13 @@ export default function School() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, verbo to be, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, o mapa abre. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
+      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, {isSpanish ? 'ser e estar' : 'verbo to be'}, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, {MAP_OPENS ? 'o mapa abre' : 'a carteira é sua'}. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
       <MoreText>
         {license
           ? 'Você já tem a sua CNH 🪪! As aulas continuam aqui para reciclagem sempre que quiser.'
-          : 'Antes de pegar a estrada, o viajante tira a carteira de motorista. Faça as aulas, passe na prova da CNH e o mapa da viagem abre.'}
+          : MAP_OPENS
+            ? 'Antes de pegar a estrada, o viajante tira a carteira de motorista. Faça as aulas, passe na prova da CNH e o mapa da viagem abre.'
+            : 'Dez aulas curtas para quem começa do zero, e a prova da CNH para mostrar que aprendeu. O mapa já está aberto: faça quando quiser.'}
       </MoreText>
       <div className="card">
         <ol className="lessons">
@@ -77,7 +84,7 @@ export default function School() {
 
       <div className="card exam-card">
         <h2>🪪 Prova da CNH</h2>
-        <p>{EXAM_QUESTIONS} perguntas com palavras de todas as aulas. Acerte {Math.round(EXAM_PASS_SHARE * 100)}% para tirar a carteira e liberar o mapa.</p>
+        <p>{EXAM_QUESTIONS} perguntas com palavras de todas as aulas. Acerte {Math.round(EXAM_PASS_SHARE * 100)}% para tirar a carteira{MAP_OPENS ? ' e liberar o mapa' : ''}.</p>
         {license ? (
           <p>✅ Aprovado! A estrada está liberada.</p>
         ) : tryAt && tryAt > data.now ? (
@@ -112,8 +119,9 @@ function LessonRun({ lesson, accent, soundEffects, onExit }: { lesson: Lesson; a
                 <span className="meet-text">
                   <strong>{item.en}</strong>
                   {item.pt !== item.en && <span className="muted">{item.pt}</span>}
+                  {schoolSpeech(item.en, accent) !== item.en && <span className="muted">{schoolSpeech(item.en, accent)}</span>}
                 </span>
-                {canSpeak() && <button className="icon" onClick={() => speak(item.en, accent)} aria-label={`Ouvir ${item.en}`}>🔊</button>}
+                {canSpeak() && <button className="icon" onClick={() => speak(schoolSpeech(item.en, accent), accent)} aria-label={`Ouvir ${item.en}`}>🔊</button>}
               </li>
             ))}
           </ul>
@@ -161,7 +169,7 @@ function ExamRun({ attemptId, accent, soundEffects, onExit }: { attemptId: numbe
       onFinish={async (correct, total) => {
         await finishAttempt(attemptId, correct, total, passed(correct, total, EXAM_PASS_SHARE))
       }}
-      passText="Parabéns, você tirou a sua CNH! 🪪 O mapa está liberado: a viagem começa agora."
+      passText={`Parabéns, você tirou a sua CNH! 🪪 ${MAP_OPENS ? 'O mapa está liberado: a viagem começa agora.' : 'Boa viagem!'}`}
       failText="Não foi dessa vez. Revise as aulas em que errou mais e tente de novo: a primeira revanche é na hora; depois de 2 tentativas, espere 24 horas."
       onExit={onExit}
       passLink={{ to: '/mapa', label: 'Ver o mapa 🗺️' }}
@@ -196,7 +204,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
 
   // Listening questions are read aloud as soon as they appear.
   useEffect(() => {
-    if (!finished && q.kind === 'listen' && canSpeak()) speak(q.item.en, accent)
+    if (!finished && q.kind === 'listen' && canSpeak()) speak(schoolSpeech(q.item.en, accent), accent)
   }, [q, finished, accent])
 
   if (finished) {
@@ -225,7 +233,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
     void recordPractice('school')
     if (ok) setCorrect((c) => c + 1)
     if (soundEffects) (ok ? playCorrect : playWrong)()
-    if (canSpeak()) window.setTimeout(() => speak(q.item.en, accent), soundEffects ? 400 : 0)
+    if (canSpeak()) window.setTimeout(() => speak(schoolSpeech(q.item.en, accent), accent), soundEffects ? 400 : 0)
   }
   const next = async () => {
     if (index + 1 >= questions.length) {
@@ -245,7 +253,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
       <div className="card study">
         {q.kind === 'see-pt' && (
           <>
-            <p className="definition">Como se diz em inglês?</p>
+            <p className="definition">Como se diz em {COURSE.name}?</p>
             <p className="big-prompt school-prompt"><span aria-hidden="true">{q.item.emoji}</span> {q.item.pt}</p>
           </>
         )}
@@ -259,8 +267,8 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
           <>
             <p className="definition">Ouça e escolha:</p>
             <div className="audio-row">
-              <button onClick={() => speak(q.item.en, accent)} autoFocus>🔊 Ouvir</button>
-              <button onClick={() => speak(q.item.en, accent, true)}>{secondIcon()} {secondLabel()}</button>
+              <button onClick={() => speak(schoolSpeech(q.item.en, accent), accent)} autoFocus>🔊 Ouvir</button>
+              <button onClick={() => speak(schoolSpeech(q.item.en, accent), accent, true)}>{secondIcon()} {secondLabel()}</button>
             </div>
           </>
         )}
@@ -272,12 +280,12 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
         {answered && (
           <div className="reveal" ref={scrollToReveal}>
             <p className={`verdict ${right ? 'ok' : 'wrong'}`}>{right ? '✔ Correto!' : `✘ A resposta era "${q.answer}"`}</p>
-            <p className="big-prompt school-prompt"><span aria-hidden="true">{q.item.emoji}</span> <strong>{q.item.en}</strong>{q.item.pt !== q.item.en && <> = {q.item.pt}</>}</p>
+            <p className="big-prompt school-prompt"><span aria-hidden="true">{q.item.emoji}</span> <strong>{q.item.en}</strong>{q.item.pt !== q.item.en && <> = {q.item.pt}</>}{schoolSpeech(q.item.en, accent) !== q.item.en && <> = {schoolSpeech(q.item.en, accent)}</>}</p>
             {ipa && <p className="ipa school-ipa">{ipa}</p>}
             {canSpeak() && (
               <div className="row center">
-                <button onClick={() => speak(q.item.en, accent)}>🔊 Ouvir de novo</button>
-                <button onClick={() => speak(q.item.en, accent, true)}>{secondIcon()} {secondLabel()}</button>
+                <button onClick={() => speak(schoolSpeech(q.item.en, accent), accent)}>🔊 Ouvir de novo</button>
+                <button onClick={() => speak(schoolSpeech(q.item.en, accent), accent, true)}>{secondIcon()} {secondLabel()}</button>
               </div>
             )}
             <div className="sticky-action"><button className="button primary" onClick={() => void next()}>{index + 1 >= questions.length ? 'Ver resultado' : 'Continuar'}</button></div>

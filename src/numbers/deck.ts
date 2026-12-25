@@ -1,5 +1,8 @@
+import { isSpanish } from '../language.ts'
 import { CONVERSIONS } from './conversions.ts'
+import { SPANISH_DECKS } from './es/deck.ts'
 import { guideOf, type GuideId } from './guides.ts'
+import { mainWords } from './ways.ts'
 import { casualPrice, dateToWords, formatPrice, MONTHS_PT, numberToWords, priceToWords, timeToWords, yearToWords } from './words.ts'
 
 // The cards of the numbers trail: every stage is a deck of 30 fixed items (a number, a time, a
@@ -45,9 +48,6 @@ export interface DeckItem {
   /** A conversion table folded under the answer (see numbers/guides.ts). */
   guide?: GuideId
 }
-
-/** The first way of saying an item ("twelve hundred, or one thousand two hundred" → "twelve hundred"). */
-export const mainWords = (words: string) => words.split(', or ')[0]
 
 const digitsOnly = (text: string) => text.replace(/\D/g, '')
 const sameDigits = (expected: string) => (t: string) => t.trim() !== '' && digitsOnly(t) === digitsOnly(expected)
@@ -374,7 +374,8 @@ function geometry(uk: boolean): DeckItem[] {
 }
 
 /** The 30 cards of each stage, by stage id. */
-export const DECKS: Record<string, (uk: boolean) => DeckItem[]> = {
+const ENGLISH_DECKS: Record<string, (uk: boolean) => DeckItem[]> = {
   numbers1, numbers2, times: () => times(), dates: dates1, years, prices, measures, conversions: () => CONVERSIONS, math1, math2, geometry,
 }
 
+export const DECKS = isSpanish ? SPANISH_DECKS : ENGLISH_DECKS

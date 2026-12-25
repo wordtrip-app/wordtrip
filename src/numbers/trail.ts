@@ -1,8 +1,11 @@
 import type { Card as FsrsCard } from 'ts-fsrs'
 import type { SchoolLesson } from '../db/db.ts'
 import { countsForBoss, lightOf } from '../study/scheduler.ts'
-import { DECKS, mainWords, type AskMode, type DeckItem } from './deck.ts'
+import { DECKS, type AskMode, type DeckItem } from './deck.ts'
+import { SPANISH_STAGE_TEXTS } from './es/trail.ts'
 import type { Category, Exercise } from './exercises.ts'
+import { mainWords, withoutResult } from './ways.ts'
+import { COURSE, isSpanish } from '../language.ts'
 
 // The numbers trail: six challenges with ten levels in all, each level a deck of 30 cards with its own traffic light (like a shop
 // pack). Training goes through the whole deck; when 80% of it is yellow or green, the stage's mini
@@ -27,7 +30,7 @@ export interface NumberStage {
   gate?: { cefr: 'A2' | 'B1'; km: number; text: string }
 }
 
-export const NUMBER_STAGES: NumberStage[] = [
+const ENGLISH_STAGES: NumberStage[] = [
   { id: 'numbers1', icon: '🔢', name: 'Números 1: até 100 e as centenas', category: 'numbers', challenge: 1,
     about: 'De zero a cem e as centenas até mil. Cuidado com as pegadinhas: thirteen × thirty, fifteen × fifty.' },
   { id: 'numbers2', icon: '🧮', name: 'Números 2: milhares, milhões e o zero "oh"', category: 'numbers', challenge: 1, after: 'numbers1',
@@ -53,6 +56,9 @@ export const NUMBER_STAGES: NumberStage[] = [
     about: 'Metros quadrados e cúbicos, as formas, os sólidos e as medidas de comprimento, largura, altura e profundidade.',
     gate: { cefr: 'B1', km: 15000, text: 'chegar ao B1 (depois da fronteira da América do Sul) ou ter 15.000 km' } },
 ]
+
+/** The stages are the same in both courses; the Spanish one describes them in its own words. */
+export const NUMBER_STAGES = isSpanish ? ENGLISH_STAGES.map((s) => ({ ...s, ...SPANISH_STAGE_TEXTS[s.id] })) : ENGLISH_STAGES
 
 /**
  * The challenges of the trail page, each a folding block with its levels inside. The advanced box
@@ -166,7 +172,7 @@ export function askItem(stage: NumberStage, item: DeckItem, deck: DeckItem[], mo
     return { ...base, instruction: 'Escolha a resposta certa.', shown: item.shown, mode: 'choice', answer: item.choices[0], options: shuffle(item.choices, rng) }
   }
   if (mode === 'read') {
-    return { ...base, instruction: 'Como se diz em inglês?', shown: item.shown, mode: 'choice', answer: said, options: options(said, item, deck, (d) => mainWords(d.words), rng, item.confusions) }
+    return { ...base, instruction: `Como se diz em ${COURSE.name}?`, shown: item.shown, mode: 'choice', answer: said, options: options(said, item, deck, (d) => mainWords(d.words), rng, item.confusions) }
   }
   if (mode === 'hear') {
     return { ...base, instruction: 'Ouça e escolha o que foi dito.', shown: '', speech: item.speech ?? said, mode: 'choice', answer: item.shown, options: options(item.shown, item, deck, (d) => d.shown, rng) }
@@ -176,7 +182,7 @@ export function askItem(stage: NumberStage, item: DeckItem, deck: DeckItem[], mo
   if (mode === 'listen') {
     return { ...base, instruction: item.question ? 'Ouça a conta e digite o resultado.' : 'Ouça e digite em algarismos.', shown: item.question ?? '', speech: item.speech ?? said, mode: 'type', answer: typed, check }
   }
-  return { ...base, instruction: item.question ? 'Leia a conta e digite o resultado.' : 'Escreva em algarismos.', shown: item.question ? said.replace(/ is [^,]+$/, '') : said, mode: 'type', answer: typed, check }
+  return { ...base, instruction: item.question ? 'Leia a conta e digite o resultado.' : 'Escreva em algarismos.', shown: item.question ? withoutResult(said) : said, mode: 'type', answer: typed, check }
 }
 
 const pickMode = (item: DeckItem, rng: Rng): AskMode => item.modes[Math.floor(rng() * item.modes.length)]

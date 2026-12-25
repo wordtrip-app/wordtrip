@@ -15,13 +15,14 @@ import {
   BOSS_PASS, BOSS_READY, bossReady, lessonId, openSoundIds, openStages, passed, RANGER, RANGER_QUESTIONS,
   rangerOpen, STAGES, stageProgress, stageSounds, type Stage,
 } from '../ipa/camping.ts'
-import { MINIMAL_PAIRS, pairIpa, PT_MATCH, type Sound } from '../ipa/sounds.ts'
+import { MINIMAL_PAIRS, pairIpa, PT_MATCH, SOUNDS, type Sound } from '../ipa/sounds.ts'
 import { answerIpaCard, ipaTallies, makeBossTest, makeSession, symbolOf, transcriptionOf, type IpaQuestion } from '../ipa/training.ts'
 import { comesBack } from '../study/lights.ts'
 import { tallyText } from '../game/stats.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import { lightOf } from '../study/scheduler.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
+import { COURSE, isSpanish } from '../language.ts'
 import { useDevMode } from '../dev.ts'
 import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
@@ -91,18 +92,18 @@ export default function Ipa() {
   return (
     <section className={`screen${tab === 'train' ? ' in-exercise' : ''}`}>
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os 39 sons do inglês em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos (ship × sheep). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
+      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os {SOUNDS.length} sons do {COURSE.name} em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos ({isSpanish ? 'pero × perro' : 'ship × sheep'}). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
-        como /ʃɪp/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o
-        sotaque escolhido nos Ajustes ({accent === 'US' ? 'americano' : 'britânico'}).
+        como /{isSpanish ? 'ˈpero' : 'ʃɪp'}/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o
+        sotaque escolhido nos Ajustes ({COURSE.accents[accent].label}).
       </MoreText>
       {passed(RANGER.id, lessons) && (
         <div className="card license-badge">
           <span className="license-icon" aria-hidden="true">👂</span>
           <div>
             <strong>Ouvido afiado!</strong>
-            <p className="muted">Você venceu o Guarda-florestal e conhece todos os sons do inglês.</p>
+            <p className="muted">Você venceu o Guarda-florestal e conhece todos os sons do {COURSE.name}.</p>
             <ShareButton card={achievementCard('sharp-ear')} />
           </div>
         </div>
@@ -241,7 +242,7 @@ function SoundItem({ sound, accent, card, tally }: { sound: Sound; accent: Accen
       </summary>
       <p className="ipa-big ipa-card-symbol">/{symbol}/</p>
       <p>{sound.pt}</p>
-      {other !== symbol && <p className="muted">No sotaque {accent === 'US' ? 'britânico' : 'americano'}: /{other}/</p>}
+      {other !== symbol && <p className="muted">No sotaque {isSpanish ? (accent === 'US' ? 'da Espanha' : 'latino') : accent === 'US' ? 'britânico' : 'americano'}: /{other}/</p>}
       <ul className="ipa-examples">
         {sound.examples.map((e) => (
           <li key={e.word}>
@@ -375,7 +376,7 @@ function QuizRun({ questions, accent, soundEffects, onAnswer, onFinish, end }: {
     if (spoken && canSpeak()) speak(spoken, accent)
   }, [spoken, accent, index])
 
-  if (!canSpeak()) return <div className="card"><p>Este navegador não tem voz para ler as palavras em inglês.</p></div>
+  if (!canSpeak()) return <div className="card"><p>Este navegador não tem voz para ler as palavras em {COURSE.name}.</p></div>
   if (!question) return <div className="card">{end(score)}</div>
 
   const q = question

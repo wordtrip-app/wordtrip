@@ -117,11 +117,20 @@ export function adjectiveForms(word: string): [SpanishSlot, string][] {
 
 const variants = (form: string) => form.split(' / ')
 
+/** An expression that starts with a verb, split after it: "hacer falta" → ["hacer", "falta"]. */
+export function verbAndRest(expression: string): [verb: string, rest: string] | null {
+  const at = expression.indexOf(' ')
+  return at > 0 && conjugate(expression.slice(0, at)) ? [expression.slice(0, at), expression.slice(at + 1)] : null
+}
+
 /** Which form of the lemma the answer is, or null when it is the lemma itself or another word. */
 export function spanishSlot(lemma: string, answer: string): SpanishSlot | null {
   const a = answer.toLowerCase()
   const base = lemma.toLowerCase()
   if (a === base) return null
+  // "hacer falta": only the verb changes (hace falta, hacen falta).
+  const split = verbAndRest(base)
+  if (split) return a.endsWith(` ${split[1]}`) ? spanishSlot(split[0], a.slice(0, -split[1].length - 1)) : null
   const verb = conjugate(base)
   if (verb) {
     for (const tense of PERSONAL_TENSES) {
@@ -143,6 +152,11 @@ export function inSpanishSlot(word: string, slot: SpanishSlot | null): string | 
   if (!slot) return word
   const [, kind, tense, person] = slot.split(':')
   if (kind === 'v') {
+    const split = verbAndRest(base)
+    if (split) {
+      const form = inSpanishSlot(split[0], slot)
+      return form && `${form} ${split[1]}`
+    }
     const verb = conjugate(base)
     if (!verb) return null
     const form = person === undefined ? verb[tense as 'gerundio' | 'participio' | 'imperativo'] : verb[tense as PersonalTense][Number(person)]

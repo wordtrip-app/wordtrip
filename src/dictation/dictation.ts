@@ -1,5 +1,6 @@
 import type { Sense } from '../content/types.ts'
-import { levenshtein } from '../study/answer.ts'
+import { isSpanish, routeId } from '../language.ts'
+import { checkAnswer, levenshtein } from '../study/answer.ts'
 import { filled } from '../study/dialogue.ts'
 
 // Dictation: the app reads a sentence aloud (the browser's voice) and the learner types all of it.
@@ -7,14 +8,14 @@ import { filled } from '../study/dialogue.ts'
 // Kept free of React and of the database so it is easy to test.
 
 /** From this city on (the last cities of A2, with the first everyday phrases) dictations join the trail. */
-export const DICTATION_FROM_PHASE = 'en:a2:10'
+export const DICTATION_FROM_PHASE = routeId('en:a2:10')
 /** In the daily session: one dictation after every N cards, at most DICTATIONS_PER_SESSION. */
 export const DICTATION_EVERY = 6
 export const DICTATIONS_PER_SESSION = 3
 /** A free-practice round. */
 export const DICTATION_ROUND = 10
 /** Free practice opens earlier: after the first boss, when the traveler reaches São Paulo. */
-export const FREE_DICTATION_FROM_PHASE = 'en:a1:02'
+export const FREE_DICTATION_FROM_PHASE = routeId('en:a1:02')
 /** Free practice follows the trip: most sentences come from the last cities reached. */
 export const RECENT_CITIES = 3
 export const RECENT_SHARE = 0.7
@@ -39,15 +40,18 @@ export function dictationSentences(sense: Sense): DictationItem[] {
   const all: DictationItem[] = sense.kind === 'dialogue'
     ? (sense.dialogue?.turns ?? []).map((t) => ({ senseId: sense.id, text: filled(t), pt: t.pt, fromDialogue: true }))
     : sense.examples.filter((e) => !e.own).map((e) => ({ senseId: sense.id, text: e.text.replace('____', e.answer), pt: e.pt, everyday: sense.kind === 'phrase' || undefined }))
-  return all.filter((d) => !/[“”"0-9]/.test(d.text) && words(d.text).length >= 4)
+  return all.filter((d) => !/[“”"«»0-9]/.test(d.text) && words(d.text).length >= 4)
 }
+
+/** What isn't part of a word; in Spanish the accented letters and the ñ are. */
+const NOT_WORD = isSpanish ? /[^\p{L}0-9'\- ]+/gu : /[^a-z0-9'\- ]+/g
 
 /** Words for comparing: lower case, curly apostrophes made straight, punctuation dropped. */
 export function words(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/[’‘`]/g, "'")
-    .replace(/[^a-z0-9'\- ]+/g, ' ')
+    .replace(NOT_WORD, ' ')
     .split(/\s+/)
     .map((w) => w.replace(/^['-]+|['-]+$/g, ''))
     .filter(Boolean)
@@ -72,8 +76,13 @@ export interface DictationCheck {
   accuracy: number
 }
 
-const isTypo = (typed: string, expected: string) =>
-  levenshtein(typed, expected) <= (expected.length >= 6 ? 2 : expected.length >= 3 ? 1 : 0)
+const withoutAccents = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+
+function isTypo(typed: string, expected: string): boolean {
+  // Only the accent mark is wrong: right, unless it makes another word (hablo/habló, ano/año).
+  if (isSpanish && typed !== expected && withoutAccents(typed) === withoutAccents(expected)) return checkAnswer(typed, expected) !== 'wrong'
+  return levenshtein(typed, expected) <= (expected.length >= 6 ? 2 : expected.length >= 3 ? 1 : 0)
+}
 
 /** Aligns the typed words with the sentence (edit distance over words) and marks each one. */
 export function checkDictation(typedText: string, expectedText: string): DictationCheck {

@@ -3,6 +3,9 @@
 // and the traveler taps the place they lead to on a little map. A mini boss mixes both (70%).
 // Like the other Autoescola trails, a challenge opens with the mini boss before it, not with the map.
 
+import { isSpanish } from '../language.ts'
+import { SPANISH_CHALLENGES } from './es/trail.ts'
+
 export interface DirectionWord {
   en: string
   pt: string
@@ -201,7 +204,7 @@ const HIGHWAY_MAP: DirectionsMap = {
 const w = (en: string, pt: string, emoji: string): DirectionWord => ({ en, pt, emoji })
 const r = (text: string, pt: string, to: string): Route => ({ text, pt, to })
 
-export const CHALLENGES: DirectionsChallenge[] = [
+const ENGLISH_CHALLENGES: DirectionsChallenge[] = [
   {
     id: 'words', icon: '🧭', name: 'As palavras do caminho',
     about: 'Esquerda, direita, em frente, esquina, quarteirão, ao lado, em frente a… e o primeiro "Siga o caminho" num bairro pequeno.',
@@ -371,6 +374,20 @@ export const CHALLENGES: DirectionsChallenge[] = [
     map: HIGHWAY_MAP, listenFirst: true,
   },
 ]
+
+/** The Spanish course walks on the same maps, with its own words, routes and place names. */
+function inSpanish(c: DirectionsChallenge): DirectionsChallenge {
+  const { about, words, routes, places, intro } = SPANISH_CHALLENGES[c.id]
+  return {
+    ...c, about, words, routes,
+    map: {
+      ...c.map, intro: intro ?? c.map.intro, places: c.map.places.map((p) => ({ ...p, en: places[p.id] })),
+      signs: c.map.signs?.map((s) => ({ ...s, text: s.text.replace('EXIT', 'SALIDA') })),
+    },
+  }
+}
+
+export const CHALLENGES = isSpanish ? ENGLISH_CHALLENGES.map(inSpanish) : ENGLISH_CHALLENGES
 
 export const directionsLessonId = (challengeId: string) => `dir:${challengeId}`
 

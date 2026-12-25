@@ -1,5 +1,6 @@
 import type { Accent } from '../db/db.ts'
 import { COURSE } from '../language.ts'
+import { waysOf, WAY_WORD } from '../numbers/ways.ts'
 
 // Pronunciation with the browser's built-in voices (free and usually offline).
 
@@ -211,5 +212,5 @@ export function speakAll(lines: string[], accent: Accent = 'US'): void {
  * "or": each part is its own utterance, so a beginner doesn't hear "or" as part of the number.
  */
 export function speakWays(words: string, accent: Accent = 'US', slow = false): void {
-  say(words.split(', or ').flatMap((way, i) => (i ? ['or', way] : [way])), slow, inAccent(accent))
+  say(waysOf(words).flatMap((way, i) => (i ? [WAY_WORD, way] : [way])), slow, inAccent(accent))
 }

@@ -28,9 +28,10 @@ const ENGLISH_LEVELS: Level[] = [
   },
 ]
 
-// The Spanish course has no Autoescola or placement test yet: every level starts on the map.
+// The Spanish course has no placement test, and its CNH is optional (a Brazilian already reads the
+// simple sentences of the first city): every level starts on the map.
 const SPANISH_LEVELS: Level[] = [
-  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei: entendo uma coisa ou outra porque parece português.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei: entendo uma coisa ou outra porque parece português.', plan: '🗺️ O mapa já começa aberto, com o modo iniciante ligado (tradução da definição já aberta). As aulas da Autoescola são o melhor aquecimento, e a prova da CNH é opcional.' },
   { value: 'beginner', icon: '🚐', label: 'Iniciante', text: 'Entendo o básico, mas falo portunhol.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
   { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio bem e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
 ]

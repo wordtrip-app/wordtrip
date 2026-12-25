@@ -1,5 +1,7 @@
 import type { IpaCard, SchoolLesson } from '../db/db.ts'
 import { countsForBoss } from '../study/scheduler.ts'
+import { isSpanish } from '../language.ts'
+import { SPANISH_STAGES } from './es/sounds.ts'
 import { soundById, type Sound } from './sounds.ts'
 
 // Trilha no camping: the IPA sounds split into five stages around the campsite.
@@ -14,7 +16,7 @@ export interface Stage {
   soundIds: string[]
 }
 
-export const STAGES: Stage[] = [
+const ENGLISH_STAGES: Stage[] = [
   {
     id: 'pescaria', icon: '🎣', name: 'Pescaria',
     about: 'Os 5 sons que mais confundem quem fala português: o "ə" fraco, os dois "i", o "æ" e o "θ".',
@@ -41,6 +43,8 @@ export const STAGES: Stage[] = [
     soundIds: ['t-d', 'ch', 'j', 'sh', 'zh', 'v', 'p-k', 's', 'z'],
   },
 ]
+
+export const STAGES = isSpanish ? SPANISH_STAGES : ENGLISH_STAGES
 
 export const RANGER = { id: 'guarda', icon: '🧑‍🌾', name: 'Guarda-florestal', badge: '👂 Ouvido afiado' }
 

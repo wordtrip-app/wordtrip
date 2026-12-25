@@ -16,7 +16,7 @@ export const BOSS_PASS = 0.7
 export const wildcardLessonId = (challengeId: string) => `wild:${challengeId}`
 
 /** The verb in links: `en:wild:get` → `get`. */
-export const wildcardSlug = (c: WildcardChallenge) => c.id.replace(/^en:wild:/, '')
+export const wildcardSlug = (c: WildcardChallenge) => c.id.replace(/^\w+:wild:/, '')
 
 /** Whether a challenge is open: the first one always, the next ones after the mini boss before them. */
 export const challengeOpen = (index: number, beaten: (id: string) => boolean, list = wildcards) =>
