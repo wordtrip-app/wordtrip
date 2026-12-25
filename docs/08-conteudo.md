@@ -36,11 +36,22 @@ Conteúdo das trilhas fica nas pastas delas: `school/lessons.ts`, `numbers/deck.
 O 🗺️ Mapa ilustrado (docs/05) tem as posições em `content/<idioma>/illustratedMap.ts`, em % de cada
 imagem: monumento de cada cidade (`LANDMARKS`), ponto na rota (`ROUTE`) e ao lado (`SIDE`) quando
 o rascunho do Ronaldo muda o padrão, trechos de rota desenhados à mão (`HAND_ROUTE`), aduanas e
-botões entre mapas (`MAPS`). Só no espanhol, `STAND` diz onde o jipe fica na cidade atual, longe dos outros
-alfinetes, e `customsVan`, onde ele espera a aduana. Imagem nova de cidade ou chefão: salvar em `public/mapa/cidades/NN.webp`
+botões entre mapas (`MAPS`). `customsVan` diz onde o motorhome espera a aduana, quando não é logo à direita dela. Imagem nova de cidade ou chefão: salvar em `public/mapa/cidades/NN.webp`
 ou `chefoes/NN.webp` (quadrado, 480 px; no espanhol, em `public/mapa/es/`) e pôr o número em `CITY_PICTURES` ou `BOSS_PICTURES`
 do idioma (no inglês, as 80; no espanhol, por enquanto as cidades 5, 18 e 21 e o chefão 5). Sem imagem, aparece o emoji. Fiscal da aduana: `CUSTOMS_PICTURES`; Chefão Final: `FINAL_BOSS_PICTURE`. Pacote da lojinha: `pacotes/<id>.webp` e `<id>-chefao.webp` e o id em `PACK_PICTURES` (em `content/illustratedMap.ts`, igual para todos os idiomas). Imagem trocada precisa de nome
 novo (docs/07). A descrição do chefão (`about` em `content/en/stories.ts`) acompanha o retrato.
+
+**Os lugares dos alfinetes (vale para todos os idiomas).** Cada cidade tem só dois lugares no mapa:
+
+| | Na rota (`ROUTE`) | Ao lado do monumento (`SIDE`) |
+|---|---|---|
+| Cidade à frente | alfinete da cidade | vazio |
+| Cidade atual, chefão por vencer | alfinete da cidade | **motorhome** |
+| Chefão vencido | 📌 | **alfinete da cidade**, exatamente onde estava o motorhome |
+
+Como ler o rascunho do dono do projeto, feito sobre um mapa com os chefões vencidos: o 📌 marca `ROUTE` e o alfinete com o
+número marca `SIDE`, que também é o lugar do motorhome. Nunca crie uma terceira posição para o motorhome, mesmo que ele encoste
+em outro alfinete: o zoom afasta os dois. Se incomodar, a posição de `SIDE` é que muda, com um rascunho novo.
 
 Os totais do app (palavras = lemas distintos, cards = sentidos, frases = exemplos) são contados em
 `content/stats.ts` (`contentStats`) e aparecem na página ℹ️ Sobre e no 📚 Tamanho do vocabulário

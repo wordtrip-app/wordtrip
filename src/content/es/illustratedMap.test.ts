@@ -9,7 +9,7 @@ vi.hoisted(() => {
 import { cityPicture, customsPicture, finalBossPicture } from '../../components/pictures.ts'
 import { MAP_ORDER, citiesOf, customsVanPx, drivenStretches, mapOfCity, openingSpot, roadOf, tripOnMap } from '../../game/illustratedMap.ts'
 import type { CityStatus } from '../../game/progress.ts'
-import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, HAS_MAP, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SHARE_MAPS, SIDE, STAND } from '../illustratedMap.ts'
+import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, HAS_MAP, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SHARE_MAPS, SIDE } from '../illustratedMap.ts'
 
 const SIZE = { width: 400, height: 600 }
 const waitingAt = (last: number) => tripOnMap(Array.from({ length: 80 }, (_, i): CityStatus => (i < last ? 'done' : 'ahead')), new Set(), false)
@@ -22,7 +22,7 @@ describe('illustrated map of the Spanish trip', () => {
   })
 
   it('has every position inside its picture, for every city', () => {
-    for (const v of MAP_ORDER) for (const table of [LANDMARKS, ROUTE, SIDE, STAND!]) {
+    for (const v of MAP_ORDER) for (const table of [LANDMARKS, ROUTE, SIDE]) {
       expect(Object.keys(table[v]!).map(Number)).toEqual(citiesOf(v))
       for (const p of Object.values(table[v]!)) for (const k of p) { expect(k, v).toBeGreaterThanOrEqual(0); expect(k, v).toBeLessThanOrEqual(100) }
     }

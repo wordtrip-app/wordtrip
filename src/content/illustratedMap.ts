@@ -53,8 +53,6 @@ interface CourseMap {
   LANDMARKS: Record<LegView, Positions>
   ROUTE: { [view: LegView]: Positions | undefined }
   SIDE: { [view: LegView]: Positions | undefined }
-  /** The motorhome at the city of the moment, when it doesn't stand at SIDE. */
-  STAND?: { [view: LegView]: Positions | undefined }
   HAND_ROUTE: { [view: LegView]: HandRoutes | undefined }
   REGION_PATHS: Record<Cefr, string>
 }
@@ -65,7 +63,7 @@ const fr: CourseMap = { ...en, CITY_PICTURES: [], BOSS_PICTURES: [], CUSTOMS_PIC
 export const HAS_MAP = byLanguage({ en: true, es: true, fr: false })
 export const {
   MAP_FOLDER, MAPS, PANORAMA_LEGS, PANORAMA_PAD, FINAL_BOSS_PIN, CITY_PICTURES, BOSS_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_PICTURE,
-  SHARE_MAPS, LANDMARKS, ROUTE, SIDE, STAND, HAND_ROUTE, REGION_PATHS,
+  SHARE_MAPS, LANDMARKS, ROUTE, SIDE, HAND_ROUTE, REGION_PATHS,
 } = byLanguage<CourseMap>({ en, es, fr })
 
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/pacotes/<pack>.webp, <pack>-chefao.webp). */
