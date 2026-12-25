@@ -4,11 +4,11 @@
 import type { Cefr } from '../content/types.ts'
 import type { CityStatus } from './progress.ts'
 import type { Notice } from './notices.ts'
-import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
+import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, STAND, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
 
 export const LAST_CITY = 80
 
-/** Where the trip stands, in city numbers (1 = home city … 80 = Empire State Building). */
+/** Where the trip stands, in city numbers (1 = home city … 80 = the last one). */
 export interface TripOnMap {
   beaten: ReadonlySet<number>
   /** The city where the motorhome is; null while it waits at a customs or after the last city. */
@@ -93,7 +93,7 @@ export function customsLook(cefr: Cefr, trip: TripOnMap): Look {
   return reachedCity(trip) >= leg.first ? 'grey' : 'locked'
 }
 
-/** Tio Sam: in grey once the trip reaches the first city of B1, in colour after the last customs. */
+/** The Final Boss: in grey once the trip reaches the first city of B1, in colour after the last customs. */
 export const FINAL_BOSS_GREY_FROM = PANORAMA_LEGS.find((l) => l.cefr === 'B1')!.first
 export function finalLook(trip: TripOnMap): Look {
   if (trip.finalDone || PANORAMA_LEGS.every((l) => trip.customsDone.has(l.cefr))) return 'color'
@@ -132,7 +132,15 @@ export function roadPx(view: LegView, n: number, s: Size): Point {
   const given = ROUTE[view]?.[n]
   if (given) return toPx(given, s)
   const m = landmarkPx(view, n, s)
-  return view === 'ny' ? m : [m[0] - PIN_SIDE, m[1] + 6]
+  return MAPS[view].pinsOnLandmarks ? m : [m[0] - PIN_SIDE, m[1] + 6]
+}
+
+/** Where the motorhome waits for the map's customs. */
+export function customsVanPx(view: LegView, s: Size): Point {
+  const { customs, customsVan } = MAPS[view]
+  if (customsVan) return toPx(customsVan, s)
+  const pin = toPx(customs!, s)
+  return [pin[0] + 34, pin[1]]
 }
 
 /** Beside the landmark: the motorhome stands there, and the city pin once the boss is beaten. */
@@ -140,9 +148,15 @@ export function sidePx(view: LegView, n: number, s: Size): Point {
   const given = SIDE[view]?.[n]
   if (given) return toPx(given, s)
   const m = landmarkPx(view, n, s)
-  if (view === 'ny') return [m[0] + 30, m[1]]
+  if (MAPS[view].pinsOnLandmarks) return [m[0] + 30, m[1]]
   const away = roadPx(view, n, s)[0] > m[0] ? -1 : 1 // across the landmark from the city pin
   return [m[0] + away * PIN_SIDE, m[1] + 6]
+}
+
+/** Where the motorhome stands at city n: beside the landmark, unless the map gives it a clearer spot. */
+export function standPx(view: LegView, n: number, s: Size): Point {
+  const given = STAND?.[view]?.[n]
+  return given ? toPx(given, s) : sidePx(view, n, s)
 }
 
 const bezier = (a: Point, c1: Point, c2: Point, b: Point, t: number): Point => {
@@ -221,7 +235,7 @@ export function drivenStretches(view: LegView, trip: TripOnMap): number {
 }
 
 /** The leg maps in travel order, for "going forward" or "going back" between them. */
-export const MAP_ORDER: readonly LegView[] = ['a1', 'a2', 'b1a', 'b1b', 'b2a', 'b2b', 'ny']
+export const MAP_ORDER: readonly LegView[] = Object.keys(LANDMARKS)
 
 /** A map is in colour once its first city is reached or open for study; before that, grey. */
 export function mapInColor(view: LegView, trip: TripOnMap): boolean {
@@ -241,9 +255,9 @@ export function openingSpot(view: LegView, from: LegView | 'panorama', trip: Tri
   return back ? nums[nums.length - 1] : nums[0]
 }
 
-/** The map that shows a city (Nova York has its own map; B1 and B2 come in two parts). */
+/** The map that shows a city (most legs come in parts). */
 export function mapOfCity(n: number): LegView {
-  return (Object.keys(LANDMARKS) as LegView[]).find((v) => LANDMARKS[v][n]) ?? 'a1'
+  return MAP_ORDER.find((v) => LANDMARKS[v][n]) ?? MAP_ORDER[0]
 }
 
 /**

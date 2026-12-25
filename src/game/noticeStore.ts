@@ -8,7 +8,8 @@ import { db, type PracticeAnswer, type PracticeSource, type SchoolLesson } from 
 import { FEATURES, featureStatus, grammarTopicOpens, ipaStageMilestone, milestoneText, reached, type TripState } from './features.ts'
 import { idleNotice, milestoneDates, onTimeNotices, stalledNotice, type Notice, type TrailStep } from './notices.ts'
 import { newsNotices } from './news.ts'
-import { mapRevealNotice } from './illustratedMap.ts'
+import { LAST_CITY, mapRevealNotice } from './illustratedMap.ts'
+import { CITY_PICTURES } from '../content/illustratedMap.ts'
 import { cities } from '../content/index.ts'
 import { isDevMode } from '../dev.ts'
 import { SHELVES, shelfOnTime } from './shop.ts'
@@ -24,6 +25,9 @@ import { cardRecords, deckAccess } from '../whoami/game.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { loadRivalChallenge } from '../workshop/rivalStore.ts'
 import { RIVAL, RIVAL_FUEL } from '../workshop/rival.ts'
+
+/** The notice of new pictures waits until every city of the trip has its own (Spanish is still being drawn). */
+const MAP_DRAWN = CITY_PICTURES.length === LAST_CITY
 
 const topicInfo = (t: string) => [...TOPICS, ...RULE_TOPICS].find((x) => x.id === t)
 
@@ -169,7 +173,7 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
 
   out.push(...newsNotices(ctx.newsFrom))
   // 🗺️ Pictures of the illustrated map that left the padlock (developer mode while the map is being built).
-  if (isDevMode()) {
+  if (isDevMode() && MAP_DRAWN) {
     const here = cities.findIndex((c) => !trip.beaten.has(c.phaseId)) + 1
     const notice = here > 0 ? mapRevealNotice(here, (n) => (n === 1 ? ctx.homeCity?.trim() || cities[0].name : cities[n - 1].name)) : null
     if (notice) out.push(notice)

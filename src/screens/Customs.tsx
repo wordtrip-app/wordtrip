@@ -1,4 +1,4 @@
-import { COURSE, isEnglish } from '../language.ts'
+import { COURSE } from '../language.ts'
 import NewParts from '../components/NewParts.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
@@ -63,6 +63,7 @@ export default function Customs() {
   const last = cities[cities.length - 1]
   const next = route[route.indexOf(last) + 1]
   const officer = CUSTOMS_OFFICERS[level]
+  const legMap = legMapPicture(level)
   const upgrade = MOTORHOME_UPGRADES[LEGS.indexOf(leg)]
   const title = `Aduana · fim do trecho ${level}`
 
@@ -86,7 +87,7 @@ export default function Customs() {
               {upgrade && <p>{upgrade.icon} Upgrade no motorhome: <strong>{upgrade.name}</strong>. {upgrade.text}</p>}
               <NewParts milestone={id} />
               <div className="row share-row">
-                <ShareButton card={withArt(achievementCard('leg', leg.name), !isEnglish ? null : traveler && { kind: 'leg', map: legMapPicture(leg.cefr), cefr: leg.cefr })} label="🛣️ Compartilhar o trecho" />
+                <ShareButton card={withArt(achievementCard('leg', leg.name), traveler && legMap ? { kind: 'leg', map: legMap, cefr: leg.cefr } : null)} label="🛣️ Compartilhar o trecho" />
               </div>
               {next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {next.available ? phases.find((p) => p.id === next.phaseId)?.arrival : '🚧 As palavras desta cidade chegam numa próxima versão do app.'}</p>
                 : <p>{COURSE.destinationIcon} Você chegou a {COURSE.destination}! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o {COURSE.name} da viagem inteira.</p>}

@@ -17,22 +17,22 @@ import { finalTrophy } from '../game/finalBoss.ts'
 import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../content/stories.ts'
 import type { Cefr, City } from '../content/types.ts'
 import {
-  BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_AT, MAPS, PANORAMA_LEGS, PANORAMA_PAD, REGION_PATHS,
+  FINAL_BOSS_PIN, MAPS, PANORAMA_LEGS, PANORAMA_PAD, REGION_PATHS,
   type LegView, type MapView, type Point,
 } from '../content/illustratedMap.ts'
 import {
-  LAST_CITY, citiesOf, cityOnMap, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
-  roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
+  LAST_CITY, citiesOf, cityOnMap, customsVanPx, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
+  roadPx, sidePx, standPx, tripOnMap, type Look, type TripOnMap,
 } from '../game/illustratedMap.ts'
+import { bossPicture, cityPicture, customsPicture, finalBossPicture, MAP_PICTURES, TRIP_PICTURES } from '../components/pictures.ts'
+import { COURSE, isEnglish } from '../language.ts'
 import './IllustratedMap.css'
 
 // 🗺️ The illustrated map (developer mode only while it is being built): a theme-park map of the
-// Americas. The panorama shows the four legs; a tap zooms into a leg's map, with its cities as pins
+// trip being studied. The panorama shows the four legs; a tap zooms into a leg's map, with its cities as pins
 // on a wavy road, 📌 on the cities whose boss was beaten and a postcard for each city.
-// Rules live in game/illustratedMap.ts and positions in content/illustratedMap.ts.
+// Rules live in game/illustratedMap.ts and each course's positions in content/<language>/illustratedMap.ts.
 
-const PICTURES = `${import.meta.env.BASE_URL}mapa/`
-const pad2 = (n: number) => String(n).padStart(2, '0')
 const MAX_ZOOM = 4
 
 type Sheet = { kind: 'city' | 'boss'; n: number } | { kind: 'customs'; cefr: Cefr } | { kind: 'final' }
@@ -148,14 +148,15 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
               <button className={`imap-tog ${showTacks ? '' : 'off'}`} onClick={() => setShowTacks(!showTacks)}>📌 Alfinetes</button>
             </>
           )}
-          <button className="imap-tog" onClick={() => setAlbumOpen(true)}>📸 Álbum</button>
+          {/* The album's photos are of the English trip. */}
+          {isEnglish && <button className="imap-tog" onClick={() => setAlbumOpen(true)}>📸 Álbum</button>}
         </div>
       </header>
       <div className="imap-frame">
       <div className="imap-viewport" ref={vp}>
         {box.width > 0 && (
           <div key={view} className="imap-stage" style={{ width: size.width, height: size.height }}>
-            <img className={`imap-picture ${grey ? 'grey' : ''}`} src={PICTURES + map.file} alt="" draggable={false} />
+            <img className={`imap-picture ${grey ? 'grey' : ''}`} src={TRIP_PICTURES + map.file} alt="" draggable={false} />
             {view === 'panorama'
               ? <Panorama size={size} trip={trip} onLeg={(v) => go(v)} onFinal={() => setSheet({ kind: 'final' })} />
               : <LegMap view={view} size={size} trip={trip} route={route} showCities={showCities} showTacks={showTacks} go={go} open={setSheet} />}
@@ -303,18 +304,18 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
           ))}
         </g>
       </svg>
-      <img className="imap-banner" src={PICTURES + 'faixa.webp'} alt="WordTrip" draggable={false} />
+      <img className="imap-banner" src={MAP_PICTURES + 'faixa.webp'} alt="WordTrip" draggable={false} />
       {PANORAMA_LEGS.map((leg) => {
         const state = legOnMap(leg, trip)
         return (
           <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(leg.map)}>
-            {state === 'done' ? '✅ ' : state === 'now' ? <><MotorhomeIcon /> </> : ''}{leg.label}
+            {state === 'done' ? '✅ ' : state === 'now' ? <><TripIcon /> </> : ''}{leg.label}
           </button>
         )
       })}
-      <button className={`imap-pin big ${final}`} style={atPct([FINAL_BOSS_AT[0], panY(FINAL_BOSS_AT[1])])} onClick={onFinal} title="Chefão Final">
+      <button className={`imap-pin ${FINAL_BOSS_PIN.small ? 'small' : 'big'} ${final}`} style={atPct([FINAL_BOSS_PIN.at[0], panY(FINAL_BOSS_PIN.at[1])])} onClick={onFinal} title="Chefão Final">
         <Drop {...BOSS_PIN[trip.finalDone ? 'done' : 'todo']} />
-        <span className="imap-face">{final === 'locked' ? '🔒' : <img src={PICTURES + 'chefoes/tio-sam.webp'} alt="" />}</span>
+        <span className="imap-face">{final === 'locked' ? '🔒' : <PinFace src={finalBossPicture()} icon={FINAL_BOSS.icon} />}</span>
       </button>
     </>
   )
@@ -343,10 +344,10 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
       {customsPx && (
         <button className={`imap-pin ${officer}`} style={at(customsPx)} onClick={() => open({ kind: 'customs', cefr: lastLeg.cefr })} title="Aduana">
           <Drop {...BOSS_PIN[trip.customsDone.has(lastLeg.cefr) ? 'done' : 'todo']} number={lastLeg.cefr} color="#fff" />
-          <span className="imap-face">{officer === 'locked' ? '🔒' : <img src={`${PICTURES}chefoes/aduana-${lastLeg.cefr.toLowerCase()}.webp`} alt="" />}</span>
+          <span className="imap-face">{officer === 'locked' ? '🔒' : <PinFace src={customsPicture(lastLeg.cefr)} icon="🛂" />}</span>
         </button>
       )}
-      {customsPx && trip.atCustoms === lastLeg.cefr && <Van at={[customsPx[0] + 34, customsPx[1]]} />}
+      {customsPx && trip.atCustoms === lastLeg.cefr && <Van at={customsVanPx(view, size)} />}
       {[map.prev, map.next].map((link) => link && (
         <button key={link.to} className={link.spot ? 'imap-spot' : 'imap-link'} style={atPct(link.at)} onClick={() => go(link.to)}>{link.label}</button>
       ))}
@@ -356,7 +357,7 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
         const state = cityOnMap(n, trip)
         const city = route[n - 1]
         return (
-          <CityPins key={n} n={n} state={state} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)}
+          <CityPins key={n} n={n} state={state} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)} stand={standPx(view, n, size)}
             showCity={showCities} showTack={showTacks} onOpen={() => open({ kind: 'city', n })} />
         )
       })}
@@ -364,18 +365,18 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
   )
 }
 
-function CityPins({ n, state, city, look, road, side, showCity, showTack, onOpen }: {
-  n: number; state: ReturnType<typeof cityOnMap>; city: City; look: Look; road: Point; side: Point; showCity: boolean; showTack: boolean; onOpen: () => void
+function CityPins({ n, state, city, look, road, side, stand, showCity, showTack, onOpen }: {
+  n: number; state: ReturnType<typeof cityOnMap>; city: City; look: Look; road: Point; side: Point; stand: Point; showCity: boolean; showTack: boolean; onOpen: () => void
 }) {
   return (
     <>
       {state === 'beaten' && showTack && <Tack at={road} />}
-      {state === 'current' && <Van at={side} onClick={onOpen} />}
+      {state === 'current' && <Van at={stand} onClick={onOpen} />}
       {showCity && (
         <button className={`imap-pin ${look}`} style={at(state === 'beaten' ? side : road)} onClick={onOpen} title={`${n} · ${city.name}`}>
           <Drop fill="#fdf3e1" line="#b8875a" number={n} />
           <span className="imap-face">
-            {look === 'locked' ? '🔒' : CITY_PICTURES.includes(n) ? <img src={`${PICTURES}cidades/${pad2(n)}.webp`} alt="" loading="lazy" /> : city.icon}
+            {look === 'locked' ? '🔒' : <PinFace src={cityPicture(n)} icon={city.icon} />}
           </span>
         </button>
       )}
@@ -392,11 +393,21 @@ function Drop({ fill, line, number, color = '#0f766e' }: { fill: string; line: s
   )
 }
 
+/** The picture in a pin, or its emoji while the picture isn't drawn. */
+function PinFace({ src, icon }: { src: string | null; icon: string }) {
+  return src ? <img src={src} alt="" loading="lazy" /> : <>{icon}</>
+}
+
+/** The trip's vehicle in a line of text: the motorhome, or the jeep of the Spanish trip. */
+function TripIcon() {
+  return isEnglish ? <MotorhomeIcon /> : <img className="imap-trip-icon" src={TRIP_PICTURES + 'van.webp'} alt="" />
+}
+
 function Van({ at: p, onClick }: { at: Point; onClick?: () => void }) {
   return (
     <button className="imap-pin van" style={at(p)} onClick={onClick} title="Você está aqui">
       <Drop fill="#0f766e" line="#0b4f4a" />
-      <span className="imap-face"><img src={PICTURES + 'van.webp'} alt="" /></span>
+      <span className="imap-face"><img src={TRIP_PICTURES + 'van.webp'} alt="" /></span>
     </button>
   )
 }
@@ -437,7 +448,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
     if (sheet.kind === 'city') {
       content = (
         <>
-          <Photo look={pictureLook(n, 'city', trip)} src={CITY_PICTURES.includes(n) ? `${PICTURES}cidades/${pad2(n)}.webp` : null} fallback={city.icon} lockedText="Vença mais chefões para avistar esta cidade" />
+          <Photo look={pictureLook(n, 'city', trip)} src={cityPicture(n)} fallback={city.icon} lockedText="Vença mais chefões para avistar esta cidade" />
           <div className="imap-title-row">
             <h2>{n} · {city.name}</h2>
             <span className="imap-step">
@@ -446,7 +457,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
             </span>
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><MotorhomeIcon /> Você está aqui</> : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>
@@ -456,7 +467,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
       const boss = story?.boss
       content = (
         <>
-          <Photo look={pictureLook(n, 'boss', trip)} src={BOSS_PICTURES.includes(n) ? `${PICTURES}chefoes/${pad2(n)}.webp` : null} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
+          <Photo look={pictureLook(n, 'boss', trip)} src={bossPicture(n)} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
           <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
           <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
           <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
@@ -472,7 +483,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
     const done = trip.customsDone.has(cefr), waiting = trip.atCustoms === cefr
     content = (
       <>
-        <Photo look={customsLook(cefr, trip)} src={CUSTOMS_PICTURES.includes(cefr) ? `${PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null} fallback="🛂" lockedText="Chegue a este trecho para avistar o fiscal" />
+        <Photo look={customsLook(cefr, trip)} src={customsPicture(cefr)} fallback="🛂" lockedText="Chegue a este trecho para avistar o fiscal" />
         <h2>🛂 Aduana do trecho {cefr}</h2>
         <p className="imap-meta">{officer.name}</p>
         <span className="imap-status">{done ? '✅ Liberada' : waiting ? '⏳ Esperando você' : '🔒 Abre depois da última cidade do trecho'}</span>
@@ -484,10 +495,10 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
     const waiting = PANORAMA_LEGS.every((l) => trip.customsDone.has(l.cefr))
     content = (
       <>
-        <Photo look={finalLook(trip)} src={`${PICTURES}chefoes/tio-sam.webp`} fallback={FINAL_BOSS.icon} lockedText="Chegue ao trecho B1 para avistar o Tio Sam" />
+        <Photo look={finalLook(trip)} src={finalBossPicture()} fallback={FINAL_BOSS.icon} lockedText="Chegue ao trecho B1 para avistar o Chefão Final" />
         <h2>🏆 Chefão Final · {FINAL_BOSS.name}</h2>
-        <p className="imap-meta">A prova da viagem inteira, do Brasil a Nova York</p>
-        <span className="imap-status">{trip.finalDone ? '🏆 Vencido' : waiting ? '⏳ Esperando você' : '🔒 Depois da aduana de Nova York'}</span>
+        <p className="imap-meta">A prova da viagem inteira, do Brasil a {COURSE.destination}</p>
+        <span className="imap-status">{trip.finalDone ? '🏆 Vencido' : waiting ? '⏳ Esperando você' : `🔒 Depois da aduana de ${COURSE.destination}`}</span>
         <div className="imap-note">{FINAL_BOSS.about}</div>
         {finalLook(trip) !== 'locked' && <Link className="imap-go" to="/chefao-final">🏆 Ir para a página do Chefão Final ›</Link>}
       </>
