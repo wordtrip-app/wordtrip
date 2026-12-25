@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { InfoIcon } from '../components/Info.tsx'
+import { LEAVE_UNSAVED_WARNING, useExamGuard } from '../game/examGuard.ts'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { db, type Detour, type ExplorerEntry, type StudyCard } from '../db/db.ts'
 import { DECK_MAX, DECK_MIN, DECK_NAME_MAX, DECK_SHELVES, deckProblem, decksOf, defaultDeckName, looseEntries, pickShortcut, tripLooseEntries } from '../deck/deck.ts'
@@ -46,6 +47,10 @@ function Builder({ detours, entries, cards, source, editing }: {
   ))
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
+  // Leaving with a choice not saved asks first (tab bar and the phone's Back).
+  const choice = JSON.stringify([name, target, [...chosen].sort()])
+  const [start] = useState(choice)
+  useExamGuard(!busy && choice !== start, false, LEAVE_UNSAVED_WARNING)
 
   const targetDeck = target === 'new' ? undefined : decks.find((d) => d.id === target)
   const already = targetDeck && !editing ? inDeck(targetDeck.id!).length : 0

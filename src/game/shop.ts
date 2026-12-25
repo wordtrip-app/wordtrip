@@ -176,6 +176,29 @@ export function packProgress(pack: Pack, cards: StudyCard[], attempts: BossAttem
 /** The boss attempt id of a pack's mini-boss, kept with the city bosses. */
 export const packBossId = (packId: string) => `pack:${packId}`
 
+/**
+ * The Bible packs are taught, not fought: their boss is a master who approves the traveler, never an
+ * opponent to beat. Takes a pack id or its boss id.
+ */
+export const isMasterPack = (id: string) => /:bible-\d+$/.test(id)
+
+/** What a pack's boss is called on screen: a mini-chefão, or the master of a Bible pack. */
+export function packBossWords(id: string) {
+  return isMasterPack(id) ? {
+    icon: '📖', boss: 'Mestre', who: 'o mestre', role: 'Seu mestre', face: 'Fazer a prova do mestre', won: '🥇 Aprovado!',
+    wonBy: (name: string) => `Você foi aprovado por ${name}!`,
+    lostTo: () => 'Ainda não foi desta vez. Revise com calma e volte para uma prova nova.',
+    wait: 'Foram 2 provas seguidas sem aprovação: a próxima abre em 24 horas.', retry: 'Nova prova liberada', again: '📖 Fazer outra prova',
+    left: '🚪 Você saiu da última prova no meio, e ela contou como tentativa.',
+  } : {
+    icon: '⚔️', boss: 'Mini-chefão', who: 'o mini-chefão', role: 'Seu adversário', face: 'Enfrentar o mini-chefão', won: '🥇 Mini-chefão vencido!',
+    wonBy: (name: string) => `Você venceu ${name}!`,
+    lostTo: (name: string) => `${name} venceu desta vez. Revise e volte para a revanche.`,
+    wait: 'Foram 2 derrotas seguidas: o mini-chefão espera 24 horas pela revanche.', retry: 'Revanche liberada', again: '⚔️ Tentar de novo',
+    left: '🚪 Você saiu da última tentativa no meio, e ela contou como derrota.',
+  }
+}
+
 /** The short name of a pack in links: `en:pack:sports` → `sports`. */
 export const packSlug = (pack: Pack) => pack.id.replace(/^[a-z]+:pack:/, '')
 

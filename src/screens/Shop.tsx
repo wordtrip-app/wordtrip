@@ -1,7 +1,7 @@
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { PackCircle } from '../components/PackPicture.tsx'
 import { deckPicture, packPicture } from '../components/pictures.ts'
 import { InfoIcon } from '../components/Info.tsx'
@@ -18,6 +18,7 @@ import { COMING_SOON, fmt, PACK_SIZE, shelfOrder, fuelBonus, fuelLeft, ownsPack,
 import { buyDictationPack, buyPack, buyShopDeck, buySpareTire, buyVoucher, type BuyResult } from '../shop/store.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
+import { packEntry, searchShop, type ShopEntry } from '../game/shopSearch.ts'
 import { featureStatus, FEATURES, type TripState } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { DECK_VOUCHER_PRICE, deckVoucherId, deckVouchers, FEATURE_VOUCHERS } from '../game/vouchers.ts'
@@ -62,6 +63,8 @@ export default function Shop() {
         </span>
       </InfoIcon></h1>
 
+      <ShopSearch dev={dev} purchases={purchases} />
+
       <div className="card shop-balance">
         <span className="shop-balance-number">⛽ {fmt(fuel)}</span>
         <span className="muted">de combustível para gastar. Cada km rodado vira 1 ⛽.</span>
@@ -105,7 +108,7 @@ export default function Shop() {
             {items.length > 0 && (
               <ul className="packs">
                 {items.map((item) => item.kind === 'pack' ? (
-                  <li key={item.pack.id} className="pack">
+                  <li key={item.pack.id} id={shelfItemId(item.pack.id)} className="pack">
                     <ShelfItemHead id={item.pack.id} icon={item.pack.icon} item={item.pack} dev={dev} />
                     <MoreText className="pack-about">{item.pack.about}</MoreText>
                     <div className="pack-actions">
@@ -119,7 +122,7 @@ export default function Shop() {
                     </div>
                   </li>
                 ) : (
-                  <li key={item.deck.id} className="pack">
+                  <li key={item.deck.id} id={shelfItemId(item.deck.id)} className="pack">
                     <ShelfItemHead id={item.deck.id} icon={item.deck.icon} item={item.deck} dev={dev} deck />
                     <MoreText className="pack-about">{item.deck.about}</MoreText>
                     <div className="pack-actions">
@@ -155,7 +158,7 @@ export default function Shop() {
             {dictationPacks.filter((p) => !ownsPack(p.id, purchases)).sort((a, b) => a.name.localeCompare(b.name, 'pt')).map((pack) => {
               const link = `/ditado?pacote=${dictationPackSlug(pack)}`
               return (
-                <li key={pack.id} className="pack">
+                <li key={pack.id} id={shelfItemId(pack.id)} className="pack">
                   <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.sentences.length} frases</span></p>
                   <p>{pack.about}</p>
                   <BuyButton label={`Comprar · ${fmt(DICTATION_PACK_PRICE)} ⛽`} price={DICTATION_PACK_PRICE} fuel={fuel} free={dev}
@@ -171,6 +174,50 @@ export default function Shop() {
         )}
       </details>}
     </section>
+  )
+}
+
+const shelfItemId = (id: string) => `shelf-item-${id.replace(/:/g, '-')}`
+
+/** Opens the shelf of an item and brings the item into view. */
+function showOnShelf(id: string) {
+  const item = document.getElementById(shelfItemId(id))
+  const shelf = item?.closest('details')
+  if (shelf) shelf.open = true
+  item?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+/** Type a word to learn, or a theme, in either language: the packs that have it show up on every letter. */
+function ShopSearch({ dev, purchases }: { dev: boolean; purchases: Purchase[] }) {
+  const [query, setQuery] = useState('')
+  const entries = useMemo((): ShopEntry[] => [
+    ...packs.filter((p) => dev || !p.devOnly).map(packEntry),
+    ...SHOP_DECKS.filter((d) => dev || !d.devOnly).map((d) => ({ kind: 'deck' as const, id: d.id, icon: d.icon, name: d.name, titles: [d.theme, d.title, d.subtitle], words: [] })),
+    ...dictationPacks.map((p) => ({ kind: 'dictation' as const, id: p.id, icon: p.icon, name: `Ditado · ${p.name}`, titles: [p.name], words: [] })),
+  ], [dev])
+  const found = searchShop(query, entries)
+  const owned = (e: ShopEntry) => ownsPack(e.kind === 'deck' ? shopDeckItemId(e.id) : e.id, purchases)
+  return (
+    <div className="shop-search">
+      <form className="search" onSubmit={(e) => e.preventDefault()}>
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="🔎 Procurar palavra ou tema"
+          aria-label="Buscar pacote por palavra ou tema" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+      </form>
+      {query.trim() && (
+        <div className="card suggestions">
+          {found.map(({ entry, word }) => {
+            const text = <><strong>{entry.icon} {entry.name}</strong>{owned(entry) && <span className="muted"> · 🧳 já é seu</span>}
+              {word && <span className="muted shop-hit-word">ensina <strong>{word.lemma}</strong>{word.translationPt && ` (${word.translationPt})`}</span>}</>
+            const to = entry.kind === 'pack' ? `/loja/${entry.id.replace(/^[a-z]+:pack:/, '')}`
+              : !owned(entry) ? undefined
+              : entry.kind === 'deck' ? `/baralho/${entry.id}` : `/ditado?pacote=${dictationPackSlug(dictationPacks.find((p) => p.id === entry.id)!)}`
+            return to ? <Link key={entry.id} className="suggestion" to={to}>{text}</Link>
+              : <button key={entry.id} type="button" className="suggestion" onClick={() => showOnShelf(entry.id)}>{text}</button>
+          })}
+          {found.length === 0 && <p className="muted">Nenhum pacote com essa palavra por enquanto. Ela pode estar na rota: procure no <Link to={`/dicionario/${encodeURIComponent(query.trim())}`}>📖 Dicionário</Link>.</p>}
+        </div>
+      )}
+    </div>
   )
 }
 

@@ -2,22 +2,23 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import { deckFileName, encodeDeck, sharedWords, sharedWordText } from '../deck/share.ts'
-import { APP_URL } from '../share/cards.ts'
+import { deckInvite } from '../share/cards.ts'
+import { shareText } from '../share/shareText.ts'
 import { shareTextFile } from '../share/shareTextFile.ts'
 
-/** 📤 Compartilhar o baralho: shows what goes in the file, then sends it by the phone's share sheet. */
+/** 📤 Compartilhar o baralho: shows what goes in the file, then sends an invite with the app's link and the file, by the phone's share sheet. */
 export default function ShareDeckButton({ name, words }: { name: string; words: ExplorerEntry[] }) {
   const [open, setOpen] = useState(false)
   const [sign, setSign] = useState(true)
   const [note, setNote] = useState('')
+  const [invited, setInvited] = useState(false)
   const me = useLiveQuery(async () => (await db.profile.get('me'))?.name.trim() ?? '')
   const shared = sharedWords(words).map(sharedWordText)
   const sentences = shared.flatMap((w) => w.sentences)
 
   async function send() {
     const file = encodeDeck(name, words, sign ? me : undefined)
-    const message = `Baralho “${name}” do WordTrip. Salve o arquivo e carregue no app em 📓 Diário → 📂 Carregar baralho recebido: ${APP_URL}`
-    const result = await shareTextFile(deckFileName(name), file, message)
+    const result = await shareTextFile(deckFileName(name), file, deckInvite(name, shared.length))
     if (result === 'cancelled') return
     setOpen(false)
     setNote(result === 'downloaded' ? `O arquivo ${deckFileName(name)} foi baixado. Agora é só enviar para o seu amigo.` : '')
@@ -25,7 +26,7 @@ export default function ShareDeckButton({ name, words }: { name: string; words: 
 
   return (
     <>
-      <button type="button" className="button" disabled={shared.length === 0} onClick={() => { setNote(''); setOpen(true) }}>📤 Compartilhar o baralho</button>
+      <button type="button" className="button" disabled={shared.length === 0} onClick={() => { setNote(''); setInvited(false); setOpen(true) }}>📤 Compartilhar o baralho</button>
       {note && <p className="tip">{note}</p>}
       {open && (
         <div className="sheet-backdrop" onClick={() => setOpen(false)}>
@@ -50,7 +51,10 @@ export default function ShareDeckButton({ name, words }: { name: string; words: 
                 <span>Assinar com o meu nome <span className="muted">(“enviado por {me}”)</span></span>
               </label>
             )}
-            <button type="button" className="primary" disabled={me === undefined} onClick={() => void send()}>📤 Enviar arquivo</button>
+            {/* WhatsApp drops the text that goes with a file, so the invite is a message of its own. */}
+            <p className="muted small-note">O WhatsApp não junta mensagem e arquivo. Mande os dois para a mesma pessoa, nesta ordem:</p>
+            <button type="button" className={invited ? 'button' : 'primary'} onClick={() => void shareText(deckInvite(name, shared.length)).then(() => setInvited(true))}>1. 💬 Enviar a mensagem{invited && ' ✔'}</button>
+            <button type="button" className={invited ? 'primary' : 'button'} disabled={me === undefined} onClick={() => void send()}>2. 📤 Enviar o arquivo</button>
           </div>
         </div>
       )}

@@ -84,6 +84,10 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 ## Estudo e jogo
 
+- ✅ **Capa e mini chefões dos baralhos do 🧤 Porta-luvas, dos 🛣️ Passeios e do 📻 Rádio** (pedido de
+  25/12): imagem e chefão mudam com o tamanho do baralho, sem explicar a regra no app. Aguarda as
+  imagens.
+- ✅ **Layout novo do card da Bíblia e da página da lojinha** (pedido de 25/12): maquetes em avaliação.
 - ✅ **🧪 Avaliação automática como único modo** (aprovada em 12/12): saem os botões de nota, o Já sei,
   a troca escolha → escrita e a chave em Ajustes (docs/02).
 - ✅ **Recalibrar o km estimado por cidade** (≈ 16/12): olhar o `practiceLog` do Ronaldo depois de

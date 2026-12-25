@@ -76,5 +76,5 @@ export function shelfGroups<T extends { name: string }>(decks: T[]): { letter?: 
   return [...groups].map(([letter, list]) => ({ letter, decks: list }))
 }
 
-/** The 📢 Quadro notice step: one notice per full ten of loose ready words (10, 20…), or 0 below ten. */
-export const readyNoticeStep = (loose: number) => Math.floor(loose / DECK_MIN)
+/** The 📢 Quadro notice step: one notice per full ten of saved words waiting in 📥 Para completar (10, 20…), or 0 below ten. */
+export const inboxNoticeStep = (waiting: number) => Math.floor(waiting / DECK_MIN)

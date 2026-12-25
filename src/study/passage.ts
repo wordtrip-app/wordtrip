@@ -104,3 +104,16 @@ export function blankNumbers(p: Passage): number[] {
 export function textWithPauses(p: Passage): string {
   return passagePieces(p).map((piece) => ('text' in piece ? piece.text : '…')).join('')
 }
+
+const SUPERSCRIPT = ['', '¹', '²', '³']
+
+/**
+ * The Portuguese translation while the card is still open: the words that translate each blank are
+ * left out, with the blank's number ("para que não ____¹"), so it never gives the answers away.
+ */
+export function ptWithBlanks(p: Passage): string {
+  const numbers = blankNumbers(p)
+  return p.blanks.reduce((pt, blank, i) => (blank.ptWords
+    ? pt.replace(new RegExp(`(?<![\\p{L}-])(?:${blank.ptWords})(?![\\p{L}-])`, 'giu'), `____${SUPERSCRIPT[numbers[i]]}`)
+    : pt), p.pt)
+}

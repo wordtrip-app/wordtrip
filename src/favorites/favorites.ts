@@ -18,7 +18,7 @@ export function plain(text: string): string {
 }
 
 /** Whether some word of the text starts with the query ("gre" finds "grelhar" and "pão grelhado"). */
-function wordStarts(text: string, query: string): boolean {
+export function wordStarts(text: string, query: string): boolean {
   const t = plain(text)
   return t.startsWith(query) || t.split(/[\s,;/()-]+/).some((w) => w.startsWith(query))
 }

@@ -17,7 +17,7 @@ describe('share cards', () => {
   })
 
   it('builds the stamp of a shop pack with its mini boss', () => {
-    const card = stampCard({ name: 'Esportes 1 · Na quadra', icon: '⚽', boss: { name: 'Bruna' } })
+    const card = stampCard({ id: 'en:pack:pets', name: 'Esportes 1 · Na quadra', icon: '⚽', boss: { name: 'Bruna' } })
     expect(card.title).toBe('Ganhei o selo Esportes 1 · Na quadra!')
     expect(card.text).toContain(APP_URL)
     expect(card.file).toBe('wordtrip-selo-esportes-1-na-quadra')

@@ -73,11 +73,11 @@ function averageOf(scores: number[]): number | undefined {
 /**
  * The date lines of a test. The best score only gets its own line when it came on another day:
  * beaten and best on the same day say just "Vencido em"; while not beaten, a best score on the
- * day of the last try says just "Melhor nota em".
+ * day of the last try says just "Melhor nota em". `passedLabel`: the Bible packs say "Aprovado em".
  */
-export function testDates({ tries, passed, bestTry, last }: TestStats): { label: string; date: string }[] {
+export function testDates({ tries, passed, bestTry, last }: TestStats, passedLabel = 'Vencido em'): { label: string; date: string }[] {
   const text = (d: Date) => d.toLocaleDateString('pt-BR')
-  const main = passed ? { label: 'Vencido em', date: text(tries[tries.length - 1].at) } : { label: 'Última prova em', date: text(last) }
+  const main = passed ? { label: passedLabel, date: text(tries[tries.length - 1].at) } : { label: 'Última prova em', date: text(last) }
   if (!bestTry) return [main]
   const best = { label: 'Melhor nota em', date: text(bestTry.at) }
   if (best.date !== main.date) return [main, best]

@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db, type ExplorerEntry } from '../db/db.ts'
-import { deckName, deckProblem, defaultDeckName, looseEntries, pickShortcut, readyNoticeStep, shelfGroups } from './deck.ts'
+import { deckName, deckProblem, defaultDeckName, looseEntries, pickShortcut, inboxNoticeStep, shelfGroups } from './deck.ts'
 import { deleteDeck, saveDeck, saveDeckDraft } from './store.ts'
 
 beforeEach(async () => {
@@ -47,7 +47,7 @@ describe('deck rules', () => {
   })
 
   it('notices every full ten of loose words', () => {
-    expect([9, 10, 19, 20].map(readyNoticeStep)).toEqual([0, 1, 1, 2])
+    expect([9, 10, 19, 20].map(inboxNoticeStep)).toEqual([0, 1, 1, 2])
   })
 })
 

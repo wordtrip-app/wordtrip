@@ -75,7 +75,11 @@ function useScrollToCurrent(target?: string, prize?: string) {
     if (done.current) return
     done.current = true
     const won = prize && document.querySelector(`[data-prize="${prize}"]`)
-    if (won) return won.scrollIntoView({ block: 'center' })
+    // No `return` of the scroll: newer browsers give back a promise, and an effect may only return its cleanup.
+    if (won) {
+      won.scrollIntoView({ block: 'center' })
+      return
+    }
     const city = target && document.querySelector(`[data-city="${target}"]`)
     // Under the frozen cover (developer mode) the city opens at the top, just below the cover and tabs.
     const covered = document.documentElement.classList.contains('has-page-cover')

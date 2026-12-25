@@ -1,5 +1,7 @@
 // Shareable cards: what each picture says. Kept apart from the drawing so it is easy to test.
 
+import { isMasterPack } from '../game/shop.ts'
+
 /**
  * The app's own address, taken from where it is running, so shared links follow the site if it
  * moves (another GitHub account or repository name). Falls back to the published address in tests.
@@ -37,7 +39,9 @@ export interface ShareTraveler {
 /** What the illustrated picture of each card holds (picture paths are the app's own files). */
 export type ShareArt =
   | { kind: 'postcard'; picture: string; boss?: { picture: string; name: string }; city: string; number: number; date: Date; traveler: ShareTraveler }
-  | { kind: 'stamp'; picture: string; boss?: { picture: string; name: string }; pack: string; date: Date; traveler: ShareTraveler }
+  | { kind: 'stamp'; picture: string; boss?: { picture: string; name: string }; pack: string; date: Date; traveler: ShareTraveler
+    /** A Bible pack: "Fui aprovado por…" and MESTRE on the postmark. */
+    master?: boolean }
   | { kind: 'license'; traveler: ShareTraveler; date: Date }
   | { kind: 'leg'; map: string; cefr: string }
   | { kind: 'week'; scene: string; traveler: ShareTraveler; city: string }
@@ -64,13 +68,15 @@ export function postcardCard(city: { name: string; icon: string; landmark: strin
 }
 
 /** The ✉️ stamp of a shop pack, won by beating its mini boss. */
-export function stampCard(pack: { name: string; icon: string; boss: { name: string } }): ShareCard {
+export function stampCard(pack: { id: string; name: string; icon: string; boss: { name: string } }): ShareCard {
+  // A Bible pack's boss is a master: the traveler is approved, never the winner.
+  const master = isMasterPack(pack.id)
   return {
     emoji: pack.icon,
     eyebrow: 'Selo da lojinha',
     title: `Ganhei o selo ${pack.name}!`,
-    lines: [`Venci o mini chefão: ${pack.boss.name} 🥇`],
-    text: `✉️ Ganhei o selo ${pack.name} no WordTrip! Venci ${pack.boss.name} na minha viagem de motorhome aprendendo inglês. Bora junto? ${APP_URL}`,
+    lines: [master ? `Fui aprovado por ${pack.boss.name} 🥇` : `Venci o mini chefão: ${pack.boss.name} 🥇`],
+    text: `✉️ Ganhei o selo ${pack.name} no WordTrip! ${master ? 'Fui aprovado por' : 'Venci'} ${pack.boss.name} na minha viagem de motorhome aprendendo inglês. Bora junto? ${APP_URL}`,
     file: `wordtrip-selo-${slug(pack.name)}`,
   }
 }
@@ -162,3 +168,7 @@ export function duelResultCard(me: string, mine: number, them: string, theirs: n
     file: 'wordtrip-placar',
   }
 }
+
+/** The message that goes before a shared deck's file, so a friend knows what it is and how to use it. */
+export const deckInvite = (name: string, words: number): string =>
+  `Oi! 👋 Montei o baralho “${name}” no WordTrip, o app que uso para aprender inglês viajando de motorhome, e quero dividir com você: ${words === 1 ? '1 palavra' : `${words} palavras`} com frases, significados e traduções.\n\n1. Abra o app (é grátis): ${APP_URL}\n2. Salve o arquivo do baralho que mando junto.\n3. No app, vá em 📓 Diário → 📂 Carregar baralho recebido.`

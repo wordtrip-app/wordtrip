@@ -35,7 +35,7 @@ import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogu
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankMeaning } from '../components/PassageText.tsx'
-import { allRight, blankNumbers, blankOptions, checkBlank, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
+import { allRight, blankNumbers, blankOptions, checkBlank, ptWithBlanks, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
 import DictationCard from '../components/DictationCard.tsx'
 import VoiceRecorder from '../components/VoiceRecorder.tsx'
 import { insertDictations } from '../dictation/store.ts'
@@ -744,6 +744,10 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
   const inputs = useRef<(HTMLInputElement | null)[]>([])
   const [options] = useState(() => passage.blanks.map((b) => blankOptions(b, BIBLE_WORDS)))
 
+  // The card opens at its top, with no input focused: the text comes first, and the phone's keyboard
+  // would cover half of the screen.
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+
   const usedHint = hints.some(Boolean)
   const usedOptions = opened.some(Boolean)
   const results = checks?.map((c) => c !== 'wrong')
@@ -807,7 +811,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
         <>
           <div className="study-block">
             <PassageReference passage={passage} text={textWithPauses(passage)} accent={accent} />
-            <PassageWindow roomy pt={usedTranslation ? passage.pt : undefined}>
+            <PassageWindow roomy pt={usedTranslation ? ptWithBlanks(passage) : undefined}>
               <PassageText passage={passage} values={values} active={active} onPick={pick} hints={hints} onWord={setLookup} />
             </PassageWindow>
           </div>
@@ -830,7 +834,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
                     setValue(active, o, true)
                     // Moves on to the next blank still empty, if any.
                     const nextBlank = order.find((b) => b !== active && !values[b].trim())
-                    if (nextBlank !== undefined) pick(nextBlank)
+                    if (nextBlank !== undefined) setActive(nextBlank)
                   }}>{o}</button>
                 ))}
               </div>
@@ -844,7 +848,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
             {order.map((b) => (
               <div key={b} className="passage-field">
                 <BlankMeaning blank={passage.blanks[b]} number={numbers[b]} showPt={usedTranslation || beginnerMode} onWord={setLookup} />
-                <input ref={(el) => { inputs.current[b] = el }} autoFocus={b === order[0]} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+                <input ref={(el) => { inputs.current[b] = el }} autoCapitalize="off" autoCorrect="off" spellCheck={false}
                   className={active === b ? 'input-active' : ''}
                   value={values[b]} onFocus={() => setActive(b)} onChange={(e) => setValue(b, e.target.value, false)}
                   placeholder={`${numbers[b]} · ${passage.blanks[b].isNew ? 'palavra nova ✨' : 'completar o versículo'}`}

@@ -13,6 +13,10 @@ import { useAllPartsOpen } from '../devSim.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
+import AudioPair from '../components/AudioPair.tsx'
+import { useAccent } from '../favorites/useAccent.ts'
+import { canSpeak, speak } from '../study/speech.ts'
+import { ANSWER_IPA } from '../content/en/whoami/ipa.ts'
 import { DECKS, deckById } from '../content/en/whoami/index.ts'
 import { ownedShopDecks, SHOP_DECKS, type ShopDeck } from '../content/en/whoami/shop.ts'
 import { SHELVES } from '../game/shop.ts'
@@ -159,7 +163,9 @@ const newPlay = (): Play => ({ order: shuffledOrder(), opened: [], wrong: [], st
 
 function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: Map<string, CardRecord>; back: string; backLabel: string }) {
   // The round is drawn once, when it starts, so saving a card does not reshuffle it.
-  const [round] = useState(() => roundCards(deck, records, new Date()))
+  const [round, setRound] = useState(() => roundCards(deck, records, new Date()))
+  // Cards skipped in this round, with the clues and wrong guesses they already had.
+  const [skipped, setSkipped] = useState<Map<string, Play>>(() => new Map())
   const [index, setIndex] = useState(0)
   const [play, setPlay] = useState<Play>(newPlay)
   const [guess, setGuess] = useState('')
@@ -209,10 +215,22 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
   const nextCard = () => {
     window.scrollTo(0, 0)
     setIndex((i) => i + 1)
-    setPlay(newPlay())
+    setPlay(skipped.get(round.cards[index + 1]?.id ?? '') ?? newPlay())
     setGuess('')
     setTranslated(false)
     if (index + 1 >= round.cards.length) void markExerciseDone()
+  }
+
+  /** The card goes to the end of the round and comes back as it was left; the last one ends the round. */
+  const skip = () => {
+    window.scrollTo(0, 0)
+    const rest = round.cards.slice(index + 1)
+    if (!rest.length) return setEnded(true)
+    setSkipped(new Map(skipped).set(card.id, { ...play, message: undefined }))
+    setRound({ ...round, cards: [...round.cards.slice(0, index), ...rest, card] })
+    setPlay(skipped.get(rest[0].id) ?? newPlay())
+    setGuess('')
+    setTranslated(false)
   }
 
   const clueOf = (button: number) => card.clues[play.order[button]]
@@ -248,7 +266,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
           {play.opened.length === 0 && <p className="muted">Toque num número para ver a primeira pista (ela é grátis).</p>}
           {/* The newest clue on top, the first one at the end. */}
           <ul className="whoami-clues">
-            {[...play.opened].reverse().map((b) => <li key={b} className={b === last ? 'last' : ''}><span>{b + 1}</span>{clueOf(b)}{showPt && <em className="pt-line">{clueOfPt(b)}</em>}</li>)}
+            {[...play.opened].reverse().map((b) => <li key={b} className={b === last ? 'last' : ''}><ClueAudio text={clueOf(b)} /><span>{b + 1}</span>{clueOf(b)}{showPt && <em className="pt-line">{clueOfPt(b)}</em>}</li>)}
           </ul>
           {play.opened.length > 0 && translate}
           {play.wrong.length > 0 && <p className="muted">Palpites errados: {play.wrong.join(', ')}</p>}
@@ -264,6 +282,9 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
             </div>
           )}
         </div>
+      ) : null}
+      {play.status === 'playing' ? (
+        <button className="button" onClick={skip}>{index + 1 < round.cards.length ? 'Pular esta carta (ela volta no fim)' : 'Pular e terminar a rodada'}</button>
       ) : (
         <CardResult card={card} play={play} record={record} training={round.training} showPt={showPt} translate={translate} onNext={nextCard} />
       )}
@@ -271,9 +292,18 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
   )
 }
 
+/** A small 🔊 (normal speed only) at the start of a clue. */
+function ClueAudio({ text }: { text: string }) {
+  const accent = useAccent()
+  if (!canSpeak()) return null
+  return <button type="button" className="icon clue-audio" onClick={() => speak(text, accent)} aria-label="Ouvir a pista">🔊</button>
+}
+
 function CardResult({ card, play, record, training, showPt, translate, onNext }: {
   card: WhoAmICard; play: Play; record?: CardRecord; training: boolean; showPt: boolean; translate: ReactNode; onNext: () => void
 }) {
+  const accent = useAccent()
+  const ipa = ANSWER_IPA[card.answer]?.[accent === 'US' ? 0 : 1]
   const won = play.status === 'won'
   const value = won ? winPoints(play.opened.length, play.wrong.length) : 0
   const best = Math.max(value, record?.best ?? 0)
@@ -284,6 +314,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
       <div className={`verdict ${won ? 'ok' : 'wrong'}`} ref={openAtTop}>{won ? `✔️ ${card.flag ? `${card.flag} ` : ''}${card.answer}` : '✖️ Carta perdida'}</div>
       {play.message && <p className="whoami-center">{play.message}</p>}
       {!won && <p className="whoami-big">Era: {card.flag && `${card.flag} `}{card.answer}</p>}
+      <p className="whoami-center whoami-say"><AudioPair text={card.answer} accent={accent} label={`Ouvir ${card.answer}`} />{ipa && <span className="ipa">/{ipa}/</span>}</p>
       {card.answerPt && <p className="pt-line whoami-center">{card.answerPt}</p>}
       {training
         ? <p className="muted whoami-center">Treino, sem km.{again && ` Esta carta volta a valer pontos em ${again.toLocaleDateString('pt-BR')}.`}</p>
@@ -294,7 +325,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
         {!training && best < CARD_POINTS && ` Ela pode melhorar daqui a ${REPLAY_DAYS} dias.`}
       </p>
       <strong>{won ? 'As 10 pistas, da mais difícil à mais fácil' : 'As pistas que você abriu'}</strong>
-      <ul className="whoami-clues">{shown.map((i) => <li key={i}>{card.clues[i]}{showPt && <em className="pt-line">{card.cluesPt?.[i]}</em>}</li>)}</ul>
+      <ul className="whoami-clues">{shown.map((i) => <li key={i}><ClueAudio text={card.clues[i]} />{card.clues[i]}{showPt && <em className="pt-line">{card.cluesPt?.[i]}</em>}</li>)}</ul>
       {translate}
       <div className="sticky-action"><button className="primary" onClick={onNext}>Próxima carta</button></div>
     </div>

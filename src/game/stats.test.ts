@@ -139,6 +139,12 @@ describe('stats', () => {
     expect(topics.find((t) => t.topic === 'food')).toMatchObject({ total: 1, answers: 2, correct: 1 })
   })
 
+  it('counts a word with two topics once, so the topics add up to the words', () => {
+    const two = new Map([['a', { topics: ['actions', 'food'] }], ['b', { topics: ['food'] }], ['c', { topics: [] }]] as unknown as [string, Sense][])
+    const topics = topicStats([card('a'), card('b'), card('c')], [], two)
+    expect(topics.map((t) => [t.topic, t.total])).toEqual([['actions', 1], ['food', 1], ['other', 1]])
+  })
+
   it('counts the firm yellow and green words of each topic', () => {
     const senses = new Map([['a', { topics: ['food'] }], ['b', { topics: ['food'] }]] as [string, Sense][])
     const firmGreen = card('a', { state: State.Review, scheduled_days: 70, missed: false })

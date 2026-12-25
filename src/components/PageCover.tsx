@@ -66,9 +66,13 @@ export default function PageCover({ page }: { page?: CoverPage }) {
     const watch = new ResizeObserver(measure)
     watch.observe(el)
     window.addEventListener('resize', measure)
+    // The cover starts a little lower when something sits above it (the developer mode's bar), so
+    // the ⓘ follows it until it sticks to the top.
+    window.addEventListener('scroll', measure, { passive: true })
     return () => {
       watch.disconnect()
       window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', measure)
       root.classList.remove('has-page-cover')
       for (const name of ['--cover-h', '--cover-info-x', '--cover-info-y']) root.style.removeProperty(name)
     }

@@ -95,6 +95,10 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 - **Baralhos da lojinha:** Países 1 a 4 ("I am a country.", do Básico ao Premium) e Capitais 1 e 2 ("I am a capital.", Especiais e Premium) e Literatura 2 Clássicos ("I am a classic book.", Premium: 30 livros clássicos pelo título em inglês; a pista mais fácil dá o título no Brasil, e a carta virada mostra os dois, sem bandeira) (`SHOP_DECKS`) são vendidos nas
   prateleiras (docs/03) e abrem na compra, mesmo com o jogo ainda trancado: jogam em
   `/baralho/<id>`, fora da trava da peça, com as mesmas regras, pontos e medalhas. Na carta virada, a resposta vem com a bandeira do país ("✔️ 🇧🇷 Brazil"; nas Capitais, a do país dela: "✔️ 🇧🇷 Brasília"; `flags.ts`); nunca numa pista, porque entregaria a resposta. Como são pacotes da lojinha (do Básico ao Premium), seguem a regra geral dos baralhos: botão **Traduzir** (grátis, não tira ponto) mostra embaixo de cada pista aberta a tradução em português (`cluesPt`), e a carta virada mostra também o nome do país ou da capital em português (`answerPt`); com o **modo iniciante** ligado em Ajustes, a tradução já vem aberta. A resposta continua digitada em inglês. Os 6 baralhos do mapa (B1) não têm tradução.
+- **Áudio e pular** (todos os baralhos): cada pista aberta tem um 🔊 pequeno (velocidade normal), e a
+  carta virada tem 🔊 🐢 e a IPA da resposta (`content/en/whoami/ipa.ts`, gerado por
+  `scripts/build-whoami-ipa.mjs`). No fim da página, sem ficar preso, **Pular esta carta** manda a carta
+  para o fim da rodada com as pistas e os erros que já tinha; na última carta, encerra a rodada.
 - **Página do baralho** (modo desenvolvedor, sai com o mapa): cada baralho aberto, do mapa ou da
   lojinha, ganha uma página como a do pacote da lojinha (`DeckPage`): a imagem quadrada do
   baralho (`public/mapa/baralhos/`) com o nome, presa no topo no lugar da capa do jogo, o texto do baralho (`about`), 🕵️ Seu placar
@@ -385,8 +389,9 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   baralho, que abre a página dele no Porta-luvas. Um baralho é uma linha de `detours` com `deck`
   (prateleira `finds` = 🔖 Achados, `trips` = 🛣️ Passeios); as palavras apontam para ele por
   `detourId`, então cada palavra do aluno fica em **um baralho só** (palavras 📍 da rota podem
-  estar também na rota e numa música: é o mesmo card). O 📢 Quadro avisa (🎉) a cada 10 prontas
-  fora de baralho (`readyNoticeStep`).
+  estar também na rota e numa música: é o mesmo card). O 📢 Quadro avisa (🎉) quando há 10 ou mais
+  palavras em 📥 Para completar, e de novo a cada dezena (`inboxNoticeStep`). Sair do card da palavra, da
+  🖌️ Funilaria ou da montagem do baralho com mudança não salva pergunta antes (`LEAVE_UNSAVED_WARNING`).
 - **🗂️ Meus baralhos:** por prateleira (retráteis fechados), com Editar (`/diario/baralho/:id`:
   renomear, marcar e desmarcar palavras, 🗑️ Excluir baralho) e 📝 Rascunhos (Continuar; os de
   Passeio também). Palavra tirada de um baralho, ou de um baralho excluído, volta para as prontas
@@ -404,7 +409,9 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 - **📤 Compartilhar um baralho** (regras em `src/deck/share.ts`): na página do baralho, uma folha diz o
   que vai e o que não vai, mostra as frases e pergunta se assina com o nome; o app cria
   `wordtrip-baralho-<nome>.txt` (uma linha em português + JSON; `.txt` porque o Chrome não
-  compartilha `.json`) e abre o compartilhar do celular, ou baixa o arquivo. Palavra própria vai
+  compartilha `.json`) e abre o compartilhar do celular, ou baixa o arquivo. São dois passos: **1. 💬
+  Enviar a mensagem** (convite com o link do app e como carregar, `deckInvite`) e **2. 📤 Enviar o
+  arquivo**, porque o WhatsApp joga fora o texto que vai junto com um arquivo. Palavra própria vai
   inteira; palavra 📍 vai só como id do sentido. Não vão: progresso, medalha, âncoras, imagens,
   gravações, mudanças da Funilaria, origem das palavras, texto e 📋 Sobras do Passeio. Músicas do
   📻 Rádio não têm compartilhar (direito autoral da letra).

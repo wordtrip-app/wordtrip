@@ -28,7 +28,7 @@ import { TOPIC_ICON, TOPIC_PT } from '../game/preview.ts'
 import { levelOf, totalKm } from '../game/progress.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { TRAIL_ICON, trailBossRecords } from '../game/trailBosses.ts'
-import { coveredDates, packBossId, spareDates, sparesLeft, sparesUsed } from '../game/shop.ts'
+import { coveredDates, isMasterPack, packBossId, packBossWords, spareDates, sparesLeft, sparesUsed } from '../game/shop.ts'
 import { hotelDates } from '../game/vacation.ts'
 import { calendarShare, longestStreak, studyCalendar, type CalendarDay } from '../game/constancy.ts'
 import { countTotal, GRADES, gradeReport, type GradeReport } from '../game/grades.ts'
@@ -183,12 +183,12 @@ export default function Dashboard() {
             )}
           </Fold>
 
-          <Fold title="🏷️ Por tema" info="Suas palavras separadas por tema, com o percentual de acertos de cada um (✔️). Toque numa barra para ver o percentual de cada cor e os tons frágil e firme do amarelo e do verde.">
+          <Fold title="🏷️ Por tema" info="Suas palavras separadas por tema, com o percentual de acertos de cada um (✔️). Cada palavra conta uma vez, no tema principal dela. Toque numa barra para ver o percentual de cada cor e os tons frágil e firme do amarelo e do verde.">
             <ul className="topic-stats">
               {topics.map((t) => (
                 <li key={t.topic}>
                   <p className="topic-line">
-                    <strong>{TOPIC_ICON[t.topic]} {TOPIC_PT[t.topic]}</strong>
+                    <strong>{t.topic === 'other' ? '📓 Outras' : `${TOPIC_ICON[t.topic]} ${TOPIC_PT[t.topic]}`}</strong>
                     <span className="muted topic-summary">{t.total} {t.total === 1 ? 'palavra' : 'palavras'}{t.answers > 0 && ` · ${pct(t.correct, t.answers)}% ✔️`}</span>
                   </p>
                   <StackedBar counts={t.counts} total={t.total} firm={t.firm} />
@@ -227,7 +227,7 @@ const packName = (id: string) => packs.find((p) => p.id === id.slice('pack:'.len
 function testName(id: string, route: City[]): string {
   if (id === 'school:cnh') return '🪪 Prova da CNH'
   if (id.startsWith('placement:')) return `📝 Nivelamento ${id.slice('placement:'.length)}`
-  if (id.startsWith('pack:')) return `🏪 Mini-chefão · ${packName(id)}`
+  if (id.startsWith('pack:')) return `🏪 ${packBossWords(id).boss} · ${packName(id)}`
   if (isCustomsId(id)) return `🛂 Aduana · fim do trecho ${cefrOfCustoms(id)}`
   if (isFinalId(id)) return `🏆 Chefão Final · Round ${id.slice('final:'.length)}`
   const city = route.find((c) => c.phaseId === id)
@@ -324,7 +324,7 @@ function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
         <TestRow key={t.id} medal={t.passed && isCityId(t.id) ? '🏆' : t.passed && isCustomsId(t.id) ? '🛂' : medalFor(t.best)} name={isPackTest(t.id) ? packName(t.id) : testName(t.id, route)}>
           <TryLine label="Até passar" tries={t.tries} best={t.bestTry} />
           {t.retakes.length > 0 && <TryLine label="Refeitas" tries={t.retakes} best={t.bestTry} />}
-          {testDates(t).map((d) => <TestLine key={d.label} label={d.label}>{d.date}</TestLine>)}
+          {testDates(t, isMasterPack(t.id) ? 'Aprovado em' : undefined).map((d) => <TestLine key={d.label} label={d.label}>{d.date}</TestLine>)}
           {t.average !== undefined && <TestLine label="Média geral">{t.average}%</TestLine>}
         </TestRow>
       ))}
