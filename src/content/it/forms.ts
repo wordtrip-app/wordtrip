@@ -12,11 +12,11 @@ const PLURAL: Record<string, string> = {
   uomo: 'uomini', uovo: 'uova', dito: 'dita', braccio: 'braccia', labbro: 'labbra', ginocchio: 'ginocchia', osso: 'ossa', orecchio: 'orecchie', paio: 'paia', lenzuolo: 'lenzuola', centinaio: 'centinaia', migliaio: 'migliaia',
   mano: 'mani', dio: 'dei', bue: 'buoi', tempio: 'templi', ala: 'ali', arma: 'armi', moglie: 'mogli', superficie: 'superfici', zio: 'zii', addio: 'addii',
   // -co and -go with the stress on the syllable before: amici, not "amichi".
-  amico: 'amici', nemico: 'nemici', greco: 'greci', porco: 'porci', antico: 'antichi', fico: 'fichi', carico: 'carichi', incarico: 'incarichi', asparago: 'asparagi', allergia: 'allergie', energia: 'energie',
-  farmacia: 'farmacie', bugia: 'bugie', camicia: 'camicie', ciliegia: 'ciliegie', belga: 'belgi', nostalgia: 'nostalgie',
+  amico: 'amici', pendio: 'pendii', reciproco: 'reciproci', nemico: 'nemici', greco: 'greci', porco: 'porci', antico: 'antichi', fico: 'fichi', carico: 'carichi', incarico: 'incarichi', asparago: 'asparagi', allergia: 'allergie', energia: 'energie',
+  miagolio: 'miagolii', re: 're', farmacia: 'farmacie', bugia: 'bugie', camicia: 'camicie', ciliegia: 'ciliegie', belga: 'belgi', nostalgia: 'nostalgie',
 }
 /** Words that never change: short ones (foto, moto), foreign ones and colours that come from a thing. */
-const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza'])
+const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza', 'mozzafiato', 'fuorigioco', 'madrelingua', 'detective', 'garage'])
 
 /** Plural: casa → case, libro → libri, amica → amiche, città → città; stazione di servizio → stazioni di servizio. */
 export function italianPlural(word: string, gender: Gender | undefined = genderOf(word)): string {
@@ -40,15 +40,21 @@ export function italianPlural(word: string, gender: Gender | undefined = genderO
 }
 
 /** Nouns used only in the singular. */
-export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele', 'frutta', 'uva', 'riso', 'benzina', 'coraggio', 'rabbia', 'pepe', 'agricoltura', 'povertà', 'tosse', 'calore', 'rispetto', 'pubblico'])
+export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele', 'frutta', 'uva', 'riso', 'benzina', 'coraggio', 'rabbia', 'pepe', 'agricoltura', 'povertà', 'tosse', 'calore', 'rispetto', 'pubblico',
+  'sudore', 'cotone', 'cemento', 'siccità', 'umanità', 'ingegneria', 'indipendenza', 'oro', 'argento', 'fertilità', 'preistoria', 'pastorizia', 'artigianato', 'argilla', 'aldilà', 'basilico', 'rosmarino', 'prezzemolo', 'origano', 'tennis', 'nuoto', 'vicinato', 'propaganda', 'igiene', 'turismo', 'prudenza', 'saggezza', 'neutralità', 'cattolicesimo', 'cristianesimo', 'declino', 'schiavitù', 'elettricità', 'ecologia', 'riciclaggio', 'inquinamento', 'bilinguismo', 'insonnia', 'romanticismo', 'commozione', 'gelo', 'giustizia', 'innocenza', 'burocrazia', 'concorrenza', 'logica', 'matematica', 'nobiltà', 'servitù', 'diplomazia', 'ortografia', 'lessico'])
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze'])
+export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze', 'confetti', 'mura', 'faccende', 'spinaci'])
 
 /** The feminine of the nouns that have one. An adjective follows the rule below. */
 const FEMININE: Record<string, string> = {
   amico: 'amica', ragazzo: 'ragazza', bambino: 'bambina', figlio: 'figlia', nonno: 'nonna', zio: 'zia', cugino: 'cugina', signore: 'signora', professore: 'professoressa', studente: 'studentessa',
   dottore: 'dottoressa', attore: 'attrice', gatto: 'gatta', vicino: 'vicina', italiano: 'italiana', brasiliano: 'brasiliana', cameriere: 'cameriera', collega: 'collega', turista: 'turista',
   sposo: 'sposa', cognato: 'cognata', gemello: 'gemella', passeggero: 'passeggera', operaio: 'operaia', impiegato: 'impiegata', infermiere: 'infermiera', entrambi: 'entrambe',
+  nemico: 'nemica', alleato: 'alleata', ladro: 'ladra', schiavo: 'schiava', poeta: 'poetessa', filosofo: 'filosofa', scrittore: 'scrittrice', autore: 'autrice', lettore: 'lettrice', venditore: 'venditrice',
+  artigiano: 'artigiana', fidanzato: 'fidanzata', viaggiatore: 'viaggiatrice', campione: 'campionessa', allenatore: 'allenatrice', calciatore: 'calciatrice', inquilino: 'inquilina', coinquilino: 'coinquilina',
+  proprietario: 'proprietaria', portinaio: 'portinaia', cittadino: 'cittadina', prigioniero: 'prigioniera', candidato: 'candidata', padrone: 'padrona', veterinario: 'veterinaria', ambasciatore: 'ambasciatrice',
+  pensionato: 'pensionata', alunno: 'alunna', compagno: 'compagna', compositore: 'compositrice', ascoltatore: 'ascoltatrice', suonatore: 'suonatrice', invitato: 'invitata', sciatore: 'sciatrice',
+  avvocato: 'avvocata', produttore: 'produttrice', spettatore: 'spettatrice', banchiere: 'banchiera', segretario: 'segretaria', tifoso: 'tifosa', ministro: 'ministra', svizzero: 'svizzera', detective: 'detective', regista: 'regista', pagano: 'pagana', santo: 'santa',
 }
 
 /** Feminine of an adjective, the same word when it doesn't change: nuovo → nuova, grande → grande. */
@@ -81,7 +87,7 @@ export function adjectiveForms(word: string): [ItalianSlot, string][] {
   // A noun has a feminine only when it is a word of the language: figlio, figlia; never "libra" for libro.
   const noun = genders.has(word) && !Object.hasOwn(FEMININE, word)
   const fem = noun ? undefined : feminine(word)
-  const [fs, mp, fp] = Object.hasOwn(DETERMINER, word) ? DETERMINER[word] : [fem, italianPlural(word), fem && italianPlural(fem, 'f')]
+  const [fs, mp, fp] = Object.hasOwn(DETERMINER, word) ? DETERMINER[word] : [fem, italianPlural(word, genderOf(word) ?? (word.endsWith('ista') ? 'm' : undefined)), fem && italianPlural(fem, 'f')]
   const extra: Extra = { ...DETERMINER[word]?.[3], ...BEFORE_NOUN[word] }
   const forms: [ItalianSlot, string | undefined][] = [
     ['it:a:fs', fs], ['it:a:mp', mp], ['it:a:fp', fp], ...Object.entries(extra).map(([k, f]): [ItalianSlot, string] => [`it:a:${k}`, f]),

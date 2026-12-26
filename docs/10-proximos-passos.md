@@ -106,7 +106,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
   as quatro Aduanas, o Chefão Final, a lojinha, a Autoescola e o Painel do motorhome). O resto do curso só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
 - ✅ **Francês:** começou em 25/12, só no modo desenvolvedor (base do código, as 80
   cidades, com as Aduanas e o Chefão Final, os 73 pacotes da lojinha, a Autoescola, o Painel, o jogo e o dicionário offline). O resto só com ordem. Regras aprovadas e lista do que falta em [12-frances.md](12-frances.md).
-- ✅ **Italiano:** começou em 26/12, só no modo desenvolvedor (base do código, roteiro das 80 cidades e os trechos A1 e A2 completos). Cada
+- ✅ **Italiano:** começou em 26/12, só no modo desenvolvedor (base do código, roteiro das 80 cidades e os trechos A1, A2 e B1 completos). Cada
   etapa seguinte só com ordem: B1, B2, lojinha, Autoescola, Painel e o jogo Chi sono?. Regras aprovadas e
   lista do que falta em [13-italiano.md](13-italiano.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar

@@ -10,7 +10,7 @@ vi.hoisted(() => {
 import { DB_NAME } from '../../db/db.ts'
 import { italianDictionary } from '../../dictionary/italian.ts'
 import { makeGap } from '../../explorer/explorer.ts'
-import { makeBossQuestions, MOTORHOME_UPGRADES } from '../../game/boss.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine } from '../../game/boss.ts'
 import { featuresOpenedBy, tripState } from '../../game/features.ts'
 import { openTeams } from '../../game/traveler.ts'
 import { COURSE, ONE_ACCENT } from '../../language.ts'
@@ -29,6 +29,7 @@ import { spanishCities } from '../es/journey.ts'
 import { frenchCities } from '../fr/journey.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
 import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../stories.ts'
+import type { Dialogue } from '../types.ts'
 import { startOf, startsAfter } from './elision.ts'
 import { italianRows } from './formRows.ts'
 import { inItalianSlot, italianPlural, italianSlot, rememberGender, theOf, thePlural, withArticle } from './forms.ts'
@@ -129,8 +130,8 @@ describe('Italian phrases', () => {
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
   const phrases = phases.flatMap((p) => p.phrases ?? [])
 
-  it('come in fives in the last three A2 cities, with ids of their own', () => {
-    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.number >= 22 ? 5 : 0)
+  it('come in fives in the last three A2 cities and in tens in the B1, with ids of their own', () => {
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.cefr === 'B1' ? 10 : p.number >= 22 ? 5 : 0)
     expect(new Set([...senses, ...phrases].map((s) => s.id)).size).toBe(senses.length + phrases.length)
   })
   it.each(phrases.map((s) => [s.lemma, s] as const))('%s', (_text, s) => {
@@ -144,6 +145,46 @@ describe('Italian phrases', () => {
     expect(words(s.definition)).not.toContain(e.answer.toLowerCase())
     expect(englishIpa(s.english!), s.english).toBeTruthy()
     expect(s.explanation!.lead.split('**').length % 2).toBe(1)
+  })
+})
+
+describe('Italian conversations', () => {
+  const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
+  const talkative = phases.filter((p) => p.cefr === 'B1')
+  const wellFormed = (d: Dialogue, name: string) => {
+    for (const t of d.turns) {
+      expect(t.pt.length, t.text).toBeGreaterThan(1)
+      const blanks = t.text.split('____').length - 1
+      if (t.speaker === 'them') { expect(blanks, t.text).toBe(0); continue }
+      expect(new Set(t.wrong).size, t.text).toBe(3)
+      expect(blanks, t.text).toBe(t.answer ? 1 : 0)
+      for (const w of t.wrong!) expect([t.text, t.answer, ...(t.accepted ?? [])], `${name}: ${w}`).not.toContain(w)
+      if (t.answer) expect(words(t.text), `${name}: gives "${t.answer}" away`).not.toContain(t.answer.toLowerCase())
+    }
+  }
+
+  it.each(talkative.map((p) => [p.city, p] as const))('%s has its dialogues and its boss conversations, made of the sentences of its lesson', (_city, p) => {
+    const lines = (d: Dialogue) => d.turns.filter((t) => t.speaker === 'you').length
+    expect(p.dialogues).toHaveLength(3)
+    expect(p.bossTalks).toHaveLength(3)
+    for (const d of p.dialogues!) expect(lines(d.dialogue!), d.id).toBeGreaterThanOrEqual(5)
+    for (const d of p.dialogues!) wellFormed(d.dialogue!, d.id)
+    for (const d of p.bossTalks!) {
+      wellFormed(d, p.id)
+      expect(d.partner.name).toBe(STORIES[p.id].boss.name)
+      expect(lines(d)).toBeGreaterThanOrEqual(8)
+    }
+    const lessons = [...p.senses, ...p.phrases!].flatMap((s) => s.examples).map((e) => e.text.replace('____', `[${e.answer}]`).toLowerCase())
+    for (const t of [...p.dialogues!.map((d) => d.dialogue!), ...p.bossTalks!].flatMap((d) => d.turns)) {
+      if (!t.answer) continue
+      const said = t.text.replace('____', `[${t.answer}]`).toLowerCase()
+      expect(lessons.some((l) => said.includes(l)), `"${t.text}" should repeat a sentence of the lesson`).toBe(true)
+      expect(senseOfLine(p, t), t.text).toBeDefined()
+    }
+  })
+  it('gives every conversation an id of its own', () => {
+    const ids = talkative.flatMap((p) => p.dialogues!.map((d) => d.id))
+    expect(new Set(ids).size).toBe(ids.length)
   })
 })
 
