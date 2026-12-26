@@ -1,4 +1,5 @@
-import type { Cefr, Explanation, ExplanationBlock, ExplanationRow, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import type { Cefr, Dialogue, Explanation, ExplanationBlock, ExplanationRow, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import { dialogue } from '../helpers.ts'
 import { rememberGender } from './forms.ts'
 import { frenchIpa } from './ipa.ts'
 
@@ -95,3 +96,9 @@ export const frenchPhrase = (cefr: Cefr) => (text: string, f: FrenchPhraseFields
   kind: 'phrase',
   explanation: f.explanation,
 })
+
+/** A mini-dialogue, with an id like `fr:dlg:trois-rivieres-quai`. */
+export const frenchDialogue = (key: string, title: string, f: { cefr: Cefr; summaryPt: string; topics: Topic[]; dialogue: Dialogue }): Sense => {
+  const english = dialogue(key, title, f)
+  return { ...english, id: `fr:dlg:${frenchSlug(key)}`, familyId: `fr:fam:dlg:${frenchSlug(key)}` }
+}

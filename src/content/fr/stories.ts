@@ -185,4 +185,186 @@ export const STORIES: Record<string, CityStory> = {
       fr: "Haïti est devenu indépendant en 1804, après une révolution menée par des personnes esclaves. La Citadelle Laferrière a été construite juste après, en haut d'une montagne, pour défendre la liberté du nouveau pays.",
     },
   },
+  'fr:b1:01': {
+    boss: { name: 'Capitão Gédéon, do cargueiro Le Têtu', icon: '👨🏻‍✈️', about: 'Só deixa a carga descer depois de três perguntas e um café. Diz que navio pesado se carrega com palavras leves.' },
+    curiosity: {
+      pt: 'Trois-Rivières fica no encontro do rio Saint-Maurice com o São Lourenço. Ilhas dividem a foz em três braços, e daí veio o nome: três rios que, na verdade, são um só.',
+      fr: "Trois-Rivières se trouve à la rencontre de la rivière Saint-Maurice et du fleuve Saint-Laurent. Des îles divisent l'embouchure en trois bras : trois rivières qui, en vérité, n'en sont qu'une.",
+    },
+  },
+  'fr:b1:02': {
+    boss: { name: 'Monitora Solveig, rainha da pista preta', icon: '⛷️', about: 'Desce a montanha de costas enquanto corrige o seu sotaque. Nunca caiu, e nunca deixou ninguém esquecer isso.' },
+    curiosity: {
+      pt: 'No Quebec existe uma palavra para o frio que gruda: a neve boa para bola é "neige collante". Mont-Tremblant quer dizer "montanha que treme", nome ligado às lendas dos povos algonquinos.',
+      fr: 'Au Québec, on a un mot pour la neige parfaite pour les boules : la « neige collante ». Mont-Tremblant veut dire « la montagne qui tremble », un nom lié aux légendes des peuples algonquins.',
+    },
+  },
+  'fr:b1:03': {
+    boss: { name: 'Dona Florida, da galeria torta', icon: '🖼️', about: 'Pendura os quadros tortos de propósito, para ver quem percebe. Compra e vende opiniões, desde que bem conjugadas.' },
+    curiosity: {
+      pt: 'Nos anos 1980, artistas de rua de Baie-Saint-Paul fizeram uma festa com pernas de pau e malabares. Foi dali que nasceu o Cirque du Soleil.',
+      fr: "Dans les années 1980, des artistes de rue de Baie-Saint-Paul ont fait une fête avec des échasses et des jongleurs. C'est là qu'est né le Cirque du Soleil.",
+    },
+  },
+  'fr:b1:04': {
+    boss: { name: 'Guarda-florestal Ulric, amigo do eco', icon: '🦉', about: 'Conversa com o fiorde e espera a resposta. O eco dele já fala francês melhor do que muita gente.' },
+    curiosity: {
+      pt: 'O fiorde do Saguenay foi cavado por geleiras. Em cima corre água doce do rio; embaixo, água salgada e gelada do mar, com peixes que vivem no oceano Ártico.',
+      fr: "Le fjord du Saguenay a été creusé par des glaciers. En surface coule l'eau douce de la rivière ; au fond, l'eau salée et glacée de la mer, avec des poissons de l'Arctique.",
+    },
+  },
+  'fr:b1:05': {
+    boss: { name: 'Doutora Bérangère, ouvinte de baleias', icon: '🐳', about: 'Reconhece cada baleia pelo sopro e cada turista pelo casaco emprestado. Só acredita em quem anota tudo.' },
+    curiosity: {
+      pt: 'Em Tadoussac, o fiorde encontra o rio São Lourenço e a água fica cheia de comida. Por isso as baleias vêm tão perto que dá para vê-las das pedras, sem barco.',
+      fr: "À Tadoussac, le fjord rencontre le Saint-Laurent et l'eau se remplit de nourriture. C'est pourquoi les baleines viennent si près qu'on peut les voir depuis les rochers, sans bateau.",
+    },
+  },
+  'fr:b1:06': {
+    boss: { name: 'Seu Hyacinthe, contador de goélands', icon: '🪶', about: 'Conta as aves do rochedo uma por uma e recomeça do zero quando alguém espirra. Está nisso desde 1974.' },
+    curiosity: {
+      pt: 'O rochedo de Percé pesa cerca de cinco milhões de toneladas e já teve mais de um arco. Um deles desabou em 1845, com um barulho que assustou a vila inteira.',
+      fr: "Le rocher Percé pèse environ cinq millions de tonnes et il avait autrefois plus d'une arche. L'une d'elles s'est écroulée en 1845, avec un bruit qui a effrayé tout le village.",
+    },
+  },
+  'fr:b1:07': {
+    boss: { name: 'Tia Évangéline, memória da vila acadiana', icon: '🪡', about: 'Costura a história da família em colchas de retalhos. Se você errar uma palavra, ela borda o erro para ninguém esquecer.' },
+    curiosity: {
+      pt: 'Em 1755, os ingleses expulsaram milhares de acadianos das suas terras. Muitos voltaram a pé, e todo dia 15 de agosto o povo sai fazendo barulho com panelas: é o "tintamarre".',
+      fr: "En 1755, les Anglais ont chassé des milliers d'Acadiens de leurs terres. Beaucoup sont revenus à pied et, chaque 15 août, tout le monde sort faire du bruit avec des casseroles : c'est le « tintamarre ».",
+    },
+  },
+  'fr:b1:08': {
+    boss: { name: 'Faroleiro Cyprien, domador de vento', icon: '🧣', about: 'Amarra as frases para o vento não levar. Já perdeu três chapéus e uma conjugação inteira.' },
+    curiosity: {
+      pt: 'As Ilhas da Madalena são ligadas por longas faixas de areia. O vento sopra tanto que muitas casas são pintadas de cores fortes para os pescadores acharem o caminho na neblina.',
+      fr: 'Les îles de la Madeleine sont reliées par de longues bandes de sable. Le vent souffle si fort que beaucoup de maisons sont peintes de couleurs vives, pour que les pêcheurs retrouvent leur chemin dans la brume.',
+    },
+  },
+  'fr:b1:09': {
+    boss: { name: 'Madame Rosalba, ex-contrabandista', icon: '🥃', about: 'Hoje vende chá, mas pisca o olho quando diz "chá". Sabe de cor todos os esconderijos da ilha.' },
+    curiosity: {
+      pt: 'Saint-Pierre e Miquelon é França, com euro e baguete, a poucos quilômetros do Canadá. Na época da Lei Seca americana, a ilha virou depósito de bebida, e até casas foram feitas com as caixas de uísque.',
+      fr: "Saint-Pierre-et-Miquelon, c'est la France, avec l'euro et la baguette, à quelques kilomètres du Canada. Pendant la prohibition américaine, l'île est devenue un dépôt d'alcool, et on a même construit des maisons avec les caisses de whisky.",
+    },
+  },
+  'fr:b1:10': {
+    boss: { name: 'Senhora Benjelloun, arquiteta de arranha-céus', icon: '👷🏽‍♀️', about: 'Negocia prédios como quem compra tomates. Fecha contratos só com quem conjuga o futuro sem gaguejar.' },
+    curiosity: {
+      pt: 'A mesquita Hassan II, em Casablanca, foi construída em parte sobre o mar. O minarete tem cerca de 200 metros, e o teto da sala de oração se abre para o céu.',
+      fr: "La mosquée Hassan II, à Casablanca, a été construite en partie sur la mer. Son minaret mesure environ 200 mètres, et le toit de la salle de prière s'ouvre sur le ciel.",
+    },
+  },
+  'fr:b1:11': {
+    boss: { name: 'Mestre Driss, dos tanques coloridos', icon: '🧔🏽‍♂️', about: 'Tem um braço azul e outro amarelo, de tanto tingir couro. Oferece hortelã a quem erra, para aguentar o cheiro.' },
+    curiosity: {
+      pt: 'A medina de Fez tem milhares de ruelas, tão estreitas que os burros ainda fazem as entregas. Ali funciona a universidade al-Qarawiyyin, fundada em 859.',
+      fr: "La médina de Fès a des milliers de ruelles, si étroites que les ânes font encore les livraisons. On y trouve l'université al-Quaraouiyine, fondée en 859.",
+    },
+  },
+  'fr:b1:12': {
+    boss: { name: 'Guia Itto, leitora de estrelas', icon: '🌠', about: 'Atravessa o deserto sem mapa e sem pressa. Diz que a areia repete tudo o que você fala, então fale direito.' },
+    curiosity: {
+      pt: 'As dunas de Merzouga passam de 100 metros de altura e mudam de cor durante o dia. De madrugada faz tanto frio que os viajantes dormem com cobertores de lã.',
+      fr: 'Les dunes de Merzouga dépassent 100 mètres de haut et changent de couleur au fil de la journée. La nuit, il fait si froid que les voyageurs dorment sous des couvertures de laine.',
+    },
+  },
+  'fr:b1:13': {
+    boss: { name: 'Baraka, o contador de histórias da praça', icon: '🐍', about: 'Para a história sempre na melhor parte e passa o chapéu. O final só sai para quem responde em francês.' },
+    curiosity: {
+      pt: 'A praça Jemaa el-Fna é reconhecida pela Unesco por causa das pessoas: contadores de histórias, músicos e acrobatas que se apresentam ali há séculos.',
+      fr: "La place Jemaa el-Fna est reconnue par l'Unesco grâce à ses gens : des conteurs, des musiciens et des acrobates qui s'y produisent depuis des siècles.",
+    },
+  },
+  'fr:b1:14': {
+    boss: { name: 'Tonton Demba, trompetista da ponte', icon: '🎷', about: 'Toca para os peixes e para quem atrasa na ponte. Cada pergunta dele começa com uma nota comprida.' },
+    curiosity: {
+      pt: 'Saint-Louis foi a capital do Senegal e fica numa ilha. A ponte Faidherbe, toda de ferro, tem mais de 500 metros, e a cidade recebe todo ano um grande festival de jazz.',
+      fr: 'Saint-Louis a été la capitale du Sénégal et se trouve sur une île. Le pont Faidherbe, tout en fer, mesure plus de 500 mètres, et la ville accueille chaque année un grand festival de jazz.',
+    },
+  },
+  'fr:b1:15': {
+    boss: { name: 'Mame Coumba, campeã de luta', icon: '🤼🏿', about: 'Derruba um adversário por domingo e cuida da memória da ilha nos outros dias. Respeita quem cai e levanta.' },
+    curiosity: {
+      pt: 'A Ilha de Gorée, em frente a Dakar, guarda a memória das pessoas escravizadas levadas à força para as Américas. No Senegal, a luta tradicional enche estádios, com tambores e danças.',
+      fr: "L'île de Gorée, en face de Dakar, garde la mémoire des personnes esclaves emmenées de force vers les Amériques. Au Sénégal, la lutte traditionnelle remplit les stades, avec des tambours et des danses.",
+    },
+  },
+  'fr:b1:16': {
+    boss: { name: 'Irmão Anicet, sineiro da basílica', icon: '👨🏿‍🦲', about: 'Sobe quatrocentos degraus para tocar o sino e desce para corrigir o seu francês. Nunca atrasou uma missa.' },
+    curiosity: {
+      pt: 'A basílica de Yamoussoukro é uma das maiores igrejas do mundo. Foi inspirada na de São Pedro, em Roma, e tem mais de 7 mil metros quadrados de vitrais.',
+      fr: "La basilique de Yamoussoukro est l'une des plus grandes églises du monde. Elle s'inspire de Saint-Pierre de Rome et possède plus de 7 000 mètres carrés de vitraux.",
+    },
+  },
+  'fr:b1:17': {
+    boss: { name: 'Prisca, rainha do trânsito', icon: '🛵', about: 'Atravessa Abidjan de moto em doze minutos, buzinando em três idiomas. Aluga apartamento, conserta celular e dá conselho.' },
+    curiosity: {
+      pt: 'Em Abidjan nasceu o nouchi, uma gíria que mistura francês e línguas africanas. Palavras dela, como "s\'enjailler" (se divertir), já entraram nos dicionários da França.',
+      fr: "C'est à Abidjan qu'est né le nouchi, un argot qui mélange le français et des langues africaines. Certains de ses mots, comme « s'enjailler », sont déjà dans les dictionnaires de France.",
+    },
+  },
+  'fr:b1:18': {
+    boss: { name: 'Dada Sèna, professora da vila flutuante', icon: '🪷', about: 'Dá aula de canoa e faz a chamada remando. Aluno que esquece a lição volta nadando.' },
+    curiosity: {
+      pt: 'Em Ganvié, no Benim, cerca de 20 mil pessoas moram em casas sobre a água. O povo tofinu foi para o meio do lago para escapar dos caçadores de escravizados.',
+      fr: "À Ganvié, au Bénin, environ 20 000 personnes vivent dans des maisons sur l'eau. Le peuple tofinu s'est installé au milieu du lac pour échapper aux chasseurs d'esclaves.",
+    },
+  },
+  'fr:b1:19': {
+    boss: { name: 'Dadabe Rakoto, guardião dos baobás', icon: '👴🏾', about: 'Afirma ser mais novo que as árvores, mas não muito. Abraça cada baobá antes de responder.' },
+    curiosity: {
+      pt: 'Os baobás guardam milhares de litros de água no tronco e podem viver séculos. Dizem que os deuses os plantaram de cabeça para baixo, com as raízes para o ar.',
+      fr: "Les baobabs gardent des milliers de litres d'eau dans leur tronc et peuvent vivre des siècles. On raconte que les dieux les ont plantés à l'envers, les racines en l'air.",
+    },
+  },
+  'fr:b1:20': {
+    boss: { name: 'Zafy, o lêmure que rouba sotaques', icon: '🐒', about: 'Rouba bananas, chapéus e pronúncias. Só devolve em troca de uma frase bem feita.' },
+    curiosity: {
+      pt: 'Os lêmures só vivem na natureza em Madagascar. Nosy Be é chamada de "ilha dos perfumes" por causa do ylang-ylang, uma flor usada em perfumes famosos.',
+      fr: "Les lémuriens ne vivent à l'état sauvage qu'à Madagascar. Nosy Be est surnommée « l'île aux parfums » à cause de l'ylang-ylang, une fleur utilisée dans des parfums célèbres.",
+    },
+  },
+  'fr:b1:21': {
+    boss: { name: 'Doutora Payet, vigia do vulcão', icon: '🌡️', about: 'Mede a febre do vulcão todo dia de manhã. Quando ele ronca, ela pede silêncio e faz mais uma pergunta.' },
+    curiosity: {
+      pt: 'O Piton de la Fournaise é um dos vulcões mais ativos do mundo: entra em erupção, em média, mais de uma vez por ano. Em 2007, a lava chegou ao mar e aumentou a ilha.',
+      fr: "Le Piton de la Fournaise est l'un des volcans les plus actifs du monde : il entre en éruption, en moyenne, plus d'une fois par an. En 2007, la lave a atteint la mer et agrandi l'île.",
+    },
+  },
+  'fr:b1:22': {
+    boss: { name: 'Capitã Solitude, do alto do Le Morne', icon: '🌄', about: 'Conta a história da montanha sem levantar a voz, e todo mundo se cala. Não aceita resposta pela metade.' },
+    curiosity: {
+      pt: 'Pessoas escravizadas que fugiam se escondiam nas cavernas do Le Morne. A montanha é Patrimônio da Humanidade e virou símbolo da luta pela liberdade.',
+      fr: 'Des personnes esclaves en fuite se cachaient dans les grottes du Morne. La montagne est inscrite au patrimoine mondial et elle est devenue un symbole de la lutte pour la liberté.',
+    },
+  },
+  'fr:b1:23': {
+    boss: { name: 'Hortense, a ciclista mais lenta da ilha', icon: '🚴🏿‍♀️', about: 'Pedala tão devagar que as tartarugas gigantes a ultrapassam. Mesmo assim, chega sempre antes de quem tem pressa.' },
+    curiosity: {
+      pt: 'Em La Digue quase não há carros: todo mundo anda de bicicleta. Nas Seicheles vivem tartarugas gigantes que podem passar dos 150 anos.',
+      fr: "À La Digue, il n'y a presque pas de voitures : tout le monde roule à vélo. Aux Seychelles vivent des tortues géantes qui peuvent dépasser 150 ans.",
+    },
+  },
+  'fr:b1:24': {
+    boss: { name: 'Abdou, mercador de sal', icon: '🧂', about: 'Conduz a caravana pela planície branca e conta piadas muito secas. Paga cada acerto com um cristal.' },
+    curiosity: {
+      pt: 'O lago Assal fica cerca de 155 metros abaixo do nível do mar e é o ponto mais baixo da África. A água é quase dez vezes mais salgada que a do oceano, e ninguém afunda.',
+      fr: "Le lac Assal se trouve à environ 155 mètres sous le niveau de la mer : c'est le point le plus bas d'Afrique. Son eau est presque dix fois plus salée que celle de l'océan, et personne n'y coule.",
+    },
+  },
+  'fr:b1:25': {
+    boss: { name: 'Brutus, o gladiador aposentado', icon: '🛡️', about: 'Luta só com palavras desde que trocou a espada pela gramática. O leão dele, Minou, tem medo de pombo.' },
+    curiosity: {
+      pt: 'O anfiteatro de El Jem recebia cerca de 35 mil pessoas, mais do que os habitantes da cidade na época. Hoje, em vez de gladiadores, há um festival de música clássica.',
+      fr: "L'amphithéâtre d'El Jem accueillait environ 35 000 personnes, plus que les habitants de la ville à l'époque. Aujourd'hui, à la place des gladiateurs, il y a un festival de musique classique.",
+    },
+  },
+  'fr:b1:26': {
+    boss: { name: 'Tante Zohra, do café azul', icon: '🫖', about: 'Lê o futuro no fundo da xícara, desde que o futuro esteja bem conjugado. É a última conversa antes do navio para a Europa.' },
+    curiosity: {
+      pt: 'Em Sidi Bou Saïd, as casas são brancas e as portas, azuis, por uma regra de 1915. O pintor Paul Klee passou por ali e voltou apaixonado pela cor e pela luz.',
+      fr: "À Sidi Bou Saïd, les maisons sont blanches et les portes bleues, à cause d'une règle de 1915. Le peintre Paul Klee y est passé et il est revenu amoureux de la couleur et de la lumière.",
+    },
+  },
 }

@@ -9,7 +9,7 @@ import type { Cefr, City } from '../types.ts'
 type Stop = [name: string, region: string, landmark: string, icon: string]
 
 /** How many cities of each leg already have their words (counted from the start of the leg). */
-const SHIPPED: Record<Cefr, number> = { A1: 12, A2: 12, B1: 0, B2: 0 }
+const SHIPPED: Record<Cefr, number> = { A1: 12, A2: 12, B1: 26, B2: 0 }
 
 const ROUTE: Record<Cefr, Stop[]> = {
   A1: [

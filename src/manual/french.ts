@@ -28,6 +28,11 @@ export const FRENCH_EDITS: Record<string, [from: string, to: string][]> = {
   revisoes: [['vencer o chefão de Manaus', 'vencer o chefão da Chapada Diamantina']],
   hotel: [['abre no chefão dos Lençóis Maranhenses', 'abre no chefão de Goiânia']],
   drive: [['do chefão do Rio de Janeiro', 'do chefão de Curitiba']],
+  outros: [
+    ['a partir de Medellín', 'a partir de Marigot'],
+    ['I’m running late ou No worries', 'Pas de souci ou Je te tiens au courant'],
+    ['Drive a hard bargain', 'Faire d’une pierre deux coups'],
+  ],
   exportar: [['do chefão de Fernando de Noronha', 'do chefão do Jalapão']],
   dicionario: [['Palavra que o dicionário não conhece pede o significado em inglês', 'Palavra que o dicionário não conhece pede o significado em francês']],
   nota: [['(-s, -ed, -ing, plural, ortografia…)', '(pessoa do verbo, gênero, plural, ortografia…)']],

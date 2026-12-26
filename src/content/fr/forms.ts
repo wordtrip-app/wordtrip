@@ -8,8 +8,8 @@ import { bareVerb, conjugate, knownVerbs, PERSONAL_TENSES, PERSONS, type Persona
 export type FrenchSlot = `fr:${string}`
 
 const PLURAL: Record<string, string> = {
-  œil: 'yeux', monsieur: 'messieurs', madame: 'mesdames', mademoiselle: 'mesdemoiselles', travail: 'travaux', bijou: 'bijoux', genou: 'genoux', chou: 'choux',
-  caillou: 'cailloux', hibou: 'hiboux', joujou: 'joujoux', pneu: 'pneus', bleu: 'bleus', bal: 'bals', festival: 'festivals', carnaval: 'carnavals', final: 'finals', banal: 'banals',
+  œil: 'yeux', monsieur: 'messieurs', madame: 'mesdames', mademoiselle: 'mesdemoiselles', travail: 'travaux', ferry: 'ferries', vitrail: 'vitraux', corail: 'coraux', bail: 'baux', bijou: 'bijoux', genou: 'genoux', chou: 'choux',
+  caillou: 'cailloux', hibou: 'hiboux', joujou: 'joujoux', pneu: 'pneus', bleu: 'bleus', bal: 'bals', festival: 'festivals', carnaval: 'carnavals', final: 'finals', banal: 'banals', étal: 'étals', naval: 'navals',
   'grand-mère': 'grands-mères', 'grand-père': 'grands-pères', tout: 'tous', "aujourd'hui": "aujourd'hui",
 }
 
@@ -31,10 +31,10 @@ export function frenchPlural(word: string): string {
 export const COLLECTIVE = new Set<string>(['faim', 'soif', 'santé', 'paix', 'sang', 'avenir', 'justice', 'poussière', 'chaleur', 'enfance', 'jeunesse', 'bonheur', 'confiance', 'courage', 'gloire', 'magie',
   'indépendance', 'luxe', 'or', 'nord', 'repos', 'ail', 'beurre', 'farine', 'poivre', 'miel'])
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set<string>(['gens', 'vacances', 'lunettes'])
+export const PLURAL_ONLY = new Set<string>(['gens', 'vacances', 'lunettes', 'jumelles'])
 
 const FEMININE: Record<string, string> = {
-  beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', bon: 'bonne', blanc: 'blanche', long: 'longue', frais: 'fraîche', doux: 'douce', faux: 'fausse', roux: 'rousse',
+  beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', bon: 'bonne', bref: 'brève', joueur: 'joueuse', menteur: 'menteuse', malin: 'maligne', bénin: 'bénigne', blanc: 'blanche', long: 'longue', frais: 'fraîche', doux: 'douce', faux: 'fausse', roux: 'rousse',
   sec: 'sèche', public: 'publique', gentil: 'gentille', gros: 'grosse', gras: 'grasse', bas: 'basse', épais: 'épaisse', fou: 'folle', inquiet: 'inquiète', complet: 'complète', secret: 'secrète', discret: 'discrète', pareil: 'pareille', favori: 'favorite', grec: 'grecque', franc: 'franche', tout: 'toute',
 }
 
@@ -60,7 +60,7 @@ const DETERMINER: Record<string, [string, string, string, string?]> = {
  * for another word they are never believable, so only their own cards show them.
  */
 export const FUNCTION_WORDS = new Set([...Object.keys(DETERMINER), 'pas', 'où', 'comment', 'quand', 'pourquoi', 'combien', 'oui', 'non', 'ne', 'y', 'en', 'autre', 'même', 'aucun', 'que', 'qui', 'quoi', 'si', 'ou',
-  'dont', 'ni', 'car', 'ceci', 'voici', 'lorsque', 'puisque', 'selon', 'dès', 'sauf', 'hors', 'parmi', 'durant'])
+  'dont', 'ni', 'car', 'ceci', 'voici', 'lorsque', 'puisque', 'selon', 'dès', 'sauf', 'hors', 'parmi', 'durant', 'lors', 'auprès', 'jusque', 'certes', 'soit'])
 
 /** The forms of an adjective or noun by slot, leaving out the ones equal to the word itself. */
 export function adjectiveForms(word: string): [FrenchSlot, string][] {
@@ -99,7 +99,9 @@ export function frenchSlot(lemma: string, answer: string): FrenchSlot | null {
   if (participle) return participle[0]
   if (a === verb.gerondif) return 'fr:v:gerondif'
   const order = verb.imperatif.indexOf(a)
-  return order >= 0 ? `fr:v:imperatif:${order}` : null
+  if (order >= 0) return `fr:v:imperatif:${order}`
+  // A noun written like a verb: un souvenir, des souvenirs.
+  return adjectiveForms(base).find(([, f]) => sameSpelling(f) === a)?.[0] ?? null
 }
 
 /** Another word in the same form, or null when it has none (an unknown verb, a noun with no plural). */
