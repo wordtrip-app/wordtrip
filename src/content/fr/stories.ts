@@ -367,4 +367,214 @@ export const STORIES: Record<string, CityStory> = {
       fr: "À Sidi Bou Saïd, les maisons sont blanches et les portes bleues, à cause d'une règle de 1915. Le peintre Paul Klee y est passé et il est revenu amoureux de la couleur et de la lumière.",
     },
   },
+  'fr:b2:01': {
+    boss: { name: 'Maxence, o crupiê de luvas brancas', icon: '🎩', about: 'Nunca sorri, nunca perde e nunca repete a pergunta. Só aceita aposta em francês correto.' },
+    curiosity: {
+      pt: 'Mônaco é o segundo menor país do mundo: cabe em pouco mais de 2 km². E os monegascos são proibidos de jogar no famoso cassino do próprio país.',
+      fr: "Monaco est le deuxième plus petit pays du monde : il tient dans un peu plus de 2 km². Et les Monégasques n'ont pas le droit de jouer dans le célèbre casino de leur propre pays.",
+    },
+  },
+  'fr:b2:02': {
+    boss: { name: 'Embaixadora Keller, mediadora de conflitos', icon: '🕊️', about: 'Já fez as pazes entre dois países e entre dois vizinhos. Os vizinhos deram mais trabalho.' },
+    curiosity: {
+      pt: "O jato d'água de Genebra sobe a 140 metros. Ele nasceu por acaso, em 1886, como uma válvula de segurança de uma usina.",
+      fr: "Le jet d'eau de Genève monte à 140 mètres. Il est né par hasard, en 1886, comme soupape de sécurité d'une usine.",
+    },
+  },
+  'fr:b2:03': {
+    boss: { name: 'Treinadora Favre, ex-campeã olímpica', icon: '🏋🏼‍♀️', about: 'Mede tudo com o cronômetro, até a sua pausa para o café. Acredita em suor, sono e subjuntivo.' },
+    curiosity: {
+      pt: 'O Comitê Olímpico Internacional fica em Lausanne desde 1915. Por isso a cidade se chama "Capital Olímpica".',
+      fr: "Le Comité international olympique est installé à Lausanne depuis 1915. C'est pour cela que la ville s'appelle « Capitale olympique ».",
+    },
+  },
+  'fr:b2:04': {
+    boss: { name: 'Lady Blue, a cantora do lago', icon: '👩🏾‍🎤', about: 'Canta desde 1971 e sempre chega atrasada. Quem desafina na concordância não sobe ao palco com ela.' },
+    curiosity: {
+      pt: 'Em 1971, o cassino de Montreux pegou fogo durante um show. A fumaça sobre o lago inspirou a música "Smoke on the Water", do Deep Purple.',
+      fr: 'En 1971, le casino de Montreux a brûlé pendant un concert. La fumée sur le lac a inspiré la chanson « Smoke on the Water », de Deep Purple.',
+    },
+  },
+  'fr:b2:05': {
+    boss: { name: 'Alphonse, o queijeiro que viu um óvni', icon: '🛸', about: 'Faz o melhor queijo do cantão e jura que os extraterrestres vêm buscar uma roda toda sexta-feira.' },
+    curiosity: {
+      pt: 'Ao lado do castelo medieval de Gruyères fica o museu de H. R. Giger, o artista suíço que desenhou o monstro do filme "Alien".',
+      fr: "À côté du château médiéval de Gruyères se trouve le musée de H. R. Giger, l'artiste suisse qui a dessiné le monstre du film « Alien ».",
+    },
+  },
+  'fr:b2:06': {
+    boss: { name: 'Madame Weber, a banqueira que sabe tudo', icon: '💼', about: 'Fala cinco línguas e guarda segredo em todas. Pede três documentos antes de dizer bom-dia.' },
+    curiosity: {
+      pt: 'Em 2020, Luxemburgo virou o primeiro país do mundo com transporte público de graça para todos, no país inteiro.',
+      fr: 'En 2020, le Luxembourg est devenu le premier pays du monde à rendre les transports publics gratuits pour tous, dans tout le pays.',
+    },
+  },
+  'fr:b2:07': {
+    boss: { name: 'Inspetor Lambert, do comissariado de Liège', icon: '🕵🏻‍♂️', about: 'Fuma um cachimbo apagado, come um waffle por pista e desconfia de quem responde rápido demais.' },
+    curiosity: {
+      pt: 'A escadaria de Bueren, em Liège, tem 374 degraus. Foi na cidade que nasceu Georges Simenon, o criador do comissário Maigret.',
+      fr: "L'escalier de la montagne de Bueren, à Liège, a 374 marches. C'est dans cette ville qu'est né Georges Simenon, le créateur du commissaire Maigret.",
+    },
+  },
+  'fr:b2:08': {
+    boss: { name: 'Capitão Biquette, músico da cidadela', icon: '🎺', about: 'Comanda uma banda de sete saxofones e nenhum soldado. Declara guerra só a nota errada.' },
+    curiosity: {
+      pt: 'Adolphe Sax, o inventor do saxofone, nasceu em Dinant em 1814. Hoje, saxofones gigantes e coloridos enfeitam a ponte da cidade.',
+      fr: "Adolphe Sax, l'inventeur du saxophone, est né à Dinant en 1814. Aujourd'hui, des saxophones géants et colorés décorent le pont de la ville.",
+    },
+  },
+  'fr:b2:09': {
+    boss: { name: 'Professor Bulle, cientista e quadrinista', icon: '🧪', about: 'Explica o universo em três quadrinhos e um balão. Vota sempre em branco, porque a cor é neutra.' },
+    curiosity: {
+      pt: 'O Atomium, de 102 metros, representa um cristal de ferro aumentado 165 bilhões de vezes. Foi construído para a Exposição de 1958 e era para ser desmontado.',
+      fr: "L'Atomium, haut de 102 mètres, représente un cristal de fer agrandi 165 milliards de fois. Il a été construit pour l'Exposition de 1958 et devait être démonté.",
+    },
+  },
+  'fr:b2:10': {
+    boss: { name: 'Ginette, a rainha das pechinchas', icon: '🪆', about: 'Vende de tudo, menos barato. Quem pechincha com jeito ganha desconto; quem erra o artigo paga dobrado.' },
+    curiosity: {
+      pt: 'A Braderie de Lille enche a cidade no começo de setembro. Os restaurantes servem toneladas de mexilhões e disputam quem faz a maior pilha de conchas.',
+      fr: 'La Braderie de Lille remplit la ville début septembre. Les restaurants servent des tonnes de moules et se disputent le plus gros tas de coquilles.',
+    },
+  },
+  'fr:b2:11': {
+    boss: { name: 'Juíza Noëlle, do tribunal do Natal', icon: '👩🏼‍⚖️', about: 'Julga o ano inteiro quem foi bonzinho e quem trocou "tu" por "vous". Bate o martelo com um pão de mel.' },
+    curiosity: {
+      pt: 'O mercado de Natal de Estrasburgo existe desde 1570. A catedral da cidade foi o prédio mais alto do mundo por mais de duzentos anos.',
+      fr: 'Le marché de Noël de Strasbourg existe depuis 1570. La cathédrale de la ville a été le plus haut bâtiment du monde pendant plus de deux cents ans.',
+    },
+  },
+  'fr:b2:12': {
+    boss: { name: 'Monsieur Schmitt, o reformador de casas tortas', icon: '🔨', about: 'Diz que casa reta não tem personalidade. Conserta tudo, menos o próprio telhado.' },
+    curiosity: {
+      pt: 'Frédéric-Auguste Bartholdi, o escultor da Estátua da Liberdade, nasceu em Colmar. Na entrada da cidade há uma cópia dela com 12 metros.',
+      fr: "Frédéric-Auguste Bartholdi, le sculpteur de la statue de la Liberté, est né à Colmar. À l'entrée de la ville, il y en a une copie de 12 mètres.",
+    },
+  },
+  'fr:b2:13': {
+    boss: { name: 'Chef Mado, dona do bouchon mais antigo', icon: '🥘', about: 'Cozinha com três quilos de manteiga e nenhuma balança. Se o prato voltar com comida, ela vem à mesa perguntar por quê.' },
+    curiosity: {
+      pt: 'Em 1895, os irmãos Lumière filmaram em Lyon a saída dos operários da fábrica deles. É um dos primeiros filmes da história.',
+      fr: "En 1895, les frères Lumière ont filmé à Lyon la sortie des ouvriers de leur usine. C'est l'un des premiers films de l'histoire.",
+    },
+  },
+  'fr:b2:14': {
+    boss: { name: 'Gaspard, o guia que não tem pressa', icon: '🧗🏻‍♂️', about: 'Subiu o Mont Blanc noventa vezes e desistiu dez. Conta com mais orgulho as dez.' },
+    curiosity: {
+      pt: 'O Mont Blanc foi escalado pela primeira vez em 1786, por um caçador de cristais e um médico. Em 1924, Chamonix recebeu os primeiros Jogos de Inverno.',
+      fr: "Le mont Blanc a été gravi pour la première fois en 1786, par un chercheur de cristaux et un médecin. En 1924, Chamonix a accueilli les premiers Jeux d'hiver.",
+    },
+  },
+  'fr:b2:15': {
+    boss: { name: 'Madame Colette, rainha das cadeiras azuis', icon: '👒', about: 'Toma sol na mesma cadeira desde 1968 e dá consulta sem ser médica. O remédio é sempre andar e conversar.' },
+    curiosity: {
+      pt: 'O Passeio dos Ingleses tem esse nome porque foram os ingleses que passavam o inverno em Nice que pagaram o primeiro caminho à beira-mar, por volta de 1820.',
+      fr: "La Promenade des Anglais porte ce nom parce que ce sont les Anglais qui passaient l'hiver à Nice qui ont payé le premier chemin au bord de la mer, vers 1820.",
+    },
+  },
+  'fr:b2:16': {
+    boss: { name: 'Marius, o pescador que exagera', icon: '🐟', about: 'Ontem pescou uma sardinha; hoje ela já tem três metros. Só acredita em quem discute com ele até o fim.' },
+    curiosity: {
+      pt: 'Marselha é a cidade mais antiga da França: foi fundada por marinheiros gregos por volta de 600 antes de Cristo.',
+      fr: 'Marseille est la plus ancienne ville de France : elle a été fondée par des marins grecs vers 600 avant Jésus-Christ.',
+    },
+  },
+  'fr:b2:17': {
+    boss: { name: 'Violette, a perfumista que não esquece cheiros', icon: '👃🏼', about: 'Reconhece uma pessoa pelo sabonete e uma mentira pelo suor. Pede que você descreva tudo de olhos fechados.' },
+    curiosity: {
+      pt: 'Os campos de lavanda de Valensole florescem entre meados de junho e meados de julho. Depois da colheita, só restam as fileiras cortadas e o perfume no ar.',
+      fr: "Les champs de lavande de Valensole fleurissent entre la mi-juin et la mi-juillet. Après la récolte, il ne reste que les rangées coupées et le parfum dans l'air.",
+    },
+  },
+  'fr:b2:18': {
+    boss: { name: 'Désiré, o ator que nunca sai do papel', icon: '🃏', about: 'Pede café em versos e paga a conta morrendo em cena. Exige réplica à altura.' },
+    curiosity: {
+      pt: 'No século 14, sete papas moraram em Avignon, e não em Roma. Hoje, o pátio do palácio deles vira um palco no festival de teatro, todo mês de julho.',
+      fr: "Au XIVe siècle, sept papes ont vécu à Avignon, et non à Rome. Aujourd'hui, la cour de leur palais devient une scène pendant le festival de théâtre, chaque mois de juillet.",
+    },
+  },
+  'fr:b2:19': {
+    boss: { name: 'Dama Carcas, a defensora da muralha', icon: '🐖', about: 'Venceu um cerco com um porco bem alimentado e muita cara de pau. Só baixa a ponte para quem argumenta bem.' },
+    curiosity: {
+      pt: 'A cidade murada de Carcassonne tem 52 torres e cerca de 3 km de muralhas. Quase foi demolida no século 19, e os moradores ajudaram a salvá-la.',
+      fr: 'La cité de Carcassonne a 52 tours et environ 3 km de remparts. Elle a failli être démolie au XIXe siècle, et les habitants ont aidé à la sauver.',
+    },
+  },
+  'fr:b2:20': {
+    boss: { name: 'Comandante Izard, piloto de testes', icon: '👩🏻‍✈️', about: 'Pousou um avião sem trem de pouso e sem derramar o café. Desconfia de quem não lê o manual.' },
+    curiosity: {
+      pt: 'O Concorde, o avião supersônico, fez o seu primeiro voo em Toulouse, em 2 de março de 1969. A cidade é chamada de "cidade rosa" por causa dos tijolos.',
+      fr: "Le Concorde, l'avion supersonique, a fait son premier vol à Toulouse, le 2 mars 1969. On appelle la ville « la Ville rose » à cause de ses briques.",
+    },
+  },
+  'fr:b2:21': {
+    boss: { name: 'Barão de Lagrappe, o provador de vinhos', icon: '🍷', about: 'Sente no copo a chuva de 1982 e o humor do vizinho. Cospe o vinho e engole os elogios.' },
+    curiosity: {
+      pt: "O Miroir d'eau, em frente à praça da Bolsa de Bordeaux, é um dos maiores espelhos d'água do mundo: 3.450 m², com só 2 cm de água.",
+      fr: "Le Miroir d'eau, devant la place de la Bourse de Bordeaux, est l'un des plus grands miroirs d'eau du monde : 3 450 m², avec seulement 2 cm d'eau.",
+    },
+  },
+  'fr:b2:22': {
+    boss: { name: 'Léonard, o guarda das duas escadas', icon: '🗝️', about: 'Sempre desce pela escada em que você não está. Conhece 426 quartos e já se perdeu em todos.' },
+    curiosity: {
+      pt: 'A escada de Chambord tem duas espirais: uma pessoa sobe, outra desce, e as duas nunca se cruzam. O rei Francisco I passou só 72 dias no castelo.',
+      fr: "L'escalier de Chambord a deux spirales : une personne monte, une autre descend, et elles ne se croisent jamais. Le roi François Ier n'a passé que 72 jours dans le château.",
+    },
+  },
+  'fr:b2:23': {
+    boss: { name: 'Capitã Jeanne, a corsária de papel passado', icon: '🦜', about: 'Pirata, não: corsária, com autorização do rei e carimbo. Discute o contrato antes da batalha.' },
+    curiosity: {
+      pt: 'Em Saint-Malo, a maré pode subir mais de 12 metros. A cidade murada foi quase toda destruída em 1944 e reconstruída pedra por pedra.',
+      fr: 'À Saint-Malo, la marée peut monter de plus de 12 mètres. La ville fortifiée a été presque entièrement détruite en 1944, puis reconstruite pierre par pierre.',
+    },
+  },
+  'fr:b2:24': {
+    boss: { name: 'Irmão Anselme, o monge que fala demais', icon: '📿', about: 'Fez voto de silêncio três vezes e desistiu nas três. Recebe os peregrinos com perguntas e omelete.' },
+    curiosity: {
+      pt: 'No Mont-Saint-Michel, a diferença entre a maré baixa e a alta pode chegar a 15 metros. Depois da Revolução, a abadia virou prisão por mais de 60 anos.',
+      fr: "Au Mont-Saint-Michel, la différence entre la marée basse et la marée haute peut atteindre 15 mètres. Après la Révolution, l'abbaye est devenue une prison pendant plus de 60 ans.",
+    },
+  },
+  'fr:b2:25': {
+    boss: { name: 'Arsène, o ladrão muito educado', icon: '🧤', about: 'Rouba só dos ricos, devolve o que é feio e deixa um bilhete sem erro de ortografia.' },
+    curiosity: {
+      pt: 'A Agulha de Étretat é uma rocha de mais de 50 metros no mar. No romance "A Agulha Oca", de 1909, o ladrão Arsène Lupin esconde ali o seu tesouro.',
+      fr: "L'Aiguille d'Étretat est un rocher de plus de 50 mètres dans la mer. Dans le roman « L'Aiguille creuse », en 1909, le voleur Arsène Lupin y cache son trésor.",
+    },
+  },
+  'fr:b2:26': {
+    boss: { name: 'Marquesa de Pontchartrain, mestra de etiqueta', icon: '🪭', about: 'Corrige a sua reverência, o seu talher e o seu condicional. Sabe todos os segredos da corte e só conta em voz baixa.' },
+    curiosity: {
+      pt: 'A Galeria dos Espelhos, em Versalhes, tem 357 espelhos. Na época de Luís XIV, eles custavam uma fortuna e mostravam o poder do rei.',
+      fr: "La galerie des Glaces, à Versailles, compte 357 miroirs. À l'époque de Louis XIV, ils coûtaient une fortune et montraient le pouvoir du roi.",
+    },
+  },
+  'fr:b2:27': {
+    boss: { name: 'Suzette, a musa que virou pintora', icon: '💃🏻', about: 'Posou para todos, reclamou de todos os retratos e pintou melhor que todos. Quer saber o que você acha, com argumentos.' },
+    curiosity: {
+      pt: 'Em 1910, um grupo de Montmartre amarrou um pincel no rabo de um burro e expôs o quadro com um nome inventado. Alguns críticos levaram a obra a sério.',
+      fr: "En 1910, un groupe de Montmartre a attaché un pinceau à la queue d'un âne et a exposé le tableau sous un nom inventé. Certains critiques ont pris l'œuvre au sérieux.",
+    },
+  },
+  'fr:b2:28': {
+    boss: { name: 'Mestre Quentin, o carpinteiro da "floresta"', icon: '🪵', about: 'Refez o telhado com machado, como na Idade Média, e tem opinião sobre tudo. Pergunta com um lápis atrás da orelha.' },
+    curiosity: {
+      pt: 'O incêndio de Notre-Dame foi em 15 de abril de 2019, e a catedral reabriu em dezembro de 2024. A estrutura do telhado, feita de carvalho, é chamada de "a floresta".',
+      fr: "L'incendie de Notre-Dame a eu lieu le 15 avril 2019, et la cathédrale a rouvert en décembre 2024. Sa charpente, en chêne, est surnommée « la forêt ».",
+    },
+  },
+  'fr:b2:29': {
+    boss: { name: 'Mona, a guarda que sorri de lado', icon: '🫢', about: 'Passa o dia ao lado do quadro mais famoso do mundo e aprendeu o sorriso. Ninguém sabe se ela está brincando.' },
+    curiosity: {
+      pt: 'Em 1911, a Mona Lisa foi roubada por um homem que tinha trabalhado no Louvre. O quadro só reapareceu dois anos depois, na Itália, e ficou ainda mais famoso.',
+      fr: "En 1911, la Joconde a été volée par un homme qui avait travaillé au Louvre. Le tableau n'a réapparu que deux ans plus tard, en Italie, et il est devenu encore plus célèbre.",
+    },
+  },
+  'fr:b2:30': {
+    boss: { name: 'Gustave, o porteiro da torre', icon: '🎖️', about: 'Aperta parafusos imaginários e conhece cada um dos rebites. Guarda a última conversa da viagem para quem chegou até aqui.' },
+    curiosity: {
+      pt: 'A Torre Eiffel devia ser desmontada depois de 20 anos. Foi salva pela antena de rádio. No calor, o ferro se dilata, e ela pode crescer uns 15 centímetros.',
+      fr: "La tour Eiffel devait être démontée au bout de 20 ans. Elle a été sauvée par son antenne radio. Quand il fait chaud, le fer se dilate et elle peut grandir d'une quinzaine de centimètres.",
+    },
+  },
 }

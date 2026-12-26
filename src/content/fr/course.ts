@@ -50,10 +50,40 @@ import { phase47 } from './phases/47-la-digue.ts'
 import { phase48 } from './phases/48-lac-assal.ts'
 import { phase49 } from './phases/49-el-jem.ts'
 import { phase50 } from './phases/50-sidi-bou-said.ts'
+import { phase51 } from './phases/51-monaco.ts'
+import { phase52 } from './phases/52-geneve.ts'
+import { phase53 } from './phases/53-lausanne.ts'
+import { phase54 } from './phases/54-montreux.ts'
+import { phase55 } from './phases/55-gruyeres.ts'
+import { phase56 } from './phases/56-luxembourg.ts'
+import { phase57 } from './phases/57-liege.ts'
+import { phase58 } from './phases/58-dinant.ts'
+import { phase59 } from './phases/59-bruxelles.ts'
+import { phase60 } from './phases/60-lille.ts'
+import { phase61 } from './phases/61-strasbourg.ts'
+import { phase62 } from './phases/62-colmar.ts'
+import { phase63 } from './phases/63-lyon.ts'
+import { phase64 } from './phases/64-chamonix.ts'
+import { phase65 } from './phases/65-nice.ts'
+import { phase66 } from './phases/66-marseille.ts'
+import { phase67 } from './phases/67-valensole.ts'
+import { phase68 } from './phases/68-avignon.ts'
+import { phase69 } from './phases/69-carcassonne.ts'
+import { phase70 } from './phases/70-toulouse.ts'
+import { phase71 } from './phases/71-bordeaux.ts'
+import { phase72 } from './phases/72-chambord.ts'
+import { phase73 } from './phases/73-saintmalo.ts'
+import { phase74 } from './phases/74-montsaintmichel.ts'
+import { phase75 } from './phases/75-etretat.ts'
+import { phase76 } from './phases/76-versailles.ts'
+import { phase77 } from './phases/77-montmartre.ts'
+import { phase78 } from './phases/78-notredame.ts'
+import { phase79 } from './phases/79-louvre.ts'
+import { phase80 } from './phases/80-toureiffel.ts'
 
 // Everything the French course teaches, in a file of its own: the app loads only the one in use (content/course.ts).
 
-const phases = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50]
+const phases = [phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12, phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24, phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36, phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48, phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60, phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80]
 
 // The shop packs and the Palavras-coringa come later.
 export const course: CourseContent = { phases, cities: frenchCities, packs: [], wildcards: [], extraExamples: {} }

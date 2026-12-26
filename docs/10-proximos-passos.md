@@ -107,8 +107,8 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
   versões.
 - ✅ **Espanhol:** começou em 24/12, só no modo desenvolvedor (base do código, as 80 cidades,
   as quatro Aduanas, o Chefão Final, a lojinha, a Autoescola e o Painel do motorhome). O resto do curso só com ordem. Regras aprovadas e lista do que falta em [11-espanhol.md](11-espanhol.md).
-- ✅ **Francês:** começou em 25/12, só no modo desenvolvedor (base do código, roteiro e as cidades dos
-  trechos A1, A2 e B1). O resto só com ordem. Regras aprovadas e lista do que falta em [12-frances.md](12-frances.md).
+- ✅ **Francês:** começou em 25/12, só no modo desenvolvedor (base do código e as 80
+  cidades, com as Aduanas e o Chefão Final). O resto só com ordem. Regras aprovadas e lista do que falta em [12-frances.md](12-frances.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
 - 💭 Publicar o app no Google (sair do modo de teste) se mais pessoas forem sincronizar; hoje cada
