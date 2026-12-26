@@ -2,8 +2,8 @@
 
 Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
 espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo desenvolvedor. O resto mostra
-"🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+código, o roteiro das 80 cidades e o trecho A1 completo (cidades 1 a 12, 600 palavras, com a Aduana da ponte de São Borja)**,
+só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -71,8 +71,10 @@ código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo dese
 2. Some 1 ao trecho em `SHIPPED` (`journey.ts`) e escreva a história em `stories.ts`.
 3. Verbo novo, mesmo só como sinônimo, entra em `verbs.ts`.
 4. Rode `build-italian-ipa.mjs` (Wikcionário) e `build-english-ipa.mjs` (CMU). Fontes e comandos estão no topo dos scripts.
-   O primeiro lista as palavras que o Wikcionário não tem, para conferir à mão.
-5. Rode os testes (`it/italian.test.ts`).
+   O primeiro lista as palavras que o Wikcionário não tem, para conferir à mão. O que ele errar entra em `OVERRIDES`, no script.
+   Uma grafia tem um IPA só: `legge` sai como a lei (ˈleddʒe) também na tabela do verbo leggere.
+5. Leia as opções erradas sorteadas: se uma também serve, ou se o número entrega a resposta (`due film`), escreva `wrong` no `x`.
+6. Rode os testes (`it/italian.test.ts`).
 
 ## Resposta digitada (`src/study/italianAnswer.ts`)
 
@@ -100,12 +102,12 @@ código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo dese
 
 ## Fontes
 
-- **FrequencyWords** (CC BY-SA 4.0), para a ordem de frequência, e **Morph-it!**, para conferir formas: só consulta, nada copiado.
+- **FrequencyWords** e **wordfreq** (CC BY-SA 4.0), para a ordem de frequência, e **Morph-it!**, para conferir formas: só consulta, nada copiado.
 - **Wikcionário em inglês**, pelo extrato do kaikki.org (CC BY-SA): confere a pronúncia.
 - **CMU Pronouncing Dictionary:** IPA da palavra em inglês.
 - **PhonItalia não serve:** só permite pesquisa não comercial.
 
 ## O que falta
 
-cidades 2 a 80 e as Aduanas · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+cidades 13 a 80 (A2, B1, B2), com as Aduanas do A2 e do B1 e o Chefão Final · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.
