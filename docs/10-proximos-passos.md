@@ -19,6 +19,11 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 
+## Cards
+
+- ✅ **💬 Explicação no inglês** (cidade 1 feita; regras em [08-conteudo.md](08-conteudo.md)). Próximas entregas, uma por PR e só
+  com ordem: cidades 2 a 12; A2; B1; B2; lojinha Básicos e Do dia a dia; lojinha Especiais e Premium com as palavras-coringa.
+
 ## Trilhas da Autoescola
 
 

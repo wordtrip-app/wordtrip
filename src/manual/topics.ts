@@ -14,7 +14,7 @@ import { LEGS } from '../content/legs.ts'
 import { INTRO } from '../content/intro.ts'
 import { PENALTY, WRONG_ANSWER_CAP } from '../study/scoring.ts'
 import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
-import { byLanguage, GUESS_GAME } from '../language.ts'
+import { byLanguage, GUESS_GAME, isEnglish } from '../language.ts'
 import { plain, type ManualEntry } from './search.ts'
 import { inFrench } from './french.ts'
 import { inItalian } from './italian.ts'
@@ -195,6 +195,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Com ela desligada: no começo você escolhe entre opções. Acertou com nota 7 ou mais (Bom ou Fácil)? Na próxima vez, digita, para confirmar que sabe mesmo. Errando a escrita 2 vezes seguidas, volta às opções; aí precisa de 2 acertos seguidos para digitar de novo.',
           'A definição tem 🔊 para ouvir, antes e depois de responder.',
           'Depois de responder aparecem, na mesma tela: se acertou, a palavra com a pronúncia e a tradução, a frase, a nota (automática ou nos botões) e quando a palavra volta.',
+          ...(isEnglish ? ['**💬 Explicação**, logo abaixo do significado, diz em poucas linhas o que engana quem fala português, com no máximo um quadro de exemplos para ouvir (🔊 e 🐢). Por enquanto, nos cards da primeira cidade; as outras chegam aos poucos. Toque no título para fechar ou abrir: o app lembra a sua escolha.'] : []),
           '**Mais sobre a palavra** guarda o resto: de onde a palavra veio (📍 cidade, prateleira e pacote da lojinha, 🃏 Palavras-coringa, 🧤 Porta-luvas, 📻 Rádio ou 📓 Diário), o outro sotaque, nota de uso, conjugação dos verbos, plural especial (life → lives, incontáveis), comparação dos adjetivos (big → bigger → the biggest), sinônimos, antônimo e 🎙️ Treinar a pronúncia.',
           'Toque na ☆ no quadro da palavra para guardá-la nos ⭐ Favoritos.',
           'Toque na 🚨 quando tiver dificuldade com a palavra: ela acende e a palavra vai para a 🔧 Oficina, na frente da fila.',

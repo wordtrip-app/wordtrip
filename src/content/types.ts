@@ -150,7 +150,7 @@ export interface Sense {
   kind?: 'phrase' | 'dialogue' | 'passage'
   /** A short tip (how a phrase is used, a common trap), shown after answering. */
   note?: string
-  /** French and Italian cards, in place of the note: the "💬 Explicação" fold. */
+  /** French, Italian and English cards, in place of the note: the "💬 Explicação" fold (English: en/explanations/). */
   explanation?: Explanation
   /** Only for mini-dialogues. */
   dialogue?: Dialogue
@@ -158,7 +158,7 @@ export interface Sense {
   passage?: Passage
 }
 
-/** The "💬 Explicação" of a French or Italian card, in Portuguese. In every text, `**…**` is shown in bold. */
+/** The "💬 Explicação" of a card, in Portuguese. In every text, `**…**` is shown in bold. */
 export interface Explanation {
   /** What the learner needs to know, in one or two sentences. */
   lead: string
@@ -172,8 +172,11 @@ export interface ExplanationBlock {
   rows: ExplanationRow[]
 }
 
-/** An example with audio; `ipa` only when the spelling can't tell it (the "six" of "six amis"). */
-export type ExplanationRow = [french: string, pt: string, ipa?: string]
+/**
+ * An example with audio. French and Italian: `ipa` only when the spelling can't tell it (the "six" of
+ * "six amis"). English: `ipa` is American and `ipaUK` British, from en/explanations/ipa.ts.
+ */
+export type ExplanationRow = [shown: string, pt: string, ipa?: string, ipaUK?: string]
 
 /**
  * A Bible passage card: the text with up to two blanks, in the order they appear. One blank is the

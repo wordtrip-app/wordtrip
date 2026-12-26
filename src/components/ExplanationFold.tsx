@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react'
 import { quebec } from '../content/fr/ipa.ts'
 import type { Sense } from '../content/types.ts'
 import type { Accent } from '../db/db.ts'
-import { isFrench } from '../language.ts'
+import { isEnglish, isFrench } from '../language.ts'
 import { COURSE_FORMS } from '../study/courseForms.ts'
 import AudioPair from './AudioPair.tsx'
 
@@ -29,8 +29,8 @@ function remember(open: boolean) {
 const Rich = ({ text }: { text: string }) => text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>))
 
 /**
- * "💬 Explicação" of a French or Italian card, right below Significado: one idea per block, each with examples to
- * hear. English and Spanish keep their one-line 💬 note.
+ * "💬 Explicação" of a card, right below Significado: one idea per block, each with examples to hear.
+ * Spanish cards, and the English ones still without it, keep their one-line 💬 note.
  */
 export default function ExplanationFold({ sense, accent }: { sense: Sense; accent: Accent }) {
   const [open] = useState(startsOpen)
@@ -45,14 +45,15 @@ export default function ExplanationFold({ sense, accent }: { sense: Sense; accen
           <h3>{b.title}</h3>
           <p><Rich text={b.text} /></p>
           <ul>
-            {b.rows.map(([french, pt, ipa]) => {
-              const plain = french.replaceAll('**', '')
-              const said = ipa ? (isFrench && accent === 'UK' ? quebec(ipa) : ipa) : COURSE_FORMS?.ipa(plain, accent)
+            {b.rows.map(([shown, pt, ipa, ipaUK]) => {
+              const plain = shown.replaceAll('**', '')
+              const said = isEnglish ? (accent === 'UK' ? ipaUK : ipa)
+                : ipa ? (isFrench && accent === 'UK' ? quebec(ipa) : ipa) : COURSE_FORMS?.ipa(plain, accent)
               return (
-                <li key={french}>
+                <li key={shown}>
                   <AudioPair text={plain} accent={accent} label={`Ouvir ${plain}`} />
                   <div>
-                    <p className="explanation-french"><Rich text={french} /></p>
+                    <p className="explanation-french"><Rich text={shown} /></p>
                     <p className="explanation-ipa">/{said}/</p>
                     <p className="pt-line">{pt}</p>
                   </div>

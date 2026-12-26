@@ -1,5 +1,5 @@
 import { byLanguage } from '../language.ts'
-import type { City, GapSentence, Pack, Phase, WildcardChallenge } from './types.ts'
+import type { City, Explanation, GapSentence, Pack, Phase, WildcardChallenge } from './types.ts'
 
 // The words of one course are megabytes of text, so each course is a file of its own and the app
 // reads only the one in use. All of them are still kept on the phone, to change language offline.
@@ -11,6 +11,8 @@ export interface CourseContent {
   wildcards: WildcardChallenge[]
   /** More sentences for the words of the route, by sense id. */
   extraExamples: Record<string, GapSentence[]>
+  /** The "💬 Explicação" of the cards that don't carry their own, by sense id (English). */
+  explanations?: Record<string, Explanation>
 }
 
 let inUse: CourseContent | undefined

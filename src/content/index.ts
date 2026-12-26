@@ -62,6 +62,12 @@ for (const challenge of wildcards) {
   }
 }
 
+for (const [id, explanation] of Object.entries(course.explanations ?? {})) {
+  const s = senseById.get(id)
+  if (!s) throw new Error(`Explicação: ${id} is not a card`)
+  s.explanation = explanation
+}
+
 /** The Palavras-coringa challenge a sense belongs to, if any. */
 export function getWildcardOfSense(id: string): WildcardChallenge | undefined {
   return wildcardBySense.get(id)
