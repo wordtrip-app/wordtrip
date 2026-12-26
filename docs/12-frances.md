@@ -2,7 +2,7 @@
 
 Terceiro idioma do WordTrip, ensinado **a partir do português**, no modelo do espanhol
 ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final) e 32 dos 73 pacotes da
+código, as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final) e os 73 pacotes da
 lojinha**, só no modo desenvolvedor. O resto mostra
 "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
@@ -88,9 +88,8 @@ lojinha**, só no modo desenvolvedor. O resto mostra
 ### Lojinha
 
 Mesmos 73 temas, ids de prateleira, preços, ícones e imagens do inglês e do espanhol, com palavras, textos, ímãs e mini
-chefões próprios (`fr:pack:<slug>`, 30 cards). **Feitos:** 🧃 Básicos (12) e 🥨 Do dia a dia (20). **Faltam:** ☕ Especiais
-(26) e 🎁 Premium (15), que a tela mostra como "pacotes novos" em breve. Ditados temáticos, 🎫 VIP e baralhos chegam com a
-Autoescola, o Painel e o jogo.
+chefões próprios (`fr:pack:<slug>`, 30 cards). Todos prontos: 🧃 Básicos (12), 🥨 Do dia a dia (20), ☕ Especiais (26) e
+🎁 Premium (15). Ditados temáticos, 🎫 VIP e baralhos chegam com a Autoescola, o Painel e o jogo.
 
 - **Palavras:** pela frequência dentro do tema; nenhuma repete a rota, uma frase do dia a dia das cidades nem outro pacote
   (o teste confere).
@@ -125,5 +124,5 @@ Autoescola, o Painel e o jogo.
 
 ## O que falta
 
-lojinha (Especiais e Premium, 41 pacotes) · ditados temáticos e VIP · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+ditados temáticos e VIP · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Qui suis-je ? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

@@ -293,6 +293,15 @@ const VERBS: Record<string, VerbSpec> = {
   renouveler: { mute: 'renouvell' }, moissonner: {}, panser: {}, instruire: likeConduire('instrui'), réfugier: {}, submerger: {}, ravager: {}, lamenter: {},
   bouillir: { present: ['bous', 'bous', 'bout', 'bouillons', 'bouillez', 'bouillent'] }, émincer: {}, saupoudrer: {}, égoutter: {}, bouder: {}, énerver: {}, râler: {}, accoucher: {},
   larguer: {},
+  étouffer: {}, évanouir: {}, hospitaliser: {}, postuler: {}, démissionner: {},
+  visser: {}, dévisser: {}, serrer: {}, desserrer: {}, poncer: {}, redoubler: {}, tutoyer: { mute: 'tutoi' },
+  cliquer: {}, connecter: {}, télécharger: {}, sauvegarder: {}, supprimer: {}, redémarrer: {}, imprimer: {}, endetter: {},
+  piger: {}, décapsuler: {}, barrer: {}, marrer: {}, désabonner: {}, liker: {}, taguer: {}, clavarder: {}, harceler: { mute: 'harcèl' }, ghoster: {}, divulgâcher: {}, tituber: {},
+  disperser: {}, consumer: {}, délaisser: {}, dompter: {}, glaner: {}, discerner: {}, purifier: {}, humilier: {}, périr: {}, resplendir: {}, flétrir: {}, embraser: {}, transpercer: {}, tondre: {}, tarir: {}, prolonger: {}, fortifier: {}, ôter: {}, distinguer: {}, forger: {}, conformer: {}, amasser: {}, raisonner: {}, mépriser: {}, reprocher: {}, dévorer: {}, bannir: {}, souper: {},
+  canoniser: {}, confier: {}, feuilleter: { mute: 'feuillett' }, dédicacer: {},
+  pointer: {}, étrenner: {},
+  coder: {}, déboguer: {}, kiffer: {}, galérer: { mute: 'galèr' }, squatter: {}, magasiner: {}, jaser: {}, niaiser: {}, dracher: {}, enjailler: {},
+  réfuter: {}, argumenter: {}, éclater: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */
