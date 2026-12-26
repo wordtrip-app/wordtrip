@@ -179,7 +179,7 @@ export interface Passage {
   reference: string
   /** "João 3:16". */
   referencePt: string
-  /** World English Bible text (public domain), with "the LORD" for "Yahweh". */
+  /** English: World English Bible (public domain), with "the LORD" for "Yahweh". French: Néo-Crampon Libre (CC BY-SA 4.0), with "le Seigneur". */
   text: string
   /** Our Portuguese translation. */
   pt: string

@@ -2,8 +2,8 @@
 
 Terceiro idioma do WordTrip, ensinado **a partir do português**, no modelo do espanhol
 ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código e as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final)**, só no modo
-desenvolvedor. O resto mostra
+código, as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final) e 32 dos 73 pacotes da
+lojinha**, só no modo desenvolvedor. O resto mostra
 "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
@@ -31,8 +31,8 @@ desenvolvedor. O resto mostra
 - **Três idiomas:** o que muda por curso usa `byLanguage({ en, es, fr })` (`src/language.ts`), que obriga a dizer o que cada
   idioma faz. `isSpanish` e `isFrench` ficam só para o que é mesmo de um curso.
 - **Formas:** `src/study/courseForms.ts` junta conjugação, plural e gênero do espanhol e do francês com a mesma interface.
-- **Página sem conteúdo em francês** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`), que mostra "🚧 Em preparo". Ao
-  criar o conteúdo, inclua o francês nela e tire o tópico de `NOT_YET`, em `src/manual/french.ts`.
+- **Página sem conteúdo em francês** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`), que mostra "🚧 Em preparo". A
+  lojinha e o Bagageiro usam `WITH_SHOP`, que já inclui o francês. Ao criar o conteúdo, inclua o francês nela e tire o tópico de `NOT_YET`, em `src/manual/french.ts`.
 - **Conteúdo só do idioma em uso:** ver "Build e PWA" em [07-arquitetura-testes-deploy.md](07-arquitetura-testes-deploy.md).
 
 ## Conteúdo (`src/content/fr/`)
@@ -42,6 +42,7 @@ desenvolvedor. O resto mostra
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/fr) de cada cidade, fiscais das Aduanas, Chefão Final |
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `frenchSense('A1')` e `x(...)` de `helpers.ts`, as frases do dia a dia (`frenchPhrase`) e as conversas do B1 e do B2 (`frenchDialogue`) |
+| `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)`, `passage(...)` e `why(...)` de `packs/helpers.ts` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts`, `formRows.ts` | plural, feminino, forma antes de vogal (nouvel) e a tabela de formas do card |
 | `elision.ts` | je → j', le → l'; h aspirado (le héros) |
@@ -84,6 +85,25 @@ desenvolvedor. O resto mostra
    Número em algarismos e sigla (B1, Louis XIV) pedem o IPA escrito à mão, no terceiro valor do exemplo.
 5. Rode os testes (`fr/french.test.ts`).
 
+### Lojinha
+
+Mesmos 73 temas, ids de prateleira, preços, ícones e imagens do inglês e do espanhol, com palavras, textos, ímãs e mini
+chefões próprios (`fr:pack:<slug>`, 30 cards). **Feitos:** 🧃 Básicos (12) e 🥨 Do dia a dia (20). **Faltam:** ☕ Especiais
+(26) e 🎁 Premium (15), que a tela mostra como "pacotes novos" em breve. Ditados temáticos, 🎫 VIP e baralhos chegam com a
+Autoescola, o Painel e o jogo.
+
+- **Palavras:** pela frequência dentro do tema; nenhuma repete a rota, uma frase do dia a dia das cidades nem outro pacote
+  (o teste confere).
+- **Card:** uma frase só, nível A2, original; definição simples sem a resposta; inglês que um nativo diria; nota de país
+  quando a palavra muda (Quebec, Bélgica, Suíça, África).
+- **💬 Explicação** curta: o `lead` e no máximo um bloco. Nas passagens da Bíblia, só o `lead`.
+- **Verbo:** a lacuna leva só a forma conjugada ou o particípio, nunca o auxiliar nem o pronome (*il s'est ____*).
+- **Expressão:** a resposta é a expressão inteira, no infinitivo depois de *aller*, *falloir* etc. As invariáveis
+  (*à feu doux*) têm as 3 opções erradas escritas à mão.
+- **Bíblia:** texto da Néo-Crampon Libre (CC BY-SA 4.0), com o crédito no texto do pacote, trechos encurtados e **le
+  Seigneur** no lugar de "Yahweh" (aprovado). Duas lacunas por passagem; uma é a palavra nova. A tradução em português é nossa.
+- **Pacote novo:** arquivo em `packs/`, import em `packs/index.ts`, e depois os dois scripts de IPA, como nas cidades.
+
 ## Resposta digitada (`src/study/frenchAnswer.ts`)
 
 - **Quase:** acento, ç, hífen ou apóstrofo errado (`tres`, `ca`, `grand mère`), e `je` no lugar de `j'` (ou o contrário).
@@ -105,5 +125,5 @@ desenvolvedor. O resto mostra
 
 ## O que falta
 
-lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+lojinha (Especiais e Premium, 41 pacotes) · ditados temáticos e VIP · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Qui suis-je ? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

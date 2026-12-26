@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.235 | 26/12 | #321 | Conteúdo | Modo desenvolvedor: lojinha do francês aberta, com os 32 primeiros pacotes (12 Básicos e 20 Do dia a dia, 960 cards com Explicação, incluindo as Bíblias 1 e 2), mini chefões, Bagageiro e busca |
 | 1.234 | 26/12 | #320 | Conteúdo | Modo desenvolvedor: trecho B2 do francês completo, com as cidades 51 a 80 (de Mônaco à Torre Eiffel, 1.500 palavras, 450 expressões, 30 diálogos longos, 61 conversas de chefão, chefões e curiosidades), a Aduana da Torre Eiffel e o Chefão Final com D'Artagnan. As 80 cidades do francês estão prontas |
 | 1.233 | 25/12 | #319 | Conteúdo | Modo desenvolvedor: trecho B1 do francês completo, com as cidades 25 a 50 (de Trois-Rivières a Sidi Bou Saïd, 1.300 palavras, 260 frases do dia a dia, 78 mini-diálogos, 78 conversas de chefão, chefões e curiosidades) e a Aduana do porto de Túnis. |
 | 1.232 | 25/12 | #318 | Correção | Modo desenvolvedor: no mapa do espanhol, o jipe fica exatamente onde o alfinete da cidade vai ficar depois do chefão vencido, como no inglês. A regra dos três lugares (📌, motorhome e cidade) está escrita no manual para os próximos idiomas |

@@ -11,6 +11,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { adjectiveForms, frenchPlural, participleForms } from '../src/content/fr/forms.ts'
 import { ruleIpa } from '../src/content/fr/ipa.ts'
+import { packs } from '../src/content/fr/packs/index.ts'
 import { conjugate, hasSilentEnt, knownVerbs, PERSONAL_TENSES } from '../src/content/fr/verbs.ts'
 
 if (!process.argv[2]) throw new Error('Pass the path to the Lexique file')
@@ -23,7 +24,7 @@ const SOUND = {
 
 /** Words that Lexique lists with another word's pronunciation, or in a way the cards don't use. */
 const OVERRIDES = {
-  ai: 'e', 'week-end': 'wikɛnd', 'peut-être': 'pøtɛtʁ', courrai: 'kuʁʁe', sus: 'sy', goiânia: 'ɡɔjanja', sens: 'sɑ̃s',
+  jeun: 'ʒœ̃', ex: 'ɛks', ai: 'e', 'week-end': 'wikɛnd', 'peut-être': 'pøtɛtʁ', courrai: 'kuʁʁe', sus: 'sy', goiânia: 'ɡɔjanja', sens: 'sɑ̃s',
   je: 'ʒə', me: 'mə', te: 'tə', se: 'sə', le: 'lə', de: 'də', ne: 'nə', ce: 'sə', que: 'kə',
   est: 'ɛ', es: 'ɛ', les: 'le', des: 'de', mes: 'me', tes: 'te', ses: 'se', ces: 'se', et: 'e', plus: 'ply', tous: 'tu', entriez: 'ɑ̃tʁije', entrions: 'ɑ̃tʁijɔ̃', "aujourd'hui": 'oʒuʁdɥi',
 }
@@ -58,9 +59,10 @@ for (const verb of knownVerbs()) {
   for (const form of [verb, ...PERSONAL_TENSES.flatMap((t) => c[t]), ...c.imperatif, c.gerondif, ...participleForms(c.participe).map(([, f]) => f)]) add(form)
 }
 const dir = new URL('../src/content/fr/phases/', import.meta.url)
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
-  const phase = Object.values(await import(new URL(file, dir)))[0]
-  for (const s of [...phase.senses, ...(phase.phrases ?? [])]) {
+const groups = [...packs]
+for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) groups.push(Object.values(await import(new URL(file, dir)))[0])
+for (const group of groups) {
+  for (const s of [...group.senses, ...(group.phrases ?? [])]) {
     for (const w of [s.lemma, ...s.synonyms, s.antonym ?? '', ...s.examples.map((e) => e.answer)]) add(OVERRIDES[w.toLowerCase()] ? '' : w.replace(/['’]/g, ' '))
     // The examples of the Explicação, unless they bring their own IPA.
     for (const [french, , ipa] of (s.explanation?.blocks ?? []).flatMap((b) => b.rows)) if (!ipa) add(french.replace(/[*'’]/g, (c) => (c === '*' ? '' : ' ')))

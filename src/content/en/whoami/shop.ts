@@ -1,5 +1,5 @@
 import type { Shelf } from '../../types.ts'
-import { isSpanish, LANGUAGE } from '../../../language.ts'
+import { byLanguage, LANGUAGE } from '../../../language.ts'
 import { SPANISH_SHOP_DECKS } from '../../es/whoami/shop.ts'
 import type { WhoAmICard, WhoAmIDeck } from '../../../whoami/game.ts'
 import { COUNTRIES_1 } from './countries1.ts'
@@ -81,8 +81,8 @@ const ENGLISH_SHOP_DECKS: Omit<ShopDeck, 'name'>[] = [
     about: 'O Sol é Para Todos é To Kill a Mockingbird; A Revolução dos Bichos é Animal Farm: 30 clássicos que mudam de nome na tradução.' },
 ]
 
-/** The decks on the shelves, in the language being studied. */
-export const SHOP_DECKS: ShopDeck[] = (isSpanish ? SPANISH_SHOP_DECKS : ENGLISH_SHOP_DECKS).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
+/** The decks on the shelves, in the language being studied (French has none yet). */
+export const SHOP_DECKS: ShopDeck[] = byLanguage({ en: ENGLISH_SHOP_DECKS, es: SPANISH_SHOP_DECKS, fr: [] }).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
 
 /** The purchase id of a shop deck. */
 export const shopDeckItemId = (deckId: string) => `${LANGUAGE}:whoami:${deckId}`

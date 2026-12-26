@@ -1,4 +1,4 @@
-import { GUESS_GAME } from '../language.ts'
+import { GUESS_GAME, isFrench } from '../language.ts'
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -148,7 +148,8 @@ export default function Shop() {
         )
       })}
 
-      {(dev || tripState.trip.license) && (
+      {/* The Rádio and the game that the vouchers open don't exist in French yet. */}
+      {!isFrench && (dev || tripState.trip.license) && (
         <VipShelf fuel={fuel} dev={dev} purchases={purchases} trip={tripState.trip} beaten={data.beaten} picked={data.picked} records={data.records}
           onBought={(result, to) => (result === 'ok' ? navigate(to) : setMessage(explain(result)))} />
       )}
