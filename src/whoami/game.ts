@@ -1,8 +1,9 @@
 import type { SchoolLesson } from '../db/db.ts'
-import { isSpanish, routeId } from '../language.ts'
+import { byLanguage, routeId } from '../language.ts'
 import { canonical, levenshtein } from '../study/answer.ts'
+import { plainFrench } from '../study/frenchAnswer.ts'
 
-// 🕵️ Who am I?: guess the card from up to 10 clues in the language being studied (¿Quién soy? in Spanish). The clues hide behind numbered
+// 🕵️ Who am I?: guess the card from up to 10 clues in the language being studied (¿Quién soy? in Spanish, Qui suis-je ? in French). The clues hide behind numbered
 // buttons, shuffled every time, so the first one may be the hardest or the easiest. A card is worth
 // 10 points: the first clue is free, each extra clue costs 1 and each wrong guess costs 2. A right
 // guess wins what is left (at least 1); 3 wrong guesses or 0 points lose the card. Points are km
@@ -81,12 +82,14 @@ export const isLost = (opened: number, wrong: number) => wrong >= MAX_WRONG || (
 /** What a right guess wins now (never less than 1). */
 export const winPoints = (opened: number, wrong: number) => Math.max(1, pointsLeft(opened, wrong))
 
-/** Without the article, dots, hyphens and, in Spanish, accent marks (the ñ stays: it is a letter). */
-const bare = (text: string) => {
-  const plain = canonical(text).replace(/[.'’]/g, '').replace(/-/g, ' ')
-  if (!isSpanish) return plain.replace(/^(the|a|an) /, '').replace(/\bsaint\b/g, 'st')
-  return plain.replace(/[áéíóúü]/g, (c) => c.normalize('NFD')[0]).replace(/,/g, '').replace(/^(el|la|los|las|un|una|unos|unas) /, '')
-}
+const noDots = (text: string) => canonical(text).replace(/[.'’]/g, '').replace(/-/g, ' ')
+
+/** Without the article, dots, hyphens and, in Spanish and French, accent marks (the ñ stays: it is a letter). */
+const bare = byLanguage({
+  en: (text: string) => noDots(text).replace(/^(the|a|an) /, '').replace(/\bsaint\b/g, 'st'),
+  es: (text: string) => noDots(text).replace(/[áéíóúü]/g, (c) => c.normalize('NFD')[0]).replace(/,/g, '').replace(/^(el|la|los|las|un|una|unos|unas) /, ''),
+  fr: (text: string) => noDots(plainFrench(canonical(text)).replace(/^(?:(?:le|la|les|un|une|des) |l['’] ?)/, '').replace(/[,:]/g, '')).replace(/\s+/g, ' ').trim(),
+})
 
 /** Whether a guess names the card: exact (without the article, dots or case), or one slip in a long name. */
 export function isRightGuess(typed: string, card: Pick<WhoAmICard, 'answer' | 'accepted'>): boolean {
