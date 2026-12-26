@@ -1,7 +1,8 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
-import { isFrench, isSpanish } from '../language.ts'
+import { isFrench, isItalian, isSpanish } from '../language.ts'
 import { COURSE_FORMS } from './courseForms.ts'
 import { canonicalFrench, checkFrench, plainFrench } from './frenchAnswer.ts'
+import { canonicalItalian, checkItalian, plainItalian } from './italianAnswer.ts'
 
 // Checks a typed answer. A one-word answer must be exact (a missing "s" is a grammar mistake to
 // fix, not a typo to forgive). In longer answers a one-letter slip in a long word is accepted and
@@ -41,6 +42,7 @@ const BRITISH: Record<string, string> = {
 export function canonical(text: string): string {
   if (isSpanish) return normalize(text)
   if (isFrench) return canonicalFrench(normalize(text))
+  if (isItalian) return canonicalItalian(normalize(text))
   return normalize(text)
     .replace(/\bcan not\b/g, 'cannot')
     .split(' ')
@@ -77,7 +79,7 @@ const isVerb = (word: string) => {
 const ACCENT_PAIRS = new Set(['el', 'tu', 'mi', 'si', 'se', 'te', 'de', 'mas', 'aun', 'solo', 'esta', 'ano'])
 const isVerbForm = (word: string) => !!COURSE_FORMS?.isVerbForm(word)
 /** Without accent marks; ñ is a letter, not an n with a mark. */
-const plain = (w: string) => isFrench ? plainFrench(w) : w.replace(/[áéíóúü]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u' })[c]!)
+const plain = (w: string) => isFrench ? plainFrench(w) : isItalian ? plainItalian(w) : w.replace(/[áéíóúü]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u' })[c]!)
 
 /** Whether two words differ only in their accent marks. */
 export const sameLetters = (a: string, b: string) => plain(a) === plain(b)
@@ -89,7 +91,7 @@ export const sameLetters = (a: string, b: string) => plain(a) === plain(b)
 const accentSlip = (typed: string, expected: string) =>
   sameLetters(typed, expected) && !ACCENT_PAIRS.has(typed) && !(isVerbForm(typed) && isVerbForm(expected))
 
-/** Whether a wrong Spanish or French answer is the right word misspelled, not another word that happens to be close (van, son). */
+/** Whether a wrong answer (except in English) is the right word misspelled, not another word that happens to be close (van, son). */
 export const isMisspelling = (typed: string, expected: string) =>
   !isVerbForm(typed) && levenshtein(typed, expected) <= (expected.length >= 6 ? 2 : expected.length >= 4 ? 1 : 0)
 
@@ -112,6 +114,7 @@ export function checkAnswer(typed: string, expected: string): AnswerCheck {
   const aw = a.split(' ')
   const bw = b.split(' ')
   if (isFrench) return checkFrench(a, b)
+  if (isItalian) return checkItalian(a, b)
   if (isSpanish) {
     if (aw.length !== bw.length) return 'wrong'
     const slip = bw.length === 1 ? accentSlip : spanishSlip

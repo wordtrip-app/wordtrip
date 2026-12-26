@@ -182,7 +182,7 @@ function WordHeader({ sense, accent }: { sense: Sense; accent: Accent }) {
   )
 }
 
-const ANCHORS = byLanguage({ en: SUGGESTED_ANCHORS, es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS })
+const ANCHORS = byLanguage({ en: SUGGESTED_ANCHORS, es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS, it: SUGGESTED_ANCHORS })
 
 /** How to make an anchor in each course: by the sound in English, by what changes in Spanish, by the sound again in French. */
 const ANCHOR_HELP = byLanguage({
@@ -200,6 +200,11 @@ const ANCHOR_HELP = byLanguage({
     how: <>Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor. Em francês ele quase nunca é o que está escrito: ouça antes de criar.</>,
     example: <><em>genou</em> (joelho) soa como "<em>jê-nu</em>": imagine um joelho que saiu de casa sem roupa.</>,
     verb: 'soa como',
+  },
+  it: {
+    how: <>Ligue a palavra a uma imagem em português, quanto mais absurda melhor. Se ela é quase igual à nossa, prenda o que <strong>muda</strong>: a letra dupla, o gênero ou o sentido.</>,
+    example: <><em>burro</em> (manteiga) parece "<em>burro</em>": imagine um burro passando manteiga no pão.</>,
+    verb: 'lembra',
   },
 })
 

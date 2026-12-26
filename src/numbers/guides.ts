@@ -69,7 +69,7 @@ const ENGLISH_GUIDES: Partial<Record<GuideId, Guide>> = {
   },
 }
 
-export const GUIDES = byLanguage({ en: ENGLISH_GUIDES, es: SPANISH_GUIDES, fr: FRENCH_GUIDES })
+export const GUIDES = byLanguage({ en: ENGLISH_GUIDES, es: SPANISH_GUIDES, fr: FRENCH_GUIDES, it: ENGLISH_GUIDES })
 
 /** Which table a Medidas card folds under its answer, by the card id. */
 export function guideOf(id: string): GuideId | undefined {

@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.242 | 26/12 | #328 | Novidade | Modo desenvolvedor: começo do curso de italiano, com a rota de 80 cidades até o Coliseu e a cidade 1 (50 palavras com Explicação curta, conjugação, gênero, artigos e IPA). Um sotaque só, e letra dupla esquecida vale "Quase" |
 | 1.241 | 26/12 | #327 | Conteúdo | Modo desenvolvedor: Painel do motorhome e jogo Qui suis-je ? do francês: 13 baralhos (390 cartas), Oficina com 600 âncoras, Diário, Porta-luvas, Passeio, Caravana, duelo, Rádio com 14 estações, 3 ditados temáticos, VIP, Sobre e dicionário offline (43 mil palavras) |
 | 1.240 | 26/12 | #326 | Conteúdo | Modo desenvolvedor: Autoescola do francês completa: 10 aulas e CNH, números (11 baralhos), direções, gramática (37 desafios), 36 sons, ditado e 8 palavras-coringa (de faire a tomber) |
 | 1.239 | 26/12 | #325 | Conteúdo | Modo desenvolvedor: lojinha do francês completa, com os 41 pacotes que faltavam (26 Especiais e 15 Premium, 1.230 cards com Explicação, incluindo as Bíblias 3 a 5) e os mini chefões. Os 73 pacotes estão prontos |

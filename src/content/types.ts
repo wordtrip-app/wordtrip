@@ -6,7 +6,7 @@
 // the first time a sense is studied.
 
 /** The languages the app teaches, always from Portuguese (see src/language.ts). */
-export type LanguageCode = 'en' | 'es' | 'fr'
+export type LanguageCode = 'en' | 'es' | 'fr' | 'it'
 
 export type Cefr = 'A1' | 'A2' | 'B1' | 'B2'
 
@@ -78,6 +78,12 @@ export type Tense =
   | 'infinitif'
   | 'conditionnel'
   | 'subjonctif'
+  // Italian (presente, futuro and imperativo are written as in Spanish)
+  | 'passato prossimo'
+  | 'imperfetto'
+  | 'infinito'
+  | 'condizionale'
+  | 'congiuntivo'
 
 /** A sentence with exactly one blank, written as `____`. */
 export interface GapSentence {
@@ -144,7 +150,7 @@ export interface Sense {
   kind?: 'phrase' | 'dialogue' | 'passage'
   /** A short tip (how a phrase is used, a common trap), shown after answering. */
   note?: string
-  /** French cards, in place of the note: the "💬 Explicação" fold. */
+  /** French and Italian cards, in place of the note: the "💬 Explicação" fold. */
   explanation?: Explanation
   /** Only for mini-dialogues. */
   dialogue?: Dialogue
@@ -152,7 +158,7 @@ export interface Sense {
   passage?: Passage
 }
 
-/** The "💬 Explicação" of a French card, in Portuguese. In every text, `**…**` is shown in bold. */
+/** The "💬 Explicação" of a French or Italian card, in Portuguese. In every text, `**…**` is shown in bold. */
 export interface Explanation {
   /** What the learner needs to know, in one or two sentences. */
   lead: string

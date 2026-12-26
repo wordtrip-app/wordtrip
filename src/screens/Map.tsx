@@ -410,7 +410,7 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
         {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ {TROPHY}.</p>}
         {open && status !== 'ahead' && (
           <>
-            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {byLanguage({ en: 'na Times Square', es: 'ao lado dos moinhos', fr: 'ao pé da Torre Eiffel' })}</p>}
+            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {byLanguage({ en: 'na Times Square', es: 'ao lado dos moinhos', fr: 'ao pé da Torre Eiffel', it: 'em frente ao Coliseu' })}</p>}
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)

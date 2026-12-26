@@ -22,7 +22,7 @@ const ENGLISH_CONFUSABLE: Record<string, string[]> = {
   'p-k': ['t-d'], s: ['z', 'sh', 'th-voiceless'], z: ['s', 'zh'],
 }
 
-export const CONFUSABLE = byLanguage({ en: ENGLISH_CONFUSABLE, es: SPANISH_CONFUSABLE, fr: FRENCH_CONFUSABLE })
+export const CONFUSABLE = byLanguage({ en: ENGLISH_CONFUSABLE, es: SPANISH_CONFUSABLE, fr: FRENCH_CONFUSABLE, it: ENGLISH_CONFUSABLE })
 
 export const NEW_SOUNDS_PER_SESSION = 4
 export const SESSION_SIZE = 10

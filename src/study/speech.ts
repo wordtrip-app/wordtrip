@@ -1,5 +1,5 @@
 import type { Accent } from '../db/db.ts'
-import { COURSE, isFrench } from '../language.ts'
+import { COURSE, isFrench, isItalian } from '../language.ts'
 import { waysOf, WAY_WORD } from '../numbers/ways.ts'
 
 // Pronunciation with the browser's built-in voices (free and usually offline).
@@ -26,10 +26,13 @@ const FEMALE = /-x-(sfg|iob|iog|tpc|tpf|gba|gbc|gbg)\b|female|woman|zira|aria|je
 /** The French voices (France and Canada), looked up only in the French course. */
 const FRENCH_FEMALE = /am[ée]lie|audrey|aur[ée]lie|marie|c[ée]line|julie|hortense|denise|eloise|[ée]lo[ïi]se|vivienne|sylvie|caroline|chantal|virginie|brigitte/i
 const FRENCH_MALE = /nicolas|henri|jean|antoine|thierry|claude|paul\b|jacques|guillaume/i
+/** The Italian voices, looked up only in the Italian course. */
+const ITALIAN_FEMALE = /alice|federica|paola|elsa|isabella|carla|bianca|fiamma/i
+const ITALIAN_MALE = /luca|cosimo|giuseppe|marcello|benigno|lorenzo/i
 const MALE = /-x-(iol|iom|tpd|gbb|gbd|rjs)\b|\bmale|\bman\b|david|mark|guy|eric|christopher|roger|steffan|ryan|thomas|george|alex\b|daniel|arthur|oliver|fred|aaron|tom\b|rishi|gordon|lee\b|evan|nathan|reed|rocko|grandpa|jorge|juan|[aá]lvaro|pablo|ra[uú]l|diego|carlos/i
 
-const isFemale = (v: SpeechSynthesisVoice) => FEMALE.test(v.name) || (isFrench && FRENCH_FEMALE.test(v.name))
-const isMale = (v: SpeechSynthesisVoice) => !isFemale(v) && (MALE.test(v.name) || (isFrench && FRENCH_MALE.test(v.name)))
+const isFemale = (v: SpeechSynthesisVoice) => FEMALE.test(v.name) || (isFrench && FRENCH_FEMALE.test(v.name)) || (isItalian && ITALIAN_FEMALE.test(v.name))
+const isMale = (v: SpeechSynthesisVoice) => !isFemale(v) && (MALE.test(v.name) || (isFrench && FRENCH_MALE.test(v.name)) || (isItalian && ITALIAN_MALE.test(v.name)))
 
 /** The voice for an accent, of the chosen gender when one can be found. */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: string, gender: VoiceGender): SpeechSynthesisVoice | undefined {

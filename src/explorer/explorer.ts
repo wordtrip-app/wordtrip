@@ -5,7 +5,8 @@ import type { DictPos } from '../dictionary/dictionary.ts'
 import { lemmaCandidates, wordPattern } from '../dictionary/lemmatize.ts'
 import { spanishFormScore } from '../dictionary/spanish.ts'
 import { frenchFormScore } from '../dictionary/french.ts'
-import { isFrench, isSpanish, LANGUAGE } from '../language.ts'
+import { italianFormScore } from '../dictionary/italian.ts'
+import { isFrench, isItalian, isSpanish, LANGUAGE } from '../language.ts'
 import { COURSE_FORMS } from '../study/courseForms.ts'
 
 // Explorer mode: words the learner found in podcasts, series or texts. They live in the
@@ -29,6 +30,7 @@ export function makeGap(sentence: string, lemma: string): GapSentence | null {
   const target = lemma.toLowerCase()
   if (isSpanish) return makeCourseGap(sentence, target, spanishFormScore)
   if (isFrench) return makeCourseGap(sentence, target, frenchFormScore)
+  if (isItalian) return makeCourseGap(sentence, target, italianFormScore)
   // Multi-word expressions ("pick up"): plain case-insensitive search.
   if (target.includes(' ')) {
     const at = sentence.toLowerCase().indexOf(target)
@@ -46,7 +48,7 @@ export function makeGap(sentence: string, lemma: string): GapSentence | null {
   return null
 }
 
-/** The same in Spanish and French, where a word has many more forms: the surest one wins ("para" is the preposition before it is parar). */
+/** The same in the other courses, where a word has many more forms: the surest one wins ("para" is the preposition before it is parar). */
 function makeCourseGap(sentence: string, lemma: string, formScore: (word: string, lemma: string) => number): GapSentence | null {
   const words = [...sentence.matchAll(wordPattern())]
   const [first, ...rest] = lemma.split(' ')

@@ -237,4 +237,4 @@ const ENGLISH_LESSONS: Lesson[] = [
   },
 ]
 
-export const LESSONS = byLanguage({ en: ENGLISH_LESSONS, es: SPANISH_LESSONS, fr: FRENCH_LESSONS })
+export const LESSONS = byLanguage({ en: ENGLISH_LESSONS, es: SPANISH_LESSONS, fr: FRENCH_LESSONS, it: ENGLISH_LESSONS })

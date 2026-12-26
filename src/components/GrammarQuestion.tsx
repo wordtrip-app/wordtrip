@@ -102,5 +102,5 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
 }
 
 /** "No word at all": an article in English, the a before people in Spanish, an article where French has one. */
-const answerLabel = (answer: string) => (answer !== NOTHING ? answer : byLanguage({ en: 'sem artigo', es: 'sem preposição', fr: 'sem artigo' }))
+const answerLabel = (answer: string) => (answer !== NOTHING ? answer : byLanguage({ en: 'sem artigo', es: 'sem preposição', fr: 'sem artigo', it: 'sem artigo' }))
 

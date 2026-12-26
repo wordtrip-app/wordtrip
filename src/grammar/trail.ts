@@ -84,7 +84,7 @@ const ENGLISH_GROUPS: GrammarGroup[] = [
   },
 ]
 
-export const GROUPS = byLanguage({ en: ENGLISH_GROUPS, es: SPANISH_GROUPS, fr: FRENCH_GROUPS })
+export const GROUPS = byLanguage({ en: ENGLISH_GROUPS, es: SPANISH_GROUPS, fr: FRENCH_GROUPS, it: ENGLISH_GROUPS })
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 10

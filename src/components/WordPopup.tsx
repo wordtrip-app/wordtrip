@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { translateUrl, wiktionaryUrl } from '../dictionary/dictionary.ts'
+import { HAS_DOWNLOAD, translateUrl, wiktionaryUrl } from '../dictionary/dictionary.ts'
 import { isEnglish } from '../language.ts'
 import { normalizeWord } from '../dictionary/lemmatize.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
@@ -42,7 +42,9 @@ export default function WordPopup({ word, onClose, context }: { word: string; on
         {dict && !shown && !isEnglish && (
           <>
             <h2 className="lemma">{word}</h2>
-            {status === 'ready'
+            {!HAS_DOWNLOAD
+              ? <p className="muted">Esta palavra ainda não é um card do curso. Dá para ver fora do app:</p>
+              : status === 'ready'
               ? <p className="muted">Esta palavra não está no dicionário offline. Dá para ver fora do app:</p>
               : <><p className="muted">Esta palavra não é um card do curso.</p><DictionaryDownload status={status} onDownload={download} /></>}
             <p className="dict-links">

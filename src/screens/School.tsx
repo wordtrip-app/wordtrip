@@ -51,7 +51,7 @@ export default function School() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, {byLanguage({ en: 'verbo to be', es: 'ser e estar', fr: 'verbo être' })}, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, {MAP_OPENS ? 'o mapa abre' : 'a carteira é sua'}. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
+      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, {byLanguage({ en: 'verbo to be', es: 'ser e estar', fr: 'verbo être', it: 'verbo essere' })}, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, {MAP_OPENS ? 'o mapa abre' : 'a carteira é sua'}. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
       <MoreText>
         {license
           ? 'Você já tem a sua CNH 🪪! As aulas continuam aqui para reciclagem sempre que quiser.'

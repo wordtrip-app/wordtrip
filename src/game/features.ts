@@ -1,5 +1,5 @@
 import type { BossAttempt, EnglishLevel } from '../db/db.ts'
-import { byLanguage, GUESS_GAME, isCityId, isEnglish, routeId } from '../language.ts'
+import { byLanguage, GUESS_GAME, isCityId, isEnglish, isItalian, routeId } from '../language.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
 import { DEFAULT_HOME, routeCities } from './route.ts'
@@ -59,7 +59,14 @@ const FRENCH_ABOUT: Partial<Record<FeatureId, string>> = {
   whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em francês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do francês comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
 }
-const COURSE_ABOUT = byLanguage<Partial<Record<FeatureId, string>>>({ en: {}, es: SPANISH_ABOUT, fr: FRENCH_ABOUT })
+
+/** What changes in the Italian course. */
+const ITALIAN_ABOUT: Partial<Record<FeatureId, string>> = {
+  wildcards: 'Os outros sentidos de fare, prendere, mettere e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
+  whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em italiano. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
+  ipa: 'Os sons do italiano comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
+}
+const COURSE_ABOUT = byLanguage<Partial<Record<FeatureId, string>>>({ en: {}, es: SPANISH_ABOUT, fr: FRENCH_ABOUT, it: ITALIAN_ABOUT })
 
 /** The parts, with their milestones on the route of the language being studied. */
 export const FEATURES: Feature[] = PARTS.map((f) => ({ ...f, about: COURSE_ABOUT[f.id] ?? f.about, visible: routeId(f.visible), opens: routeId(f.opens) }))
@@ -75,7 +82,7 @@ export interface TripState {
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
   // Only travelers who start from zero take the CNH exam; the others start with it. In the
-  // Spanish and French courses the CNH is optional: everyone starts with the map open.
+  // other courses the CNH is optional (and Italian has none yet): everyone starts with the map open.
   const license = !isEnglish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))
   return { license, beaten }
 }
@@ -111,7 +118,10 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
 }
 
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
-export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
+/** The parts that work without content of their own: the ones the Italian course has so far. */
+const IN_ITALIAN: FeatureId[] = ['reviews', 'hotel', 'sync', 'export']
+
+export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isItalian || IN_ITALIAN.includes(f.id)))
 
 /** Where a milestone falls along the route, to sort what opens. */
 export function milestoneOrder(m: Milestone): number {
@@ -185,7 +195,7 @@ const FRENCH_TOPIC_OPENS: Record<string, Milestone> = {
   'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start', 'country-words': 'start',
 }
 
-export const GRAMMAR_TOPIC_OPENS = byLanguage<Record<string, Milestone>>({ en: ENGLISH_TOPIC_OPENS, es: SPANISH_TOPIC_OPENS, fr: FRENCH_TOPIC_OPENS })
+export const GRAMMAR_TOPIC_OPENS = byLanguage<Record<string, Milestone>>({ en: ENGLISH_TOPIC_OPENS, es: SPANISH_TOPIC_OPENS, fr: FRENCH_TOPIC_OPENS, it: {} })
 
 export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPENS[topic] ?? routeId('en:a1:02')
 

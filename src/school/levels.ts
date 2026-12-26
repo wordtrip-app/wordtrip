@@ -43,7 +43,14 @@ const FRENCH_LEVELS: Level[] = [
   { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio textos simples e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
 ]
 
-export const LEVELS = byLanguage({ en: ENGLISH_LEVELS, es: SPANISH_LEVELS, fr: FRENCH_LEVELS })
+// The Italian course has no Autoescola yet: every level starts on the map.
+const ITALIAN_LEVELS: Level[] = [
+  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei, ou sei só "ciao" e "grazie".', plan: '🗺️ O mapa já começa aberto, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'beginner', icon: '🚐', label: 'Iniciante', text: 'Entendo o básico, mas troco as terminações e as letras duplas.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio textos simples e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
+]
+
+export const LEVELS = byLanguage({ en: ENGLISH_LEVELS, es: SPANISH_LEVELS, fr: FRENCH_LEVELS, it: ITALIAN_LEVELS })
 
 /** Levels that start at the Autoescola: the map stays locked until the driving test. */
 export const NEEDS_LICENSE: EnglishLevel[] = isEnglish ? ['zero', 'pre'] : []

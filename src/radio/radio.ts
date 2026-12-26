@@ -69,7 +69,7 @@ const FRENCH_GENRES: Genre[] = [
   { id: 'other', icon: '🎶', name: 'Outros' },
 ]
 
-export const GENRES = byLanguage({ en: ENGLISH_GENRES, es: SPANISH_GENRES, fr: FRENCH_GENRES })
+export const GENRES = byLanguage({ en: ENGLISH_GENRES, es: SPANISH_GENRES, fr: FRENCH_GENRES, it: ENGLISH_GENRES })
 
 export function genreOf(id: string): Genre {
   return GENRES.find((g) => g.id === id) ?? GENRES[GENRES.length - 1]
@@ -183,7 +183,7 @@ export function gapOf(verse: string, tokens: Token[], from: number, to: number):
 }
 
 /** Very common words that are never suggested (they are still selectable). */
-const COMMON = new Set(byLanguage({ es: SPANISH_SONG_WORDS, fr: FRENCH_SONG_WORDS, en:
+const COMMON = new Set(byLanguage({ es: SPANISH_SONG_WORDS, fr: FRENCH_SONG_WORDS, it: [], en:
   `a an the and or but if so than that this these those there here of in on at to for from by with as
   into up down out off i me my you your he him his she her it its we us our they them their who what
   when where why how is am are was were be been have has had do does did not no yes will would can could

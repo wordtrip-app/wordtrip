@@ -1,10 +1,12 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
 import { genderOf, withoutArticle } from '../content/fr/forms.ts'
-import { isFrench } from '../language.ts'
+import { genderOf as italianGender, theOf, withArticle } from '../content/it/forms.ts'
+import { isFrench, isItalian } from '../language.ts'
 import { COURSE_FORMS, type CourseForms, type CourseSlot } from './courseForms.ts'
 import { formSlot, IRREGULAR_PLURALS } from './examples.ts'
 import { canonical, isMisspelling, levenshtein, sameLetters } from './answer.ts'
 import { wrongArticle } from './frenchAnswer.ts'
+import { wrongArticle as wrongItalianArticle } from './italianAnswer.ts'
 
 // A short lesson after a wrong answer: which form the sentence asked for ("3ª pessoa → verbo + s")
 // or, for a spelling slip, which letters were missing. Only in lessons; tests show just the answer.
@@ -30,10 +32,17 @@ function articleTip(typed: string, noun: string): GrammarTip {
   return { title: `${noun} é ${feminine ? 'feminino' : 'masculino'}: ${feminine ? 'une' : 'un'} ${noun}` }
 }
 
-/** Spanish and French: the person and tense, or the gender and number, that the sentence asked for. */
+/** Italian: "il casa". The noun is right and its article is not. */
+function italianArticleTip(noun: string): GrammarTip {
+  const gender = italianGender(noun)
+  return { title: `${noun} é ${gender === 'f' ? 'feminino' : 'masculino'}: ${withArticle(noun, gender)}, ${theOf(noun, gender)}` }
+}
+
+/** All but English: the person and tense, or the gender and number, that the sentence asked for. */
 function courseTip({ slotText }: CourseForms, lemma: string, typed: string, expected: string, want: CourseSlot | null, sameWord: boolean): GrammarTip | null {
   if (sameWord) return { title: want ? `${slotText(want)}: ${lemma} → ${expected}` : `Aqui vai ${slotText(null)}: ${expected}` }
   if (isFrench && wrongArticle(typed, expected)) return articleTip(typed, expected)
+  if (isItalian && wrongItalianArticle(typed, expected)) return italianArticleTip(expected)
   if (sameLetters(typed, expected)) return { title: `O acento muda a palavra: ${typed} não é ${expected}` }
   if (isMisspelling(typed, expected)) return { title: 'Atenção à ortografia' }
   return null

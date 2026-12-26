@@ -23,7 +23,7 @@ const ENGLISH_DECKS: WhoAmIDeck[] = [
 ]
 
 /** The six decks of the language being studied. */
-export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS })
+export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS, it: ENGLISH_DECKS })
 
 /** A deck of the map or of the shop, by id. */
 export const deckById = (id: string) => DECKS.find((d) => d.id === id) ?? SHOP_DECKS.find((d) => d.id === id)

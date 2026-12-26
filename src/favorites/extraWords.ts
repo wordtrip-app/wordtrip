@@ -2,6 +2,7 @@ import type { Sense } from '../content/types.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import { spanishSlug } from '../content/es/helpers.ts'
 import { frenchSlug } from '../content/fr/helpers.ts'
+import { italianSlug } from '../content/it/helpers.ts'
 import type { PracticeAnswer, SchoolLesson } from '../db/db.ts'
 import { CHALLENGES } from '../directions/trail.ts'
 import { COLORS } from '../numbers/exercises.ts'
@@ -17,7 +18,7 @@ const LESSON_PREFIX = 'school:'
 const COLOR_PREFIX = 'color:'
 const DIRECTIONS_PREFIX = 'dir:'
 
-const slug = byLanguage({ en: (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), es: spanishSlug, fr: frenchSlug })
+const slug = byLanguage({ en: (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), es: spanishSlug, fr: frenchSlug, it: italianSlug })
 
 function ipaPair(en: string): [string, string] {
   const bare = en.replace(/^(the|a|an) /, '')

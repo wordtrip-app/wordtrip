@@ -1,4 +1,4 @@
-import { byLanguage, LANGUAGE } from '../language.ts'
+import { byLanguage, isItalian, LANGUAGE } from '../language.ts'
 import { functionWord } from './functionWords.ts'
 import { lemmaCandidates, normalizeWord } from './lemmatize.ts'
 
@@ -88,7 +88,9 @@ export class Dictionary {
 const DATA_URL = `${import.meta.env.BASE_URL}data/${LANGUAGE}/dictionary.json`
 export const DICTIONARY_CACHE = 'wordtrip-dictionary-v1'
 /** Approximate size shown to the learner before downloading. */
-export const DOWNLOAD_SIZE_MB = byLanguage({ en: '5', es: '4,4', fr: '5' })
+export const DOWNLOAD_SIZE_MB = byLanguage({ en: '5', es: '4,4', fr: '5', it: '' })
+/** Whether the course has a dictionary to download. The Italian one still knows only the course's words. */
+export const HAS_DOWNLOAD = !isItalian
 
 let instance: Dictionary | null = null
 let loading: Promise<Dictionary | null> | null = null

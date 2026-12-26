@@ -45,7 +45,7 @@ const ENGLISH_STAGES: Stage[] = [
   },
 ]
 
-export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: SPANISH_STAGES, fr: FRENCH_STAGES })
+export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: SPANISH_STAGES, fr: FRENCH_STAGES, it: ENGLISH_STAGES })
 
 export const RANGER = { id: 'guarda', icon: '🧑‍🌾', name: 'Guarda-florestal', badge: '👂 Ouvido afiado' }
 

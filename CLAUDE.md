@@ -1,6 +1,6 @@
 # WordTrip — guia para o Claude
 
-WordTrip é um PWA offline de vocabulário (inglês primeiro, depois espanhol e francês) para quem fala
+WordTrip é um PWA offline de vocabulário (inglês primeiro, depois espanhol, francês e italiano) para quem fala
 português. Cada card é **um sentido** de uma palavra (definição em inglês + frase com lacuna),
 agendado por **FSRS**, dentro de uma viagem de motorhome de "Sua cidade" (Brasil) até Nova York:
 80 cidades em 4 trechos (A1, A2, B1, B2), cada cidade com 50 palavras e um chefão.
@@ -24,6 +24,7 @@ atual e precisa andar junto com ele.
 | [docs/09-vocabulario-e-estilo.md](docs/09-vocabulario-e-estilo.md) | Nomes que o app usa (e os proibidos), tom dos textos, emojis |
 | [docs/11-espanhol.md](docs/11-espanhol.md) | Curso de espanhol: regras aprovadas, troca de idioma, conteúdo, resposta com acento, o que falta |
 | [docs/12-frances.md](docs/12-frances.md) | Curso de francês: regras aprovadas, roteiro, conteúdo, resposta digitada, o que falta |
+| [docs/13-italiano.md](docs/13-italiano.md) | Curso de italiano: regras aprovadas, roteiro, conteúdo, resposta digitada, o que falta |
 | [docs/10-proximos-passos.md](docs/10-proximos-passos.md) | O que ainda não foi feito: aprovados aguardando ordem, ideias, pendências e limitações |
 
 O histórico fica em [CHANGELOG.md](CHANGELOG.md) (uma linha por versão). Não leia o CHANGELOG

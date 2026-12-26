@@ -59,7 +59,7 @@ const ENGLISH_STAGES: NumberStage[] = [
 ]
 
 /** The stages are the same in every course; the Spanish and the French ones describe them in their own words. */
-const STAGE_TEXTS: Record<string, { name?: string; about?: string }> = byLanguage({ en: {}, es: SPANISH_STAGE_TEXTS, fr: FRENCH_STAGE_TEXTS })
+const STAGE_TEXTS: Record<string, { name?: string; about?: string }> = byLanguage({ en: {}, es: SPANISH_STAGE_TEXTS, fr: FRENCH_STAGE_TEXTS, it: {} })
 export const NUMBER_STAGES: NumberStage[] = ENGLISH_STAGES.map((s) => ({ ...s, ...STAGE_TEXTS[s.id] }))
 
 /**

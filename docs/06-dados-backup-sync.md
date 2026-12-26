@@ -6,7 +6,7 @@
   módulos das trilhas; vai dentro do bundle e funciona offline.
 - **Progresso do aluno:** IndexedDB, banco `wordtrip`, via Dexie (`src/db/db.ts`). O app pede
   `navigator.storage.persist()` para o navegador não apagar os dados com pouco espaço.
-- **Um banco por idioma:** o curso de espanhol usa `wordtrip-es` e o de francês, `wordtrip-fr` (com `-dev` no modo desenvolvedor), escolhido por
+- **Um banco por idioma:** o curso de espanhol usa `wordtrip-es`, o de francês, `wordtrip-fr`, e o de italiano, `wordtrip-it` (com `-dev` no modo desenvolvedor), escolhido por
   `wordtrip.language` no `localStorage`; um seguro de outro idioma é recusado ([11-espanhol.md](11-espanhol.md)).
 - **Perfil de teste do modo desenvolvedor:** outro banco, `wordtrip-dev` (`src/db/devProfile.ts`).
   Ligar o modo desenvolvedor recarrega o app nesse banco; na primeira vez ele nasce como cópia da
@@ -21,7 +21,7 @@
   devolve tudo; prova do mapa feita durante a simulação se perde. CNH, pacotes e cards não mudam.
 - **Preferências do aparelho** em `localStorage` (não vão no backup): tema (`wordtrip-theme`),
   modo desenvolvedor (`wordtrip.devMode`), estado da sincronização (`wordtrip:sync`), token do
-  Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`), "💬 Explicação" do francês aberta (`wordtrip:explanation-open`).
+  Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`), "💬 Explicação" do francês e do italiano aberta (`wordtrip:explanation-open`).
 - **Dicionário:** `public/data/<idioma>/dictionary.json` (WordNet no inglês, Wikcionário no espanhol), gerado no build,
   baixado sob demanda e guardado no Cache Storage (fora do precache do PWA).
 

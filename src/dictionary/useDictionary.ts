@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { byLanguage } from '../language.ts'
-import { downloadDictionary, loadDictionary, type Dictionary } from './dictionary.ts'
+import { downloadDictionary, HAS_DOWNLOAD, loadDictionary, type Dictionary } from './dictionary.ts'
 import { frenchDictionary, loadFrenchData } from './french.ts'
+import { italianDictionary } from './italian.ts'
 import { spanishDictionary, loadSpanishData } from './spanish.ts'
 
 export type DictionaryStatus = 'checking' | 'missing' | 'downloading' | 'ready' | 'error'
 
-/** Whether the dictionary in use is complete: in Spanish and French, after its download. */
-let offlineReady = false
+/** Whether the dictionary in use is complete: in Spanish and French, after its download; Italian has nothing to download yet. */
+let offlineReady = !HAS_DOWNLOAD
 
 /** The downloaded data as the course uses it: in Spanish and French, together with the course's words. */
 const ofCourse = byLanguage<(downloaded: Dictionary) => Dictionary>({
@@ -20,15 +21,17 @@ const ofCourse = byLanguage<(downloaded: Dictionary) => Dictionary>({
     offlineReady = true
     return loadFrenchData(downloaded.data)
   },
+  it: italianDictionary,
 })
 
-/** Loads the offline dictionary if it was downloaded; exposes `download()` otherwise. In Spanish and French,
+/** Loads the offline dictionary if it was downloaded; exposes `download()` otherwise. Except in English,
  * `dict` is never null: without a download it only has the course's words. */
 export function useDictionary() {
-  const [dict, setDict] = useState<Dictionary | null>(() => byLanguage<() => Dictionary | null>({ en: () => null, es: spanishDictionary, fr: frenchDictionary })())
+  const [dict, setDict] = useState<Dictionary | null>(() => byLanguage<() => Dictionary | null>({ en: () => null, es: spanishDictionary, fr: frenchDictionary, it: italianDictionary })())
   const [status, setStatus] = useState<DictionaryStatus>(offlineReady ? 'ready' : 'checking')
 
   useEffect(() => {
+    if (!HAS_DOWNLOAD) return
     let alive = true
     loadDictionary()
       .then((d) => {

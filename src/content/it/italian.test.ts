@@ -1,0 +1,240 @@
+import { describe, expect, it, vi } from 'vitest'
+
+// The Italian course runs in developer mode with the language switched, so the saved choice has to be
+// there before any module reads it.
+vi.hoisted(() => {
+  const saved: Record<string, string> = { 'wordtrip.devMode': '1', 'wordtrip.language': 'it' }
+  vi.stubGlobal('localStorage', { getItem: (k: string) => saved[k] ?? null, setItem: () => {}, removeItem: () => {} })
+})
+
+import { DB_NAME } from '../../db/db.ts'
+import { italianDictionary } from '../../dictionary/italian.ts'
+import { makeGap } from '../../explorer/explorer.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES } from '../../game/boss.ts'
+import { featuresOpenedBy, tripState } from '../../game/features.ts'
+import { openTeams } from '../../game/traveler.ts'
+import { COURSE, ONE_ACCENT } from '../../language.ts'
+import { ITALIAN_EDITS } from '../../manual/italian.ts'
+import { MANUAL } from '../../manual/topics.ts'
+import source from '../../manual/topics.ts?raw'
+import { checkAnswer } from '../../study/answer.ts'
+import { errorKind, topicOfMistake } from '../../study/errorKind.ts'
+import { grammarTip } from '../../study/grammarTip.ts'
+import { distractors } from '../../study/session.ts'
+import { isCardSynonym } from '../../study/synonym.ts'
+import { countryOf } from '../countries.ts'
+import { allCities } from '../en/journey.ts'
+import { englishIpa, englishParts } from '../es/english.ts'
+import { spanishCities } from '../es/journey.ts'
+import { frenchCities } from '../fr/journey.ts'
+import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
+import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES } from '../stories.ts'
+import { startOf, startsAfter } from './elision.ts'
+import { italianRows } from './formRows.ts'
+import { inItalianSlot, italianPlural, italianSlot, rememberGender, theOf, thePlural, withArticle } from './forms.ts'
+import { italianIpa } from './ipa.ts'
+import { conjugate } from './verbs.ts'
+
+const senses = phases.flatMap((p) => p.senses)
+const sense = (lemma: string) => senses.find((s) => s.lemma === lemma)!
+
+// Nouns of the next cities, for the rules of the answer.
+for (const [noun, gender] of [['nonno', 'm'], ['cassa', 'f'], ['mattina', 'f'], ['città', 'f'], ['studente', 'm'], ['amica', 'f'], ['zio', 'm']] as const) rememberGender(noun, gender)
+
+describe('the Italian course', () => {
+  it('serves only Italian content, in a database of its own', () => {
+    expect(DB_NAME).toBe('wordtrip-it-dev')
+    expect(allSenses().every((s) => s.id.startsWith('it:'))).toBe(true)
+    expect([...packs, ...wildcards]).toEqual([])
+  })
+  it('has one accent only, in both slots', () => {
+    expect(ONE_ACCENT).toBe(true)
+    expect(COURSE.accents.UK).toEqual(COURSE.accents.US)
+    expect(senses.every((s) => s.ipaUS === s.ipaUK)).toBe(true)
+  })
+  it('plans 80 cities in legs of the English size, none of them on the other routes', () => {
+    expect(cities.map((c) => c.number)).toEqual(Array.from({ length: 80 }, (_, i) => i + 1))
+    expect(['A1', 'A2', 'B1', 'B2'].map((l) => cities.filter((c) => c.cefr === l).length)).toEqual([12, 12, 26, 30])
+    const others = new Set([allCities, spanishCities, frenchCities].flatMap((list) => list.slice(1).map((c) => c.name)))
+    expect(cities.slice(1).filter((c) => others.has(c.name))).toEqual([])
+    expect(new Set(cities.map((c) => c.name)).size).toBe(80)
+  })
+  it('goes place by place, comes back only to Italy, and crosses a border at the Aduanas of A1, A2 and B1', () => {
+    const places = cities.map((c) => (c.cefr === 'A1' ? 'Brasil' : c.region))
+    const visits = places.filter((c, i, all) => c !== all[i - 1])
+    // San Marino and the Vatican are countries inside Italy, so the trip leaves it twice and returns.
+    expect(visits.slice(visits.indexOf('Itália'))).toEqual(['Itália', 'San Marino', 'Itália', 'Vaticano', 'Itália'])
+    expect(visits.filter((c, i, all) => all.indexOf(c) !== i)).toEqual(['Itália', 'Itália'])
+    for (const last of [11, 23, 49]) expect(places[last]).not.toBe(places[last + 1])
+    // Outside Brazil, every place has a flag, never the default one.
+    expect(cities.filter((c) => c.cefr !== 'A1' && countryOf(c) === 'US')).toEqual([])
+  })
+  it('has 50 senses, a boss and a curiosity in every city that is out', () => {
+    expect(cities.filter((c) => c.available).map((c) => c.phaseId)).toEqual(phases.map((p) => p.id))
+    for (const p of phases) {
+      expect(p.senses).toHaveLength(50)
+      expect(STORIES[p.id].boss.name).toBeTruthy()
+      expect(STORIES[p.id].curiosity.it).toBeTruthy()
+    }
+    expect(new Set(senses.map((s) => s.id)).size).toBe(senses.length)
+    expect(new Set(Object.values(CUSTOMS_OFFICERS).map((o) => o.name)).size).toBe(4)
+    expect(FINAL_BOSS.name).toContain('Dante')
+    expect(MOTORHOME_UPGRADES).toHaveLength(4)
+  })
+  it('opens the map without the CNH, and only the parts that work with the bosses', () => {
+    expect(tripState([], 'zero').license).toBe(true)
+    expect(featuresOpenedBy('it:a1:02')).toEqual([])
+    expect(featuresOpenedBy('it:a1:03').map((f) => f.id)).toEqual(['sync'])
+    expect(openTeams(['it'])).toEqual(['en', 'es'])
+  })
+  it('asks 20 questions in the boss of the first city', () => {
+    expect(makeBossQuestions(phases[0].senses, 20)).toHaveLength(20)
+  })
+})
+
+describe('Italian cards', () => {
+  const tokens = (t: string) => t.toLowerCase().replace(/’/g, "'").split(/[^\p{L}_'-]+|(?<=')/u).filter(Boolean)
+  it.each(senses.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    for (const field of [s.definition, s.definitionPt, s.translationPt, s.english, s.ipaUS]) expect(field).toBeTruthy()
+    // Missing one? Run scripts/build-english-ipa.mjs.
+    expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
+    if (s.pos === 'noun') expect(s.gender).toBeTruthy()
+    // Every verb and its synonyms conjugate, so a synonym typed in the sentence's form is accepted.
+    if (s.pos === 'verb') for (const v of [s.lemma, ...s.synonyms]) expect(conjugate(v), v).not.toBeNull()
+    // The fold is short: the lead and at most one block, whose bold words close.
+    expect(s.explanation!.lead).toBeTruthy()
+    expect(s.explanation!.blocks.length).toBeLessThanOrEqual(1)
+    const { lead, blocks } = s.explanation!
+    for (const text of [lead, ...blocks.flatMap((b) => [b.text, ...b.rows.map(([shown]) => shown)])]) expect(text.split('**').length % 2, text).toBe(1)
+    expect(new Set(s.examples.map((e) => e.text)).size).toBeGreaterThanOrEqual(3)
+    const defined = tokens(s.definition)
+    expect(defined, 'the definition gives the word away').not.toContain(s.lemma)
+    for (const e of s.examples) {
+      expect(e.text.split('____')).toHaveLength(2)
+      expect(e.pt).toBeTruthy()
+      const a = e.answer.toLowerCase()
+      expect(tokens(e.text), `"${e.text}" gives the answer away`).not.toContain(a)
+      expect(a === s.lemma.toLowerCase() || italianSlot(s.lemma, a) !== null, `${e.answer} is a form of ${s.lemma}`).toBe(true)
+      expect(defined, `the definition gives "${a}" away`).not.toContain(a)
+      const options = distractors(s, allSenses(), Math.random, e)
+      expect(new Set([...options.map((w) => w.toLowerCase()), a]).size).toBe(4)
+      // "l'____" would tell the only word with a vowel: the options ask for the same article.
+      const starts = startsAfter(e.text.split('____')[0], s.pos === 'verb')
+      if (starts) for (const w of [...options, a]) expect(starts, `${e.text}: ${w}`).toContain(startOf(w))
+    }
+  })
+})
+
+describe('Italian verbs and forms', () => {
+  it('conjugates regular verbs, keeping the sound of the stem', () => {
+    expect(conjugate('parlare')!.presente).toEqual(['parlo', 'parli', 'parla', 'parliamo', 'parlate', 'parlano'])
+    expect(conjugate('mangiare')!.presente).toEqual(['mangio', 'mangi', 'mangia', 'mangiamo', 'mangiate', 'mangiano'])
+    expect(conjugate('mangiare')!.futuro[0]).toBe('mangerò')
+    expect(conjugate('cercare')!.presente[1]).toBe('cerchi')
+    expect(conjugate('cercare')!.futuro[0]).toBe('cercherò')
+    expect(conjugate('capire')!.presente).toEqual(['capisco', 'capisci', 'capisce', 'capiamo', 'capite', 'capiscono'])
+    expect(conjugate('partire')!.presente[0]).toBe('parto')
+    expect(conjugate('parlare')!.imperativo).toContain('parla')
+    expect(conjugate('parlare')!.irregular).toBe(false)
+  })
+  it('conjugates irregular ones', () => {
+    expect(conjugate('essere')!.presente).toEqual(['sono', 'sei', 'è', 'siamo', 'siete', 'sono'])
+    expect(conjugate('avere')!.presente).toEqual(['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'])
+    expect(conjugate('andare')!.presente).toEqual(['vado', 'vai', 'va', 'andiamo', 'andate', 'vanno'])
+    expect(conjugate('venire')!.futuro[0]).toBe('verrò')
+    expect(conjugate('fare')!.imperfetto[0]).toBe('facevo')
+    expect(conjugate('dire')!.participio).toBe('detto')
+    expect(conjugate('potere')!.condizionale[0]).toBe('potrei')
+    expect(conjugate('dovere')!.presente[0]).toBe('devo')
+    expect(conjugate('sapere')!.congiuntivo[0]).toBe('sappia')
+    expect(conjugate('inventato')).toBeNull()
+  })
+  it('finds and builds forms', () => {
+    expect(italianSlot('andare', 'andate')).toBe('it:v:presente:4')
+    expect(italianSlot('andare', 'andati')).toBe('it:v:participio:mp')
+    expect(italianSlot('nuovo', 'nuove')).toBe('it:a:fp')
+    expect(italianSlot('buono', 'buon')).toBe('it:a:short')
+    expect(inItalianSlot('venire', 'it:v:participio:fs')).toBe('venuta')
+    expect(inItalianSlot('avere fame', 'it:v:presente:0')).toBe('ho fame')
+  })
+  it('builds plurals and picks the article', () => {
+    expect((['casa', 'libro', 'giornale', 'città', 'amica', 'amico', 'zio', 'uomo', 'mano', 'arancia', 'banco', 'problema', 'bar'] as const).map((w) => italianPlural(w, w === 'problema' ? 'm' : undefined)))
+      .toEqual(['case', 'libri', 'giornali', 'città', 'amiche', 'amici', 'zii', 'uomini', 'mani', 'arance', 'banchi', 'problemi', 'bar'])
+    expect([theOf('libro', 'm'), theOf('zaino', 'm'), theOf('studente', 'm'), theOf('amico', 'm'), theOf('amica', 'f'), theOf('casa', 'f')]).toEqual(['il libro', 'lo zaino', 'lo studente', "l'amico", "l'amica", 'la casa'])
+    expect([withArticle('amico', 'm'), withArticle('amica', 'f'), withArticle('zaino', 'm'), withArticle('casa', 'f')]).toEqual(['un amico', "un'amica", 'uno zaino', 'una casa'])
+    expect([thePlural('amico', 'm'), thePlural('libro', 'm'), thePlural('casa', 'f'), thePlural('uovo', 'm')]).toEqual(['gli amici', 'i libri', 'le case', 'le uova'])
+  })
+  it('shows the articles and the plural of a noun, and the pronoun of a reflexive verb', () => {
+    expect(italianRows(sense('amico'))!.rows).toEqual([['Singular', 'un amico'], ['Com "o, a"', "l'amico"], ['Plural', 'gli amici']])
+    expect(italianRows(sense('casa'))!.rows[1]).toEqual(['Com "o, a"', 'la casa'])
+    expect(italianRows(sense('chiamarsi'))!.rows.map(([, f]) => f)).toEqual(['mi chiamo', 'ti chiami', 'si chiama', 'ci chiamiamo', 'vi chiamate', 'si chiamano'])
+    expect(italianRows(sense('andare'))!.more![0]).toEqual(['Passado', 'sono andato'])
+    expect(italianRows(sense('grande'))!.rows[0]).toEqual(['Singular', 'grande'])
+  })
+})
+
+describe('Italian IPA', () => {
+  it.each([
+    ['casa', 'ˈkaza'], ['donna', 'ˈdɔnna'], ['famiglia', 'faˈmiʎʎa'], ['ragno', 'ˈraɲɲo'], ['città', 'tʃitˈta'], ['perché', 'perˈke'], ['uomo', 'ˈwɔmo'], ['parlano', 'ˈparlano'], ['oggi', 'ˈɔddʒi'],
+  ])('%s', (word, ipa) => expect(italianIpa(word)).toBe(ipa))
+})
+
+describe('Italian answers', () => {
+  it.each([
+    // The accent only: Quase.
+    ['citta', 'città', 'typo'], ["citta'", 'città', 'typo'], ['perchè', 'perché', 'typo'], ['piu', 'più', 'typo'], ["e'", 'è', 'typo'],
+    // Another word, or another form of the verb: a mistake.
+    ['e', 'è', 'wrong'], ['la', 'là', 'wrong'], ['parlo', 'parlò', 'wrong'],
+    // The double letter, forgotten: Quase, unless it makes another word.
+    ['matina', 'mattina', 'typo'], ['bela', 'bella', 'typo'], ['abiamo', 'abbiamo', 'typo'], ['nono', 'nonno', 'wrong'], ['casa', 'cassa', 'wrong'], ['cassa', 'casa', 'wrong'], ['sono', 'sonno', 'wrong'], ['vedremo', 'vedremmo', 'wrong'],
+    ['cassa', 'cosa', 'wrong'], ['mattinna', 'mattina', 'wrong'],
+    // The apostrophe.
+    ['l’', "l'", 'correct'], ['l', "l'", 'correct'], ['lo', "l'", 'typo'], ['po', "po'", 'typo'], ['pò', "po'", 'typo'], ['dove', "dov'", 'typo'],
+    // The article typed with the noun.
+    ['la casa', 'casa', 'correct'], ['una casa', 'casa', 'correct'], ['le case', 'case', 'correct'], ['il casa', 'casa', 'wrong'], ["l' amica", 'amica', 'correct'], ["un'amica", 'amica', 'correct'],
+    ['un amica', 'amica', 'typo'], ['il studente', 'studente', 'typo'], ['lo studente', 'studente', 'correct'], ['la città', 'città', 'correct'], ['la citta', 'città', 'typo'], ['il zio', 'zio', 'typo'], ['la zio', 'zio', 'wrong'],
+  ] as const)('%s for %s: %s', (typed, expected, check) => expect(checkAnswer(typed, expected)).toBe(check))
+
+  it('names the mistake and explains it, with no Gramática topic to point to', () => {
+    expect(errorKind('avere', 'ha', 'ho')).toBe('conjugation')
+    expect(grammarTip('avere', 'ha', 'ho')?.title).toBe('Presente, com io: avere → ho')
+    expect(errorKind('nuovo', 'nuovo', 'nuova')).toBe('agreement')
+    expect(errorKind('casa', 'il casa', 'casa')).toBe('agreement')
+    expect(grammarTip('casa', 'il casa', 'casa')?.title).toBe('casa é feminino: una casa, la casa')
+    expect(grammarTip('studente', 'il studente', 'studente')?.title).toBe('studente é masculino: uno studente, lo studente')
+    expect(errorKind('sempre', 'sempe', 'sempre')).toBe('spelling')
+    expect(errorKind('casa', 'giorno', 'casa')).toBe('word')
+    for (const kind of ['conjugation', 'agreement', 'accent'] as const) expect(topicOfMistake(kind, 'avere', 'ho')).toBeUndefined()
+  })
+  it('takes a synonym of the card in the same form', () => {
+    expect(isCardSynonym(sense('avere'), 'possiedo', 'ho')).toBe(true)
+    expect(isCardSynonym(sense('avere'), 'prendo', 'ho')).toBe(false)
+  })
+})
+
+describe('the Italian dictionary', () => {
+  const dict = italianDictionary()
+  it('finds the words of the course by any form and behind a short word', () => {
+    expect(dict.resolve('Parliamo')).toEqual(['parlare'])
+    expect(dict.resolve('l’amico')).toEqual(['amico'])
+    expect(dict.resolve("dell'anno")).toEqual(['anno'])
+    expect(dict.resolve('vederti')).toEqual(['vedere'])
+    expect(dict.resolve('nuove')).toEqual(['nuovo'])
+    expect(dict.resolve('xyz')).toEqual([])
+    expect(dict.search('perche')).toEqual(['perché'])
+  })
+  it('makes the blank of a sentence', () => {
+    expect(makeGap("L'amico di Sara vive a Lucca.", 'amico')).toEqual({ text: "L'____ di Sara vive a Lucca.", answer: 'amico' })
+    expect(makeGap('Oggi mangiamo fuori.', 'mangiare')).toEqual({ text: 'Oggi ____ fuori.', answer: 'mangiamo' })
+  })
+})
+
+describe('the manual in Italian', () => {
+  it('changes only words that the manual really has', () => {
+    for (const [id, edits] of Object.entries(ITALIAN_EDITS)) for (const [from] of edits) expect(source.includes(from), `${id}: ${from}`).toBe(true)
+  })
+  it('never speaks of the English trip', () => {
+    const lines = MANUAL.flatMap((g) => g.topics).flatMap((t) => [t.title, ...t.bullets, ...(t.sections ?? []).flatMap((s) => s.bullets)])
+    expect(lines.filter((l) => /em inglês|Nova York|Tio Sam|Who am I|Rio de Janeiro|Noronha|Manaus|britânic|colour/.test(l) && !l.includes('a palavra em inglês'))).toEqual([])
+  })
+})

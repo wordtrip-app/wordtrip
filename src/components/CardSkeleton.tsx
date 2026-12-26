@@ -17,7 +17,7 @@ const POS_OPTIONS: [PartOfSpeech, string][] = [
 ]
 
 /** The article that shows the gender: l'école would hide it, so French asks with un and une. */
-const GENDER_LABEL = byLanguage({ en: { m: '', f: '' }, es: { m: 'el (masculino)', f: 'la (feminino)' }, fr: { m: 'un (masculino)', f: 'une (feminino)' } })
+const GENDER_LABEL = byLanguage({ en: { m: '', f: '' }, es: { m: 'el (masculino)', f: 'la (feminino)' }, fr: { m: 'un (masculino)', f: 'une (feminino)' }, it: { m: 'un (masculino)', f: 'una (feminino)' } })
 
 const FORM_ROWS: [keyof Omit<VerbForms, 'irregular'>, string][] = [
   ['thirdPerson', 'Presente (he/she)'],

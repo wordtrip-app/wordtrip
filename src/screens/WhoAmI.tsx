@@ -277,7 +277,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
             <div className="sticky-action">
             {play.message && <p key={play.wrong.length} className="whoami-oops" role="status">✖️ {play.message}</p>}
             <form className="whoami-answer" onSubmit={(e) => { e.preventDefault(); answer() }}>
-              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder={byLanguage({ en: 'Your guess…', es: 'Tu respuesta…', fr: 'Ta réponse…' })} aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
+              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder={byLanguage({ en: 'Your guess…', es: 'Tu respuesta…', fr: 'Ta réponse…', it: 'La tua risposta…' })} aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
               <button className="primary" type="submit" disabled={!guess.trim()}>Responder</button>
             </form>
             </div>

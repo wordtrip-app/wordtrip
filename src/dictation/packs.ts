@@ -111,7 +111,7 @@ const englishPacks: DictationPack[] = [
 ]
 
 /** The themed dictations of the course being studied. */
-export const dictationPacks: DictationPack[] = byLanguage({ en: englishPacks, es: SPANISH_DICTATION_PACKS, fr: FRENCH_DICTATION_PACKS })
+export const dictationPacks: DictationPack[] = byLanguage({ en: englishPacks, es: SPANISH_DICTATION_PACKS, fr: FRENCH_DICTATION_PACKS, it: englishPacks })
 
 export const dictationPackSlug = (p: DictationPack) => p.id.replace(/^\w+:dict:/, '')
 

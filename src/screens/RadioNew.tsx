@@ -342,7 +342,7 @@ export default function RadioNew() {
           <summary><strong>❓ Como usar</strong></summary>
           <ul>
             <li>O app já marca até {SUGGESTED_DEFAULT} versos, cada um com uma palavra que ele ainda não ensina, sem repetir palavra. Mude à vontade.</li>
-            <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão ({byLanguage({ en: 'strike + a + deal', es: 'echar + de + menos', fr: 'faire + la + queue' })}).</li>
+            <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão ({byLanguage({ en: 'strike + a + deal', es: 'echar + de + menos', fr: 'faire + la + queue', it: 'fare + la + fila' })}).</li>
             <li>📍 = a palavra já está numa cidade: vem com a tradução da rota e não pede nada. Se na música o sentido for outro, desmarque "Estudar o card da rota" e crie o seu.</li>
             <li>As outras pedem o sentido e a tradução. ↻ outro sentido mostra os sentidos do dicionário: escolha o que combina com a música.</li>
             <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em {COURSE.name} (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>

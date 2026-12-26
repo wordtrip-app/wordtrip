@@ -1,0 +1,111 @@
+# 13 · Curso de italiano (em construção)
+
+Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
+espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
+código, o roteiro das 80 cidades e a cidade 1 (50 palavras)**, só no modo desenvolvedor. O resto mostra
+"🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+
+## Regras aprovadas
+
+- **Tamanho igual ao dos outros:** 80 cidades de 50 palavras; A1 12, A2 12, B1 26, B2 30.
+- **Palavras pela frequência no italiano**, seja qual for a coincidência com os outros cursos.
+- **Frases:** para a mesma palavra, no máximo metade repete a ideia da frase dos outros cursos. Todas são originais, nunca
+  tradução literal.
+- **Base sempre o português;** cada card guarda a palavra em inglês (`english`).
+- **Roteiro:** nenhuma cidade repete os outros três. Brasil dos imigrantes (A1); Argentina, Chile e Austrália (A2); do Mar
+  Vermelho à Suíça italiana (B1); Itália (B2), com cinco paradas em Roma no fim: Vaticano, Panteão, Piazza Navona,
+  Fontana di Trevi e Coliseu. A viagem não volta a um país, com uma exceção: sai da Itália para San Marino e para o
+  Vaticano, que contam como países, e retorna. A lista está em `src/content/it/journey.ts` (o teste confere a regra).
+- **Aduanas e fim:** A1 na ponte de São Borja, depois de São Miguel das Missões; A2 no porto de Fremantle; B1 em Chiasso,
+  depois de Lugano; B2 no Coliseu. 🏆 Chefão Final: **Dante e Virgílio**, que entregam a 🗝️ Chave de Roma.
+- **Um sotaque só:** italiano padrão, com voz feminina ou masculina. A escolha de sotaque some só neste curso. Palavra da
+  Suíça italiana entra no máximo como nota para reconhecer. O s simples entre vogais soa /z/ (casa).
+- **💬 Explicação em todos os cards, curta:** uma ideia (`lead`) e no máximo **um** quadro de exemplos, só com o que engana
+  quem fala português.
+- **Gênero:** a tabela do card começa por **un, uno, una, un'** (o l' esconde o gênero) e traz o artigo definido e o plural.
+  O artigo fica fora da lacuna. **del, al, dal, nel, sul** são cards próprios.
+- **tu e Lei desde o A1.** Tempos: A1 presente e passato prossimo; A2 mais imperfetto, futuro e imperativo; B1 mais
+  condizionale e congiuntivo; B2 todos, com o passato remoto só para reconhecer.
+- **Bíblia:** Riveduta de 1927 (domínio público). Ainda não feito.
+- **Dicionário:** Wikcionário em italiano (CC BY-SA, com crédito na tela). Ainda não feito.
+- **Veículo:** triciclo-camper italiano. Ainda não feito.
+- **Jogo:** o Who am I? se chama **Chi sono?**. Ainda não feito.
+
+## No código
+
+- Escolha do idioma, banco próprio (`wordtrip-it`) e recarga: iguais aos do espanhol ([11-espanhol.md](11-espanhol.md)).
+- **Um sotaque:** `ONE_ACCENT` (`src/language.ts`) esconde a escolha no cadastro e em Ajustes, a segunda voz e a segunda
+  pronúncia do card. Os dois espaços de voz (`US` e `UK`) guardam o mesmo italiano, para o resto do app não mudar.
+- **Página sem conteúdo em italiano** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`), que mostra "🚧 Em preparo". Ao
+  criar o conteúdo, inclua o italiano nela, tire o tópico de `NOT_YET` (`src/manual/italian.ts`) e a peça do filtro
+  `IN_ITALIAN` (`src/game/features.ts`).
+- **Valor emprestado:** nas partes fechadas, `byLanguage` recebe o valor do inglês no lugar do italiano, só para o app
+  compilar. Ninguém o vê; troque pelo de verdade ao abrir a parte.
+
+## Conteúdo (`src/content/it/`)
+
+| Arquivo | O que tem |
+|---|---|
+| `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
+| `stories.ts` | chefão e curiosidade (pt/it) de cada cidade, fiscais das Aduanas, Chefão Final |
+| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `italianSense('A1')`, `x(...)`, `why(...)` e `block(...)` de `helpers.ts` |
+| `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
+| `forms.ts`, `formRows.ts` | plural, feminino, artigos, formas antes do substantivo (bel, buon) e a tabela de formas do card |
+| `elision.ts` | lo → l', dove → dov'; que começo de palavra cada artigo pede (il, lo, l') |
+| `ipa.ts`, `ipaExceptions.ts` | IPA pela grafia e as palavras que fogem das regras: sílaba forte, e/o abertos, s/z (tabela gerada) |
+| `englishIpa.ts` | IPA americano da palavra em inglês (tabela gerada) |
+| `course.ts` | junta as partes do curso para o app carregar |
+
+- **Ids:** `it:<palavra>:<classe>:<n>`, sem acentos (`it:citta:n:1`). Nunca mudam. Duas palavras que só diferem no acento
+  dividem a base do id: se a classe for a mesma, a segunda leva `n: 2`.
+- **Card:** definição simples em italiano (sem a resposta), tradução, 3 frases em pessoas ou formas diferentes, sinônimos e
+  antônimo com a tradução, `gender` nos substantivos, `english` e a Explicação.
+- **Tempos das frases** (último valor do `x`): `p` presente, `pp` passato prossimo, `im` imperfetto, `f` futuro,
+  `i` imperativo, `inf` infinito, `c` condizionale, `s` congiuntivo.
+- **Artigo na frase:** ele não pode entregar a resposta. As opções erradas pedem o mesmo artigo (depois de `lo ____`, só
+  palavras com s + consoante, z, gn, ps…). Com poucas palavras no curso, prefira uma frase sem artigo antes da lacuna.
+
+### Como adicionar uma cidade
+
+1. `phases/NN-<cidade>.ts` com 50 sentidos; importe em `course.ts`.
+2. Some 1 ao trecho em `SHIPPED` (`journey.ts`) e escreva a história em `stories.ts`.
+3. Verbo novo, mesmo só como sinônimo, entra em `verbs.ts`.
+4. Rode `build-italian-ipa.mjs` (Wikcionário) e `build-english-ipa.mjs` (CMU). Fontes e comandos estão no topo dos scripts.
+   O primeiro lista as palavras que o Wikcionário não tem, para conferir à mão.
+5. Rode os testes (`it/italian.test.ts`).
+
+## Resposta digitada (`src/study/italianAnswer.ts`)
+
+| Digitou | Resposta | Vale |
+|---|---|---|
+| `citta`, `citta'` | città | Quase (só o acento) |
+| `perchè` | perché | Quase |
+| `e` · `la` | è · là | Erro (outra palavra) |
+| `parlo` | parlò | Erro (outra forma do verbo) |
+| `matina` | mattina | Quase (letra dupla esquecida) |
+| `nono` · `casa` | nonno · cassa | Erro (outra palavra) |
+| `la casa` | casa | Certo |
+| `il casa` | casa | Erro de gênero, com a correção |
+| `il studente`, `un amica` | studente, amica | Quase (gênero certo, forma errada) |
+
+- **Letra dupla:** só a esquecida vale Quase; dobrar uma letra simples (`mattinna`) é erro. As palavras que mudam de sentido
+  sem a dupla estão em `ONE_LETTER_WORDS`: ao criar uma cidade, acrescente os pares novos.
+- `lo` no lugar de `l'` (ou o contrário) vale Quase; `l` vale por `l'`; apóstrofo reto ou curvo é a mesma coisa.
+
+## Voz e dicionário
+
+- Voz `it-IT` nos dois espaços. Ajustes mostra só uma escolha: feminina ou masculina.
+- O dicionário só conhece as palavras do curso, achadas por qualquer forma (`parliamo` → parlare), com a palavra curta
+  grudada (`l'amico`) e com o pronome no fim (`vederti` → vedere). O link do Wiktionary abre a página online.
+
+## Fontes
+
+- **FrequencyWords** (CC BY-SA 4.0), para a ordem de frequência, e **Morph-it!**, para conferir formas: só consulta, nada copiado.
+- **Wikcionário em inglês**, pelo extrato do kaikki.org (CC BY-SA): confere a pronúncia.
+- **CMU Pronouncing Dictionary:** IPA da palavra em inglês.
+- **PhonItalia não serve:** só permite pesquisa não comercial.
+
+## O que falta
+
+cidades 2 a 80 e as Aduanas · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.
