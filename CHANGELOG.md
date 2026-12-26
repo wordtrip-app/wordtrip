@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.238 | 26/12 | #324 | Melhoria | Dashboard: 📅 Revisões dos próximos dias também em 30 e 60 dias, num calendário de quadrados em que o mais escuro tem mais revisões |
 | 1.237 | 26/12 | #323 | Novidade | Modo desenvolvedor: capas com o nome do baralho e 9 mini chefões no Porta-luvas, nos Passeios e no Rádio; 3 viajantes novos e personagens divididos por viagem (EUA e Espanha); destino da viagem com a bandeira ao lado da foto do Início |
 | 1.236 | 26/12 | #322 | Melhoria | Modo desenvolvedor: alfinetes, jipe e rota dos seis primeiros mapas do espanhol reposicionados pelo segundo rascunho, para o jipe não cobrir o alfinete da cidade atual |
 | 1.235 | 26/12 | #321 | Conteúdo | Modo desenvolvedor: lojinha do francês aberta, com os 32 primeiros pacotes (12 Básicos e 20 Do dia a dia, 960 cards com Explicação, incluindo as Bíblias 1 e 2), mini chefões, Bagageiro e busca |

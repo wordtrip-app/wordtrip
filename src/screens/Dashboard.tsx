@@ -38,7 +38,7 @@ import { useToday } from './useToday.ts'
 import { wordOrigin } from '../content/origin.ts'
 import { EXPLORER_PREFIX } from '../explorer/explorer.ts'
 import type { StudyCard } from '../db/db.ts'
-import { firmCounts, forecast, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type DayBar } from '../game/stats.ts'
+import { firmCounts, dueAfter, forecast, heatShades, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
 import { addLight, lightOf, type Light } from '../study/scheduler.ts'
 
@@ -132,8 +132,8 @@ export default function Dashboard() {
             <StudyTime bars={minutesPerDay(days, now)} averages={studyAverages(days, now)} />
           </Fold>
 
-          <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia.</>}>
-            <ForecastBars bars={forecast(cards, now, plannedToday)} cards={cards} now={now} />
+          <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia. Em 30 e 60 dias, cada quadrado é um dia: quanto mais escuro, mais revisões; toque nele para ver a data e a origem.</>}>
+            <Forecast cards={cards} now={now} plannedToday={plannedToday} />
           </Fold>
 
           <Fold title="🎯 Acertos" info="Como suas respostas se dividem entre as notas: Errei, Difícil, Bom, Fácil e Super Fácil. As barras comparam o histórico com os seus últimos 30 dias de estudo (dias parados ficam de fora). Embaixo, o total de cada nota desde o começo e os acertos dos últimos 30 dias de estudo. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo. Palavras pegas nas provas não entram.">
@@ -427,6 +427,66 @@ function StudyTime({ bars, averages }: { bars: DayBar[]; averages: { week: numbe
           </p>
         </>
       )}
+    </>
+  )
+}
+
+const FORECAST_DAYS = [7, 30, 60] as const
+
+/** 📅 Revisões dos próximos dias: the bars of the week, or a heat map of the next 30 or 60 days. */
+function Forecast({ cards, now, plannedToday }: { cards: StudyCard[]; now: Date; plannedToday?: number }) {
+  const [days, setDays] = useState<(typeof FORECAST_DAYS)[number]>(7)
+  const bars = forecast(cards, now, plannedToday, days)
+  return (
+    <>
+      <div className="chips forecast-days">
+        {FORECAST_DAYS.map((n) => <button key={n} type="button" className="chip" aria-pressed={days === n} onClick={() => setDays(n)}>{n} dias</button>)}
+      </div>
+      {days === 7 ? <ForecastBars bars={bars} cards={cards} now={now} /> : <ForecastHeat key={days} bars={bars} cards={cards} now={now} />}
+    </>
+  )
+}
+
+/** One square a day, Monday to Sunday, one column a week: the more reviews, the darker. */
+function ForecastHeat({ bars, cards, now }: { bars: DayBar[]; cards: StudyCard[]; now: Date }) {
+  const [picked, setPicked] = useState<number | null>(null)
+  const shades = heatShades(bars.map((b) => b.value))
+  const blank = (now.getDay() + 6) % 7
+  const columns = Math.ceil((blank + bars.length) / 7)
+  // Each month is named under the week it starts in (today's month, under the first one).
+  const months = bars.flatMap((b, i) => (i === 0 || b.date.endsWith('-01') ? [{ name: MONTH[Number(b.date.slice(5, 7)) - 1], column: Math.floor((blank + i) / 7) + 1 }] : []))
+  const later = dueAfter(cards, bars[bars.length - 1].date)
+  const bar = picked === null ? undefined : bars[picked]
+  const carriedIn = picked === 1 ? bar?.carried ?? 0 : 0
+  return (
+    <>
+      <div className="cal-wrap heat-wrap">
+        <div className="cal-days" aria-hidden="true"><span>seg</span><span /><span>qua</span><span /><span>sex</span><span /><span>dom</span></div>
+        <div className="cal">
+          {Array.from({ length: blank }, (_, i) => <span key={i} />)}
+          {bars.map((b, i) => (
+            <button key={b.date} type="button" className={`cal-day heat shade-${shades[i]}${i === 0 ? ' today' : ''}${picked === i ? ' picked' : ''}`} aria-pressed={picked === i}
+              aria-label={`${shortDate(b.date)}: ${b.value} revisões`} onClick={() => setPicked(picked === i ? null : i)}>{bars.length <= 30 && b.value > 0 ? b.value : ''}</button>
+          ))}
+        </div>
+      </div>
+      <div className="heat-months" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }} aria-hidden="true">{months.map((m) => <span key={m.name} style={{ gridColumn: m.column }}>{m.name}</span>)}</div>
+      <p className="cal-legend">menos revisões <span className="cal-shades">{[0, 1, 2, 3, 4].map((s) => <span key={s} className={`cal-day heat shade-${s}`} />)}</span> mais &nbsp; <span className="cal-day heat shade-0 today" />&nbsp; hoje</p>
+      {bar && picked !== null && (
+        <div className="day-detail">
+          <p className="day-title">
+            <strong>{shortDate(bar.date)} · {picked === 0 ? 'hoje' : picked === 1 ? 'amanhã' : `em ${picked} dias`} · {bar.value} {bar.value === 1 ? 'revisão' : 'revisões'}</strong>
+            {picked === 0 && <span className="muted"> (com as atrasadas)</span>}
+          </p>
+          {bar.value === 0 ? <p className="muted">Nenhuma revisão neste dia.</p> : (
+            <ul className="day-origins">
+              {forecastOrigins(cards, now, bar.date, originTitle).map((o) => <li key={o.title}><span>{o.title}</span><strong>{o.count}</strong></li>)}
+              {carriedIn > 0 && <li><span>➕ Que não couberam hoje</span><strong>{carriedIn}</strong></li>}
+            </ul>
+          )}
+        </div>
+      )}
+      <p className="muted small-note">Depois desses {bars.length} dias: <strong>{later}</strong> {later === 1 ? 'palavra' : 'palavras'}.</p>
     </>
   )
 }

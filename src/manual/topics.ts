@@ -736,6 +736,8 @@ const ENGLISH_MANUAL: ManualGroup[] = [
             bullets: [
               'A coluna de hoje mostra em tom claro as revisões que não cabem na meta. Elas somam, também em tom claro, na coluna de amanhã.',
               'Toque numa barra para ver quantas revisões do dia vêm de cada cidade, prateleira da lojinha ou trilha (sem mostrar as palavras).',
+              '**30 dias** e **60 dias** trocam as barras por um calendário: cada quadrado é um dia, e quanto mais escuro, mais revisões. Toque num quadrado para ver a data, quantos dias faltam e de onde vêm as revisões.',
+              'No fim, o total de palavras que só voltam depois desse prazo.',
             ],
           },
           {

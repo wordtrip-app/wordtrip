@@ -145,6 +145,19 @@ export function forecast(cards: StudyCard[], now: Date, plannedToday?: number, c
   return bars
 }
 
+/**
+ * The tone (1 to 4) of a day in the forecast's heat map, 0 without reviews. Each tone holds about a
+ * quarter of the days with reviews: the first days are so full that a scale up to the biggest one
+ * would leave the rest of the calendar in a single tone.
+ */
+export function heatShades(values: number[]): number[] {
+  const filled = values.filter((n) => n > 0)
+  return values.map((n) => (n === 0 ? 0 : Math.ceil((filled.filter((v) => v <= n).length / filled.length) * 4)))
+}
+
+/** The cards that only come back after `date`, the last day of the forecast shown. */
+export const dueAfter = (cards: StudyCard[], date: string): number => cards.filter((c) => localDate(c.fsrs.due) > date).length
+
 export interface Accuracy {
   answers: number
   correct: number
