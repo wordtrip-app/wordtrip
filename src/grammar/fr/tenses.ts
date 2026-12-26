@@ -78,7 +78,7 @@ const MARKERS: Record<Generated, [string, string][]> = {
   imparfait: [['Avant,', 'Antes,'], ['À cette époque,', 'Naquela época,'], ['À l\'époque du lycée,', 'Na época da escola,']],
   futur: [['Demain,', 'Amanhã,'], ['Un jour,', 'Um dia,'], ['L\'année prochaine,', 'No ano que vem,']],
   subjonctif: [['Il faut que', 'É preciso que'], ['Il est important que', 'É importante que'], ['Il est possible que', 'É possível que']],
-  conditionnel: [['Avec plus de temps,', 'Com mais tempo,'], ['Avec plus d\'argent,', 'Com mais dinheiro,'], ['Dans ce cas,', 'Nesse caso,']],
+  conditionnel: [['Avec plus de temps,', 'Com mais tempo,'], ['Dans un monde idéal,', 'Num mundo ideal,'], ['Dans ce cas,', 'Nesse caso,']],
 }
 
 const AVOIR = conjugate('avoir')!.present

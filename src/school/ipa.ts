@@ -1,11 +1,11 @@
 // Pronunciation (IPA) of every Autoescola item, American and British.
 // A single string means both accents say it the same way.
 import { spanishIpa } from '../content/es/ipa.ts'
-import { frenchIpa } from '../content/fr/ipa.ts'
 import type { Accent } from '../db/db.ts'
 import { isFrench, isSpanish } from '../language.ts'
 import { LETTER_NAMES } from './es/lessons.ts'
 import { FRENCH_LETTERS, FRENCH_LETTER_SPEECH } from './fr/lessons.ts'
+import { numbersIpa } from '../numbers/fr/ipa.ts'
 
 type Ipa = string | [us: string, uk: string]
 
@@ -75,7 +75,7 @@ export function schoolSpeech(en: string, accent: Accent): string {
 /** The item's pronunciation between slashes in the chosen accent, or undefined if we don't have it. */
 export function schoolIpa(en: string, accent: Accent): string | undefined {
   if (isSpanish) return `/${spanishIpa(schoolSpeech(en, accent).replace('…', ''), accent === 'UK' ? 'spain' : 'latin')}/`
-  if (isFrench) return `/${FRENCH_LETTERS[en] ?? frenchIpa(en, accent === 'UK' ? 'quebec' : 'france')}/`
+  if (isFrench) return `/${FRENCH_LETTERS[en] ?? numbersIpa(en.replace('…', ''), accent === 'UK' ? 'quebec' : 'france')}/`
   const ipa = en.length === 1 ? LETTERS[en] : WORDS[en]
   if (!ipa) return undefined
   return `/${typeof ipa === 'string' ? ipa : ipa[accent === 'UK' ? 1 : 0]}/`

@@ -1,8 +1,9 @@
 import { createEmptyCard, Rating } from 'ts-fsrs'
 import type { Accent, IpaCard } from '../db/db.ts'
 import { scheduleFsrs } from '../study/scheduler.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SPANISH_CONFUSABLE } from './es/sounds.ts'
+import { FRENCH_CONFUSABLE } from './fr/sounds.ts'
 import { MINIMAL_PAIRS, soundById, SOUNDS, type Example, type Sound } from './sounds.ts'
 
 // Ear training with spaced repetition: every IPA sound is a card scheduled by FSRS.
@@ -21,7 +22,7 @@ const ENGLISH_CONFUSABLE: Record<string, string[]> = {
   'p-k': ['t-d'], s: ['z', 'sh', 'th-voiceless'], z: ['s', 'zh'],
 }
 
-export const CONFUSABLE = isSpanish ? SPANISH_CONFUSABLE : ENGLISH_CONFUSABLE
+export const CONFUSABLE = byLanguage({ en: ENGLISH_CONFUSABLE, es: SPANISH_CONFUSABLE, fr: FRENCH_CONFUSABLE })
 
 export const NEW_SOUNDS_PER_SESSION = 4
 export const SESSION_SIZE = 10

@@ -13,6 +13,7 @@ import { WORD_IPA } from '../src/content/en/wordIpa.ts'
 import { packs as spanishPacks } from '../src/content/es/packs/index.ts'
 import { packs as frenchPacks } from '../src/content/fr/packs/index.ts'
 import { wildcards as spanishWildcards } from '../src/content/es/wildcards/index.ts'
+import { wildcards as frenchWildcards } from '../src/content/fr/wildcards/index.ts'
 import { loadCourse } from '../src/content/course.ts'
 import { cmuToUs, readCmu } from './cmu.mjs'
 
@@ -124,7 +125,7 @@ async function citySenses(language) {
 
 const tableOf = (senses) => new Map(senses.flatMap((sense) => englishParts(sense.english).map((part) => [part, partIpa(part)])))
 const spanish = tableOf([...(await citySenses('es')), ...spanishPacks.flatMap((p) => p.senses), ...spanishWildcards.flatMap((c) => c.senses)])
-const french = tableOf([...(await citySenses('fr')), ...frenchPacks.flatMap((p) => p.senses)])
+const french = tableOf([...(await citySenses('fr')), ...frenchPacks.flatMap((p) => p.senses), ...frenchWildcards.flatMap((c) => c.senses)])
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 

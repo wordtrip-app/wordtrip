@@ -1,6 +1,6 @@
 import type { SchoolLesson } from '../db/db.ts'
 import { reached, type Milestone, type TripState } from '../game/features.ts'
-import { isSpanish, routeId } from '../language.ts'
+import { byLanguage, isSpanish, routeId } from '../language.ts'
 import { words, type DictationItem } from './dictation.ts'
 
 // The dictation trail: eight stages from short sentences to two sentences in a row, each one
@@ -73,7 +73,20 @@ const SPANISH_CHANGES: Record<string, Partial<DictationStage>> = {
   long: { about: 'Frases de 9 palavras ou mais. Dica: escreva em pedaços, ouvindo de novo.', fits: (d) => count(d) >= 9 },
 }
 
-export const STAGES = isSpanish ? ENGLISH_STAGES.map((s) => ({ ...s, ...SPANISH_CHANGES[s.id] })).map((s) => ({ ...s, opens: routeId(s.opens) })) : ENGLISH_STAGES
+/** The stages that change in French: the same lengths as in Spanish, and contractions of its own (j'ai, l'hôtel). */
+const FRENCH_CHANGES: Record<string, Partial<DictationStage>> = {
+  medium: SPANISH_CHANGES.medium,
+  contractions: {
+    about: "j'ai, c'est, l'hôtel, qu'il… Antes de vogal, a palavrinha encurta e gruda na outra: no áudio, as duas são uma só. Escreva com o apóstrofo.",
+    fits: (d) => /(?:^|[\s-])(?:[cdjlmnst]|(?:jus|lors|puis|quel)?qu)['’]/i.test(d.text) && count(d) <= 12,
+  },
+  long: SPANISH_CHANGES.long,
+}
+
+/** The English stages with a course's own changes, recommended at the same points of its route. */
+const adapted = (changes: Record<string, Partial<DictationStage>>) => ENGLISH_STAGES.map((s) => ({ ...s, ...changes[s.id] })).map((s) => ({ ...s, opens: routeId(s.opens) }))
+
+export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: adapted(SPANISH_CHANGES), fr: adapted(FRENCH_CHANGES) })
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 8
