@@ -261,11 +261,11 @@ const VERBS: Record<string, VerbSpec> = {
   déclarer: {}, consulter: {}, apaiser: {}, ratifier: {}, insister: {}, reformuler: {}, échauffer: {}, étirer: {}, participer: {}, remporter: {},
   surpasser: {}, persister: {}, qualifier: {}, encourager: {}, improviser: {}, composer: {}, emprisonner: {}, gémir: {}, brancher: {}, tartiner: {},
   affiner: {}, mûrir: {}, moisir: {}, râper: {}, virer: {}, multiplier: {}, diviser: {}, retirer: {}, enquêter: {}, interroger: {}, nier: {},
-  élucider: {}, brouiller: {}, bombarder: {}, envahir: {}, capituler: {}, fermenter: {}, trinquer: {}, survoler: {}, ravitailler: {},
+  élucider: {}, brouiller: {}, bombarder: {}, envahir: {}, capituler: {}, fermenter: {}, décapsuler: {}, survoler: {}, ravitailler: {},
   expérimenter: {}, agrandir: {}, démontrer: {}, calculer: {}, gouverner: {}, voter: {}, déballer: {}, empiler: {}, entasser: {}, astiquer: {},
   bricoler: {}, chiner: {}, taper: {}, plaider: {}, acquitter: {}, garantir: {}, égaliser: {}, discriminer: {}, neutraliser: {}, saisir: {},
   rénover: {}, percher: {}, héberger: {}, grincer: {}, miroiter: {}, installer: {}, remonter: {}, mijoter: {}, hacher: {}, assaisonner: {},
-  rôtir: {}, pétrir: {}, farcir: {}, déguster: {}, mixer: {}, flamber: {}, bouffer: {}, encorder: {}, chuter: {}, réanimer: {}, dégager: {},
+  rôtir: {}, pétrir: {}, farcir: {}, déguster: {}, mixer: {}, flamber: {}, piger: {}, encorder: {}, chuter: {}, réanimer: {}, dégager: {},
   grelotter: {}, hisser: {}, coincer: {}, baigner: {}, rajeunir: {}, maigrir: {}, grossir: {}, soulager: {}, saigner: {}, dribbler: {}, amarrer: {},
   insulter: {}, bousculer: {}, savonner: {}, rincer: {}, chambrer: {}, embêter: {}, distiller: {}, butiner: {}, bourdonner: {}, parfumer: {},
   éclore: { present: ['éclos', 'éclos', 'éclot', 'éclosons', 'éclosez', 'éclosent'], participe: 'éclos', etre: true },
@@ -293,6 +293,10 @@ const VERBS: Record<string, VerbSpec> = {
   renouveler: { mute: 'renouvell' }, moissonner: {}, panser: {}, instruire: likeConduire('instrui'), réfugier: {}, submerger: {}, ravager: {}, lamenter: {},
   bouillir: { present: ['bous', 'bous', 'bout', 'bouillons', 'bouillez', 'bouillent'] }, émincer: {}, saupoudrer: {}, égoutter: {}, bouder: {}, énerver: {}, râler: {}, accoucher: {},
   larguer: {},
+  étouffer: {}, évanouir: {}, hospitaliser: {}, postuler: {}, démissionner: {},
+  visser: {}, dévisser: {}, serrer: {}, desserrer: {}, souder: {}, poncer: {}, redoubler: {}, réviser: {}, tutoyer: { mute: 'tutoi' },
+  cliquer: {}, connecter: {}, télécharger: {}, sauvegarder: {}, supprimer: {}, redémarrer: {}, imprimer: {}, endetter: {},
+  piger: {}, barrer: {}, marrer: {}, désabonner: {}, liker: {}, taguer: {}, clavarder: {}, harceler: { mute: 'harcèl' }, ghoster: {}, divulgâcher: {}, décapsuler: {}, tituber: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */

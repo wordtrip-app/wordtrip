@@ -75,6 +75,11 @@ const OVERRIDES = {
   'brown-haired': 'ˈbraʊnˌherd', 'self-service': 'ˌselfˈsɝːvɪs',
   gladness: 'ˈɡlædnəs', firmament: 'ˈfɝːməmənt', turtledove: 'ˈtɝːt̬əlˌdʌv', cooktop: 'ˈkʊkˌtɑːp',
   kippah: 'ˈkɪpə', headscarf: 'ˈhedˌskɑːrf', croquembouche: 'ˌkroʊkəmˈbuːʃ',
+  breaststroke: 'ˈbreststroʊk',
+  'note-taking': 'ˈnoʊtˌteɪkɪŋ', multipack: 'ˈmʌltiˌpæk', 'in-flight': 'ˌɪnˈflaɪt', 'long-haul': 'ˈlɔːŋˌhɔːl', airsickness: 'ˈerˌsɪknəs', 'hot-air': 'ˌhɑːtˈer',
+  Bonhomme: 'bɔːˈnʌm', 'Saint-Jean-Baptiste': 'ˌsæ̃ʒɑ̃bæˈtiːst', "firefighters'": 'ˈfaɪərˌfaɪtərz', alphorn: 'ˈælpˌhɔːrn', transhumance: 'trænzˈhjuːməns', Provençal: 'ˌproʊvɑːnˈsɑːl', Tabaski: 'təˈbæski', Vaval: 'vəˈvɑːl', zouk: 'zuːk', chapped: 'tʃæpt', toilette: 'twɑːˈlɛt', 'touch-up': 'ˈtʌtʃˌʌp', gendarmerie: 'ʒɑːnˈdɑːrməri',
+  meh: 'mɛ', 'okey-doke': 'ˌoʊkiˈdoʊk', 'skip-the-line': 'ˌskɪpðəˈlaɪn', 'horse-drawn': 'ˈhɔːrsˌdrɔːn', 'how-to': 'ˈhaʊˌtuː', César: 'seɪˈzɑːr', 'mouth-watering': 'ˈmaʊθˌwɔːtərɪŋ', 'knee-high': 'ˌniːˈhaɪ', beetroot: 'ˈbiːtˌruːt', 'half-pint': 'ˌhæfˈpaɪnt', funfair: 'ˈfʌnˌfɛr',
+  uncap: 'ʌnˈkæp',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 
