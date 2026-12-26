@@ -16,13 +16,17 @@ import { featuresOpenedBy, tripState } from '../../game/features.ts'
 import { FRENCH_EDITS } from '../../manual/french.ts'
 import { MANUAL } from '../../manual/topics.ts'
 import source from '../../manual/topics.ts?raw'
+import { dictationPacks } from '../../dictation/packs.ts'
 import { checkAnswer } from '../../study/answer.ts'
 import { errorKind, topicOfMistake } from '../../study/errorKind.ts'
 import { grammarTip } from '../../study/grammarTip.ts'
+import { blankOptions, blankStarts, passageVerses, ptWithBlanks, verseNumbers } from '../../study/passage.ts'
 import { distractors } from '../../study/session.ts'
 import { isCardSynonym } from '../../study/synonym.ts'
 import { countryOf } from '../countries.ts'
 import { allCities } from '../en/journey.ts'
+import { packs as englishPacks } from '../en/packs/index.ts'
+import { SHOP_DECKS } from '../en/whoami/shop.ts'
 import { englishIpa, englishParts } from '../es/english.ts'
 import { spanishCities } from '../es/journey.ts'
 import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
@@ -41,7 +45,7 @@ describe('the French course', () => {
   it('serves only French content, in a database of its own', () => {
     expect(DB_NAME).toBe('wordtrip-fr-dev')
     expect(allSenses().every((s) => s.id.startsWith('fr:'))).toBe(true)
-    expect([...packs, ...wildcards]).toEqual([])
+    expect(wildcards).toEqual([])
   })
   it('plans 80 cities in legs of the English size, none of them on the other routes', () => {
     expect(cities.map((c) => c.number)).toEqual(Array.from({ length: 80 }, (_, i) => i + 1))
@@ -140,6 +144,97 @@ describe('French cards', () => {
   })
   it('shows the short form in one of the sentences of a word that has it', () => {
     for (const lemma of ['je', 'parce que']) expect(sense(lemma).examples.some((e) => e.answer.endsWith("'")), lemma).toBe(true)
+  })
+})
+
+describe('French shop packs', () => {
+  const all = packs.flatMap((p) => p.senses)
+  const words = all.filter((s) => s.kind !== 'passage')
+  const passages = all.filter((s) => s.kind === 'passage')
+  const tokens = (t: string) => t.toLowerCase().replace(/’/g, "'").split(/[^\p{L}_'-]+|(?<=')/u).filter(Boolean)
+
+  it('has packs of 30 words, with the slug, shelf and theme of an English pack', () => {
+    for (const p of packs) {
+      const english = englishPacks.find((e) => e.id.replace('en:', 'fr:') === p.id)
+      expect(english, p.id).toBeTruthy()
+      expect([p.shelf, p.theme, p.icon], p.id).toEqual([english!.shelf, english!.theme, english!.icon])
+      expect(p.senses, p.id).toHaveLength(30)
+      expect(p.devOnly, p.id).toBe(true)
+      for (const text of [p.title, p.subtitle, p.about, p.souvenir.icon, p.souvenir.name, p.boss.icon, p.boss.name, p.boss.about]) expect(text, p.id).toBeTruthy()
+      expect(`${p.about} ${p.boss.about}`, p.id).not.toMatch(/inglês|espanhol/)
+    }
+    expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
+    // The decks and the themed dictations come with later stages.
+    expect([...SHOP_DECKS, ...dictationPacks]).toEqual([])
+  })
+  it('teaches words that are neither on the route nor in another pack', () => {
+    const route = new Set([...senses, ...phases.flatMap((p) => p.phrases ?? [])].map((s) => s.lemma.toLowerCase()))
+    expect(words.filter((s) => route.has(s.lemma.toLowerCase())).map((s) => s.lemma)).toEqual([])
+    expect(words.map((s) => s.lemma.toLowerCase()).filter((l, i, list) => list.indexOf(l) !== i)).toEqual([])
+    expect(new Set([...senses, ...all].map((s) => s.id)).size).toBe(senses.length + all.length)
+  })
+  it.each(words.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    for (const field of [s.definition, s.definitionPt, s.translationPt, s.english, s.ipaUS, s.ipaUK]) expect(field).toBeTruthy()
+    expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
+    if (s.pos === 'noun') expect(s.gender).toBeTruthy()
+    if (s.pos === 'verb') for (const v of [s.lemma, ...s.synonyms]) expect(conjugate(v), v).not.toBeNull()
+    expect(s.examples).toHaveLength(1)
+    const [e] = s.examples
+    expect(e.text.split('____')).toHaveLength(2)
+    expect(e.text).not.toMatch(/\d/)
+    expect(e.pt).toBeTruthy()
+    const answer = e.answer.toLowerCase()
+    expect(answer === s.lemma.toLowerCase() || frenchSlot(s.lemma, answer) !== null, `${e.answer} is a form of ${s.lemma}`).toBe(true)
+    for (const text of [s.definition, e.text]) expect(tokens(text).filter((w) => w === s.lemma.toLowerCase() || w === answer), text).toEqual([])
+    const wrong = distractors(s, allSenses(), Math.random, e).map((w) => w.toLowerCase())
+    expect(new Set([...wrong, answer]).size).toBe(4)
+    const start = startAfter(e.text.split('____')[0])
+    if (start) for (const w of [...wrong, answer]) expect(elides(w), `${e.text}: ${w}`).toBe(start === 'vowel')
+  })
+  it.each(all.map((s) => [s.id, s] as const))('explains %s, briefly', (_id, s) => {
+    const { lead, blocks } = s.explanation!
+    expect(lead).toBeTruthy()
+    expect(blocks.length).toBeLessThanOrEqual(1)
+    for (const { title, text, rows } of blocks) {
+      expect(title && text).toBeTruthy()
+      expect(rows.length).toBeGreaterThanOrEqual(1)
+    }
+    for (const text of [lead, ...blocks.flatMap((b) => [b.title, b.text, ...b.rows.map(([french]) => french)])]) {
+      expect(text.split('**').length % 2, text).toBe(1)
+      expect(text).not.toMatch(/[[\]|]/)
+    }
+  })
+  it('leaves the answers of every Bible passage out of its translation until the card is answered', () => {
+    for (const { passage: p } of passages) expect(passageVerses(p!).filter((v) => v.pt).map((v) => v.number), p!.reference).toEqual(verseNumbers(p!.reference))
+    const open = passages.filter(({ passage: p }) => p!.blanks.some((b) => !b.ptWords || ptWithBlanks({ ...p!, blanks: [b] }) === p!.pt))
+    expect(open.map((s) => s.id)).toEqual([])
+  })
+  it.each(passages.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    const p = s.passage!
+    for (const field of [p.reference, p.referencePt, p.text, p.pt, s.english, s.definition]) expect(field).toBeTruthy()
+    expect(englishIpa(s.english!)).toBeTruthy()
+    // The version used says Yahweh; the cards say "le Seigneur".
+    expect(`${p.text} ${p.pt}`).not.toMatch(/Yahweh/i)
+    if (s.pos === 'verb') expect(conjugate(s.lemma)).not.toBeNull()
+    const [fresh] = p.blanks
+    expect(fresh.isNew).toBe(true)
+    const answer = fresh.answer.toLowerCase()
+    expect(answer === s.lemma.toLowerCase() || frenchSlot(s.lemma, answer) !== null, `${answer} is a form of ${s.lemma}`).toBe(true)
+    expect(blankStarts(p).every((at) => at >= 0)).toBe(true)
+    // Each blank's word is in the text only once, so the text never gives it away.
+    for (const b of p.blanks) {
+      expect(tokens(p.text).filter((w) => w === b.answer.toLowerCase()), b.answer).toHaveLength(1)
+      expect(tokens(b.meaning!), b.answer).not.toContain(b.answer.toLowerCase())
+      expect(new Set(blankOptions(b, passages.flatMap((x) => x.passage!.blanks.map((y) => y.answer)))).size).toBe(4)
+    }
+  })
+  it('never repeats a Bible passage or its new word', () => {
+    expect(new Set(passages.map((s) => s.passage!.reference)).size).toBe(passages.length)
+    expect(new Set(passages.map((s) => s.lemma)).size).toBe(passages.length)
+  })
+  it('knows the plural of compound nouns', () => {
+    expect(['belle-mère', 'jeu vidéo', 'station-service', 'coup de sifflet', 'demi-finale', 'chou-fleur', 'rond-point', 'pain au chocolat'].map(frenchPlural))
+      .toEqual(['belles-mères', 'jeux vidéo', 'stations-service', 'coups de sifflet', 'demi-finales', 'choux-fleurs', 'ronds-points', 'pains au chocolat'])
   })
 })
 

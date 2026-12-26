@@ -12,6 +12,8 @@ const PLURAL: Record<string, string> = {
   caillou: 'cailloux', hibou: 'hiboux', joujou: 'joujoux', pneu: 'pneus', bleu: 'bleus', bal: 'bals', festival: 'festivals', carnaval: 'carnavals', final: 'finals', banal: 'banals', étal: 'étals', naval: 'navals', fatal: 'fatals',
   'grand-mère': 'grands-mères', 'grand-père': 'grands-pères', tout: 'tous', "aujourd'hui": "aujourd'hui",
   vœu: 'vœux',   'grand-duc': 'grands-ducs', 'maréchal-ferrant': 'maréchaux-ferrants', 'pont-levis': 'ponts-levis', 'arc-boutant': 'arcs-boutants', "chef-d'œuvre": "chefs-d'œuvre", 'longue-vue': 'longues-vues', 'coffre-fort': 'coffres-forts',
+  'belle-mère': 'belles-mères', 'beau-père': 'beaux-pères', 'beau-frère': 'beaux-frères', 'belle-sœur': 'belles-sœurs', 'belle-fille': 'belles-filles', 'petit-fils': 'petits-fils', 'petite-fille': 'petites-filles',
+  'chou-fleur': 'choux-fleurs', 'hors-jeu': 'hors-jeu', 'rond-point': 'ronds-points', 'aller-retour': 'allers-retours', 'station-service': 'stations-service', 'jeu vidéo': 'jeux vidéo', "boucle d'oreille": "boucles d'oreilles",
 }
 
 /** Plural: maison → maisons, bateau → bateaux, journal → journaux, temps → temps; salle de bains → salles de bains. */
@@ -30,9 +32,12 @@ export function frenchPlural(word: string): string {
 
 /** Nouns used only in the singular. */
 export const COLLECTIVE = new Set<string>(['faim', 'soif', 'santé', 'paix', 'sang', 'avenir', 'justice', 'poussière', 'chaleur', 'enfance', 'jeunesse', 'bonheur', 'confiance', 'courage', 'gloire', 'magie',
-  'indépendance', 'luxe', 'or', 'nord', 'repos', 'ail', 'beurre', 'farine', 'poivre', 'miel'])
+  'indépendance', 'luxe', 'or', 'nord', 'repos', 'ail', 'beurre', 'farine', 'poivre', 'miel',
+  // Shop packs.
+  'foot', 'pétanque', 'tricot', 'bricolage', 'jardinage', 'couture', 'pêche à la ligne', 'photographie', 'bénévolat', 'cache-cache', 'baby-foot', 'dressage', 'seigle', 'variété', 'encens', 'carême', 'Pâques', 'Vendredi saint', 'miséricorde', 'Saint-Valentin', 'Toussaint',
+  'covoiturage', 'autostop'])
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set<string>(['gens', 'vacances', 'lunettes', 'jumelles'])
+export const PLURAL_ONLY = new Set<string>(['gens', 'vacances', 'lunettes', 'jumelles', 'prolongations', 'moustaches', 'mots croisés', 'petits pois', 'écouteurs', 'paroles', 'coulisses', 'tourtereaux', 'tongs', 'ténèbres'])
 
 const FEMININE: Record<string, string> = {
   beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille', bon: 'bonne', bref: 'brève', joueur: 'joueuse', menteur: 'menteuse', malin: 'maligne', bénin: 'bénigne', blanc: 'blanche', long: 'longue', frais: 'fraîche', doux: 'douce', faux: 'fausse', roux: 'rousse',

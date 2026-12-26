@@ -880,6 +880,7 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
             <p className="definition-after"><TappableText text={sense.definition} onWord={setLookup} /></p>
             <p className="pt-line">{sense.definitionPt}</p>
           </div>
+          <ExplanationFold sense={sense} accent={accent} />
           {(sense.forms || sense.pos === 'noun' || sense.pos === 'adjective') && (
             <details className="more-word">
               <summary>Mais sobre a palavra</summary>

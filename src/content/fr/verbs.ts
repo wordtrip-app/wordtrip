@@ -283,6 +283,9 @@ const VERBS: Record<string, VerbSpec> = {
   acheminer: {}, vanter: {}, épuiser: {}, perfectionner: {}, évoluer: {}, confirmer: {}, sonder: {}, camoufler: {}, infiltrer: {}, moderniser: {},
   déplorer: {}, réviser: {}, combiner: {}, annuler: {}, planifier: {}, effectuer: {}, préciser: {}, soutirer: {}, fuser: {}, entamer: {},
   exécuter: {}, compenser: {}, estomper: {}, hausser: {}, baisser: {},
+  // Shop packs.
+  aboyer: { mute: 'aboi' }, ronronner: {}, miauler: {}, adopter: {}, simuler: {}, éliminer: {}, gâter: {}, collectionner: {}, jongler: {}, fredonner: {}, fiancer: {}, rougir: {},
+  réconcilier: {}, plaquer: {}, larguer: {}, communier: {}, vomir: {}, bâiller: {}, composter: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */

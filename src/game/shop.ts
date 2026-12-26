@@ -1,3 +1,4 @@
+import { byLanguage } from '../language.ts'
 import type { Cefr, Pack, Shelf } from '../content/types.ts'
 import { cities, packs } from '../content/index.ts'
 import { legStartKm } from './km.ts'
@@ -38,8 +39,8 @@ export const SHELVES: ShelfInfo[] = [
 export const COMING_SOON: Record<Shelf, string[]> = {
   basic: [],
   daily: [],
-  special: [],
-  premium: [],
+  special: byLanguage({ en: [], es: [], fr: ['pacotes novos'] }),
+  premium: byLanguage({ en: [], es: [], fr: ['pacotes novos'] }),
 }
 
 /** The spare tire ("estepe"): covers one missed day so the streak is not lost. */

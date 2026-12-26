@@ -11,6 +11,7 @@ import { readdirSync, writeFileSync } from 'node:fs'
 import { englishParts } from '../src/content/es/english.ts'
 import { WORD_IPA } from '../src/content/en/wordIpa.ts'
 import { packs as spanishPacks } from '../src/content/es/packs/index.ts'
+import { packs as frenchPacks } from '../src/content/fr/packs/index.ts'
 import { wildcards as spanishWildcards } from '../src/content/es/wildcards/index.ts'
 import { loadCourse } from '../src/content/course.ts'
 import { cmuToUs, readCmu } from './cmu.mjs'
@@ -67,6 +68,7 @@ const OVERRIDES = {
   'alcohol-free': 'ˌælkəhɑːlˈfriː', 'go-karting': 'ˈɡoʊˌkɑːrtɪŋ', "optician's": 'ɑːpˈtɪʃənz', "cleaner's": 'ˈkliːnɚz', beatitude: 'biˈætɪˌtuːd', syllogism: 'ˈsɪləˌdʒɪzəm',
   counterargument: 'ˈkaʊntɚˌɑːrɡjəmənt', prehistory: 'ˌpriːˈhɪstəri', caliphate: 'ˈkælɪˌfeɪt', reconquest: 'riːˈkɑːŋkwest', conquistador: 'kɑːŋˈkiːstəˌdɔːr', skydiver: 'ˈskaɪˌdaɪvɚ',
   audiobook: 'ˈɔːdioʊˌbʊk', bow: 'boʊ', transfer: 'ˈtrænsfɝː', subject: 'ˈsʌbdʒɪkt', 'to leave on read': 'liːv ɑːn red', 'public address system': 'ˌpʌblɪk əˈdres ˌsɪstəm',
+  'throw-in': 'ˈθroʊ ɪn', pétanque: 'peɪˈtɑːŋk', 'hide-and-seek': 'ˌhaɪdnˈsiːk', 'flip-flops': 'ˈflɪpˌflɑːps', tracksuit: 'ˈtrækˌsuːt', 'skin-tight': 'ˌskɪnˈtaɪt', candlelit: 'ˈkændəlˌlɪt', carpooling: 'ˈkɑːrˌpuːlɪŋ', sacristan: 'ˈsækrɪstən',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 
@@ -106,7 +108,7 @@ async function citySenses(language) {
 
 const tableOf = (senses) => new Map(senses.flatMap((sense) => englishParts(sense.english).map((part) => [part, partIpa(part)])))
 const spanish = tableOf([...(await citySenses('es')), ...spanishPacks.flatMap((p) => p.senses), ...spanishWildcards.flatMap((c) => c.senses)])
-const french = tableOf(await citySenses('fr'))
+const french = tableOf([...(await citySenses('fr')), ...frenchPacks.flatMap((p) => p.senses)])
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 
