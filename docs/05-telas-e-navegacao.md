@@ -200,7 +200,7 @@ Topo: **🧭 Acumulado histórico**. Depois, blocos retráteis. **Todos começam
 🚦 Suas palavras · 🔥 Constância (com botão de compartilhar o resumo da semana) · ⏱️ Tempo de
 estudo (7 dias, com a linha tracejada da média histórica e, embaixo, a média dos dias de estudo
 dos últimos 7 × a histórica e a diferença em minutos; `studyAverages` em `game/stats.ts`: as duas
-contam só os dias com estudo, para uma parada longa não puxar a média para baixo) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
+contam só os dias com estudo, para uma parada longa não puxar a média para baixo) · 📅 Revisões dos próximos dias (7, 30 ou 60) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📚 Tamanho do vocabulário · ⛽ Extrato do combustível ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
 - ⏱️ Tempo de estudo: a linha da média é sólida (sem transparência) e sem rótulo; tocar no gráfico
@@ -289,7 +289,12 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
   soma por origem (`forecastOrigins` + `wordOrigin`: 📍 cidade, prateleira da lojinha, 🃏
   Palavras-coringa, 📓 Diário de bordo), da maior para a menor, **sem nomear palavras** (a revisão
   continua surpresa). Hoje inclui as atrasadas e a linha "35 no plano de hoje · 13 ficam para
-  amanhã"; amanhã ganha "➕ Que não couberam hoje". Tocar de novo fecha.
+  amanhã"; amanhã ganha "➕ Que não couberam hoje". Tocar de novo fecha. As pílulas **7 | 30 | 60
+  dias** (7 ao entrar) trocam as barras por um calendário como o da Constância: um quadrado por dia,
+  semanas em colunas, segunda a domingo, hoje com contorno. Quanto mais escuro, mais revisões; os 4
+  tons dividem os dias com revisão em quartos (`heatShades`), para os primeiros dias, sempre cheios,
+  não apagarem os outros. Em 30 dias o número aparece no quadrado. Tocar abre "15/01 · em 20 dias · 6
+  revisões" com a mesma soma por origem. No fim, "Depois desses 60 dias: N palavras" (`dueAfter`).
 - 🧗 Palavras mais difíceis: até **30** (respostas erradas do histórico, provas incluídas, sem erros de forma; cada erro
   conta uma vez), em sub-retráteis por tema (primeiro tema da palavra). Dentro do tema: 🔴 primeiro,
   depois mais erros (`worstFirst`). O tema fica no lugar da sua primeira palavra; no empate, vale a
