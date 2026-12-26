@@ -1,6 +1,7 @@
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { CONVERSIONS } from './conversions.ts'
 import { SPANISH_DECKS } from './es/deck.ts'
+import { FRENCH_DECKS } from './fr/deck.ts'
 import { guideOf, type GuideId } from './guides.ts'
 import { mainWords } from './ways.ts'
 import { casualPrice, dateToWords, formatPrice, MONTHS_PT, numberToWords, priceToWords, timeToWords, yearToWords } from './words.ts'
@@ -378,4 +379,4 @@ const ENGLISH_DECKS: Record<string, (uk: boolean) => DeckItem[]> = {
   numbers1, numbers2, times: () => times(), dates: dates1, years, prices, measures, conversions: () => CONVERSIONS, math1, math2, geometry,
 }
 
-export const DECKS = isSpanish ? SPANISH_DECKS : ENGLISH_DECKS
+export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS })

@@ -3,9 +3,10 @@ import type { SchoolLesson } from '../db/db.ts'
 import { countsForBoss, lightOf } from '../study/scheduler.ts'
 import { DECKS, type AskMode, type DeckItem } from './deck.ts'
 import { SPANISH_STAGE_TEXTS } from './es/trail.ts'
+import { FRENCH_STAGE_TEXTS } from './fr/trail.ts'
 import type { Category, Exercise } from './exercises.ts'
 import { mainWords, withoutResult } from './ways.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { byLanguage, COURSE } from '../language.ts'
 
 // The numbers trail: six challenges with ten levels in all, each level a deck of 30 cards with its own traffic light (like a shop
 // pack). Training goes through the whole deck; when 80% of it is yellow or green, the stage's mini
@@ -57,8 +58,9 @@ const ENGLISH_STAGES: NumberStage[] = [
     gate: { cefr: 'B1', km: 15000, text: 'chegar ao B1 (depois da fronteira da América do Sul) ou ter 15.000 km' } },
 ]
 
-/** The stages are the same in both courses; the Spanish one describes them in its own words. */
-export const NUMBER_STAGES = isSpanish ? ENGLISH_STAGES.map((s) => ({ ...s, ...SPANISH_STAGE_TEXTS[s.id] })) : ENGLISH_STAGES
+/** The stages are the same in every course; the Spanish and the French ones describe them in their own words. */
+const STAGE_TEXTS: Record<string, { name?: string; about?: string }> = byLanguage({ en: {}, es: SPANISH_STAGE_TEXTS, fr: FRENCH_STAGE_TEXTS })
+export const NUMBER_STAGES: NumberStage[] = ENGLISH_STAGES.map((s) => ({ ...s, ...STAGE_TEXTS[s.id] }))
 
 /**
  * The challenges of the trail page, each a folding block with its levels inside. The advanced box

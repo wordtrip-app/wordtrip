@@ -1,4 +1,4 @@
-import { isSpanish } from '../language.ts'
+import { isEnglish } from '../language.ts'
 
 // Whole numbers in Portuguese words, shown under the English answer as its translation.
 
@@ -39,8 +39,8 @@ export function numberToPortuguese(n: number): string {
 
 /** The translation of a card whose answer is a whole number ("1,000" or "1985"), if it is one. */
 export function portugueseFor(shown: string): string | undefined {
-  // Spanish cards write the thousands with a point, as in Brazil.
-  const clean = isSpanish ? shown.trim().replace(/\.(?=\d{3}(\.|$))/g, ',') : shown.trim()
+  // Spanish cards write the thousands with a point, as in Brazil, and French ones with a space.
+  const clean = isEnglish ? shown.trim() : shown.trim().replace(/[.\u00a0](?=\d{3}([.\u00a0]|$))/g, ',')
   if (!/^\d{1,3}(,\d{3})*$|^\d+$/.test(clean)) return undefined
   return numberToPortuguese(Number(clean.replace(/,/g, '')))
 }
