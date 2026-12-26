@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.244 | 26/12 | #330 | Conteúdo | Modo desenvolvedor: trecho A2 do italiano completo, com as cidades 13 a 24 (dos Esteros del Iberá a Fremantle, 600 palavras com Explicação, 15 frases do dia a dia, chefões e curiosidades) e a Aduana do porto de Fremantle |
 | 1.243 | 26/12 | #329 | Conteúdo | Modo desenvolvedor: trecho A1 do italiano completo, com as cidades 2 a 12 (de Santa Teresa a São Miguel das Missões, 550 palavras com Explicação, chefões e curiosidades) e a Aduana da ponte de São Borja |
 | 1.242 | 26/12 | #328 | Novidade | Modo desenvolvedor: começo do curso de italiano, com a rota de 80 cidades até o Coliseu e a cidade 1 (50 palavras com Explicação curta, conjugação, gênero, artigos e IPA). Um sotaque só, e letra dupla esquecida vale "Quase" |
 | 1.241 | 26/12 | #327 | Conteúdo | Modo desenvolvedor: Painel do motorhome e jogo Qui suis-je ? do francês: 13 baralhos (390 cartas), Oficina com 600 âncoras, Diário, Porta-luvas, Passeio, Caravana, duelo, Rádio com 14 estações, 3 ditados temáticos, VIP, Sobre e dicionário offline (43 mil palavras) |

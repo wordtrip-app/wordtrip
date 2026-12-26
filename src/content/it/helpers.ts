@@ -68,3 +68,39 @@ export const italianSense = (cefr: Cefr) => (lemma: string, pos: PartOfSpeech, f
     explanation: f.explanation,
   }
 }
+
+interface ItalianPhraseFields {
+  /** When the phrase is used, in Italian. */
+  definition: string
+  /** The situation in Portuguese, shown from the start. */
+  definitionPt: string
+  translationPt: string
+  english: string
+  /** The phrase in a sentence: the blank is one word of the phrase, with its own three wrong options. */
+  example: Omit<GapSentence, 'tense'> & { wrong: string[] }
+  explanation: Explanation
+  topics: Topic[]
+}
+
+/** An everyday phrase, with an id like `it:phr:buon-viaggio`. */
+export const italianPhrase = (cefr: Cefr) => (text: string, f: ItalianPhraseFields): Sense => {
+  const key = italianSlug(text)
+  const ipa = italianIpa(text)
+  return {
+    id: `it:phr:${key}`,
+    familyId: `it:fam:phr:${key}`,
+    lemma: text, pos: 'expression', cefr,
+    ipaUS: ipa,
+    ipaUK: ipa,
+    definition: f.definition,
+    definitionPt: f.definitionPt,
+    translationPt: f.translationPt,
+    english: f.english,
+    examples: [f.example],
+    synonyms: [],
+    topics: f.topics,
+    area: 'general',
+    kind: 'phrase',
+    explanation: f.explanation,
+  }
+}

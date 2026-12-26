@@ -125,6 +125,28 @@ describe('Italian cards', () => {
   })
 })
 
+describe('Italian phrases', () => {
+  const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
+  const phrases = phases.flatMap((p) => p.phrases ?? [])
+
+  it('come in fives in the last three A2 cities, with ids of their own', () => {
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.number >= 22 ? 5 : 0)
+    expect(new Set([...senses, ...phrases].map((s) => s.id)).size).toBe(senses.length + phrases.length)
+  })
+  it.each(phrases.map((s) => [s.lemma, s] as const))('%s', (_text, s) => {
+    const [e] = s.examples
+    expect(s.kind).toBe('phrase')
+    for (const field of [s.definition, s.definitionPt, s.translationPt, s.ipaUS, s.explanation?.lead, e.pt]) expect(field).toBeTruthy()
+    expect(e.text.split('____')).toHaveLength(2)
+    expect(words(s.lemma)).toContain(e.answer.toLowerCase())
+    expect(words(e.text)).not.toContain(e.answer.toLowerCase())
+    expect(new Set([...e.wrong!, e.answer]).size).toBe(4)
+    expect(words(s.definition)).not.toContain(e.answer.toLowerCase())
+    expect(englishIpa(s.english!), s.english).toBeTruthy()
+    expect(s.explanation!.lead.split('**').length % 2).toBe(1)
+  })
+})
+
 describe('Italian verbs and forms', () => {
   it('conjugates regular verbs, keeping the sound of the stem', () => {
     expect(conjugate('parlare')!.presente).toEqual(['parlo', 'parli', 'parla', 'parliamo', 'parlate', 'parlano'])
@@ -147,6 +169,9 @@ describe('Italian verbs and forms', () => {
     expect(conjugate('potere')!.condizionale[0]).toBe('potrei')
     expect(conjugate('dovere')!.presente[0]).toBe('devo')
     expect(conjugate('sapere')!.congiuntivo[0]).toBe('sappia')
+    expect(conjugate('tradurre')!.presente).toEqual(['traduco', 'traduci', 'traduce', 'traduciamo', 'traducete', 'traducono'])
+    expect([conjugate('proporre')!.imperfetto[0], conjugate('proporre')!.gerundio, conjugate('produrre')!.futuro[0]]).toEqual(['proponevo', 'proponendo', 'produrrò'])
+    expect([conjugate('ottenere')!.futuro[0], conjugate('ottenere')!.participio, conjugate('rimanere')!.congiuntivo[0]]).toEqual(['otterrò', 'ottenuto', 'rimanga'])
     expect(conjugate('inventato')).toBeNull()
   })
   it('finds and builds forms', () => {

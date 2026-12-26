@@ -1,0 +1,581 @@
+import type { Phase } from '../../types.ts'
+import { block, italianSense, why, x } from '../helpers.ts'
+
+// City 15: La Plata, a university city with a dinosaur museum. Study, science, reasoning and the
+// words that link one idea to the next.
+
+const s = italianSense('A2')
+
+export const phase15: Phase = {
+  id: 'it:a2:03',
+  number: 15,
+  cefr: 'A2',
+  city: 'La Plata',
+  region: 'Argentina',
+  arrival: 'Uma cidade desenhada com régua: ruas numeradas, uma catedral de tijolo e um museu cheio de dinossauros. Escolha uma carteira no fundo da sala e faça de conta que hoje tem prova.',
+  senses: [
+    // Verbs
+    s('insegnare', 'verb', {
+      definition: 'aiutare qualcuno a imparare',
+      definitionPt: 'ajudar alguém a aprender',
+      translationPt: 'ensinar', english: 'to teach', topics: ['work', 'communication'],
+      antonym: ['imparare', 'aprender'],
+      examples: [
+        x('Il professor Gallo ____ storia.', 'insegna', 'O professor Gallo ensina história.'),
+        x('Mia zia ____ ai bambini del paese.', 'insegnava', 'Minha tia ensinava as crianças da cidadezinha.', 'im'),
+        x('Mi ____ a guidare?', 'insegnerai', 'Você vai me ensinar a dirigir?', 'f'),
+      ],
+      explanation: why('Quem recebe leva **a**: insegno italiano **a** Luca. O gn soa "nh".'),
+    }),
+    s('ripetere', 'verb', {
+      definition: "dire o fare un'altra volta",
+      definitionPt: 'dizer ou fazer outra vez',
+      translationPt: 'repetir', english: 'to repeat', topics: ['communication', 'actions'],
+      examples: [
+        x('____ con me: buongiorno!', 'Ripetete', 'Repitam comigo: bom dia!', 'i'),
+        x('Il pappagallo ____ tutto.', 'ripeteva', 'O papagaio repetia tudo.', 'im'),
+        x("Te lo ____: l'esame è domani!", 'ripeto', 'Eu repito: a prova é amanhã!'),
+      ],
+      explanation: why('Força no **PÈ**: ri-PÈ-te-re. A frase com può é a boia de quem aprende.'),
+    }),
+    s('correggere', 'verb', {
+      definition: 'togliere gli errori',
+      definitionPt: 'tirar os erros',
+      translationPt: 'corrigir', english: 'to correct', topics: ['communication', 'work'],
+      examples: [
+        x('La maestra ____ i compiti in rosso.', 'corregge', 'A professora corrige as lições de vermelho.'),
+        x('Se sbaglio, mi ____?', 'correggi', 'Se eu errar, você me corrige?'),
+        x('Ho ____ tre errori in una riga.', 'corretto', 'Corrigi três erros em uma linha.', 'pp'),
+      ],
+      explanation: why('Um café **corretto** leva um pingo de bebida alcoólica: foi "corrigido".'),
+    }),
+    s('dimostrare', 'verb', {
+      definition: 'fare vedere che una cosa è vera',
+      definitionPt: 'fazer ver que uma coisa é verdadeira',
+      translationPt: 'demonstrar, provar', english: 'to prove, to show', topics: ['communication'],
+      examples: [
+        x('Questo osso ____ che il dinosauro volava.', 'dimostra', 'Este osso prova que o dinossauro voava.'),
+        x('Galileo ha ____ che la Terra gira.', 'dimostrato', 'Galileu demonstrou que a Terra gira.', 'pp'),
+        x('Ti ____ che ho ragione!', 'dimostrerò', 'Vou provar que tenho razão!', 'f'),
+      ],
+      explanation: why('Também é "aparentar" idade: non **dimostri** cinquant\'anni!'),
+    }),
+    s('confrontare', 'verb', {
+      definition: 'guardare due cose per trovare le differenze',
+      definitionPt: 'olhar duas coisas para achar as diferenças',
+      translationPt: 'comparar', english: 'to compare', topics: ['actions'],
+      examples: [
+        x('____ le nostre risposte.', 'Confrontiamo', 'Comparamos as nossas respostas.'),
+        x('Ho ____ i prezzi di tre negozi.', 'confrontato', 'Comparei os preços de três lojas.', 'pp'),
+        x('____ le due foto: che cosa è cambiato?', 'Confronta', 'Compare as duas fotos: o que mudou?', 'i'),
+      ],
+      explanation: why('Falso amigo suave: não é "confrontar" de briga, é **comparar**.'),
+    }),
+    s('immaginare', 'verb', {
+      definition: 'vedere una cosa con la mente',
+      definitionPt: 'ver uma coisa com a mente',
+      translationPt: 'imaginar', english: 'to imagine', topics: ['actions'],
+      examples: [
+        x('____ un uccello grande come un autobus!', 'Immagina', 'Imagine um pássaro do tamanho de um ônibus!', 'i'),
+        x('Non ____ un museo così bello.', 'immaginavo', 'Eu não imaginava um museu tão bonito.', 'im'),
+        x('Come ____ la tua vita tra dieci anni?', 'immagini', 'Como você imagina a sua vida daqui a dez anos?'),
+      ],
+      explanation: why('Dois m: im-ma-gi-NÀ-re.',
+        block('Imagine!', 'Resposta gentil a um agradecimento.', [["**S'immagini**!", 'Imagine! De nada!']])),
+    }),
+    s('inventare', 'verb', {
+      definition: "creare una cosa che prima non c'era",
+      definitionPt: 'criar uma coisa que antes não existia',
+      translationPt: 'inventar', english: 'to invent', topics: ['actions'],
+      examples: [
+        x('Chi ha ____ la radio?', 'inventato', 'Quem inventou o rádio?', 'pp'),
+        x('Teo ____ una scusa al giorno.', 'inventa', 'O Teo inventa uma desculpa por dia.'),
+        x('Da piccola ____ lingue segrete.', 'inventavo', 'Quando pequena eu inventava línguas secretas.', 'im'),
+      ],
+      explanation: why('Igual ao português, para máquinas e para mentirinhas.'),
+    }),
+    s('misurare', 'verb', {
+      definition: 'trovare quanto è lunga, alta o grande una cosa',
+      definitionPt: 'descobrir o comprimento, a altura ou o tamanho de uma coisa',
+      translationPt: 'medir', english: 'to measure', topics: ['actions'],
+      examples: [
+        x('____ la gamba del dinosauro.', 'Misuriamo', 'Medimos a perna do dinossauro.'),
+        x('Il sarto ____ tutto due volte.', 'misurava', 'O alfaiate media tudo duas vezes.', 'im'),
+        x('Ho ____ la febbre: trentanove!', 'misurato', 'Medi a febre: trinta e nove!', 'pp'),
+      ],
+      explanation: why('Vem de misura (medida). Na loja, também é **provar** a roupa: misurare un vestito.'),
+    }),
+    s('analizzare', 'verb', {
+      definition: 'studiare una cosa parte per parte',
+      definitionPt: 'estudar uma coisa parte por parte',
+      translationPt: 'analisar', english: 'to analyze', topics: ['work', 'actions'],
+      examples: [
+        x("Il laboratorio ____ l'acqua del fiume.", 'analizza', 'O laboratório analisa a água do rio.'),
+        x('Abbiamo ____ cento ossa.', 'analizzato', 'Analisamos cem ossos.', 'pp'),
+        x('Domani ____ i risultati.', 'analizzeremo', 'Amanhã vamos analisar os resultados.', 'f'),
+      ],
+      explanation: why('Dois z, com som de "dz": a-na-lid-DZÀ-re.'),
+    }),
+    s('concentrarsi', 'verb', {
+      definition: 'mettere tutta la testa su una cosa sola',
+      definitionPt: 'pôr toda a cabeça em uma coisa só',
+      translationPt: 'concentrar-se', english: 'to concentrate', topics: ['actions', 'work'],
+      examples: [
+        x('Con questo rumore non mi ____.', 'concentro', 'Com este barulho não me concentro.'),
+        x("Si è ____ e ha trovato l'errore.", 'concentrato', 'Ele se concentrou e achou o erro.', 'pp'),
+        x('____, manca solo un minuto!', 'Concentrati', 'Concentre-se, só falta um minuto!', 'i', { wrong: ['Laureati', 'Sposati', 'Abbronzati'] }),
+      ],
+      explanation: why('Pede **su**: mi concentro **sul** testo (eu me concentro **no** texto).'),
+    }),
+    s('laurearsi', 'verb', {
+      definition: "finire l'università",
+      definitionPt: 'terminar a universidade',
+      translationPt: 'formar-se (na faculdade)', english: 'to graduate', topics: ['work'],
+      examples: [
+        x('Mia nipote si ____ in medicina a marzo.', 'laurea', 'Minha sobrinha se forma em medicina em março.'),
+        x('Tu quando ti ____?', 'laurei', 'E você, quando se forma?'),
+        x("Mi sono ____ a quarant'anni.", 'laureato', 'Eu me formei aos quarenta anos.', 'pp'),
+      ],
+      explanation: why('Vem dos **louros**: na Itália, quem se forma usa uma coroa de folhas de louro.'),
+    }),
+    s('tradurre', 'verb', {
+      definition: "dire la stessa cosa in un'altra lingua",
+      definitionPt: 'dizer a mesma coisa em outra língua',
+      translationPt: 'traduzir', english: 'to translate', topics: ['communication', 'work'],
+      examples: [
+        x('Mia sorella ____ romanzi russi.', 'traduce', 'Minha irmã traduz romances russos.'),
+        x('Come si ____ « saudade »?', 'traduce', 'Como se traduz "saudade"?'),
+        x('Ho ____ la lettera della bisnonna.', 'tradotto', 'Traduzi a carta da bisavó.', 'pp'),
+      ],
+      explanation: why('Esconde "ducere": tra**duc**o, tra**duc**i, tra**dott**o. Os "-duzir" fazem assim: produrre, ridurre.'),
+    }),
+    s('copiare', 'verb', {
+      definition: "fare una cosa uguale a un'altra",
+      definitionPt: 'fazer uma coisa igual a outra',
+      translationPt: 'copiar; colar (na prova)', english: 'to copy; to cheat', topics: ['actions', 'work'],
+      examples: [
+        x('Non ____ dal tuo vicino!', 'copiare', 'Não cole do seu vizinho!', 'i'),
+        x('Fausto ____ sempre i miei compiti.', 'copiava', 'O Fausto sempre copiava as minhas lições.', 'im'),
+        x('Ho ____ la ricetta dal quaderno.', 'copiato', 'Copiei a receita do caderno.', 'pp'),
+      ],
+      explanation: why('Na escola, é também **colar** na prova.'),
+    }),
+    s('risolvere', 'verb', {
+      definition: 'trovare la risposta a un problema',
+      definitionPt: 'achar a resposta para um problema',
+      translationPt: 'resolver', english: 'to solve', topics: ['actions'],
+      examples: [
+        x('Così non ____ niente.', 'risolvi', 'Assim você não resolve nada.'),
+        x("Abbiamo ____ il mistero dell'osso!", 'risolto', 'Resolvemos o mistério do osso!', 'pp'),
+        x('Il tempo ____ tutto.', 'risolverà', 'O tempo vai resolver tudo.', 'f'),
+      ],
+      explanation: why('O particípio foge: **risolto**.'),
+    }),
+    s('riconoscere', 'verb', {
+      definition: 'capire chi è una persona che si è già vista',
+      definitionPt: 'perceber quem é uma pessoa já vista antes',
+      translationPt: 'reconhecer', english: 'to recognize', topics: ['actions', 'people'],
+      examples: [
+        x('Non mi ____? Sono Tullio!', 'riconosci', 'Não me reconhece? Sou o Tullio!'),
+        x('Ti ho ____ dalla voce.', 'riconosciuta', 'Reconheci você pela voz.', 'pp'),
+        x('Mia nonna non ____ più nessuno.', 'riconosceva', 'Minha avó não reconhecia mais ninguém.', 'im'),
+      ],
+      explanation: why('Conoscere com **ri-**: o sc muda de som, riconosco (sk) e riconosci (sh).'),
+    }),
+    // Small words
+    s('infatti', 'conjunction', {
+      definition: 'parola che conferma quello che ho appena detto',
+      definitionPt: 'palavra que confirma o que acabei de dizer',
+      translationPt: 'de fato, tanto que', english: 'in fact, indeed', topics: ['communication'],
+      examples: [
+        x('Ama la storia, ____ vive nei musei.', 'infatti', 'Ela ama história, tanto que vive nos museus.', 'p', { wrong: ['oppure', 'eppure', 'finché'] }),
+        x('Avevo ragione, ____ ha piovuto!', 'infatti', 'Eu tinha razão, de fato choveu!', 'im', { wrong: ['oppure', 'eppure', 'finché'] }),
+        x('È tardi! — ____, andiamo.', 'Infatti', 'Está tarde! — Pois é, vamos.', 'p', { wrong: ['Oppure', 'Eppure', 'Finché'] }),
+      ],
+      explanation: why('**Confirma**, nunca contradiz. Para "na verdade não", use in realtà.'),
+    }),
+    s('inoltre', 'adverb', {
+      definition: 'e anche, in più',
+      definitionPt: 'e também, a mais',
+      translationPt: 'além disso', english: 'moreover, also', topics: ['communication'],
+      examples: [
+        x('Il museo è bello e ____ è gratis.', 'inoltre', 'O museu é bonito e, além disso, é grátis.', 'p', { wrong: ['altrimenti', 'affatto', 'nemmeno'] }),
+        x('Sono stanco; ____ ho fame.', 'inoltre', 'Estou cansado; além disso, estou com fome.', 'p', { wrong: ['altrimenti', 'affatto', 'nemmeno'] }),
+        x('Parla russo e ____ studia cinese.', 'inoltre', 'Ela fala russo e, além disso, estuda chinês.', 'p', { wrong: ['altrimenti', 'affatto', 'nemmeno'] }),
+      ],
+      explanation: why('É **in + oltre**. Boa cola para redação: soma uma ideia sem repetir anche.'),
+    }),
+    s('dunque', 'conjunction', {
+      definition: 'per questa ragione; anche, parola per cominciare un discorso',
+      definitionPt: 'por esta razão; também, palavra para começar a falar',
+      translationPt: 'portanto; bom, então', english: 'so, therefore; well', topics: ['communication'],
+      synonyms: { quindi: 'portanto' },
+      examples: [
+        x('Penso, ____ sono.', 'dunque', 'Penso, logo existo.', 'p', { wrong: ['oppure', 'eppure', 'finché'] }),
+        x('____, da dove cominciamo?', 'Dunque', 'Bom, por onde começamos?', 'p', { wrong: ['Oppure', 'Eppure', 'Finché'] }),
+        x('Hai studiato, ____ non avere paura.', 'dunque', 'Você estudou, portanto não tenha medo.', 'i', { wrong: ['oppure', 'eppure', 'finché'] }),
+      ],
+      explanation: why('Irmão de quindi. No começo da fala, ganha tempo: **Dunque…** (Bom…).'),
+    }),
+    s('cioè', 'adverb', {
+      definition: 'in altre parole',
+      definitionPt: 'em outras palavras',
+      translationPt: 'isto é, ou seja', english: 'that is, I mean', topics: ['communication'],
+      examples: [
+        x('Parto dopodomani, ____ venerdì.', 'cioè', 'Parto depois de amanhã, ou seja, sexta.', 'p', { wrong: ['però', 'eppure', 'poiché'] }),
+        x('È paleontologa, ____ studia i fossili.', 'cioè', 'Ela é paleontóloga, isto é, estuda fósseis.', 'p', { wrong: ['però', 'eppure', 'poiché'] }),
+        x('Non viene. — ____?', 'Cioè', 'Ele não vem. — Como assim?', 'p', { wrong: ['Però', 'Eppure', 'Poiché'] }),
+      ],
+      explanation: why('Força no fim: tcho-È. Como pergunta, pede explicação: **Cioè?**'),
+    }),
+    s('perciò', 'conjunction', {
+      definition: 'per questo motivo',
+      definitionPt: 'por este motivo',
+      translationPt: 'por isso', english: "so, that's why", topics: ['communication'],
+      synonyms: { quindi: 'portanto' },
+      examples: [
+        x("Domani ho l'esame, ____ resto a casa.", 'perciò', 'Amanhã tenho prova, por isso fico em casa.', 'p', { wrong: ['finché', 'oppure', 'poiché'] }),
+        x('Era chiuso, ____ siamo tornati.', 'perciò', 'Estava fechado, por isso voltamos.', 'im', { wrong: ['finché', 'oppure', 'poiché'] }),
+        x('Costa poco, ____ ne prendo due.', 'perciò', 'Custa pouco, por isso levo dois.', 'p', { wrong: ['finché', 'oppure', 'poiché'] }),
+      ],
+      explanation: why('É **per + ciò**, ao pé da letra "por isso". Acento e força no fim.'),
+    }),
+    s('esattamente', 'adverb', {
+      definition: 'in modo giusto, né più né meno',
+      definitionPt: 'de modo certo, nem mais nem menos',
+      translationPt: 'exatamente', english: 'exactly', topics: ['communication'],
+      examples: [
+        x('Il corso dura ____ un anno.', 'esattamente', 'O curso dura exatamente um ano.'),
+        x('Che cosa ha detto ____?', 'esattamente', 'O que ele disse exatamente?', 'pp'),
+        x('È ____ quello che cercavo.', 'esattamente', 'É exatamente o que eu procurava.'),
+      ],
+      explanation: why('Sozinha, vale um "isso mesmo": **Esattamente!** O x do português vira s.'),
+    }),
+    // Nouns
+    s('università', 'noun', {
+      definition: 'scuola per gli studi dopo il liceo',
+      definitionPt: 'escola para os estudos depois do ensino médio',
+      translationPt: 'universidade, faculdade', english: 'university', gender: 'f', topics: ['work', 'places'],
+      examples: [
+        x("L'____ di Bologna è del 1088.", 'università', 'A universidade de Bolonha é de 1088.'),
+        x("Vado all'____ in bicicletta.", 'università', 'Vou à faculdade de bicicleta.'),
+        x('In Italia ci sono molte ____.', 'università', 'Na Itália há muitas universidades.', 'p', { wrong: ['biblioteche', 'cattedrali', 'palestre'] }),
+      ],
+      explanation: why('"-dade" vira **-tà**, e não muda no plural: le università.'),
+    }),
+    s('esame', 'noun', {
+      definition: 'prova per vedere che cosa uno sa',
+      definitionPt: 'prova para ver o que a pessoa sabe',
+      translationPt: 'prova, exame', english: 'exam', gender: 'm', topics: ['work'],
+      examples: [
+        x("L'____ orale dura venti minuti.", 'esame', 'A prova oral dura vinte minutos.'),
+        x('Ha passato tutti gli ____!', 'esami', 'Ela passou em todas as provas!', 'pp'),
+        x("Prima dell'____ non dormo mai.", 'esame', 'Antes da prova eu nunca durmo.'),
+      ],
+      explanation: why('Na Itália, a prova da faculdade costuma ser **oral**. O verbo é dare: dare un esame.'),
+    }),
+    s('corso', 'noun', {
+      definition: 'serie di lezioni',
+      definitionPt: 'série de aulas',
+      translationPt: 'curso', english: 'course, class', gender: 'm', topics: ['work'],
+      examples: [
+        x('Seguo un ____ di fotografia.', 'corso', 'Faço um curso de fotografia.'),
+        x('I ____ cominciano a marzo.', 'corsi', 'Os cursos começam em março.'),
+        x('Il ____ di russo è troppo difficile.', 'corso', 'O curso de russo é difícil demais.'),
+      ],
+      explanation: why('Também é a avenida principal: **Corso** Italia.'),
+    }),
+    s('professore', 'noun', {
+      definition: "persona che lavora in un liceo o all'università",
+      definitionPt: 'pessoa que trabalha numa escola ou universidade',
+      translationPt: 'professor', english: 'teacher, professor', gender: 'm', topics: ['work', 'people'],
+      examples: [
+        x('Il ____ arriva sempre in ritardo.', 'professore', 'O professor sempre chega atrasado.'),
+        x('La ____ Bruni spiega benissimo.', 'professoressa', 'A professora Bruni explica muito bem.', 'p', { wrong: ['lezione', 'scuola', 'storia'] }),
+        x('I ____ mangiano alla mensa.', 'professori', 'Os professores comem no refeitório.'),
+      ],
+      explanation: why('O das crianças pequenas é **il maestro**. Antes do nome, perde o e: il professor Bruni.'),
+    }),
+    s('compito', 'noun', {
+      definition: 'lavoro che uno deve fare, soprattutto per la scuola',
+      definitionPt: 'trabalho que a pessoa deve fazer, sobretudo para a escola',
+      translationPt: 'tarefa, lição de casa', english: 'homework, task', gender: 'm', topics: ['work'],
+      examples: [
+        x('Hai finito i ____?', 'compiti', 'Você terminou a lição de casa?', 'pp'),
+        x('Il mio ____ è aprire il museo.', 'compito', 'A minha tarefa é abrir o museu.'),
+        x('La domenica facevo i ____ in cucina.', 'compiti', 'No domingo eu fazia a lição na cozinha.', 'im'),
+      ],
+      explanation: why('Força no CÓM: **CÓM-pi-to**. A lição de casa vai no plural: fare i compiti.'),
+    }),
+    s('quaderno', 'noun', {
+      definition: 'fogli uniti per scrivere a scuola',
+      definitionPt: 'folhas unidas para escrever na escola',
+      translationPt: 'caderno', english: 'notebook', gender: 'm', topics: ['work'],
+      examples: [
+        x('Scrivo le parole nuove nel ____.', 'quaderno', 'Escrevo as palavras novas no caderno.'),
+        x('Il cane ha mangiato il mio ____!', 'quaderno', 'O cachorro comeu o meu caderno!', 'pp'),
+        x('Nello zaino ho cinque ____.', 'quaderni', 'Na mochila tenho cinco cadernos.'),
+      ],
+      explanation: why('Parente de "quatro": a folha dobrada em quatro. O caderninho é **il quadernetto**.'),
+    }),
+    s('penna', 'noun', {
+      definition: 'si usa per scrivere, spesso blu',
+      definitionPt: 'usa-se para escrever, muitas vezes azul',
+      translationPt: 'caneta', english: 'pen', gender: 'f', topics: ['work'],
+      examples: [
+        x('Mi presti una ____?', 'penna', 'Você me empresta uma caneta?'),
+        x('Il professore corregge con la ____ rossa.', 'penna', 'O professor corrige com a caneta vermelha.'),
+        x('Ho perso tre ____ in un giorno.', 'penne', 'Perdi três canetas em um dia.', 'pp'),
+      ],
+      explanation: why('Dois n, bem ditos: com um só, **pena** é castigo ou dó. O macarrão penne tem ponta de caneta.'),
+    }),
+    s('matita', 'noun', {
+      definition: 'si usa per disegnare, e poi si può cancellare',
+      definitionPt: 'usa-se para desenhar, e depois dá para apagar',
+      translationPt: 'lápis', english: 'pencil', gender: 'f', topics: ['work', 'hobbies'],
+      examples: [
+        x('Disegno sempre con la ____.', 'matita', 'Desenho sempre com o lápis.'),
+        x('Le ____ colorate sono nel cassetto.', 'matite', 'Os lápis de cor estão na gaveta.'),
+        x('Questa ____ ha la punta rotta.', 'matita', 'Este lápis está com a ponta quebrada.'),
+      ],
+      explanation: why('Feminina: o lápis é **la matita**. "Lapis" quase não se usa.'),
+    }),
+    s('dizionario', 'noun', {
+      definition: 'libro che spiega le parole',
+      definitionPt: 'livro que explica as palavras',
+      translationPt: 'dicionário', english: 'dictionary', gender: 'm', topics: ['work', 'communication'],
+      examples: [
+        x('Cerco la parola nel ____.', 'dizionario', 'Procuro a palavra no dicionário.'),
+        x("All'esame non si usa il ____.", 'dizionario', 'Na prova não se usa dicionário.'),
+        x('Ho due ____ di italiano.', 'dizionari', 'Tenho dois dicionários de italiano.'),
+      ],
+      explanation: why('Também se diz **il vocabolario**. O z soa "ts".'),
+    }),
+    s('biblioteca', 'noun', {
+      definition: 'posto dove si leggono e si prendono libri',
+      definitionPt: 'lugar onde se leem e se pegam livros',
+      translationPt: 'biblioteca', english: 'library', gender: 'f', topics: ['places', 'work'],
+      examples: [
+        x('In ____ non si mangia!', 'biblioteca', 'Na biblioteca não se come!'),
+        x('La ____ chiude alle otto.', 'biblioteca', 'A biblioteca fecha às oito.'),
+        x('Studiavo nelle ____ della città.', 'biblioteche', 'Eu estudava nas bibliotecas da cidade.', 'im'),
+      ],
+      explanation: why('A loja que vende livros é **la libreria**. Não troque as duas.'),
+    }),
+    s('scienza', 'noun', {
+      definition: 'studio del mondo con prove ed esperimenti',
+      definitionPt: 'estudo do mundo com provas e experiências',
+      translationPt: 'ciência', english: 'science', gender: 'f', topics: ['work'],
+      examples: [
+        x('La ____ cerca risposte.', 'scienza', 'A ciência procura respostas.'),
+        x('Da piccolo amavo le ____.', 'scienze', 'Quando pequeno eu amava ciências.', 'im'),
+        x("Senza ____ non c'è futuro.", 'scienza', 'Sem ciência não há futuro.'),
+      ],
+      explanation: why('O sci soa "sh": SHÈN-tsa. A matéria da escola vai no plural: **le scienze**.'),
+    }),
+    s('ricerca', 'noun', {
+      definition: 'lavoro per scoprire cose nuove',
+      definitionPt: 'trabalho para descobrir coisas novas',
+      translationPt: 'pesquisa', english: 'research', gender: 'f', topics: ['work'],
+      examples: [
+        x('La ____ costa, ma serve.', 'ricerca', 'A pesquisa custa caro, mas é necessária.'),
+        x('Faccio una ____ sui dinosauri.', 'ricerca', 'Faço uma pesquisa sobre os dinossauros.'),
+        x('Le sue ____ sono famose.', 'ricerche', 'As pesquisas dela são famosas.'),
+      ],
+      explanation: why('Tem **cercare** dentro: ri-cerca é buscar de novo e de novo.'),
+    }),
+    s('scienziato', 'noun', {
+      definition: 'persona che studia il mondo con gli esperimenti',
+      definitionPt: 'pessoa que estuda o mundo com experiências',
+      translationPt: 'cientista', english: 'scientist', gender: 'm', topics: ['work', 'people'],
+      examples: [
+        x('Lo ____ ha trovato un uovo di pietra.', 'scienziato', 'O cientista achou um ovo de pedra.', 'pp'),
+        x("Gli ____ discutono da un'ora.", 'scienziati', 'Os cientistas discutem há uma hora.'),
+        x('Galileo era uno ____ coraggioso.', 'scienziato', 'Galileu era um cientista corajoso.', 'im'),
+      ],
+      explanation: why('Começa com s + consoante: **lo** scienziato, **gli** scienziati.'),
+    }),
+    s('osso', 'noun', {
+      definition: 'parte dura e bianca dentro il corpo',
+      definitionPt: 'parte dura e branca dentro do corpo',
+      translationPt: 'osso', english: 'bone', gender: 'm', topics: ['health', 'animals'],
+      examples: [
+        x('Il cane nasconde un ____ in giardino.', 'osso', 'O cachorro esconde um osso no quintal.'),
+        x('Nel corpo abbiamo più di duecento ____.', 'ossa', 'No corpo temos mais de duzentos ossos.'),
+        x("Quell'____ ha cento milioni di anni.", 'osso', 'Aquele osso tem cem milhões de anos.'),
+      ],
+      explanation: why("Como uovo, muda de gênero: l'osso, **le ossa**. Do cachorro ou do açougue, gli ossi."),
+    }),
+    s('scoperta', 'noun', {
+      definition: 'cosa nuova che qualcuno trova',
+      definitionPt: 'coisa nova que alguém encontra',
+      translationPt: 'descoberta', english: 'discovery', gender: 'f', topics: ['work'],
+      examples: [
+        x('Che ____! Un dente di dinosauro!', 'scoperta', 'Que descoberta! Um dente de dinossauro!'),
+        x('La ____ cambia tutta la storia.', 'scoperta', 'A descoberta muda a história toda.'),
+        x('Il museo mostra le ultime ____.', 'scoperte', 'O museu mostra as últimas descobertas.'),
+      ],
+      explanation: why('É o feminino de **scoperto**, o particípio de scoprire.'),
+    }),
+    s('risultato', 'noun', {
+      definition: 'quello che viene fuori alla fine',
+      definitionPt: 'o que sai no fim',
+      translationPt: 'resultado', english: 'result', gender: 'm', topics: ['work', 'sports'],
+      examples: [
+        x("Il ____ dell'esame arriva lunedì.", 'risultato', 'O resultado da prova sai na segunda.'),
+        x('Che ____! Quattro a zero!', 'risultato', 'Que resultado! Quatro a zero!'),
+        x('I ____ erano sbagliati.', 'risultati', 'Os resultados estavam errados.', 'im'),
+      ],
+      explanation: why('Com i, não e: **ri**sultato. O verbo é risultare.'),
+    }),
+    s('teoria', 'noun', {
+      definition: 'idea che cerca di spiegare qualcosa',
+      definitionPt: 'ideia que tenta explicar algo',
+      translationPt: 'teoria', english: 'theory', gender: 'f', topics: ['work'],
+      examples: [
+        x('In ____ è facile.', 'teoria', 'Na teoria é fácil.'),
+        x('La sua ____ sembrava pazza.', 'teoria', 'A teoria dele parecia maluca.', 'im'),
+        x('Ogni scienziato ha le sue ____.', 'teorie', 'Cada cientista tem as suas teorias.'),
+      ],
+      explanation: why('Mesma força do português: te-o-RÍ-a. In **teoria**, sem artigo.'),
+    }),
+    s('regola', 'noun', {
+      definition: 'cosa che tutti devono seguire',
+      definitionPt: 'coisa que todos devem seguir',
+      translationPt: 'regra', english: 'rule', gender: 'f', topics: ['communication'],
+      examples: [
+        x('Qual è la ____ del gioco?', 'regola', 'Qual é a regra do jogo?'),
+        x('Le ____ del museo sono poche.', 'regole', 'As regras do museu são poucas.'),
+        x('È una ____ di casa: niente telefoni a tavola.', 'regola', 'É uma regra da casa: nada de telefone à mesa.'),
+      ],
+      explanation: why('Força no RÈ: **RÈ-go-la**. "Régua" é il righello.'),
+    }),
+    s('conoscenza', 'noun', {
+      definition: 'quello che una persona sa',
+      definitionPt: 'o que uma pessoa sabe',
+      translationPt: 'conhecimento', english: 'knowledge', gender: 'f', topics: ['work'],
+      examples: [
+        x('La ____ è una luce.', 'conoscenza', 'O conhecimento é uma luz.'),
+        x('Ha buone ____ di informatica.', 'conoscenze', 'Ele tem bons conhecimentos de informática.'),
+        x('Con la ____ si va lontano.', 'conoscenza', 'Com conhecimento se vai longe.'),
+      ],
+      explanation: why('Feminina: o conhecimento é **la** conoscenza. Também é um conhecido: una mia conoscenza.'),
+    }),
+    s('voto', 'noun', {
+      definition: "numero che dice com'è andata la prova",
+      definitionPt: 'número que diz como foi a prova',
+      translationPt: 'nota; voto', english: 'grade, mark; vote', gender: 'm', topics: ['work'],
+      examples: [
+        x('Che ____ hai preso in storia?', 'voto', 'Que nota você tirou em história?', 'pp'),
+        x('Un bel ____, bravo!', 'voto', 'Uma bela nota, parabéns!'),
+        x('I suoi ____ sono sempre alti.', 'voti', 'As notas dela são sempre altas.'),
+      ],
+      explanation: why('A nota da escola é **il voto**; tira-se com prendere. "Nota" é a da música.'),
+    }),
+    s('cattedrale', 'noun', {
+      definition: 'la chiesa più grande e importante di una città',
+      definitionPt: 'a maior e mais importante igreja de uma cidade',
+      translationPt: 'catedral', english: 'cathedral', gender: 'f', topics: ['places'],
+      synonyms: { duomo: 'catedral' },
+      examples: [
+        x('La ____ ha due torri altissime.', 'cattedrale', 'A catedral tem duas torres altíssimas.'),
+        x('Ci vediamo davanti alla ____.', 'cattedrale', 'A gente se vê em frente à catedral.'),
+        x('Le ____ antiche sono di pietra.', 'cattedrali', 'As catedrais antigas são de pedra.'),
+      ],
+      explanation: why('Na Itália, a principal igreja costuma se chamar **il Duomo**.'),
+    }),
+    s('laboratorio', 'noun', {
+      definition: 'stanza dove si fanno gli esperimenti',
+      definitionPt: 'sala onde se fazem experiências',
+      translationPt: 'laboratório', english: 'laboratory, lab', gender: 'm', topics: ['work'],
+      examples: [
+        x('In ____ portiamo gli occhiali.', 'laboratorio', 'No laboratório usamos óculos.'),
+        x('Il ____ è al piano di sotto.', 'laboratorio', 'O laboratório fica no andar de baixo.'),
+        x("L'università ha venti ____.", 'laboratori', 'A universidade tem vinte laboratórios.'),
+      ],
+      explanation: why('Também é a oficina de um artesão ou uma **aula prática**: laboratorio di teatro.'),
+    }),
+    // Adjectives
+    s('gigante', 'adjective', {
+      definition: 'molto più grande del normale',
+      definitionPt: 'muito maior que o normal',
+      translationPt: 'gigante', english: 'giant', topics: ['descriptions'],
+      synonyms: { enorme: 'enorme' },
+      examples: [
+        x('Hanno trovato un osso ____.', 'gigante', 'Acharam um osso gigante.', 'pp'),
+        x("Le tartarughe ____ vivono cent'anni.", 'giganti', 'As tartarugas gigantes vivem cem anos.'),
+        x('Ho mangiato una pizza ____.', 'gigante', 'Comi uma pizza gigante.', 'pp'),
+      ],
+      explanation: why('Diz-se dji-GÀN-te. Como substantivo, faz feminino: **la gigantessa**.'),
+    }),
+    s('scientifico', 'adjective', {
+      definition: 'che riguarda lo studio del mondo e i laboratori',
+      definitionPt: 'que diz respeito ao estudo do mundo e aos laboratórios',
+      translationPt: 'científico', english: 'scientific', topics: ['work', 'descriptions'],
+      examples: [
+        x('Il museo ha un valore ____ enorme.', 'scientifico', 'O museu tem um valor científico enorme.'),
+        x('Leggo solo libri ____.', 'scientifici', 'Só leio livros científicos.'),
+        x("È una prova ____, non un'opinione.", 'scientifica', 'É uma prova científica, não uma opinião.'),
+      ],
+      explanation: why('O **liceo scientifico** é o ensino médio com mais matemática.'),
+    }),
+    s('corretto', 'adjective', {
+      definition: 'senza errori',
+      definitionPt: 'sem erros',
+      translationPt: 'correto, certo', english: 'correct', topics: ['descriptions'],
+      antonym: ['sbagliato', 'errado'],
+      examples: [
+        x('La risposta ____ è la B.', 'corretta', 'A resposta correta é a B.'),
+        x('Il tuo italiano è quasi ____.', 'corretto', 'O seu italiano está quase correto.'),
+        x('Tutti i numeri erano ____.', 'corretti', 'Todos os números estavam corretos.', 'im'),
+      ],
+      explanation: why('De gente, é "honesto, leal": una persona **corretta**.'),
+    }),
+    s('intelligente', 'adjective', {
+      definition: 'che capisce bene e in fretta',
+      definitionPt: 'que entende bem e rápido',
+      translationPt: 'inteligente', english: 'intelligent, smart', topics: ['descriptions', 'people'],
+      antonym: ['stupido', 'burro'],
+      examples: [
+        x('Il corvo è un uccello ____.', 'intelligente', 'O corvo é um pássaro inteligente.'),
+        x('Che domande ____!', 'intelligenti', 'Que perguntas inteligentes!'),
+        x('Mia figlia è più ____ di me.', 'intelligente', 'Minha filha é mais inteligente que eu.'),
+      ],
+      explanation: why('Dois l: in-tel-li-GÈN-te, com "dj".'),
+    }),
+    s('esatto', 'adjective', {
+      definition: 'preciso, né più né meno',
+      definitionPt: 'preciso, nem mais nem menos',
+      translationPt: 'exato', english: 'exact', topics: ['descriptions'],
+      examples: [
+        x('Che ora è? — Sono le tre ____.', 'esatte', 'Que horas são? — São três em ponto.'),
+        x('Qual è il numero ____?', 'esatto', 'Qual é o número exato?'),
+        x('La data ____ non si conosce.', 'esatta', 'A data exata não se conhece.'),
+      ],
+      explanation: why('Sozinho, é "isso mesmo!": **Esatto!**'),
+    }),
+    s('complesso', 'adjective', {
+      definition: 'fatto di molte parti, non semplice',
+      definitionPt: 'feito de muitas partes, não simples',
+      translationPt: 'complexo', english: 'complex', topics: ['descriptions'],
+      antonym: ['semplice', 'simples'],
+      examples: [
+        x('Il cervello è un organo ____.', 'complesso', 'O cérebro é um órgão complexo.'),
+        x('La situazione è più ____.', 'complessa', 'A situação é mais complexa.'),
+        x('Fa calcoli ____ a mente.', 'complessi', 'Ela faz cálculos complexos de cabeça.'),
+      ],
+      explanation: why('O "x" virou **ss**: complesso. Também é o complexo psicológico e um conjunto musical.'),
+    }),
+    s('preciso', 'adjective', {
+      definition: 'esatto e fatto con cura',
+      definitionPt: 'exato e feito com cuidado',
+      translationPt: 'preciso, exato', english: 'precise, accurate', topics: ['descriptions'],
+      examples: [
+        x('Il mio orologio è molto ____.', 'preciso', 'O meu relógio é muito preciso.'),
+        x("Dammi un'ora ____.", 'precisa', 'Me dê uma hora exata.', 'i'),
+        x('I suoi disegni sono ____ come foto.', 'precisi', 'Os desenhos dele são precisos como fotos.'),
+      ],
+      explanation: why('Só o adjetivo: "eu preciso" é **ho bisogno di** ou mi serve.'),
+    }),
+  ],
+}
