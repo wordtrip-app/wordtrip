@@ -2,8 +2,8 @@ import type { PackSource } from '../../types.ts'
 import { passage, why } from './helpers.ts'
 
 // Shop pack: Bíblia 1, Jesus e o início da Igreja (Evangelhos e Atos). Bible passage cards: the text of the
-// // Néo-Crampon Libre (CC BY-SA 4.0, eBible.org `francl`), sometimes shortened, and two blanks; the first is the
-// // card's new word, never used in another Bible pack. The Portuguese translations were written for WordTrip.
+// Néo-Crampon Libre (CC BY-SA 4.0, eBible.org `francl`), sometimes shortened, and two blanks; the first is the
+// card's new word, never used in another Bible pack. The Portuguese translations were written for WordTrip.
 
 export const bible1Pack: PackSource = {
   id: 'fr:pack:bible-1',

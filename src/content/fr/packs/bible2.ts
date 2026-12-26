@@ -2,8 +2,8 @@ import type { PackSource } from '../../types.ts'
 import { passage, why } from './helpers.ts'
 
 // Shop pack: Bíblia 2, Sabedoria e poesia (Salmos, Provérbios, Eclesiastes, Cântico e Jó). Bible passage cards: the text of the
-// // Néo-Crampon Libre (CC BY-SA 4.0, eBible.org `francl`), sometimes shortened, with "le Seigneur" in place of "Yahweh",
-// // and two blanks; one is the card's new word, never used in another Bible pack. The Portuguese translations were written for WordTrip.
+// Néo-Crampon Libre (CC BY-SA 4.0, eBible.org `francl`), sometimes shortened, with "le Seigneur" in place of "Yahweh",
+// and two blanks; one is the card's new word, never used in another Bible pack. The Portuguese translations were written for WordTrip.
 
 export const bible2Pack: PackSource = {
   id: 'fr:pack:bible-2',
@@ -36,7 +36,7 @@ export const bible2Pack: PackSource = {
       explanation: why('Mais forte e mais solene que **la joie**. **Livrons-nous** é "entreguemo-nos", ordem que inclui quem fala.'),
     }),
     passage({
-      lemma: 'flambeau', pos: 'noun', gender: 'm', translationPt: 'tocha', english: 'torch', topics: ['objects'],
+      lemma: 'flambeau', pos: 'noun', gender: 'm', translationPt: 'tocha', english: 'torch', topics: ['nature'],
       definition: 'bâton avec une flamme au bout, pour voir la nuit', definitionPt: 'bastão com uma chama na ponta, para ver à noite',
       reference: 'Psaume 119:105', referencePt: 'Salmo 119:105',
       text: 'Ta parole est un flambeau devant mes pas, une lumière sur mon sentier.',

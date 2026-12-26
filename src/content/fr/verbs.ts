@@ -272,7 +272,7 @@ const VERBS: Record<string, VerbSpec> = {
   étendre: {}, faucher: {}, éternuer: {}, puer: {}, incarner: {}, déclamer: {}, maquiller: {}, acclamer: {}, rigoler: {}, encercler: {}, galoper: {},
   piller: {}, décoller: {}, assembler: {}, tester: {}, programmer: {}, automatiser: {}, propulser: {}, écraser: {}, vendanger: {}, recracher: {},
   embouteiller: {}, hériter: {}, abuser: {}, déboucher: {}, chasser: {}, traquer: {}, résider: {}, séjourner: {}, empailler: {}, aborder: {},
-  larguer: {}, attaquer: {}, chavirer: {}, évader: {}, balancer: {}, pendre: {}, méditer: {}, enliser: {}, jeûner: {}, engloutir: {}, baptiser: {},
+  attaquer: {}, chavirer: {}, évader: {}, balancer: {}, pendre: {}, méditer: {}, enliser: {}, jeûner: {}, engloutir: {}, baptiser: {},
   enterrer: {}, cambrioler: {}, dérober: {}, déjouer: {}, éroder: {}, plagier: {}, déchiffrer: {}, démasquer: {}, ricaner: {}, berner: {}, filer: {},
   incliner: {}, flatter: {}, comploter: {}, intriguer: {}, guillotiner: {}, exiger: {}, abdiquer: {}, exiler: {}, décapiter: {}, convoiter: {},
   esquisser: {}, croquer: {}, draguer: {}, vivoter: {}, divorcer: {}, flirter: {}, ravir: {}, fréquenter: {}, effondrer: {}, carboniser: {},
@@ -285,13 +285,14 @@ const VERBS: Record<string, VerbSpec> = {
   exécuter: {}, compenser: {}, estomper: {}, hausser: {}, baisser: {},
   // Shop packs.
   aboyer: { mute: 'aboi' }, ronronner: {}, miauler: {}, adopter: {}, simuler: {}, éliminer: {}, gâter: {}, collectionner: {}, jongler: {}, fredonner: {}, fiancer: {}, rougir: {},
-  réconcilier: {}, plaquer: {}, larguer: {}, communier: {}, vomir: {}, bâiller: {}, composter: {},
+  réconcilier: {}, plaquer: {}, communier: {}, vomir: {}, bâiller: {}, composter: {},
   vacciner: {}, muscler: {}, ramper: {}, hiberner: {}, désinfecter: {}, ausculter: {},
   dorloter: {}, bercer: {}, allaiter: {},
   recopier: {}, réciter: {},
   épiler: {}, coiffer: {}, scanner: {}, raccourcir: {},
   renouveler: { mute: 'renouvell' }, moissonner: {}, panser: {}, instruire: likeConduire('instrui'), réfugier: {}, submerger: {}, ravager: {}, lamenter: {},
   bouillir: { present: ['bous', 'bous', 'bout', 'bouillons', 'bouillez', 'bouillent'] }, émincer: {}, saupoudrer: {}, égoutter: {}, bouder: {}, énerver: {}, râler: {}, accoucher: {},
+  larguer: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */

@@ -6,9 +6,11 @@ import type { ManualTopic } from './topics.ts'
 
 /** Topics of the parts the French course doesn't have yet (App.tsx, WITH_TRAILS). */
 const NOT_YET = [
-  'habilitacao', 'gramatica', 'coringas', 'numeros', 'direcoes', 'ditado', 'ipa', 'who-am-i', 'trilhas', 'oficina', 'lojinha', 'porta-luvas', 'caravana', 'radio',
+  'habilitacao', 'gramatica', 'coringas', 'numeros', 'direcoes', 'ditado', 'ipa', 'who-am-i', 'trilhas', 'oficina', 'porta-luvas', 'caravana', 'radio',
   'diario', 'completar', 'baralhos', 'compartilhar-baralho', 'passeio', 'sobre',
 ]
+/** Sections of a topic that the French course doesn't have yet. */
+const SECTIONS_NOT_YET: Record<string, string[]> = { lojinha: ['🎧 Ditados temáticos', '🎫 VIP'] }
 const TITLES: Record<string, string> = { 'who-am-i': '🕵️ Qui suis-je ?', ipa: '🏕️ IPA (os sons do francês)' }
 
 /** Words of the English manual changed in a topic: [what it says, what it says in French]. */
@@ -32,6 +34,10 @@ export const FRENCH_EDITS: Record<string, [from: string, to: string][]> = {
     ['a partir de Medellín', 'a partir de Marigot'],
     ['I’m running late ou No worries', 'Pas de souci ou Je te tiens au courant'],
     ['Drive a hard bargain', 'Faire d’une pierre deux coups'],
+  ],
+  lojinha: [
+    ['(em inglês ou português)', '(em francês ou português)'],
+    [' e dividida com as 🃏 Palavras-coringa, o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser.', '.'],
   ],
   exportar: [['do chefão de Fernando de Noronha', 'do chefão do Jalapão']],
   dicionario: [['Palavra que o dicionário não conhece pede o significado em inglês', 'Palavra que o dicionário não conhece pede o significado em francês']],
@@ -58,10 +64,11 @@ export function inFrench(topic: ManualTopic): ManualTopic {
     return { id: topic.id, title: TITLES[topic.id] ?? topic.title, bullets: ['🚧 Em preparo: esta parte chega ao curso de francês depois das primeiras cidades.'] }
   }
   const edits = FRENCH_EDITS[topic.id] ?? []
+  const missing = SECTIONS_NOT_YET[topic.id] ?? []
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {
     ...topic,
     bullets: [...topic.bullets.map(edit), ...(topic.id === 'nota' ? TYPED_ANSWER : topic.id === 'card' ? [EXPLANATION] : [])],
-    ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
+    ...(topic.sections && { sections: topic.sections.filter((s) => !missing.includes(s.title)).map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
   }
 }
