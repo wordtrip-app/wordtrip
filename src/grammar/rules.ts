@@ -2,8 +2,9 @@
 // countries…), plus the classic traps: embarrassing pronunciations and false friends.
 // Hand-written sentences with translations, answered by choosing.
 
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SPANISH_RULE_SENTENCES, SPANISH_RULE_TOPICS, type SpanishRuleTopic } from './es/rules.ts'
+import { FRENCH_RULE_SENTENCES, FRENCH_RULE_TOPICS, type FrenchRuleTopic } from './fr/rules.ts'
 import { choose, friend, link, NOTHING, number, pair, polite, s, type RuleSentence } from './sentence.ts'
 
 export { NOTHING, type RuleSentence }
@@ -13,7 +14,7 @@ type EnglishRuleTopic = 'prep-time' | 'prep-place' | 'a-an' | 'plural' | 'the-pl
   | 'pronunciation' | 'false-friends' | 'polite'
   | 'link-basic' | 'link-sequence' | 'link-contrast' | 'link-talk' | 'link-formal'
 
-export type RuleTopic = EnglishRuleTopic | SpanishRuleTopic
+export type RuleTopic = EnglishRuleTopic | SpanishRuleTopic | FrenchRuleTopic
 
 export interface RuleInfo {
   id: RuleTopic
@@ -112,7 +113,7 @@ const ENGLISH_RULE_TOPICS: RuleInfo[] = [
 ]
 
 /** The topics of the language being studied. */
-export const RULE_TOPICS: RuleInfo[] = isSpanish ? SPANISH_RULE_TOPICS : ENGLISH_RULE_TOPICS
+export const RULE_TOPICS: RuleInfo[] = byLanguage<RuleInfo[]>({ en: ENGLISH_RULE_TOPICS, es: SPANISH_RULE_TOPICS, fr: FRENCH_RULE_TOPICS })
 
 const ENGLISH_SENTENCES: Record<EnglishRuleTopic, RuleSentence[]> = {
   'prep-time': [
@@ -449,4 +450,4 @@ const ENGLISH_SENTENCES: Record<EnglishRuleTopic, RuleSentence[]> = {
   ],
 }
 
-export const RULE_SENTENCES = (isSpanish ? SPANISH_RULE_SENTENCES : ENGLISH_SENTENCES) as Record<RuleTopic, RuleSentence[]>
+export const RULE_SENTENCES = byLanguage<Partial<Record<RuleTopic, RuleSentence[]>>>({ en: ENGLISH_SENTENCES, es: SPANISH_RULE_SENTENCES, fr: FRENCH_RULE_SENTENCES }) as Record<RuleTopic, RuleSentence[]>

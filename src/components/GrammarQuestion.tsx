@@ -6,7 +6,7 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import type { Accent } from '../db/db.ts'
 import { isRight, TOPICS, type GrammarMode, type GrammarQuestion as Question } from '../grammar/exercises.ts'
 import { NOTHING, RULE_TOPICS } from '../grammar/rules.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { recordPractice } from '../study/practice.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 
@@ -101,6 +101,6 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
   )
 }
 
-/** "No word at all": an article in English, the a before people in Spanish. */
-const answerLabel = (answer: string) => (answer !== NOTHING ? answer : isSpanish ? 'sem preposição' : 'sem artigo')
+/** "No word at all": an article in English, the a before people in Spanish, an article where French has one. */
+const answerLabel = (answer: string) => (answer !== NOTHING ? answer : byLanguage({ en: 'sem artigo', es: 'sem preposição', fr: 'sem artigo' }))
 

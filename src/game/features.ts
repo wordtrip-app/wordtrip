@@ -175,7 +175,21 @@ const SPANISH_TOPIC_OPENS: Record<string, Milestone> = {
   'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start', 'country-words': 'start',
 }
 
-export const GRAMMAR_TOPIC_OPENS = byLanguage<Record<string, Milestone>>({ en: ENGLISH_TOPIC_OPENS, es: SPANISH_TOPIC_OPENS, fr: {} })
+/** The French topics, near the first cities whose sentences use them. */
+const FRENCH_TOPIC_OPENS: Record<string, Milestone> = {
+  // Tempos verbais
+  'present': 'start', 'present-irregular': 'start', 'negation': 'fr:a1:02', 'futur-proche': 'fr:a1:04', 'passe-compose': 'fr:a1:07', 'passe-compose-etre': 'fr:a1:10',
+  'imparfait': 'fr:a2:02', 'futur': 'fr:a2:06', 'imperatif': 'fr:a2:09', 'subjonctif': 'fr:b1:04', 'conditionnel': 'fr:b1:08',
+  // Regrinhas
+  'gender': 'start', 'articles': 'start', 'partitive': 'start', 'plural': 'fr:a1:02', 'cest-ilest': 'fr:a1:03', 'possessive': 'fr:a1:04', 'question': 'fr:a1:05', 'avoir-faim': 'fr:a1:06',
+  'prepositions': 'fr:a1:08', 'adjectives': 'fr:a1:10', 'reflexive': 'fr:a1:12', 'comparative': 'fr:a2:03', 'tu-vous': 'fr:a2:04', 'time': 'fr:a2:07', 'pronouns': 'fr:a2:10', 'y-en': 'fr:b1:02', 'relative': 'fr:b1:06',
+  // Conectivos
+  'link-basic': 'start', 'link-sequence': 'fr:a1:12', 'link-contrast': 'fr:a2:07', 'link-talk': 'fr:a2:12', 'link-formal': 'fr:b1:12',
+  // Armadilhas: useful from day one
+  'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start', 'country-words': 'start',
+}
+
+export const GRAMMAR_TOPIC_OPENS = byLanguage<Record<string, Milestone>>({ en: ENGLISH_TOPIC_OPENS, es: SPANISH_TOPIC_OPENS, fr: FRENCH_TOPIC_OPENS })
 
 export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPENS[topic] ?? routeId('en:a1:02')
 

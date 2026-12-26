@@ -1,6 +1,7 @@
 import type { PracticeAnswer, SchoolLesson } from '../db/db.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SPANISH_GROUPS } from './es/trail.ts'
+import { FRENCH_GROUPS } from './fr/trail.ts'
 import type { GrammarTopic } from './exercises.ts'
 import type { RuleTopic } from './rules.ts'
 
@@ -83,7 +84,7 @@ const ENGLISH_GROUPS: GrammarGroup[] = [
   },
 ]
 
-export const GROUPS = isSpanish ? SPANISH_GROUPS : ENGLISH_GROUPS
+export const GROUPS = byLanguage({ en: ENGLISH_GROUPS, es: SPANISH_GROUPS, fr: FRENCH_GROUPS })
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 10

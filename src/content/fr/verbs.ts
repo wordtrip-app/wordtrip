@@ -302,6 +302,7 @@ const VERBS: Record<string, VerbSpec> = {
   pointer: {}, étrenner: {},
   coder: {}, déboguer: {}, kiffer: {}, galérer: { mute: 'galèr' }, squatter: {}, magasiner: {}, jaser: {}, niaiser: {}, dracher: {}, enjailler: {},
   réfuter: {}, argumenter: {}, éclater: {},
+  voyager: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */
