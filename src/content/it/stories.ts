@@ -185,4 +185,186 @@ export const STORIES: Record<string, CityStory> = {
       it: 'Ogni anno, a ottobre, Fremantle benedice le sue barche da pesca. La festa è stata portata nel 1948 dai pescatori italiani, molti di loro di Molfetta, in Puglia, e di Capo d\'Orlando, in Sicilia.',
     },
   },
+  'it:b1:01': {
+    boss: { name: 'Zula, chefe do cais de Massaua', icon: '🏗️', about: 'Manda no porto com um apito e uma grua que canta. Desconfia de toda carga, mas nunca deixa ninguém sem um chá.' },
+    curiosity: {
+      pt: 'Boa parte do centro antigo de Massaua fica em duas ilhas, ligadas à terra firme por aterros. Muitas casas foram construídas com blocos de coral tirados do mar.',
+      it: 'Gran parte del centro antico di Massaua sta su due isole, collegate alla terraferma da strade sul mare. Molte case sono state costruite con blocchi di corallo presi dal mare.',
+    },
+  },
+  'it:b1:02': {
+    boss: { name: 'Haile, ciclista e barista de Asmara', icon: '🚴🏿', about: 'Sobe até Asmara de bicicleta antes do café da manhã e tira o melhor macchiato da cidade. Só serve quem sabe pedir.' },
+    curiosity: {
+      pt: 'Asmara fica a mais de 2.300 metros de altitude e é Patrimônio Mundial da UNESCO desde 2017 pela sua arquitetura modernista. Um posto de gasolina dos anos 1930, o Fiat Tagliero, tem a forma de um avião.',
+      it: 'Asmara si trova a più di 2.300 metri di altitudine ed è Patrimonio mondiale dell\'UNESCO dal 2017 per la sua architettura modernista. Un distributore di benzina degli anni Trenta, il Fiat Tagliero, ha la forma di un aereo.',
+    },
+  },
+  'it:b1:03': {
+    boss: { name: 'Nadia, engenheira do templo', icon: '👷🏽‍♀️', about: 'Neta de um dos operários que mudaram o templo de lugar. Mede tudo duas vezes, inclusive as suas respostas.' },
+    curiosity: {
+      pt: 'Nos anos 1960, os templos de Abu Simbel foram cortados em blocos e remontados cerca de 65 metros mais alto, para não ficarem debaixo da água da represa de Assuã. Empresas de vários países trabalharam juntas, e uma italiana estava entre elas.',
+      it: 'Negli anni Sessanta i templi di Abu Simbel sono stati tagliati in blocchi e rimontati circa 65 metri più in alto, per non finire sotto l\'acqua della diga di Assuan. Hanno lavorato insieme imprese di vari Paesi, e una era italiana.',
+    },
+  },
+  'it:b1:04': {
+    boss: { name: 'Ahmose, a múmia insone', icon: '🧟', about: 'Dormiu três mil anos e agora não consegue mais pegar no sono. Conversa com quem passa pelo vale e conhece todos os ladrões pelo nome.' },
+    curiosity: {
+      pt: 'O arqueólogo Howard Carter encontrou o túmulo de Tutancâmon no Vale dos Reis em 1922. Ele levou cerca de dez anos para tirar e catalogar mais de cinco mil objetos.',
+      it: 'L\'archeologo Howard Carter ha trovato la tomba di Tutankhamon nella Valle dei Re nel 1922. Ci sono voluti circa dieci anni per portare fuori e catalogare più di cinquemila oggetti.',
+    },
+  },
+  'it:b1:05': {
+    boss: { name: 'Nefer, a Esfinge entediada', icon: '🦁', about: 'Faz a mesma pergunta há milênios e já cansou da resposta certa. Quem erra não é devorado: só ouve a pergunta outra vez.' },
+    curiosity: {
+      pt: 'A Grande Pirâmide de Gizé foi a construção mais alta do mundo por mais de 3.800 anos. Ela tem cerca de 2,3 milhões de blocos de pedra.',
+      it: 'La Grande Piramide di Giza è stata la costruzione più alta del mondo per più di 3.800 anni. È fatta di circa 2,3 milioni di blocchi di pietra.',
+    },
+  },
+  'it:b1:06': {
+    boss: { name: 'Selene, bibliotecária fantasma', icon: '👻', about: 'Cuida há dois mil anos de uma lista de livros atrasados. Fala baixinho e perdoa tudo, menos página dobrada.' },
+    curiosity: {
+      pt: 'A antiga Biblioteca de Alexandria foi uma das maiores do mundo antigo. A nova, a Bibliotheca Alexandrina, abriu em 2002, e a sua parede de granito tem letras de cerca de 120 escritas.',
+      it: 'L\'antica Biblioteca di Alessandria era una delle più grandi del mondo antico. Quella nuova, la Bibliotheca Alexandrina, ha aperto nel 2002, e il suo muro di granito porta lettere di circa 120 scritture.',
+    },
+  },
+  'it:b1:07': {
+    boss: { name: 'Fra Guglielmo, cavaleiro aposentado', icon: '🗡️', about: 'Ainda usa armadura para ir à padaria e desafia todo mundo para um duelo de palavras. Perde a espada uma vez por semana.' },
+    curiosity: {
+      pt: 'Valeta leva o nome de Jean de Valette, o grão-mestre que resistiu ao Grande Cerco de 1565. O italiano foi língua oficial de Malta até 1934, e cerca de metade do vocabulário maltês vem do italiano e do siciliano.',
+      it: 'La Valletta prende il nome da Jean de Valette, il gran maestro che ha resistito al Grande Assedio del 1565. L\'italiano è stato lingua ufficiale di Malta fino al 1934, e circa metà del vocabolario maltese viene dall\'italiano e dal siciliano.',
+    },
+  },
+  'it:b1:08': {
+    boss: { name: 'Condessa Violante, a mais discreta de Mdina', icon: '🪭', about: 'Jura que nunca escuta atrás da porta, mas sabe tudo de todos. Conta cada segredo uma vez só, e bem baixinho.' },
+    curiosity: {
+      pt: 'Mdina é chamada de "cidade silenciosa". Dentro das muralhas moram poucas centenas de pessoas, e só alguns carros, como os dos moradores, podem entrar.',
+      it: 'Mdina è chiamata "la città silenziosa". Dentro le mura abitano poche centinaia di persone, e possono entrare solo poche auto, come quelle dei residenti.',
+    },
+  },
+  'it:b1:09': {
+    boss: { name: 'Nonna Karmena, rendeira de Gozo', icon: '🧶', about: 'Faz renda, queijo e sal, tudo no mesmo dia. Puxa conversa com as cabras e corrige quem fala com pressa.' },
+    curiosity: {
+      pt: 'Os templos de Ġgantija, em Gozo, têm mais de 5.500 anos: são mais velhos que as pirâmides do Egito. O nome vem de "gigante", porque se dizia que gigantes tinham erguido aquelas pedras.',
+      it: 'I templi di Ġgantija, a Gozo, hanno più di 5.500 anni: sono più vecchi delle piramidi d\'Egitto. Il nome viene da "gigante", perché si diceva che quelle pietre le avessero alzate i giganti.',
+    },
+  },
+  'it:b1:10': {
+    boss: { name: 'Afrodite, fotógrafa de casais', icon: '📸', about: 'Já fotografou mil pedidos de casamento no mesmo degrau. Chora em todos eles e cobra por lágrima.' },
+    curiosity: {
+      pt: 'A forma de meia-lua de Santorini é o que restou de um vulcão. Uma enorme erupção, há cerca de 3.600 anos, fez afundar o centro da ilha.',
+      it: 'La forma a mezzaluna di Santorini è quello che resta di un vulcano. Un\'enorme eruzione, circa 3.600 anni fa, ha fatto sprofondare il centro dell\'isola.',
+    },
+  },
+  'it:b1:11': {
+    boss: { name: 'Doutora Kalliope, médica do hospital dos cavaleiros', icon: '🩺', about: 'Atende turistas queimados de sol e cavaleiros imaginários. Receita sombra, água e três frases em italiano por dia.' },
+    curiosity: {
+      pt: 'Em Rodes, os cavaleiros hospitalários construíram no século XV um grande hospital, que hoje é o museu arqueológico. O Colosso, uma das sete maravilhas do mundo antigo, também ficava nesta ilha.',
+      it: 'A Rodi i cavalieri ospitalieri hanno costruito nel Quattrocento un grande ospedale, che oggi è il museo archeologico. Anche il Colosso, una delle sette meraviglie del mondo antico, era su quest\'isola.',
+    },
+  },
+  'it:b1:12': {
+    boss: { name: 'Kyria Eleni, cozinheira de Chania', icon: '👩‍🍳', about: 'Não aceita "estou satisfeito" como resposta. Mede azeite em litros e carinho em porções.' },
+    curiosity: {
+      pt: 'Em Vouves, perto de Chania, uma oliveira ainda dá azeitonas com pelo menos dois mil anos de idade. O porto da cidade foi construído pelos venezianos, que ficaram em Creta por mais de quatro séculos.',
+      it: 'A Vouves, vicino a Chania, un ulivo di almeno duemila anni dà ancora olive. Il porto della città è stato costruito dai veneziani, rimasti a Creta per più di quattro secoli.',
+    },
+  },
+  'it:b1:13': {
+    boss: { name: 'Spiros, técnico de todos os esportes', icon: '🏏', about: 'Treina críquete, futebol, natação e até o seu italiano. Apita quando você erra e quando ele está com fome.' },
+    curiosity: {
+      pt: 'Em Corfu joga-se críquete desde 1823, uma herança dos ingleses. O campo ficava bem no centro, na Spianada, uma das maiores praças da Grécia.',
+      it: 'A Corfù si gioca a cricket dal 1823, un\'eredità degli inglesi. Il campo era in pieno centro, sulla Spianada, una delle piazze più grandi della Grecia.',
+    },
+  },
+  'it:b1:14': {
+    boss: { name: 'Nonna Drita, vigia das mil janelas', icon: '🪟', about: 'Vê a cidade inteira sem sair da poltrona. Sabe quem se mudou, quem pintou a parede e quem deixou a luz acesa.' },
+    curiosity: {
+      pt: 'Berat é chamada de "cidade das mil janelas", pelas casas otomanas cheias de janelas que sobem o morro. No castelo, lá em cima, ainda mora gente.',
+      it: 'Berat è chiamata "la città delle mille finestre", per le case ottomane piene di finestre che salgono sulla collina. Nel castello, lassù, vive ancora della gente.',
+    },
+  },
+  'it:b1:15': {
+    boss: { name: 'Arben, candidato a tudo', icon: '🎤', about: 'Já disputou todas as eleições de Tirana, até a de síndico. Promete muito, mas quer ouvir a sua opinião primeiro.' },
+    curiosity: {
+      pt: 'A Albânia tem mais de cem mil bunkers do tempo da ditadura, que durou até o começo dos anos 1990. Alguns viraram museus em Tirana. Muitos albaneses aprenderam italiano vendo a TV da Itália às escondidas.',
+      it: 'In Albania ci sono più di centomila bunker del tempo della dittatura, finita all\'inizio degli anni Novanta. Alcuni sono diventati musei a Tirana. Molti albanesi hanno imparato l\'italiano guardando di nascosto la TV italiana.',
+    },
+  },
+  'it:b1:16': {
+    boss: { name: 'Baffone, o gato capitão', icon: '😼', about: 'Dorme sobre a muralha e comanda todos os gatos de Kotor. Aceita sardinhas, mas não aceita erro de gramática.' },
+    curiosity: {
+      pt: 'Kotor é famosa pelos seus gatos e tem até um museu dedicado a eles. A muralha sobe a montanha por cerca de 1.350 degraus.',
+      it: 'Kotor è famosa per i suoi gatti e ha perfino un museo dedicato a loro. Le mura salgono sulla montagna con circa 1.350 gradini.',
+    },
+  },
+  'it:b1:17': {
+    boss: { name: 'Orsola, embaixadora de Ragusa', icon: '🕊️', about: 'Resolve qualquer briga com três frases e um sorriso. Nunca perdeu uma negociação, nem com o próprio gato.' },
+    curiosity: {
+      pt: 'Dubrovnik, a antiga Ragusa, criou em 1377 uma das primeiras quarentenas do mundo: quem vinha de lugares com peste esperava trinta dias antes de entrar. O italiano era uma das línguas dos documentos da república.',
+      it: 'Dubrovnik, l\'antica Ragusa, ha creato nel 1377 una delle prime quarantene del mondo: chi veniva da luoghi con la peste aspettava trenta giorni prima di entrare. L\'italiano era una delle lingue dei documenti della repubblica.',
+    },
+  },
+  'it:b1:18': {
+    boss: { name: 'Diocleziano, imperador aposentado', icon: '🥬', about: 'Largou o Império Romano para plantar repolhos. Mostra a horta a todo mundo e só fala de política depois da sopa.' },
+    curiosity: {
+      pt: 'O imperador Diocleciano deixou o poder em 305 e foi morar no palácio que hoje é o centro de Split. Quando pediram que ele voltasse, conta-se que respondeu falando dos repolhos da sua horta.',
+      it: 'L\'imperatore Diocleziano ha lasciato il potere nel 305 ed è andato a vivere nel palazzo che oggi è il centro di Spalato. Quando gli hanno chiesto di tornare, si racconta che abbia risposto parlando dei cavoli del suo orto.',
+    },
+  },
+  'it:b1:19': {
+    boss: { name: 'Vesna, afinadora do mar', icon: '🎶', about: 'Escuta as ondas com um diapasão e anota cada nota. Fica brava com quem joga plástico na orquestra dela.' },
+    curiosity: {
+      pt: 'O Órgão do Mar de Zadar, de 2005, tem 35 tubos escondidos sob os degraus da orla: são as ondas que tocam. Ao lado, a Saudação ao Sol guarda a luz do dia e se acende à noite.',
+      it: 'L\'Organo marino di Zara, del 2005, ha 35 canne nascoste sotto i gradini del lungomare: a suonare sono le onde. Accanto, il Saluto al Sole raccoglie la luce del giorno e si accende di notte.',
+    },
+  },
+  'it:b1:20': {
+    boss: { name: 'Mestre Bepi, pescador de palavras', icon: '🛶', about: 'Pesca de manhã e dá aula de tarde, em duas línguas e um dialeto. Joga de volta ao mar toda palavra mal pronunciada.' },
+    curiosity: {
+      pt: 'Em Rovinj, o italiano é oficial ao lado do croata: as placas trazem os dois nomes, Rovinj e Rovigno. A batana, o barquinho de pesca de fundo chato, tem até um museu.',
+      it: 'A Rovigno l\'italiano è lingua ufficiale accanto al croato: i cartelli portano i due nomi, Rovinj e Rovigno. La batana, la piccola barca da pesca dal fondo piatto, ha perfino un museo.',
+    },
+  },
+  'it:b1:21': {
+    boss: { name: 'Giuseppe, violinista fantasma', icon: '🎻', about: 'Toca à meia-noite na praça e procura há séculos a nota que ouviu em sonho. Aplaude quem acerta a pronúncia.' },
+    curiosity: {
+      pt: 'O violinista Giuseppe Tartini nasceu em Piran em 1692. Ele contava que tinha sonhado com o diabo tocando violino ao pé da sua cama, e assim nasceu a sonata "O trilo do diabo".',
+      it: 'Il violinista Giuseppe Tartini è nato a Pirano nel 1692. Raccontava di avere sognato il diavolo che suonava il violino ai piedi del suo letto, e così è nata la sonata "Il trillo del diavolo".',
+    },
+  },
+  'it:b1:22': {
+    boss: { name: 'Tone, barqueiro dos noivos', icon: '🚣', about: 'Leva noivos à ilha há quarenta anos e já ouviu todas as promessas. Só rema de volta quando você toca o sino.' },
+    curiosity: {
+      pt: 'Para se casar na ilha de Bled, o noivo deve subir 99 degraus com a noiva no colo, em silêncio. Dentro da igreja há um sino dos desejos.',
+      it: 'Per sposarsi sull\'isola di Bled, lo sposo deve salire 99 scalini con la sposa in braccio, in silenzio. Dentro la chiesa c\'è una campana dei desideri.',
+    },
+  },
+  'it:b1:23': {
+    boss: { name: 'Battista, maquinista do Bernina', icon: '🚂', about: 'Conhece cada curva pelo nome e nunca chegou atrasado. Para o trem por uma vaca, mas não por um turista.' },
+    curiosity: {
+      pt: 'O trem do Bernina sobe até 2.253 metros sem cremalheira e desce até o vale de Poschiavo. No viaduto de Brusio, ele dá uma volta completa para perder altura.',
+      it: 'Il treno del Bernina sale fino a 2.253 metri senza cremagliera e scende fino alla valle di Poschiavo. Sul viadotto di Brusio fa un giro completo per perdere quota.',
+    },
+  },
+  'it:b1:24': {
+    boss: { name: 'Goffredo, juiz dos três castelos', icon: '👨‍⚖️', about: 'Julga tudo, do roubo de queijo ao sotaque dos turistas. Bate o martelo com força, mas adora uma boa desculpa.' },
+    curiosity: {
+      pt: 'Bellinzona tem três castelos medievais, Patrimônio Mundial da UNESCO desde 2000. É a capital do Ticino, o único cantão suíço em que só o italiano é língua oficial.',
+      it: 'Bellinzona ha tre castelli medievali, Patrimonio mondiale dell\'UNESCO dal 2000. È la capitale del Ticino, l\'unico cantone svizzero dove solo l\'italiano è lingua ufficiale.',
+    },
+  },
+  'it:b1:25': {
+    boss: { name: 'Pardino, leopardo crítico de cinema', icon: '🐆', about: 'Viu todos os filmes do festival e dormiu em metade deles. Dá notas com a cauda e detesta final previsível.' },
+    curiosity: {
+      pt: 'O festival de Locarno nasceu em 1946 e é um dos mais antigos do mundo. À noite, até oito mil pessoas veem os filmes ao ar livre na Piazza Grande, e o prêmio é um leopardo de ouro.',
+      it: 'Il festival di Locarno è nato nel 1946 ed è uno dei più antichi del mondo. La sera fino a ottomila persone guardano i film all\'aperto in Piazza Grande, e il premio è un pardo d\'oro.',
+    },
+  },
+  'it:b1:26': {
+    boss: { name: 'Fiorenza, banqueira de Lugano', icon: '👩🏻‍💼', about: 'Guarda cofres, segredos e uma coleção de chocolates. Empresta tudo, menos o guarda-chuva.' },
+    curiosity: {
+      pt: 'Lugano é a maior cidade do Ticino e um importante centro bancário da Suíça. A primeira edição do festival Eurovision aconteceu aqui, em 1956.',
+      it: 'Lugano è la città più grande del Ticino e un importante centro bancario della Svizzera. La prima edizione dell\'Eurovision si è tenuta qui, nel 1956.',
+    },
+  },
 }

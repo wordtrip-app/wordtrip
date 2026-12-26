@@ -22,7 +22,9 @@ export function italianRows({ lemma, pos, gender }: FormWord): FormTable | null 
     const forms = adjectiveForms(lemma)
     // grande, grandi: the feminine is the same word, so there is nothing to call masculine.
     const changes = forms.some(([slot]) => slot === 'it:a:fs')
-    const shown = forms.filter(([slot]) => changes || slot !== 'it:a:fp')
+    // comunista: only the plural tells the genders apart (comunisti, comuniste).
+    const plural = forms.find(([slot]) => slot === 'it:a:mp')?.[1]
+    const shown = forms.filter(([slot, form]) => changes || slot !== 'it:a:fp' || form !== plural)
     return pos === 'adjective' && shown.length > 0 ? { title: 'Formas', rows: [[changes ? 'Masculino' : 'Singular', lemma], ...shown.map(([slot, form]): FormRow => [FORM_LABEL[slot], form])] } : null
   }
   const verb = pos === 'verb' ? conjugate(lemma) : null

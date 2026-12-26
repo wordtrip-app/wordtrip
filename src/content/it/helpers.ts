@@ -1,4 +1,5 @@
-import type { Cefr, Explanation, ExplanationBlock, ExplanationRow, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import type { Cefr, Dialogue, Explanation, ExplanationBlock, ExplanationRow, GapSentence, PartOfSpeech, Sense, Tense, Topic } from '../types.ts'
+import { dialogue } from '../helpers.ts'
 import { rememberGender } from './forms.ts'
 import { italianIpa } from './ipa.ts'
 
@@ -103,4 +104,10 @@ export const italianPhrase = (cefr: Cefr) => (text: string, f: ItalianPhraseFiel
     kind: 'phrase',
     explanation: f.explanation,
   }
+}
+
+/** A mini-dialogue, with an id like `it:dlg:massaua-porto`. */
+export const italianDialogue = (key: string, title: string, f: { cefr: Cefr; summaryPt: string; topics: Topic[]; dialogue: Dialogue }): Sense => {
+  const english = dialogue(key, title, f)
+  return { ...english, id: `it:dlg:${italianSlug(key)}`, familyId: `it:fam:dlg:${italianSlug(key)}` }
 }

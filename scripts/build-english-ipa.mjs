@@ -25,6 +25,15 @@ const cmu = readCmu(process.argv[2])
 
 /** Words whose first transcription would be the wrong one: another word, or a weak form. */
 const OVERRIDES = {
+  'best man': 'ˌbest ˈmæn', dubbing: 'ˈdʌbɪŋ', underrated: 'ˌʌndɚˈreɪtɪd',
+  'fairy-tale': 'ˈferiˌteɪl', tracksuits: 'ˈtrækˌsuːts', 'cable car': 'ˈkeɪbəl kɑːr',
+  virtuosic: 'ˌvɝːtʃuˈɑːsɪk', 'tone-deaf': 'ˈtoʊnˌdef', islet: 'ˈaɪlɪt',
+  lazaretto: 'ˌlæzəˈretoʊ', mercantile: 'ˈmɝːkənˌtaɪl', mausoleum: 'ˌmɔːsəˈliːəm',
+  meowing: 'miˈaʊɪŋ', quarantine: 'ˈkwɔːrənˌtiːn',
+  louvered: 'ˈluːvɚd', dictatorship: 'dɪkˈteɪtɚʃɪp',
+  unripe: 'ʌnˈraɪp', unbeatable: 'ʌnˈbiːtəbəl', sweaty: 'ˈsweti', tracksuit: 'ˈtrækˌsuːt', 'pantry': 'ˈpæntri', faucet: 'ˈfɔːsɪt',
+  megalith: 'ˈmeɡəlɪθ', limpid: 'ˈlɪmpɪd', 'well-lit': 'ˌwelˈlɪt', frostbite: 'ˈfrɔːstbaɪt', funicular: 'fjuːˈnɪkjəlɚ',
+  papyrus: 'pəˈpaɪrəs', 'well-read': 'ˌwelˈred', 'to transport': 'trænˈspɔːrt', 'to import': 'ɪmˈpɔːrt', 'to export': 'ɪkˈspɔːrt',
   'to close': 'kloʊz', close: 'kloʊs', 'to use': 'juːz', a: 'ə', 'Mr.': 'ˈmɪstɚ', that: 'ðæt', café: 'kæˈfeɪ',
   goosebumps: 'ˈɡuːsˌbʌmps', 'Finger-licking': 'ˈfɪŋɡɚˌlɪkɪŋ', overthink: 'ˌoʊvɚˈθɪŋk',
   contest: 'ˈkɑːntest', protest: 'ˈproʊtest', record: 'ˈrekɚd', 'to address': 'əˈdres', 'to combine': 'kəmˈbaɪn', 'to sow': 'soʊ', 'to suspect': 'səˈspekt',
