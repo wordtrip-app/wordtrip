@@ -1,7 +1,7 @@
 // Which words lose their last vowel before another (je → j', le → l'), and which words cause it.
 
 /** Words that start with an h that blocks the elision: le héros, la honte. Forms and derivatives count (hautes, hauteur). */
-const H_ASPIRE = /^(?:hache|hachis|haie|haillon|haine|haïr|hais|hait|haï|hall|halte|hamac|hamburger|hameau|hamster|hanche|hand|handicap|hangar|hanneton|hanter|hantise|happer|harceler|harcèlement|hardi|harem|hareng|hargne|haricot|harnais|harpe|harpon|hasard|hâte|hâtif|hausse|haut|havre|hennir|héraut|hérisson|hernie|héron|héros|herse|hêtre|heurt|hibou|hic|hideux|hiérarchie|hiéroglyphe|hippie|hisser|hobby|hocher|hochet|hockey|holding|hold-up|hollandais|hollande|homard|hongrie|hongrois|honte|honteu|hoquet|horde|hors|hotte|houille|houle|housse|houx|huée|huguenot|huit|hurl|hutte|hublot)/
+const H_ASPIRE = /^(?:hache|hachis|haie|haillon|haine|haïr|hais|hait|haï|hall|halte|hamac|hamburger|hameau|hameçon|hamster|hanche|hand|handicap|hangar|hanneton|hanter|hantise|happer|harceler|harcèlement|hardi|harem|hareng|hargne|haricot|harnais|harpe|harpon|hasard|hâte|hâtif|hausse|haut|havre|hennir|héraut|hérisson|hernie|héron|héros|herse|hêtre|heurt|hibou|hic|hideux|hiérarchie|hiéroglyphe|hippie|hisser|hobby|hocher|hochet|hockey|holding|hold-up|hollandais|hollande|homard|hongrie|hongrois|honte|honteu|hoquet|horde|hors|hotte|houille|houle|housse|houx|huée|huguenot|huit|hurl|hutte|hublot)/
 /** Vowels at the start that don't elide either: le onze, le oui, le yaourt. */
 const NO_ELISION = /^(?:onze|onzième|oui|ouistiti|un$|y[aeo])/
 

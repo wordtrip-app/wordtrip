@@ -83,6 +83,8 @@ const OVERRIDES = {
   'castor-oil': 'ˈkæstərˌɔɪl',
   legionary: 'ˈliːdʒəˌnɛri', longship: 'ˈlɔːŋˌʃɪp', semicolon: 'ˈsɛmiˌkoʊlən',
   outplay: 'ˌaʊtˈpleɪ', payslip: 'ˈpeɪˌslɪp', 'after-sales': 'ˌæftərˈseɪlz', 'cooling-off': 'ˌkuːlɪŋˈɔːf', 'end-of-line': 'ˌɛndəvˈlaɪn',
+  moolah: 'ˈmuːlə', chatbot: 'ˈtʃætˌbɑːt',
+  'lie-in': 'ˈlaɪˌɪn', hungover: 'ˌhʌŋˈoʊvər', 'cock-and-bull': 'ˌkɑːkəndˈbʊl', Ancien: 'ɑːnˈsjæ̃', Régime: 'reɪˈʒiːm', cockade: 'kɑːˈkeɪd', tricolor: 'ˈtraɪˌkʌlər', WWI: 'ˌdʌbəljuːˌdʌbəljuːˈwʌn', decolonization: 'ˌdiːˌkɑːlənəˈzeɪʃən', "d'état": 'deɪˈtɑː',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 

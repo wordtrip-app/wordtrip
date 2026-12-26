@@ -300,6 +300,8 @@ const VERBS: Record<string, VerbSpec> = {
   disperser: {}, consumer: {}, délaisser: {}, dompter: {}, glaner: {}, discerner: {}, purifier: {}, humilier: {}, périr: {}, resplendir: {}, flétrir: {}, embraser: {}, transpercer: {}, tondre: {}, tarir: {}, prolonger: {}, épuiser: {}, fortifier: {}, ôter: {}, distinguer: {}, forger: {}, conformer: {}, amasser: {}, raisonner: {}, mépriser: {}, reprocher: {}, dévorer: {}, bannir: {}, souper: {},
   canoniser: {}, confier: {}, feuilleter: { mute: 'feuillett' }, dédicacer: {},
   pointer: {}, étrenner: {},
+  coder: {}, déboguer: {}, kiffer: {}, galérer: { mute: 'galèr' }, squatter: {}, magasiner: {}, jaser: {}, niaiser: {}, dracher: {}, enjailler: {},
+  réfuter: {}, argumenter: {}, éclater: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */

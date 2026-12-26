@@ -61,8 +61,17 @@ import { health4Pack } from './health4.ts'
 import { sports4Pack } from './sports4.ts'
 import { work3Pack } from './work3.ts'
 import { grocery4Pack } from './grocery4.ts'
+import { business2Pack } from './business2.ts'
+import { tech2Pack } from './tech2.ts'
+import { police2Pack } from './police2.ts'
+import { street2Pack } from './street2.ts'
+import { politics1Pack } from './politics1.ts'
+import { science1Pack } from './science1.ts'
+import { nightlife2Pack } from './nightlife2.ts'
+import { religion4Pack } from './religion4.ts'
 import { bible4Pack } from './bible4.ts'
 import { bible5Pack } from './bible5.ts'
+import { history2Pack } from './history2.ts'
 
 /** "Tema · Título", the name shown outside the shelf. */
 const named = (p: PackSource): Pack => ({ ...p, name: `${p.theme} · ${p.title}` })
@@ -76,5 +85,7 @@ export const packs: Pack[] = [
   health3Pack, sports3Pack, music3Pack, work2Pack, home2Pack, school2Pack, holidays2Pack, grocery3Pack,
   airport2Pack, salon2Pack, business1Pack, tech1Pack, police1Pack, street1Pack, travel3Pack, chat1Pack,
   cinema1Pack, foodWeather1Pack, nightlife1Pack, mall2Pack, religion3Pack, bible3Pack, mind2Pack, environment1Pack,
-  history1Pack, literature1Pack, health4Pack, sports4Pack, work3Pack, grocery4Pack, bible4Pack, bible5Pack,
+  history1Pack, literature1Pack, health4Pack, sports4Pack, work3Pack, grocery4Pack, business2Pack, tech2Pack,
+  police2Pack, street2Pack, politics1Pack, science1Pack, nightlife2Pack, religion4Pack, bible4Pack, bible5Pack,
+  history2Pack,
 ].map(named)
