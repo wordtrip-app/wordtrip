@@ -73,7 +73,7 @@ export const home2Pack: PackSource = {
       why('Falso amigo: "serrar" é **scier**! Apertar a mão é **serrer la main**, e apertar os dentes, **serrer les dents**.'), { antonym: ['desserrer', 'afrouxar'] }),
     verb('souder', 'soldar', 'to weld', 'unir deux morceaux de métal avec du feu', 'unir dois pedaços de metal com fogo',
       ['Elle ____ mieux que son père.', 'Ela solda melhor do que o pai.', 'p', 'soude'],
-      why('No figurado, une pessoas: **une équipe soudée** é um time muito unido.')),
+      why('No figurado, junta as pessoas: **une équipe soudée** é um time muito unido.')),
     verb('poncer', 'lixar', 'to sand', "frotter le bois jusqu'à ce qu'il soit doux", 'esfregar a madeira até ficar macia',
       ["J'ai ____ la chaise pendant trois heures.", 'Lixei a cadeira durante três horas.', 'pc', 'poncé'],
       why('Na gíria da internet, **poncer une série** é assistir até gastar.')),
