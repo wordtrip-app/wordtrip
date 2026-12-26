@@ -73,6 +73,8 @@ const OVERRIDES = {
   suppository: 'səˈpɑːzɪˌtɔːri', footsie: 'ˈfʊtsi', repairer: 'rɪˈperɚ',
   'sweet-talk': 'ˈswiːtˌtɔːk', duvet: 'duːˈveɪ', pillowcase: 'ˈpɪloʊˌkeɪs', 'felt-tip': 'ˈfeltˌtɪp', 'back-to-school': 'ˌbæktəˈskuːl', Candlemas: 'ˈkændəlməs', crêpe: 'kreɪp', Shrove: 'ʃroʊv', "Fools'": 'fuːlz', crème: 'krem', fraîche: 'freʃ',
   'brown-haired': 'ˈbraʊnˌherd', 'self-service': 'ˌselfˈsɝːvɪs',
+  gladness: 'ˈɡlædnəs', firmament: 'ˈfɝːməmənt', turtledove: 'ˈtɝːt̬əlˌdʌv', cooktop: 'ˈkʊkˌtɑːp',
+  kippah: 'ˈkɪpə', headscarf: 'ˈhedˌskɑːrf', croquembouche: 'ˌkroʊkəmˈbuːʃ',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 

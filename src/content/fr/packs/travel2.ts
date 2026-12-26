@@ -47,7 +47,7 @@ export const travel2Pack: PackSource = {
       why('Peça com clareza: **un grand lit** (de casal) ou **des lits jumeaux** (duas camas).'), { antonym: ['chambre simple', 'quarto individual'] }),
     fem('réservation', 'reserva', 'reservation', 'table ou lit gardé à ton nom', 'mesa ou cama guardada em seu nome',
       ["Je n'ai pas de ____, mais j'ai très sommeil.", 'Não tenho reserva, mas estou com muito sono.'],
-      why('O verbo é **réserver**. A de animais e índios é **la réserve**.')),
+      why('O verbo é **réserver**. A de animais ou de povos indígenas é **la réserve**.')),
     fem('réception', 'recepção', 'front desk', "endroit de l'hôtel où l'on prend sa clé", 'lugar do hotel onde se pega a chave',
       ['La ____ ferme à minuit, dépêche-toi.', 'A recepção fecha à meia-noite, corra.'],
       why('Lê-se o "p": "ré-cep-**siõ**". Também é uma festa elegante.')),

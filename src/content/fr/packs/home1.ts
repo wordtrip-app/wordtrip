@@ -80,7 +80,7 @@ export const home1Pack: PackSource = {
       why('**Taie** quase só existe nesta expressão, e soa "té".')),
     fem('poubelle', 'lixeira, lata de lixo', 'trash can', "boîte où l'on jette les restes", 'recipiente onde se jogam os restos',
       ["La ____ jaune, c'est pour le plastique.", 'A lixeira amarela é para o plástico.'],
-      why('É o sobrenome do prefeito de Paris que a tornou obrigatória no século XIX: Eugène Poubelle.')),
+      why('É o sobrenome de Eugène Poubelle, o administrador de Paris que a tornou obrigatória em 1884.')),
     fem('serpillière', 'pano de chão', 'floor cloth', 'gros tissu mouillé pour laver le sol', 'pano grosso molhado para lavar o chão',
       ['Vite, une ____, ça déborde !', 'Rápido, um pano de chão, está transbordando!'],
       why('Cada região dá um nome: **wassingue** no norte, **panosse** na Suíça, **torchon** na Bélgica e **since** no oeste.')),

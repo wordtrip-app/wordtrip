@@ -290,6 +290,8 @@ const VERBS: Record<string, VerbSpec> = {
   dorloter: {}, bercer: {}, allaiter: {},
   recopier: {}, réciter: {},
   épiler: {}, coiffer: {}, scanner: {}, raccourcir: {},
+  renouveler: { mute: 'renouvell' }, moissonner: {}, panser: {}, instruire: likeConduire('instrui'), réfugier: {}, submerger: {}, ravager: {}, lamenter: {},
+  bouillir: { present: ['bous', 'bous', 'bout', 'bouillons', 'bouillez', 'bouillent'] }, émincer: {}, saupoudrer: {}, égoutter: {}, bouder: {}, énerver: {}, râler: {}, accoucher: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */
