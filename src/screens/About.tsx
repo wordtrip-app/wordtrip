@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
 import { useDevMode } from '../dev.ts'
-import { COURSE, GUESS_GAME, isSpanish } from '../language.ts'
+import { COURSE, GUESS_GAME, isEnglish } from '../language.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // ℹ️ Sobre: what the app has to offer, told like an ad. Every number comes from the content
@@ -16,7 +16,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
-  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isSpanish ? '' : leg.cefr === 'A2' ? 'da ' : 'pela '}{isSpanish ? leg.name.charAt(0).toLowerCase() + leg.name.slice(1) : leg.name}</span>)
+  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isEnglish ? (leg.cefr === 'A2' ? 'da ' : 'pela ') : ''}{isEnglish ? leg.name : leg.name.charAt(0).toLowerCase() + leg.name.slice(1)}</span>)
   return (
     <section className="screen about">
       <img className="about-cover" src={cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={655} />
@@ -29,7 +29,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
       <h2>🗺️ A viagem</h2>
       {first && (
         <p>A jornada começa na sua cidade e atravessa <N>{first.cities}</N> cidades do {first.name}, com <N>{first.cards}</N> cards.
-          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> {isSpanish ? 'na' : 'pelo'} {last.name}.</>}
+          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> {isEnglish ? 'pelo' : 'na'} {last.name}.</>}
           {' '}São <N>{s.route.cities}</N> cidades, <N>{s.route.bosses}</N> chefões e <N>{s.route.customs}</N> aduanas até o 🏆 Chefão Final.</p>
       )}
 

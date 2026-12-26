@@ -1,9 +1,8 @@
 import type { GapSentence, Sense } from '../content/types.ts'
 import { VERB_FORMS } from '../content/en/verbForms.ts'
-import { spanishSlot } from '../content/es/forms.ts'
-import { conjugate } from '../content/es/verbs.ts'
 import { makeSession, variants, type GrammarQuestion, type GrammarTopic } from '../grammar/exercises.ts'
 import type { RuleTopic } from '../grammar/rules.ts'
+import { COURSE_FORMS } from '../study/courseForms.ts'
 import { formSlot } from '../study/examples.ts'
 import { ERROR_KINDS, topicOfMistake, type ErrorKind } from '../study/errorKind.ts'
 
@@ -26,7 +25,8 @@ export const OWN_MIN = 3
 
 type Rng = () => number
 
-const isSpanishVerb = (lemma: string) => conjugate(lemma.split(' ')[0]) !== null
+/** In Spanish and French: a verb, or an expression that starts with one (echar de menos, faire peur). */
+const isCourseVerb = (lemma: string) => !!COURSE_FORMS && (COURSE_FORMS.isVerb(lemma) || COURSE_FORMS.isVerb(lemma.split(' ')[0]))
 
 /** A question of this round (its `source` and `origin` say where it came from). */
 export type OwnQuestion = GrammarQuestion
@@ -34,11 +34,11 @@ export type OwnQuestion = GrammarQuestion
 /** The kinds whose sentences get variations (the present simple). */
 const VARIED: ErrorKind[] = ['third-person', 'extra-s']
 
-/** The card answers that train a kind: the same form that was missed (in Spanish, a form of the same topic). */
+/** The card answers that train a kind: the same form that was missed (in Spanish and French, a form of the same topic). */
 function trains(kind: ErrorKind, lemma: string, answer: string, topic?: string): boolean {
-  if (kind === 'conjugation') return isSpanishVerb(lemma) && topicOfMistake(kind, lemma, answer) === topic
+  if (kind === 'conjugation') return isCourseVerb(lemma) && topicOfMistake(kind, lemma, answer) === topic
   // "gender": only a form that shows it (mucha, not mucho) is worth typing.
-  if (kind === 'agreement') return !isSpanishVerb(lemma) && spanishSlot(lemma, answer) !== null && topicOfMistake(kind, lemma, answer) === topic
+  if (kind === 'agreement') return !isCourseVerb(lemma) && formSlot(lemma, answer) !== null && topicOfMistake(kind, lemma, answer) === topic
   const slot = formSlot(lemma, answer)
   switch (kind) {
     case 'third-person': return slot === 'thirdPerson'

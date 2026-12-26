@@ -1,12 +1,13 @@
-import { LANGUAGE } from '../language.ts'
+import { byLanguage, LANGUAGE } from '../language.ts'
 import { functionWord } from './functionWords.ts'
 import { lemmaCandidates, normalizeWord } from './lemmatize.ts'
 
-// Offline dictionary: WordNet 3.1 for English, the Spanish Wiktionary for Spanish (see spanish.ts).
+// Offline dictionary: WordNet 3.1 for English, the Wiktionary of each language for
+// Spanish and French (see spanish.ts and french.ts).
 // The data file (~5 MB compressed) is NOT part of the app bundle: it is downloaded on demand and kept in the browser's Cache Storage, so after the
 // first download it works offline. See scripts/build-dictionary.mjs for the file format.
 
-/** `o` is any other class (only in Spanish: pronouns, interjections, abbreviations…). */
+/** `o` is any other class (only in Spanish and French: pronouns, interjections, abbreviations…). */
 export type DictPos = 'n' | 'v' | 'a' | 'r' | 'o'
 
 export interface DictSense {
@@ -21,10 +22,12 @@ export interface DictionaryData {
   v: number
   synsets: [DictPos, string, string, string[]][]
   lemmas: Record<string, number[]>
-  /** Spanish only: inflected form → its base form(s), most common first. */
+  /** Spanish and French: inflected form → its base form(s), most common first. */
   forms?: Record<string, string | string[]>
-  /** Spanish only: Portuguese translations of the few words that have one. */
+  /** Spanish and French: Portuguese translations of the few words that have one. */
   pt?: Record<string, string>
+  /** French only: the nouns that are only feminine. */
+  feminine?: string[]
 }
 
 export const POS_LABEL: Record<DictPos, string> = { n: 'substantivo', v: 'verbo', a: 'adjetivo', r: 'advérbio', o: 'outra classe' }
@@ -85,7 +88,7 @@ export class Dictionary {
 const DATA_URL = `${import.meta.env.BASE_URL}data/${LANGUAGE}/dictionary.json`
 export const DICTIONARY_CACHE = 'wordtrip-dictionary-v1'
 /** Approximate size shown to the learner before downloading. */
-export const DOWNLOAD_SIZE_MB = LANGUAGE === 'es' ? '4,4' : '5'
+export const DOWNLOAD_SIZE_MB = byLanguage({ en: '5', es: '4,4', fr: '5' })
 
 let instance: Dictionary | null = null
 let loading: Promise<Dictionary | null> | null = null

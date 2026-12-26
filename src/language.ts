@@ -81,6 +81,9 @@ const COURSES: Record<LanguageCode, Course> = {
 
 export const COURSE = COURSES[LANGUAGE]
 
+/** The Portuguese name of the language of an id ("fr:…" → francês), for what comes from another course. */
+export const languageOfId = (id: string): string => COURSES[id.slice(0, 2) as LanguageCode]?.name ?? 'outro idioma'
+
 /** A route id of the English course (`en:a1:05`, the milestones in the code) as the current course's. */
 export const routeId = (id: string): string => id.replace(/^en:/, `${LANGUAGE}:`)
 

@@ -3,8 +3,7 @@
 Terceiro idioma do WordTrip, ensinado **a partir do português**, no modelo do espanhol
 ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
 código, as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final), os 73 pacotes da
-lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra
-"🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+lojinha, a Autoescola, o Painel do motorhome, o jogo Qui suis-je ? e o dicionário offline**, só no modo desenvolvedor. Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -21,9 +20,9 @@ lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra
 - **Sotaques:** França como base e Quebec como segundo.
 - **Bíblia:** Néo-Crampon Libre (`francl`, no corpus `BibleNLP/ebible`, CC BY-SA 4.0, com crédito). Não usar a `frasbl`:
   tem erros de tradução.
-- **Dicionário:** Wikcionário em francês (CC BY-SA, com crédito na tela). Ainda não feito.
+- **Dicionário:** Wikcionário em francês (CC BY-SA, com crédito na tela). Ver "Dicionário offline", abaixo.
 - **Veículo:** micro-ônibus off-road amarelo. Ainda não feito.
-- **Jogo:** o Who am I? se chama **Qui suis-je ?**. Ainda não feito.
+- **Jogo:** o Who am I? se chama **Qui suis-je ?**.
 
 ## No código
 
@@ -31,8 +30,8 @@ lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra
 - **Três idiomas:** o que muda por curso usa `byLanguage({ en, es, fr })` (`src/language.ts`), que obriga a dizer o que cada
   idioma faz. `isSpanish` e `isFrench` ficam só para o que é mesmo de um curso.
 - **Formas:** `src/study/courseForms.ts` junta conjugação, plural e gênero do espanhol e do francês com a mesma interface.
-- **Página sem conteúdo em francês** fica em `OnlyIn` (`App.tsx`, lista `WITH_PANEL`), que mostra "🚧 Em preparo". A
-  lojinha e o Bagageiro usam `WITH_SHOP`, e a Autoescola, `WITH_SCHOOL`; as duas já incluem o francês. Ao criar o conteúdo, inclua o francês nela e tire o tópico de `NOT_YET`, em `src/manual/french.ts`.
+- **Telas:** todas abertas em francês, menos a prova de nivelamento (só do inglês, `OnlyIn` em `App.tsx`) e o mapa ilustrado
+  (`HAS_MAP`).
 - **Conteúdo só do idioma em uso:** ver "Build e PWA" em [07-arquitetura-testes-deploy.md](07-arquitetura-testes-deploy.md).
 
 ## Conteúdo (`src/content/fr/`)
@@ -47,6 +46,8 @@ lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts`, `formRows.ts` | plural, feminino, forma antes de vogal (nouvel) e a tabela de formas do card |
 | `elision.ts` | je → j', le → l'; h aspirado (le héros) |
+| `anchorsA1.ts`, `commonWords.ts` | âncoras da Oficina; palavras que Passeio e Rádio não sugerem |
+| `whoami/` | os 13 baralhos do Qui suis-je ? |
 | `ipa.ts`, `ipaExceptions.ts` | IPA pela grafia, na França e no Quebec, e as palavras que fogem das regras (tabela gerada) |
 | `englishIpa.ts` | IPA americano da palavra em inglês (tabela gerada) |
 | `course.ts` | junta as partes do curso para o app carregar |
@@ -140,15 +141,69 @@ assunto é o mesmo: o banco é outro, então o progresso não se mistura.
 ## Voz e dicionário
 
 - Slot `US` = França (`fr-FR`) e slot `UK` = Quebec (`fr-CA`). Sem voz do Quebec no aparelho, vale a regra comum do áudio.
-- O dicionário só conhece as palavras do curso, achadas por qualquer forma (`habitent` → habiter) e com a palavra curta
-  grudada (`j'habite`). O link do Wiktionary abre a página online.
+- O link do Wiktionary abre a página online. O dicionário do app está abaixo.
+
+### Dicionário offline
+
+- **Conteúdo:** 43 mil palavras em uso (das 120 mil mais comuns da lista `wordfreq`, sem nomes próprios), 110 mil
+  sentidos (até 6 por palavra) e 48 mil formas. Download de 5 MB, uma vez só.
+- **Antes de baixar:** a busca já conhece as palavras do curso (`FrenchDictionary`, em `src/dictionary/french.ts`).
+- **Busca:** acha pela forma (`habitent` → habiter), com a palavra curta grudada (`j'habite`), com o pronome depois
+  (`donne-moi` → donner) e sem acento (`ecureuil`).
+- **Cada sentido:** definição em francês, com uso e lugar na frente: "(familier; Québec)", "(⚠️ vulgaire)". Sentidos
+  antigos vão para o fim; 44% têm exemplo. Umas 13 mil palavras têm tradução em português, muitas no português de Portugal
+  (duche); ela aparece só em palavra de fora do curso.
+- **Gênero:** os dados trazem a lista dos substantivos femininos, usada no Diário.
+- **Dados:** `scripts/data/french-dictionary.json.gz`, aberto em `public/data/fr/` no `predev`/`prebuild`. Para
+  atualizar, rode `scripts/build-french-dictionary.mjs` (fontes e comando no topo).
+
+## Painel do motorhome
+
+As telas são as mesmas dos outros cursos; o que muda no francês:
+
+- **Texto e formas:** a palavra curta sai da seguinte (`j'`, `l'`, `qu'`), e *aujourd'hui* fica inteira (`wordPattern`).
+  Achar a palavra numa frase usa a conjugação, o plural e o feminino do app (`frenchFormScore`): "fait peur" é a lacuna
+  de *faire peur*.
+- **📓 Diário e 🧤 Porta-luvas:** a IPA é calculada pelo app nos dois sotaques. O substantivo pede o gênero, **un** ou
+  **une** (*l'* esconderia): o app sugere pelo curso, pelo dicionário ou pela terminação (`frenchGender`). O verbo mostra a
+  conjugação do app. Baralho compartilhado leva o idioma; de outro idioma, é recusado.
+- **🛣️ Passeio:** tira as palavras básicas (`src/content/fr/commonWords.ts`) e escolhe a base (`pickFrenchLemma`): palavra
+  do curso fica como está, plural e feminino viram a forma do card (belle → beau) e o verbo vai para o infinitivo.
+  Passeio e Rádio pedem o dicionário offline baixado.
+- **📻 Rádio:** 14 estações próprias: Pop, Rock, Chanson française, Rap e R&B, Eletrônica, Zouk, kompa e biguine, Raï e
+  música do Magrebe, Música da África e do Índico, Folk do Quebec e da Acádia, Reggae, Jazz manouche e Blues, Gospel,
+  Trilhas sonoras e Outros.
+- **🔧 Oficina:** 600 âncoras sugeridas, uma por palavra do A1 (`src/content/fr/anchorsA1.ts`). A maioria prende o **som**,
+  escrito como um brasileiro ouviria (ö e y pedem o bico do U); as outras, o falso cognato (*entendre* é ouvir) e o ^ que
+  guarda o lugar do S (*fête*, festa). A frase própria aceita qualquer forma da palavra.
+- **🩺 Reforço sob medida:** a forma pedida diz o assunto da Gramática (`topicOfMistake`): "mangé" → passado com avoir,
+  "petite" → adjetivos, "petits" → plural. "Suas frases" traz as do card, sem variações.
+- **🚌 Caravana e duelo:** convites falam de francês e Paris. No duelo, as opções erradas vêm na mesma forma e gênero da
+  certa. Link de duelo de outro idioma diz qual é o idioma e avisa para trocar.
+- **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel), em `src/dictation/fr/`, e a
+  🎫 VIP completa.
+
+## 🕵️ Qui suis-je ? (`src/content/fr/whoami/`)
+
+Regras, medalhas, placar e telas são as do Who am I? ([04-trilhas-e-praticas.md](04-trilhas-e-praticas.md)); o conteúdo é
+próprio: 13 baralhos de 30 cartas com 10 pistas, da mais difícil à mais fácil.
+
+- **No mapa:** Comida (metade é da mesa francófona, da fondue à poutine), Objetos de casa, Profissões, Filmes e séries (com o
+  título em francês: *Les Dents de la mer* é Tubarão), Negócios e finanças e **Lugares do mundo francófono**, no lugar dos EUA.
+- **Na lojinha:** Países 1 a 4, Capitais 1 e 2 e Literatura 2 (metade nasceu em francês, metade muda de título), com a
+  tradução de cada pista e a bandeira nos países e capitais. Ids e prateleiras são os do inglês.
+- **Resposta:** vale com ou sem artigo e acento, `oe` por `œ`, o feminino das profissões e o outro nome da mesma coisa
+  (frigo, réfrigérateur), incluindo o do Quebec.
+- **IPA:** pela grafia; os nomes estrangeiros que fogem da regra estão em `ipa.ts`, conferidos à mão.
+- **Teste** (`qui-suis-je.test.ts`): 30 cartas, 10 pistas diferentes, nenhuma pista entrega a resposta e nenhuma resposta
+  serve para outra carta do baralho.
 
 ## Fontes
 
 - **Lexique 3.83** (lexique.org, CC BY-SA 4.0): confere a pronúncia e dá a frequência. Nunca copie frases de lá.
+- **Wiktionnaire** (CC BY-SA 4.0, via kaikki.org): dicionário offline. **wordfreq:** quais palavras estão em uso.
 - **CMU Pronouncing Dictionary:** IPA da palavra em inglês.
 
 ## O que falta
 
-ditados temáticos e VIP · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
-Qui suis-je ? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.
+imagens, mapa, personagens e veículo · revisão por um falante nativo.

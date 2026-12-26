@@ -2,7 +2,7 @@ import { getPhaseOfSense, getSense } from '../content/index.ts'
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
 import type { Detour, ExplorerEntry, ExplorerWord } from '../db/db.ts'
 import { MAX_SENTENCES } from '../explorer/skeleton.ts'
-import { COURSE, isSpanish, LANGUAGE } from '../language.ts'
+import { COURSE, isEnglish, LANGUAGE } from '../language.ts'
 import { DECK_MAX, DECK_MIN, DECK_NAME_MAX } from './deck.ts'
 
 // 📤 Sharing a 🧤 Porta-luvas deck as a file, and 📂 reading one received. Pure rules, no React and
@@ -42,7 +42,7 @@ export function sharedWords(entries: ExplorerEntry[]): SharedWord[] {
 /** The text of the deck's file. */
 export function encodeDeck(name: string, entries: ExplorerEntry[], from?: string): string {
   const hello = `Baralho do WordTrip: ${name.replace(/\s+/g, ' ')}. Para usar, salve este arquivo e, no WordTrip, abra Diário > Meus baralhos > Carregar baralho recebido.`
-  const data = { app: 'wordtrip', kind: 'deck', version: DECK_FILE_VERSION, ...(isSpanish ? { language: LANGUAGE } : {}), name, from: from?.trim().slice(0, FROM_MAX) || undefined, words: sharedWords(entries) }
+  const data = { app: 'wordtrip', kind: 'deck', version: DECK_FILE_VERSION, ...(isEnglish ? {} : { language: LANGUAGE }), name, from: from?.trim().slice(0, FROM_MAX) || undefined, words: sharedWords(entries) }
   return `${hello}\n\n${JSON.stringify(data)}\n`
 }
 

@@ -99,7 +99,7 @@ export default function Dictionary() {
         </div>
       )}
       {isEnglish && <p className="muted credits">Definições: WordNet 3.1 © Princeton University.</p>}
-      {isFrench && <p className="muted">Por enquanto, o dicionário só conhece as palavras do curso.</p>}
+      {isFrench && status === 'ready' && <p className="muted credits">Definições: Wiktionnaire en français, CC BY-SA 4.0.</p>}
       {isSpanish && status === 'ready' && <p className="muted credits">Definições: Wikcionario en español, CC BY-SA 4.0.</p>}
     </section>
   )

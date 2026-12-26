@@ -4,7 +4,7 @@ import { ipaOf } from '../content/pronounce.ts'
 import { translateUrl, wiktionaryUrl, type DictSense } from '../dictionary/dictionary.ts'
 import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, withPos, withSentence, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
-import { COURSE, isEnglish, isSpanish } from '../language.ts'
+import { byLanguage, COURSE, isEnglish } from '../language.ts'
 import { canSpeak, secondIcon, secondLabel, speak } from '../study/speech.ts'
 import CourseFormsTable from './CourseFormsTable.tsx'
 
@@ -15,6 +15,9 @@ const POS_OPTIONS: [PartOfSpeech, string][] = [
   ['adverb', 'advérbio'],
   ['expression', 'expressão'],
 ]
+
+/** The article that shows the gender: l'école would hide it, so French asks with un and une. */
+const GENDER_LABEL = byLanguage({ en: { m: '', f: '' }, es: { m: 'el (masculino)', f: 'la (feminino)' }, fr: { m: 'un (masculino)', f: 'une (feminino)' } })
 
 const FORM_ROWS: [keyof Omit<VerbForms, 'irregular'>, string][] = [
   ['thirdPerson', 'Presente (he/she)'],
@@ -42,7 +45,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
   const voice = canSpeak()
   const lemma = value.lemma.trim()
   const knownIpa = lemma ? ipaOf(lemma, accent) : undefined
-  // Spanish is read as it is written: the app's IPA follows the word being typed.
+  // Spanish and French spelling tells the sound: the app's IPA follows the word being typed.
   const ipa = !isEnglish ? (knownIpa ?? '') : value.ipa.trim().replace(/^\/|\/$/g, '')
   const say = (text: string, slow = false) => voice && text.trim() && speak(text, accent, slow)
   const audio = (text: string, label: string) => voice && (
@@ -148,10 +151,10 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
             <button type="button" key={pos} className="chip" aria-pressed={value.pos === pos} onClick={() => setPos(pos)}>{label}</button>
           ))}
         </div>
-        {isSpanish && value.pos === 'noun' && (
+        {!isEnglish && value.pos === 'noun' && (
           <div className="chips radio-presets">
-            {([['m', 'el (masculino)'], ['f', 'la (feminino)']] as const).map(([gender, label]) => (
-              <button type="button" key={gender} className="chip" aria-pressed={value.gender === gender} onClick={() => set({ gender })}>{label}</button>
+            {(['m', 'f'] as const).map((gender) => (
+              <button type="button" key={gender} className="chip" aria-pressed={value.gender === gender} onClick={() => set({ gender })}>{GENDER_LABEL[gender]}</button>
             ))}
           </div>
         )}

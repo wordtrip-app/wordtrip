@@ -1,6 +1,6 @@
 import { originalOf } from '../bodyshop/overlay.ts'
 import type { Phase, Sense } from '../content/types.ts'
-import { isSpanish, LANGUAGE } from '../language.ts'
+import { isEnglish, LANGUAGE } from '../language.ts'
 import { distractors } from '../study/session.ts'
 
 // Duelo por link: a friendly challenge that needs no server. The challenger answers 10 questions;
@@ -63,8 +63,8 @@ export function makeDuelQuestions(studied: Set<string>, phases: Phase[], rng: ()
     const example = Math.floor(rng() * sense.examples.length)
     const answer = sense.examples[example].answer
     const capital = answer[0] !== answer[0].toLowerCase()
-    // Spanish options come in the form and gender of the sentence, as in the study session.
-    const picked = isSpanish ? distractors(sense, route, rng, sense.examples[example]) : wrongOptions(sense, route, rng)
+    // Spanish and French options come in the form and gender of the sentence, as in the study session.
+    const picked = isEnglish ? wrongOptions(sense, route, rng) : distractors(sense, route, rng, sense.examples[example])
     const wrong = picked.map((w) => (capital ? w[0].toUpperCase() + w.slice(1) : w))
     return { senseId: sense.id, example, options: shuffle([...wrong, answer], rng) }
   })

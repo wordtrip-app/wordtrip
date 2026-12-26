@@ -8,7 +8,7 @@ import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, STARTER_TEAM, travelerOf, type TeamDraft } from '../game/traveler.ts'
-import { byLanguage, COURSE, isFrench, LANGUAGE } from '../language.ts'
+import { byLanguage, COURSE, LANGUAGE } from '../language.ts'
 import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
 import { TeamPicker } from './Characters.tsx'
@@ -24,8 +24,7 @@ const ACCENTS = (['US', 'UK'] as const).map((value) => ({ value, ...COURSE.accen
 
 export default function Onboarding() {
   // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
-  // The numbers and parts it lists don't exist in the French course yet.
-  const [showAbout, setShowAbout] = useState(!isFrench)
+  const [showAbout, setShowAbout] = useState(true)
   const [step, setStep] = useState(0)
   // Every step opens at its top.
   useEffect(() => { window.scrollTo(0, 0) }, [step])

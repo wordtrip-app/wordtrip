@@ -2,8 +2,8 @@
 // Output: public/data/en/dictionary.json, downloaded by the app on demand (not bundled),
 // generated at build time (see the `prebuild` script) and not committed.
 //
-// Also unpacks the Spanish one, made from the Spanish Wiktionary by build-spanish-dictionary.mjs,
-// into public/data/es/dictionary.json.
+// Also unpacks the Spanish and the French ones, made from their Wiktionaries by
+// build-spanish-dictionary.mjs and build-french-dictionary.mjs, into public/data/es/ and public/data/fr/.
 //
 // Format (compact, synsets stored once):
 // {
@@ -65,6 +65,8 @@ writeFileSync(
 )
 console.log(`dictionary: ${lemmas.size} lemmas, ${synsets.length} senses`)
 
-const spanishFile = new URL('../public/data/es/dictionary.json', import.meta.url)
-mkdirSync(new URL('.', spanishFile), { recursive: true })
-writeFileSync(spanishFile, gunzipSync(readFileSync(new URL('data/spanish-dictionary.json.gz', import.meta.url))))
+for (const [language, name] of [['es', 'spanish'], ['fr', 'french']]) {
+  const file = new URL(`../public/data/${language}/dictionary.json`, import.meta.url)
+  mkdirSync(new URL('.', file), { recursive: true })
+  writeFileSync(file, gunzipSync(readFileSync(new URL(`data/${name}-dictionary.json.gz`, import.meta.url))))
+}

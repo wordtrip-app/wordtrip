@@ -1,20 +1,24 @@
 import type { ManualTopic } from './topics.ts'
 
-// What the in-app manual says differently in the French course, by topic id. The course is being
-// built: the parts that don't exist yet say so, and FRENCH_EDITS changes a few words of the others
-// (a city, an example, the language).
+// What the in-app manual says differently in the French course, by topic id. FRENCH_TOPICS has the
+// Autoescola trails and the guessing game, whose challenges and examples are its own; FRENCH_EDITS
+// changes only a few words of a topic (a city, an example, the language).
 
-/** Topics of the parts the French course doesn't have yet (App.tsx, WITH_PANEL). */
-const NOT_YET = [
-  'who-am-i', 'oficina', 'porta-luvas', 'caravana', 'radio',
-  'diario', 'completar', 'baralhos', 'compartilhar-baralho', 'passeio', 'sobre',
-]
-/** Sections of a topic that the French course doesn't have yet. */
-const SECTIONS_NOT_YET: Record<string, string[]> = { lojinha: ['🎧 Ditados temáticos', '🎫 VIP'] }
-const TITLES: Record<string, string> = { 'who-am-i': '🕵️ Qui suis-je ?' }
-
-/** The trails of the Autoescola, whose challenges and examples are the course's own. */
 const FRENCH_TOPICS: Record<string, { title?: string; bullets: string[] }> = {
+  'who-am-i': {
+    title: '🕵️ Qui suis-je ?',
+    bullets: [
+      'Jogo de adivinhar: a carta diz "Je suis un lieu." e você descobre quem ela é com o mínimo de pistas em francês. Abre ao passar na 🛂 Aduana do B1.',
+      'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
+      '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta. A cada erro, um aviso diz quantas tentativas restam.',
+      'O 🔊 de cada pista lê a frase, e a carta virada mostra como se pronuncia a resposta (🔊 🐢 e IPA), o nome em português e, quando há mais de um, os outros nomes. Travou? **Pular esta carta**, no fim da página, deixa a carta para o fim da rodada.',
+      'Vale escrever com ou sem *le* e *la*, com ou sem acento, e um errinho de digitação passa em nomes longos. Outro nome da mesma coisa também vale: frigo ou réfrigérateur, infirmier ou infirmière.',
+      '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
+      '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
+      '**Baralhos:** 🍔 Comida é o presente da Aduana do B1. Os outros abrem um a um, vencendo o chefão das cidades 56, 62, 68, 74 e 80: primeiro 🛋️ Objetos de casa; depois 👩‍⚕️ Profissões, 🎬 Filmes e séries e 💼 Negócios e finanças, na ordem que você escolher; e por último 🏞️ Lugares do mundo francófono, o mais difícil.',
+      '**Na 🏪 Lojinha:** Países 1 a 4, Capitais 1 e 2 e Literatura 2, com o botão **Traduzir** em cada pista.',
+    ],
+  },
   habilitacao: {
     bullets: [
       'O aquecimento de quem nunca estudou francês. O mapa já começa aberto: faça as aulas quando quiser, de preferência antes da primeira cidade.',
@@ -118,8 +122,21 @@ export const FRENCH_EDITS: Record<string, [from: string, to: string][]> = {
   ],
   lojinha: [
     ['(em inglês ou português)', '(em francês ou português)'],
-    [', o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser.', '. Você gasta onde quiser.'],
   ],
+  oficina: [
+    ['Erro de digitação e erro de forma (-s, -ed…) não contam.', 'Erro de digitação e erro de forma (o verbo em outra pessoa ou tempo, o gênero, o plural) não contam.'],
+    ['No A1, cada palavra traz uma 💡 sugestão.', 'No A1, cada palavra traz uma 💡 sugestão. Como em francês o som é bem diferente da escrita, a âncora costuma prender o som.'],
+    ['quando o mesmo erro de forma (como a 3ª pessoa sem -s) se repete', 'quando o mesmo erro de forma (como o passado de um verbo, ou o feminino) se repete'],
+    ['Algumas vêm como estão no card; as outras são variações delas, com outra pessoa, a negativa e a pergunta (no presente simples). Depois de cada resposta aparece a frase original do card.', 'Elas vêm como estão no card, e as que faltam para 10 são frases novas do mesmo assunto.'],
+  ],
+  radio: [['o significado em inglês', 'o significado em francês']],
+  diario: [['uma palavra em inglês', 'uma palavra em francês']],
+  completar: [
+    ['(com a IPA quando o app conhece)', '(com a IPA, que o app calcula sozinho)'],
+    ['**Significado** em inglês', '**Significado** em francês'],
+    ['as formas do verbo (o app sugere, regular ou irregular)', 'o gênero do substantivo (un ou une: o app sugere, confira), as formas que o app já conjuga'],
+  ],
+  passeio: [['um texto ou PDF em inglês', 'um texto ou PDF em francês']],
   exportar: [['do chefão de Fernando de Noronha', 'do chefão do Jalapão']],
   dicionario: [['Palavra que o dicionário não conhece pede o significado em inglês', 'Palavra que o dicionário não conhece pede o significado em francês']],
   nota: [['(-s, -ed, -ing, plural, ortografia…)', '(pessoa do verbo, gênero, plural, ortografia…)']],
@@ -141,17 +158,13 @@ const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, ensina o
 
 /** A topic of the manual as the French course shows it. */
 export function inFrench(topic: ManualTopic): ManualTopic {
-  if (NOT_YET.includes(topic.id)) {
-    return { id: topic.id, title: TITLES[topic.id] ?? topic.title, bullets: ['🚧 Em preparo: esta parte chega ao curso de francês mais adiante.'] }
-  }
   const own = FRENCH_TOPICS[topic.id]
   if (own) return { ...topic, ...own }
   const edits = FRENCH_EDITS[topic.id] ?? []
-  const missing = SECTIONS_NOT_YET[topic.id] ?? []
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {
     ...topic,
     bullets: [...topic.bullets.map(edit), ...(topic.id === 'nota' ? TYPED_ANSWER : topic.id === 'card' ? [EXPLANATION] : [])],
-    ...(topic.sections && { sections: topic.sections.filter((s) => !missing.includes(s.title)).map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
+    ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
   }
 }

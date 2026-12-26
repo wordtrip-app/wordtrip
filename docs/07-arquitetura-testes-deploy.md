@@ -22,8 +22,8 @@
 | `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, versão |
 | `language.ts` | idioma da viagem: lido na abertura, troca recarrega o app ([11-espanhol.md](11-espanhol.md)); `byLanguage` escolhe o que muda por curso |
 
-`scripts/`: `build-dictionary.mjs` (gera o WordNet e abre o dicionário do espanhol, roda no `predev`/`prebuild`),
-`build-spanish-dictionary.mjs` (refaz os dados do dicionário do espanhol, à mão, docs/11),
+`scripts/`: `build-dictionary.mjs` (gera o WordNet e abre os dicionários do espanhol e do francês, roda no `predev`/`prebuild`),
+`build-spanish-dictionary.mjs` e `build-french-dictionary.mjs` (refazem os dados dos dicionários do espanhol e do francês, à mão, docs/11 e docs/12),
 `simulate-grading.ts` (compara os botões de nota com a 🧪 avaliação automática num aluno simulado;
 `node scripts/simulate-grading.ts`), `build-english-ipa.mjs` (IPA da palavra em inglês dos cards de espanhol e de francês), `build-french-ipa.mjs` (palavras do francês que fogem das regras de IPA, docs/12) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
 rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mjs` (o mesmo para as respostas do Who am I?).

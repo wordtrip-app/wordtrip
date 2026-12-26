@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate } from 'react-router-dom'
 import { getPackOfSense, getPhaseOfSense, getSensesByLemma, getWildcardOfSense } from '../content/index.ts'
 import { db } from '../db/db.ts'
-import { isEnglish, isFrench } from '../language.ts'
+import { isEnglish } from '../language.ts'
 import { functionWord } from '../dictionary/functionWords.ts'
 import { POS_LABEL, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
 import { captureWord, explorerSenseId, journalEntryOf } from '../explorer/explorer.ts'
@@ -173,7 +173,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
       })}
 
       <p className="dict-links">
-        {!isFrench && routeSenses.length > 0 && journal !== undefined && !journal.entry && <button className="link" onClick={() => void addOtherSense()}>+ Diário de bordo (outro sentido)</button>}
+        {routeSenses.length > 0 && journal !== undefined && !journal.entry && <button className="link" onClick={() => void addOtherSense()}>+ Diário de bordo (outro sentido)</button>}
         {compact && <Link to={`/dicionario/${encodeURIComponent(lemma)}`}>Abrir no Dicionário</Link>}
         <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">Wiktionary (online) ↗</a>
       </p>
