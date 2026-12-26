@@ -9,7 +9,7 @@ export type ItalianSlot = `it:${string}`
 type Gender = 'm' | 'f'
 
 const PLURAL: Record<string, string> = {
-  uomo: 'uomini', uovo: 'uova', dito: 'dita', braccio: 'braccia', labbro: 'labbra', ginocchio: 'ginocchia', osso: 'ossa', paio: 'paia', lenzuolo: 'lenzuola', centinaio: 'centinaia', migliaio: 'migliaia',
+  uomo: 'uomini', uovo: 'uova', dito: 'dita', braccio: 'braccia', labbro: 'labbra', ginocchio: 'ginocchia', osso: 'ossa', orecchio: 'orecchie', paio: 'paia', lenzuolo: 'lenzuola', centinaio: 'centinaia', migliaio: 'migliaia',
   mano: 'mani', dio: 'dei', bue: 'buoi', tempio: 'templi', ala: 'ali', arma: 'armi', moglie: 'mogli', superficie: 'superfici', zio: 'zii', addio: 'addii',
   // -co and -go with the stress on the syllable before: amici, not "amichi".
   amico: 'amici', nemico: 'nemici', greco: 'greci', porco: 'porci', antico: 'antichi', fico: 'fichi', carico: 'carichi', incarico: 'incarichi', asparago: 'asparagi', allergia: 'allergie', energia: 'energie',
@@ -40,7 +40,7 @@ export function italianPlural(word: string, gender: Gender | undefined = genderO
 }
 
 /** Nouns used only in the singular. */
-export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele'])
+export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele', 'frutta', 'uva', 'riso', 'benzina'])
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze'])
 
@@ -205,7 +205,7 @@ export function rememberGender(noun: string, gender: Gender) {
   if (plural !== noun && !genders.has(plural)) genders.set(plural, { gender: ODD_PLURAL.has(noun) ? 'f' : gender, plural: true })
 }
 /** Masculine nouns whose plural is feminine: l'uovo, le uova. */
-const ODD_PLURAL = new Set(['uovo', 'dito', 'braccio', 'labbro', 'ginocchio', 'osso', 'paio', 'lenzuolo', 'centinaio', 'migliaio'])
+const ODD_PLURAL = new Set(['uovo', 'dito', 'braccio', 'labbro', 'ginocchio', 'osso', 'orecchio', 'paio', 'lenzuolo', 'centinaio', 'migliaio'])
 
 /** The likely gender of a noun that is not in the course, from its ending: la stazione, la città; il giornale. */
 export function guessGender(noun: string): Gender {

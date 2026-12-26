@@ -21,6 +21,13 @@ if (!process.argv[2]) throw new Error('Pass the path to the Wiktionary file')
 const OVERRIDES = {
   desidero: 'deˈzidero', desideri: 'deˈzideri', capiti: 'kaˈpiti', avevate: 'aveˈvate', farei: 'faˈrɛi', dai: 'ˈdai',
   esco: 'ˈɛsko', vieni: 'ˈvjɛni', mette: 'ˈmette', metti: 'ˈmetti', possiedo: 'posˈsjɛdo', possiedi: 'posˈsjɛdi', possiede: 'posˈsjɛde', possieda: 'posˈsjɛda', bene: 'ˈbɛne', letti: 'ˈlɛtti', elena: 'ˈɛlena',
+  della: 'ˈdella', delle: 'ˈdelle', dello: 'ˈdello', nella: 'ˈnella', costruisco: 'kostruˈisko', costruisci: 'kostruˈiʃʃi', costruisce: 'kostruˈiʃʃe', costruisca: 'kostruˈiska',
+  offro: 'ˈɔffro', offri: 'ˈɔffri', offre: 'ˈɔffre', offra: 'ˈɔffra', scopro: 'ˈskɔpro', scopri: 'ˈskɔpri', scopre: 'ˈskɔpre', scopra: 'ˈskɔpra', perdo: 'ˈpɛrdo', perdi: 'ˈpɛrdi', perde: 'ˈpɛrde', perda: 'ˈpɛrda',
+  chiamami: 'ˈkjamami', salutami: 'saˈlutami', siediti: 'ˈsjɛditi', dondolo: 'ˈdondolo', singola: 'ˈsinɡola', serve: 'ˈsɛrve', crepi: 'ˈkrɛpi', europa: 'euˈrɔpa', eolie: 'eˈɔlje', leo: 'ˈlɛo', renzo: 'ˈrɛntso', caval: 'kaˈval',
+  pranzo: 'ˈprandzo', pranzi: 'ˈprandzi', subito: 'ˈsubito', vecchio: 'ˈvɛkkjo', vecchi: 'ˈvɛkki', centro: 'ˈtʃɛntro', centri: 'ˈtʃɛntri', sedia: 'ˈsɛdja', sedie: 'ˈsɛdje', bosco: 'ˈbɔsko', gioco: 'ˈdʒɔko', vuote: 'ˈvwɔte', riposi: 'riˈpɔzi',
+  porto: 'ˈpɔrto', porti: 'ˈpɔrti', porta: 'ˈpɔrta', porte: 'ˈpɔrte', tocco: 'ˈtokko', tocchi: 'ˈtokki', tocca: 'ˈtokka', vendo: 'ˈvendo', vendi: 'ˈvendi', vende: 'ˈvende', venda: 'ˈvenda', scendo: 'ˈʃendo', scendi: 'ˈʃendi', scende: 'ˈʃende', scenda: 'ˈʃenda',
+  divento: 'diˈvɛnto', diventi: 'diˈvɛnti', diventa: 'diˈvɛnta', viaggi: 'ˈvjaddʒi', viaggia: 'ˈvjaddʒa', viaggiamo: 'vjadˈdʒamo', viaggiate: 'vjadˈdʒate', viaggiato: 'vjadˈdʒato', costruito: 'kostruˈito', costruite: 'kostruˈite',
+  continuo: 'konˈtinuo', continui: 'konˈtinui', continua: 'konˈtinua', continuare: 'kontinuˈare', continuate: 'kontinuˈate', continuato: 'kontinuˈato', riesca: 'riˈɛska', riusciamo: 'riuʃˈʃamo', riuscite: 'riuʃˈʃite', riuscito: 'riuʃˈʃito', riuscita: 'riuʃˈʃita', riusciti: 'riuʃˈʃiti',
 }
 
 const words = new Set()
@@ -47,6 +54,8 @@ for (const w of Object.keys(OVERRIDES)) words.add(w)
 /** A transcription of the Wiktionary in the style of the cards: /vorˈrɛj/ → vorˈrɛi, /ˈɛ/ → ɛ. */
 const ourStyle = (ipa) => {
   const said = ipa.replace(/[/.ˌ\u0361]/g, '').replace(/i̯/g, 'j').replace(/u̯/g, 'w').replace(/(?<=[aeouɛɔ])j(?![aeiouɛɔ])/g, 'i').replace(/(?<=[aeiɛɔ])w(?![aeiouɛɔ])/g, 'u')
+    // One way to split s and a consonant, that of ipa.ts: risˈposta → riˈsposta.
+    .replace(/(?<=[aeiouɛɔ])sˈ(?=[ptkfbdɡ])/g, 'ˈs')
   return (said.match(/[aeiouɛɔ]/g) ?? []).length === 1 ? said.replace('ˈ', '') : said
 }
 
