@@ -36,9 +36,9 @@ const SPANISH_LEVELS: Level[] = [
   { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio bem e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
 ]
 
-// The French course also starts on the map. Its Autoescola is not ready yet.
+// The French course works the same way: the map is open and the CNH is optional.
 const FRENCH_LEVELS: Level[] = [
-  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei, ou sei só "bonjour" e "merci".', plan: '🗺️ O mapa já começa aberto, com o modo iniciante ligado (tradução da definição já aberta).' },
+  { value: 'zero', icon: '🌱', label: 'Do zero', text: 'Nunca estudei, ou sei só "bonjour" e "merci".', plan: '🗺️ O mapa já começa aberto, com o modo iniciante ligado (tradução da definição já aberta). As aulas da Autoescola são o melhor aquecimento, e a prova da CNH é opcional.' },
   { value: 'beginner', icon: '🚐', label: 'Iniciante', text: 'Entendo frases simples, mas a pronúncia me derruba.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante ligado (tradução da definição já aberta).' },
   { value: 'intermediate', icon: '🛣️', label: 'Intermediário', text: 'Leio textos simples e acompanho séries com legenda.', plan: '🗺️ Você vai direto para o mapa, com o modo iniciante desligado.' },
 ]

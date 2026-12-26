@@ -8,7 +8,7 @@ import { fromRoute, wild } from './helpers.ts'
 export const faireChallenge: WildcardChallenge = {
   id: 'fr:wild:faire',
   verb: 'faire',
-  about: 'O frio lá fora, o preço no caixa… e fazer de conta, fazer as pazes com a preguiça, faire la tête.',
+  about: 'O frio lá fora, o preço no caixa… e fazer de conta, faire la grasse matinée, faire la tête.',
   fromRoute: [
     fromRoute('fr:faire:v:1', [
       ['Mon voisin ____ du bruit dès sept heures.', 'fait', 'Meu vizinho faz barulho desde as sete.'],

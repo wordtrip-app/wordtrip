@@ -76,7 +76,7 @@ export interface TripState {
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
   // Only travelers who start from zero take the CNH exam; the others start with it. In the
-  // Spanish course the CNH is optional, and the French one has none yet: everyone starts with the map open.
+  // Spanish and French courses the CNH is optional: everyone starts with the map open.
   const license = !isEnglish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))
   return { license, beaten }
 }
@@ -111,8 +111,8 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
-/** The parts that work without content of their own: the ones the French course has so far. */
-const IN_FRENCH: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export']
+/** The parts the French course has so far. */
+const IN_FRENCH: FeatureId[] = ['numbers', 'directions', 'wildcards', 'ipa', 'dictation', 'grammar', 'shop', 'reviews', 'hotel', 'sync', 'export']
 
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isFrench || IN_FRENCH.includes(f.id)))
