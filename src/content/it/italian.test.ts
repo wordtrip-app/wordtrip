@@ -130,8 +130,8 @@ describe('Italian phrases', () => {
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
   const phrases = phases.flatMap((p) => p.phrases ?? [])
 
-  it('come in fives in the last three A2 cities and in tens in the B1, with ids of their own', () => {
-    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.cefr === 'B1' ? 10 : p.number >= 22 ? 5 : 0)
+  it('come in fives in the last three A2 cities, in tens in the B1 and in fifteens in the B2, with ids of their own', () => {
+    for (const p of phases) expect(p.phrases?.length ?? 0, p.id).toBe(p.cefr === 'B2' ? 15 : p.cefr === 'B1' ? 10 : p.number >= 22 ? 5 : 0)
     expect(new Set([...senses, ...phrases].map((s) => s.id)).size).toBe(senses.length + phrases.length)
   })
   it.each(phrases.map((s) => [s.lemma, s] as const))('%s', (_text, s) => {
@@ -150,7 +150,7 @@ describe('Italian phrases', () => {
 
 describe('Italian conversations', () => {
   const words = (t: string) => t.toLowerCase().match(/[\p{L}\d]+/gu) ?? []
-  const talkative = phases.filter((p) => p.cefr === 'B1')
+  const talkative = phases.filter((p) => p.cefr === 'B1' || p.cefr === 'B2')
   const wellFormed = (d: Dialogue, name: string) => {
     for (const t of d.turns) {
       expect(t.pt.length, t.text).toBeGreaterThan(1)
@@ -164,15 +164,17 @@ describe('Italian conversations', () => {
   }
 
   it.each(talkative.map((p) => [p.city, p] as const))('%s has its dialogues and its boss conversations, made of the sentences of its lesson', (_city, p) => {
+    // The B1 has three short dialogues and three talks; the B2 a long dialogue and two arguments, three in the last city.
+    const b2 = p.cefr === 'B2'
     const lines = (d: Dialogue) => d.turns.filter((t) => t.speaker === 'you').length
-    expect(p.dialogues).toHaveLength(3)
-    expect(p.bossTalks).toHaveLength(3)
-    for (const d of p.dialogues!) expect(lines(d.dialogue!), d.id).toBeGreaterThanOrEqual(5)
+    expect(p.dialogues).toHaveLength(b2 ? 1 : 3)
+    expect(p.bossTalks).toHaveLength(b2 && p.number < 80 ? 2 : 3)
+    for (const d of p.dialogues!) expect(lines(d.dialogue!), d.id).toBeGreaterThanOrEqual(b2 ? 10 : 5)
     for (const d of p.dialogues!) wellFormed(d.dialogue!, d.id)
     for (const d of p.bossTalks!) {
       wellFormed(d, p.id)
       expect(d.partner.name).toBe(STORIES[p.id].boss.name)
-      expect(lines(d)).toBeGreaterThanOrEqual(8)
+      expect(lines(d)).toBeGreaterThanOrEqual(b2 ? 10 : 8)
     }
     const lessons = [...p.senses, ...p.phrases!].flatMap((s) => s.examples).map((e) => e.text.replace('____', `[${e.answer}]`).toLowerCase())
     for (const t of [...p.dialogues!.map((d) => d.dialogue!), ...p.bossTalks!].flatMap((d) => d.turns)) {
@@ -210,6 +212,9 @@ describe('Italian verbs and forms', () => {
     expect(conjugate('potere')!.condizionale[0]).toBe('potrei')
     expect(conjugate('dovere')!.presente[0]).toBe('devo')
     expect(conjugate('sapere')!.congiuntivo[0]).toBe('sappia')
+    expect(['parlare', 'fare', 'essere', 'finire'].map((v) => conjugate(v)!.congiuntivoImperfetto[0])).toEqual(['parlassi', 'facessi', 'fossi', 'finissi'])
+    expect(conjugate('opporsi')!.presente).toEqual(['oppongo', 'opponi', 'oppone', 'opponiamo', 'opponete', 'oppongono'])
+    expect(conjugate('stare')!.congiuntivoImperfetto).toEqual(['stessi', 'stessi', 'stesse', 'stessimo', 'steste', 'stessero'])
     expect(conjugate('tradurre')!.presente).toEqual(['traduco', 'traduci', 'traduce', 'traduciamo', 'traducete', 'traducono'])
     expect([conjugate('proporre')!.imperfetto[0], conjugate('proporre')!.gerundio, conjugate('produrre')!.futuro[0]]).toEqual(['proponevo', 'proponendo', 'produrrò'])
     expect([conjugate('ottenere')!.futuro[0], conjugate('ottenere')!.participio, conjugate('rimanere')!.congiuntivo[0]]).toEqual(['otterrò', 'ottenuto', 'rimanga'])

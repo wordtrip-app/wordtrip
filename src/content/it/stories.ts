@@ -7,7 +7,7 @@ export const CUSTOMS_OFFICERS: Record<Cefr, { name: string; about: string }> = {
   A1: { name: 'Sargento Iolanda, da ponte de São Borja', about: 'Depois das ruínas de São Miguel, a estrada cruza o rio Uruguai para a Argentina. Antes de levantar a cancela, ela confere todo o italiano que você juntou no Brasil dos imigrantes.' },
   A2: { name: 'Contramestre Nando, do porto de Fremantle', about: 'Neto de pescadores italianos, guarda a rampa do navio para o Mar Vermelho. Só sobe a bordo quem mostra, por escrito, todo o italiano da Argentina à Austrália.' },
   B1: { name: 'Inspetora Ornella, da fronteira de Chiasso', about: 'Tem um relógio em cada pulso e nenhuma pressa. Do outro lado da cancela está a Itália, e ela quer ver todo o italiano do trecho, do Mar Vermelho à Suíça.' },
-  B2: { name: 'Centurião Massimo, do portão do Coliseu', about: 'Carimba o último visto da viagem com o cabo da espada. Antes, confere por escrito todo o italiano da Itália, do Lago de Como a Roma.' },
+  B2: { name: 'Centurião Cássio, do portão do Coliseu', about: 'Carimba o último visto da viagem com o cabo da espada. Antes, confere por escrito todo o italiano da Itália, do Lago de Como a Roma.' },
 }
 
 export const FINAL_BOSS = {
@@ -365,6 +365,216 @@ export const STORIES: Record<string, CityStory> = {
     curiosity: {
       pt: 'Lugano é a maior cidade do Ticino e um importante centro bancário da Suíça. A primeira edição do festival Eurovision aconteceu aqui, em 1956.',
       it: 'Lugano è la città più grande del Ticino e un importante centro bancario della Svizzera. La prima edizione dell\'Eurovision si è tenuta qui, nel 1956.',
+    },
+  },
+  'it:b2:01': {
+    boss: { name: 'Donna Ortensia, herdeira de uma villa em Como', icon: '👒', about: 'Mora numa villa de quarenta quartos e só usa a cozinha. Aluga a vista para o lago por minuto e perdoa tudo, menos sapato no tapete.' },
+    curiosity: {
+      pt: 'O lago de Como tem a forma de um Y de cabeça para baixo e passa dos 400 metros de profundidade. A cidade de Como é famosa pela seda há séculos.',
+      it: 'Il lago di Como ha la forma di una Y rovesciata e supera i 400 metri di profondità. La città di Como è famosa per la seta da secoli.',
+    },
+  },
+  'it:b2:02': {
+    boss: { name: 'Gaspare, alfaiate do Quadrilátero', icon: '🪡', about: 'Mede as pessoas com os olhos e nunca erra um centímetro. Diz que a moda passa, mas a barra malfeita fica.' },
+    curiosity: {
+      pt: 'O Duomo de Milão começou a ser construído em 1386 e só ficou pronto no século 20. No alto da guglia principal está a Madonnina, uma estátua dourada de cerca de quatro metros.',
+      it: 'I lavori del Duomo di Milano sono cominciati nel 1386 e sono finiti solo nel Novecento. In cima alla guglia più alta c\'è la Madonnina, una statua dorata di circa quattro metri.',
+    },
+  },
+  'it:b2:03': {
+    boss: { name: 'Engenheira Tosca, inventora de Turim', icon: '👩🏻‍🔧', about: 'Trabalhou trinta anos numa fábrica de carros e agora constrói máquinas de fazer chocolate. Aperta parafusos enquanto conversa.' },
+    curiosity: {
+      pt: 'Turim foi a primeira capital da Itália unificada, de 1861 a 1865. A Mole Antonelliana, símbolo da cidade, abriga hoje o Museu Nacional do Cinema.',
+      it: 'Torino è stata la prima capitale dell\'Italia unita, dal 1861 al 1865. La Mole Antonelliana, simbolo della città, ospita oggi il Museo Nazionale del Cinema.',
+    },
+  },
+  'it:b2:04': {
+    boss: { name: 'Baciccia, velho lobo do mar de Gênova', icon: '⚓', about: 'Deu a volta ao mundo três vezes e nunca pagou uma rodada. Conhece cada peixe do aquário pelo sobrenome.' },
+    curiosity: {
+      pt: 'A Lanterna de Gênova, o farol do porto, tem 77 metros de altura e a torre atual é de 1543. Do porto da cidade partiram milhares de emigrantes italianos para a América do Sul.',
+      it: 'La Lanterna di Genova, il faro del porto, è alta 77 metri e la torre attuale è del 1543. Dal porto della città sono partiti migliaia di emigranti italiani per il Sud America.',
+    },
+  },
+  'it:b2:05': {
+    boss: { name: 'Gemma, vinhateira das Cinque Terre', icon: '🧺', about: 'Sobe a encosta com um cesto nas costas desde os seis anos. Acha que turista que reclama de escada devia nascer peixe.' },
+    curiosity: {
+      pt: 'As Cinque Terre são cinco vilas entre o mar e a montanha: Monterosso, Vernazza, Corniglia, Manarola e Riomaggiore. Os muros de pedra seca que seguram os vinhedos somam milhares de quilômetros.',
+      it: 'Le Cinque Terre sono cinque borghi tra il mare e la montagna: Monterosso, Vernazza, Corniglia, Manarola e Riomaggiore. I muretti a secco che reggono le vigne sono lunghi migliaia di chilometri.',
+    },
+  },
+  'it:b2:06': {
+    boss: { name: 'Professor Pendolini, físico torto de Pisa', icon: '🧑🏻‍🔬', about: 'Nasceu ao lado da torre e anda inclinado uns quatro graus. Joga coisas pela janela em nome da ciência.' },
+    curiosity: {
+      pt: 'A torre de Pisa começou a inclinar já durante a construção, no século 12, por causa do terreno macio. Entre 1990 e 2001 ela ficou fechada, e os engenheiros a endireitaram uns 40 centímetros.',
+      it: 'La torre di Pisa ha cominciato a inclinarsi già durante i lavori, nel XII secolo, per colpa del terreno molle. Tra il 1990 e il 2001 è rimasta chiusa, e gli ingegneri l\'hanno raddrizzata di circa 40 centimetri.',
+    },
+  },
+  'it:b2:07': {
+    boss: { name: 'Mona Lina, retratista de Florença', icon: '👩🏻‍🎨', about: 'Prima distante de um sorriso famoso, pinta quem para na frente dela. Se você piscar, sai de olho fechado.' },
+    curiosity: {
+      pt: 'A cúpula da catedral de Florença, de Filippo Brunelleschi, foi terminada em 1436 e ainda é a maior cúpula de tijolos do mundo. O Davi de Michelangelo tem mais de cinco metros de altura.',
+      it: 'La cupola del duomo di Firenze, di Filippo Brunelleschi, è stata completata nel 1436 ed è ancora la più grande cupola in mattoni del mondo. Il David di Michelangelo è alto più di cinque metri.',
+    },
+  },
+  'it:b2:08': {
+    boss: { name: 'Saetta, cavalo aposentado do Palio', icon: '🐴', about: 'Ganhou o Palio de 1998 sem o jóquei, que caiu na primeira curva. Conta a história todos os dias, e a curva cresce.' },
+    curiosity: {
+      pt: 'O Palio de Siena é corrido duas vezes por ano, em 2 de julho e 16 de agosto, na Piazza del Campo. Dez das dezessete contradas participam, e o cavalo pode vencer mesmo sem o jóquei.',
+      it: 'Il Palio di Siena si corre due volte l\'anno, il 2 luglio e il 16 agosto, in Piazza del Campo. Partecipano dieci delle diciassette contrade, e il cavallo può vincere anche senza fantino.',
+    },
+  },
+  'it:b2:09': {
+    boss: { name: 'Reitora Sfoglia, professora de massa em Bolonha', icon: '👩🏻‍🏫', about: 'Dá aula de filosofia e de tortellini na mesma sala. Reprova quem põe creme de leite no ragù.' },
+    curiosity: {
+      pt: 'A Universidade de Bolonha nasceu, segundo a tradição, em 1088, e é considerada a mais antiga do mundo ocidental. Os pórticos da cidade somam dezenas de quilômetros e são Patrimônio Mundial da UNESCO.',
+      it: 'L\'Università di Bologna è nata, secondo la tradizione, nel 1088, ed è considerata la più antica del mondo occidentale. I portici della città sono lunghi decine di chilometri e sono Patrimonio mondiale dell\'UNESCO.',
+    },
+  },
+  'it:b2:10': {
+    boss: { name: 'Dona Capuleti, secretária da Julieta', icon: '💌', about: 'Responde às cartas de amor que chegam do mundo todo e chora em todas. Nunca respondeu à que recebeu em 1974.' },
+    curiosity: {
+      pt: 'Todo ano chegam a Verona milhares de cartas para Julieta, e um grupo de voluntários responde. A Arena da cidade é um anfiteatro romano onde se canta ópera nas noites de verão.',
+      it: 'Ogni anno arrivano a Verona migliaia di lettere per Giulietta, e un gruppo di volontari risponde. L\'Arena della città è un anfiteatro romano dove si canta l\'opera nelle sere d\'estate.',
+    },
+  },
+  'it:b2:11': {
+    boss: { name: 'Tita, guia dos picos cor-de-rosa', icon: '🧗🏻‍♂️', about: 'Fala com as montanhas em ladino e com as pessoas só quando precisa. Já perdeu três dedos de paciência com turistas de sandália.' },
+    curiosity: {
+      pt: 'Ao nascer e ao pôr do sol, as Dolomitas ficam rosadas: em ladino, a língua local, isso se chama "enrosadira". A rocha contém fósseis de um antigo mar tropical.',
+      it: 'All\'alba e al tramonto le Dolomiti diventano rosa: in ladino, la lingua locale, si dice "enrosadira". La roccia contiene fossili di un antico mare tropicale.',
+    },
+  },
+  'it:b2:12': {
+    boss: { name: 'Sior Anzolo, gondoleiro mascarado de Veneza', icon: '🎭', about: 'Usa máscara o ano inteiro e diz que ninguém nunca viu o rosto dele, nem a esposa. Rema de costas para mostrar que sabe.' },
+    curiosity: {
+      pt: 'Veneza foi construída sobre mais de cem ilhotas, com milhões de estacas de madeira cravadas na lama. Uma gôndola é assimétrica: um lado é mais largo que o outro, para compensar o peso de quem rema.',
+      it: 'Venezia è stata costruita su più di cento isolette, con milioni di pali di legno piantati nel fango. Una gondola è asimmetrica: un lato è più largo dell\'altro, per compensare il peso di chi rema.',
+    },
+  },
+  'it:b2:13': {
+    boss: { name: 'Capitã Marina, chefe de Estado por seis meses', icon: '👩🏻‍⚖️', about: 'Governa um país que ela atravessa de bicicleta antes do almoço. Leva cada vírgula da lei a sério, até a da multa do próprio primo.' },
+    curiosity: {
+      pt: 'San Marino se considera a república mais antiga do mundo: segundo a tradição, nasceu em 301. Tem dois chefes de Estado ao mesmo tempo, os Capitães Regentes, trocados a cada seis meses.',
+      it: 'San Marino si considera la repubblica più antica del mondo: secondo la tradizione, è nata nel 301. Ha due capi di Stato insieme, i Capitani Reggenti, che cambiano ogni sei mesi.',
+    },
+  },
+  'it:b2:14': {
+    boss: { name: 'Fratel Lupo, lobo convertido de Assis', icon: '🐺', about: 'Assustava aldeias inteiras até um frade pedir por favor. Hoje come pão, medita e só rosna para quem joga lixo no chão.' },
+    curiosity: {
+      pt: 'São Francisco nasceu em Assis por volta de 1181. O "Cântico das Criaturas", que ele escreveu na língua do povo, é um dos textos poéticos mais antigos da literatura italiana.',
+      it: 'San Francesco è nato ad Assisi verso il 1181. Il "Cantico delle creature", scritto da lui nella lingua del popolo, è uno dei testi poetici più antichi della letteratura italiana.',
+    },
+  },
+  'it:b2:15': {
+    boss: { name: 'Zia Nunzia, dona de um trullo', icon: '👵🏽', about: 'Mora num cone de pedra e nunca encontrou um armário que coubesse. Desmonta a casa em pensamento toda vez que ouve a palavra "imposto".' },
+    curiosity: {
+      pt: 'Os trulli de Alberobello são feitos de pedra seca, sem cimento. Conta-se que assim era fácil desmontá-los quando chegava o fiscal do rei, para não pagar imposto.',
+      it: 'I trulli di Alberobello sono fatti di pietra a secco, senza cemento. Si racconta che così era facile smontarli quando arrivava l\'ispettore del re, per non pagare le tasse.',
+    },
+  },
+  'it:b2:16': {
+    boss: { name: 'Eustachio, guardião das grutas de Matera', icon: '🕯️', about: 'Nasceu numa gruta com nove irmãos, uma avó e uma mula. Hoje a gruta é hotel de luxo, e ele cobra para contar como era.' },
+    curiosity: {
+      pt: 'Nos anos 1950, uma lei obrigou milhares de pessoas a deixar os Sassi, as casas-gruta de Matera, por causa da miséria. Em 2019 a cidade foi Capital Europeia da Cultura.',
+      it: 'Negli anni Cinquanta una legge ha obbligato migliaia di persone a lasciare i Sassi, le case-grotta di Matera, per la miseria. Nel 2019 la città è stata Capitale europea della cultura.',
+    },
+  },
+  'it:b2:17': {
+    boss: { name: 'Donna Agata, vulcanóloga de chinelos', icon: '🌋', about: 'Mora a dez quilômetros da cratera e varre cinza da varanda como quem varre folhas. Chama o vulcão de "a senhora".' },
+    curiosity: {
+      pt: 'O Etna é o vulcão ativo mais alto da Europa, com mais de 3.300 metros. Os sicilianos o chamam também de Mongibello, e muitos falam dele no feminino, "a Muntagna".',
+      it: 'L\'Etna è il vulcano attivo più alto d\'Europa, con più di 3.300 metri. I siciliani lo chiamano anche Mongibello, e molti ne parlano al femminile, "a Muntagna".',
+    },
+  },
+  'it:b2:18': {
+    boss: { name: 'Archimede, gênio de roupão', icon: '🛁', about: 'Resolve problemas na banheira e sai correndo sem toalha. Discute com atores, ondas e triângulos.' },
+    curiosity: {
+      pt: 'Arquimedes nasceu e morreu em Siracusa. Segundo a lenda, ele descobriu no banho por que as coisas boiam e saiu nu pela rua gritando "Eureka!", que em grego quer dizer "achei!".',
+      it: 'Archimede è nato e morto a Siracusa. Secondo la leggenda, ha scoperto nel bagno perché le cose galleggiano ed è uscito nudo per strada gridando "Eureka!", che in greco significa "ho trovato!".',
+    },
+  },
+  'it:b2:19': {
+    boss: { name: 'Demetra, deusa da colheita desempregada', icon: '🌾', about: 'Mora entre os templos e reclama que ninguém mais deixa oferendas. Faz crescer amendoeiras quando está de bom humor.' },
+    curiosity: {
+      pt: 'O Vale dos Templos de Agrigento fica, na verdade, sobre uma colina. O Templo da Concórdia, do século 5 a.C., é um dos templos gregos mais bem conservados do mundo.',
+      it: 'La Valle dei Templi di Agrigento si trova, in realtà, su una collina. Il Tempio della Concordia, del V secolo a.C., è uno dei templi greci meglio conservati del mondo.',
+    },
+  },
+  'it:b2:20': {
+    boss: { name: 'Orlando, paladino de madeira', icon: '🗡️', about: 'Marionete de Palermo, luta todas as noites às seis e perde a cabeça às seis e meia. É corajoso, mas tem medo de cupim.' },
+    curiosity: {
+      pt: 'A Opera dei Pupi, o teatro de marionetes siciliano, conta as aventuras dos paladinos e é patrimônio cultural da UNESCO. Em Palermo, o mercado de Ballarò é um dos mais antigos da cidade.',
+      it: 'L\'Opera dei Pupi, il teatro di marionette siciliano, racconta le avventure dei paladini ed è patrimonio culturale dell\'UNESCO. A Palermo il mercato di Ballarò è uno dei più antichi della città.',
+    },
+  },
+  'it:b2:21': {
+    boss: { name: 'Zia Bonaria, pastora centenária', icon: '🐑', about: 'Tem 103 anos, noventa ovelhas e nenhuma pressa. O segredo, diz ela, é um copo de vinho e não ouvir conselho de ninguém.' },
+    curiosity: {
+      pt: 'A Sardenha tem cerca de sete mil nuragues, torres de pedra da Idade do Bronze que só existem lá. A ilha também é famosa pelo grande número de pessoas que passam dos cem anos.',
+      it: 'In Sardegna ci sono circa settemila nuraghi, torri di pietra dell\'Età del Bronzo che esistono solo lì. L\'isola è famosa anche per il gran numero di persone che superano i cento anni.',
+    },
+  },
+  'it:b2:22': {
+    boss: { name: 'Don Ciro, pizzaiolo supersticioso de Nápoles', icon: '🍕', about: 'Põe um chifrinho vermelho em cada forno e não acende o fogo se vir um gato preto. Discute futebol com a massa.' },
+    curiosity: {
+      pt: 'A arte do pizzaiolo napolitano é patrimônio da UNESCO desde 2017. Em Nápoles existe o "caffè sospeso": você paga dois cafés e toma um; o outro fica para quem não pode pagar.',
+      it: 'L\'arte del pizzaiuolo napoletano è patrimonio dell\'UNESCO dal 2017. A Napoli esiste il "caffè sospeso": si pagano due caffè e se ne beve uno; l\'altro resta per chi non può pagare.',
+    },
+  },
+  'it:b2:23': {
+    boss: { name: 'Lola, paparazza de Capri', icon: '📸', about: 'Reconhece um famoso pelo barulho dos óculos escuros. Fotografa tudo, publica pouco e guarda o resto para o Natal.' },
+    curiosity: {
+      pt: 'Dentro da Gruta Azul de Capri, a luz do sol entra por baixo da água e deixa tudo azul. A entrada tem cerca de um metro de altura: é preciso deitar no barco.',
+      it: 'Dentro la Grotta Azzurra di Capri la luce del sole entra da sotto l\'acqua e colora tutto di azzurro. L\'ingresso è alto circa un metro: bisogna sdraiarsi sulla barca.',
+    },
+  },
+  'it:b2:24': {
+    boss: { name: 'Zi\' Totò, motorista de ônibus na Costa Amalfitana', icon: '🚌', about: 'Faz a curva mais fechada da estrada comendo um limão. Buzina em três idiomas e nunca riscou o ônibus, só os outros.' },
+    curiosity: {
+      pt: 'A estrada da Costa Amalfitana tem tantas curvas que os ônibus buzinam antes de cada uma. Os limões da região, os "sfusati", são compridos e perfumados, e viram limoncello.',
+      it: 'La strada della Costiera Amalfitana ha così tante curve che gli autobus suonano il clacson prima di ognuna. I limoni della zona, gli "sfusati", sono lunghi e profumati, e diventano limoncello.',
+    },
+  },
+  'it:b2:25': {
+    boss: { name: 'Marco Fabio, fantasma padeiro de Pompeia', icon: '👻', about: 'Deixou oitenta pães no forno no ano 79 e ainda quer saber se queimaram. Fala com quem para na porta da padaria.' },
+    curiosity: {
+      pt: 'Na erupção do Vesúvio de 79 d.C., as cinzas cobriram Pompeia e a conservaram por quase 1.700 anos. Nos fornos de uma padaria foram encontrados pães carbonizados, com a forma perfeita.',
+      it: 'Nell\'eruzione del Vesuvio del 79 d.C. le ceneri hanno coperto Pompei e l\'hanno conservata per quasi 1.700 anni. Nel forno di una panetteria sono stati trovati dei pani carbonizzati, con la forma perfetta.',
+    },
+  },
+  'it:b2:26': {
+    boss: { name: 'Monsenhor Prudenzio, guardião das chaves', icon: '🗝️', about: 'Abre a Capela Sistina todas as manhãs, uma chave de cada vez, e são quase três mil. Sabe todos os segredos e muda de assunto com elegância.' },
+    curiosity: {
+      pt: 'O Vaticano é o menor Estado do mundo, com menos de meio quilômetro quadrado. Michelangelo pintou o teto da Capela Sistina entre 1508 e 1512, quase sempre em pé, com a cabeça para trás.',
+      it: 'Il Vaticano è lo Stato più piccolo del mondo, con meno di mezzo chilometro quadrato. Michelangelo ha dipinto la volta della Cappella Sistina tra il 1508 e il 1512, quasi sempre in piedi, con la testa all\'indietro.',
+    },
+  },
+  'it:b2:27': {
+    boss: { name: 'Apollonia, faxineira do Panteão', icon: '🧹', about: 'Enxuga a chuva que cai pelo buraco do teto há trinta anos. Lê as horas no raio de sol e nunca comprou relógio.' },
+    curiosity: {
+      pt: 'A cúpula do Panteão de Roma tem quase dois mil anos e ainda é a maior do mundo em concreto não armado. No centro há uma abertura de cerca de nove metros: quando chove, chove dentro.',
+      it: 'La cupola del Pantheon di Roma ha quasi duemila anni ed è ancora la più grande del mondo in calcestruzzo non armato. Al centro c\'è un\'apertura di circa nove metri: quando piove, piove dentro.',
+    },
+  },
+  'it:b2:28': {
+    boss: { name: 'Pasquino, estátua que fala mal de todos', icon: '🗿', about: 'Há quinhentos anos cola bilhetes contra os poderosos no próprio peito. Perdeu o nariz e os braços, mas nunca a língua.' },
+    curiosity: {
+      pt: 'Perto da Piazza Navona fica Pasquino, uma "estátua falante": desde o século 16 os romanos penduram nela versos anônimos contra os poderosos. A praça tem a forma do antigo estádio de Domiciano.',
+      it: 'Vicino a Piazza Navona c\'è Pasquino, una "statua parlante": dal Cinquecento i romani ci attaccano versi anonimi contro i potenti. La piazza ha la forma dell\'antico stadio di Domiziano.',
+    },
+  },
+  'it:b2:29': {
+    boss: { name: 'Tritone, contador da fonte', icon: '🪙', about: 'Soprava uma concha, mas foi promovido a contar moedas. Sabe o desejo de cada uma e já não se espanta com nada.' },
+    curiosity: {
+      pt: 'Quem joga uma moeda na Fontana di Trevi, de costas, volta a Roma: é o que diz a tradição. As moedas recolhidas vão para a Caritas, que ajuda pessoas pobres.',
+      it: 'Chi lancia una moneta nella Fontana di Trevi, di spalle, torna a Roma: così dice la tradizione. Le monete raccolte vanno alla Caritas, che aiuta le persone povere.',
+    },
+  },
+  'it:b2:30': {
+    boss: { name: 'Massimo, gladiador aposentado', icon: '🏟️', about: 'Lutou uma vez só, contra um leão com sono. Hoje guarda a porta do Coliseu e abraça quem chega ao fim da viagem.' },
+    curiosity: {
+      pt: 'O Coliseu foi inaugurado no ano 80 e podia receber cerca de 50 mil pessoas, que entravam e saíam em poucos minutos. O nome verdadeiro é Anfiteatro Flávio.',
+      it: 'Il Colosseo è stato inaugurato nell\'anno 80 e poteva ospitare circa 50.000 persone, che entravano e uscivano in pochi minuti. Il suo vero nome è Anfiteatro Flavio.',
     },
   },
 }
