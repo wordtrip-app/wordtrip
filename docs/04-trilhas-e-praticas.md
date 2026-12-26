@@ -410,6 +410,13 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   ⚔️ mini chefão igual ao da música (até 20 perguntas, abre com 100% vistas, 80% amarelas ou
   verdes e 30% verdes; 🥇 70%, 🥈 50%, 🥉 30%; tentativas em `deck.bossTries`, fora de ⛽, Provas, 💎
   e 💯), "Ver as N palavras" e ✏️ Editar o baralho no Diário.
+- **Capa e mini chefão dos baralhos** (modo desenvolvedor até o mapa sair; `src/deck/deckArt.ts`,
+  `components/DeckArt.tsx`, imagens em `public/mapa/porta-luvas/`): Achados, Passeios e Rádio têm 3
+  capas e 3 mini chefões cada, pelo tamanho do baralho: até 12 cards, 13 a 24, 25 ou mais. O app
+  **não explica** essa regra. O nome do baralho é escrito na placa vazia da capa (encolhe, e só depois
+  usa 2 linhas); tocar amplia. Nas listas, a capa aparece pequena. O retrato fica cinza até vencer.
+  Achados: Nando, Dona Zulmira, Baronesa Valquíria. Passeios: Tico, Marisol, Capitão Ulisses. Rádio:
+  Melissa, DJ Tonho, Madame Odila.
 - **📤 Compartilhar um baralho** (regras em `src/deck/share.ts`): na página do baralho, uma folha diz o
   que vai e o que não vai, mostra as frases e pergunta se assina com o nome; o app cria
   `wordtrip-baralho-<nome>.txt` (uma linha em português + JSON; `.txt` porque o Chrome não

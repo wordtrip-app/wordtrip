@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { faceTint } from '../components/pictures.ts'
-import { copilotNameOf, secondPetNameOf, PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
+import { copilotNameOf, openTeams, STARTER_TEAM, secondPetNameOf, PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
 
 describe('illustrated traveler', () => {
   it('maps profiles from before the drawings by their emoji', () => {
@@ -51,6 +51,28 @@ describe('travel team', () => {
   })
   it('has a story for every character', () => {
     for (const c of [...TRAVELERS, ...PET_BREEDS]) expect(c.about.length).toBeGreaterThan(40)
+  })
+})
+
+describe('teams by trip', () => {
+  it('splits the characters: 12 travelers, 3 dogs and 3 cats for each trip', () => {
+    for (const trip of ['en', 'es'] as const) {
+      expect(TRAVELERS.filter((t) => t.trip === trip)).toHaveLength(12)
+      for (const kind of ['dog', 'cat'] as const) expect(PET_BREEDS.filter((p) => p.trip === trip && p.kind === kind)).toHaveLength(3)
+    }
+  })
+  it('opens the team of every language started', () => {
+    expect(openTeams(['en'])).toEqual(['en'])
+    expect(openTeams(['es'])).toEqual(['es'])
+    expect(openTeams(['es', 'en'])).toEqual(['en', 'es'])
+    // French has no team of its own yet.
+    expect(openTeams(['fr'])).toEqual(['en', 'es'])
+  })
+  it('starts each trip with someone of its own team', () => {
+    for (const trip of ['en', 'es'] as const) {
+      expect(TRAVELERS.find((t) => t.id === STARTER_TEAM[trip].traveler)?.trip).toBe(trip)
+      expect(mainPetOf({ pet: 'dog', petBreed: STARTER_TEAM[trip].petBreed })?.trip).toBe(trip)
+    }
   })
 })
 

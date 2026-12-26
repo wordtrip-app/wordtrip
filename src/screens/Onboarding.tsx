@@ -7,7 +7,7 @@ import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
+import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, STARTER_TEAM, travelerOf, type TeamDraft } from '../game/traveler.ts'
 import { byLanguage, COURSE, isFrench, LANGUAGE } from '../language.ts'
 import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
@@ -35,7 +35,7 @@ export default function Onboarding() {
   const [character, setCharacter] = useState<CharacterChoice>('male')
   // The illustrated travel team (developer mode), picked like in 🎮 Escolher and saved at the end; the
   // driver's emoji character goes along for the rest of the app.
-  const [team, setTeam] = useState<Omit<TeamDraft, 'name' | 'character' | 'pet' | 'petName'>>({ traveler: 1 })
+  const [team, setTeam] = useState<Omit<TeamDraft, 'name' | 'character' | 'pet' | 'petName'>>(STARTER_TEAM[LANGUAGE])
   const dev = useDevMode()
   const [pet, setPet] = useState<PetChoice>('dog')
   const [petName, setPetName] = useState('')

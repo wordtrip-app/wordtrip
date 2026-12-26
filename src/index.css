@@ -1323,6 +1323,24 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 /* 🧤 Porta-luvas: each deck is a link with its name, medal, bar and counts. */
 a.deck-row { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
 a.deck-row strong { color: var(--text); }
+a.deck-row.with-art { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
+a.deck-row.with-art .deck-art-thumb { grid-row: 1 / span 3; width: 56px; height: 56px; }
+/* The pictures of the learner's own decks: the name goes on the cover's blank sign, always in the same place. */
+.deck-art { position: relative; display: block; container-type: inline-size; }
+.deck-art img { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; }
+.deck-art-sign { position: absolute; left: 9%; right: 9%; top: 79%; height: 12.8%; display: flex; align-items: center; font-size: 7.5cqw; line-height: 1.1; }
+.deck-art-name { width: 100%; text-align: center; white-space: nowrap; font-weight: 800; color: #4a2f17; }
+.deck-art-name.wrapped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; }
+.deck-art-title { margin: 6px 0 0; }
+.deck-art-title button { display: block; width: min(100%, 270px); min-height: 0; margin: 0 auto; padding: 0; border: 0; border-radius: 14px; background: none; font: inherit; cursor: zoom-in; }
+.deck-art-title + .muted { text-align: center; }
+.image-popup .deck-art { width: min(86vw, 520px); }
+.deck-art-thumb { flex: none; width: 40px; height: 40px; border-radius: 10px; background: top center / 128%; }
+.radio-songs a.row-between:has(.deck-art-thumb) { align-items: center; gap: 10px; }
+.radio-songs a .grow { flex: 1; }
+a.deck-row.with-art .row-between { flex-wrap: nowrap; }
+.locked-team { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 8px 0 18px; }
+.locked-team img { width: 100%; border-radius: 50%; background: var(--border); filter: grayscale(1); opacity: 0.7; }
 
 /* 📤 Sharing a deck and 📂 loading one received. */
 .share-deck-title { padding-right: 40px; }
