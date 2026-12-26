@@ -2,7 +2,7 @@
 
 Terceiro idioma do WordTrip, ensinado **a partir do português**, no modelo do espanhol
 ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, o roteiro das 80 cidades e os trechos A1, A2 e B1 completos (50 cidades, 2.500 palavras, com as Aduanas)**, só no modo
+código e as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final)**, só no modo
 desenvolvedor. O resto mostra
 "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
@@ -41,7 +41,7 @@ desenvolvedor. O resto mostra
 |---|---|
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/fr) de cada cidade, fiscais das Aduanas, Chefão Final |
-| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `frenchSense('A1')` e `x(...)` de `helpers.ts`, as frases do dia a dia (`frenchPhrase`) e as conversas do B1 (`frenchDialogue`) |
+| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `frenchSense('A1')` e `x(...)` de `helpers.ts`, as frases do dia a dia (`frenchPhrase`) e as conversas do B1 e do B2 (`frenchDialogue`) |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts`, `formRows.ts` | plural, feminino, forma antes de vogal (nouvel) e a tabela de formas do card |
 | `elision.ts` | je → j', le → l'; h aspirado (le héros) |
@@ -53,10 +53,11 @@ desenvolvedor. O resto mostra
   diferem no acento (ou, où) dividem a base do id: se a classe for a mesma, a segunda leva `n: 2`.
 - **Card:** definição simples em francês (sem a resposta), tradução, 3 frases em pessoas ou formas diferentes, sinônimos e
   antônimo com a tradução, `gender` nos substantivos (**un** ou **une**), `english` e a `explanation`.
-- **Frases do dia a dia** (`phrases`, 5 em cada uma das três últimas cidades do A2, 22 a 24, e 10 em cada cidade do B1, como nos outros cursos): `frenchPhrase('A2')`,
+- **Frases do dia a dia** (`phrases`, 5 em cada uma das três últimas cidades do A2, 22 a 24, 10 em cada cidade do B1 e 15 expressões em cada cidade do B2, como nos outros cursos): `frenchPhrase('A2')`,
   id `fr:phr:<frase>`, uma frase com lacuna e 3 opções erradas escritas à mão. A resposta é sempre uma palavra da frase.
-- **Conversas** (em cada cidade do B1, como nos outros cursos): 3 mini-diálogos na lição (`dialogues`, com `frenchDialogue`, id
-  próprio que nunca muda) e 3 conversas de chefão (`bossTalks`, sorteadas na prova, com pelo menos 8 falas suas). Cerca de metade
+- **Conversas** (como nos outros cursos): em cada cidade do B1, 3 mini-diálogos na lição (`dialogues`, com `frenchDialogue`, id
+  próprio que nunca muda) e 3 conversas de chefão (`bossTalks`, sorteadas na prova, com pelo menos 8 falas suas). Em cada cidade
+  do B2, 1 diálogo longo e 2 conversas de argumentação (3 na Torre Eiffel), com pelo menos 10 falas suas. Cerca de metade
   das suas falas repete, com lacuna, uma frase de exemplo da cidade, e assim vale a revisão daquela palavra; as outras são frases
   inteiras, com 3 opções erradas escritas à mão.
 - **💬 Explicação** (`explanation`, obrigatória, no lugar da `note`; só no francês): retrátil próprio logo abaixo do Significado
@@ -104,5 +105,5 @@ desenvolvedor. O resto mostra
 
 ## O que falta
 
-cidades 51 a 80 (B2) e a sua Aduana · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Qui suis-je ? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.
