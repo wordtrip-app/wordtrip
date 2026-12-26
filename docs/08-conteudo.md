@@ -49,9 +49,11 @@ novo (docs/07). A descrição do chefão (`about` em `content/en/stories.ts`) ac
 | Cidade atual, chefão por vencer | alfinete da cidade | **motorhome** |
 | Chefão vencido | 📌 | **alfinete da cidade**, exatamente onde estava o motorhome |
 
-Como ler o rascunho do dono do projeto, feito sobre um mapa com os chefões vencidos: o 📌 marca `ROUTE` e o alfinete com o
-número marca `SIDE`, que também é o lugar do motorhome. Nunca crie uma terceira posição para o motorhome, mesmo que ele encoste
-em outro alfinete: o zoom afasta os dois. Se incomodar, a posição de `SIDE` é que muda, com um rascunho novo.
+**Peça o rascunho sobre o mapa com os chefões ainda por vencer**, com o alfinete da cidade no lugar: só assim dá para ver se
+o motorhome cabe ao lado dele. Nesse rascunho, o alfinete claro marca `ROUTE`, o alfinete verde do motorhome marca `SIDE` e o
+traço marrom é a rota (`HAND_ROUTE`). Se ele vier sobre um mapa com os chefões vencidos, o 📌 marca `ROUTE` e o alfinete com o
+número marca `SIDE`. Nunca crie uma terceira posição para o motorhome, mesmo que ele encoste em outro alfinete: o zoom afasta
+os dois. Se incomodar, a posição de `SIDE` é que muda, com um rascunho novo.
 
 Os totais do app (palavras = lemas distintos, cards = sentidos, frases = exemplos) são contados em
 `content/stats.ts` (`contentStats`) e aparecem na página ℹ️ Sobre e no 📚 Tamanho do vocabulário
