@@ -124,7 +124,7 @@ assunto é o mesmo: o banco é outro, então o progresso não se mistura.
 - **Ditado:** mantém **🔗 Contrações** (*j'ai*, *l'hôtel*, *qu'il*). Médias têm 7 ou 8 palavras e longas, 9 ou mais. Acento ou ç
   esquecido vale "quase", menos quando muda a palavra; `oe` vale por `œ`.
 - **Palavras-coringa:** faire, avoir, prendre, mettre, passer, donner, tenir e tomber: outros sentidos do verbo (`n: 2` em
-  diante) e expressões (`fr:avoir-envie:expr:1`). O sentido 1 e as expressões dos pacotes entram por `fromRoute`, com 3 frases a
+  diante) e expressões (`fr:avoir-envie-de:expr:1`). O sentido 1 e as expressões dos pacotes entram por `fromRoute`, com 3 frases a
   mais. Em expressão só o verbo é conjugado, e o pronome dos verbos com *se* fica fora da lacuna (`verbAndRest`, em
   `forms.ts`). Cada card tem a sua 💬 Explicação.
 - **Manual do app:** os tópicos dessas trilhas têm texto próprio em `src/manual/french.ts`.
