@@ -11,7 +11,7 @@ const PLURAL: Record<string, string> = {
   œil: 'yeux', monsieur: 'messieurs', madame: 'mesdames', mademoiselle: 'mesdemoiselles', travail: 'travaux', ferry: 'ferries', vitrail: 'vitraux', corail: 'coraux', bail: 'baux', bijou: 'bijoux', genou: 'genoux', chou: 'choux',
   caillou: 'cailloux', hibou: 'hiboux', joujou: 'joujoux', pneu: 'pneus', bleu: 'bleus', bal: 'bals', festival: 'festivals', carnaval: 'carnavals', final: 'finals', banal: 'banals', étal: 'étals', naval: 'navals', fatal: 'fatals',
   'grand-mère': 'grands-mères', 'grand-père': 'grands-pères', tout: 'tous', "aujourd'hui": "aujourd'hui",
-  vœu: 'vœux',   'grand-duc': 'grands-ducs', 'maréchal-ferrant': 'maréchaux-ferrants', 'pont-levis': 'ponts-levis', 'arc-boutant': 'arcs-boutants', "chef-d'œuvre": "chefs-d'œuvre", 'longue-vue': 'longues-vues', 'coffre-fort': 'coffres-forts',
+  vœu: 'vœux', pou: 'poux', "bouchon d'oreille": "bouchons d'oreilles", 'grand-duc': 'grands-ducs', 'maréchal-ferrant': 'maréchaux-ferrants', 'pont-levis': 'ponts-levis', 'arc-boutant': 'arcs-boutants', "chef-d'œuvre": "chefs-d'œuvre", 'longue-vue': 'longues-vues', 'coffre-fort': 'coffres-forts',
   'belle-mère': 'belles-mères', 'beau-père': 'beaux-pères', 'beau-frère': 'beaux-frères', 'belle-sœur': 'belles-sœurs', 'belle-fille': 'belles-filles', 'petit-fils': 'petits-fils', 'petite-fille': 'petites-filles',
   'chou-fleur': 'choux-fleurs', 'hors-jeu': 'hors-jeu', 'rond-point': 'ronds-points', 'aller-retour': 'allers-retours', 'station-service': 'stations-service', 'jeu vidéo': 'jeux vidéo', "boucle d'oreille": "boucles d'oreilles",
 }

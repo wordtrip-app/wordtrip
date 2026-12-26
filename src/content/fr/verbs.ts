@@ -286,6 +286,10 @@ const VERBS: Record<string, VerbSpec> = {
   // Shop packs.
   aboyer: { mute: 'aboi' }, ronronner: {}, miauler: {}, adopter: {}, simuler: {}, éliminer: {}, gâter: {}, collectionner: {}, jongler: {}, fredonner: {}, fiancer: {}, rougir: {},
   réconcilier: {}, plaquer: {}, larguer: {}, communier: {}, vomir: {}, bâiller: {}, composter: {},
+  vacciner: {}, muscler: {}, ramper: {}, hiberner: {}, désinfecter: {}, ausculter: {},
+  dorloter: {}, bercer: {}, allaiter: {},
+  recopier: {}, réciter: {},
+  épiler: {}, coiffer: {}, scanner: {}, raccourcir: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */

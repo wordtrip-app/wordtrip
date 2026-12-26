@@ -69,6 +69,10 @@ const OVERRIDES = {
   counterargument: 'ˈkaʊntɚˌɑːrɡjəmənt', prehistory: 'ˌpriːˈhɪstəri', caliphate: 'ˈkælɪˌfeɪt', reconquest: 'riːˈkɑːŋkwest', conquistador: 'kɑːŋˈkiːstəˌdɔːr', skydiver: 'ˈskaɪˌdaɪvɚ',
   audiobook: 'ˈɔːdioʊˌbʊk', bow: 'boʊ', transfer: 'ˈtrænsfɝː', subject: 'ˈsʌbdʒɪkt', 'to leave on read': 'liːv ɑːn red', 'public address system': 'ˌpʌblɪk əˈdres ˌsɪstəm',
   'throw-in': 'ˈθroʊ ɪn', pétanque: 'peɪˈtɑːŋk', 'hide-and-seek': 'ˌhaɪdnˈsiːk', 'flip-flops': 'ˈflɪpˌflɑːps', tracksuit: 'ˈtrækˌsuːt', 'skin-tight': 'ˌskɪnˈtaɪt', candlelit: 'ˈkændəlˌlɪt', carpooling: 'ˈkɑːrˌpuːlɪŋ', sacristan: 'ˈsækrɪstən',
+  'on-call': 'ˌɑːnˈkɔːl',
+  suppository: 'səˈpɑːzɪˌtɔːri', footsie: 'ˈfʊtsi', repairer: 'rɪˈperɚ',
+  'sweet-talk': 'ˈswiːtˌtɔːk', duvet: 'duːˈveɪ', pillowcase: 'ˈpɪloʊˌkeɪs', 'felt-tip': 'ˈfeltˌtɪp', 'back-to-school': 'ˌbæktəˈskuːl', Candlemas: 'ˈkændəlməs', crêpe: 'kreɪp', Shrove: 'ʃroʊv', "Fools'": 'fuːlz', crème: 'krem', fraîche: 'freʃ',
+  'brown-haired': 'ˈbraʊnˌherd', 'self-service': 'ˌselfˈsɝːvɪs',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 

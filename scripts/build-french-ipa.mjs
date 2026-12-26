@@ -24,7 +24,7 @@ const SOUND = {
 
 /** Words that Lexique lists with another word's pronunciation, or in a way the cards don't use. */
 const OVERRIDES = {
-  ex: 'ɛks', ai: 'e', 'week-end': 'wikɛnd', 'peut-être': 'pøtɛtʁ', courrai: 'kuʁʁe', sus: 'sy', goiânia: 'ɡɔjanja', sens: 'sɑ̃s',
+  jeun: 'ʒœ̃', ex: 'ɛks', ai: 'e', 'week-end': 'wikɛnd', 'peut-être': 'pøtɛtʁ', courrai: 'kuʁʁe', sus: 'sy', goiânia: 'ɡɔjanja', sens: 'sɑ̃s',
   je: 'ʒə', me: 'mə', te: 'tə', se: 'sə', le: 'lə', de: 'də', ne: 'nə', ce: 'sə', que: 'kə',
   est: 'ɛ', es: 'ɛ', les: 'le', des: 'de', mes: 'me', tes: 'te', ses: 'se', ces: 'se', et: 'e', plus: 'ply', tous: 'tu', entriez: 'ɑ̃tʁije', entrions: 'ɑ̃tʁijɔ̃', "aujourd'hui": 'oʒuʁdɥi',
 }
