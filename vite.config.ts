@@ -13,13 +13,14 @@ const LEG_ENDS: [number, string][] = [[12, 'a1'], [24, 'a2'], [50, 'b1']]
  * app reads only the course in use (src/content/course.ts): `content-*` files hold what a course
  * teaches; what every screen may need (forms, IPA, stories) goes to `words-*`. All of them are
  * precached up front, so the app works offline in any language. English is also split by level, from
- * the file names: `phases/NN-*.ts` (city number), `examples/a1-*.ts`, `phrases/b2-*.ts`.
+ * the file names: `phases/NN-*.ts` (city number), `examples/a1-*.ts`, `explanations/a1-*.ts`,
+ * `phrases/b2-*.ts`.
  */
 function contentChunk(id: string): string | null {
   const [, language, rest] = id.replace(/\\/g, '/').match(/\/src\/content\/(en|es|fr|it)\/(.+)$/) ?? []
   // course.ts, which joins the parts of a course, is loaded with them, never with the app.
   if (!language || rest === 'course.ts') return null
-  if (!/^(?:phases|phrases|examples|packs|wildcards)\//.test(rest)) return `words-${language}`
+  if (!/^(?:phases|phrases|examples|explanations|packs|wildcards)\//.test(rest)) return `words-${language}`
   // Split Spanish and French by level like the English one if they get too big.
   if (language !== 'en') return `content-${language}`
   const city = rest.match(/^phases\/(\d+)-/)
@@ -27,7 +28,7 @@ function contentChunk(id: string): string | null {
     const n = Number(city[1])
     return `content-${LEG_ENDS.find(([end]) => n <= end)?.[1] ?? 'b2'}`
   }
-  const level = rest.match(/^(?:examples|phrases)\/(a1|a2|b1|b2)\b/)
+  const level = rest.match(/^(?:examples|explanations|phrases)\/(a1|a2|b1|b2)\b/)
   return level ? `content-${level[1]}` : 'content-packs'
 }
 

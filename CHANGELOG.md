@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.247 | 26/12 | #333 | Novidade | Inglês: o card ganha o retrátil 💬 Explicação, com uma ideia curta e, onde a palavra engana, um quadro de exemplos com áudio e IPA nos dois sotaques. Começa pelas 50 palavras da cidade 1 |
 | 1.246 | 26/12 | #332 | Conteúdo | Modo desenvolvedor: trecho B2 do italiano completo, com as cidades 51 a 80 (do Lago de Como ao Coliseu, 1.500 palavras com Explicação, 450 expressões, 30 diálogos longos, 61 conversas de chefão e curiosidades), a Aduana do Coliseu e o Chefão Final com Dante e Virgílio. As 80 cidades do italiano estão prontas |
 | 1.245 | 26/12 | #331 | Conteúdo | Modo desenvolvedor: trecho B1 do italiano completo, com as cidades 25 a 50 (de Massaua a Lugano, 1.300 palavras com Explicação, 260 frases do dia a dia, 78 mini-diálogos, 78 conversas de chefão e curiosidades) e a Aduana de Chiasso |
 | 1.244 | 26/12 | #330 | Conteúdo | Modo desenvolvedor: trecho A2 do italiano completo, com as cidades 13 a 24 (dos Esteros del Iberá a Fremantle, 600 palavras com Explicação, 15 frases do dia a dia, chefões e curiosidades) e a Aduana do porto de Fremantle |
