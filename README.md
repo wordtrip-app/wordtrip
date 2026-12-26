@@ -60,7 +60,8 @@ I'm building this app with **AI-assisted development using [Claude Code](https:/
 - **Offline dictionary**: [WordNet 3.1](https://wordnet.princeton.edu/), © Princeton University, used under the [WordNet License](https://wordnet.princeton.edu/license-and-commercial-use). It is generated at build time from the `wordnet-db` npm package (`scripts/build-dictionary.mjs`) and downloaded by the app on demand.
 - **Offline Spanish dictionary** (`scripts/data/spanish-dictionary.json.gz`): adapted from the [Spanish Wiktionary](https://es.wiktionary.org/), by its contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), through the [kaikki.org](https://kaikki.org/eswiktionary/) extract. Words were selected with the frequency list of [wordfreq](https://github.com/rspeer/wordfreq) and usage notes were shortened (`scripts/build-spanish-dictionary.mjs`).
 - **Offline French dictionary** (`scripts/data/french-dictionary.json.gz`): adapted from the [French Wiktionary](https://fr.wiktionary.org/), by its contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), through the [kaikki.org](https://kaikki.org/frwiktionary/) extract, with the words of the same frequency list.
-- The **English Wiktionary** is linked (online only), not copied.
+- **Italian pronunciation exceptions** (`src/content/it/ipaExceptions.ts`): from the [English Wiktionary](https://en.wiktionary.org/), by its contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), through the [kaikki.org](https://kaikki.org/) extract.
+- The definitions of the **English Wiktionary** are linked (online only), not copied.
 
 ## License
 

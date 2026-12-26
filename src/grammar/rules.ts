@@ -113,7 +113,7 @@ const ENGLISH_RULE_TOPICS: RuleInfo[] = [
 ]
 
 /** The topics of the language being studied. */
-export const RULE_TOPICS: RuleInfo[] = byLanguage<RuleInfo[]>({ en: ENGLISH_RULE_TOPICS, es: SPANISH_RULE_TOPICS, fr: FRENCH_RULE_TOPICS })
+export const RULE_TOPICS: RuleInfo[] = byLanguage<RuleInfo[]>({ en: ENGLISH_RULE_TOPICS, es: SPANISH_RULE_TOPICS, fr: FRENCH_RULE_TOPICS, it: ENGLISH_RULE_TOPICS })
 
 const ENGLISH_SENTENCES: Record<EnglishRuleTopic, RuleSentence[]> = {
   'prep-time': [
@@ -450,4 +450,4 @@ const ENGLISH_SENTENCES: Record<EnglishRuleTopic, RuleSentence[]> = {
   ],
 }
 
-export const RULE_SENTENCES = byLanguage<Partial<Record<RuleTopic, RuleSentence[]>>>({ en: ENGLISH_SENTENCES, es: SPANISH_RULE_SENTENCES, fr: FRENCH_RULE_SENTENCES }) as Record<RuleTopic, RuleSentence[]>
+export const RULE_SENTENCES = byLanguage<Partial<Record<RuleTopic, RuleSentence[]>>>({ en: ENGLISH_SENTENCES, es: SPANISH_RULE_SENTENCES, fr: FRENCH_RULE_SENTENCES, it: ENGLISH_SENTENCES }) as Record<RuleTopic, RuleSentence[]>

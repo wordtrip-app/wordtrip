@@ -10,7 +10,7 @@ import type { Light } from '../study/scheduler.ts'
 // they already know, leaving a list of words to learn from that text. Pure functions, no DB.
 
 /** Very common function words that would only add noise to the list. */
-const STOPWORDS = new Set(byLanguage({ es: SPANISH_STOPWORDS, fr: FRENCH_STOPWORDS, en:
+const STOPWORDS = new Set(byLanguage({ es: SPANISH_STOPWORDS, fr: FRENCH_STOPWORDS, it: [], en:
   `a an the and or but if then so than that this these those there here of in on at to for from by with
   about as into over under up down out off i me my mine you your yours he him his she her hers it its we
   us our ours they them their theirs who whom whose which what when where why how is am are was were be
@@ -61,6 +61,7 @@ const SENTENCE_END = byLanguage({
   en: /(?<=[.!?])\s+(?=["“A-Z0-9])/,
   es: /(?<=[.!?])\s+(?=["“«¿¡—A-ZÁÉÍÓÚÑ0-9])/,
   fr: /(?<=[.!?…](?:\s?»)?)\s+(?=["“«—A-ZÀÂÇÉÈÊËÎÏÔÙÛŒ0-9])/,
+  it: /(?<=[.!?…](?:\s?»)?)\s+(?=["“«—A-ZÀÈÉÌÒÙ0-9])/,
 })
 
 export function splitSentences(text: string): string[] {
@@ -74,7 +75,7 @@ export function splitSentences(text: string): string[] {
 /** Picks the base form to study: "soaring" → soar, but "news" stays "news". */
 export function pickLemma(word: string, bases: string[]): string | undefined {
   if (bases.length === 0) return undefined
-  if (!isEnglish) return byLanguage({ en: pickSpanishLemma, es: pickSpanishLemma, fr: pickFrenchLemma })(word, bases)
+  if (!isEnglish) return byLanguage({ en: pickSpanishLemma, es: pickSpanishLemma, fr: pickFrenchLemma, it: (_word: string, found: string[]) => found[0] })(word, bases)
   const w = word.toLowerCase()
   const inflected = /(ing|ed)$/.test(w)
   if (bases.includes(w) && !inflected) return w
@@ -91,6 +92,7 @@ const isVerbForm = byLanguage<(word: string, lemma: string) => boolean>({
   en: (word, lemma) => lemma !== word && /(ing|ed)$/.test(word),
   es: (word, lemma) => lemma !== word && /[aeií]r(?:se)?$/.test(lemma),
   fr: isFormOfVerb,
+  it: (word, lemma) => lemma !== word && /[aei]r(?:e|si)$/.test(lemma),
 })
 
 export function analyzeText(text: string, helpers: AnalyzeHelpers): Analysis {

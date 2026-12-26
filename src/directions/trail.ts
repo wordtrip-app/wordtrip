@@ -390,6 +390,7 @@ const translated = (texts: typeof SPANISH_CHALLENGES | typeof FRENCH_CHALLENGES,
 
 export const CHALLENGES = byLanguage({
   en: () => ENGLISH_CHALLENGES, es: () => ENGLISH_CHALLENGES.map(translated(SPANISH_CHALLENGES, 'SALIDA')), fr: () => ENGLISH_CHALLENGES.map(translated(FRENCH_CHALLENGES, 'SORTIE')),
+  it: () => ENGLISH_CHALLENGES,
 })()
 
 export const directionsLessonId = (challengeId: string) => `dir:${challengeId}`

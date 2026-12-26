@@ -40,10 +40,18 @@ const FRENCH_UPGRADE_TEXTS = [
   'Pronto para entrar em grande estilo em Paris.',
 ]
 
+const ITALIAN_UPGRADE_TEXTS = [
+  'Agora dá para acampar em qualquer canto da Argentina, do Chile e da Austrália.',
+  'Para passear do Mar Vermelho à Suíça italiana.',
+  'Energia limpa para rodar a Itália inteira.',
+  'Pronto para entrar em grande estilo no Coliseu.',
+]
+
 export const MOTORHOME_UPGRADES = byLanguage({
   en: ENGLISH_UPGRADES,
   es: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: SPANISH_UPGRADE_TEXTS[i] })),
   fr: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: FRENCH_UPGRADE_TEXTS[i] })),
+  it: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: ITALIAN_UPGRADE_TEXTS[i] })),
 })
 
 export interface BossQuestion {

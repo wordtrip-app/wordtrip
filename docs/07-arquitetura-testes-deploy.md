@@ -6,7 +6,7 @@
 |---|---|
 | `main.tsx`, `start.tsx`, `App.tsx` | entrada em dois passos (carrega o conteúdo do idioma, depois as telas), `HashRouter`, rotas, barra de baixo, migrações ao abrir |
 | `testSetup.ts` | nos testes, carrega o conteúdo do idioma na primeira vez que alguém pede |
-| `content/` | modelo (`types.ts`), helpers de construção (`helpers.ts`), índice (`index.ts`), trechos (`legs.ts`), países (`countries.ts`), IPA de palavras (`pronounce.ts`), tradução de sinônimos (`wordPt.ts`); `course.ts` (carrega o curso em uso); `en/`, `es/` e `fr/` com o conteúdo de cada idioma (docs/08, 11 e 12) |
+| `content/` | modelo (`types.ts`), helpers de construção (`helpers.ts`), índice (`index.ts`), trechos (`legs.ts`), países (`countries.ts`), IPA de palavras (`pronounce.ts`), tradução de sinônimos (`wordPt.ts`); `course.ts` (carrega o curso em uso); `en/`, `es/`, `fr/` e `it/` com o conteúdo de cada idioma (docs/08, 11 e 12) |
 | `db/` | Dexie (`db.ts`), backup (`backup.ts`), exportação CSV/SQL (`dataExport.ts`) |
 | `study/` | FSRS e semáforo, nota, checagem de respostas, montagem das sessões, frases que mudam, dica gramatical, tipos de erro, diálogos, voz, pomodoro, tempo ativo, registro de prática |
 | `game/` | km, progresso das cidades, chefões, bônus, tentativas, guarda de prova, painel (`features.ts`), nivelamento, lojinha, hotel, estatísticas, relatórios, provas, recados, 📢 quadro de avisos (`notices.ts`, `news.ts`), mini chefões das trilhas |
@@ -25,7 +25,7 @@
 `scripts/`: `build-dictionary.mjs` (gera o WordNet e abre os dicionários do espanhol e do francês, roda no `predev`/`prebuild`),
 `build-spanish-dictionary.mjs` e `build-french-dictionary.mjs` (refazem os dados dos dicionários do espanhol e do francês, à mão, docs/11 e docs/12),
 `simulate-grading.ts` (compara os botões de nota com a 🧪 avaliação automática num aluno simulado;
-`node scripts/simulate-grading.ts`), `build-english-ipa.mjs` (IPA da palavra em inglês dos cards de espanhol e de francês), `build-french-ipa.mjs` (palavras do francês que fogem das regras de IPA, docs/12) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
+`node scripts/simulate-grading.ts`), `build-english-ipa.mjs` (IPA da palavra em inglês dos cards de espanhol, francês e italiano), `build-french-ipa.mjs` e `build-italian-ipa.mjs` (palavras do francês e do italiano que fogem das regras de IPA, docs/12 e docs/13) e `build-word-ipa.mjs` (regenera `src/content/en/wordIpa.ts` a partir do CMU Pronouncing Dictionary;
 rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mjs` (o mesmo para as respostas do Who am I?).
 
 ## Padrões de código
@@ -69,7 +69,7 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
   O conteúdo é separado do código do app (`contentChunk`, em `vite.config.ts`) e **o app só lê o do idioma em uso**
   (`src/content/course.ts`): `content-*` tem o que o curso ensina (cidades, frases, pacotes, coringas) e `words-<idioma>`,
   o que várias telas usam (formas, IPA, histórias). O inglês sai em um arquivo por nível (`content-a1` a `content-b2`)
-  mais `content-packs`; o espanhol, em `content-es`; o francês, em `content-fr`. O nível vem do nome do arquivo: número da
+  mais `content-packs`; o espanhol, em `content-es`; o francês, em `content-fr`; o italiano, em `content-it`. O nível vem do nome do arquivo: número da
   cidade em `phases/NN-*.ts` (até 12 A1, até 24 A2, até 50 B1, depois B2) e prefixo em `examples/` e `phrases/`
   (`b2-*.ts`). Cidade nova cai no arquivo certo sozinha. Todos os idiomas são baixados na instalação, então tudo (até
   trocar de idioma) funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, `content-es`, tem ~3,7 MB:

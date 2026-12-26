@@ -25,6 +25,7 @@ export async function loadCourse(): Promise<void> {
     en: () => import('./en/course.ts'),
     es: () => import('./es/course.ts'),
     fr: () => import('./fr/course.ts'),
+    it: () => import('./it/course.ts'),
   })()
   inUse = course
 }

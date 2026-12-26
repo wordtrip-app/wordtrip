@@ -14,3 +14,8 @@ The WordNet data used by the offline dictionary is not covered by this license; 
 The table of French pronunciation exceptions (`src/content/fr/ipaExceptions.ts`) comes from
 [Lexique 3.83](http://www.lexique.org) (Boris New and Christophe Pallier) and keeps its
 [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The table of Italian pronunciation exceptions (`src/content/it/ipaExceptions.ts`) comes from the
+[English Wiktionary](https://en.wiktionary.org/), by its contributors, through the
+[kaikki.org](https://kaikki.org/) extract, and keeps its
+[CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -83,7 +83,7 @@ const ENGLISH_SHOP_DECKS: Omit<ShopDeck, 'name'>[] = [
 ]
 
 /** The decks on the shelves, in the language being studied. */
-export const SHOP_DECKS: ShopDeck[] = byLanguage({ en: ENGLISH_SHOP_DECKS, es: SPANISH_SHOP_DECKS, fr: FRENCH_SHOP_DECKS }).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
+export const SHOP_DECKS: ShopDeck[] = byLanguage({ en: ENGLISH_SHOP_DECKS, es: SPANISH_SHOP_DECKS, fr: FRENCH_SHOP_DECKS, it: ENGLISH_SHOP_DECKS }).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
 
 /** The purchase id of a shop deck. */
 export const shopDeckItemId = (deckId: string) => `${LANGUAGE}:whoami:${deckId}`

@@ -5,7 +5,8 @@ import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
 import { explorerSenses } from '../explorer/explorer.ts'
 import { elides, startAfter } from '../content/fr/elision.ts'
-import { isFrench } from '../language.ts'
+import { startOf, startsAfter } from '../content/it/elision.ts'
+import { isFrench, isItalian } from '../language.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
 import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
 import { COURSE_FORMS } from './courseForms.ts'
@@ -425,7 +426,9 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   const source = [alike, samePos, others].find((list) => list.length >= 3) ?? others
   // French: "l'____" only takes a vowel and "la ____" a consonant, so the options share that too.
   const start = isFrench && example ? startAfter(example.text.split('____')[0]) : null
-  const fits = (form: string) => start === null || elides(form) === (start === 'vowel')
+  // Italian: "l'____" takes a vowel, "lo ____" takes zio, "il ____" takes libro.
+  const starts = isItalian && example ? startsAfter(example.text.split('____')[0], sense.pos === 'verb') : null
+  const fits = (form: string) => (start === null || elides(form) === (start === 'vowel')) && (starts === null || starts.includes(startOf(form)))
   const picked = new Set<string>()
   const pick = (from: Sense[], accepts = fits) => {
     for (const s of [...from].sort(() => random() - 0.5)) {
@@ -438,6 +441,6 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
   pick(source)
   // Too few words have that form (feminine plurals in a small course): any word of the class will do.
   if (picked.size < 3) pick(others.filter((s) => s.pos === sense.pos))
-  if (picked.size < 3 && start !== null) pick(others, () => true)
+  if (picked.size < 3 && (start !== null || starts !== null)) pick(others, () => true)
   return [...picked]
 }

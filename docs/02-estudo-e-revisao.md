@@ -295,7 +295,8 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   adivinhado pelo nome da voz (inclui códigos de vozes Android); sem voz do gênero, usa a primeira
   do idioma e Ajustes avisa.
 - Sotaque principal (US ou UK) decide o áudio e o IPA principal; o outro fica em "Mais sobre a palavra".
-- No francês, a nota de uso dá lugar ao retrátil "💬 Explicação", logo abaixo do Significado ([12-frances.md](12-frances.md)).
+- O italiano tem um sotaque só: a escolha e a segunda pronúncia não aparecem ([13-italiano.md](13-italiano.md)).
+- No francês e no italiano, a nota de uso dá lugar ao retrátil "💬 Explicação", logo abaixo do Significado ([12-frances.md](12-frances.md)).
 
 ## Tempo ativo e pomodoro
 

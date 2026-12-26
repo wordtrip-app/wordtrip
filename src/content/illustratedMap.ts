@@ -57,14 +57,14 @@ interface CourseMap {
   REGION_PATHS: Record<Cefr, string>
 }
 
-// French: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
+// French and Italian: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
 const fr: CourseMap = { ...en, CITY_PICTURES: [], BOSS_PICTURES: [], CUSTOMS_PICTURES: [], FINAL_BOSS_PICTURE: null }
 /** Whether the trip being studied has its illustrated map. */
-export const HAS_MAP = byLanguage({ en: true, es: true, fr: false })
+export const HAS_MAP = byLanguage({ en: true, es: true, fr: false, it: false })
 export const {
   MAP_FOLDER, MAPS, PANORAMA_LEGS, PANORAMA_PAD, FINAL_BOSS_PIN, CITY_PICTURES, BOSS_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_PICTURE,
   SHARE_MAPS, LANDMARKS, ROUTE, SIDE, HAND_ROUTE, REGION_PATHS,
-} = byLanguage<CourseMap>({ en, es, fr })
+} = byLanguage<CourseMap>({ en, es, fr, it: fr })
 
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [

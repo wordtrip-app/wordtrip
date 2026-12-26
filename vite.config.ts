@@ -16,7 +16,7 @@ const LEG_ENDS: [number, string][] = [[12, 'a1'], [24, 'a2'], [50, 'b1']]
  * the file names: `phases/NN-*.ts` (city number), `examples/a1-*.ts`, `phrases/b2-*.ts`.
  */
 function contentChunk(id: string): string | null {
-  const [, language, rest] = id.replace(/\\/g, '/').match(/\/src\/content\/(en|es|fr)\/(.+)$/) ?? []
+  const [, language, rest] = id.replace(/\\/g, '/').match(/\/src\/content\/(en|es|fr|it)\/(.+)$/) ?? []
   // course.ts, which joins the parts of a course, is loaded with them, never with the app.
   if (!language || rest === 'course.ts') return null
   if (!/^(?:phases|phrases|examples|packs|wildcards)\//.test(rest)) return `words-${language}`

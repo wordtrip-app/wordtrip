@@ -33,6 +33,7 @@ const TIPS = [
       en: 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
       es: 'O espanhol parece fácil porque lembra o português, e é aí que mora o sotaque: o rr que treme, o j raspado, as vogais que nunca são nasais. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ˈpero/) e perceber a diferença entre "pero" e "perro".',
       fr: 'O francês escreve muitas letras que não fala, e tem sons que não existem no português: o u de "tu", o eu de "deux" e o r raspado na garganta. Ouça o 🔊 de cada card antes de ler e repita em voz alta. O IPA (as letras entre barras, como /ty/) mostra o que se fala de verdade: petit termina em /i/, sem o t.',
+      it: 'O italiano se lê quase como se escreve, mas três coisas entregam o brasileiro: a letra dupla, que se segura por mais tempo (nono × nonno); o final das palavras, sempre inteiro (latte termina em "te", não em "tchi"); e o gli e o gn, que são o nosso lh e nh. Ouça o 🔊 de cada card antes de ler e repita em voz alta. O IPA (as letras entre barras, como /ˈnɔnno/) mostra a sílaba forte e as letras dobradas.',
     }),
   },
   {
@@ -58,7 +59,7 @@ const TIPS = [
   {
     icon: '🛡️',
     title: 'Renove o seguro do motorhome',
-    text: `Salve o seguro (backup) em Ajustes sempre que terminar algo importante: uma sessão, uma aula, um chefão. É o mesmo cuidado de salvar um texto no Word: o navegador já guarda tudo, mas um seguro recente garante que nada se perde se o celular travar, quebrar ou for trocado. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba' })} dá para ligar também a sincronização com o Google Drive, que leva a viagem para a sua conta e para o computador; toque em sincronizar nesses mesmos momentos.`,
+    text: `Salve o seguro (backup) em Ajustes sempre que terminar algo importante: uma sessão, uma aula, um chefão. É o mesmo cuidado de salvar um texto no Word: o navegador já guarda tudo, mas um seguro recente garante que nada se perde se o celular travar, quebrar ou for trocado. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba', it: 'de Venda Nova do Imigrante' })} dá para ligar também a sincronização com o Google Drive, que leva a viagem para a sua conta e para o computador; toque em sincronizar nesses mesmos momentos.`,
   },
 ]
 

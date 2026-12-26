@@ -5,14 +5,14 @@ import { isDevMode } from './dev.ts'
 // The language being studied. Each language is a course of its own: its content, its route and its
 // progress (another database, see db/db.ts), like two profiles that never mix. It is read once when
 // the app opens; changing it reloads the app, so every module can treat it as a constant.
-// Portuguese is always the base language. Spanish and French are being built: only developer mode opens them.
+// Portuguese is always the base language. Spanish, French and Italian are being built: only developer mode opens them.
 
 const KEY = 'wordtrip.language'
 
 function savedLanguage(): LanguageCode {
   try {
     const saved = localStorage.getItem(KEY)
-    return isDevMode() && (saved === 'es' || saved === 'fr') ? saved : 'en'
+    return isDevMode() && (saved === 'es' || saved === 'fr' || saved === 'it') ? saved : 'en'
   } catch {
     return 'en'
   }
@@ -22,8 +22,14 @@ export const LANGUAGE: LanguageCode = savedLanguage()
 export const isEnglish = LANGUAGE === 'en'
 export const isSpanish = LANGUAGE === 'es'
 export const isFrench = LANGUAGE === 'fr'
+export const isItalian = LANGUAGE === 'it'
+/** Whether the course has a single accent: then no screen asks for one or shows the other (both slots hold the same). */
+export const ONE_ACCENT = isItalian
 
-/** What each course uses, picked once: a new language has to say what it does here. */
+/**
+ * What each course uses, picked once: a new language has to say what it does here. In the parts Italian
+ * doesn't have yet, all closed in App.tsx, its value is only a stand-in (the English one).
+ */
 export const byLanguage = <T>(options: Record<LanguageCode, T>): T => options[LANGUAGE]
 
 /** Opens the app in another language (its first time shows the setup screen of that course). */
@@ -47,6 +53,10 @@ interface Course {
   accents: Record<'US' | 'UK', { flag: Country; label: string; about: string; adjective: string; tags: string[]; hello: string }>
   /** Read aloud in Ajustes to test the speed. */
   sample: string
+}
+
+const STANDARD_ITALIAN: Course['accents']['US'] = {
+  flag: 'IT', label: 'Italiano padrão', about: 'O dos cursos, da TV e do cinema, entendido no país inteiro.', adjective: 'italiana', tags: ['it-IT'], hello: 'Ciao! Piacere di conoscerti.',
 }
 
 const COURSES: Record<LanguageCode, Course> = {
@@ -77,6 +87,13 @@ const COURSES: Record<LanguageCode, Course> = {
     },
     sample: 'Où est la gare ?',
   },
+  it: {
+    name: 'italiano', short: 'IT', destination: 'Roma', destinationIcon: '🏟️',
+    finalCountry: { flag: 'IT', name: 'Itália', inIt: 'na Itália', toIt: 'à Itália' },
+    // One accent, in both slots.
+    accents: { US: STANDARD_ITALIAN, UK: STANDARD_ITALIAN },
+    sample: 'Dov\'è la stazione dei treni?',
+  },
 }
 
 export const COURSE = COURSES[LANGUAGE]
@@ -91,7 +108,7 @@ export const routeId = (id: string): string => id.replace(/^en:/, `${LANGUAGE}:`
 export const isCityId = (id: string): boolean => id.startsWith(`${LANGUAGE}:`)
 
 /** The 🕵️ guessing game, named in the language being studied. */
-export const GUESS_GAME = byLanguage({ en: 'Who am I?', es: '¿Quién soy?', fr: 'Qui suis-je ?' })
+export const GUESS_GAME = byLanguage({ en: 'Who am I?', es: '¿Quién soy?', fr: 'Qui suis-je ?', it: 'Chi sono?' })
 
 /** What the Final Boss hands over. */
-export const TROPHY = byLanguage({ en: 'Chave das Américas', es: 'Chave de Toledo', fr: 'Chave de Paris' })
+export const TROPHY = byLanguage({ en: 'Chave das Américas', es: 'Chave de Toledo', fr: 'Chave de Paris', it: 'Chave de Roma' })

@@ -31,7 +31,7 @@ import ChallengeHead from '../components/ChallengeHead.tsx'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 /** The accent that isn't the learner's, to show how it says a sound differently. */
-const OTHER_ACCENT = byLanguage({ en: { US: 'britânico', UK: 'americano' }, es: { US: 'da Espanha', UK: 'latino' }, fr: { US: 'do Quebec', UK: 'da França' } })
+const OTHER_ACCENT = byLanguage({ en: { US: 'britânico', UK: 'americano' }, es: { US: 'da Espanha', UK: 'latino' }, fr: { US: 'do Quebec', UK: 'da França' }, it: { US: '', UK: '' } })
 
 // Trilha de IPA no camping: five stages of sounds compared with Portuguese, each closed by a
 // boss, and the forest ranger at the end. Every sound is a spaced-repetition card.
@@ -95,10 +95,10 @@ export default function Ipa() {
   return (
     <section className={`screen${tab === 'train' ? ' in-exercise' : ''}`}>
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os {SOUNDS.length} sons do {COURSE.name} em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos ({byLanguage({ en: 'ship × sheep', es: 'pero × perro', fr: 'rue × roue' })}). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
+      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os {SOUNDS.length} sons do {COURSE.name} em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos ({byLanguage({ en: 'ship × sheep', es: 'pero × perro', fr: 'rue × roue', it: 'casa × cassa' })}). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
-        como /{byLanguage({ en: 'ʃɪp', es: 'ˈpero', fr: 'ʁy' })}/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o
+        como /{byLanguage({ en: 'ʃɪp', es: 'ˈpero', fr: 'ʁy', it: 'ˈɲɔkki' })}/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o
         sotaque escolhido nos Ajustes ({COURSE.accents[accent].label}).
       </MoreText>
       {passed(RANGER.id, lessons) && (

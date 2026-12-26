@@ -31,4 +31,11 @@ const FRENCH_LEGS: Leg[] = [
   { cefr: 'B2', name: 'Europa', words: 4000, places: 'Mônaco, Suíça, Luxemburgo, Bélgica e a França inteira, com o tour final por Paris: Montmartre, Notre-Dame, Louvre e Torre Eiffel' },
 ]
 
-export const LEGS = byLanguage({ en: ENGLISH_LEGS, es: SPANISH_LEGS, fr: FRENCH_LEGS })
+const ITALIAN_LEGS: Leg[] = [
+  { cefr: 'A1', name: 'Brasil dos imigrantes', words: 600, places: 'Sua cidade (ponto de partida), Santa Teresa, Venda Nova do Imigrante, Belo Horizonte, Poços de Caldas, Campos do Jordão, Santos, Nova Trento, Nova Veneza, Antônio Prado, Bento Gonçalves e São Miguel das Missões (a caminho da fronteira)' },
+  { cefr: 'A2', name: 'Argentina, Chile e Austrália', words: 1200, places: 'Esteros del Iberá, Colonia Caroya, La Plata, Mar del Plata, Pucón, Capitán Pastene, Chiloé, Sydney, Griffith, Melbourne, Uluru e Fremantle (porto)' },
+  { cefr: 'B1', name: 'Do Mar Vermelho à Suíça italiana', words: 2500, places: 'Massaua, Asmara, Abu Simbel, Luxor, Gizé, Alexandria, Malta, Santorini, Rodes, Chania, Corfu, Berat, Tirana, Kotor, Dubrovnik, Split, Zadar, Rovinj, Piran, Bled, Poschiavo, Bellinzona, Locarno e Lugano' },
+  { cefr: 'B2', name: 'Itália', words: 4000, places: 'do Lago de Como à Sicília e à Sardenha, com San Marino no caminho, e o tour final por Roma: Vaticano, Panteão, Piazza Navona, Fontana di Trevi e Coliseu' },
+]
+
+export const LEGS = byLanguage({ en: ENGLISH_LEGS, es: SPANISH_LEGS, fr: FRENCH_LEGS, it: ITALIAN_LEGS })

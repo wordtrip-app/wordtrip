@@ -1,4 +1,4 @@
-import { COURSE, isEnglish, LANGUAGE, switchLanguage } from '../language.ts'
+import { COURSE, isEnglish, LANGUAGE, ONE_ACCENT, switchLanguage } from '../language.ts'
 import { HAS_MAP } from '../content/illustratedMap.ts'
 import type { Country } from '../content/countries.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
@@ -38,14 +38,16 @@ import { MotorhomeText } from '../components/MotorhomeIcon.tsx'
 const MIN_CARDS_PER_DAY = 10
 const MAX_CARDS_PER_DAY = 100
 
-function Segmented<T extends string>({ value, options, onChange, label }: {
+function Segmented<T extends string>({ value, options, onChange, label, twoRows = false }: {
   value: T
   options: { value: T; label: string }[]
   onChange: (v: T) => void
   label: string
+  /** Two buttons per line, for more options than a phone fits side by side. */
+  twoRows?: boolean
 }) {
   return (
-    <div className="segmented" role="group" aria-label={label}>
+    <div className={twoRows ? 'segmented two-rows' : 'segmented'} role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o.value} aria-pressed={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>
       ))}
@@ -54,7 +56,7 @@ function Segmented<T extends string>({ value, options, onChange, label }: {
 }
 
 /** The flag of each accent's voice; an emoji, because the segments take only text (Quebec has none: Canada's). */
-const VOICE_FLAG: Partial<Record<Country, string>> = { US: '🇺🇸', UK: '🇬🇧', MX: '🇲🇽', ES: '🇪🇸', FR: '🇫🇷', QC: '🇨🇦' }
+const VOICE_FLAG: Partial<Record<Country, string>> = { US: '🇺🇸', UK: '🇬🇧', MX: '🇲🇽', ES: '🇪🇸', FR: '🇫🇷', QC: '🇨🇦', IT: '🇮🇹' }
 
 export default function Settings() {
   const settings = useLiveQuery(getSettings)
@@ -144,7 +146,7 @@ export default function Settings() {
         <CalendarReminders />
       </Block>
 
-      <Block title="🎨 Aparência, sotaque e sons">
+      <Block title={ONE_ACCENT ? '🎨 Aparência, voz e sons' : '🎨 Aparência, sotaque e sons'}>
         <div className="settings-group">
           <h3>Tema</h3>
           <Segmented
@@ -161,7 +163,7 @@ export default function Settings() {
         </div>
         {settings && (
           <>
-            <div className="settings-group">
+            {!ONE_ACCENT && <div className="settings-group">
               <h3>Sotaque principal</h3>
               <Segmented
                 label="Sotaque principal"
@@ -173,10 +175,10 @@ export default function Settings() {
                 onChange={(accent) => update({ accent })}
               />
               <p className="muted">É o sotaque do áudio automático e o primeiro IPA mostrado. O outro continua disponível em cada card.</p>
-            </div>
+            </div>}
             <div className="settings-group">
-              <h3>Vozes</h3>
-              {(['US', 'UK'] as const).map((a) => (
+              <h3>{ONE_ACCENT ? 'Voz' : 'Vozes'}</h3>
+              {(ONE_ACCENT ? [settings.accent] : ['US', 'UK'] as const).map((a) => (
                 <div key={a}>
                 <Segmented
                   label={`Voz ${COURSE.accents[a].adjective}`}
@@ -190,7 +192,7 @@ export default function Settings() {
                 <VoiceStatus accent={a} gender={(settings.voices ?? DEFAULT_VOICES)[a]} />
                 </div>
               ))}
-              <MoreText>Troque quando quiser, para variar. As vozes vêm do seu celular ou computador: se o aparelho só tiver uma voz para o sotaque, ela é usada nas duas opções.</MoreText>
+              <MoreText>Troque quando quiser, para variar. As vozes vêm do seu celular ou computador: se o aparelho só tiver uma voz para {ONE_ACCENT ? 'o idioma' : 'o sotaque'}, ela é usada nas duas opções.</MoreText>
             </div>
             <div className="settings-group">
               <h3>Velocidade da fala</h3>
@@ -671,11 +673,12 @@ function LanguageSwitch() {
       <h3>🗣️ Idioma da viagem</h3>
       <Segmented
         label="Idioma da viagem"
+        twoRows
         value={LANGUAGE}
-        options={[{ value: 'en', label: 'Inglês' }, { value: 'es', label: 'Espanhol' }, { value: 'fr', label: 'Francês' }]}
+        options={[{ value: 'en', label: 'Inglês' }, { value: 'es', label: 'Espanhol' }, { value: 'fr', label: 'Francês' }, { value: 'it', label: 'Italiano' }]}
         onChange={(to) => { if (to !== LANGUAGE) switchLanguage(to) }}
       />
-      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos, e as partes que faltam mostram 🚧 Em preparo. O francês também: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos.</MoreText>
+      <MoreText>Cada idioma tem a sua viagem, com cadastro e progresso próprios: um não mexe no outro. O espanhol está em construção: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos, e as partes que faltam mostram 🚧 Em preparo. O francês também: as 80 cidades, a Autoescola, a lojinha e o Painel estão prontos. O italiano está no começo: por enquanto, só a primeira cidade.</MoreText>
     </div>
   )
 }
@@ -724,7 +727,7 @@ function VoiceStatus({ accent, gender }: { accent: 'US' | 'UK'; gender: VoiceGen
     <p className="muted">
       Voz usada: {voice.name}
       <span className="inline-audio"><button type="button" className="icon" aria-label="Ouvir a voz" onClick={() => speak(COURSE.accents[accent].hello, accent)}>🔊</button></span>
-      {!voice.matched && ` · este aparelho não tem uma voz ${gender === 'male' ? 'masculina' : 'feminina'} reconhecida para este sotaque, então o app usa a que existe.`}
+      {!voice.matched && ` · este aparelho não tem uma voz ${gender === 'male' ? 'masculina' : 'feminina'} reconhecida para ${ONE_ACCENT ? 'este idioma' : 'este sotaque'}, então o app usa a que existe.`}
     </p>
   )
 }

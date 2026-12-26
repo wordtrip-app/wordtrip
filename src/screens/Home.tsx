@@ -122,7 +122,7 @@ export default function Home() {
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.current?.city.cefr ?? trip.customs ?? 'B2'} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
               <strong>Em que nível você está.</strong> {trip.needsLicense
                 ? 'Você ainda está na Autoescola: passe na prova da CNH para pegar a estrada no trecho A1.'
-                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (${byLanguage({ en: 'Brasil e América do Sul', es: 'Brasil e América do Sul', fr: 'do Brasil ao Haiti' })}), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
+                : `Você está no trecho ${trip.current?.city.cefr ?? trip.customs ?? 'B2'} da viagem. A1 e A2 são o básico (${byLanguage({ en: 'Brasil e América do Sul', es: 'Brasil e América do Sul', fr: 'do Brasil ao Haiti', it: 'do Brasil à Austrália' })}), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
             </Info>
             <Info label={<StatTile icon="🛣️" value={fmt(trip.km)} unit="km" />}>
               <strong>Quilômetros rodados.</strong> Cada resposta faz o motorhome andar: revisões, palavras novas e prática valem km fixos, que aumentam a cada trecho. Os km nunca diminuem e definem o seu nível.

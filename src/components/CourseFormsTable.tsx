@@ -1,14 +1,17 @@
 import { spanishRows } from '../content/es/formRows.ts'
 import type { FormRow, FormWord } from '../content/formRows.ts'
 import { frenchRows } from '../content/fr/formRows.ts'
+import { italianRows } from '../content/it/formRows.ts'
 import type { Accent } from '../db/db.ts'
-import { isFrench } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { COURSE_FORMS } from '../study/courseForms.ts'
 import { canSpeak, speak } from '../study/speech.ts'
 
-/** "Mais sobre a palavra" of a Spanish or French card: its forms with audio and IPA. */
+const rowsOf = byLanguage({ en: spanishRows, es: spanishRows, fr: frenchRows, it: italianRows })
+
+/** "Mais sobre a palavra" of a card of any course but English: its forms with audio and IPA. */
 export default function CourseFormsTable({ sense, accent }: { sense: FormWord; accent: Accent }) {
-  const forms = isFrench ? frenchRows(sense) : spanishRows(sense)
+  const forms = rowsOf(sense)
   const voice = canSpeak()
   const list = (rows: FormRow[]) => (
     <dl>

@@ -17,16 +17,16 @@ export const PETS: { value: PetChoice; icon: string; label: string }[] = [
 export const characterIcon = (c: CharacterChoice) => CHARACTERS.find((x) => x.value === c)?.icon ?? '🧑'
 export const petIcon = (p: PetChoice) => (p === 'none' ? '' : PETS.find((x) => x.value === p)?.icon ?? '')
 
-/** The trip a character belongs to: 12 travelers and 6 pets each. French has no team of its own yet. */
+/** The trip a character belongs to: 12 travelers and 6 pets each. French and Italian have no team of their own yet. */
 export type TeamTrip = 'en' | 'es'
 
-/** The teams a learner may pick from: the ones of every language started, in any of the courses. French alone opens both. */
+/** The teams a learner may pick from: the ones of every language started, in any of the courses. French or Italian opens both. */
 export const openTeams = (started: LanguageCode[]): TeamTrip[] =>
-  (['en', 'es'] as const).filter((trip) => started.includes(trip) || started.includes('fr'))
+  (['en', 'es'] as const).filter((trip) => started.includes(trip) || started.includes('fr') || started.includes('it'))
 
 /** Who travels before the learner picks: someone of the trip's own team. */
 export const STARTER_TEAM: Record<LanguageCode, Pick<Profile, 'traveler' | 'petBreed'>> = {
-  en: { traveler: 1 }, es: { traveler: 3, petBreed: 'yorkshire' }, fr: { traveler: 1 },
+  en: { traveler: 1 }, es: { traveler: 3, petBreed: 'yorkshire' }, fr: { traveler: 1 }, it: { traveler: 1 },
 }
 
 /**

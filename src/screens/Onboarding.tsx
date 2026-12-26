@@ -8,7 +8,7 @@ import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, STARTER_TEAM, travelerOf, type TeamDraft } from '../game/traveler.ts'
-import { byLanguage, COURSE, LANGUAGE } from '../language.ts'
+import { byLanguage, COURSE, isItalian, LANGUAGE, ONE_ACCENT } from '../language.ts'
 import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
 import { TeamPicker } from './Characters.tsx'
@@ -24,7 +24,8 @@ const ACCENTS = (['US', 'UK'] as const).map((value) => ({ value, ...COURSE.accen
 
 export default function Onboarding() {
   // The ℹ️ Sobre page opens the setup; "Começar a viagem" goes on to the welcome step.
-  const [showAbout, setShowAbout] = useState(true)
+  // The numbers and parts it lists don't exist in the Italian course yet.
+  const [showAbout, setShowAbout] = useState(!isItalian)
   const [step, setStep] = useState(0)
   // Every step opens at its top.
   useEffect(() => { window.scrollTo(0, 0) }, [step])
@@ -45,7 +46,7 @@ export default function Onboarding() {
   const [motorhomeName, setMotorhomeName] = useState('')
   const [cardsPerDay, setCardsPerDay] = useState(15)
   // No default: the learner picks the accent they want to hear first.
-  const [accent, setAccent] = useState<Accent | null>(null)
+  const [accent, setAccent] = useState<Accent | null>(ONE_ACCENT ? 'US' : null)
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
 
   // Already traveling on another device: bring the trip from Google Drive (the app then opens it).
@@ -124,7 +125,7 @@ export default function Onboarding() {
             <input value={homeCity} onChange={(e) => setHomeCity(e.target.value)} placeholder="Ex.: Santo André" />
           </label>
           <HomeCityWarning name={homeCity} />
-          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba' })} e outras cidades até {COURSE.destination}.</p>
+          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba', it: 'Santa Teresa, Venda Nova do Imigrante' })} e outras cidades até {COURSE.destination}.</p>
           <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}
@@ -141,6 +142,7 @@ export default function Onboarding() {
             ))}
           </div>
           <p className="level-plan">{LEVELS.find((l) => l.value === level)?.plan}</p>
+          {!ONE_ACCENT && (<>
           <h2>Qual sotaque você quer ouvir primeiro?</h2>
           <p className="muted">É o sotaque do áudio e o primeiro IPA (Alfabeto Fonético Internacional) mostrado. O outro continua disponível em cada card, e dá para trocar depois nos Ajustes.</p>
           <div className="level-list">
@@ -151,6 +153,7 @@ export default function Onboarding() {
               </button>
             ))}
           </div>
+          </>)}
           <div className="row">
             <button className="button" onClick={() => setStep(1)}>Voltar</button>
             <button className="button primary" disabled={!accent} onClick={() => setStep(3)}>Continuar</button>

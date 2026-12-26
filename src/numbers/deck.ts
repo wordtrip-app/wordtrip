@@ -379,4 +379,4 @@ const ENGLISH_DECKS: Record<string, (uk: boolean) => DeckItem[]> = {
   numbers1, numbers2, times: () => times(), dates: dates1, years, prices, measures, conversions: () => CONVERSIONS, math1, math2, geometry,
 }
 
-export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS })
+export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS, it: ENGLISH_DECKS })

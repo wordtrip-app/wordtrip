@@ -126,6 +126,7 @@ async function citySenses(language) {
 const tableOf = (senses) => new Map(senses.flatMap((sense) => englishParts(sense.english).map((part) => [part, partIpa(part)])))
 const spanish = tableOf([...(await citySenses('es')), ...spanishPacks.flatMap((p) => p.senses), ...spanishWildcards.flatMap((c) => c.senses)])
 const french = tableOf([...(await citySenses('fr')), ...frenchPacks.flatMap((p) => p.senses), ...frenchWildcards.flatMap((c) => c.senses)])
+const italian = tableOf(await citySenses('it'))
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 
@@ -142,3 +143,4 @@ ${lines.join('\n')}
 }
 write('es', 'Spanish', spanish)
 write('fr', 'French', french)
+write('it', 'Italian', italian)

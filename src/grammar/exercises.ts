@@ -38,7 +38,7 @@ const ENGLISH_TOPICS: (TopicInfo & { id: EnglishTense })[] = [
 ]
 
 /** The tenses of the language being studied. */
-export const TOPICS: TopicInfo[] = byLanguage<TopicInfo[]>({ en: ENGLISH_TOPICS, es: SPANISH_TOPICS, fr: FRENCH_TOPICS })
+export const TOPICS: TopicInfo[] = byLanguage<TopicInfo[]>({ en: ENGLISH_TOPICS, es: SPANISH_TOPICS, fr: FRENCH_TOPICS, it: ENGLISH_TOPICS })
 
 export type GrammarMode = 'choice' | 'type'
 

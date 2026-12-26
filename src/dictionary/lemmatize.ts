@@ -1,14 +1,14 @@
-import { byLanguage, isFrench } from '../language.ts'
+import { byLanguage, isFrench, isItalian } from '../language.ts'
 import { IRREGULAR } from './irregular.ts'
 
-/** The letters of a word in the course's language, for a character class (Spanish and French have accents). */
-export const LETTERS = byLanguage({ en: 'A-Za-z', es: 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ', fr: 'A-Za-zÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒÆàâäçéèêëîïôöùûüœæ' })
+/** The letters of a word in the course's language, for a character class (all but English have accents). */
+export const LETTERS = byLanguage({ en: 'A-Za-z', es: 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ', fr: 'A-Za-zÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒÆàâäçéèêëîïôöùûüœæ', it: 'A-Za-zÀÈÉÌÍÒÓÙÚàèéìíòóùú' })
 
-/** The short words French glues to the next one: j', l', qu'. They are words of their own (aujourd'hui is not split). */
-const GLUED = "(?:[cdjlmnst]|(?:jus|lors|puis)?qu)['’]"
+/** The short words French and Italian glue to the next one: j', l', qu'; l', un', dell'. They are words of their own (aujourd'hui is not split). */
+const GLUED = isItalian ? "[a-z]+['’]" : "(?:[cdjlmnst]|(?:jus|lors|puis)?qu)['’]"
 
 /** Matches each word of a text ("we're" and "well-known" are one word). A new one every time, since it keeps its place. */
-export const wordPattern = () => isFrench ? new RegExp(`${GLUED}(?=[${LETTERS}])|[${LETTERS}][${LETTERS}'’-]*`, 'gi') : new RegExp(`[${LETTERS}][${LETTERS}'’-]*`, 'g')
+export const wordPattern = () => isFrench || isItalian ? new RegExp(`${GLUED}(?=[${LETTERS}])|[${LETTERS}][${LETTERS}'’-]*`, 'gi') : new RegExp(`[${LETTERS}][${LETTERS}'’-]*`, 'g')
 
 // Suffix rules (inspired by WordNet's "morphy"): [ending, replacement].
 const RULES: [string, string][] = [

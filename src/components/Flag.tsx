@@ -8,6 +8,7 @@ const LABEL: Record<Country, string> = {
   NI: 'Nicarágua', HN: 'Honduras', SV: 'El Salvador', AD: 'Andorra',
   FR: 'França', QC: 'Quebec', HT: 'Haiti', MA: 'Marrocos', SN: 'Senegal', CI: 'Costa do Marfim', BJ: 'Benin', MG: 'Madagascar', MU: 'Maurício',
   SC: 'Seicheles', DJ: 'Djibuti', TN: 'Tunísia', MC: 'Mônaco', CH: 'Suíça', LU: 'Luxemburgo', BE: 'Bélgica',
+  AU: 'Austrália', ER: 'Eritreia', EG: 'Egito', MT: 'Malta', GR: 'Grécia', AL: 'Albânia', ME: 'Montenegro', HR: 'Croácia', SI: 'Eslovênia', IT: 'Itália', SM: 'San Marino', VA: 'Vaticano',
 }
 
 /** Horizontal (h) or vertical (v) stripes, as [color, weight] pairs. */
@@ -39,6 +40,14 @@ const STRIPES: Partial<Record<Country, { dir: 'h' | 'v'; bands: [string, number]
   MC: { dir: 'h', bands: [['#ce1126', 1], ['#fff', 1]] },
   LU: { dir: 'h', bands: [['#ed2939', 1], ['#fff', 1], ['#00a1de', 1]] },
   BE: { dir: 'v', bands: [['#000', 1], ['#fae042', 1], ['#ed2939', 1]] },
+  EG: { dir: 'h', bands: [['#ce1126', 1], ['#fff', 1], ['#000', 1]] },
+  MT: { dir: 'v', bands: [['#fff', 1], ['#cf142b', 1]] },
+  GR: { dir: 'h', bands: [['#0d5eaf', 1], ['#fff', 1], ['#0d5eaf', 1], ['#fff', 1], ['#0d5eaf', 1], ['#fff', 1], ['#0d5eaf', 1], ['#fff', 1], ['#0d5eaf', 1]] },
+  HR: { dir: 'h', bands: [['#ff0000', 1], ['#fff', 1], ['#171796', 1]] },
+  SI: { dir: 'h', bands: [['#fff', 1], ['#005da4', 1], ['#ed1c24', 1]] },
+  IT: { dir: 'v', bands: [['#009246', 1], ['#fff', 1], ['#ce2b37', 1]] },
+  SM: { dir: 'h', bands: [['#fff', 1], ['#5eb6e4', 1]] },
+  VA: { dir: 'v', bands: [['#ffe000', 1], ['#fff', 1]] },
 }
 
 function Stripes({ dir, bands }: { dir: 'h' | 'v'; bands: [string, number][] }) {
@@ -122,6 +131,35 @@ export default function Flag({ country, big = false }: { country: Country; big?:
       {country === 'DJ' && <><rect width="28" height="10" fill="#6ab2e7" /><rect y="10" width="28" height="10" fill="#12ad2b" /><path d="M0 0 15 10 0 20z" fill="#fff" /><circle cx="5" cy="10" r="1.8" fill="#d7141a" /></>}
       {country === 'TN' && <><rect width="28" height="20" fill="#e70013" /><circle cx="14" cy="10" r="5" fill="#fff" /><circle cx="14" cy="10" r="3.4" fill="#e70013" /><circle cx="15.2" cy="10" r="2.7" fill="#fff" /><circle cx="15.4" cy="10" r="1.2" fill="#e70013" /></>}
       {country === 'CH' && <><rect width="28" height="20" fill="#da291c" /><path d="M14 4v12M8 10h12" stroke="#fff" strokeWidth="3.6" /></>}
+      {country === 'AU' && (
+        <>
+          <rect width="28" height="20" fill="#012169" />
+          <path d="M0 0 14 10M14 0 0 10" stroke="#fff" strokeWidth="2" />
+          <path d="M7 0v10M0 5h14" stroke="#fff" strokeWidth="3" />
+          <path d="M7 0v10M0 5h14" stroke="#c8102e" strokeWidth="1.8" />
+          {[[7, 15, 1.7], [21, 3.5, 1], [17.6, 8.6, 1], [24.4, 7.6, 1], [21, 16.5, 1]].map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff" />)}
+        </>
+      )}
+      {country === 'ER' && <><rect width="28" height="10" fill="#43b02a" /><rect y="10" width="28" height="10" fill="#418fde" /><path d="M0 0 28 10 0 20z" fill="#e4002b" /><circle cx="7" cy="10" r="3" fill="none" stroke="#ffc72c" strokeWidth="1" /></>}
+      {country === 'EG' && <path d="M12.2 7.6h3.6l-.8 4.8h-2z" fill="#c09300" />}
+      {country === 'MT' && <path d="M4 1.5v5M1.5 4h5" stroke="#96a0a8" strokeWidth="1.6" />}
+      {country === 'GR' && <><rect width="11.1" height="11.1" fill="#0d5eaf" /><path d="M5.55 0v11.1M0 5.55h11.1" stroke="#fff" strokeWidth="2.2" /></>}
+      {(country === 'AL' || country === 'ME') && (
+        <>
+          <rect width="28" height="20" fill={country === 'AL' ? '#e41e20' : '#c40308'} />
+          {country === 'ME' && <rect x="0.8" y="0.8" width="26.4" height="18.4" fill="none" stroke="#d3ae3b" strokeWidth="1.6" />}
+          <path d="M14 6.6 12.6 4.6 11.4 5.6 12.8 7.4 8.6 6.2 9.6 11 12.6 11.4 12 14 14 15.8 16 14 15.4 11.4 18.4 11 19.4 6.2 15.2 7.4 16.6 5.6 15.4 4.6z" fill={country === 'AL' ? '#000' : '#d3ae3b'} />
+        </>
+      )}
+      {country === 'HR' && (
+        <>
+          <rect x="11" y="5" width="6" height="7.5" fill="#fff" stroke="#ff0000" strokeWidth="0.4" />
+          {[[11, 5], [14, 5], [12.5, 6.5], [15.5, 6.5], [11, 8], [14, 8], [12.5, 9.5], [15.5, 9.5], [11, 11], [14, 11]].map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1.5" height="1.5" fill="#ff0000" />)}
+        </>
+      )}
+      {country === 'SI' && <path d="M5.5 3.5h5v4.2c0 1.6-1.2 2.6-2.5 3.2-1.3-.6-2.5-1.6-2.5-3.2zM6.3 8.6 8 5.6l1.7 3z" fill="#005da4" stroke="#fff" strokeWidth="0.4" />}
+      {country === 'SM' && <><circle cx="14" cy="10" r="3" fill="#fff" stroke="#5a8f3c" strokeWidth="1" /><path d="M12.4 6.6h3.2l-.6-1.6h-2z" fill="#f1bf00" /></>}
+      {country === 'VA' && <path d="M18.5 6.5 23.5 13.5M23.5 6.5 18.5 13.5M19.5 5.5h3" stroke="#c8a200" strokeWidth="1.3" />}
       {country === 'BR' && (
         <>
           <rect width="28" height="20" fill="#009c3b" />

@@ -3,11 +3,12 @@ import { spanishSlot } from '../content/es/forms.ts'
 import { conjugate } from '../content/es/verbs.ts'
 import { frenchSlot } from '../content/fr/forms.ts'
 import { conjugate as conjugateFrench } from '../content/fr/verbs.ts'
-import { isEnglish, isFrench } from '../language.ts'
+import { isEnglish, isFrench, isItalian } from '../language.ts'
 import { canonical, isMisspelling, levenshtein, sameLetters } from './answer.ts'
 import { COURSE_FORMS, isVerbSlot, type CourseSlot } from './courseForms.ts'
 import { formSlot } from './examples.ts'
 import { wrongArticle } from './frenchAnswer.ts'
+import { wrongArticle as wrongItalianArticle } from './italianAnswer.ts'
 
 // Error patterns of the tests: every wrong answer of a boss or mini-boss is saved with a kind
 // (3rd person without -s, irregular past…), so the app can say which rule trips the learner most
@@ -32,7 +33,7 @@ export interface ErrorKindInfo {
   label: string
   /** The Gramática topic that trains it; without one, the words go to the Oficina. */
   topic?: string
-  /** A mistake of form with no Gramática topic of its own (Spanish and French). */
+  /** A mistake of form with no Gramática topic of its own. */
   form?: boolean
   advice: string
 }
@@ -64,7 +65,14 @@ const FRENCH_KINDS: Partial<Record<ErrorKind, ErrorKindInfo>> = {
   accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: où (onde) e ou (ou), parle (fala) e parlé (falado).' },
 }
 
-export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = isFrench ? { ...KINDS, ...FRENCH_KINDS } : KINDS
+/** The same in the Italian course, which has no Gramática yet: no topic to point to. */
+const ITALIAN_KINDS: Partial<Record<ErrorKind, ErrorKindInfo>> = {
+  conjugation: { icon: '🧩', label: 'Conjugação', form: true, advice: 'O verbo certo em outra pessoa ou tempo: io parlo, tu parli, ho parlato.' },
+  agreement: { icon: '👥', label: 'Gênero e número', form: true, advice: 'Combina com o substantivo: un libro nuovo, una casa nuova, due case nuove.' },
+  accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: è (é) e e (e), là (lá) e la (a).' },
+}
+
+export const ERROR_KINDS: Record<ErrorKind, ErrorKindInfo> = isFrench ? { ...KINDS, ...FRENCH_KINDS } : isItalian ? { ...KINDS, ...ITALIAN_KINDS } : KINDS
 
 /** The Gramática topic of each tense of the Spanish verb (the participle comes after haber: he hablado). */
 const TENSE_TOPIC: Record<string, string> = {
@@ -97,7 +105,8 @@ function frenchTopicOfMistake(kind: ErrorKind, lemma: string, expected: string):
  */
 export function topicOfMistake(kind: ErrorKind, lemma?: string, expected?: string): string | undefined {
   const usual = ERROR_KINDS[kind].topic
-  if (isEnglish || !lemma || !expected) return usual
+  // Italian has no Gramática yet.
+  if (isEnglish || isItalian || !lemma || !expected) return usual
   if (isFrench) return frenchTopicOfMistake(kind, lemma, expected)
   const slot = spanishSlot(lemma, expected)
   if (kind === 'conjugation') {
@@ -127,7 +136,7 @@ function courseErrorKind(lemma: string, typed: string, expected: string): ErrorK
   const want = formSlot(lemma, expected)
   const got = typed === lemma ? null : formSlot(lemma, typed)
   if (typed === lemma || got !== null) return isVerbSlot((want ?? got) as CourseSlot | null) ? 'conjugation' : 'agreement'
-  if (isFrench && wrongArticle(typed, expected)) return 'agreement'
+  if ((isFrench && wrongArticle(typed, expected)) || (isItalian && wrongItalianArticle(typed, expected))) return 'agreement'
   if (sameLetters(typed, expected)) return 'accent'
   return isMisspelling(typed, expected) ? 'spelling' : 'word'
 }

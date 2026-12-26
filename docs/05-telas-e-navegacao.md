@@ -75,7 +75,7 @@ no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para 
 EUA e outros tantos para a Espanha, lista em docs/11): cada um vê e escolhe só a turma dos idiomas que
 já começou neste aparelho (`startedLanguages` em `db/db.ts` procura um perfil no banco de cada idioma),
 e ela vale em qualquer idioma. A turma ainda fechada aparece no fim de 👥 Conhecer, com 🔒 e em cinza.
-O francês ainda não tem turma própria e abre as duas. Quem já estava escolhido continua valendo. No
+O francês e o italiano ainda não têm turma própria e abrem as duas. Quem já estava escolhido continua valendo. No
 cadastro, o motorista inicial é da turma da viagem (`STARTER_TEAM`). **🎮 Escolher**
 abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
 o rosto de quem está na vaga) e embaixo um carrossel (deslizar ou ‹ ›, o da vaga atual no meio, com a
@@ -307,14 +307,14 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 
 🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
-🎨 Aparência, sotaque e sons (tema claro/escuro/automático, sotaque principal, vozes, velocidade da
+🎨 Aparência, sotaque e sons (no italiano, sem a escolha de sotaque: "Aparência, voz e sons"; tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
 lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações · 📷 Suas imagens (nas duas, .zip para levar a outro aparelho) ·
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
 graça. Só no modo desenvolvedor aparece, abaixo do 🧨 Zerar tudo, o botão 🗺️ Mapa ilustrado (em
-construção), e, no cartão dele, 🗣️ Idioma da viagem (Inglês | Espanhol | Francês; recarrega o app no banco do
+construção), e, no cartão dele, 🗣️ Idioma da viagem (Inglês | Espanhol | Francês | Italiano, em duas linhas; recarrega o app no banco do
 outro idioma, que na primeira vez abre o cadastro).
 
 ## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
@@ -328,7 +328,7 @@ No Roteiro as abas ficam presas no topo ao rolar.
 Mapa da viagem em estilo de parque de diversões. A tela e as regras (`game/illustratedMap.ts`) são as mesmas em
 todos os cursos; as posições e as imagens são de cada um: inglês em `content/en/illustratedMap.ts` e `public/mapa/`,
 espanhol em `content/es/illustratedMap.ts` e `public/mapa/es/`. `content/illustratedMap.ts` entrega o do idioma em uso.
-O francês ainda não tem mapa (`HAS_MAP`): nele só aparece o Roteiro. Abaixo, os exemplos são do inglês; o que muda no
+O francês e o italiano ainda não têm mapa (`HAS_MAP`): neles só aparece o Roteiro. Abaixo, os exemplos são do inglês; o que muda no
 espanhol está em [11-espanhol.md](11-espanhol.md).
 
 - **Panorama:** faixa "WordTrip" no alto, os 4 trechos contornados pela costa (vencido = verde

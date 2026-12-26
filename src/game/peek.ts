@@ -18,7 +18,7 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Conserta cada uma com âncoras, ditado e frases suas.',
       'Depois, o Zé Ferrugem desafia você com as consertadas.',
     ],
-    sample: ['🔧 3 palavras na oficina hoje', byLanguage({ en: '*although* · *borrow* · *through*', es: '*aunque* · *rodilla* · *olvidar*', fr: '*pourtant* · *genou* · *oublier*' })],
+    sample: ['🔧 3 palavras na oficina hoje', byLanguage({ en: '*although* · *borrow* · *through*', es: '*aunque* · *rodilla* · *olvidar*', fr: '*pourtant* · *genou* · *oublier*', it: '*però* · *ginocchio* · *dimenticare*' })],
   },
   hotel: {
     does: [
@@ -46,6 +46,7 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       en: ['1. The road is *winding* through the hills', '2. I keep the *engine* running still', 'Letra inventada, só de exemplo.'],
       es: ['1. La *carretera* sube y baja sin parar', '2. Y el *viento* me enseña a cantar', 'Letra inventada, só de exemplo.'],
       fr: ['1. La *route* danse sous la lune', "2. Et le *vent* m'emporte vers les dunes", 'Letra inventada, só de exemplo.'],
+      it: ['1. La *strada* balla sotto la luna', '2. E il *vento* mi porta verso il mare', 'Letra inventada, só de exemplo.'],
     }),
   },
   caravan: {
@@ -62,6 +63,6 @@ export const PEEKS: Partial<Record<FeatureId, Peek>> = {
       'Quanto menos pistas você abrir, mais pontos a carta vale.',
       'Seis baralhos de 30 cartas, com 🥇🥈🥉.',
     ],
-    sample: [byLanguage({ en: 'Pista 3: *I am famous for my bright lights and shows.*', es: 'Pista 3: *Me abro como una flor cuando llueve.*', fr: "Pista 3: *Je m'ouvre comme une fleur quand il pleut.*" }), GUESS_GAME],
+    sample: [byLanguage({ en: 'Pista 3: *I am famous for my bright lights and shows.*', es: 'Pista 3: *Me abro como una flor cuando llueve.*', fr: "Pista 3: *Je m'ouvre comme une fleur quand il pleut.*", it: 'Pista 3: *Mi apro come un fiore quando piove.*' }), GUESS_GAME],
   },
 }

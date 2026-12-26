@@ -1,0 +1,109 @@
+// Builds src/content/it/ipaExceptions.ts: the words of the Italian course whose IPA doesn't follow
+// the spelling rules of src/content/it/ipa.ts (stress, open e and o, voiced z and s).
+//
+// Usage (needs Node 22+), after adding Italian cities, packs or verbs:
+//   Download the Italian entries of the English Wiktionary (CC BY-SA 4.0), extracted by kaikki.org (780 MB):
+//   curl -o /tmp/italian.jsonl https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl
+//   node --experimental-strip-types --no-warnings scripts/build-italian-ipa.mjs /tmp/italian.jsonl
+//
+// Words it doesn't have keep the rules' transcription and are listed at the end, to check by hand
+// (OVERRIDES). When the Wiktionary gives two pronunciations, the one of the rules wins: casa with /z/.
+
+import { createReadStream, readdirSync, writeFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
+import { adjectiveForms, italianPlural, participleForms } from '../src/content/it/forms.ts'
+import { likeTwin, ruleIpa } from '../src/content/it/ipa.ts'
+import { conjugate, knownVerbs, PERSONAL_TENSES, reflexiveInfinitives, stressTwin } from '../src/content/it/verbs.ts'
+
+if (!process.argv[2]) throw new Error('Pass the path to the Wiktionary file')
+
+/** Words the Wiktionary doesn't have, or lists first with the pronunciation of another word. */
+const OVERRIDES = {
+  desidero: 'deˈzidero', desideri: 'deˈzideri', capiti: 'kaˈpiti', avevate: 'aveˈvate', farei: 'faˈrɛi', dai: 'ˈdai',
+  esco: 'ˈɛsko', vieni: 'ˈvjɛni', mette: 'ˈmette', metti: 'ˈmetti', possiedo: 'posˈsjɛdo', possiedi: 'posˈsjɛdi', possiede: 'posˈsjɛde', possieda: 'posˈsjɛda', bene: 'ˈbɛne', letti: 'ˈlɛtti', elena: 'ˈɛlena',
+}
+
+const words = new Set()
+/** The forms of nouns and adjectives, with their lemma: nuove → nuovo. */
+const formOf = new Map()
+const add = (phrase) => { for (const w of phrase.toLowerCase().replace(/[?!.,;:()«»…*]/g, ' ').replace(/['’]/g, "' ").split(/[\s-]+/)) if (/^[a-zà-ú]{2,}$/.test(w) || /^[eè]$/.test(w)) words.add(w) }
+for (const verb of knownVerbs()) {
+  const c = conjugate(verb)
+  for (const form of [verb, ...PERSONAL_TENSES.flatMap((t) => c[t]), ...c.imperativo, c.gerundio, ...participleForms(c.participio).map(([, f]) => f)]) add(form)
+}
+const dir = new URL('../src/content/it/phases/', import.meta.url)
+for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
+  for (const s of Object.values(await import(new URL(file, dir)))[0].senses) {
+    for (const w of [s.lemma, ...s.synonyms, s.antonym ?? '', ...s.examples.map((e) => e.answer)]) add(w)
+    if (/rsi$/.test(s.lemma)) for (const w of reflexiveInfinitives(s.lemma)) add(w)
+    // The examples of the Explicação, unless they bring their own IPA.
+    for (const [italian, , ipa] of (s.explanation?.blocks ?? []).flatMap((b) => b.rows)) if (!ipa) add(italian)
+    if (s.pos === 'noun') add(italianPlural(s.lemma, s.gender))
+    if (s.pos === 'adjective' || s.pos === 'noun') for (const [, form] of adjectiveForms(s.lemma)) { add(form); formOf.set(form, s.lemma) }
+  }
+}
+for (const w of Object.keys(OVERRIDES)) words.add(w)
+
+/** A transcription of the Wiktionary in the style of the cards: /vorˈrɛj/ → vorˈrɛi, /ˈɛ/ → ɛ. */
+const ourStyle = (ipa) => {
+  const said = ipa.replace(/[/.ˌ\u0361]/g, '').replace(/i̯/g, 'j').replace(/u̯/g, 'w').replace(/(?<=[aeouɛɔ])j(?![aeiouɛɔ])/g, 'i').replace(/(?<=[aeiɛɔ])w(?![aeiouɛɔ])/g, 'u')
+  return (said.match(/[aeiouɛɔ]/g) ?? []).length === 1 ? said.replace('ˈ', '') : said
+}
+
+const wiktionary = new Map()
+for await (const line of createInterface({ input: createReadStream(process.argv[2]) })) {
+  const word = line.match(/"word": "([^"]+)"/)?.[1]
+  // The first "word" of a line can be a related one, so the entry is parsed only when the line may matter.
+  if (!word || !line.includes('"ipa"')) continue
+  const entry = JSON.parse(line)
+  if (!words.has(entry.word)) continue
+  const said = (entry.sounds ?? []).filter((s) => s.ipa?.startsWith('/')).map((s) => ourStyle(s.ipa))
+  wiktionary.set(entry.word, [...(wiktionary.get(entry.word) ?? []), ...said])
+}
+
+const known = (word) => (OVERRIDES[word] ? [OVERRIDES[word]] : (wiktionary.get(word) ?? []))
+/** The pronunciation of each word: the one of the rules when the Wiktionary also gives it. */
+const said = new Map([...words].filter((w) => known(w).length > 0).map((w) => [w, known(w).includes(ruleIpa(w)) ? ruleIpa(w) : known(w)[0]]))
+
+// The Wiktionary has few verb forms. io, tu, lui and the subjunctive share the stress and the open
+// vowel (abito, abiti, abita), so one of them tells the others; and z is voiced in the whole verb (pranzare).
+const verbForms = new Set()
+for (const verb of knownVerbs()) {
+  const c = conjugate(verb)
+  const stressed = [...new Set([c.presente[0], c.presente[1], c.presente[2], c.congiuntivo[2]])]
+  const all = new Set([verb, ...PERSONAL_TENSES.flatMap((t) => c[t]), c.gerundio, ...participleForms(c.participio).map(([, f]) => f)])
+  const one = stressed.find((f) => said.has(f))
+  for (const f of all) {
+    if (said.has(f) || !words.has(f)) continue
+    if (stressed.includes(f)) {
+      if (one && !c.irregular) said.set(f, likeTwin(f, said.get(one)))
+      continue
+    }
+    verbForms.add(f)
+    if ([...all].some((x) => /[^d]dz(?!ʒ)|ddz(?!ʒ)/.test(said.get(x) ?? ''))) said.set(f, ruleIpa(f).replace(/t?(ˈ?)ts/g, (all, stress) => (/^t.?ts/.test(all) ? 'd' : '') + stress + 'dz'))
+  }
+}
+
+// nuove is said like nuovo, when only the lemma is in the Wiktionary.
+for (const [form, lemma] of formOf) if (words.has(form) && !said.has(form) && said.get(lemma)?.includes('ˈ')) said.set(form, likeTwin(form, said.get(lemma)))
+
+const table = []
+const unknown = []
+for (const word of [...words].sort((a, b) => a.localeCompare(b, 'it'))) {
+  const rule = ruleIpa(word)
+  // parlano is said after parla, in ipa.ts.
+  if (stressTwin(word)) continue
+  if (!said.has(word)) {
+    if (!verbForms.has(word)) unknown.push(`${word} /${rule}/`)
+  } else if (said.get(word) !== rule) table.push(`  ${JSON.stringify(word)}: '${said.get(word)}',${process.env.SHOW_RULE ? ` // ${rule}` : ''}`)
+}
+
+writeFileSync(new URL('../src/content/it/ipaExceptions.ts', import.meta.url), `// Generated by scripts/build-italian-ipa.mjs from the English Wiktionary (CC BY-SA 4.0, via kaikki.org).
+// Do not edit by hand: run the script again. The words of the course that break the spelling rules of ipa.ts.
+
+export const IPA_EXCEPTIONS: Record<string, string> = {
+${table.join('\n')}
+}
+`)
+console.log(`${words.size} words, ${table.length} exceptions`)
+if (unknown.length > 0) console.log(`Not in the Wiktionary, check by hand: ${unknown.join(', ')}`)

@@ -596,7 +596,7 @@ export const db = new WordTripDB(DB_NAME)
 /** The languages with a trip on this device, the current one included (even during its setup). */
 export async function startedLanguages(): Promise<LanguageCode[]> {
   const started: LanguageCode[] = [LANGUAGE]
-  for (const language of (['en', 'es', 'fr'] as const).filter((l) => l !== LANGUAGE)) {
+  for (const language of (['en', 'es', 'fr', 'it'] as const).filter((l) => l !== LANGUAGE)) {
     if (!(await Dexie.exists(dbNameOf(language)))) continue
     const other = new WordTripDB(dbNameOf(language))
     try {

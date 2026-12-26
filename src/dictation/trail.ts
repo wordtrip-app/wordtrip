@@ -86,7 +86,7 @@ const FRENCH_CHANGES: Record<string, Partial<DictationStage>> = {
 /** The English stages with a course's own changes, recommended at the same points of its route. */
 const adapted = (changes: Record<string, Partial<DictationStage>>) => ENGLISH_STAGES.map((s) => ({ ...s, ...changes[s.id] })).map((s) => ({ ...s, opens: routeId(s.opens) }))
 
-export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: adapted(SPANISH_CHANGES), fr: adapted(FRENCH_CHANGES) })
+export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: adapted(SPANISH_CHANGES), fr: adapted(FRENCH_CHANGES), it: ENGLISH_STAGES })
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 8

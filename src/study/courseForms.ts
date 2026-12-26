@@ -4,14 +4,17 @@ import { conjugate as conjugateFrench } from '../content/fr/verbs.ts'
 import * as es from '../content/es/forms.ts'
 import { spanishIpa } from '../content/es/ipa.ts'
 import { conjugate as conjugateSpanish } from '../content/es/verbs.ts'
+import * as it from '../content/it/forms.ts'
+import { italianIpa } from '../content/it/ipa.ts'
+import { conjugate as conjugateItalian } from '../content/it/verbs.ts'
 import type { Accent } from '../db/db.ts'
 import { byLanguage } from '../language.ts'
 
-// The words of Spanish and French change much more than the English ones (persons, tenses, gender),
-// so each of these courses has its own rules for the forms (es/forms.ts, fr/forms.ts). This is what
+// The words of the other languages change much more than the English ones (persons, tenses, gender),
+// so each of these courses has its own rules for the forms (es/forms.ts, fr/forms.ts, it/forms.ts). This is what
 // the cards, the answers and the tips ask of them, whatever the language.
 
-export type CourseSlot = es.SpanishSlot | fr.FrenchSlot
+export type CourseSlot = es.SpanishSlot | fr.FrenchSlot | it.ItalianSlot
 
 export interface CourseForms {
   /** Which form of the lemma the answer is; null when it is the lemma itself or another word. */
@@ -47,9 +50,19 @@ const french: CourseForms = {
   ipa: (text, accent, verb) => frenchIpa(text, accent === 'US' ? 'france' : 'quebec', verb),
 }
 
-/** The forms of the course in use; null in English, whose few forms live in examples.ts. */
-export const COURSE_FORMS = byLanguage<CourseForms | null>({ en: null, es: spanish, fr: french })
+const italian: CourseForms = {
+  slotOf: it.italianSlot,
+  inSlot: (word, slot) => it.inItalianSlot(word, slot as it.ItalianSlot | null),
+  slotText: (slot) => it.slotText(slot as it.ItalianSlot | null),
+  isVerbForm: it.isItalianVerbForm,
+  isVerb: (lemma) => conjugateItalian(lemma) !== null,
+  functionWords: it.FUNCTION_WORDS,
+  ipa: italianIpa,
+}
 
-export const isCourseSlot = (slot: string): slot is CourseSlot => /^(?:es|fr):/.test(slot)
+/** The forms of the course in use; null in English, whose few forms live in examples.ts. */
+export const COURSE_FORMS = byLanguage<CourseForms | null>({ en: null, es: spanish, fr: french, it: italian })
+
+export const isCourseSlot = (slot: string): slot is CourseSlot => /^(?:es|fr|it):/.test(slot)
 /** Whether a form is one of a verb (person, tense), not of an adjective or a noun. */
-export const isVerbSlot = (slot: CourseSlot | null): boolean => /^(?:es|fr):v:/.test(slot ?? '')
+export const isVerbSlot = (slot: CourseSlot | null): boolean => /^(?:es|fr|it):v:/.test(slot ?? '')

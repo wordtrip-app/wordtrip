@@ -2,6 +2,7 @@ import type { SchoolLesson } from '../db/db.ts'
 import { byLanguage, routeId } from '../language.ts'
 import { canonical, levenshtein } from '../study/answer.ts'
 import { plainFrench } from '../study/frenchAnswer.ts'
+import { plainItalian } from '../study/italianAnswer.ts'
 
 // 🕵️ Who am I?: guess the card from up to 10 clues in the language being studied (¿Quién soy? in Spanish, Qui suis-je ? in French). The clues hide behind numbered
 // buttons, shuffled every time, so the first one may be the hardest or the easiest. A card is worth
@@ -84,11 +85,12 @@ export const winPoints = (opened: number, wrong: number) => Math.max(1, pointsLe
 
 const noDots = (text: string) => canonical(text).replace(/[.'’]/g, '').replace(/-/g, ' ')
 
-/** Without the article, dots, hyphens and, in Spanish and French, accent marks (the ñ stays: it is a letter). */
+/** Without the article, dots, hyphens and, in the other courses, accent marks (the ñ stays: it is a letter). */
 const bare = byLanguage({
   en: (text: string) => noDots(text).replace(/^(the|a|an) /, '').replace(/\bsaint\b/g, 'st'),
   es: (text: string) => noDots(text).replace(/[áéíóúü]/g, (c) => c.normalize('NFD')[0]).replace(/,/g, '').replace(/^(el|la|los|las|un|una|unos|unas) /, ''),
   fr: (text: string) => noDots(plainFrench(canonical(text)).replace(/^(?:(?:le|la|les|un|une|des) |l['’] ?)/, '').replace(/[,:]/g, '')).replace(/\s+/g, ' ').trim(),
+  it: (text: string) => noDots(plainItalian(canonical(text)).replace(/^(?:(?:il|lo|la|i|gli|le|un|uno|una) |(?:l|un)['’] ?)/, '').replace(/[,:]/g, '')).trim(),
 })
 
 /** Whether a guess names the card: exact (without the article, dots or case), or one slip in a long name. */

@@ -17,6 +17,7 @@ import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
 import { byLanguage, GUESS_GAME } from '../language.ts'
 import { plain, type ManualEntry } from './search.ts'
 import { inFrench } from './french.ts'
+import { inItalian } from './italian.ts'
 import { inSpanish } from './spanish.ts'
 
 // The in-app manual (screen "📘 Manual"): groups of short topics, each a few bullets.
@@ -964,7 +965,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
 ]
 
 /** How each course words a topic. */
-const inCourse = byLanguage<(topic: ManualTopic) => ManualTopic>({ en: (topic) => topic, es: inSpanish, fr: inFrench })
+const inCourse = byLanguage<(topic: ManualTopic) => ManualTopic>({ en: (topic) => topic, es: inSpanish, fr: inFrench, it: inItalian })
 
 export const MANUAL = ENGLISH_MANUAL.map((group) => ({ ...group, topics: group.topics.map(inCourse) }))
 
