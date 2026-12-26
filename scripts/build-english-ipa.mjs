@@ -80,6 +80,7 @@ const OVERRIDES = {
   Bonhomme: 'bɔːˈnʌm', 'Saint-Jean-Baptiste': 'ˌsæ̃ʒɑ̃bæˈtiːst', "firefighters'": 'ˈfaɪərˌfaɪtərz', alphorn: 'ˈælpˌhɔːrn', transhumance: 'trænzˈhjuːməns', Provençal: 'ˌproʊvɑːnˈsɑːl', Tabaski: 'təˈbæski', Vaval: 'vəˈvɑːl', zouk: 'zuːk', chapped: 'tʃæpt', toilette: 'twɑːˈlɛt', 'touch-up': 'ˈtʌtʃˌʌp', gendarmerie: 'ʒɑːnˈdɑːrməri',
   meh: 'mɛ', 'okey-doke': 'ˌoʊkiˈdoʊk', 'skip-the-line': 'ˌskɪpðəˈlaɪn', 'horse-drawn': 'ˈhɔːrsˌdrɔːn', 'how-to': 'ˈhaʊˌtuː', César: 'seɪˈzɑːr', 'mouth-watering': 'ˈmaʊθˌwɔːtərɪŋ', 'knee-high': 'ˌniːˈhaɪ', beetroot: 'ˈbiːtˌruːt', 'half-pint': 'ˌhæfˈpaɪnt', funfair: 'ˈfʌnˌfɛr',
   uncap: 'ʌnˈkæp',
+  'castor-oil': 'ˈkæstərˌɔɪl',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 

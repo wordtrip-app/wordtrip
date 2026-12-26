@@ -51,6 +51,9 @@ import { cinema1Pack } from './cinema1.ts'
 import { foodWeather1Pack } from './foodWeather1.ts'
 import { nightlife1Pack } from './nightlife1.ts'
 import { mall2Pack } from './mall2.ts'
+import { bible3Pack } from './bible3.ts'
+import { bible4Pack } from './bible4.ts'
+import { bible5Pack } from './bible5.ts'
 
 /** "Tema · Título", the name shown outside the shelf. */
 const named = (p: PackSource): Pack => ({ ...p, name: `${p.theme} · ${p.title}` })
@@ -63,5 +66,5 @@ export const packs: Pack[] = [
   salon1Pack, travel2Pack, mall1Pack, religion2Pack, bible2Pack, mind1Pack, life1Pack, kitchen1Pack,
   health3Pack, sports3Pack, music3Pack, work2Pack, home2Pack, school2Pack, holidays2Pack, grocery3Pack,
   airport2Pack, salon2Pack, business1Pack, tech1Pack, police1Pack, street1Pack, travel3Pack, chat1Pack,
-  cinema1Pack, foodWeather1Pack, nightlife1Pack, mall2Pack,
+  cinema1Pack, foodWeather1Pack, nightlife1Pack, mall2Pack, bible3Pack, bible4Pack, bible5Pack,
 ].map(named)
