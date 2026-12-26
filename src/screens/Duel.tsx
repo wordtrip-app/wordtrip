@@ -12,7 +12,7 @@ import type { Sense } from '../content/types.ts'
 import { db, getSettings } from '../db/db.ts'
 import { isDevMode } from '../dev.ts'
 import { decodeDuel, duelLink, isDuelOfCourse, makeDuelQuestions, newDuelId, outcomeOf, type Duel, type DuelQuestion } from '../duel/duel.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { COURSE, languageOfId } from '../language.ts'
 import { APP_URL, duelInviteCard, duelResultCard } from '../share/cards.ts'
 import { clearPendingDuel } from '../duel/pending.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -170,7 +170,7 @@ function ReceivedDuel({ code }: { code: string }) {
         {own ? (
           <p>Este é o seu próprio desafio. Mande o link para um amigo responder!</p>
         ) : !isDuelOfCourse(duel) ? (
-          <p>Este duelo é de <strong>{isSpanish ? 'inglês' : 'espanhol'}</strong>, e a sua viagem agora é de {COURSE.name}. {isDevMode() ? 'Troque o 🗣️ Idioma da viagem nos Ajustes e abra o link de novo.' : 'O espanhol ainda não chegou à sua versão do app.'}</p>
+          <p>Este duelo é de <strong>{languageOfId(duel.questions[0].senseId)}</strong>, e a sua viagem agora é de {COURSE.name}. {isDevMode() ? 'Troque o 🗣️ Idioma da viagem nos Ajustes e abra o link de novo.' : `O ${languageOfId(duel.questions[0].senseId)} ainda não chegou à sua versão do app.`}</p>
         ) : items.length === 0 ? (
           <p>As perguntas deste duelo não estão na sua versão do app. Atualize o WordTrip e abra o link de novo.</p>
         ) : (

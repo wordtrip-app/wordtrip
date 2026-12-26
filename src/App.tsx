@@ -73,7 +73,6 @@ import { applySpareTires } from './shop/store.ts'
 import { autoSync } from './sync/sync.ts'
 import { resetOldNumbersTrail } from './numbers/store.ts'
 import OnlyIn from './components/OnlyIn.tsx'
-import { GUESS_GAME } from './language.ts'
 import { HAS_MAP } from './content/illustratedMap.ts'
 import type { LanguageCode } from './content/types.ts'
 import PageCover from './components/PageCover.tsx'
@@ -89,11 +88,8 @@ const tabs = [
   { to: '/ajustes', label: 'Ajustes', icon: '⚙️' },
 ]
 
-/** The courses that already have the trails of the Autoescola. */
-const WITH_SCHOOL: LanguageCode[] = ['en', 'es', 'fr']
-/** The courses that already have the Diário, the Painel and the guessing game; French is still being built. */
-const WITH_PANEL: LanguageCode[] = ['en', 'es']
-const WITH_SHOP: LanguageCode[] = ['en', 'es', 'fr']
+/** The courses that already have the deck builder of the Diário. */
+const WITH_DECKS: LanguageCode[] = ['en', 'fr']
 const ONLY_ENGLISH: LanguageCode[] = ['en']
 
 export default function App() {
@@ -145,57 +141,57 @@ export default function App() {
             <Route path="/aduana/:cefr" element={<Customs />} />
             <Route path="/chefao-final" element={<FinalBoss />} />
             <Route path="/revisitar/:phaseId" element={<Revisit />} />
-            <Route path="/diario" element={<OnlyIn courses={WITH_PANEL} title="📓 Diário"><Journal /></OnlyIn>} />
-            <Route path="/diario/completar/:id" element={<OnlyIn courses={WITH_PANEL} title="📓 Diário"><ExplorerForm /></OnlyIn>} />
-            <Route path="/diario/baralho/novo" element={<OnlyIn courses={ONLY_ENGLISH} title="📓 Diário"><DeckBuilder /></OnlyIn>} />
-            <Route path="/diario/baralho/recebido" element={<OnlyIn courses={ONLY_ENGLISH} title="📓 Diário"><DeckReceived /></OnlyIn>} />
-            <Route path="/diario/baralho/:id" element={<OnlyIn courses={ONLY_ENGLISH} title="📓 Diário"><DeckBuilder /></OnlyIn>} />
-            <Route path="/porta-luvas" element={<OnlyIn courses={WITH_PANEL} title="🧤 Porta-luvas"><FeatureGate id="glovebox"><Glovebox /></FeatureGate></OnlyIn>} />
-            <Route path="/porta-luvas/:id" element={<OnlyIn courses={WITH_PANEL} title="🧤 Porta-luvas"><FeatureGate id="glovebox"><DeckScreen /></FeatureGate></OnlyIn>} />
-            <Route path="/diario/passeio/novo" element={<OnlyIn courses={WITH_PANEL} title="📓 Diário"><TripNew /></OnlyIn>} />
-            <Route path="/diario/passeio/:id" element={<OnlyIn courses={WITH_PANEL} title="📓 Diário"><TripNew /></OnlyIn>} />
+            <Route path="/diario" element={<Journal />} />
+            <Route path="/diario/completar/:id" element={<ExplorerForm />} />
+            <Route path="/diario/baralho/novo" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckBuilder /></OnlyIn>} />
+            <Route path="/diario/baralho/recebido" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckReceived /></OnlyIn>} />
+            <Route path="/diario/baralho/:id" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckBuilder /></OnlyIn>} />
+            <Route path="/porta-luvas" element={<FeatureGate id="glovebox"><Glovebox /></FeatureGate>} />
+            <Route path="/porta-luvas/:id" element={<FeatureGate id="glovebox"><DeckScreen /></FeatureGate>} />
+            <Route path="/diario/passeio/novo" element={<TripNew />} />
+            <Route path="/diario/passeio/:id" element={<TripNew />} />
             <Route path="/diario/desvio/novo" element={<Navigate to="/diario/passeio/novo" replace />} />
-            <Route path="/diario/desvio/:id" element={<OnlyIn courses={WITH_PANEL} title="📓 Diário"><DetourView /></OnlyIn>} />
+            <Route path="/diario/desvio/:id" element={<DetourView />} />
             <Route path="/painel" element={<Dashboard />} />
             <Route path="/garagem" element={<Garage />} />
-            <Route path="/loja" element={<OnlyIn courses={WITH_SHOP} title="🏪 Lojinha"><FeatureGate id="shop"><Shop /></FeatureGate></OnlyIn>} />
-            <Route path="/bagageiro" element={<OnlyIn courses={WITH_SHOP} title="🏪 Lojinha"><FeatureGate id="shop"><Luggage /></FeatureGate></OnlyIn>} />
-            <Route path="/caravana" element={<OnlyIn courses={WITH_PANEL} title="🚌 Caravana"><FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate></OnlyIn>} />
-            <Route path="/duelo" element={<OnlyIn courses={WITH_PANEL} title="🚌 Caravana"><DuelScreen /></OnlyIn>} />
-            <Route path="/duelo/novo" element={<OnlyIn courses={WITH_PANEL} title="🚌 Caravana"><DuelScreen /></OnlyIn>} />
-            <Route path="/loja/:slug" element={<OnlyIn courses={WITH_SHOP} title="🏪 Lojinha"><FeatureGate id="shop"><PackScreen /></FeatureGate></OnlyIn>} />
+            <Route path="/loja" element={<FeatureGate id="shop"><Shop /></FeatureGate>} />
+            <Route path="/bagageiro" element={<FeatureGate id="shop"><Luggage /></FeatureGate>} />
+            <Route path="/caravana" element={<FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate>} />
+            <Route path="/duelo" element={<DuelScreen />} />
+            <Route path="/duelo/novo" element={<DuelScreen />} />
+            <Route path="/loja/:slug" element={<FeatureGate id="shop"><PackScreen /></FeatureGate>} />
             <Route path="/dicionario" element={<Dictionary />} />
             <Route path="/dicionario/:word" element={<Dictionary />} />
-            <Route path="/numeros" element={<OnlyIn courses={WITH_SCHOOL} title="🔢 Números"><Numbers /></OnlyIn>} />
-            <Route path="/ipa" element={<OnlyIn courses={WITH_SCHOOL} title="🏕️ Trilha de IPA"><Ipa /></OnlyIn>} />
-            <Route path="/gramatica" element={<OnlyIn courses={WITH_SCHOOL} title="📝 Gramática"><FeatureGate id="grammar"><Grammar /></FeatureGate></OnlyIn>} />
-            <Route path="/gramatica/livre" element={<OnlyIn courses={WITH_SCHOOL} title="📝 Gramática"><FeatureGate id="grammar"><GrammarFree /></FeatureGate></OnlyIn>} />
-            <Route path="/direcoes" element={<OnlyIn courses={WITH_SCHOOL} title="🧭 Direções"><FeatureGate id="directions"><Directions /></FeatureGate></OnlyIn>} />
-            <Route path="/coringas" element={<OnlyIn courses={WITH_SCHOOL} title="🃏 Palavras-coringa"><FeatureGate id="wildcards"><Wildcards /></FeatureGate></OnlyIn>} />
-            <Route path="/oficina" element={<OnlyIn courses={WITH_PANEL} title="🔧 Oficina"><FeatureGate id="workshop"><Workshop /></FeatureGate></OnlyIn>} />
-            <Route path="/oficina/rival" element={<OnlyIn courses={WITH_PANEL} title="🔧 Oficina"><FeatureGate id="workshop"><Rival /></FeatureGate></OnlyIn>} />
-            <Route path="/oficina/ancoras" element={<OnlyIn courses={WITH_PANEL} title="🔧 Oficina"><FeatureGate id="workshop"><Anchors /></FeatureGate></OnlyIn>} />
-            <Route path="/ditado" element={<OnlyIn courses={WITH_SCHOOL} title="🎧 Ditado"><Dictation /></OnlyIn>} />
-            <Route path="/ditado/livre" element={<OnlyIn courses={WITH_SCHOOL} title="🎧 Ditado"><DictationFree /></OnlyIn>} />
+            <Route path="/numeros" element={<Numbers />} />
+            <Route path="/ipa" element={<Ipa />} />
+            <Route path="/gramatica" element={<FeatureGate id="grammar"><Grammar /></FeatureGate>} />
+            <Route path="/gramatica/livre" element={<FeatureGate id="grammar"><GrammarFree /></FeatureGate>} />
+            <Route path="/direcoes" element={<FeatureGate id="directions"><Directions /></FeatureGate>} />
+            <Route path="/coringas" element={<FeatureGate id="wildcards"><Wildcards /></FeatureGate>} />
+            <Route path="/oficina" element={<FeatureGate id="workshop"><Workshop /></FeatureGate>} />
+            <Route path="/oficina/rival" element={<FeatureGate id="workshop"><Rival /></FeatureGate>} />
+            <Route path="/oficina/ancoras" element={<FeatureGate id="workshop"><Anchors /></FeatureGate>} />
+            <Route path="/ditado" element={<Dictation />} />
+            <Route path="/ditado/livre" element={<DictationFree />} />
             <Route path="/favoritos" element={<Favorites />} />
             <Route path="/revisoes" element={<FeatureGate id="reviews"><Reviews /></FeatureGate>} />
             <Route path="/card/:id" element={<CardView />} />
             <Route path="/funilaria" element={<Bodyshop />} />
             <Route path="/funilaria/:id" element={<BodyshopEdit />} />
             <Route path="/hotel" element={<FeatureGate id="hotel"><Hotel /></FeatureGate>} />
-            <Route path="/who-am-i" element={<OnlyIn courses={WITH_PANEL} title={`🕵️ ${GUESS_GAME}`}><FeatureGate id="whoami"><WhoAmI /></FeatureGate></OnlyIn>} />
-            <Route path="/baralho/:id" element={<OnlyIn courses={WITH_PANEL} title={`🕵️ ${GUESS_GAME}`}><ShopDeckRound /></OnlyIn>} />
-            <Route path="/radio" element={<OnlyIn courses={WITH_PANEL} title="📻 Rádio"><FeatureGate id="radio"><Radio /></FeatureGate></OnlyIn>} />
-            <Route path="/radio/nova" element={<OnlyIn courses={WITH_PANEL} title="📻 Rádio"><FeatureGate id="radio"><RadioNew /></FeatureGate></OnlyIn>} />
-            <Route path="/radio/:id" element={<OnlyIn courses={WITH_PANEL} title="📻 Rádio"><FeatureGate id="radio"><RadioSong /></FeatureGate></OnlyIn>} />
-          <Route path="/radio/:id/letra" element={<OnlyIn courses={WITH_PANEL} title="📻 Rádio"><FeatureGate id="radio"><RadioLyrics /></FeatureGate></OnlyIn>} />
-          <Route path="/radio/:id/ditado" element={<OnlyIn courses={WITH_PANEL} title="📻 Rádio"><FeatureGate id="radio"><RadioDictation /></FeatureGate></OnlyIn>} />
+            <Route path="/who-am-i" element={<FeatureGate id="whoami"><WhoAmI /></FeatureGate>} />
+            <Route path="/baralho/:id" element={<ShopDeckRound />} />
+            <Route path="/radio" element={<FeatureGate id="radio"><Radio /></FeatureGate>} />
+            <Route path="/radio/nova" element={<FeatureGate id="radio"><RadioNew /></FeatureGate>} />
+            <Route path="/radio/:id" element={<FeatureGate id="radio"><RadioSong /></FeatureGate>} />
+          <Route path="/radio/:id/letra" element={<FeatureGate id="radio"><RadioLyrics /></FeatureGate>} />
+          <Route path="/radio/:id/ditado" element={<FeatureGate id="radio"><RadioDictation /></FeatureGate>} />
             <Route path="/ajustes" element={<Settings />} />
             <Route path="/manual" element={<Manual />} />
             <Route path="/dicas" element={<Tips />} />
             <Route path="/instalar" element={<Install />} />
-            <Route path="/sobre" element={<OnlyIn courses={WITH_PANEL} title="ℹ️ Sobre"><About /></OnlyIn>} />
-            <Route path="/autoescola" element={<OnlyIn courses={WITH_SCHOOL} title="🪪 Habilitação"><School /></OnlyIn>} />
+            <Route path="/sobre" element={<About />} />
+            <Route path="/autoescola" element={<School />} />
             <Route path="/nivelamento" element={<OnlyIn courses={ONLY_ENGLISH} title="📝 Prova de nivelamento"><Placement /></OnlyIn>} />
           </Routes>
         </ErrorBoundary>

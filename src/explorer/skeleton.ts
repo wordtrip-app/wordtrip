@@ -1,4 +1,5 @@
 import { guessGender } from '../content/es/forms.ts'
+import { frenchGender } from '../dictionary/french.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
 import { synonymPt } from '../content/wordPt.ts'
@@ -7,7 +8,7 @@ import type { DictSense } from '../dictionary/dictionary.ts'
 import { COURSE_FORMS } from '../study/courseForms.ts'
 import { IRREGULAR_VERBS } from '../dictionary/irregular.ts'
 import { wordPattern } from '../dictionary/lemmatize.ts'
-import { COURSE, isEnglish } from '../language.ts'
+import { byLanguage, COURSE, isEnglish } from '../language.ts'
 import { makeGap, POS_FROM_DICT } from './explorer.ts'
 
 // The "esqueleto do card": the learner builds their own card in the same layout as the study
@@ -42,9 +43,9 @@ export interface Skeleton {
   definition: string
   meaningPt: string
   pos: PartOfSpeech
-  /** Only for English verbs; filled by `guessVerbForms` and editable. The Spanish ones come from the app's conjugation. */
+  /** Only for English verbs; filled by `guessVerbForms` and editable. The Spanish and French ones come from the app's conjugation. */
   forms?: VerbForms
-  /** Only for Spanish nouns: guessed from the ending, for the learner to check. */
+  /** Only for Spanish and French nouns: suggested by the app, for the learner to check. */
   gender?: 'm' | 'f'
   synonyms: string[]
   synonym: string
@@ -120,10 +121,11 @@ export function guessVerbForms(lemma: string, regular = false): VerbForms {
   }
 }
 
-/** What the app fills in once the class of the word is known: an English verb's forms, a Spanish noun's gender. */
+const suggestedGender = byLanguage({ en: guessGender, es: guessGender, fr: frenchGender })
+
+/** What the app fills in once the class of the word is known: an English verb's forms, a Spanish or French noun's gender. */
 export function withPos(s: Skeleton, pos: PartOfSpeech): Skeleton {
-  // The Diário is still closed in French: when it opens, a French noun needs its own guess.
-  if (!isEnglish) return { ...s, pos, gender: pos === 'noun' ? (s.gender ?? guessGender(s.lemma.trim())) : undefined }
+  if (!isEnglish) return { ...s, pos, gender: pos === 'noun' ? (s.gender ?? suggestedGender(s.lemma.trim())) : undefined }
   return { ...s, pos, forms: pos === 'verb' ? (s.forms ?? guessVerbForms(s.lemma)) : s.forms }
 }
 

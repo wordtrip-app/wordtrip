@@ -73,9 +73,9 @@ describe('the French course', () => {
     expect(new Set(Object.values(CUSTOMS_OFFICERS).map((o) => o.name)).size).toBe(4)
     expect(MOTORHOME_UPGRADES).toHaveLength(4)
   })
-  it('opens the map without the CNH, and only the parts that work with the bosses', () => {
+  it('opens the map without the CNH, and each part with its boss', () => {
     expect(tripState([], 'zero').license).toBe(true)
-    expect(featuresOpenedBy('fr:a1:02')).toEqual([])
+    expect(featuresOpenedBy('fr:a1:02').map((f) => f.id)).toEqual(['workshop'])
     expect(featuresOpenedBy('fr:a1:03').map((f) => f.id)).toEqual(['sync'])
   })
   it.each([['A1', 12], ['A2', 12], ['B1', 26], ['B2', 30]] as const)('has the whole %s leg, and its Aduana asks 50 words from its %i cities', (leg, size) => {
@@ -164,8 +164,8 @@ describe('French shop packs', () => {
       expect(`${p.about} ${p.boss.about}`, p.id).not.toMatch(/inglês|espanhol/)
     }
     expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
-    // The decks and the themed dictations come with a later stage.
-    expect([...SHOP_DECKS, ...dictationPacks]).toEqual([])
+    expect(SHOP_DECKS).toHaveLength(7)
+    expect(dictationPacks).toHaveLength(3)
   })
   it('teaches words that are neither on the route nor in another pack', () => {
     const route = new Set([...senses, ...phases.flatMap((p) => p.phrases ?? [])].map((s) => s.lemma.toLowerCase()))

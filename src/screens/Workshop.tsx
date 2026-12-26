@@ -7,8 +7,9 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { SUGGESTED_ANCHORS } from '../content/en/anchorsA1.ts'
 import { SPANISH_ANCHORS } from '../content/es/anchorsA1.ts'
+import { FRENCH_ANCHORS } from '../content/fr/anchorsA1.ts'
 import { makeGap } from '../explorer/explorer.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { byLanguage, COURSE, isEnglish } from '../language.ts'
 import CardPictureField from '../components/CardPictureField.tsx'
 import Flag from '../components/Flag.tsx'
 import { useEffect, useRef, useState } from 'react'
@@ -181,12 +182,33 @@ function WordHeader({ sense, accent }: { sense: Sense; accent: Accent }) {
   )
 }
 
+const ANCHORS = byLanguage({ en: SUGGESTED_ANCHORS, es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS })
+
+/** How to make an anchor in each course: by the sound in English, by what changes in Spanish, by the sound again in French. */
+const ANCHOR_HELP = byLanguage({
+  en: {
+    how: <>Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor.</>,
+    example: <><em>borrow</em> (pegar emprestado) soa como "<em>borracha</em>": imagine alguém pegando sua borracha emprestada e nunca devolvendo.</>,
+    verb: 'soa como',
+  },
+  es: {
+    how: <>Ligue a palavra a uma imagem em português, quanto mais absurda melhor. Se ela é quase igual à nossa, prenda o que <strong>muda</strong>: o som, uma letra, o gênero ou o sentido.</>,
+    example: <><em>rodilla</em> (joelho) lembra "<em>rodinha</em>": imagine alguém andando sobre duas rodinhas no lugar dos joelhos.</>,
+    verb: 'lembra',
+  },
+  fr: {
+    how: <>Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor. Em francês ele quase nunca é o que está escrito: ouça antes de criar.</>,
+    example: <><em>genou</em> (joelho) soa como "<em>jê-nu</em>": imagine um joelho que saiu de casa sem roupa.</>,
+    verb: 'soa como',
+  },
+})
+
 function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Accent; returned: boolean; onNext: () => void }) {
   const saved = useLiveQuery(() => db.mnemonics.get(sense.id), [sense.id])
   const [text, setText] = useState<string | null>(null)
   const value = text ?? saved?.text ?? ''
   /** The A1 words come with a suggested anchor, as an example; from A2 on, the learner writes their own. */
-  const suggestion = (isSpanish ? SPANISH_ANCHORS : SUGGESTED_ANCHORS)[sense.id]
+  const suggestion = ANCHORS[sense.id]
 
   async function save() {
     const trimmed = value.trim()
@@ -201,14 +223,10 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
       {returned && <p className="tip">🔙 Esta palavra já passou pela Oficina e voltou porque travou de novo. Se a âncora não ajudou, troque por outra.</p>}
       <p className="muted">{sense.definition}</p>
       <p>
-        {isSpanish
-          ? <>Ligue a palavra a uma imagem em português, quanto mais absurda melhor. Se ela é quase igual à nossa, prenda o que <strong>muda</strong>: o som, uma letra, o gênero ou o sentido.</>
-          : <>Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor.</>}
+        {ANCHOR_HELP.how}
         {suggestion
           ? ' Veja a sugestão abaixo: use do jeito que está, adapte ou invente a sua. A âncora que você mesmo cria costuma grudar mais.'
-          : isSpanish
-            ? <> Exemplo: <em>rodilla</em> (joelho) lembra "<em>rodinha</em>": imagine alguém andando sobre duas rodinhas no lugar dos joelhos.</>
-            : <> Exemplo: <em>borrow</em> (pegar emprestado) soa como "<em>borracha</em>": imagine alguém pegando sua borracha emprestada e nunca devolvendo.</>}
+          : <> Exemplo: {ANCHOR_HELP.example}</>}
       </p>
       {suggestion && (
         <div className="tip">
@@ -220,7 +238,7 @@ function Anchor({ sense, accent, returned, onNext }: { sense: Sense; accent: Acc
         className="workshop-text"
         value={value}
         onChange={(e) => setText(e.target.value)}
-        placeholder={`${sense.lemma} ${isSpanish ? 'lembra' : 'soa como'}… imagine…`}
+        placeholder={`${sense.lemma} ${ANCHOR_HELP.verb}… imagine…`}
         rows={3}
         aria-label="Sua âncora"
       />
@@ -336,8 +354,8 @@ function OwnSentence({ sense, onAnswer, onNext }: { sense: Sense; onAnswer: (ok:
   const [result, setResult] = useState<boolean | null>(null)
 
   function submit() {
-    // Spanish: any form of the word counts, from the app's own conjugation.
-    const ok = usesWord(text, formsOf(sense)) || (isSpanish && makeGap(text, sense.lemma) !== null)
+    // Spanish and French: any form of the word counts, from the app's own conjugation.
+    const ok = usesWord(text, formsOf(sense)) || (!isEnglish && makeGap(text, sense.lemma) !== null)
     setResult(ok)
     onAnswer(ok)
   }

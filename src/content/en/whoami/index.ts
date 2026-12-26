@@ -1,6 +1,7 @@
 import type { WhoAmIDeck } from '../../../whoami/game.ts'
-import { isSpanish } from '../../../language.ts'
+import { byLanguage } from '../../../language.ts'
 import { SPANISH_DECKS } from '../../es/whoami/index.ts'
+import { FRENCH_DECKS } from '../../fr/whoami/index.ts'
 import { BUSINESS } from './business.ts'
 import { FOOD } from './food.ts'
 import { HOME } from './home.ts'
@@ -22,7 +23,7 @@ const ENGLISH_DECKS: WhoAmIDeck[] = [
 ]
 
 /** The six decks of the language being studied. */
-export const DECKS = isSpanish ? SPANISH_DECKS : ENGLISH_DECKS
+export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS })
 
 /** A deck of the map or of the shop, by id. */
 export const deckById = (id: string) => DECKS.find((d) => d.id === id) ?? SHOP_DECKS.find((d) => d.id === id)

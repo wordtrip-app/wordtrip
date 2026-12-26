@@ -1,14 +1,16 @@
 import { SPANISH_STOPWORDS } from '../content/es/commonWords.ts'
+import { FRENCH_STOPWORDS } from '../content/fr/commonWords.ts'
+import { isFormOfVerb, pickFrenchLemma } from '../dictionary/french.ts'
 import { wordPattern } from '../dictionary/lemmatize.ts'
 import { pickSpanishLemma } from '../dictionary/spanish.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage, isEnglish } from '../language.ts'
 import type { Light } from '../study/scheduler.ts'
 
 // "Desvio": the learner pastes a text (article, news, lyrics…) and the app filters out the words
 // they already know, leaving a list of words to learn from that text. Pure functions, no DB.
 
 /** Very common function words that would only add noise to the list. */
-const STOPWORDS = new Set(isSpanish ? SPANISH_STOPWORDS :
+const STOPWORDS = new Set(byLanguage({ es: SPANISH_STOPWORDS, fr: FRENCH_STOPWORDS, en:
   `a an the and or but if then so than that this these those there here of in on at to for from by with
   about as into over under up down out off i me my mine you your yours he him his she her hers it its we
   us our ours they them their theirs who whom whose which what when where why how is am are was were be
@@ -18,7 +20,7 @@ const STOPWORDS = new Set(isSpanish ? SPANISH_STOPWORDS :
   although within while because until only even still many much several other another own same like
   through during without between against among around since though whether yet ever never always often
   already`.split(/\s+/),
-)
+}))
 
 export interface Candidate {
   lemma: string
@@ -54,10 +56,17 @@ export interface AnalyzeHelpers {
   routeSenseOf: (lemma: string) => string | undefined
 }
 
+/** Where a sentence ends: a full stop, space and a capital letter (or an opening mark). */
+const SENTENCE_END = byLanguage({
+  en: /(?<=[.!?])\s+(?=["“A-Z0-9])/,
+  es: /(?<=[.!?])\s+(?=["“«¿¡—A-ZÁÉÍÓÚÑ0-9])/,
+  fr: /(?<=[.!?…](?:\s?»)?)\s+(?=["“«—A-ZÀÂÇÉÈÊËÎÏÔÙÛŒ0-9])/,
+})
+
 export function splitSentences(text: string): string[] {
   return text
     .replace(/\s+/g, ' ')
-    .split(isSpanish ? /(?<=[.!?])\s+(?=["“«¿¡—A-ZÁÉÍÓÚÑ0-9])/ : /(?<=[.!?])\s+(?=["“A-Z0-9])/)
+    .split(SENTENCE_END)
     .map((s) => s.trim())
     .filter(Boolean)
 }
@@ -65,7 +74,7 @@ export function splitSentences(text: string): string[] {
 /** Picks the base form to study: "soaring" → soar, but "news" stays "news". */
 export function pickLemma(word: string, bases: string[]): string | undefined {
   if (bases.length === 0) return undefined
-  if (isSpanish) return pickSpanishLemma(word, bases)
+  if (!isEnglish) return byLanguage({ en: pickSpanishLemma, es: pickSpanishLemma, fr: pickFrenchLemma })(word, bases)
   const w = word.toLowerCase()
   const inflected = /(ing|ed)$/.test(w)
   if (bases.includes(w) && !inflected) return w
@@ -75,10 +84,14 @@ export function pickLemma(word: string, bases: string[]): string | undefined {
 
 /** The words of the text written in lowercase somewhere: they are not names. */
 const lowercaseWords = (text: string): string[] =>
-  isSpanish ? (text.match(wordPattern()) ?? []).filter((w) => w[0] === w[0].toLowerCase()) : (text.match(/\b[a-z][a-z'’-]*/g) ?? [])
+  !isEnglish ? (text.match(wordPattern()) ?? []).filter((w) => w[0] === w[0].toLowerCase()) : (text.match(/\b[a-z][a-z'’-]*/g) ?? [])
 
 /** Whether the text used a form of a verb: moving, decided; hablando, decidió (the base is a verb). */
-const isVerbForm = (word: string, lemma: string) => lemma !== word && (isSpanish ? /[aeií]r(?:se)?$/.test(lemma) : /(ing|ed)$/.test(word))
+const isVerbForm = byLanguage<(word: string, lemma: string) => boolean>({
+  en: (word, lemma) => lemma !== word && /(ing|ed)$/.test(word),
+  es: (word, lemma) => lemma !== word && /[aeií]r(?:se)?$/.test(lemma),
+  fr: isFormOfVerb,
+})
 
 export function analyzeText(text: string, helpers: AnalyzeHelpers): Analysis {
   const sentences = splitSentences(text)

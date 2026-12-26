@@ -3,8 +3,9 @@
 // words or expressions of each verse become cards. Pure functions, no React and no database.
 
 import { SPANISH_SONG_WORDS } from '../content/es/commonWords.ts'
+import { FRENCH_SONG_WORDS } from '../content/fr/commonWords.ts'
 import { LETTERS, wordPattern } from '../dictionary/lemmatize.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 
 /** A song needs at least this many cards to become a deck, and at most this many. */
 export const SONG_MIN_CARDS = 10
@@ -50,7 +51,25 @@ const SPANISH_GENRES: Genre[] = [
   { id: 'other', icon: '🎶', name: 'Outros' },
 ]
 
-export const GENRES = isSpanish ? SPANISH_GENRES : ENGLISH_GENRES
+/** The stations of the French course: the genres of the countries that speak it come in. */
+const FRENCH_GENRES: Genre[] = [
+  { id: 'pop', icon: '🎤', name: 'Pop' },
+  { id: 'rock', icon: '🎸', name: 'Rock' },
+  { id: 'chanson', icon: '🪗', name: 'Chanson française' },
+  { id: 'hiphop', icon: '🥁', name: 'Rap e R&B' },
+  { id: 'electronic', icon: '💿', name: 'Eletrônica' },
+  { id: 'zouk', icon: '🪇', name: 'Zouk, kompa e biguine' },
+  { id: 'rai', icon: '🎺', name: 'Raï e música do Magrebe' },
+  { id: 'afro', icon: '🪘', name: 'Música da África e do Índico' },
+  { id: 'folk', icon: '🪕', name: 'Folk do Quebec e da Acádia' },
+  { id: 'reggae', icon: '🌴', name: 'Reggae' },
+  { id: 'jazz', icon: '🎷', name: 'Jazz manouche e Blues' },
+  { id: 'gospel', icon: '🕊️', name: 'Gospel' },
+  { id: 'soundtrack', icon: '🎻', name: 'Trilhas sonoras e musicais' },
+  { id: 'other', icon: '🎶', name: 'Outros' },
+]
+
+export const GENRES = byLanguage({ en: ENGLISH_GENRES, es: SPANISH_GENRES, fr: FRENCH_GENRES })
 
 export function genreOf(id: string): Genre {
   return GENRES.find((g) => g.id === id) ?? GENRES[GENRES.length - 1]
@@ -164,7 +183,7 @@ export function gapOf(verse: string, tokens: Token[], from: number, to: number):
 }
 
 /** Very common words that are never suggested (they are still selectable). */
-const COMMON = new Set(isSpanish ? SPANISH_SONG_WORDS :
+const COMMON = new Set(byLanguage({ es: SPANISH_SONG_WORDS, fr: FRENCH_SONG_WORDS, en:
   `a an the and or but if so than that this these those there here of in on at to for from by with as
   into up down out off i me my you your he him his she her it its we us our they them their who what
   when where why how is am are was were be been have has had do does did not no yes will would can could
@@ -172,7 +191,7 @@ const COMMON = new Set(isSpanish ? SPANISH_SONG_WORDS :
   too very really so much more most some any all never ever always still only also then now here there
   well yes no not one two get got go gone come let make like know say said tell
   they're it's don't can't won't i'll i've i'd you'll`.split(/\s+/),
-)
+}))
 
 export function isCommonWord(word: string): boolean {
   return COMMON.has(word.toLowerCase().replace(/’/g, "'"))

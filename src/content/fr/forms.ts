@@ -185,6 +185,14 @@ export function rememberGender(noun: string, gender: 'm' | 'f') {
   genders.set(sameSpelling(noun), gender)
   genders.set(sameSpelling(frenchPlural(noun)), gender)
 }
+
+/** The likely gender of a noun that is not in the course, from its ending: la nation, la voiture; le fromage, le bateau. */
+export function guessGender(noun: string): 'm' | 'f' {
+  const word = noun.toLowerCase().split(' ')[0]
+  if (/(?:age|isme|iste|ège|è[mt]e|ogue|scope|phone|gramme|mètre|cide|ire|aume|able)$/.test(word)) return 'm'
+  return /(?:e|ion|son|[^é]té|ité|tié|eur)$/.test(word) && !/(?:teur|ieur|seur|deur|geur|neur|lion|vion|pion|camion)$/.test(word) ? 'f' : 'm'
+}
+
 export const isNoun = (word: string) => genders.has(word)
 export const genderOf = (noun: string) => genders.get(noun)
 

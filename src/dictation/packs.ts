@@ -4,6 +4,7 @@
 
 import { byLanguage } from '../language.ts'
 import { SPANISH_DICTATION_PACKS } from './es/packs.ts'
+import { FRENCH_DICTATION_PACKS } from './fr/packs.ts'
 
 export interface DictationPack {
   /** e.g. `en:dict:airport`. Never change an id once shipped. */
@@ -109,8 +110,8 @@ const englishPacks: DictationPack[] = [
   },
 ]
 
-/** The themed dictations of the course being studied (French has none yet). */
-export const dictationPacks: DictationPack[] = byLanguage({ en: englishPacks, es: SPANISH_DICTATION_PACKS, fr: [] })
+/** The themed dictations of the course being studied. */
+export const dictationPacks: DictationPack[] = byLanguage({ en: englishPacks, es: SPANISH_DICTATION_PACKS, fr: FRENCH_DICTATION_PACKS })
 
 export const dictationPackSlug = (p: DictationPack) => p.id.replace(/^\w+:dict:/, '')
 

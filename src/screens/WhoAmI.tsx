@@ -17,7 +17,7 @@ import AudioPair from '../components/AudioPair.tsx'
 import { useAccent } from '../favorites/useAccent.ts'
 import { canSpeak, speak } from '../study/speech.ts'
 import { answerIpa } from '../whoami/ipa.ts'
-import { COURSE, GUESS_GAME, isSpanish } from '../language.ts'
+import { byLanguage, COURSE, GUESS_GAME } from '../language.ts'
 import { DECKS, deckById } from '../content/en/whoami/index.ts'
 import { ownedShopDecks, SHOP_DECKS, type ShopDeck } from '../content/en/whoami/shop.ts'
 import { SHELVES } from '../game/shop.ts'
@@ -277,7 +277,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
             <div className="sticky-action">
             {play.message && <p key={play.wrong.length} className="whoami-oops" role="status">✖️ {play.message}</p>}
             <form className="whoami-answer" onSubmit={(e) => { e.preventDefault(); answer() }}>
-              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder={isSpanish ? 'Tu respuesta…' : 'Your guess…'} aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
+              <input className="whoami-guess" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder={byLanguage({ en: 'Your guess…', es: 'Tu respuesta…', fr: 'Ta réponse…' })} aria-label="Seu palpite" autoCapitalize="off" autoComplete="off" spellCheck={false} />
               <button className="primary" type="submit" disabled={!guess.trim()}>Responder</button>
             </form>
             </div>
