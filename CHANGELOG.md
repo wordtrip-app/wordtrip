@@ -11,7 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
-| 1.239 | 26/12 | #NNN | Conteúdo | Modo desenvolvedor: lojinha do francês completa, com os 41 pacotes que faltavam (26 Especiais e 15 Premium, 1.230 cards com Explicação, incluindo as Bíblias 3 a 5) e os mini chefões. Os 73 pacotes estão prontos |
+| 1.239 | 26/12 | #325 | Conteúdo | Modo desenvolvedor: lojinha do francês completa, com os 41 pacotes que faltavam (26 Especiais e 15 Premium, 1.230 cards com Explicação, incluindo as Bíblias 3 a 5) e os mini chefões. Os 73 pacotes estão prontos |
 | 1.238 | 26/12 | #324 | Melhoria | Dashboard: 📅 Revisões dos próximos dias também em 30 e 60 dias, num calendário de quadrados em que o mais escuro tem mais revisões |
 | 1.237 | 26/12 | #323 | Novidade | Modo desenvolvedor: capas com o nome do baralho e 9 mini chefões no Porta-luvas, nos Passeios e no Rádio; 3 viajantes novos e personagens divididos por viagem (EUA e Espanha); destino da viagem com a bandeira ao lado da foto do Início |
 | 1.236 | 26/12 | #322 | Melhoria | Modo desenvolvedor: alfinetes, jipe e rota dos seis primeiros mapas do espanhol reposicionados pelo segundo rascunho, para o jipe não cobrir o alfinete da cidade atual |
