@@ -3,8 +3,8 @@
 
 export const PERSONS = ['io', 'tu', 'lui, lei, Lei', 'noi', 'voi', 'loro'] as const
 
-export type PersonalTense = 'presente' | 'imperfetto' | 'futuro' | 'condizionale' | 'congiuntivo'
-export const PERSONAL_TENSES: PersonalTense[] = ['presente', 'imperfetto', 'futuro', 'condizionale', 'congiuntivo']
+export type PersonalTense = 'presente' | 'imperfetto' | 'futuro' | 'condizionale' | 'congiuntivo' | 'congiuntivoImperfetto'
+export const PERSONAL_TENSES: PersonalTense[] = ['presente', 'imperfetto', 'futuro', 'condizionale', 'congiuntivo', 'congiuntivoImperfetto']
 
 /** Who gets the order, in the order of `imperativo`. */
 export const ORDER_PERSONS = ['tu', 'Lei', 'noi', 'voi'] as const
@@ -33,6 +33,8 @@ interface VerbSpec {
   imperfetto?: string[]
   /** Subjunctive of io, tu and lui, only when it doesn't come from the present: sia, abbia. */
   congiuntivo?: string
+  /** The same for the past subjunctive, only when it doesn't come from the imperfect: fosse, stesse. */
+  congiuntivoImperfetto?: string
   /** Order for tu (and for voi, when it isn't the present: siate, abbiate). */
   imperativo?: [tu: string, voi?: string] | []
   /** Its past uses essere: sono andato. */
@@ -48,14 +50,14 @@ const likeTenere = (prefix: string, voi: 'ete' | 'ite', more: VerbSpec = {}): Ve
 const VERBS: Record<string, VerbSpec> = {
   essere: {
     presente: ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'], imperfetto: ['ero', 'eri', 'era', 'eravamo', 'eravate', 'erano'], futureStem: 'sar',
-    participio: 'stato', congiuntivo: 'sia', imperativo: ['sii', 'siate'], essere: true,
+    participio: 'stato', congiuntivo: 'sia', congiuntivoImperfetto: 'fosse', imperativo: ['sii', 'siate'], essere: true,
   },
   avere: { presente: ['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'], futureStem: 'avr', congiuntivo: 'abbia', imperativo: ['abbi', 'abbiate'] },
   fare: { presente: ['faccio', 'fai', 'fa', 'facciamo', 'fate', 'fanno'], futureStem: 'far', oldStem: 'fac', participio: 'fatto', imperativo: ["fa'"] },
   dire: { presente: ['dico', 'dici', 'dice', 'diciamo', 'dite', 'dicono'], oldStem: 'dic', participio: 'detto', imperativo: ["di'"] },
   andare: { presente: ['vado', 'vai', 'va', 'andiamo', 'andate', 'vanno'], futureStem: 'andr', imperativo: ["va'"], essere: true },
-  stare: { presente: ['sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'], futureStem: 'star', congiuntivo: 'stia', imperativo: ["sta'"], essere: true },
-  dare: { presente: ['do', 'dai', 'dà', 'diamo', 'date', 'danno'], futureStem: 'dar', congiuntivo: 'dia', imperativo: ["da'"] },
+  stare: { presente: ['sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'], futureStem: 'star', congiuntivo: 'stia', congiuntivoImperfetto: 'stesse', imperativo: ["sta'"], essere: true },
+  dare: { presente: ['do', 'dai', 'dà', 'diamo', 'date', 'danno'], futureStem: 'dar', congiuntivo: 'dia', congiuntivoImperfetto: 'desse', imperativo: ["da'"] },
   potere: { presente: ['posso', 'puoi', 'può', 'possiamo', 'potete', 'possono'], futureStem: 'potr', imperativo: [] },
   volere: { presente: ['voglio', 'vuoi', 'vuole', 'vogliamo', 'volete', 'vogliono'], futureStem: 'vorr', imperativo: [] },
   dovere: { presente: ['devo', 'devi', 'deve', 'dobbiamo', 'dovete', 'devono'], futureStem: 'dovr', congiuntivo: 'debba', imperativo: [] },
@@ -176,12 +178,75 @@ const VERBS: Record<string, VerbSpec> = {
   assolvere: { participio: 'assolto' }, accusare: {}, indagare: {}, testimoniare: {}, giudicare: {}, multare: {}, tassare: {}, risarcire: { isc: true }, dichiarare: {},
   rinchiudere: { participio: 'rinchiuso' }, torturare: {}, dirigere: { participio: 'diretto' }, recensire: { isc: true }, premiare: {}, criticare: {}, doppiare: {},
   commuovere: { participio: 'commosso' }, proiettare: {}, candidare: {}, debuttare: {}, fischiare: {}, investire: {}, licenziare: {}, gestire: { isc: true },
-  depositare: {}, prelevare: {}, quotare: {}, aggiornare: {}, digitare: {}, cancellare: {}, ricaricare: {}, raccomandare: {},
+  depositare: {}, prelevare: {}, quotare: {}, aggiornare: {}, digitare: {}, cancellare: {}, ricaricare: {}, raccomandare: {}, concedere: { participio: 'concesso' },
+  rifugiare: {}, tessere: {}, indossare: {}, sfoggiare: {}, fornire: { isc: true }, godere: { futureStem: 'godr' }, trascorrere: { participio: 'trascorso' },
+  attirare: {}, recare: {}, presentare: {}, svolgere: { participio: 'svolto' },
+  parere: { presente: ['paio', 'pari', 'pare', 'paiamo', 'parete', 'paiono'], futureStem: 'parr', participio: 'parso', essere: true }, sfilare: {}, abbinare: {},
+  adattare: {}, promuovere: { participio: 'promosso' }, valutare: {}, fatturare: {}, notare: {}, considerare: {},
+  avviare: { presente: ['avvio', 'avvii', 'avvia', 'avviamo', 'avviate', 'avviano'], congiuntivo: 'avvii' }, fabbricare: {}, assemblare: {}, scioperare: {}, regolare: {},
+  unificare: {}, sciogliere: { presente: ['sciolgo', 'sciogli', 'scioglie', 'sciogliamo', 'sciogliete', 'sciolgono'], participio: 'sciolto' }, collaudare: {},
+  sviluppare: {}, utilizzare: {}, effettuare: {}, salpare: { essere: true }, approdare: { essere: true }, attraccare: {}, virare: {}, smarrire: { isc: true },
+  avvistare: {}, allagare: {}, inondare: {}, gettare: {}, buttare: {},
+  risalire: { presente: ['risalgo', 'risali', 'risale', 'risaliamo', 'risalite', 'risalgono'], essere: true }, avanzare: { essere: true }, issare: {},
+  franare: { essere: true }, fiancheggiare: {}, affaticare: {}, stancare: {}, tutelare: {}, preservare: {}, affollare: {}, limitare: {}, consentire: {},
+  giungere: { participio: 'giunto', essere: true }, proseguire: {}, rientrare: { essere: true }, frequentare: {}, pendere: { participio: 'penduto' }, raddrizzare: {},
+  inclinare: {}, crollare: { essere: true }, stabilizzare: {}, sperimentare: {}, sbagliare: {}, rimediare: {}, cedere: {}, compensare: {}, ruotare: {}, causare: {},
+  provocare: {}, rilevare: {}, chiarire: { isc: true }, raffigurare: {}, commissionare: {},
+  ritrarre: { presente: ['ritraggo', 'ritrai', 'ritrae', 'ritraiamo', 'ritraete', 'ritraggono'], futureStem: 'ritrarr', oldStem: 'ritra', participio: 'ritratto' },
+  contemplare: {}, rinascere: { participio: 'rinato', essere: true }, perfezionare: {}, abbozzare: {}, incidere: { participio: 'inciso' }, donare: {},
+  fondere: { participio: 'fuso' }, rivoluzionare: {},
+  esporre: { presente: ['espongo', 'esponi', 'espone', 'esponiamo', 'esponete', 'espongono'], futureStem: 'esporr', oldStem: 'espon', participio: 'esposto' },
+  galoppare: {}, cavalcare: {}, sorteggiare: {}, sventolare: {}, imbrogliare: {}, ingannare: {}, corrompere: { participio: 'corrotto' }, trionfare: {}, spronare: {},
+  alleare: {}, rivendicare: {}, tramandare: {}, sbattere: {}, festeggiare: {}, farcire: { isc: true }, dibattere: {}, iscrivere: { participio: 'iscritto' },
+  argomentare: {}, contestare: {}, definire: { isc: true }, formare: {}, intervenire: likeTenere('interv', 'ite', { participio: 'intervenuto', essere: true }),
+  spasimare: {}, odiare: {}, avvelenare: {}, separare: {}, riconciliare: {}, rinunciare: {}, disubbidire: { isc: true }, impedire: { isc: true },
+  respingere: { participio: 'respinto' }, scalare: {}, congelare: {}, precipitare: { essere: true }, riscaldare: {}, soccorrere: { participio: 'soccorso' },
+  agganciare: {}, avventurare: {}, rispecchiare: {}, stringere: { participio: 'stretto' }, ripartire: { essere: true }, mascherare: {}, travestire: {}, vogare: {},
+  commerciare: {}, arricchire: { isc: true }, sprofondare: { essere: true }, fingere: { participio: 'finto' }, svuotare: {},
+  comparire: { presente: ['compaio', 'compari', 'compare', 'compariamo', 'comparite', 'compaiono'], participio: 'comparso', essere: true }, spopolare: {}, legiferare: {},
+  stabilire: { isc: true }, abrogare: {}, emanare: {}, ratificare: {}, appellare: {}, stampare: {}, nominare: {}, approvare: {}, applicare: {},
+  richiedere: { participio: 'richiesto' }, annullare: {},
+  opporre: { presente: ['oppongo', 'opponi', 'oppone', 'opponiamo', 'opponete', 'oppongono'], futureStem: 'opporr', oldStem: 'oppon', participio: 'opposto' },
+  predicare: {}, meditare: {}, digiunare: {}, ammansire: { isc: true }, spogliare: {}, elemosinare: {}, venerare: {}, rivolgere: { participio: 'rivolto' },
+  demolire: { isc: true }, intonacare: {},
+  sovrapporre: { presente: ['sovrappongo', 'sovrapponi', 'sovrappone', 'sovrapponiamo', 'sovrapponete', 'sovrappongono'], futureStem: 'sovrapporr', oldStem: 'sovrappon', participio: 'sovrapposto' },
+  incastrare: {}, rivestire: {}, evadere: { participio: 'evaso', essere: true }, occultare: {}, arrotondare: {}, spuntare: {}, ampliare: {}, modificare: {},
+  contenere: likeTenere('cont', 'ete'), eliminare: {}, sfollare: {}, riscattare: {}, risorgere: { participio: 'risorto', essere: true }, valorizzare: {},
+  impoverire: { isc: true }, convivere: { futureStem: 'convivr', participio: 'convissuto' }, ambientare: {}, rivalutare: {}, riqualificare: {}, riferire: { isc: true },
+  eruttare: {}, evacuare: {}, fumare: {}, colare: { essere: true }, devastare: {}, allertare: {}, monitorare: {}, sgomberare: {},
+  avvenire: likeTenere('avv', 'ite', { participio: 'avvenuto', essere: true }), segnalare: {}, allontanare: {}, ragionare: {}, intuire: { isc: true }, incendiare: {},
+  assistere: { participio: 'assistito' }, esclamare: {}, echeggiare: {}, scaturire: { isc: true, essere: true }, tracciare: {}, attribuire: { isc: true }, schizzare: {},
+  innalzare: {}, saccheggiare: {}, colonizzare: {}, seminare: {}, mietere: { participio: 'mietuto' }, fiorire: { isc: true, essere: true }, potare: {}, irrigare: {},
+  riscoprire: { participio: 'riscoperto' }, identificare: {}, risultare: {},
+  compiere: { presente: ['compio', 'compi', 'compie', 'compiamo', 'compite', 'compiono'], participio: 'compiuto' },
+  rinvenire: likeTenere('rinv', 'ite', { participio: 'rinvenuto' }), contrattare: {}, smascherare: {}, ricattare: {}, estorcere: { participio: 'estorto' },
+  confiscare: {}, manovrare: {}, bloccare: {}, colpire: { isc: true }, commettere: { participio: 'commesso' }, sfruttare: {}, pretendere: { participio: 'preteso' },
+  esigere: { participio: 'esatto' }, commemorare: {}, insistere: { participio: 'insistito' }, pascolare: {}, mungere: { participio: 'munto' }, tosare: {}, allevare: {},
+  allungare: {}, stagionare: {}, annotare: {}, intagliare: {}, contribuire: { isc: true }, meritare: {},
+  cuocere: { presente: ['cuocio', 'cuoci', 'cuoce', 'cuociamo', 'cuocete', 'cuociono'], participio: 'cotto' }, infornare: {}, lievitare: { essere: true },
+  gesticolare: {}, strillare: {}, scongiurare: {}, arrangiare: {}, impazzire: { isc: true, essere: true }, accomodare: {}, pettegolare: {}, sfuggire: { essere: true },
+  spiare: { presente: ['spio', 'spii', 'spia', 'spiamo', 'spiate', 'spiano'], congiuntivo: 'spii' }, vantare: {}, sbucare: { essere: true }, smentire: { isc: true },
+  diffamare: {}, ostentare: {}, confermare: {}, commentare: {}, curiosare: {}, tamponare: {}, sterzare: {}, svoltare: {}, strisciare: {}, sbandare: {},
+  sporgere: { participio: 'sporto' }, fermentare: {}, schivare: {}, soffocare: {}, riaffiorare: { essere: true }, affrescare: {}, abbellire: { isc: true },
+  sorprendere: { participio: 'sorpreso' }, immortalare: {}, perire: { isc: true, essere: true }, accorrere: { participio: 'accorso', essere: true }, fissare: {},
+  scomunicare: {}, inginocchiare: {}, vigilare: {}, santificare: {}, marciare: {}, filtrare: {}, alleggerire: { isc: true }, concepire: { isc: true },
+  reggere: { participio: 'retto' }, splendere: {}, sorreggere: { participio: 'sorretto' }, piovere: { participio: 'piovuto', essere: true }, costituire: { isc: true },
+  disporre: { presente: ['dispongo', 'disponi', 'dispone', 'disponiamo', 'disponete', 'dispongono'], futureStem: 'disporr', oldStem: 'dispon', participio: 'disposto' },
+  estendere: { participio: 'esteso' }, zampillare: { essere: true }, suggerire: { isc: true }, deridere: { participio: 'deriso' }, mormorare: {}, ironizzare: {},
+  intrattenere: likeTenere('intratt', 'ete'), insultare: {}, offendere: { participio: 'offeso' },
+  sedurre: { presente: ['seduco', 'seduci', 'seduce', 'seduciamo', 'seducete', 'seducono'], futureStem: 'sedurr', oldStem: 'seduc', participio: 'sedotto' },
+  contraddire: { presente: ['contraddico', 'contraddici', 'contraddice', 'contraddiciamo', 'contraddite', 'contraddicono'], oldStem: 'contraddic', participio: 'contraddetto' },
+  esaudire: { isc: true }, incassare: {}, ripulire: { isc: true }, avverare: {}, sperperare: {}, rivedere: { futureStem: 'rivedr', participio: 'rivisto' }, pentire: {},
+  accumulare: {}, fallire: { isc: true }, concludere: { participio: 'concluso' }, rievocare: {}, affezionare: {}, maturare: { participio: 'maturato', essere: true },
+  congedare: {}, valere: { presente: ['valgo', 'vali', 'vale', 'valiamo', 'valete', 'valgono'], futureStem: 'varr', participio: 'valso', essere: true }, ripensare: {},
+  ripercorrere: { participio: 'ripercorso' },
+  sopraffare: { presente: ['sopraffaccio', 'sopraffai', 'sopraffà', 'sopraffacciamo', 'sopraffate', 'sopraffanno'], oldStem: 'sopraffac', participio: 'sopraffatto' },
+  significare: {}, coronare: {},
 }
 
-/** The verb without the reflexive pronoun: chiamarsi → chiamare. */
-export const bareVerb = (lemma: string) => lemma.toLowerCase().replace(/rsi$/, 're')
-export const isReflexive = (lemma: string) => /[aei]rsi$/.test(lemma.toLowerCase())
+/** The verb without the reflexive pronoun: chiamarsi → chiamare, opporsi → opporre. */
+export const bareVerb = (lemma: string) => lemma.toLowerCase().replace(/([ou])rsi$/, '$1rre').replace(/rsi$/, 're')
+export const isReflexive = (lemma: string) => /[aeiou]rsi$/.test(lemma.toLowerCase())
 
 const PRONOUNS = ['mi', 'ti', 'si', 'ci', 'vi', 'si'] as const
 /** The form with its reflexive pronoun: mi chiamo, ci chiamiamo. */
@@ -195,6 +260,7 @@ const PRESENT = {
 const ISC = ['isco', 'isci', 'isce', 'iamo', 'ite', 'iscono']
 const IMPERFECT = ['vo', 'vi', 'va', 'vamo', 'vate', 'vano']
 const FUTURE = ['ò', 'ai', 'à', 'emo', 'ete', 'anno']
+const PAST_SUBJUNCTIVE = ['ssi', 'ssi', 'sse', 'ssimo', 'ste', 'ssero']
 const CONDITIONAL = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero']
 
 /** Only the verbs in -are keep the sound of the stem before e and i: cerchi, cercherò; mangi, mangerò; studi. */
@@ -222,6 +288,7 @@ export function conjugate(lemma: string): Conjugation | null {
   // The subjunctive starts from io: vengo → venga, finisco → finisca. In -are it ends in -i, like tu.
   const singular = spec.congiuntivo ?? (kind === 'are' && !spec.presente ? presente[1] : presente[0].replace(/o$/, 'a'))
   const congiuntivo = [singular, singular, singular, presente[3], presente[3].replace(/mo$/, 'te'), `${singular}no`]
+  const subjunctivePast = (spec.congiuntivoImperfetto ?? `${past}sse`).slice(0, -3)
   const [tu, voi] = spec.imperativo ?? [kind === 'are' ? presente[2] : presente[1]]
   const out: Conjugation = {
     presente,
@@ -229,6 +296,7 @@ export function conjugate(lemma: string): Conjugation | null {
     futuro: FUTURE.map((e) => future + e),
     condizionale: CONDITIONAL.map((e) => future + e),
     congiuntivo,
+    congiuntivoImperfetto: PAST_SUBJUNCTIVE.map((e) => subjunctivePast + e),
     imperativo: tu ? [tu, singular, presente[3], voi ?? presente[4]] : [],
     gerundio: kind === 'are' && !spec.oldStem ? `${stem}ando` : `${spec.oldStem ?? stem}endo`,
     participio: spec.participio ?? stem + { are: 'ato', ere: 'uto', ire: 'ito' }[kind],
@@ -242,7 +310,7 @@ export function conjugate(lemma: string): Conjugation | null {
 export const knownVerbs = () => Object.keys(VERBS)
 
 /** parlare + mi → parlarmi: the infinitive with the pronoun of each person (vorrei presentarmi). */
-export const reflexiveInfinitives = (lemma: string): string[] => PRONOUNS.map((p) => bareVerb(lemma).replace(/e$/, p))
+export const reflexiveInfinitives = (lemma: string): string[] => PRONOUNS.map((p) => bareVerb(lemma).replace(/r?re$/, `r${p}`))
 
 let twins: Map<string, string> | undefined
 /**

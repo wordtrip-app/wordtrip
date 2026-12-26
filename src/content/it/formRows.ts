@@ -37,6 +37,7 @@ export function italianRows({ lemma, pos, gender }: FormWord): FormTable | null 
     more: [
       ['Passado', past], ['Imperfeito', withPronoun(lemma, verb.imperfetto[0], 0)], ['Futuro', withPronoun(lemma, verb.futuro[0], 0)],
       ['Condicional', withPronoun(lemma, verb.condizionale[0], 0)], ['Subjuntivo', `che io ${withPronoun(lemma, verb.congiuntivo[0], 0)}`],
+      ['Subjuntivo imperfeito', `che io ${withPronoun(lemma, verb.congiuntivoImperfetto[0], 0)}`],
       ['Particípio', verb.participio], ['Gerúndio', verb.gerundio],
       ...(verb.imperativo.length > 0 && !reflexive ? [['Imperativo (tu)', verb.imperativo[0]] as FormRow, ['Imperativo (Lei)', verb.imperativo[1]] as FormRow] : []),
     ],

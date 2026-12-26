@@ -68,7 +68,7 @@ const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em p
 /** A topic of the manual as the Italian course shows it. */
 export function inItalian(topic: ManualTopic): ManualTopic {
   const title = TITLES[topic.id] ?? topic.title
-  if (NOT_YET.includes(topic.id)) return { id: topic.id, title, bullets: ['🚧 Em preparo: esta parte chega ao curso de italiano depois das primeiras cidades.'] }
+  if (NOT_YET.includes(topic.id)) return { id: topic.id, title, bullets: ['🚧 Em preparo: esta parte ainda não chegou ao curso de italiano.'] }
   const edits = ITALIAN_EDITS[topic.id] ?? []
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {

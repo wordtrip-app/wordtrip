@@ -14,9 +14,10 @@ const PLURAL: Record<string, string> = {
   // -co and -go with the stress on the syllable before: amici, not "amichi".
   amico: 'amici', pendio: 'pendii', reciproco: 'reciproci', nemico: 'nemici', greco: 'greci', porco: 'porci', antico: 'antichi', fico: 'fichi', carico: 'carichi', incarico: 'incarichi', asparago: 'asparagi', allergia: 'allergie', energia: 'energie',
   miagolio: 'miagolii', re: 're', farmacia: 'farmacie', bugia: 'bugie', camicia: 'camicie', ciliegia: 'ciliegie', belga: 'belgi', nostalgia: 'nostalgie',
+  cassaforte: 'casseforti', intonaco: 'intonaci',
 }
 /** Words that never change: short ones (foto, moto), foreign ones and colours that come from a thing. */
-const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza', 'mozzafiato', 'fuorigioco', 'madrelingua', 'detective', 'garage'])
+const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza', 'mozzafiato', 'fuorigioco', 'madrelingua', 'detective', 'garage', 'boutique', 'purosangue', 'portafortuna'])
 
 /** Plural: casa → case, libro → libri, amica → amiche, città → città; stazione di servizio → stazioni di servizio. */
 export function italianPlural(word: string, gender: Gender | undefined = genderOf(word)): string {
@@ -41,9 +42,18 @@ export function italianPlural(word: string, gender: Gender | undefined = genderO
 
 /** Nouns used only in the singular. */
 export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele', 'frutta', 'uva', 'riso', 'benzina', 'coraggio', 'rabbia', 'pepe', 'agricoltura', 'povertà', 'tosse', 'calore', 'rispetto', 'pubblico',
-  'sudore', 'cotone', 'cemento', 'siccità', 'umanità', 'ingegneria', 'indipendenza', 'oro', 'argento', 'fertilità', 'preistoria', 'pastorizia', 'artigianato', 'argilla', 'aldilà', 'basilico', 'rosmarino', 'prezzemolo', 'origano', 'tennis', 'nuoto', 'vicinato', 'propaganda', 'igiene', 'turismo', 'prudenza', 'saggezza', 'neutralità', 'cattolicesimo', 'cristianesimo', 'declino', 'schiavitù', 'elettricità', 'ecologia', 'riciclaggio', 'inquinamento', 'bilinguismo', 'insonnia', 'romanticismo', 'commozione', 'gelo', 'giustizia', 'innocenza', 'burocrazia', 'concorrenza', 'logica', 'matematica', 'nobiltà', 'servitù', 'diplomazia', 'ortografia', 'lessico'])
+  'sudore', 'cotone', 'cemento', 'siccità', 'umanità', 'ingegneria', 'indipendenza', 'oro', 'argento', 'fertilità', 'preistoria', 'pastorizia', 'artigianato', 'argilla', 'aldilà', 'basilico', 'rosmarino', 'prezzemolo', 'origano', 'tennis', 'nuoto', 'vicinato', 'propaganda', 'igiene', 'turismo', 'prudenza', 'saggezza', 'neutralità', 'cattolicesimo', 'cristianesimo', 'declino', 'schiavitù', 'elettricità', 'ecologia', 'riciclaggio', 'inquinamento', 'bilinguismo', 'insonnia', 'romanticismo', 'commozione', 'gelo', 'giustizia', 'innocenza', 'burocrazia', 'concorrenza', 'logica', 'matematica', 'nobiltà', 'servitù', 'diplomazia', 'ortografia', 'lessico',
+  'serenità', 'quiete', 'tranquillità', 'creatività', 'prestigio', 'manodopera', 'pesto', 'sovraffollamento', 'segnaletica', 'gravità', 'precisione', 'rinascimento',
+  'genialità', 'anatomia', 'ammirazione', 'orgoglio', 'furbizia', 'astuzia', 'tifo', 'fedeltà', 'sicurezza', 'grandine', 'umidità', 'folclore',
+  'eleganza', 'conservazione', 'sovranità', 'estero', 'umiltà', 'carità', 'misericordia', 'fraternità', 'compassione', 'bontà', 'spiritualità', 'calce',
+  'originalità', 'degrado', 'malaria', 'mortalità', 'crescita', 'fama', 'lava', 'magma', 'zolfo', 'pericolosità', 'acustica', 'ironia',
+  'archeologia', 'letame', 'legalità', 'omertà', 'contrabbando', 'caos', 'longevità', 'vecchiaia', 'alimentazione', 'benessere', 'moderazione', 'selvaggina',
+  'legna', 'malocchio', 'sfortuna', 'jella', 'gestualità', 'chiasso', 'allegria', 'abbondanza', 'generosità', 'vicinanza', 'privacy', 'gossip',
+  'mondanità', 'notorietà', 'panico', 'quotidianità', 'clero', 'segretezza', 'incenso', 'calcestruzzo', 'eternità', 'occidente', 'oriente', 'giornalismo',
+  'dissenso', 'beneficenza', 'scaramanzia', 'avarizia', 'inflazione', 'volontariato', 'consumismo', 'consapevolezza', 'gratitudine', 'fierezza', 'frattempo', 'odio',
+])
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze', 'confetti', 'mura', 'faccende', 'spinaci'])
+export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze', 'confetti', 'mura', 'faccende', 'spinaci', 'fondamenta', 'terme'])
 
 /** The feminine of the nouns that have one. An adjective follows the rule below. */
 const FEMININE: Record<string, string> = {
@@ -171,6 +181,7 @@ export function inItalianSlot(word: string, slot: ItalianSlot | null): string | 
 
 const TENSE_PT: Record<string, string> = {
   presente: 'Presente', imperfetto: 'Imperfeito (imperfetto)', futuro: 'Futuro', condizionale: 'Condicional', congiuntivo: 'Subjuntivo (congiuntivo)',
+  congiuntivoImperfetto: 'Subjuntivo imperfeito (congiuntivo imperfetto)',
 }
 const ENDING_PT: Record<string, string> = { fs: 'feminino', mp: 'plural', fp: 'feminino plural' }
 

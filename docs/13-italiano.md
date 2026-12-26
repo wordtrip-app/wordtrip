@@ -2,8 +2,8 @@
 
 Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
 espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, o roteiro das 80 cidades e os trechos A1, A2 e B1 completos (cidades 1 a 50, 2.500 palavras, com as Aduanas da ponte
-de São Borja, do porto de Fremantle e de Chiasso)**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+código e as 80 cidades completas (4.000 palavras, com as Aduanas da ponte de São Borja, do porto de Fremantle, de Chiasso e do
+Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -25,7 +25,8 @@ de São Borja, do porto de Fremantle e de Chiasso)**, só no modo desenvolvedor.
 - **Gênero:** a tabela do card começa por **un, uno, una, un'** (o l' esconde o gênero) e traz o artigo definido e o plural.
   O artigo fica fora da lacuna. **del, al, dal, nel, sul** são cards próprios.
 - **tu e Lei desde o A1.** Tempos: A1 presente e passato prossimo; A2 mais imperfetto, futuro e imperativo; B1 mais
-  condizionale e congiuntivo; B2 todos, com o passato remoto só para reconhecer.
+  condizionale e congiuntivo; B2 todos, com o passato remoto só para reconhecer: ele nunca é a resposta e só aparece
+  explicado na nota de uma palavra ou em provérbio.
 - **Bíblia:** Riveduta de 1927 (domínio público). Ainda não feito.
 - **Dicionário:** Wikcionário em italiano (CC BY-SA, com crédito na tela). Ainda não feito.
 - **Veículo:** triciclo-camper italiano. Ainda não feito.
@@ -48,7 +49,7 @@ de São Borja, do porto de Fremantle e de Chiasso)**, só no modo desenvolvedor.
 |---|---|
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/it) de cada cidade, fiscais das Aduanas, Chefão Final |
-| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `italianSense('A1')`, `x(...)`, `why(...)` e `block(...)` de `helpers.ts`; as frases do dia a dia (`italianPhrase`) e as conversas do B1 (`italianDialogue`) |
+| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `italianSense('A1')`, `x(...)`, `why(...)` e `block(...)` de `helpers.ts`; as frases do dia a dia (`italianPhrase`) e as conversas do B1 e do B2 (`italianDialogue`) |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts`, `formRows.ts` | plural, feminino, artigos, formas antes do substantivo (bel, buon) e a tabela de formas do card |
 | `elision.ts` | lo → l', dove → dov'; que começo de palavra cada artigo pede (il, lo, l') |
@@ -61,11 +62,13 @@ de São Borja, do porto de Fremantle e de Chiasso)**, só no modo desenvolvedor.
 - **Card:** definição simples em italiano (sem a resposta), tradução, 3 frases em pessoas ou formas diferentes, sinônimos e
   antônimo com a tradução, `gender` nos substantivos, `english` e a Explicação.
 - **Frase do dia a dia** (`phrases` da cidade, id `it:phr:<frase>`): quando se usa, tradução, inglês, uma frase com a lacuna em
-  uma palavra e as três opções erradas escritas à mão. São 5 em cada uma das três últimas cidades do A2 e 10 em cada cidade do
-  B1, como nos outros cursos.
-- **Conversas** (B1): em cada cidade, 3 mini-diálogos na lição (`dialogues`, id `it:dlg:<cena>`, que nunca muda) e 3 conversas de
-  chefão (`bossTalks`, sorteadas na prova, com pelo menos 8 falas suas). As palavras da cidade entram nas falas com uma das
-  três frases do card, e a parte da fala antes da lacuna não pode conter a resposta.
+  uma palavra e as três opções erradas escritas à mão. São 5 em cada uma das três últimas cidades do A2, 10 em cada cidade do
+  B1 e 15 em cada cidade do B2 (expressões e provérbios), como nos outros cursos. A resposta é sempre uma palavra do título.
+- **Conversas:** no B1, em cada cidade, 3 mini-diálogos na lição (`dialogues`, id `it:dlg:<cena>`, que nunca muda) e 3 conversas de
+  chefão (`bossTalks`, sorteadas na prova, com pelo menos 8 falas suas). No B2, em cada
+  cidade, 1 diálogo longo na lição e 2 conversas de argumentação com o chefão (3 no Coliseu), todos com pelo menos 10 falas
+  suas. As palavras da cidade entram nas falas com uma das três frases do card, e a parte da fala antes da lacuna não pode conter a resposta.
+- **Tabela do verbo:** traz também o imperfeito do subjuntivo (`congiuntivoImperfetto`: che io parlassi), usado nas frases do B2.
 - **Tempos das frases** (último valor do `x`): `p` presente, `pp` passato prossimo, `im` imperfetto, `f` futuro,
   `i` imperativo, `inf` infinito, `c` condizionale, `s` congiuntivo.
 - **Artigo na frase:** ele não pode entregar a resposta. As opções erradas pedem o mesmo artigo (depois de `lo ____`, só
@@ -118,5 +121,5 @@ de São Borja, do porto de Fremantle e de Chiasso)**, só no modo desenvolvedor.
 
 ## O que falta
 
-cidades 51 a 80 (B2), com o Chefão Final · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

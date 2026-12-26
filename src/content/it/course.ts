@@ -50,6 +50,36 @@ import { phase47 } from './phases/47-poschiavo.ts'
 import { phase48 } from './phases/48-bellinzona.ts'
 import { phase49 } from './phases/49-locarno.ts'
 import { phase50 } from './phases/50-lugano.ts'
+import { phase51 } from './phases/51-lagodicomo.ts'
+import { phase52 } from './phases/52-milao.ts'
+import { phase53 } from './phases/53-turim.ts'
+import { phase54 } from './phases/54-genova.ts'
+import { phase55 } from './phases/55-cinqueterre.ts'
+import { phase56 } from './phases/56-pisa.ts'
+import { phase57 } from './phases/57-florenca.ts'
+import { phase58 } from './phases/58-siena.ts'
+import { phase59 } from './phases/59-bolonha.ts'
+import { phase60 } from './phases/60-verona.ts'
+import { phase61 } from './phases/61-dolomitas.ts'
+import { phase62 } from './phases/62-veneza.ts'
+import { phase63 } from './phases/63-sanmarino.ts'
+import { phase64 } from './phases/64-assis.ts'
+import { phase65 } from './phases/65-alberobello.ts'
+import { phase66 } from './phases/66-matera.ts'
+import { phase67 } from './phases/67-etna.ts'
+import { phase68 } from './phases/68-siracusa.ts'
+import { phase69 } from './phases/69-agrigento.ts'
+import { phase70 } from './phases/70-palermo.ts'
+import { phase71 } from './phases/71-sardenha.ts'
+import { phase72 } from './phases/72-napoles.ts'
+import { phase73 } from './phases/73-capri.ts'
+import { phase74 } from './phases/74-costaamalfitana.ts'
+import { phase75 } from './phases/75-pompeia.ts'
+import { phase76 } from './phases/76-vaticano.ts'
+import { phase77 } from './phases/77-panteao.ts'
+import { phase78 } from './phases/78-piazzanavona.ts'
+import { phase79 } from './phases/79-fontanaditrevi.ts'
+import { phase80 } from './phases/80-coliseu.ts'
 
 // Everything the Italian course teaches, in a file of its own: the app loads only the one in use (content/course.ts).
 
@@ -58,7 +88,9 @@ const phases = [
   phase13, phase14, phase15, phase16, phase17, phase18, phase19, phase20, phase21, phase22, phase23, phase24,
   phase25, phase26, phase27, phase28, phase29, phase30, phase31, phase32, phase33, phase34, phase35, phase36,
   phase37, phase38, phase39, phase40, phase41, phase42, phase43, phase44, phase45, phase46, phase47, phase48,
-  phase49, phase50,
+  phase49, phase50, phase51, phase52, phase53, phase54, phase55, phase56, phase57, phase58, phase59, phase60,
+  phase61, phase62, phase63, phase64, phase65, phase66, phase67, phase68, phase69, phase70, phase71, phase72,
+  phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80,
 ]
 
 export const course: CourseContent = { phases, cities: italianCities, packs: [], wildcards: [], extraExamples: {} }

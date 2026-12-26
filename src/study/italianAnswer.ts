@@ -25,6 +25,7 @@ const ONE_LETTER_WORDS = new Set([
   'coma', 'ala', 'ali', 'cola', 'rito', 'dita', 'mola', 'sano', 'regia', 'bara', 'bare', 'baro', 'vene', 'vano', 'vani', 'topo', 'tori', 'toro', 'gala', 'pacato', 'steso',
   'tura', 'bruto', 'bruti', 'bruta', 'scopo', 'pani', 'papa', 'mica', 'speso', 'basi', 'mete', 'nota', 'noti', 'ani', 'ano', 'soma', 'some', 'molo', 'alla',
   'stela', 'tufo', 'feta', 'oso', 'osa', 'osi', 'loto', 'fata',
+  'vile', 'vili', 'dote', 'doti', 'rota', 'taco', 'acceso', 'accesa', 'accesi', 'accese', 'casata', 'casate', 'tese',
   'canone', 'canoni', 'corali', 'anelo', 'aneli', 'grafia', 'patina', 'patinare', 'patinato',
 ])
 
