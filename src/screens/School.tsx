@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom'
 import NewParts from '../components/NewParts.tsx'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { db, getSettings, type Accent } from '../db/db.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { byLanguage, COURSE } from '../language.ts'
 import { nextTryAt } from '../game/boss.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
 import { LESSONS, type Lesson } from '../school/lessons.ts'
@@ -24,7 +24,7 @@ import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/at
 // Autoescola: first lessons (alphabet, greetings, numbers…) and the driving test that opens the
 // map for learners starting from zero. Always open afterwards, for a refresher.
 
-/** In the Spanish course the map is open from the start, so the CNH opens nothing. */
+/** In the Spanish and French courses the map is open from the start, so the CNH opens nothing. */
 const MAP_OPENS = NEEDS_LICENSE.length > 0
 
 type View = { kind: 'list' } | { kind: 'lesson'; lesson: Lesson } | { kind: 'exam'; attemptId: number }
@@ -51,7 +51,7 @@ export default function School() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, {isSpanish ? 'ser e estar' : 'verbo to be'}, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, {MAP_OPENS ? 'o mapa abre' : 'a carteira é sua'}. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
+      <h1 className="page-title">🪪 Aulas iniciais e prova da CNH <InfoIcon>Para quem começa do zero: aulas de alfabeto, cumprimentos, números, {byLanguage({ en: 'verbo to be', es: 'ser e estar', fr: 'verbo être' })}, cores, família, casa, comida, dias e perguntas básicas, cada uma com uma parte para ouvir e repetir e um exercício. A prova da CNH tem 30 perguntas de todas as aulas: com 70%, {MAP_OPENS ? 'o mapa abre' : 'a carteira é sua'}. Depois dela, as aulas ficam para reciclagem.</InfoIcon></h1>
       <MoreText>
         {license
           ? 'Você já tem a sua CNH 🪪! As aulas continuam aqui para reciclagem sempre que quiser.'

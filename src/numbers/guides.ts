@@ -1,5 +1,6 @@
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SPANISH_GUIDES } from './es/guides.ts'
+import { FRENCH_GUIDES } from './fr/guides.ts'
 
 // Conversion tables for the Medidas cards: shown folded under the answer, so the card keeps only
 // the line about its own number. Each guide has the formula, a small table and, when there is a
@@ -68,7 +69,7 @@ const ENGLISH_GUIDES: Partial<Record<GuideId, Guide>> = {
   },
 }
 
-export const GUIDES = isSpanish ? SPANISH_GUIDES : ENGLISH_GUIDES
+export const GUIDES = byLanguage({ en: ENGLISH_GUIDES, es: SPANISH_GUIDES, fr: FRENCH_GUIDES })
 
 /** Which table a Medidas card folds under its answer, by the card id. */
 export function guideOf(id: string): GuideId | undefined {

@@ -1,4 +1,4 @@
-import { isSpanish } from '../language.ts'
+import { isEnglish } from '../language.ts'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -44,7 +44,7 @@ export default function Grammar() {
   const topic = topicInfo(params.get('tema') ?? '')?.id
   const mode = params.get('modo') as Mode | null
   const kind = params.get('tipo') as ErrorKind | null
-  if (topic && mode === 'suas' && kind && (ERROR_KINDS[kind]?.topic === topic || (isSpanish && ERROR_KINDS[kind]?.topic))) return <Run key={`${topic}-${kind}`} topic={topic} boss={false} own={kind} />
+  if (topic && mode === 'suas' && kind && (ERROR_KINDS[kind]?.topic === topic || (!isEnglish && ERROR_KINDS[kind]?.topic))) return <Run key={`${topic}-${kind}`} topic={topic} boss={false} own={kind} />
   if (topic && (mode === 'treino' || mode === 'chefao')) return <Run key={`${topic}-${mode}`} topic={topic} boss={mode === 'chefao'} />
   return <Trail />
 }

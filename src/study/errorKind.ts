@@ -1,7 +1,9 @@
 import { VERB_FORMS } from '../content/en/verbForms.ts'
 import { spanishSlot } from '../content/es/forms.ts'
 import { conjugate } from '../content/es/verbs.ts'
-import { isFrench, isSpanish } from '../language.ts'
+import { frenchSlot } from '../content/fr/forms.ts'
+import { conjugate as conjugateFrench } from '../content/fr/verbs.ts'
+import { isEnglish, isFrench } from '../language.ts'
 import { canonical, isMisspelling, levenshtein, sameLetters } from './answer.ts'
 import { COURSE_FORMS, isVerbSlot, type CourseSlot } from './courseForms.ts'
 import { formSlot } from './examples.ts'
@@ -30,7 +32,7 @@ export interface ErrorKindInfo {
   label: string
   /** The Gramática topic that trains it; without one, the words go to the Oficina. */
   topic?: string
-  /** A mistake of form with no Gramática topic of its own (Spanish, and French until it has the Gramática). */
+  /** A mistake of form with no Gramática topic of its own (Spanish and French). */
   form?: boolean
   advice: string
 }
@@ -55,10 +57,10 @@ const KINDS: Record<ErrorKind, ErrorKindInfo> = {
   choice: { icon: '💬', label: 'Fala escolhida errada', advice: 'Na conversa, a fala menos natural: vale rever as frases da cidade.' },
 }
 
-/** What changes in the French course, which has no Gramática yet: these mistakes point to no topic. */
+/** What changes in the French course: its topics have other names, and its own examples. */
 const FRENCH_KINDS: Partial<Record<ErrorKind, ErrorKindInfo>> = {
-  conjugation: { icon: '🧩', label: 'Conjugação', form: true, advice: 'O verbo certo em outra pessoa ou tempo: je parle, vous parlez, j\'ai parlé.' },
-  agreement: { icon: '👥', label: 'Gênero e número', form: true, advice: 'Combina com o substantivo: un petit café, une petite maison, des petits cafés.' },
+  conjugation: { icon: '🧩', label: 'Conjugação', topic: 'present', advice: 'O verbo certo em outra pessoa ou tempo: je parle, vous parlez, j\'ai parlé.' },
+  agreement: { icon: '👥', label: 'Gênero e número', topic: 'adjectives', advice: 'Combina com o substantivo: un petit café, une petite maison, des petits cafés.' },
   accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: où (onde) e ou (ou), parle (fala) e parlé (falado).' },
 }
 
@@ -70,13 +72,33 @@ const TENSE_TOPIC: Record<string, string> = {
   subjuntivo: 'subjuntivo', gerundio: 'gerundio', participio: 'perfecto', imperativo: 'imperativo',
 }
 
+const FRENCH_TENSE_TOPIC: Record<string, string> = {
+  present: 'present', imparfait: 'imparfait', futur: 'futur', conditionnel: 'conditionnel', subjonctif: 'subjonctif', imperatif: 'imperatif', infinitif: 'futur-proche',
+}
+
+function frenchTopicOfMistake(kind: ErrorKind, lemma: string, expected: string): string | undefined {
+  const usual = ERROR_KINDS[kind].topic
+  const slot = frenchSlot(lemma, expected)
+  if (kind === 'conjugation') {
+    const verb = conjugateFrench(lemma.toLowerCase())
+    // The infinitive was asked for: je vais manger, je veux manger.
+    if (!slot) return 'futur-proche'
+    if (slot.startsWith('fr:v:participe')) return verb?.auxiliary === 'être' ? 'passe-compose-etre' : 'passe-compose'
+    const topic = FRENCH_TENSE_TOPIC[slot.split(':')[2]] ?? usual
+    return topic === 'present' && verb?.irregular ? 'present-irregular' : topic
+  }
+  if (kind === 'agreement') return slot === 'fr:short' ? 'articles' : /:[mf]p$/.test(slot ?? '') ? 'plural' : slot ? 'adjectives' : 'gender'
+  return usual
+}
+
 /**
- * The Gramática topic that trains one mistake. In English the kind says it all; in Spanish the kind
+ * The Gramática topic that trains one mistake. In English the kind says it all; in Spanish and French the kind
  * is broader (any tense is "Conjugação"), so the form that was asked for picks the topic.
  */
 export function topicOfMistake(kind: ErrorKind, lemma?: string, expected?: string): string | undefined {
   const usual = ERROR_KINDS[kind].topic
-  if (!isSpanish || !lemma || !expected) return usual
+  if (isEnglish || !lemma || !expected) return usual
+  if (isFrench) return frenchTopicOfMistake(kind, lemma, expected)
   const slot = spanishSlot(lemma, expected)
   if (kind === 'conjugation') {
     // The infinitive was asked for: voy a comer, quiero comer.

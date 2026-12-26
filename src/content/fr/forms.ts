@@ -89,12 +89,26 @@ export function participleForms(participe: string): [FrenchSlot, string][] {
 /** One spelling for the typed answers: œ as oe, straight apostrophes. */
 const sameSpelling = (word: string) => word.toLowerCase().replace(/œ/g, 'oe').replace(/’/g, "'")
 
+/** An expression that starts with a verb, split after it: "faire peur" → ["faire", "peur"], "se mettre à" → ["mettre", "à"]. */
+export function verbAndRest(expression: string): [verb: string, rest: string] | null {
+  const bare = bareVerb(expression)
+  const at = bare.indexOf(' ')
+  return at > 0 && conjugate(bare.slice(0, at)) ? [bare.slice(0, at), bare.slice(at + 1)] : null
+}
+
 /** Which form of the lemma the answer is, or null when it is the lemma itself or another word. */
 export function frenchSlot(lemma: string, answer: string): FrenchSlot | null {
   const a = sameSpelling(answer)
   const base = lemma.toLowerCase()
   if (a === sameSpelling(base)) return null
   if (ELIDED[a]?.includes(base)) return 'fr:short'
+  // "faire peur": only the verb changes (fait peur, font peur). In "je vais me mettre à" the pronoun is in the sentence.
+  const split = verbAndRest(base)
+  if (split) {
+    if (!a.endsWith(` ${sameSpelling(split[1])}`)) return null
+    const form = a.slice(0, -split[1].length - 1)
+    return form === split[0] ? 'fr:v:infinitif' : frenchSlot(split[0], form)
+  }
   const verb = conjugate(base)
   if (!verb) return adjectiveForms(base).find(([, f]) => sameSpelling(f) === a)?.[0] ?? null
   // The infinitive after another verb: "comment tu veux t'____" → appeler.
@@ -119,6 +133,11 @@ export function inFrenchSlot(word: string, slot: FrenchSlot | null): string | nu
   if (slot === 'fr:short') return shortForm(base) ?? null
   const [, kind, form, detail] = slot.split(':')
   if (kind === 'v') {
+    const split = verbAndRest(base)
+    if (split) {
+      const changed = inFrenchSlot(split[0], slot)
+      return changed && `${changed} ${split[1]}`
+    }
     const verb = conjugate(base)
     if (!verb) return null
     if (form === 'infinitif') return bareVerb(base)

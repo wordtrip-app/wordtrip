@@ -29,7 +29,7 @@ import { packs as englishPacks } from '../en/packs/index.ts'
 import { SHOP_DECKS } from '../en/whoami/shop.ts'
 import { englishIpa, englishParts } from '../es/english.ts'
 import { spanishCities } from '../es/journey.ts'
-import { allSenses, cities, packs, phases, wildcards } from '../index.ts'
+import { allSenses, cities, getWildcardOfSense, packs, phases, wildcards } from '../index.ts'
 import { CUSTOMS_OFFICERS, STORIES } from '../stories.ts'
 import type { Dialogue } from '../types.ts'
 import { elides, startAfter } from './elision.ts'
@@ -45,7 +45,7 @@ describe('the French course', () => {
   it('serves only French content, in a database of its own', () => {
     expect(DB_NAME).toBe('wordtrip-fr-dev')
     expect(allSenses().every((s) => s.id.startsWith('fr:'))).toBe(true)
-    expect(wildcards).toEqual([])
+    expect(wildcards.every((w) => w.id.startsWith('fr:wild:'))).toBe(true)
   })
   it('plans 80 cities in legs of the English size, none of them on the other routes', () => {
     expect(cities.map((c) => c.number)).toEqual(Array.from({ length: 80 }, (_, i) => i + 1))
@@ -164,7 +164,7 @@ describe('French shop packs', () => {
       expect(`${p.about} ${p.boss.about}`, p.id).not.toMatch(/inglês|espanhol/)
     }
     expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
-    // The decks and the themed dictations come with later stages.
+    // The decks and the themed dictations come with a later stage.
     expect([...SHOP_DECKS, ...dictationPacks]).toEqual([])
   })
   it('teaches words that are neither on the route nor in another pack', () => {
@@ -178,7 +178,7 @@ describe('French shop packs', () => {
     expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
     if (s.pos === 'noun') expect(s.gender).toBeTruthy()
     if (s.pos === 'verb') for (const v of [s.lemma, ...s.synonyms]) expect(conjugate(v), v).not.toBeNull()
-    expect(s.examples).toHaveLength(1)
+    expect(s.examples).toHaveLength(getWildcardOfSense(s.id) ? 4 : 1)
     const [e] = s.examples
     expect(e.text.split('____')).toHaveLength(2)
     expect(e.text).not.toMatch(/\d/)
@@ -398,7 +398,7 @@ describe('French answers', () => {
     ['le parle', 'parle', 'wrong'],
   ] as const)('%s for %s: %s', (typed, expected, check) => expect(checkAnswer(typed, expected)).toBe(check))
 
-  it('names the mistake and explains it, with no Gramática topic to point to', () => {
+  it('names the mistake and explains it, pointing to its Gramática topic', () => {
     expect(errorKind('avoir', 'a', 'ai')).toBe('conjugation')
     expect(grammarTip('avoir', 'a', 'ai')?.title).toBe('Presente, com je: avoir → ai')
     expect(errorKind('petit', 'petit', 'petite')).toBe('agreement')
@@ -408,7 +408,7 @@ describe('French answers', () => {
     expect(errorKind('où', 'ou', 'où')).toBe('accent')
     expect(errorKind('toujours', 'toujour', 'toujours')).toBe('spelling')
     expect(errorKind('maison', 'jour', 'maison')).toBe('word')
-    expect(topicOfMistake('conjugation', 'avoir', 'ai')).toBeUndefined()
+    expect(topicOfMistake('conjugation', 'avoir', 'ai')).toBe('present-irregular')
   })
   it('takes a synonym of the card in the same form', () => {
     expect(isCardSynonym(sense('aimer'), 'adore', 'aime')).toBe(true)

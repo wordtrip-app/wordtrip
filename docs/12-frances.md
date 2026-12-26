@@ -2,8 +2,8 @@
 
 Terceiro idioma do WordTrip, ensinado **a partir do português**, no modelo do espanhol
 ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final) e os 73 pacotes da
-lojinha**, só no modo desenvolvedor. O resto mostra
+código, as 80 cidades completas (4.000 palavras, com as quatro Aduanas e o Chefão Final), os 73 pacotes da
+lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra
 "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
@@ -31,8 +31,8 @@ lojinha**, só no modo desenvolvedor. O resto mostra
 - **Três idiomas:** o que muda por curso usa `byLanguage({ en, es, fr })` (`src/language.ts`), que obriga a dizer o que cada
   idioma faz. `isSpanish` e `isFrench` ficam só para o que é mesmo de um curso.
 - **Formas:** `src/study/courseForms.ts` junta conjugação, plural e gênero do espanhol e do francês com a mesma interface.
-- **Página sem conteúdo em francês** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`), que mostra "🚧 Em preparo". A
-  lojinha e o Bagageiro usam `WITH_SHOP`, que já inclui o francês. Ao criar o conteúdo, inclua o francês nela e tire o tópico de `NOT_YET`, em `src/manual/french.ts`.
+- **Página sem conteúdo em francês** fica em `OnlyIn` (`App.tsx`, lista `WITH_PANEL`), que mostra "🚧 Em preparo". A
+  lojinha e o Bagageiro usam `WITH_SHOP`, e a Autoescola, `WITH_SCHOOL`; as duas já incluem o francês. Ao criar o conteúdo, inclua o francês nela e tire o tópico de `NOT_YET`, em `src/manual/french.ts`.
 - **Conteúdo só do idioma em uso:** ver "Build e PWA" em [07-arquitetura-testes-deploy.md](07-arquitetura-testes-deploy.md).
 
 ## Conteúdo (`src/content/fr/`)
@@ -43,6 +43,7 @@ lojinha**, só no modo desenvolvedor. O resto mostra
 | `stories.ts` | chefão e curiosidade (pt/fr) de cada cidade, fiscais das Aduanas, Chefão Final |
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `frenchSense('A1')` e `x(...)` de `helpers.ts`, as frases do dia a dia (`frenchPhrase`) e as conversas do B1 e do B2 (`frenchDialogue`) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)`, `passage(...)` e `why(...)` de `packs/helpers.ts` |
+| `wildcards/<verbo>.ts` | os 8 desafios das Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts`, `formRows.ts` | plural, feminino, forma antes de vogal (nouvel) e a tabela de formas do card |
 | `elision.ts` | je → j', le → l'; h aspirado (le héros) |
@@ -89,7 +90,7 @@ lojinha**, só no modo desenvolvedor. O resto mostra
 
 Mesmos 73 temas, ids de prateleira, preços, ícones e imagens do inglês e do espanhol, com palavras, textos, ímãs e mini
 chefões próprios (`fr:pack:<slug>`, 30 cards). Todos prontos: 🧃 Básicos (12), 🥨 Do dia a dia (20), ☕ Especiais (26) e
-🎁 Premium (15). Ditados temáticos, 🎫 VIP e baralhos chegam com a Autoescola, o Painel e o jogo.
+🎁 Premium (15). Ditados temáticos, 🎫 VIP e baralhos chegam com o Painel e o jogo.
 
 - **Palavras:** pela frequência dentro do tema; nenhuma repete a rota, uma frase do dia a dia das cidades nem outro pacote
   (o teste confere).
@@ -102,6 +103,31 @@ chefões próprios (`fr:pack:<slug>`, 30 cards). Todos prontos: 🧃 Básicos (1
 - **Bíblia:** texto da Néo-Crampon Libre (CC BY-SA 4.0), com o crédito no texto do pacote, trechos encurtados e **le
   Seigneur** no lugar de "Yahweh" (aprovado). Duas lacunas por passagem; uma é a palavra nova. A tradução em português é nossa.
 - **Pacote novo:** arquivo em `packs/`, import em `packs/index.ts`, e depois os dois scripts de IPA, como nas cidades.
+
+## Autoescola
+
+As sete trilhas estão prontas (v1.240). Regras, telas e chefões são os do inglês ([04-trilhas-e-praticas.md](04-trilhas-e-praticas.md)),
+no modelo do espanhol; o conteúdo é próprio e fica numa subpasta `fr/` de cada trilha (`src/numbers/fr/`…). O módulo da
+trilha escolhe pelo idioma com `byLanguage` e exporta com os mesmos nomes. Os ids dos desafios são os do inglês quando o
+assunto é o mesmo: o banco é outro, então o progresso não se mistura.
+
+- **Habilitação:** 10 aulas (alfabeto com é, è, ê e ç; être e avoir no lugar do to be) e a prova da CNH, sem trancar o mapa.
+- **Números:** os mesmos 11 baralhos. O foco é de 70 a 99, *un milliard* × *un billion* e o s de *deux cents*. O preço segue
+  o sotaque (euro ou dólar do Quebec), e horas e preços aceitam qualquer forma certa (`numbers/ways.ts`). "Conversões"
+  virou **Medidas 2: na feira e no bar** (*une livre*, *un demi*, números de sapato, pés do Quebec). O IPA dos números muda
+  com a palavra seguinte (*six*, *six mois*, *six ans*): regras em `numbers/fr/ipa.ts`.
+- **Direções:** os mesmos 5 mapas e desenhos, com palavras, rotas e nomes de lugares em francês.
+- **Gramática:** 37 desafios próprios: 11 tempos (a negativa e os dois passados, com avoir e com être, entram), 17
+  regrinhas, 5 conectivos e 4 armadilhas, com 🍁 França × Quebec. O erro de forma num card aponta para o desafio do assunto
+  (`frenchTopicOfMistake`, em `study/errorKind.ts`).
+- **IPA:** 36 sons e 43 pares mínimos (poisson × poison), nos mesmos 5 desafios do camping.
+- **Ditado:** mantém **🔗 Contrações** (*j'ai*, *l'hôtel*, *qu'il*). Médias têm 7 ou 8 palavras e longas, 9 ou mais. Acento ou ç
+  esquecido vale "quase", menos quando muda a palavra; `oe` vale por `œ`.
+- **Palavras-coringa:** faire, avoir, prendre, mettre, passer, donner, tenir e tomber: outros sentidos do verbo (`n: 2` em
+  diante) e expressões (`fr:avoir-envie-de:expr:1`). O sentido 1 e as expressões dos pacotes entram por `fromRoute`, com 3 frases a
+  mais. Em expressão só o verbo é conjugado, e o pronome dos verbos com *se* fica fora da lacuna (`verbAndRest`, em
+  `forms.ts`). Cada card tem a sua 💬 Explicação.
+- **Manual do app:** os tópicos dessas trilhas têm texto próprio em `src/manual/french.ts`.
 
 ## Resposta digitada (`src/study/frenchAnswer.ts`)
 
@@ -124,5 +150,5 @@ chefões próprios (`fr:pack:<slug>`, 30 cards). Todos prontos: 🧃 Básicos (1
 
 ## O que falta
 
-ditados temáticos e VIP · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+ditados temáticos e VIP · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Qui suis-je ? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

@@ -12,6 +12,12 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { adjectiveForms, frenchPlural, participleForms } from '../src/content/fr/forms.ts'
 import { ruleIpa } from '../src/content/fr/ipa.ts'
 import { packs } from '../src/content/fr/packs/index.ts'
+import { wildcards } from '../src/content/fr/wildcards/index.ts'
+import { FRENCH_CHALLENGES } from '../src/directions/fr/trail.ts'
+import { FRENCH_RULE_SENTENCES } from '../src/grammar/fr/rules.ts'
+import { FRENCH_PAIRS, FRENCH_SOUNDS } from '../src/ipa/fr/sounds.ts'
+import { FRENCH_COLORS } from '../src/numbers/fr/exercises.ts'
+import { FRENCH_LESSONS } from '../src/school/fr/lessons.ts'
 import { conjugate, hasSilentEnt, knownVerbs, PERSONAL_TENSES } from '../src/content/fr/verbs.ts'
 
 if (!process.argv[2]) throw new Error('Pass the path to the Lexique file')
@@ -27,6 +33,8 @@ const OVERRIDES = {
   jeun: 'ʒœ̃', ex: 'ɛks', ai: 'e', 'week-end': 'wikɛnd', 'peut-être': 'pøtɛtʁ', courrai: 'kuʁʁe', sus: 'sy', goiânia: 'ɡɔjanja', sens: 'sɑ̃s',
   je: 'ʒə', me: 'mə', te: 'tə', se: 'sə', le: 'lə', de: 'də', ne: 'nə', ce: 'sə', que: 'kə',
   est: 'ɛ', es: 'ɛ', les: 'le', des: 'de', mes: 'me', tes: 'te', ses: 'se', ces: 'se', et: 'e', plus: 'ply', tous: 'tu', entriez: 'ɑ̃tʁije', entrions: 'ɑ̃tʁijɔ̃', "aujourd'hui": 'oʒuʁdɥi',
+  sept: 'sɛt', huit: 'ɥit', dix: 'dis', six: 'sis', août: 'ut', mars: 'maʁs', saoul: 'su', peur: 'pœʁ', pied: 'pje', pieds: 'pje',
+  millimètre: 'milimɛtʁ', millimètres: 'milimɛtʁ', millilitre: 'mililitʁ', millilitres: 'mililitʁ',
 }
 
 const lexique = new Map()
@@ -59,7 +67,7 @@ for (const verb of knownVerbs()) {
   for (const form of [verb, ...PERSONAL_TENSES.flatMap((t) => c[t]), ...c.imperatif, c.gerondif, ...participleForms(c.participe).map(([, f]) => f)]) add(form)
 }
 const dir = new URL('../src/content/fr/phases/', import.meta.url)
-const groups = [...packs]
+const groups = [...packs, ...wildcards]
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) groups.push(Object.values(await import(new URL(file, dir)))[0])
 for (const group of groups) {
   for (const s of [...group.senses, ...(group.phrases ?? [])]) {
@@ -70,6 +78,16 @@ for (const group of groups) {
     if (s.pos === 'adjective') for (const [, form] of adjectiveForms(s.lemma)) add(form)
   }
 }
+// The trails of the Autoescola show the IPA of their words too.
+const trailWords = [
+  ...FRENCH_LESSONS.flatMap((l) => l.items.map((c) => c.en)).filter((w) => w.length > 1),
+  ...FRENCH_COLORS.flatMap(([fr, quebec]) => [fr, quebec]),
+  ...Object.values(FRENCH_CHALLENGES).flatMap((c) => [...c.words.map((w) => w.en), ...Object.values(c.places)]),
+  ...FRENCH_RULE_SENTENCES.pronunciation.flatMap((q) => q.options.map((o) => o.split(' /')[0])),
+  ...FRENCH_SOUNDS.flatMap((x) => x.examples.map((e) => e.word)), ...FRENCH_PAIRS.flatMap((p) => [p.a, p.b]),
+  'mars août millimètre millimètres millilitre millilitres centimètre centimètres kilomètre kilomètres tonne tonnes hectare hectares sept huit neuf dix six',
+]
+for (const w of trailWords) add(w.replace(/['’]/g, ' '))
 for (const w of Object.keys(OVERRIDES)) words.add(w)
 
 const table = []

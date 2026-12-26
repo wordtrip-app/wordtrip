@@ -1,7 +1,8 @@
 import type { IpaCard, SchoolLesson } from '../db/db.ts'
 import { countsForBoss } from '../study/scheduler.ts'
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SPANISH_STAGES } from './es/sounds.ts'
+import { FRENCH_STAGES } from './fr/sounds.ts'
 import { soundById, type Sound } from './sounds.ts'
 
 // Trilha no camping: the IPA sounds split into five stages around the campsite.
@@ -44,7 +45,7 @@ const ENGLISH_STAGES: Stage[] = [
   },
 ]
 
-export const STAGES = isSpanish ? SPANISH_STAGES : ENGLISH_STAGES
+export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: SPANISH_STAGES, fr: FRENCH_STAGES })
 
 export const RANGER = { id: 'guarda', icon: '🧑‍🌾', name: 'Guarda-florestal', badge: '👂 Ouvido afiado' }
 

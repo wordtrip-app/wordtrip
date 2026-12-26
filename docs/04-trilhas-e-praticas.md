@@ -15,6 +15,9 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 **Espanhol:** as mesmas trilhas, com conteúdo próprio em subpastas `es/`; o que muda está em
 [11-espanhol.md](11-espanhol.md), seções Autoescola e Painel do motorhome.
 
+**Francês:** as trilhas da Autoescola também têm conteúdo próprio, em subpastas `fr/` ([12-frances.md](12-frances.md), seção Autoescola). O jogo e o
+Painel ainda não.
+
 ## 🚗 Autoescola e CNH (`src/school/`)
 
 - Para quem se declarou "do zero" ou "pré-iniciante": o mapa fica trancado (cidades com cadeado)

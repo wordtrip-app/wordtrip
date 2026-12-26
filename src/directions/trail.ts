@@ -3,8 +3,9 @@
 // and the traveler taps the place they lead to on a little map. A mini boss mixes both (70%).
 // Like the other Autoescola trails, a challenge opens with the mini boss before it, not with the map.
 
-import { isSpanish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { SPANISH_CHALLENGES } from './es/trail.ts'
+import { FRENCH_CHALLENGES } from './fr/trail.ts'
 
 export interface DirectionWord {
   en: string
@@ -375,19 +376,21 @@ const ENGLISH_CHALLENGES: DirectionsChallenge[] = [
   },
 ]
 
-/** The Spanish course walks on the same maps, with its own words, routes and place names. */
-function inSpanish(c: DirectionsChallenge): DirectionsChallenge {
-  const { about, words, routes, places, intro } = SPANISH_CHALLENGES[c.id]
+/** The Spanish and French courses walk on the same maps, with their own words, routes and place names. */
+const translated = (texts: typeof SPANISH_CHALLENGES | typeof FRENCH_CHALLENGES, exit: string) => (c: DirectionsChallenge): DirectionsChallenge => {
+  const { about, words, routes, places, intro } = texts[c.id]
   return {
     ...c, about, words, routes,
     map: {
       ...c.map, intro: intro ?? c.map.intro, places: c.map.places.map((p) => ({ ...p, en: places[p.id] })),
-      signs: c.map.signs?.map((s) => ({ ...s, text: s.text.replace('EXIT', 'SALIDA') })),
+      signs: c.map.signs?.map((s) => ({ ...s, text: s.text.replace('EXIT', exit) })),
     },
   }
 }
 
-export const CHALLENGES = isSpanish ? ENGLISH_CHALLENGES.map(inSpanish) : ENGLISH_CHALLENGES
+export const CHALLENGES = byLanguage({
+  en: () => ENGLISH_CHALLENGES, es: () => ENGLISH_CHALLENGES.map(translated(SPANISH_CHALLENGES, 'SALIDA')), fr: () => ENGLISH_CHALLENGES.map(translated(FRENCH_CHALLENGES, 'SORTIE')),
+})()
 
 export const directionsLessonId = (challengeId: string) => `dir:${challengeId}`
 

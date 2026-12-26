@@ -1,17 +1,19 @@
 import type { GuideId } from './guides.ts'
 import { distinct } from '../game/distinct.ts'
-import { COURSE, isSpanish } from '../language.ts'
+import { byLanguage, COURSE, isEnglish } from '../language.ts'
 import { checkAnswer } from '../study/answer.ts'
 import { SPANISH_COLORS, SPANISH_PHRASES } from './es/exercises.ts'
 import * as spanish from './es/words.ts'
+import { FRENCH_COLORS, FRENCH_PHRASES } from './fr/exercises.ts'
+import * as french from './fr/words.ts'
 import { ENGLISH_PHRASES } from './phrases.ts'
 import { joinWays } from './ways.ts'
 import * as english from './words.ts'
 
-const { dateToWords, formatPrice, formatTime, MONTHS_PT, measureToWords, numberToWords, priceToWords, timeToWords, UNITS, yearToWords } = isSpanish ? spanish : english
-const OPERATIONS: readonly { symbol: string; words: string }[] = isSpanish ? spanish.OPERATIONS : english.OPERATIONS
-const SAY = isSpanish ? SPANISH_PHRASES : ENGLISH_PHRASES
-const digits = (n: number) => (isSpanish ? spanish.formatNumber(n) : n.toLocaleString('en-US'))
+const { dateToWords, formatPrice, formatTime, MONTHS_PT, measureToWords, numberToWords, priceToWords, timeToWords, UNITS, yearToWords } = byLanguage<typeof english | typeof spanish | typeof french>({ en: english, es: spanish, fr: french })
+const OPERATIONS: readonly { symbol: string; words: string }[] = byLanguage<readonly { symbol: string; words: string }[]>({ en: english.OPERATIONS, es: spanish.OPERATIONS, fr: french.OPERATIONS })
+const SAY = byLanguage({ en: ENGLISH_PHRASES, es: SPANISH_PHRASES, fr: FRENCH_PHRASES })
+const digits = (n: number) => byLanguage({ en: () => n.toLocaleString('en-US'), es: () => spanish.formatNumber(n), fr: () => french.formatNumber(n) })()
 
 // Random practice questions for numbers, times, prices, dates, measures and spoken math.
 
@@ -203,7 +205,7 @@ function priceQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
   const words = priceToWords(cents, uk)
   const shown = formatPrice(cents, uk)
   return {
-    category: 'prices', instruction: `Ouça o preço e digite o valor (ex.: ${isSpanish ? '12,50' : '12.99'}).`, shown: '', speech: SAY.price(words),
+    category: 'prices', instruction: `Ouça o preço e digite o valor (ex.: ${isEnglish ? '12.99' : '12,50'}).`, shown: '', speech: SAY.price(words),
     mode: 'type', answer: shown, check: (t) => parsePrice(t) === cents, words,
     tip: SAY.priceTip(uk),
   }
@@ -304,7 +306,7 @@ const ENGLISH_COLORS: Color[] = [
   ['dark red', 'dark red', 'vermelho-escuro', '#7f1d1d'],
   ['light green', 'light green', 'verde-claro', '#86efac'],
 ]
-export const COLORS = isSpanish ? SPANISH_COLORS : ENGLISH_COLORS
+export const COLORS = byLanguage({ en: ENGLISH_COLORS, es: SPANISH_COLORS, fr: FRENCH_COLORS })
 const BASIC_COLORS = 11
 
 /** Level 1: pick the name of a basic color. Level 2: more shades. Level 3: type the name. */
@@ -320,7 +322,7 @@ function colorQuestion(rng: Rng, level: Level, uk: boolean): Exercise {
       ...base, instruction: `Que cor é esta? Digite o nome em ${COURSE.name}.`, mode: 'type', answer,
       check: (t) => {
         const typed = t.trim().toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ')
-        return [...spellings].some((s) => s === typed || (isSpanish && checkAnswer(typed, s) === 'typo'))
+        return [...spellings].some((s) => s === typed || (!isEnglish && checkAnswer(typed, s) === 'typo'))
       },
     }
   }

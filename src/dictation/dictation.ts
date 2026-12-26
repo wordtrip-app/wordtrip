@@ -1,5 +1,5 @@
 import type { Sense } from '../content/types.ts'
-import { isSpanish, routeId } from '../language.ts'
+import { isEnglish, isFrench, routeId } from '../language.ts'
 import { checkAnswer, levenshtein } from '../study/answer.ts'
 import { filled } from '../study/dialogue.ts'
 
@@ -43,12 +43,12 @@ export function dictationSentences(sense: Sense): DictationItem[] {
   return all.filter((d) => !/[“”"«»0-9]/.test(d.text) && words(d.text).length >= 4)
 }
 
-/** What isn't part of a word; in Spanish the accented letters and the ñ are. */
-const NOT_WORD = isSpanish ? /[^\p{L}0-9'\- ]+/gu : /[^a-z0-9'\- ]+/g
+/** What isn't part of a word; in Spanish and French the accented letters, the ñ and the ç are. */
+const NOT_WORD = isEnglish ? /[^a-z0-9'\- ]+/g : /[^\p{L}0-9'\- ]+/gu
 
-/** Words for comparing: lower case, curly apostrophes made straight, punctuation dropped. */
+/** Words for comparing: lower case, curly apostrophes made straight, punctuation dropped; œ counts as oe, since few keyboards have it. */
 export function words(text: string): string[] {
-  return text
+  return (isFrench ? text.replace(/œ/gi, 'oe') : text)
     .toLowerCase()
     .replace(/[’‘`]/g, "'")
     .replace(NOT_WORD, ' ')
@@ -79,8 +79,8 @@ export interface DictationCheck {
 const withoutAccents = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 function isTypo(typed: string, expected: string): boolean {
-  // Only the accent mark is wrong: right, unless it makes another word (hablo/habló, ano/año).
-  if (isSpanish && typed !== expected && withoutAccents(typed) === withoutAccents(expected)) return checkAnswer(typed, expected) !== 'wrong'
+  // Only the accent mark is wrong: right, unless it makes another word (hablo/habló, ano/año, ou/où).
+  if (!isEnglish && typed !== expected && withoutAccents(typed) === withoutAccents(expected)) return checkAnswer(typed, expected) !== 'wrong'
   return levenshtein(typed, expected) <= (expected.length >= 6 ? 2 : expected.length >= 3 ? 1 : 0)
 }
 
