@@ -1,3 +1,4 @@
+import type { LanguageCode } from '../content/types.ts'
 import type { CharacterChoice, PetChoice, Profile } from '../db/db.ts'
 
 // Choices for the traveler, used by the first-launch setup, the map and Ajustes.
@@ -16,35 +17,50 @@ export const PETS: { value: PetChoice; icon: string; label: string }[] = [
 export const characterIcon = (c: CharacterChoice) => CHARACTERS.find((x) => x.value === c)?.icon ?? '🧑'
 export const petIcon = (p: PetChoice) => (p === 'none' ? '' : PETS.find((x) => x.value === p)?.icon ?? '')
 
+/** The trip a character belongs to: 12 travelers and 6 pets each. French has no team of its own yet. */
+export type TeamTrip = 'en' | 'es'
+
+/** The teams a learner may pick from: the ones of every language started, in any of the courses. French alone opens both. */
+export const openTeams = (started: LanguageCode[]): TeamTrip[] =>
+  (['en', 'es'] as const).filter((trip) => started.includes(trip) || started.includes('fr'))
+
+/** Who travels before the learner picks: someone of the trip's own team. */
+export const STARTER_TEAM: Record<LanguageCode, Pick<Profile, 'traveler' | 'petBreed'>> = {
+  en: { traveler: 1 }, es: { traveler: 3, petBreed: 'yorkshire' }, fr: { traveler: 1 },
+}
+
 /**
  * The illustrated travelers (developer mode until the map is released). Each has a default name,
  * used when the traveler leaves the name blank, the emoji character it stands for elsewhere and a
  * short story for the 👥 Personagens page. Ids are stable: the profile saves them.
  */
-export interface Traveler { id: number; name: string; character: CharacterChoice; about: string }
+export interface Traveler { id: number; trip: TeamTrip; name: string; character: CharacterChoice; about: string }
 
 export const TRAVELERS: Traveler[] = [
-  { id: 1, name: 'Davi', character: 'male', about: 'Davi largou o emprego de entregador para ver o mundo de mochila nas costas. Aprendeu as primeiras palavras em inglês com letras de rap e jura que "sorry" é a mais útil de qualquer viagem.' },
-  { id: 2, name: 'Beto', character: 'male', about: 'Beto não confia no GPS: viaja com mapa de papel e marca cada cidade com caneta. Fotógrafo de casamentos em Goiânia, juntou anos de economia para fotografar as Américas inteiras.' },
-  { id: 3, name: 'Kenji', character: 'male', about: 'Neto de imigrantes japoneses do interior de São Paulo, Kenji fala português e japonês e agora treina o inglês todo dia. Aos 78 anos, diz que a idade só serve para ter mais histórias para contar.' },
-  { id: 4, name: 'Rafa', character: 'male', about: 'Rafa toca violão num barzinho de Belo Horizonte e sonha com uma noite de microfone aberto em Nashville. Aprendeu a pronúncia cantando Beatles: errando, rindo e cantando de novo.' },
-  { id: 5, name: 'Lara', character: 'female', about: 'Lara nunca se perde: carrega a bússola do avô, que era caminhoneiro. Professora de geografia em Florianópolis, quer mostrar aos alunos uma foto de cada lugar que ensina.' },
-  { id: 6, name: 'Zélia', character: 'female', about: 'Zélia faz amigo em qualquer fila. Cozinheira de mão cheia em Salvador, leva temperos na bolsa para trocar receitas pelo caminho e já diz "it\'s spicy!" com orgulho.' },
-  { id: 7, name: 'Mei', character: 'female', about: 'Mei grava vídeos da viagem para o seu canal e legenda tudo em inglês para alcançar o mundo. Para ela, errar ao vivo também conta como aula.' },
-  { id: 8, name: 'Cida', character: 'female', about: 'Cida se aposentou dos Correios e escreve um diário de viagem à mão, com uma palavra nova em inglês por página. De cada cidade, manda um cartão-postal para os netos.' },
-  { id: 9, name: 'Lucas', character: 'male', about: 'Lucas aprendeu as primeiras palavras em inglês nos videogames e agora quer jogar a viagem de verdade. Estudante de computação, leva o console portátil para as noites de estrada.' },
-  { id: 10, name: 'Paulo', character: 'male', about: 'Paulo viaja desde os anos 80 e ainda faz o sinal de paz e amor em toda foto. Artesão em Arraial d\'Ajuda, troca pulseiras por histórias e quer conhecer Woodstock.' },
-  { id: 11, name: 'Gabriel', character: 'male', about: 'Gabriel é surfista de Saquarema e sonha pegar uma onda na Califórnia. Aprendeu inglês conversando com gringos na areia: "nice wave, bro!"' },
-  { id: 12, name: 'Antônio', character: 'male', about: 'Professor de história no Recife, Antônio lê sobre cada cidade antes de chegar. Diz que o inglês abriu para ele as bibliotecas do mundo inteiro.' },
-  { id: 13, name: 'Seu Tião', character: 'male', about: 'Seu Tião é pescador aposentado do Pantanal e nunca tinha saído do Brasil. Conta causos para quem quiser ouvir, agora em inglês e com muita mímica.' },
-  { id: 14, name: 'Júnior', character: 'male', about: 'Júnior é personal trainer em Curitiba e não perde um treino nem na estrada. Já sabe pedir "protein shake" em qualquer lanchonete e quer correr a maratona de Nova York.' },
-  { id: 15, name: 'Luana', character: 'female', about: 'Luana é bióloga em Manaus e quer comparar a Amazônia com os parques nacionais dos Estados Unidos. Lê artigos científicos em inglês e agora treina para conversar.' },
-  { id: 16, name: 'Bia', character: 'female', about: 'Bia tem uma banda de rock em Porto Alegre e quer conhecer os palcos onde o rock nasceu. Aprendeu inglês com as letras das bandas que ama.' },
-  { id: 17, name: 'Dona Rosa', character: 'female', about: 'Dona Rosa tem uma floricultura em Holambra e colhe uma flor em cada parada para enfeitar o motorhome. Quer ver as cerejeiras de Washington na primavera.' },
-  { id: 18, name: 'Jéssica', character: 'female', about: 'Jéssica é jornalista em Brasília e fotografa tudo com a câmera antiga do pai. Quer entrevistar gente comum em cada cidade, em inglês.' },
-  { id: 19, name: 'Samira', character: 'female', about: 'Filha de libaneses de Foz do Iguaçu, Samira fala árabe, português e espanhol, e agora completa o time com o inglês. Não viaja sem um livro e um chá quente.' },
-  { id: 20, name: 'Dona Tereza', character: 'female', about: 'Dona Tereza cuida de bonsais há 40 anos e levou o menor deles na viagem. Paciente como as plantas, estuda inglês um pouquinho por dia, sem pular nenhum.' },
-  { id: 21, name: 'Dora', character: 'female', about: 'Dora é guia de ecoturismo na Chapada Diamantina e vive com o binóculo no pescoço. Quer ver um urso de verdade no Alasca, mas de bem longe.' },
+  { id: 1, trip: 'en', name: 'Davi', character: 'male', about: 'Davi largou o emprego de entregador para ver o mundo de mochila nas costas. Aprendeu as primeiras palavras em inglês com letras de rap e jura que "sorry" é a mais útil de qualquer viagem.' },
+  { id: 2, trip: 'en', name: 'Beto', character: 'male', about: 'Beto não confia no GPS: viaja com mapa de papel e marca cada cidade com caneta. Fotógrafo de casamentos em Goiânia, juntou anos de economia para fotografar as Américas inteiras.' },
+  { id: 3, trip: 'es', name: 'Kenji', character: 'male', about: 'Neto de imigrantes japoneses do interior de São Paulo, Kenji fala português e japonês e agora treina o espanhol todo dia. Aos 78 anos, diz que a idade só serve para ter mais histórias para contar.' },
+  { id: 4, trip: 'en', name: 'Rafa', character: 'male', about: 'Rafa toca violão num barzinho de Belo Horizonte e sonha com uma noite de microfone aberto em Nashville. Aprendeu a pronúncia cantando Beatles: errando, rindo e cantando de novo.' },
+  { id: 5, trip: 'en', name: 'Lara', character: 'female', about: 'Lara nunca se perde: carrega a bússola do avô, que era caminhoneiro. Professora de geografia em Florianópolis, quer mostrar aos alunos uma foto de cada lugar que ensina.' },
+  { id: 6, trip: 'es', name: 'Zélia', character: 'female', about: 'Zélia faz amigo em qualquer fila. Cozinheira de mão cheia em Salvador, leva temperos na bolsa para trocar receitas pelo caminho e já diz "¡qué rico!" com orgulho.' },
+  { id: 7, trip: 'en', name: 'Mei', character: 'female', about: 'Mei grava vídeos da viagem para o seu canal e legenda tudo em inglês para alcançar o mundo. Para ela, errar ao vivo também conta como aula.' },
+  { id: 8, trip: 'es', name: 'Cida', character: 'female', about: 'Cida se aposentou dos Correios e escreve um diário de viagem à mão, com uma palavra nova em espanhol por página. De cada cidade, manda um cartão-postal para os netos.' },
+  { id: 9, trip: 'en', name: 'Lucas', character: 'male', about: 'Lucas aprendeu as primeiras palavras em inglês nos videogames e agora quer jogar a viagem de verdade. Estudante de computação, leva o console portátil para as noites de estrada.' },
+  { id: 10, trip: 'es', name: 'Paulo', character: 'male', about: 'Paulo viaja desde os anos 80 e ainda faz o sinal de paz e amor em toda foto. Artesão em Arraial d\'Ajuda, troca pulseiras por histórias e sonha com a feira hippie de Ibiza.' },
+  { id: 11, trip: 'en', name: 'Gabriel', character: 'male', about: 'Gabriel é surfista de Saquarema e sonha pegar uma onda na Califórnia. Aprendeu inglês conversando com gringos na areia: "nice wave, bro!"' },
+  { id: 12, trip: 'es', name: 'Antônio', character: 'male', about: 'Professor de história no Recife, Antônio lê sobre cada cidade antes de chegar. Quer ler Cervantes e García Márquez em espanhol, sem tradução.' },
+  { id: 13, trip: 'es', name: 'Seu Tião', character: 'male', about: 'Seu Tião é pescador aposentado do Pantanal e nunca tinha saído do Brasil. Conta causos para quem quiser ouvir, agora em espanhol e com muita mímica.' },
+  { id: 14, trip: 'en', name: 'Júnior', character: 'male', about: 'Júnior é personal trainer em Curitiba e não perde um treino nem na estrada. Já sabe pedir "protein shake" em qualquer lanchonete e quer correr a maratona de Nova York.' },
+  { id: 15, trip: 'en', name: 'Luana', character: 'female', about: 'Luana é bióloga em Manaus e quer comparar a Amazônia com os parques nacionais dos Estados Unidos. Lê artigos científicos em inglês e agora treina para conversar.' },
+  { id: 16, trip: 'en', name: 'Bia', character: 'female', about: 'Bia tem uma banda de rock em Porto Alegre e quer conhecer os palcos onde o rock nasceu. Aprendeu inglês com as letras das bandas que ama.' },
+  { id: 17, trip: 'es', name: 'Dona Rosa', character: 'female', about: 'Dona Rosa tem uma floricultura em Holambra e colhe uma flor em cada parada para enfeitar o motorhome. Quer ver os pátios floridos de Córdoba na primavera.' },
+  { id: 18, trip: 'en', name: 'Jéssica', character: 'female', about: 'Jéssica é jornalista em Brasília e fotografa tudo com a câmera antiga do pai. Quer entrevistar gente comum em cada cidade, em inglês.' },
+  { id: 19, trip: 'es', name: 'Samira', character: 'female', about: 'Filha de libaneses de Foz do Iguaçu, Samira fala árabe e português e cresceu ouvindo espanhol do outro lado da ponte. Agora quer falar também. Não viaja sem um livro e um chá quente.' },
+  { id: 20, trip: 'es', name: 'Dona Tereza', character: 'female', about: 'Dona Tereza cuida de bonsais há 40 anos e levou o menor deles na viagem. Paciente como as plantas, estuda espanhol um pouquinho por dia, sem pular nenhum.' },
+  { id: 21, trip: 'en', name: 'Dora', character: 'female', about: 'Dora é guia de ecoturismo na Chapada Diamantina e vive com o binóculo no pescoço. Quer ver um urso de verdade no Alasca, mas de bem longe.' },
+  { id: 22, trip: 'es', name: 'Otávio', character: 'male', about: 'Otávio estuda arquitetura em Curitiba e desenha no caderno tudo o que vê. Juntou dinheiro fazendo caricaturas na feira para ver de perto as obras de Gaudí, em Barcelona.' },
+  { id: 23, trip: 'es', name: 'Caíque', character: 'male', about: 'Caíque é lateral de um time de várzea em Belém e leva a bola na viagem para jogar uma partida em cada país. O sonho dele é assistir a um clássico em Madri.' },
+  { id: 24, trip: 'es', name: 'Maitê', character: 'female', about: 'Maitê é professora de dança em Fortaleza e coleciona um passo de cada lugar por onde passa. Já tem forró, tango e salsa. Falta o flamenco, direto de Sevilha.' },
 ]
 
 export type PetKind = 'dog' | 'cat'
@@ -54,21 +70,21 @@ export type PetKind = 'dog' | 'cat'
  * is released). The first two are the dog and the cat of the old pet choice. Ids are stable: the
  * profile saves them. `file` is the picture in public/mapa/personagens/.
  */
-export interface PetBreed { id: string; kind: PetKind; breed: string; name: string; file: string; about: string }
+export interface PetBreed { id: string; trip: TeamTrip; kind: PetKind; breed: string; name: string; file: string; about: string }
 
 export const PET_BREEDS: PetBreed[] = [
-  { id: 'dog', kind: 'dog', breed: 'Vira-lata caramelo', name: 'Caramelo', file: 'cachorro', about: 'O vira-lata caramelo é quase um símbolo do Brasil. Caramelo late para todo motorhome que passa e já entende "sit" e "good boy".' },
-  { id: 'golden', kind: 'dog', breed: 'Golden retriever', name: 'Thor', file: 'cachorro-golden', about: 'Thor acha que todo mundo é seu amigo. Pula em qualquer lago que encontra, até nos gelados do Canadá.' },
-  { id: 'yorkshire', kind: 'dog', breed: 'Yorkshire', name: 'Margot', file: 'cachorro-yorkshire', about: 'Margot é pequena no tamanho e enorme na personalidade. Tem um laço para cada dia da semana e late para cachorro de qualquer tamanho.' },
-  { id: 'dalmatian', kind: 'dog', breed: 'Dálmata', name: 'Pingo', file: 'cachorro-dalmata', about: 'Pingo adora correr ao lado do motorhome nas paradas. Já tentou contar as próprias pintas e desistiu na 47.' },
-  { id: 'border-collie', kind: 'dog', breed: 'Border collie', name: 'Luna', file: 'cachorro-border-collie', about: 'O border collie tem fama de ser o cachorro mais inteligente do mundo. Luna aprende comando novo em inglês mais rápido que muita gente.' },
-  { id: 'german-shepherd', kind: 'dog', breed: 'Pastor alemão', name: 'Rex', file: 'cachorro-pastor-alemao', about: 'Rex ainda é filhote, mas já se acha o segurança do motorhome. Não larga a bolinha de tênis por nada.' },
-  { id: 'cat', kind: 'cat', breed: 'Gato malhado', name: 'Mia', file: 'gato', about: 'Mia dorme no painel do motorhome, bem no sol. Só acorda para comer e para ver as cidades passando pela janela.' },
-  { id: 'persian', kind: 'cat', breed: 'Persa', name: 'Mel', file: 'gato-persa', about: 'Mel exige escova todo dia, até na estrada. Só desce do motorhome se o tapete estiver limpinho.' },
-  { id: 'maine-coon', kind: 'cat', breed: 'Maine coon', name: 'Simba', file: 'gato-maine-coon', about: 'O maine coon é uma das maiores raças de gato do mundo e nasceu no estado do Maine, nos Estados Unidos. Para o Simba, a viagem é uma volta para casa.' },
-  { id: 'bengal', kind: 'cat', breed: 'Bengal', name: 'Pipoca', file: 'gato-bengal', about: 'Pipoca tem pelo de oncinha e energia de sobra. Pula do armário para a mesa do motorhome sem errar nunca.' },
-  { id: 'british-shorthair', kind: 'cat', breed: 'British shorthair', name: 'Tim Maia', file: 'gato-british-shorthair', about: 'Tim Maia tem bochechas redondas e um ronronar tão grave que parece cantar. Exige silêncio na hora da soneca.' },
-  { id: 'sphynx', kind: 'cat', breed: 'Sphynx', name: 'Fifi', file: 'gato-sphynx', about: 'Fifi é uma gatinha sem pelo e, por isso, adora um suéter. Brinca com o novelo de lã que alguém sempre tricota na estrada.' },
+  { id: 'dog', trip: 'en', kind: 'dog', breed: 'Vira-lata caramelo', name: 'Caramelo', file: 'cachorro', about: 'O vira-lata caramelo é quase um símbolo do Brasil. Caramelo late para todo motorhome que passa e já entende "sit" e "good boy".' },
+  { id: 'golden', trip: 'en', kind: 'dog', breed: 'Golden retriever', name: 'Thor', file: 'cachorro-golden', about: 'Thor acha que todo mundo é seu amigo. Pula em qualquer lago que encontra, até nos gelados do Canadá.' },
+  { id: 'yorkshire', trip: 'es', kind: 'dog', breed: 'Yorkshire', name: 'Margot', file: 'cachorro-yorkshire', about: 'Margot é pequena no tamanho e enorme na personalidade. Tem um laço para cada dia da semana e late para cachorro de qualquer tamanho.' },
+  { id: 'dalmatian', trip: 'es', kind: 'dog', breed: 'Dálmata', name: 'Pingo', file: 'cachorro-dalmata', about: 'Pingo adora correr ao lado do motorhome nas paradas. Já tentou contar as próprias pintas e desistiu na 47.' },
+  { id: 'border-collie', trip: 'en', kind: 'dog', breed: 'Border collie', name: 'Luna', file: 'cachorro-border-collie', about: 'O border collie tem fama de ser o cachorro mais inteligente do mundo. Luna aprende comando novo em inglês mais rápido que muita gente.' },
+  { id: 'german-shepherd', trip: 'es', kind: 'dog', breed: 'Pastor alemão', name: 'Rex', file: 'cachorro-pastor-alemao', about: 'Rex ainda é filhote, mas já se acha o segurança do motorhome. Não larga a bolinha de tênis por nada.' },
+  { id: 'cat', trip: 'en', kind: 'cat', breed: 'Gato malhado', name: 'Mia', file: 'gato', about: 'Mia dorme no painel do motorhome, bem no sol. Só acorda para comer e para ver as cidades passando pela janela.' },
+  { id: 'persian', trip: 'es', kind: 'cat', breed: 'Persa', name: 'Mel', file: 'gato-persa', about: 'Mel exige escova todo dia, até na estrada. Só desce do motorhome se o tapete estiver limpinho.' },
+  { id: 'maine-coon', trip: 'en', kind: 'cat', breed: 'Maine coon', name: 'Simba', file: 'gato-maine-coon', about: 'O maine coon é uma das maiores raças de gato do mundo e nasceu no estado do Maine, nos Estados Unidos. Para o Simba, a viagem é uma volta para casa.' },
+  { id: 'bengal', trip: 'es', kind: 'cat', breed: 'Bengal', name: 'Pipoca', file: 'gato-bengal', about: 'Pipoca tem pelo de oncinha e energia de sobra. Pula do armário para a mesa do motorhome sem errar nunca.' },
+  { id: 'british-shorthair', trip: 'en', kind: 'cat', breed: 'British shorthair', name: 'Tim Maia', file: 'gato-british-shorthair', about: 'Tim Maia tem bochechas redondas e um ronronar tão grave que parece cantar. Exige silêncio na hora da soneca.' },
+  { id: 'sphynx', trip: 'es', kind: 'cat', breed: 'Sphynx', name: 'Fifi', file: 'gato-sphynx', about: 'Fifi é uma gatinha sem pelo e, por isso, adora um suéter. Brinca com o novelo de lã que alguém sempre tricota na estrada.' },
 ]
 
 export const petBreed = (id: string | undefined): PetBreed | undefined => PET_BREEDS.find((p) => p.id === id)
