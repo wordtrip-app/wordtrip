@@ -28,6 +28,16 @@ const OVERRIDES = {
   porto: 'ˈpɔrto', porti: 'ˈpɔrti', porta: 'ˈpɔrta', porte: 'ˈpɔrte', tocco: 'ˈtokko', tocchi: 'ˈtokki', tocca: 'ˈtokka', vendo: 'ˈvendo', vendi: 'ˈvendi', vende: 'ˈvende', venda: 'ˈvenda', scendo: 'ˈʃendo', scendi: 'ˈʃendi', scende: 'ˈʃende', scenda: 'ˈʃenda',
   divento: 'diˈvɛnto', diventi: 'diˈvɛnti', diventa: 'diˈvɛnta', viaggi: 'ˈvjaddʒi', viaggia: 'ˈvjaddʒa', viaggiamo: 'vjadˈdʒamo', viaggiate: 'vjadˈdʒate', viaggiato: 'vjadˈdʒato', costruito: 'kostruˈito', costruite: 'kostruˈite',
   continuo: 'konˈtinuo', continui: 'konˈtinui', continua: 'konˈtinua', continuare: 'kontinuˈare', continuate: 'kontinuˈate', continuato: 'kontinuˈato', riesca: 'riˈɛska', riusciamo: 'riuʃˈʃamo', riuscite: 'riuʃˈʃite', riuscito: 'riuʃˈʃito', riuscita: 'riuʃˈʃita', riusciti: 'riuʃˈʃiti',
+  abbronza: 'abˈbrondza', litiga: 'ˈlitiɡa', mescola: 'ˈmeskola', naviga: 'ˈnaviɡa', prenota: 'preˈnɔta', preoccupa: 'preˈɔkkupa', emigra: 'ˈɛmiɡra', ospita: 'ˈɔspita', abbronzi: 'abˈbrondzi',
+  litighi: 'ˈlitiɡi', mescoli: 'ˈmeskoli', navighi: 'ˈnaviɡi', prenoti: 'preˈnɔti', preoccupi: 'preˈɔkkupi', emigri: 'ˈɛmiɡri', ospiti: 'ˈɔspiti', abbronzo: 'abˈbrondzo', litigo: 'ˈlitiɡo', mescolo: 'ˈmeskolo',
+  navigo: 'ˈnaviɡo', prenoto: 'preˈnɔto', preoccupo: 'preˈɔkkupo', emigro: 'ˈɛmiɡro', ospito: 'ˈɔspito', abbronzarmi: 'abbronˈdzarmi', abbronzarti: 'abbronˈdzarti', abbronzarci: 'abbronˈdzartʃi',
+  abbronzarvi: 'abbronˈdzarvi', applaudo: 'apˈplaudo', applaudi: 'apˈplaudi', applaude: 'apˈplaude', applauda: 'apˈplauda', copro: 'ˈkɔpro', copri: 'ˈkɔpri', copre: 'ˈkɔpre', copra: 'ˈkɔpra',
+  esplodo: 'eˈsplɔdo', esplodi: 'eˈsplɔdi', esplode: 'eˈsplɔde', esploda: 'eˈsplɔda', mordo: 'ˈmɔrdo', mordi: 'ˈmɔrdi', morde: 'ˈmɔrde', morda: 'ˈmɔrda', ripeto: 'riˈpɛto', ripeti: 'riˈpɛti',
+  ripete: 'riˈpɛte', ripeta: 'riˈpɛta', risolvo: 'riˈzɔlvo', risolvi: 'riˈzɔlvi', risolve: 'riˈzɔlve', risolva: 'riˈzɔlva', soffro: 'ˈsɔffro', soffri: 'ˈsɔffri', soffre: 'ˈsɔffre', soffra: 'ˈsɔffra',
+  nostalgie: 'nostalˈdʒie', farmacie: 'farmaˈtʃie', bugie: 'buˈdʒie', allergie: 'allerˈdʒie', energie: 'enerˈdʒie', compito: 'ˈkompito', compiti: 'ˈkompiti', corregge: 'korˈrɛddʒe', bugia: 'buˈdʒia', indico: 'ˈindiko', indichi: 'ˈindiki', indica: 'ˈindika', posta: 'ˈpɔsta', valida: 'ˈvalida', valide: 'ˈvalide', lettera: 'ˈlɛttera', lettere: 'ˈlɛttere', accetto: 'atˈtʃɛtto', accetti: 'atˈtʃɛtti', accetta: 'atˈtʃɛtta',
+  accorgo: 'akˈkɔrɡo', accorgi: 'akˈkɔrdʒi', accorge: 'akˈkɔrdʒe', accorga: 'akˈkɔrɡa', nello: 'ˈnello', passeggera: 'passedˈdʒɛra', passeggere: 'passedˈdʒɛre', raccolga: 'rakˈkɔlɡa', social: 'ˈsɔʃal',
+  eh: 'ɛ', restituisco: 'restituˈisko', restituisci: 'restituˈiʃʃi', restituisce: 'restituˈiʃʃe', restituisca: 'restituˈiska', riempio: 'ˈrjempjo', riempie: 'ˈrjempje', riempia: 'ˈrjempja', riempi: 'ˈrjempi',
+ 
 }
 
 const words = new Set()
@@ -40,7 +50,8 @@ for (const verb of knownVerbs()) {
 }
 const dir = new URL('../src/content/it/phases/', import.meta.url)
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
-  for (const s of Object.values(await import(new URL(file, dir)))[0].senses) {
+  const phase = Object.values(await import(new URL(file, dir)))[0]
+  for (const s of [...phase.senses, ...(phase.phrases ?? [])]) {
     for (const w of [s.lemma, ...s.synonyms, s.antonym ?? '', ...s.examples.map((e) => e.answer)]) add(w)
     if (/rsi$/.test(s.lemma)) for (const w of reflexiveInfinitives(s.lemma)) add(w)
     // The examples of the Explicação, unless they bring their own IPA.

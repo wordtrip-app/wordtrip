@@ -10,9 +10,9 @@ type Rule = [spelling: RegExp, ipa: string]
 const VOWEL = 'aeiouàèéìíòóùú'
 const RULES: Rule[] = [
   // The i of ci, gi, sci and gli says nothing before another vowel, unless it carries the stress (ì here).
-  [/sci(?=[aou])/y, 'ʃ'], [/sc(?=[eièéìí])/y, 'ʃ'], [/sch/y, 'sk'],
-  [/cci(?=[aoueòàù])/y, 'ttʃ'], [/cc(?=[eièéìí])/y, 'ttʃ'], [/cch/y, 'kk'], [/ci(?=[aouòàù])/y, 'tʃ'], [/c(?=[eièéìí])/y, 'tʃ'], [/ch/y, 'k'], [/cqu/y, 'kkw'], [/c/y, 'k'],
-  [/ggi(?=[aoueòàù])/y, 'ddʒ'], [/gg(?=[eièéìí])/y, 'ddʒ'], [/ggh/y, 'ɡɡ'], [/gi(?=[aouòàù])/y, 'dʒ'], [/gli(?=[aeou])/y, 'ʎ'], [/gl(?=i)/y, 'ʎ'], [/gn/y, 'ɲ'],
+  [/sci(?=[aoue])/y, 'ʃ'], [/sc(?=[eièéìí])/y, 'ʃ'], [/sch/y, 'sk'],
+  [/cci(?=[aoueòàù])/y, 'ttʃ'], [/cc(?=[eièéìí])/y, 'ttʃ'], [/cch/y, 'kk'], [/ci(?=[aoueòàù])/y, 'tʃ'], [/c(?=[eièéìí])/y, 'tʃ'], [/ch/y, 'k'], [/cqu/y, 'kkw'], [/c/y, 'k'],
+  [/ggi(?=[aoueòàù])/y, 'ddʒ'], [/gg(?=[eièéìí])/y, 'ddʒ'], [/ggh/y, 'ɡɡ'], [/gi(?=[aoueòàù])/y, 'dʒ'], [/gli(?=[aeou])/y, 'ʎ'], [/gl(?=i)/y, 'ʎ'], [/gn/y, 'ɲ'],
   [/g(?=[eièéìí])/y, 'dʒ'], [/gh/y, 'ɡ'], [/g/y, 'ɡ'],
   [/qu/y, 'kw'], [/q/y, 'k'], [/h/y, ''], [/j/y, 'j'], [/x/y, 'ks'], [/y/y, 'i'], [/w/y, 'w'],
   [new RegExp(`(?<=[${VOWEL}])s(?=[${VOWEL}])`, 'y'), 'z'], [/s(?=[bdglmnrv])/y, 'z'],

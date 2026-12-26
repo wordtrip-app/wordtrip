@@ -434,6 +434,8 @@ export function distractors(sense: Sense, pool: Sense[] = allSenses(), random = 
     for (const s of [...from].sort(() => random() - 0.5)) {
       const form = inSlot(s.lemma, slot)
       if (!form || form === example?.answer.toLowerCase() || !accepts(form)) continue
+      // lei and Lei look the same at the start of a sentence.
+      if ([...picked].some((p) => p.toLowerCase() === form.toLowerCase())) continue
       picked.add(form)
       if (picked.size === 3) break
     }

@@ -101,4 +101,88 @@ export const STORIES: Record<string, CityStory> = {
       it: 'La chiesa di São Miguel, del Settecento, è il progetto di un gesuita italiano, Gian Battista Primoli, nato a Milano, ed è stata costruita dai guaraní. Dal 1983 le rovine sono Patrimonio Mondiale dell\'Unesco.',
     },
   },
+  'it:a2:01': {
+    boss: { name: 'Guarda-parque Itatí, dos Esteros', icon: '🛶', about: 'Empurra a canoa com uma vara de três metros e fala baixo para não acordar os jacarés. Quer cada bicho do caminho no nome certo, em italiano, antes de encostar na margem.' },
+    curiosity: {
+      pt: 'Iberá vem do guarani e quer dizer “água que brilha”. É um dos maiores pântanos do mundo. A onça-pintada tinha sumido dali fazia cerca de setenta anos: voltou a viver solta nos Esteros em 2021, graças a um projeto de reintrodução.',
+      it: 'Iberá viene dal guaraní e vuol dire « acqua che brilla ». È una delle paludi più grandi del mondo. Il giaguaro era sparito da circa settant\'anni: è tornato a vivere libero negli Esteros nel 2021, grazie a un progetto di reintroduzione.',
+    },
+  },
+  'it:a2:02': {
+    boss: { name: 'Nonna Catine, rainha do salame', icon: '🥓', about: 'Corta o salame na faca, sempre na diagonal, e não dá a receita a ninguém. Se o seu pedido vier com a palavra errada, ela serve só o pão.' },
+    curiosity: {
+      pt: 'Colonia Caroya foi fundada em 1878 por famílias do Friul, no nordeste da Itália. O salame da cidade tem indicação geográfica, um selo que diz de onde ele vem, e alguns moradores ainda falam friulano.',
+      it: 'Colonia Caroya è stata fondata nel 1878 da famiglie del Friuli, nel nord-est dell\'Italia. Il salame della città ha un\'indicazione geografica, un marchio che dice da dove viene, e alcuni abitanti parlano ancora il friulano.',
+    },
+  },
+  'it:a2:03': {
+    boss: { name: 'Professora Amelia Ferraris, do museu', icon: '🦕', about: 'Limpa ossos de dinossauro com um pincel e corrige provas com a mesma calma. Para ela, um erro bem explicado vale mais que uma resposta chutada.' },
+    curiosity: {
+      pt: 'La Plata nasceu no papel: foi desenhada inteira antes de ser construída, em 1882, como um quadrado cortado por diagonais, com uma praça a cada seis quarteirões. Milhares de italianos vieram construí-la, e muitos ficaram.',
+      it: 'La Plata è nata sulla carta: è stata disegnata tutta prima di essere costruita, nel 1882, come un quadrato tagliato da diagonali, con una piazza ogni sei isolati. Migliaia di italiani sono venuti a costruirla, e molti sono rimasti.',
+    },
+  },
+  'it:a2:04': {
+    boss: { name: 'Salva-vidas Tano, da praia Bristol', icon: '🏖️', about: 'Apita para quem entra no mar e para quem conjuga errado. Passou quarenta verões na mesma cadeira alta e só libera a onda boa a quem pede direito.' },
+    curiosity: {
+      pt: 'O compositor Astor Piazzolla, que reinventou o tango, nasceu em Mar del Plata em 1921, em uma família de origem italiana. Na orla, dois leões-marinhos de pedra enormes são a foto obrigatória de quem visita a cidade.',
+      it: 'Il compositore Astor Piazzolla, che ha reinventato il tango, è nato a Mar del Plata nel 1921, in una famiglia di origine italiana. Sul lungomare, due enormi leoni marini di pietra sono la foto obbligatoria di chi visita la città.',
+    },
+  },
+  'it:a2:05': {
+    boss: { name: 'Ayelén, guia do vulcão', icon: '🌋', about: 'Já subiu o Villarrica mais de duzentas vezes e escuta a montanha com a mão no chão. Só entrega o capacete a quem entende um aviso em italiano na primeira vez.' },
+    curiosity: {
+      pt: 'O Villarrica é um dos vulcões mais ativos do Chile e um dos poucos do mundo com um lago de lava na cratera. O povo mapuche o chama de Rucapillán, a casa do pillán, um espírito poderoso.',
+      it: 'Il Villarrica è uno dei vulcani più attivi del Cile e uno dei pochi al mondo con un lago di lava nel cratere. Il popolo mapuche lo chiama Rucapillán, la casa del pillán, uno spirito potente.',
+    },
+  },
+  'it:a2:06': {
+    boss: { name: 'Dona Ermínia, da casa dos imigrantes', icon: '👵🏼', about: 'Guarda as cartas de amor e as brigas de três gerações numa lata de biscoito. Lê uma por dia, em voz alta, e pede que você termine a frase.' },
+    curiosity: {
+      pt: 'Capitán Pastene foi fundada no começo do século 20 por famílias da região de Módena, em pleno território mapuche. O nome homenageia Giovanni Battista Pastene, navegador genovês que explorou a costa do Chile no século 16.',
+      it: 'Capitán Pastene è stata fondata all\'inizio del Novecento da famiglie della zona di Modena, in pieno territorio mapuche. Il nome ricorda Giovanni Battista Pastene, navigatore genovese che ha esplorato la costa del Cile nel Cinquecento.',
+    },
+  },
+  'it:a2:07': {
+    boss: { name: 'Mestre Lautaro, carpinteiro das palafitas', icon: '🔨', about: 'Constrói igrejas e barcos do mesmo jeito: madeira, encaixe e paciência. Diz que já viu o navio-fantasma e só conta como foi a quem arruma a casa em italiano.' },
+    curiosity: {
+      pt: 'Em Chiloé, quando uma família muda de lugar, às vezes a casa vai junto: os vizinhos a puxam com bois e troncos, e a recompensa é um grande almoço. O costume se chama minga. Dezesseis igrejas de madeira das ilhas são Patrimônio Mundial.',
+      it: 'A Chiloé, quando una famiglia si trasferisce, a volte la casa va con lei: i vicini la tirano con buoi e tronchi, e il premio è un grande pranzo. L\'usanza si chiama minga. Sedici chiese di legno delle isole sono Patrimonio Mondiale.',
+    },
+  },
+  'it:a2:08': {
+    boss: { name: 'Maestra Violetta Crane, da Opera House', icon: '🎼', about: 'Rege a orquestra com uma mão e silencia celulares com a outra. Garante que, na ópera, uma vogal italiana errada quebra taças no camarote.' },
+    curiosity: {
+      pt: 'O arquiteto da Opera House, o dinamarquês Jørn Utzon, deixou o projeto em 1966, antes do fim da obra, e nunca voltou para ver o prédio pronto. O telhado tem mais de um milhão de azulejos. Palavras como piano, soprano e opera são italianas no mundo todo.',
+      it: 'L\'architetto dell\'Opera House, il danese Jørn Utzon, ha lasciato il progetto nel 1966, prima della fine dei lavori, e non è mai tornato a vedere l\'edificio finito. Il tetto ha più di un milione di piastrelle. Parole come piano, soprano e opera sono italiane in tutto il mondo.',
+    },
+  },
+  'it:a2:09': {
+    boss: { name: 'Seu Bepi Rossetto, dono dos laranjais', icon: '🍊', about: 'Conta as caixas de cabeça e os centavos em voz alta. Paga em dia, mas só assina o contrato de quem negocia em italiano sem gaguejar.' },
+    curiosity: {
+      pt: 'Griffith foi planejada por Walter Burley Griffin, o mesmo arquiteto que desenhou Camberra, a capital da Austrália. Boa parte dos moradores tem origem italiana, principalmente do Vêneto e da Calábria.',
+      it: 'Griffith è stata progettata da Walter Burley Griffin, lo stesso architetto che ha disegnato Canberra, la capitale dell\'Australia. Buona parte degli abitanti ha origini italiane, soprattutto del Veneto e della Calabria.',
+    },
+  },
+  'it:a2:10': {
+    boss: { name: 'Barista Gino Lazzaro, da Lygon Street', icon: '☕', about: 'Desenha corações na espuma e sabe a fofoca de cada mesa. O café sai rápido; a conversa, só com quem dá opinião em italiano e aguenta a resposta.' },
+    curiosity: {
+      pt: 'Melbourne tem a maior rede de bondes do mundo. Os italianos que chegaram depois da Segunda Guerra ajudaram a espalhar o café espresso pela cidade, e a Lygon Street, no bairro de Carlton, virou a sua Little Italy.',
+      it: 'Melbourne ha la rete di tram più grande del mondo. Gli italiani arrivati dopo la Seconda guerra mondiale hanno aiutato a diffondere il caffè espresso in città, e Lygon Street, nel quartiere di Carlton, è diventata la sua Little Italy.',
+    },
+  },
+  'it:a2:11': {
+    boss: { name: 'Tia Marlene, guardiã das histórias', icon: '🌌', about: 'Conhece cada poço, cada estrela e cada silêncio em volta da rocha. Conta uma parte da história, para, e espera que você diga em italiano o que aprendeu a respeitar.' },
+    curiosity: {
+      pt: 'Uluru foi devolvida ao povo Anangu em 1985, e desde outubro de 2019 é proibido subir na rocha, que para eles é sagrada. Ela tem 348 metros de altura, e a maior parte está escondida debaixo da terra.',
+      it: 'Uluru è stata restituita al popolo Anangu nel 1985, e dall\'ottobre del 2019 è vietato salire sulla roccia, che per loro è sacra. È alta 348 metri, e la maggior parte è nascosta sotto terra.',
+    },
+  },
+  'it:a2:12': {
+    boss: { name: 'Capitã Rosaria, da frota de Fremantle', icon: '⚓', about: 'Neta de pescadores de Molfetta, comanda o navio que leva o motorhome ao Mar Vermelho. Confere cada papel e só sopra o apito depois de uma despedida em bom italiano.' },
+    curiosity: {
+      pt: 'Todo ano, em outubro, Fremantle benze os seus barcos de pesca. A festa foi trazida em 1948 por pescadores italianos, muitos deles de Molfetta, na Puglia, e de Capo d\'Orlando, na Sicília.',
+      it: 'Ogni anno, a ottobre, Fremantle benedice le sue barche da pesca. La festa è stata portata nel 1948 dai pescatori italiani, molti di loro di Molfetta, in Puglia, e di Capo d\'Orlando, in Sicilia.',
+    },
+  },
 }

@@ -1,0 +1,582 @@
+import type { Phase } from '../../types.ts'
+import { italianSense, why, x } from '../helpers.ts'
+
+// City 20: Sydney, the first stop in Australia. Landing, the big city and a night at the Opera
+// House: arts, shows, flights and streets.
+
+const s = italianSense('A2')
+
+export const phase20: Phase = {
+  id: 'it:a2:08',
+  number: 20,
+  cefr: 'A2',
+  city: 'Sydney',
+  region: 'Austrália',
+  arrival: 'O mapa deu um salto por cima do Pacífico, e o motorhome agora anda do lado esquerdo. À noite, o telhado de velas brancas acende: há ingresso para a ópera, e ela é em italiano.',
+  senses: [
+    // Verbs
+    s('applaudire', 'verb', {
+      definition: 'battere le mani per dire « bravo »',
+      definitionPt: 'bater palmas para dizer "bravo"',
+      translationPt: 'aplaudir', english: 'to applaud, to clap', topics: ['actions', 'music'],
+      examples: [
+        x('Il pubblico ____ in piedi.', 'applaude', 'O público aplaude de pé.'),
+        x('Abbiamo ____ per cinque minuti.', 'applaudito', 'Aplaudimos por cinco minutos.', 'pp'),
+        x('____ anche i camerieri!', 'Applaudivano', 'Até os garçons aplaudiam!', 'im'),
+      ],
+      explanation: why("Dois p, e sem -isc- no dia a dia: io **applaudo**. O aplauso é l'applauso."),
+    }),
+    s('recitare', 'verb', {
+      definition: 'fare una parte a teatro o in un film',
+      definitionPt: 'fazer um papel no teatro ou no cinema',
+      translationPt: 'atuar, representar', english: 'to act', topics: ['hobbies'],
+      examples: [
+        x('Mia cugina ____ in un piccolo teatro.', 'recita', 'Minha prima atua num pequeno teatro.'),
+        x('Da giovane ____ Shakespeare.', 'recitava', 'Quando jovem ele representava Shakespeare.', 'im'),
+        x('Hai ____ benissimo la parte del morto!', 'recitato', 'Você fez muito bem o papel do morto!', 'pp'),
+      ],
+      explanation: why('Não é só poesia: é **atuar**. Força no RÈ: io rè-cito.'),
+    }),
+    s('disegnare', 'verb', {
+      definition: 'fare una figura con la matita',
+      definitionPt: 'fazer uma figura com o lápis',
+      translationPt: 'desenhar', english: 'to draw', topics: ['hobbies'],
+      examples: [
+        x('____ il ponte su un tovagliolo.', 'Disegno', 'Desenho a ponte num guardanapo.'),
+        x("Un danese ha ____ l'Opera House.", 'disegnato', 'Um dinamarquês desenhou a Opera House.', 'pp'),
+        x('Da piccola ____ sui muri.', 'disegnavo', 'Quando pequena eu desenhava nas paredes.', 'im'),
+      ],
+      explanation: why('Com **di-** e gn: di-se-NHÀ-re.'),
+    }),
+    s('fotografare', 'verb', {
+      definition: 'fare una foto',
+      definitionPt: 'tirar uma foto',
+      translationPt: 'fotografar', english: 'to photograph', topics: ['hobbies'],
+      examples: [
+        x('I turisti ____ ogni gabbiano.', 'fotografano', 'Os turistas fotografam cada gaivota.'),
+        x("Ho ____ il porto all'alba.", 'fotografato', 'Fotografei o porto ao amanhecer.', 'pp'),
+        x('Non si può ____ lo spettacolo.', 'fotografare', 'Não se pode fotografar o espetáculo.', 'inf'),
+      ],
+      explanation: why('Conjugando, a força fica no TÒ: io fo-**TÒ**-gra-fo.'),
+    }),
+    s('registrare', 'verb', {
+      definition: 'conservare suoni o immagini con una macchina',
+      definitionPt: 'guardar sons ou imagens com um aparelho',
+      translationPt: 'gravar', english: 'to record', topics: ['hobbies', 'music'],
+      examples: [
+        x('Il gruppo ____ il disco a Sydney.', 'registra', 'A banda grava o disco em Sydney.'),
+        x('Ho ____ la voce del nonno.', 'registrato', 'Gravei a voz do vovô.', 'pp'),
+        x('____ un messaggio dopo il suono.', 'Registra', 'Grave uma mensagem depois do sinal.', 'i'),
+      ],
+      explanation: why('Falso amigo suave: som e vídeo, em italiano, se "registram": é **gravar**.'),
+    }),
+    s('creare', 'verb', {
+      definition: 'fare una cosa che prima non esisteva',
+      definitionPt: 'fazer uma coisa que antes não existia',
+      translationPt: 'criar', english: 'to create', topics: ['hobbies', 'actions'],
+      examples: [
+        x('Gli artisti ____ con poco.', 'creano', 'Os artistas criam com pouco.'),
+        x('Ha ____ un vestito di carta.', 'creato', 'Ela criou um vestido de papel.', 'pp'),
+        x('Un giorno ____ un gioco tutto mio.', 'creerò', 'Um dia vou criar um jogo só meu.', 'f'),
+      ],
+      explanation: why('Com **e**: cr**e**are. Criar filhos é crescere i figli; criar bichos, allevare.'),
+    }),
+    s('ammirare', 'verb', {
+      definition: 'guardare con piacere e rispetto',
+      definitionPt: 'olhar com prazer e respeito',
+      translationPt: 'admirar', english: 'to admire', topics: ['actions', 'feelings'],
+      examples: [
+        x('____ la baia dal traghetto.', 'Ammiriamo', 'Admiramos a baía da balsa.'),
+        x('Ti ____ per il tuo coraggio.', 'ammiro', 'Admiro você pela sua coragem.'),
+        x('Il re ____ i pittori italiani.', 'ammirava', 'O rei admirava os pintores italianos.', 'im'),
+      ],
+      explanation: why('O "dm" virou **mm**: ammirare, como amministrare (administrar).'),
+    }),
+    s('atterrare', 'verb', {
+      definition: "scendere a terra con l'aereo",
+      definitionPt: 'descer à terra com o avião',
+      translationPt: 'aterrissar, pousar', english: 'to land', topics: ['transport'],
+      antonym: ['decollare', 'decolar'],
+      examples: [
+        x('____ tra venti minuti.', 'Atterriamo', 'Pousamos daqui a vinte minutos.'),
+        x("L'aereo è ____ sotto la pioggia.", 'atterrato', 'O avião pousou debaixo de chuva.', 'pp'),
+        x('Quando ____, mandami un messaggio.', 'atterrerai', 'Quando você pousar, me mande uma mensagem.', 'f'),
+      ],
+      explanation: why('Tem **terra** dentro, com dois t e dois r.'),
+    }),
+    s('decollare', 'verb', {
+      definition: 'lasciare la terra e salire in cielo',
+      definitionPt: 'deixar o chão e subir ao céu',
+      translationPt: 'decolar', english: 'to take off', topics: ['transport'],
+      antonym: ['atterrare', 'pousar'],
+      examples: [
+        x("L'aereo ____ alle sei.", 'decolla', 'O avião decola às seis.'),
+        x("Siamo ____ con un'ora di ritardo.", 'decollati', 'Decolamos com uma hora de atraso.', 'pp'),
+        x('Mentre ____, la nonna pregava.', 'decollavamo', 'Enquanto a gente decolava, a vovó rezava.', 'im'),
+      ],
+      explanation: why('Um c e dois l: de**c**o**ll**are.'),
+    }),
+    s('parcheggiare', 'verb', {
+      definition: 'lasciare la macchina in un posto',
+      definitionPt: 'deixar o carro em um lugar',
+      translationPt: 'estacionar', english: 'to park', topics: ['transport'],
+      examples: [
+        x('Dove ____ il motorhome?', 'parcheggiamo', 'Onde estacionamos o motorhome?'),
+        x('Ho ____ davanti a un albero.', 'parcheggiato', 'Estacionei em frente a uma árvore.', 'pp'),
+        x('Qui non si può ____.', 'parcheggiare', 'Aqui não se pode estacionar.', 'inf'),
+      ],
+      explanation: why('De **parcheggio** (estacionamento), do inglês "park". O che soa "ke".'),
+    }),
+    s('esprimere', 'verb', {
+      definition: 'dire o mostrare quello che si sente',
+      definitionPt: 'dizer ou mostrar o que se sente',
+      translationPt: 'expressar', english: 'to express', topics: ['communication'],
+      examples: [
+        x('La musica ____ tutto senza parole.', 'esprime', 'A música expressa tudo sem palavras.'),
+        x('Non riesco a ____ la mia gioia!', 'esprimere', 'Não consigo expressar a minha alegria!', 'inf'),
+        x('Il quadro ____ una grande tristezza.', 'esprimeva', 'O quadro expressava uma grande tristeza.', 'im'),
+      ],
+      explanation: why('O particípio é **espresso**, como o café feito na hora, "expressamente" para você.'),
+    }),
+    s('organizzare', 'verb', {
+      definition: 'preparare tutto per una festa o un viaggio',
+      definitionPt: 'preparar tudo para uma festa ou viagem',
+      translationPt: 'organizar', english: 'to organize', topics: ['actions', 'work'],
+      examples: [
+        x('____ una cena sul terrazzo.', 'Organizziamo', 'Organizamos um jantar no terraço.'),
+        x('Chi ha ____ il concerto?', 'organizzato', 'Quem organizou o show?', 'pp'),
+        x("La scuola ____ una gita all'anno.", 'organizzava', 'A escola organizava uma excursão por ano.', 'im'),
+      ],
+      explanation: why('Dois z com som de "dz": or-ga-nid-**DZÀ**-re. "-izar" vira -izzare.'),
+    }),
+    s('iniziare', 'verb', {
+      definition: 'fare il primo passo di una cosa',
+      definitionPt: 'dar o primeiro passo de uma coisa',
+      translationPt: 'começar, iniciar', english: 'to start, to begin', topics: ['actions'],
+      synonyms: { cominciare: 'começar' },
+      antonym: ['finire', 'terminar'],
+      examples: [
+        x('Lo spettacolo ____ alle otto.', 'inizia', 'O espetáculo começa às oito.'),
+        x('Abbiamo ____ senza di te.', 'iniziato', 'Começamos sem você.', 'pp'),
+        x('A che ora ____ i fuochi?', 'iniziano', 'A que horas começam os fogos?'),
+      ],
+      explanation: why('Igual a **cominciare**. Com verbo, pede a: inizio **a** capire.'),
+    }),
+    s('terminare', 'verb', {
+      definition: 'arrivare alla fine',
+      definitionPt: 'chegar ao fim',
+      translationPt: 'terminar', english: 'to end, to finish', topics: ['actions'],
+      synonyms: { finire: 'terminar' },
+      antonym: ['iniziare', 'começar'],
+      examples: [
+        x('Il concerto ____ a mezzanotte.', 'termina', 'O show termina à meia-noite.'),
+        x('Hanno ____ i lavori sul ponte.', 'terminato', 'Terminaram as obras na ponte.', 'pp'),
+        x('Quando ____ la musica, usciremo.', 'terminerà', 'Quando a música terminar, vamos sair.', 'f'),
+      ],
+      explanation: why('Mais formal que **finire**. A estação final do metrô é il capolinea; a de Roma, Termini, vem das termas.'),
+    }),
+    s('accompagnare', 'verb', {
+      definition: 'andare con qualcuno',
+      definitionPt: 'ir com alguém',
+      translationPt: 'acompanhar', english: 'to accompany, to go with', topics: ['actions', 'people'],
+      examples: [
+        x('Ti ____ fino alla metropolitana.', 'accompagno', 'Acompanho você até o metrô.'),
+        x('Mi ha ____ mia sorella.', 'accompagnato', 'Minha irmã me acompanhou.', 'pp'),
+        x('Un pianoforte ____ la cantante.', 'accompagnava', 'Um piano acompanhava a cantora.', 'im'),
+      ],
+      explanation: why('Dois c, e gn no lugar do nosso nh: ak-kom-pa-**NHÀ**-re.'),
+    }),
+    // Small words
+    s('presso', 'preposition', {
+      definition: "vicino a un posto; nella casa o nell'ufficio di",
+      definitionPt: 'perto de um lugar; na casa ou no escritório de',
+      translationPt: 'junto a, em', english: 'at, near', topics: ['places'],
+      examples: [
+        x('Lavora ____ un teatro del centro.', 'presso', 'Trabalha num teatro do centro.', 'p', { wrong: ['durante', 'contro', 'fino'] }),
+        x('La mostra è ____ il porto.', 'presso', 'A exposição fica junto ao porto.', 'p', { wrong: ['durante', 'contro', 'fino'] }),
+        x('Abita ____ una famiglia australiana.', 'presso', 'Mora na casa de uma família australiana.', 'p', { wrong: ['durante', 'contro', 'fino'] }),
+      ],
+      explanation: why('Muito de **formulário** e e-mail: "presso l\'università" é "na universidade".'),
+    }),
+    s('recentemente', 'adverb', {
+      definition: 'da poco tempo',
+      definitionPt: 'há pouco tempo',
+      translationPt: 'recentemente', english: 'recently', topics: ['time'],
+      examples: [
+        x('Hanno riaperto il teatro ____.', 'recentemente', 'Reabriram o teatro recentemente.', 'pp'),
+        x('Hai visto un bel film, ____?', 'recentemente', 'Você viu algum filme bom recentemente?', 'pp'),
+        x('Ci siamo trasferiti ____.', 'recentemente', 'Nós nos mudamos recentemente.', 'pp'),
+      ],
+      explanation: why('O **-mente** funciona como em português: recente + mente. O ce soa "tche".'),
+    }),
+    s('assolutamente', 'adverb', {
+      definition: 'in ogni caso, senza dubbio',
+      definitionPt: 'em todo caso, sem dúvida',
+      translationPt: 'absolutamente, com certeza', english: 'absolutely', topics: ['communication'],
+      examples: [
+        x("Devi ____ vedere l'opera!", 'assolutamente', 'Você precisa ver a ópera de qualquer jeito!'),
+        x('È ____ vietato fumare.', 'assolutamente', 'É absolutamente proibido fumar.'),
+        x('Posso? — ____ sì!', 'Assolutamente', 'Posso? — Com certeza!'),
+      ],
+      explanation: why('O "bs" virou **ss**. Sozinho confunde: diga assolutamente **sì** ou assolutamente **no**.'),
+    }),
+    s('completamente', 'adverb', {
+      definition: 'del tutto, senza lasciare niente',
+      definitionPt: 'de todo, sem deixar nada',
+      translationPt: 'completamente', english: 'completely', topics: ['descriptions'],
+      examples: [
+        x('La sala era ____ buia.', 'completamente', 'A sala estava completamente escura.', 'im'),
+        x('Ho ____ dimenticato i biglietti!', 'completamente', 'Esqueci completamente os ingressos!', 'pp'),
+        x('Il teatro è ____ nuovo.', 'completamente', 'O teatro é completamente novo.'),
+      ],
+      explanation: why('Igualzinho ao português. Mais falado: **del tutto**.'),
+    }),
+    s('anzi', 'conjunction', {
+      definition: 'parola per correggere quello che ho appena detto',
+      definitionPt: 'palavra para corrigir o que acabei de dizer',
+      translationPt: 'aliás, pelo contrário', english: 'on the contrary, or rather', topics: ['communication'],
+      examples: [
+        x('Non è brutto, ____, è bellissimo!', 'anzi', 'Não é feio, pelo contrário, é lindo!', 'p', { wrong: ['poiché', 'perciò', 'finché'] }),
+        x('Prendo un tè. ____, no: un caffè.', 'Anzi', 'Quero um chá. Aliás, não: um café.', 'p', { wrong: ['Poiché', 'Perciò', 'Finché'] }),
+        x('Non disturbi, ____!', 'anzi', 'Você não incomoda, pelo contrário!', 'p', { wrong: ['poiché', 'perciò', 'finché'] }),
+      ],
+      explanation: why('Palavrinha muito italiana: **muda de ideia** no meio da frase. O z soa "ts".'),
+    }),
+    // Nouns
+    s('arte', 'noun', {
+      definition: 'pittura, musica, teatro e tutto quello che crea bellezza',
+      definitionPt: 'pintura, música, teatro e tudo o que cria beleza',
+      translationPt: 'arte', english: 'art', gender: 'f', topics: ['hobbies'],
+      examples: [
+        x("L'____ non serve a niente, e per questo serve.", 'arte', 'A arte não serve para nada, e por isso serve.'),
+        x("Studia storia dell'____ a Firenze.", 'arte', 'Estuda história da arte em Florença.'),
+        x('Il teatro unisce molte ____.', 'arti', 'O teatro une muitas artes.'),
+      ],
+      explanation: why("Fazer pizza também é: **l'arte** del pizzaiolo é Patrimônio da Unesco."),
+    }),
+    s('artista', 'noun', {
+      definition: 'persona che dipinge, canta o recita',
+      definitionPt: 'pessoa que pinta, canta ou atua',
+      translationPt: 'artista', english: 'artist', gender: 'm', topics: ['hobbies', 'people'],
+      examples: [
+        x("L'____ saluta il pubblico.", 'artista', 'O artista cumprimenta o público.'),
+        x('Molti ____ vivono in questo quartiere.', 'artisti', 'Muitos artistas moram neste bairro.'),
+        x('Un ____ di strada suona la fisarmonica.', 'artista', 'Um artista de rua toca sanfona.'),
+      ],
+      explanation: why('Vale para ele e ela no singular. No plural se separam: gli **artisti**, le **artiste**.'),
+    }),
+    s('attore', 'noun', {
+      definition: 'uomo che recita',
+      definitionPt: 'homem que atua',
+      translationPt: 'ator', english: 'actor', gender: 'm', topics: ['hobbies', 'people'],
+      examples: [
+        x("L'____ ha dimenticato la sua parte!", 'attore', 'O ator esqueceu a sua fala!', 'pp'),
+        x('Gli ____ salutano dal palco.', 'attori', 'Os atores cumprimentam do palco.'),
+        x("Da bambina volevo fare l'____.", 'attrice', 'Quando menina eu queria ser atriz.', 'im'),
+      ],
+      explanation: why('O "ct" virou **tt**: attore. O feminino é attrice.'),
+    }),
+    s('palco', 'noun', {
+      definition: 'posto alto dove si canta o si recita',
+      definitionPt: 'lugar alto onde se canta ou se atua',
+      translationPt: 'palco', english: 'stage', gender: 'm', topics: ['hobbies', 'places'],
+      examples: [
+        x('La cantante sale sul ____.', 'palco', 'A cantora sobe no palco.'),
+        x("Sul ____ c'erano solo due sedie.", 'palco', 'No palco havia só duas cadeiras.', 'im'),
+        x('Hanno montato tre ____ nel parco.', 'palchi', 'Montaram três palcos no parque.', 'pp'),
+      ],
+      explanation: why('O do teatro também se chama **palcoscenico**. Un palco, no teatro antigo, é o camarote!'),
+    }),
+    s('pubblico', 'noun', {
+      definition: 'le persone che guardano uno spettacolo',
+      definitionPt: 'as pessoas que veem um espetáculo',
+      translationPt: 'público', english: 'audience', gender: 'm', topics: ['hobbies', 'people'],
+      examples: [
+        x('Il ____ ride alla prima scena.', 'pubblico', 'O público ri na primeira cena.'),
+        x("C'era poco ____, ma molto caldo.", 'pubblico', 'Havia pouco público, mas muito caloroso.', 'im'),
+        x('Parlare in ____ mi fa paura.', 'pubblico', 'Falar em público me dá medo.'),
+      ],
+      explanation: why('Dois b: PÚB-bli-co. Como adjetivo, **pubblico** é o contrário de privato.'),
+    }),
+    s('spettacolo', 'noun', {
+      definition: 'quello che si vede a teatro o in TV',
+      definitionPt: 'o que se vê no teatro ou na TV',
+      translationPt: 'espetáculo, show', english: 'show', gender: 'm', topics: ['hobbies'],
+      examples: [
+        x('Lo ____ dura tre ore.', 'spettacolo', 'O espetáculo dura três horas.'),
+        x('Che ____, quel tramonto!', 'spettacolo', 'Que espetáculo, aquele pôr do sol!'),
+        x("Gli ____ all'aperto sono gratis.", 'spettacoli', 'Os shows ao ar livre são grátis.'),
+      ],
+      explanation: why('Começa com s + consoante: **lo** spettacolo, **uno** spettacolo. Força no TÀ.'),
+    }),
+    s('concerto', 'noun', {
+      definition: 'spettacolo di musica',
+      definitionPt: 'espetáculo de música',
+      translationPt: 'show (de música), concerto', english: 'concert', gender: 'm', topics: ['music'],
+      examples: [
+        x('Il ____ è tutto esaurito.', 'concerto', 'O show está esgotado.'),
+        x('Andavamo ai ____ senza soldi.', 'concerti', 'A gente ia aos shows sem dinheiro.', 'im'),
+        x('Dopo il ____ mangiamo qualcosa?', 'concerto', 'Depois do show comemos alguma coisa?'),
+      ],
+      explanation: why('Rock ou Vivaldi, tudo é **concerto**. Nada a ver com "conserto" (riparazione).'),
+    }),
+    s('orchestra', 'noun', {
+      definition: 'grande gruppo di musicisti',
+      definitionPt: 'grande grupo de músicos',
+      translationPt: 'orquestra', english: 'orchestra', gender: 'f', topics: ['music'],
+      examples: [
+        x("L'____ prova da due ore.", 'orchestra', 'A orquestra ensaia há duas horas.'),
+        x("Suono il violino in un'____.", 'orchestra', 'Toco violino em uma orquestra.'),
+        x('Le ____ italiane sono in tournée.', 'orchestre', 'As orquestras italianas estão em turnê.'),
+      ],
+      explanation: why('O ch soa "k": or-**KÈ**-stra.'),
+    }),
+    s('strumento', 'noun', {
+      definition: 'cosa che si usa per fare musica o per lavorare',
+      definitionPt: 'coisa que se usa para fazer música ou para trabalhar',
+      translationPt: 'instrumento', english: 'instrument', gender: 'm', topics: ['music'],
+      examples: [
+        x('Che ____ suoni?', 'strumento', 'Que instrumento você toca?'),
+        x('Gli ____ viaggiano in valigie speciali.', 'strumenti', 'Os instrumentos viajam em malas especiais.'),
+        x("Lo ____ più grande è l'organo.", 'strumento', 'O maior instrumento é o órgão.'),
+      ],
+      explanation: why('Sem o "in": **strumento**, com lo e uno.'),
+    }),
+    s('chitarra', 'noun', {
+      definition: 'ha sei corde e si suona con le dita',
+      definitionPt: 'tem seis cordas e se toca com os dedos',
+      translationPt: 'violão, guitarra', english: 'guitar', gender: 'f', topics: ['music'],
+      examples: [
+        x('Porto sempre la ____ in viaggio.', 'chitarra', 'Levo sempre o violão nas viagens.'),
+        x("La ____ del nonno ha cent'anni.", 'chitarra', 'O violão do vovô tem cem anos.'),
+        x('Sul muro ci sono sei ____.', 'chitarre', 'Na parede há seis violões.'),
+      ],
+      explanation: why('É o **violão**. A guitarra elétrica é la chitarra elettrica.'),
+    }),
+    s('violino', 'noun', {
+      definition: 'piccolo strumento con quattro corde, si suona sulla spalla',
+      definitionPt: 'pequeno instrumento de quatro cordas, toca-se no ombro',
+      translationPt: 'violino', english: 'violin', gender: 'm', topics: ['music'],
+      examples: [
+        x('Il ____ piange, il tamburo ride.', 'violino', 'O violino chora, o tambor ri.'),
+        x('Il mio vicino studia il ____. Povero me!', 'violino', 'Meu vizinho estuda violino. Pobre de mim!'),
+        x('I ____ di Cremona sono i migliori.', 'violini', 'Os violinos de Cremona são os melhores.'),
+      ],
+      explanation: why('O Stradivarius nasceu em Cremona. Violão **não** é violone: é chitarra.'),
+    }),
+    s('pianoforte', 'noun', {
+      definition: 'grande strumento con tasti bianchi e neri',
+      definitionPt: 'grande instrumento de teclas brancas e pretas',
+      translationPt: 'piano', english: 'piano', gender: 'm', topics: ['music'],
+      examples: [
+        x('Il ____ non passa dalla porta!', 'pianoforte', 'O piano não passa pela porta!'),
+        x('Mia zia dava lezioni di ____.', 'pianoforte', 'Minha tia dava aulas de piano.', 'im'),
+        x('Nella scuola ci sono tre ____.', 'pianoforti', 'Na escola há três pianos.'),
+      ],
+      explanation: why('Nome completo: **piano** (baixo) + **forte** (alto), porque toca dos dois jeitos.'),
+    }),
+    s('quadro', 'noun', {
+      definition: 'dipinto da appendere al muro',
+      definitionPt: 'pintura para pendurar na parede',
+      translationPt: 'quadro', english: 'painting, picture', gender: 'm', topics: ['hobbies'],
+      examples: [
+        x('Il ____ vale più della casa.', 'quadro', 'O quadro vale mais que a casa.'),
+        x('Nel museo ci sono ____ aborigeni.', 'quadri', 'No museu há quadros aborígenes.'),
+        x('Ho comprato un ____ al mercato.', 'quadro', 'Comprei um quadro na feira.', 'pp'),
+      ],
+      explanation: why('É o de pintura. O quadro da escola é **la lavagna**.'),
+    }),
+    s('mostra', 'noun', {
+      definition: 'quadri, foto o oggetti da vedere in un museo',
+      definitionPt: 'quadros, fotos ou objetos para ver em um museu',
+      translationPt: 'exposição', english: 'exhibition', gender: 'f', topics: ['hobbies'],
+      examples: [
+        x('La ____ chiude domenica.', 'mostra', 'A exposição fecha no domingo.'),
+        x('Avete visto la ____ di Caravaggio?', 'mostra', 'Vocês viram a exposição de Caravaggio?', 'pp'),
+        x('Il museo prepara due nuove ____.', 'mostre', 'O museu prepara duas novas exposições.'),
+      ],
+      explanation: why('De mostrare. A Bienal de cinema de Veneza se chama **la Mostra**.'),
+    }),
+    s('opera', 'noun', {
+      definition: 'teatro cantato; anche, lavoro di un artista',
+      definitionPt: 'teatro cantado; também, trabalho de um artista',
+      translationPt: 'ópera; obra', english: 'opera; work', gender: 'f', topics: ['music', 'hobbies'],
+      examples: [
+        x("Stasera c'è un'____ di Puccini.", 'opera', 'Hoje à noite tem uma ópera de Puccini.'),
+        x('È la sua ____ più famosa.', 'opera', 'É a sua obra mais famosa.'),
+        x('Le ____ di Verdi sono tristissime.', 'opere', 'As óperas de Verdi são tristíssimas.'),
+      ],
+      explanation: why('Vem do latim "trabalhos": por isso é **obra** e ópera ao mesmo tempo.'),
+    }),
+    s('successo', 'noun', {
+      definition: 'quando una cosa va molto bene e piace a tutti',
+      definitionPt: 'quando uma coisa vai muito bem e agrada a todos',
+      translationPt: 'sucesso', english: 'success', gender: 'm', topics: ['work', 'hobbies'],
+      examples: [
+        x('Lo spettacolo è un ____!', 'successo', 'O espetáculo é um sucesso!'),
+        x('La canzone ha avuto un grande ____.', 'successo', 'A música fez um grande sucesso.', 'pp'),
+        x('I suoi ____ sono in ogni radio.', 'successi', 'Os sucessos dela estão em todas as rádios.'),
+      ],
+      explanation: why('Usa **avere**: avere successo (fazer sucesso). Também é o particípio de succedere.'),
+    }),
+    s('volo', 'noun', {
+      definition: 'viaggio in aereo',
+      definitionPt: 'viagem de avião',
+      translationPt: 'voo', english: 'flight', gender: 'm', topics: ['transport'],
+      examples: [
+        x('Il ____ da Santiago dura tredici ore.', 'volo', 'O voo de Santiago dura treze horas.'),
+        x('Hanno cancellato il nostro ____!', 'volo', 'Cancelaram o nosso voo!', 'pp'),
+        x('I ____ di notte costano meno.', 'voli', 'Os voos noturnos custam menos.'),
+      ],
+      explanation: why('Também é o voo dos pássaros. Entender **al volo** é pegar no ar.'),
+    }),
+    s('pilota', 'noun', {
+      definition: 'persona che guida un aereo o una macchina da corsa',
+      definitionPt: 'pessoa que dirige um avião ou carro de corrida',
+      translationPt: 'piloto', english: 'pilot', gender: 'm', topics: ['transport', 'people'],
+      examples: [
+        x('Il ____ parla, ma non si capisce niente.', 'pilota', 'O piloto fala, mas não se entende nada.'),
+        x('Suo padre era ____ di aerei.', 'pilota', 'O pai dela era piloto de avião.', 'im'),
+        x('I ____ dormono in questo albergo.', 'piloti', 'Os pilotos dormem neste hotel.'),
+      ],
+      explanation: why('Acaba em -a, mesmo para homem: **il pilota**, i piloti. Força no LÒ.'),
+    }),
+    s('passeggero', 'noun', {
+      definition: 'persona che viaggia in aereo, in treno o in nave',
+      definitionPt: 'pessoa que viaja de avião, trem ou navio',
+      translationPt: 'passageiro', english: 'passenger', gender: 'm', topics: ['transport', 'people'],
+      examples: [
+        x('Un ____ ha perso il passaporto.', 'passeggero', 'Um passageiro perdeu o passaporte.', 'pp'),
+        x("I ____ applaudono dopo l'atterraggio.", 'passeggeri', 'Os passageiros aplaudem depois do pouso.'),
+        x('La ____ accanto a me russava.', 'passeggera', 'A passageira ao meu lado roncava.', 'im', { wrong: ['valigia', 'lettera', 'nuvola'] }),
+      ],
+      explanation: why('Sem i depois do gg: pas-sed-**DJÈ**-ro.'),
+    }),
+    s('ritorno', 'noun', {
+      definition: 'viaggio per rientrare a casa',
+      definitionPt: 'viagem para voltar para casa',
+      translationPt: 'volta, retorno', english: 'return', gender: 'm', topics: ['transport'],
+      antonym: ['andata', 'ida'],
+      examples: [
+        x('Il ____ è sempre più corto.', 'ritorno', 'A volta é sempre mais curta.'),
+        x('Al ____ passiamo dal mercato.', 'ritorno', 'Na volta passamos na feira.'),
+        x('Aspettavamo il suo ____.', 'ritorno', 'Esperávamos a volta dele.', 'im'),
+      ],
+      explanation: why('Na bilheteria: **solo andata** ou andata e ritorno.'),
+    }),
+    s('metropolitana', 'noun', {
+      definition: 'treno che va sotto la città',
+      definitionPt: 'trem que anda debaixo da cidade',
+      translationPt: 'metrô', english: 'subway, metro', gender: 'f', topics: ['transport'],
+      examples: [
+        x('La ____ passa ogni tre minuti.', 'metropolitana', 'O metrô passa a cada três minutos.'),
+        x('Prendiamo la ____ fino al ponte.', 'metropolitana', 'Pegamos o metrô até a ponte.'),
+        x('Nella ____ nessuno parla.', 'metropolitana', 'No metrô ninguém fala.'),
+      ],
+      explanation: why('Comprida: no dia a dia é **la metro**, feminina, porque é la metropolitana.'),
+    }),
+    s('grattacielo', 'noun', {
+      definition: 'palazzo altissimo',
+      definitionPt: 'prédio altíssimo',
+      translationPt: 'arranha-céu', english: 'skyscraper', gender: 'm', topics: ['places'],
+      examples: [
+        x('Dal ____ le barche sembrano giocattoli.', 'grattacielo', 'Do arranha-céu os barcos parecem brinquedos.'),
+        x('I ____ nascondono il sole.', 'grattacieli', 'Os arranha-céus escondem o sol.'),
+        x('Lavora in un ____ di vetro.', 'grattacielo', 'Trabalha num arranha-céu de vidro.'),
+      ],
+      explanation: why('**Gratta + cielo**: "coça-céu". Igual ao nosso arranha-céu.'),
+    }),
+    s('semaforo', 'noun', {
+      definition: 'luce rossa, gialla e verde per le macchine',
+      definitionPt: 'luz vermelha, amarela e verde para os carros',
+      translationPt: 'semáforo, sinal', english: 'traffic light', gender: 'm', topics: ['transport', 'places'],
+      examples: [
+        x('Gira a destra dopo il ____.', 'semaforo', 'Vire à direita depois do sinal.', 'i'),
+        x('Il ____ per i pedoni canta!', 'semaforo', 'O sinal dos pedestres canta!'),
+        x('Su questa strada ci sono dieci ____.', 'semafori', 'Nesta rua há dez sinais.'),
+      ],
+      explanation: why('Força no MÀ: se-**MÀ**-fo-ro, como em português.'),
+    }),
+    // Adjectives
+    s('artistico', 'adjective', {
+      definition: 'che riguarda la pittura, la musica o il teatro',
+      definitionPt: 'que diz respeito à pintura, à música ou ao teatro',
+      translationPt: 'artístico', english: 'artistic', topics: ['hobbies', 'descriptions'],
+      examples: [
+        x('Il quartiere ha una vita ____ ricca.', 'artistica', 'O bairro tem uma vida artística rica.'),
+        x('Ha studiato in un liceo ____.', 'artistico', 'Ela estudou numa escola de artes.', 'pp'),
+        x('I suoi talenti ____ sono tanti.', 'artistici', 'Os talentos artísticos dela são muitos.'),
+      ],
+      explanation: why('O plural masculino amolece: **artistici**, com "tchi".'),
+    }),
+    s('musicale', 'adjective', {
+      definition: 'che riguarda le canzoni e i suoni',
+      definitionPt: 'que diz respeito às canções e aos sons',
+      translationPt: 'musical', english: 'musical', topics: ['music', 'descriptions'],
+      examples: [
+        x('Che strumento ____ è questo?', 'musicale', 'Que instrumento musical é este?'),
+        x('Abbiamo gusti ____ diversi.', 'musicali', 'Temos gostos musicais diferentes.'),
+        x('La sua voce è molto ____.', 'musicale', 'A voz dela é muito musical.'),
+      ],
+      explanation: why('O teatro musical também se diz **il musical**, em inglês.'),
+    }),
+    s('classico', 'adjective', {
+      definition: 'antico e bello, che non passa di moda',
+      definitionPt: 'antigo e bonito, que não sai de moda',
+      translationPt: 'clássico', english: 'classic, classical', topics: ['descriptions', 'music'],
+      antonym: ['moderno', 'moderno'],
+      examples: [
+        x('Ascolto musica ____ quando cucino.', 'classica', 'Ouço música clássica quando cozinho.'),
+        x('È un film ____ degli anni Cinquanta.', 'classico', 'É um filme clássico dos anos cinquenta.'),
+        x('Preferisco i vestiti ____.', 'classici', 'Prefiro as roupas clássicas.'),
+      ],
+      explanation: why('Dois s: clàs-si-co. O **liceo classico** ensina latim e grego.'),
+    }),
+    s('meraviglioso', 'adjective', {
+      definition: 'molto, molto bello',
+      definitionPt: 'muito, muito bonito',
+      translationPt: 'maravilhoso', english: 'wonderful, marvelous', topics: ['descriptions'],
+      synonyms: { bellissimo: 'lindíssimo' },
+      examples: [
+        x('Che voce ____!', 'meravigliosa', 'Que voz maravilhosa!'),
+        x('Abbiamo passato una serata ____.', 'meravigliosa', 'Passamos uma noite maravilhosa.', 'pp'),
+        x('I colori della baia sono ____.', 'meravigliosi', 'As cores da baía são maravilhosas.'),
+      ],
+      explanation: why('Troque o a por **e**: m**e**raviglia, m**e**raviglioso.'),
+    }),
+    s('internazionale', 'adjective', {
+      definition: 'di molti Paesi',
+      definitionPt: 'de muitos países',
+      translationPt: 'internacional', english: 'international', topics: ['descriptions', 'places'],
+      examples: [
+        x("L'aeroporto ____ è a sud.", 'internazionale', 'O aeroporto internacional fica ao sul.'),
+        x('Sydney è una città ____.', 'internazionale', 'Sydney é uma cidade internacional.'),
+        x('I voli ____ partono da qui.', 'internazionali', 'Os voos internacionais saem daqui.'),
+      ],
+      explanation: why('"-cional" vira **-zionale**: nazionale, tradizionale.'),
+    }),
+    s('straordinario', 'adjective', {
+      definition: 'molto diverso dal normale, più bello o più grande',
+      definitionPt: 'muito diferente do normal, mais bonito ou maior',
+      translationPt: 'extraordinário', english: 'extraordinary', topics: ['descriptions'],
+      antonym: ['normale', 'normal'],
+      examples: [
+        x('Il tenore ha una voce ____.', 'straordinaria', 'O tenor tem uma voz extraordinária.'),
+        x('Ha una memoria ____.', 'straordinaria', 'Ela tem uma memória extraordinária.'),
+        x('Che talenti ____!', 'straordinari', 'Que talentos extraordinários!'),
+      ],
+      explanation: why('"Extra" vira **stra-**, que também aumenta: strapieno (lotadíssimo). No trabalho, lo straordinario é a hora extra.'),
+    }),
+    s('vario', 'adjective', {
+      definition: 'non tutti uguali, di molti tipi',
+      definitionPt: 'nem todos iguais, de muitos tipos',
+      translationPt: 'variado, vários', english: 'various, varied', topics: ['descriptions', 'communication'],
+      examples: [
+        x('La cucina di Sydney è molto ____.', 'varia', 'A cozinha de Sydney é muito variada.'),
+        x('Ho ____ amici italiani qui.', 'vari', 'Tenho vários amigos italianos aqui.'),
+        x('Vende frutta di ____ specie.', 'varie', 'Vende frutas de várias espécies.'),
+      ],
+      explanation: why('Antes do nome é "vários"; depois, "**variado**": un menù vario.'),
+    }),
+  ],
+}

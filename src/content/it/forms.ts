@@ -13,10 +13,10 @@ const PLURAL: Record<string, string> = {
   mano: 'mani', dio: 'dei', bue: 'buoi', tempio: 'templi', ala: 'ali', arma: 'armi', moglie: 'mogli', superficie: 'superfici', zio: 'zii', addio: 'addii',
   // -co and -go with the stress on the syllable before: amici, not "amichi".
   amico: 'amici', nemico: 'nemici', greco: 'greci', porco: 'porci', antico: 'antichi', fico: 'fichi', carico: 'carichi', incarico: 'incarichi', asparago: 'asparagi', allergia: 'allergie', energia: 'energie',
-  farmacia: 'farmacie', bugia: 'bugie', camicia: 'camicie', ciliegia: 'ciliegie', belga: 'belgi',
+  farmacia: 'farmacie', bugia: 'bugie', camicia: 'camicie', ciliegia: 'ciliegie', belga: 'belgi', nostalgia: 'nostalgie',
 }
 /** Words that never change: short ones (foto, moto), foreign ones and colours that come from a thing. */
-const INVARIABLE = new Set(['foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza'])
+const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza'])
 
 /** Plural: casa → case, libro → libri, amica → amiche, città → città; stazione di servizio → stazioni di servizio. */
 export function italianPlural(word: string, gender: Gender | undefined = genderOf(word)): string {
@@ -40,7 +40,7 @@ export function italianPlural(word: string, gender: Gender | undefined = genderO
 }
 
 /** Nouns used only in the singular. */
-export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele', 'frutta', 'uva', 'riso', 'benzina'])
+export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 'salute', 'pace', 'sangue', 'latte', 'pane', 'burro', 'miele', 'frutta', 'uva', 'riso', 'benzina', 'coraggio', 'rabbia', 'pepe', 'agricoltura', 'povertà', 'tosse', 'calore', 'rispetto', 'pubblico'])
 /** Nouns used only in the plural. */
 export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze'])
 
@@ -48,6 +48,7 @@ export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'f
 const FEMININE: Record<string, string> = {
   amico: 'amica', ragazzo: 'ragazza', bambino: 'bambina', figlio: 'figlia', nonno: 'nonna', zio: 'zia', cugino: 'cugina', signore: 'signora', professore: 'professoressa', studente: 'studentessa',
   dottore: 'dottoressa', attore: 'attrice', gatto: 'gatta', vicino: 'vicina', italiano: 'italiana', brasiliano: 'brasiliana', cameriere: 'cameriera', collega: 'collega', turista: 'turista',
+  sposo: 'sposa', cognato: 'cognata', gemello: 'gemella', passeggero: 'passeggera', operaio: 'operaia', impiegato: 'impiegata', infermiere: 'infermiera', entrambi: 'entrambe',
 }
 
 /** Feminine of an adjective, the same word when it doesn't change: nuovo → nuova, grande → grande. */
@@ -224,8 +225,8 @@ export function theOf(noun: string, gender: Gender | undefined, plural = false):
   if (start === 'vowel') return `l'${noun}`
   return `${gender === 'f' ? 'la' : start === 'strong' ? 'lo' : 'il'} ${noun}`
 }
-/** The noun in the plural with its article: gli amici, le uova. */
-export const thePlural = (noun: string, gender: Gender | undefined): string => theOf(italianPlural(noun, gender), ODD_PLURAL.has(noun) ? 'f' : gender, true)
+/** The noun in the plural with its article: gli amici, le uova, and the odd one out, gli dei. */
+export const thePlural = (noun: string, gender: Gender | undefined): string => noun === 'dio' ? 'gli dei' : theOf(italianPlural(noun, gender), ODD_PLURAL.has(noun) ? 'f' : gender, true)
 
 /** The noun with un, uno, una or un', which show the gender that "l'" hides. */
 export function withArticle(noun: string, gender: Gender | undefined): string {

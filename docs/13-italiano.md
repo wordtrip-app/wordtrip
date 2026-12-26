@@ -2,8 +2,8 @@
 
 Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
 espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código, o roteiro das 80 cidades e o trecho A1 completo (cidades 1 a 12, 600 palavras, com a Aduana da ponte de São Borja)**,
-só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+código, o roteiro das 80 cidades e os trechos A1 e A2 completos (cidades 1 a 24, 1.200 palavras, com as Aduanas da ponte de
+São Borja e do porto de Fremantle)**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -48,7 +48,7 @@ só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e 
 |---|---|
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/it) de cada cidade, fiscais das Aduanas, Chefão Final |
-| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `italianSense('A1')`, `x(...)`, `why(...)` e `block(...)` de `helpers.ts` |
+| `phases/NN-*.ts` | as 50 palavras de cada cidade, com `italianSense('A1')`, `x(...)`, `why(...)` e `block(...)` de `helpers.ts`; nas cidades 22 a 24, também 5 frases do dia a dia, com `italianPhrase('A2')` |
 | `verbs.ts` | conjugador: regras dos regulares e, por verbo, só o que foge delas |
 | `forms.ts`, `formRows.ts` | plural, feminino, artigos, formas antes do substantivo (bel, buon) e a tabela de formas do card |
 | `elision.ts` | lo → l', dove → dov'; que começo de palavra cada artigo pede (il, lo, l') |
@@ -60,6 +60,8 @@ só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e 
   dividem a base do id: se a classe for a mesma, a segunda leva `n: 2`.
 - **Card:** definição simples em italiano (sem a resposta), tradução, 3 frases em pessoas ou formas diferentes, sinônimos e
   antônimo com a tradução, `gender` nos substantivos, `english` e a Explicação.
+- **Frase do dia a dia** (`phrases` da cidade, id `it:phr:<frase>`): quando se usa, tradução, inglês, uma frase com a lacuna em
+  uma palavra e as três opções erradas escritas à mão. São 5 em cada uma das três últimas cidades do A2, como no francês.
 - **Tempos das frases** (último valor do `x`): `p` presente, `pp` passato prossimo, `im` imperfetto, `f` futuro,
   `i` imperativo, `inf` infinito, `c` condizionale, `s` congiuntivo.
 - **Artigo na frase:** ele não pode entregar a resposta. As opções erradas pedem o mesmo artigo (depois de `lo ____`, só
@@ -74,6 +76,7 @@ só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e 
    O primeiro lista as palavras que o Wikcionário não tem, para conferir à mão. O que ele errar entra em `OVERRIDES`, no script.
    Uma grafia tem um IPA só: `legge` sai como a lei (ˈleddʒe) também na tabela do verbo leggere.
 5. Leia as opções erradas sorteadas: se uma também serve, ou se o número entrega a resposta (`due film`), escreva `wrong` no `x`.
+   Conjunções, preposições e pronomes levam `wrong` sempre: sorteados, eles servem na frase com frequência.
 6. Rode os testes (`it/italian.test.ts`).
 
 ## Resposta digitada (`src/study/italianAnswer.ts`)
@@ -109,5 +112,5 @@ só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e 
 
 ## O que falta
 
-cidades 13 a 80 (A2, B1, B2), com as Aduanas do A2 e do B1 e o Chefão Final · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+cidades 25 a 80 (B1, B2), com a Aduana do B1 e o Chefão Final · lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

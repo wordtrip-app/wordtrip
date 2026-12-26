@@ -24,6 +24,7 @@ const ONE_LETTER_WORDS = new Set([
   'rosa', 'rose', 'moto', 'camino', 'sono', 'cane', 'cani', 'polo', 'poli', 'velo', 'beve', 'eco', 'lego', 'mese', 'mesi', 'cade', 'dona', 'doni', 'coro', 'cori', 'sera', 'vale', 'tono', 'toni', 'fumo',
   'coma', 'ala', 'ali', 'cola', 'rito', 'dita', 'mola', 'sano', 'regia', 'bara', 'bare', 'baro', 'vene', 'vano', 'vani', 'topo', 'tori', 'toro', 'gala', 'pacato', 'steso',
   'tura', 'bruto', 'bruti', 'bruta', 'scopo', 'pani', 'papa', 'mica', 'speso', 'basi', 'mete', 'nota', 'noti', 'ani', 'ano', 'soma', 'some', 'molo', 'alla',
+  'stela', 'tufo', 'feta', 'oso', 'osa', 'osi', 'loto', 'fata',
 ])
 
 /** The accent is missing, wrong or typed as an apostrophe (citta'), unless that makes another real word or form (parlo, parlò). */
