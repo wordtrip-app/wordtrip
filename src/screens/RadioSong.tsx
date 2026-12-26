@@ -1,4 +1,7 @@
-import { openAtTop } from '../components/scrollToReveal.ts'
+import { DeckArtBoss, DeckArtCover } from '../components/DeckArt.tsx'
+import { deckArtPicture } from '../components/pictures.ts'
+import ResultTitle from '../components/ResultTitle.tsx'
+import { deckBoss } from '../deck/deckArt.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -78,7 +81,7 @@ export default function RadioSong() {
     const missed = answers.filter((a) => a.check === 'wrong')
     return (
       <section className="screen">
-        <h1 ref={openAtTop}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</h1>
+        <ResultTitle picture={dev ? deckArtPicture('radio', words.length, true) : null} name={deckBoss('radio', words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
           <p><strong>{result.correct}</strong> de {answers.length} acertos ({Math.round((result.correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />
@@ -117,7 +120,7 @@ export default function RadioSong() {
     return (
       <BossQuestionCard
         key={answers.length}
-        title={`Mini chefão · ${song.name}`}
+        title={`${dev ? deckBoss('radio', words.length).name : 'Mini chefão'} · ${song.name}`}
         icon="🎤"
         question={questions[answers.length]}
         number={answers.length + 1}
@@ -135,7 +138,7 @@ export default function RadioSong() {
   return (
     <section className="screen">
       <p className="eyebrow">📻 {genre.icon} {genre.name}{song.song.artist && ` · ${song.song.artist}`}</p>
-      <h1>{song.name}</h1>
+      {dev ? <DeckArtCover family="radio" cards={words.length} name={song.name} /> : <h1>{song.name}</h1>}
       <p className="muted">{song.song.titlePt && `${song.song.titlePt} · `}{words.length} cards · {song.song.verses.length} versos</p>
       <div className="card">
         <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
@@ -147,6 +150,7 @@ export default function RadioSong() {
 
       <div className="card">
         <h2>🎤 Mini chefão{medal && ` · ${medal}`}{best !== undefined && ` ${Math.round(best * 100)}%`}</h2>
+        {dev && <DeckArtBoss family="radio" cards={words.length} beaten={beaten} />}
         {beaten ? (
           <p>🥇 Você venceu o mini chefão desta música.</p>
         ) : (

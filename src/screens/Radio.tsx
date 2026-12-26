@@ -1,5 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
+import { DeckArtThumb } from '../components/DeckArt.tsx'
+import { useDevMode } from '../dev.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import { db } from '../db/db.ts'
 import { COURSE } from '../language.ts'
@@ -8,6 +10,7 @@ import { stationsOf } from '../radio/radio.ts'
 
 /** "Rádio": the learner's songs, one station per genre, then artist and title alphabetically. */
 export default function Radio() {
+  const dev = useDevMode()
   const songs = useLiveQuery(async () => {
     const all = await db.detours.toArray()
     const entries = await db.explorer.where('detourId').above(0).toArray()
@@ -70,7 +73,8 @@ export default function Radio() {
                     {a.songs.map((s) => (
                       <li key={s.id}>
                         <Link to={`/radio/${s.id}`} className="row-between">
-                          <span>{s.title}{s.titlePt && <span className="muted"> · {s.titlePt}</span>}</span>
+                          {dev && <DeckArtThumb family="radio" cards={s.cards} />}
+                          <span className="grow">{s.title}{s.titlePt && <span className="muted"> · {s.titlePt}</span>}</span>
                           <span className="muted">{s.cards}{s.medal && ` · ${s.medal}`}</span>
                         </Link>
                       </li>

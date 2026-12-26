@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { SchoolIcon } from '../components/MotorhomeIcon.tsx'
 import { HomeAvatar } from '../components/Traveler.tsx'
 import { Link } from 'react-router-dom'
+import Flag from '../components/Flag.tsx'
 import Info, { InfoIcon } from '../components/Info.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
 import StreakCalendar from '../components/StreakCalendar.tsx'
@@ -111,7 +112,7 @@ export default function Home() {
         {dev && trip?.profile ? (
           <div className="home-profile">
             <HomeAvatar profile={trip.profile} />
-            <OneLine className="home-profile-text">O {trip.profile.motorhomeName} está pronto para mais um trecho.</OneLine>
+            <OneLine className="home-profile-text">O {trip.profile.motorhomeName} segue rumo {COURSE.finalCountry.toIt} <Flag country={COURSE.finalCountry.flag} /></OneLine>
           </div>
         ) : (
           <p>{trip?.profile ? `O ${trip.profile.motorhomeName} está pronto para mais um trecho.` : `Sua viagem de motorhome até a fluência em ${COURSE.name} começa aqui.`}</p>

@@ -41,8 +41,8 @@ interface Course {
   /** Where the trip ends. */
   destination: string
   destinationIcon: string
-  /** The country where the trip ends, with its preposition ("na Espanha"). */
-  finalCountry: { flag: Country; name: string; inIt: string }
+  /** The country where the trip ends, with its prepositions ("na Espanha", "rumo à Espanha"). */
+  finalCountry: { flag: Country; name: string; inIt: string; toIt: string }
   /** The two accents. The learner's data keeps the slots `US` and `UK` in every language (db/db.ts). */
   accents: Record<'US' | 'UK', { flag: Country; label: string; about: string; adjective: string; tags: string[]; hello: string }>
   /** Read aloud in Ajustes to test the speed. */
@@ -52,7 +52,7 @@ interface Course {
 const COURSES: Record<LanguageCode, Course> = {
   en: {
     name: 'inglês', short: 'EN', destination: 'Nova York', destinationIcon: '🗽',
-    finalCountry: { flag: 'US', name: 'Estados Unidos', inIt: 'nos EUA' },
+    finalCountry: { flag: 'US', name: 'Estados Unidos', inIt: 'nos EUA', toIt: 'aos EUA' },
     accents: {
       US: { flag: 'US', label: 'Americano (US)', about: 'O dos filmes, das séries e da maior parte da internet.', adjective: 'americana', tags: ['en-US'], hello: 'Hello! Nice to meet you.' },
       UK: { flag: 'UK', label: 'Britânico (UK)', about: 'O da Inglaterra, comum em escolas e provas internacionais.', adjective: 'britânica', tags: ['en-GB'], hello: 'Hello! Lovely to meet you.' },
@@ -61,7 +61,7 @@ const COURSES: Record<LanguageCode, Course> = {
   },
   es: {
     name: 'espanhol', short: 'ES', destination: 'Toledo', destinationIcon: '🗡️',
-    finalCountry: { flag: 'ES', name: 'Espanha', inIt: 'na Espanha' },
+    finalCountry: { flag: 'ES', name: 'Espanha', inIt: 'na Espanha', toIt: 'à Espanha' },
     accents: {
       US: { flag: 'MX', label: 'Latino', about: 'O da América Latina: z e c (em ce, ci) soam como s. É o de quase toda a viagem.', adjective: 'latina', tags: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR'], hello: '¡Hola! Mucho gusto.' },
       UK: { flag: 'ES', label: 'Da Espanha', about: 'O de Madri: z e c (em ce, ci) soam com a língua entre os dentes. É o do último trecho.', adjective: 'da Espanha', tags: ['es-ES'], hello: '¡Hola! Encantado de conocerte.' },
@@ -70,7 +70,7 @@ const COURSES: Record<LanguageCode, Course> = {
   },
   fr: {
     name: 'francês', short: 'FR', destination: 'Paris', destinationIcon: '🗼',
-    finalCountry: { flag: 'FR', name: 'França', inIt: 'na França' },
+    finalCountry: { flag: 'FR', name: 'França', inIt: 'na França', toIt: 'à França' },
     accents: {
       US: { flag: 'FR', label: 'Da França', about: 'O de Paris, o mais usado em cursos, filmes e provas.', adjective: 'da França', tags: ['fr-FR'], hello: 'Bonjour ! Enchanté.' },
       UK: { flag: 'QC', label: 'Do Quebec', about: 'O do Canadá: tu soa quase "tsu" e as vogais são mais abertas.', adjective: 'do Quebec', tags: ['fr-CA'], hello: 'Bonjour ! Ça me fait plaisir.' },

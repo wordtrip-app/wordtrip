@@ -588,9 +588,25 @@ export const MAIN_DB_NAME = 'wordtrip'
 export const DEV_DB_NAME = 'wordtrip-dev'
 
 /** The other languages have databases of their own (`wordtrip-es`): their trips never mix (docs/06). */
-export const DB_NAME = (isDevMode() ? DEV_DB_NAME : MAIN_DB_NAME).replace(/^wordtrip/, LANGUAGE === 'en' ? 'wordtrip' : `wordtrip-${LANGUAGE}`)
+const dbNameOf = (language: LanguageCode) => (isDevMode() ? DEV_DB_NAME : MAIN_DB_NAME).replace(/^wordtrip/, language === 'en' ? 'wordtrip' : `wordtrip-${language}`)
+export const DB_NAME = dbNameOf(LANGUAGE)
 
 export const db = new WordTripDB(DB_NAME)
+
+/** The languages with a trip on this device, the current one included (even during its setup). */
+export async function startedLanguages(): Promise<LanguageCode[]> {
+  const started: LanguageCode[] = [LANGUAGE]
+  for (const language of (['en', 'es', 'fr'] as const).filter((l) => l !== LANGUAGE)) {
+    if (!(await Dexie.exists(dbNameOf(language)))) continue
+    const other = new WordTripDB(dbNameOf(language))
+    try {
+      if (await other.profile.count()) started.push(language)
+    } finally {
+      other.close()
+    }
+  }
+  return started
+}
 
 /** Daily goals above this many minutes get the pomodoro offered (and on by default). */
 export const POMODORO_GOAL_MINUTES = 30

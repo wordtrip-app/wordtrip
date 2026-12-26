@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
 import type { ReviewEntry, StudyCard, StudyDay } from '../db/db.ts'
 import { localDate } from '../study/session.ts'
-import { accuracy, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type HardWord } from './stats.ts'
+import { accuracy, dueAfter, heatShades, forecastOrigins, answerTally, tallyText, firmCounts, forecast, groupByTopic, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type HardWord } from './stats.ts'
 import { TOPIC_PT } from './preview.ts'
 
 const now = new Date(2026, 11, 5, 12)
@@ -124,6 +124,20 @@ describe('stats', () => {
       const [group] = groupByTopic([hard('food', 9), hard('food', 1, red), hard('food', 2, red)], (w) => w.sense, TOPIC_PT, worstFirst)
       expect(group.items.map((w) => w.mistakes)).toEqual([2, 1, 9])
     })
+  })
+
+  it('looks 60 days ahead and counts what comes later', () => {
+    const cards = [card('a', { due: new Date(+now + 59 * DAY) }), card('b', { due: new Date(+now + 60 * DAY) }), card('c', { due: new Date(+now + 200 * DAY) })]
+    const bars = forecast(cards, now, undefined, 60)
+    expect(bars).toHaveLength(60)
+    expect(bars[59].value).toBe(1)
+    expect(dueAfter(cards, bars[59].date)).toBe(2)
+  })
+
+  it('shades the forecast by quarters of the days, so a few full days do not flatten the rest', () => {
+    expect(heatShades([80, 60, 0, 8, 6, 5, 4, 2, 1])).toEqual([4, 4, 0, 3, 3, 2, 2, 1, 1])
+    expect(heatShades([0, 0])).toEqual([0, 0])
+    expect(heatShades([3, 3])).toEqual([4, 4])
   })
 
   it('sums a forecast day by where the words come from, overdue ones today', () => {

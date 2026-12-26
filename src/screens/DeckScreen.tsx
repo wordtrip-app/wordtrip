@@ -1,4 +1,7 @@
-import { openAtTop } from '../components/scrollToReveal.ts'
+import { DeckArtBoss, DeckArtCover } from '../components/DeckArt.tsx'
+import { deckArtPicture } from '../components/pictures.ts'
+import ResultTitle from '../components/ResultTitle.tsx'
+import { deckBoss } from '../deck/deckArt.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -77,7 +80,7 @@ export default function DeckScreen() {
     const missed = answers.filter((a) => a.check === 'wrong')
     return (
       <section className="screen">
-        <h1 ref={openAtTop}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</h1>
+        <ResultTitle picture={dev ? deckArtPicture(row.deck.shelf, words.length, true) : null} name={deckBoss(row.deck.shelf, words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
           <p><strong>{result.correct}</strong> de {answers.length} acertos ({Math.round((result.correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />
@@ -116,7 +119,7 @@ export default function DeckScreen() {
     return (
       <BossQuestionCard
         key={answers.length}
-        title={`Mini chefão · ${row.name}`}
+        title={`${dev ? deckBoss(row.deck.shelf, words.length).name : 'Mini chefão'} · ${row.name}`}
         icon="🧤"
         question={questions[answers.length]}
         number={answers.length + 1}
@@ -134,8 +137,8 @@ export default function DeckScreen() {
   return (
     <section className="screen">
       <p className="eyebrow">🧤 Porta-luvas · {shelf.icon} {shelf.name}</p>
-      <h1>{row.name}{medal && ` ${medal}`}</h1>
-      <p className="muted">{words.length} palavras{row.deck.from && ` · enviado por ${row.deck.from}`}</p>
+      {dev ? <DeckArtCover family={row.deck.shelf} cards={words.length} name={row.name} /> : <h1>{row.name}{medal && ` ${medal}`}</h1>}
+      <p className="muted">{dev && medal && `${medal} `}{words.length} palavras{row.deck.from && ` · enviado por ${row.deck.from}`}</p>
       <div className="card">
         <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
         <p className="muted">{seen} de {words.length} vistas · as novas usam a cota extra do dia; as revisões também entram na Sessão do dia.</p>
@@ -144,6 +147,7 @@ export default function DeckScreen() {
 
       <div className="card">
         <h2>⚔️ Mini chefão{medal && ` · ${medal}`}{best !== undefined && ` ${Math.round(best * 100)}%`}</h2>
+        {dev && <DeckArtBoss family={row.deck.shelf} cards={words.length} beaten={beaten} />}
         {beaten ? (
           <p>🥇 Você venceu o mini chefão deste baralho.</p>
         ) : (

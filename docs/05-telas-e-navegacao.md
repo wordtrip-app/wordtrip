@@ -61,17 +61,22 @@ Motorista | Copiloto | Pet 1 | Pet 2 e carrossel; cabe na tela do celular sem ro
 salva no fim do cadastro), seguido dos nomes opcionais do copiloto, do Pet 1 e do Pet 2 (só os
 escolhidos) e de uma nota com o caminho para conhecer os
 personagens depois (Ajustes → Viajante e motorhome → 👥 Conhecer, que não aparece no cadastro). Em
-Ajustes, os emojis viram 21 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
+Ajustes, os emojis viram 24 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
 resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imagens em
 `public/mapa/personagens/`, com o corpo inteiro e o círculo `-c` de fundo transparente; cada
 personagem tem o seu tom pastel atrás do rosto, `faceTint` em `components/pictures.ts`, o mesmo em
 todo lugar, inclusive nas imagens de compartilhar). Em Ajustes → Viajante e motorhome, **Personagens**
 mostra a equipe lado a lado (motorista, copiloto, Pet 1 e Pet 2, só os escolhidos) e dois botões:
 **👥 Conhecer** abre `/personagens`: no topo, a capa "foto de família" (todos os viajantes e pets em
-volta do motorhome, `capas/personagens.webp`; tocar abre a foto inteira, `personagens/familia.webp`,
+volta do motorhome, `capas/personagens-v2.webp`; tocar abre a foto inteira, `personagens/familia-v2.webp`,
 montada com os recortes pelo script `montar-capa-familia.py`), depois a grade em blocos (viajantes: homens e depois mulheres; pets:
 cachorros e depois gatos, sem subtítulos), e o toque num personagem abre uma janela como a da cidade
-no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para o próximo). **🎮 Escolher**
+no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para o próximo). **Turmas por viagem** (`trip`: 12 viajantes, 3 cachorros e 3 gatos para os
+EUA e outros tantos para a Espanha, lista em docs/11): cada um vê e escolhe só a turma dos idiomas que
+já começou neste aparelho (`startedLanguages` em `db/db.ts` procura um perfil no banco de cada idioma),
+e ela vale em qualquer idioma. A turma ainda fechada aparece no fim de 👥 Conhecer, com 🔒 e em cinza.
+O francês ainda não tem turma própria e abre as duas. Quem já estava escolhido continua valendo. No
+cadastro, o motorista inicial é da turma da viagem (`STARTER_TEAM`). **🎮 Escolher**
 abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
 o rosto de quem está na vaga) e embaixo um carrossel (deslizar ou ‹ ›, o da vaga atual no meio, com a
 curiosidade embaixo em 2 linhas + mais/menos) e ✓ Escolher, preso no rodapé, que passa para a vaga seguinte. Quem está na outra vaga do mesmo
@@ -79,12 +84,13 @@ tipo não aparece no carrossel. Motorista é obrigatório; copiloto e pets são 
 card do carrossel é **Nenhum**, a um toque no ‹ a partir do primeiro; sem o Pet 1, o Pet 2 sobe). Copiloto e pets podem ter nome próprio,
 no cadastro e em Ajustes; em branco, vale o do personagem. Trocar o motorista ou o Pet 1 troca também o
 nome salvo, se ele ainda era o nome padrão do anterior. O Pet 1 é o da foto de perfil; copiloto e
-Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (21) e `PET_BREEDS` (12 raças, ids estáveis)
+Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (24) e `PET_BREEDS` (12 raças, ids estáveis)
 em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copilot`, `pet` +
 `petBreed`, `pet2`, `copilotName` e `pet2Name`. Perfil antigo: 🧔 = viajante 2,
 👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
-com a frase do motorhome ao lado numa linha só. Tocar na foto mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
+com a frase do motorhome ao lado numa linha só, com o destino do idioma em estudo e a bandeira ("O
+Motorhome segue rumo aos EUA 🇺🇸", `COURSE.finalCountry.toIt`). Tocar na foto mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
 fundo), o viajante e o pet ao lado do
 motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `personagens/cenario-v3.webp` e `cenario-noite-v3.webp`) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
 foto sua e uma do pet (cortadas em quadrado de 256 px, guardadas no perfil e no seguro). Essas fotos
@@ -194,7 +200,7 @@ Topo: **🧭 Acumulado histórico**. Depois, blocos retráteis. **Todos começam
 🚦 Suas palavras · 🔥 Constância (com botão de compartilhar o resumo da semana) · ⏱️ Tempo de
 estudo (7 dias, com a linha tracejada da média histórica e, embaixo, a média dos dias de estudo
 dos últimos 7 × a histórica e a diferença em minutos; `studyAverages` em `game/stats.ts`: as duas
-contam só os dias com estudo, para uma parada longa não puxar a média para baixo) · 📅 Revisões dos próximos dias (7) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
+contam só os dias com estudo, para uma parada longa não puxar a média para baixo) · 📅 Revisões dos próximos dias (7, 30 ou 60) · 🎯 Acertos · 🔍 Padrões de erros · 🧗 Palavras mais difíceis (atalho para a Oficina) · 🏷️ Por tema · 🏕️ Trilha de IPA ·
 📚 Tamanho do vocabulário · ⛽ Extrato do combustível ·
 📝 Provas (trilhas agrupadas e retráteis, em %) · 🗓️ Relatório por período (Mensal/Anual).
 - ⏱️ Tempo de estudo: a linha da média é sólida (sem transparência) e sem rótulo; tocar no gráfico
@@ -283,7 +289,12 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
   soma por origem (`forecastOrigins` + `wordOrigin`: 📍 cidade, prateleira da lojinha, 🃏
   Palavras-coringa, 📓 Diário de bordo), da maior para a menor, **sem nomear palavras** (a revisão
   continua surpresa). Hoje inclui as atrasadas e a linha "35 no plano de hoje · 13 ficam para
-  amanhã"; amanhã ganha "➕ Que não couberam hoje". Tocar de novo fecha.
+  amanhã"; amanhã ganha "➕ Que não couberam hoje". Tocar de novo fecha. As pílulas **7 | 30 | 60
+  dias** (7 ao entrar) trocam as barras por um calendário como o da Constância: um quadrado por dia,
+  semanas em colunas, segunda a domingo, hoje com contorno. Quanto mais escuro, mais revisões; os 4
+  tons dividem os dias com revisão em quartos (`heatShades`), para os primeiros dias, sempre cheios,
+  não apagarem os outros. Em 30 dias o número aparece no quadrado. Tocar abre "15/01 · em 20 dias · 6
+  revisões" com a mesma soma por origem. No fim, "Depois desses 60 dias: N palavras" (`dueAfter`).
 - 🧗 Palavras mais difíceis: até **30** (respostas erradas do histórico, provas incluídas, sem erros de forma; cada erro
   conta uma vez), em sub-retráteis por tema (primeiro tema da palavra). Dentro do tema: 🔴 primeiro,
   depois mais erros (`worstFirst`). O tema fica no lugar da sua primeira palavra; no empate, vale a

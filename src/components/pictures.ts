@@ -1,5 +1,6 @@
 import type { Cefr } from '../content/types.ts'
 import { isEnglish } from '../language.ts'
+import { deckArtFile, type DeckFamily } from '../deck/deckArt.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
 import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
 
@@ -47,12 +48,15 @@ export const packBossPicture = (packId: string): string | null => (hasPackPictur
 /** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares shows the USA. */
 export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && (isEnglish || deckId !== 'places') ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
 
+/** The cover of a deck of the learner's own (its sign is blank: the app writes the name), or its mini-boss. */
+export const deckArtPicture = (family: DeckFamily, cards: number, boss = false): string => `${MAP_PICTURES}porta-luvas/${deckArtFile(family, cards, boss)}`
+
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
 export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
 /** A pet's picture by its file (PET_BREEDS in game/traveler.ts): whole body, or the round face. */
 export const petPicture = (file: string, round = false): string => `${MAP_PICTURES}personagens/${file}${round ? '-c' : ''}.webp`
 /** The family photo of every traveler and pet around the motorhome: whole (16:9) or the page's 3:1 cover. */
-export const familyPhoto = (cover = false): string => (cover ? `${MAP_PICTURES}capas/personagens.webp` : `${MAP_PICTURES}personagens/familia.webp`)
+export const familyPhoto = (cover = false): string => (cover ? `${MAP_PICTURES}capas/personagens-v2.webp` : `${MAP_PICTURES}personagens/familia-v2.webp`)
 /** The scene where the traveler stands by the motorhome: sunset by day, moonlight from 18h to 6h. */
 export function scenePicture(hour: number): { src: string; night: boolean } {
   const night = hour >= 18 || hour < 6

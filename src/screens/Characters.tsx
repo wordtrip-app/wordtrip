@@ -6,7 +6,8 @@ import { useFitTitle } from '../components/fitTitle.ts'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { familyPhoto, faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
 import { db } from '../db/db.ts'
-import { PET_BREEDS, pickPatch, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type Traveler } from '../game/traveler.ts'
+import { useStartedLanguages } from '../db/useStartedLanguages.ts'
+import { openTeams, PET_BREEDS, pickPatch, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type TeamTrip, type Traveler } from '../game/traveler.ts'
 import './IllustratedMap.css'
 
 // 👥 Personagens (developer mode until the illustrated map is released), opened from Ajustes →
@@ -24,8 +25,16 @@ const asPet = (p: PetBreed): Character => ({ key: p.id, name: p.name, sub: p.bre
 const TRAVELERS_GROUPED = [...TRAVELERS.filter((t) => t.character === 'male'), ...TRAVELERS.filter((t) => t.character === 'female')]
 const PETS_GROUPED = [...PET_BREEDS.filter((p) => p.kind === 'dog'), ...PET_BREEDS.filter((p) => p.kind === 'cat')]
 
+/** The team that waits for its trip, by the country where the trip ends. */
+const TRIP_TO: Record<TeamTrip, string> = { en: 'para os EUA', es: 'para a Espanha' }
+
 export default function Characters() {
-  const all = [...TRAVELERS_GROUPED.map(asTraveler), ...PETS_GROUPED.map(asPet)]
+  const started = useStartedLanguages()
+  const trips = openTeams(started ?? [])
+  const travelers = TRAVELERS_GROUPED.filter((t) => trips.includes(t.trip))
+  const pets = PETS_GROUPED.filter((p) => trips.includes(p.trip))
+  const locked = (['en', 'es'] as const).filter((trip) => started && !trips.includes(trip))
+  const all = [...travelers.map(asTraveler), ...pets.map(asPet)]
   const [open, setOpen] = useState<number | null>(null)
   const [photo, setPhoto] = useState(false)
   const titleLine = useRef<HTMLParagraphElement>(null)
@@ -50,9 +59,19 @@ export default function Characters() {
       </div>
       <p className="muted">Toque num personagem para conhecer a história dele. Para escolher os seus, use 🎮 Escolher.</p>
       <h2>Viajantes</h2>
-      <div className="character-grid">{TRAVELERS_GROUPED.map((t) => tile(asTraveler(t)))}</div>
+      <div className="character-grid">{travelers.map((t) => tile(asTraveler(t)))}</div>
       <h2>Pets</h2>
-      <div className="character-grid pets">{PETS_GROUPED.map((p) => tile(asPet(p)))}</div>
+      <div className="character-grid pets">{pets.map((p) => tile(asPet(p)))}</div>
+      {locked.map((trip) => (
+        <div key={trip}>
+          <h2>🔒 Turma da viagem {TRIP_TO[trip]}</h2>
+          <MoreText>{`Comece a viagem ${TRIP_TO[trip]} e estes personagens ficam livres em todos os idiomas que você estuda.`}</MoreText>
+          <div className="locked-team">
+            {[...TRAVELERS_GROUPED.filter((t) => t.trip === trip).map(asTraveler), ...PETS_GROUPED.filter((p) => p.trip === trip).map(asPet)]
+              .map((c) => <img key={c.key} src={c.face} alt={c.name} loading="lazy" />)}
+          </div>
+        </div>
+      ))}
       <Link className="button primary" to="/personagens/escolher">🎮 Escolher os personagens</Link>
       <Link className="button" to="/ajustes">Voltar aos Ajustes</Link>
       {photo && <ImagePopup onClose={() => setPhoto(false)}><img className="family-photo" src={familyPhoto()} alt="Todos os personagens reunidos em volta do motorhome" /></ImagePopup>}
@@ -115,11 +134,17 @@ export function CharactersPick() {
  */
 export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (patch: Partial<TeamDraft>) => unknown }) {
   const [slot, setSlot] = useState<TeamSlot>('driver')
+  const started = useStartedLanguages()
   const now = teamKeys(team)
   const isPet = slot === 'pet1' || slot === 'pet2'
   // The other slot of the same kind is taken: its character leaves this carousel.
   const other = { driver: now.copilot, copilot: now.driver, pet1: now.pet2, pet2: now.pet1 }[slot]
-  const options = (isPet ? PETS_GROUPED.map(asPet) : TRAVELERS_GROUPED.map(asTraveler)).filter((c) => c.key !== other)
+  // The teams of the languages started; whoever already sits here stays, whatever the trip.
+  const trips = openTeams(started ?? [])
+  const canSit = (key: string, trip: TeamTrip) => key !== other && (trips.includes(trip) || key === now[slot])
+  const options = isPet
+    ? PETS_GROUPED.filter((p) => canSit(p.id, p.trip)).map(asPet)
+    : TRAVELERS_GROUPED.filter((t) => canSit(`t${t.id}`, t.trip)).map(asTraveler)
   if (slot !== 'driver') options.push(NOBODY)
   const next = () => setSlot(SLOTS[Math.min(SLOTS.findIndex((s) => s.slot === slot) + 1, SLOTS.length - 1)].slot)
   const choose = async (key: string | undefined) => {
@@ -148,7 +173,7 @@ export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (pat
           : slot === 'pet1' ? 'O Pet 1 aparece com você na foto de perfil.'
           : 'O Pet 2 vai junto nas fotos da viagem.'}
       </p>
-      <Carousel key={slot} options={options} current={now[slot] ?? ''} nobody={slot === 'driver' ? undefined : NOBODY_TEXT[slot]} onChoose={(key) => void choose(key || undefined)} />
+      {started && <Carousel key={slot} options={options} current={now[slot] ?? ''} nobody={slot === 'driver' ? undefined : NOBODY_TEXT[slot]} onChoose={(key) => void choose(key || undefined)} />}
     </>
   )
 }
