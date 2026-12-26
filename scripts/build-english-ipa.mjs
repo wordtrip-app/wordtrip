@@ -81,6 +81,8 @@ const OVERRIDES = {
   meh: 'mɛ', 'okey-doke': 'ˌoʊkiˈdoʊk', 'skip-the-line': 'ˌskɪpðəˈlaɪn', 'horse-drawn': 'ˈhɔːrsˌdrɔːn', 'how-to': 'ˈhaʊˌtuː', César: 'seɪˈzɑːr', 'mouth-watering': 'ˈmaʊθˌwɔːtərɪŋ', 'knee-high': 'ˌniːˈhaɪ', beetroot: 'ˈbiːtˌruːt', 'half-pint': 'ˌhæfˈpaɪnt', funfair: 'ˈfʌnˌfɛr',
   uncap: 'ʌnˈkæp',
   'castor-oil': 'ˈkæstərˌɔɪl',
+  legionary: 'ˈliːdʒəˌnɛri', longship: 'ˈlɔːŋˌʃɪp', semicolon: 'ˈsɛmiˌkoʊlən',
+  outplay: 'ˌaʊtˈpleɪ', payslip: 'ˈpeɪˌslɪp', 'after-sales': 'ˌæftərˈseɪlz', 'cooling-off': 'ˌkuːlɪŋˈɔːf', 'end-of-line': 'ˌɛndəvˈlaɪn',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
 }
 

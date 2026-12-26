@@ -51,7 +51,16 @@ import { cinema1Pack } from './cinema1.ts'
 import { foodWeather1Pack } from './foodWeather1.ts'
 import { nightlife1Pack } from './nightlife1.ts'
 import { mall2Pack } from './mall2.ts'
+import { religion3Pack } from './religion3.ts'
 import { bible3Pack } from './bible3.ts'
+import { mind2Pack } from './mind2.ts'
+import { environment1Pack } from './environment1.ts'
+import { history1Pack } from './history1.ts'
+import { literature1Pack } from './literature1.ts'
+import { health4Pack } from './health4.ts'
+import { sports4Pack } from './sports4.ts'
+import { work3Pack } from './work3.ts'
+import { grocery4Pack } from './grocery4.ts'
 import { bible4Pack } from './bible4.ts'
 import { bible5Pack } from './bible5.ts'
 
@@ -66,5 +75,6 @@ export const packs: Pack[] = [
   salon1Pack, travel2Pack, mall1Pack, religion2Pack, bible2Pack, mind1Pack, life1Pack, kitchen1Pack,
   health3Pack, sports3Pack, music3Pack, work2Pack, home2Pack, school2Pack, holidays2Pack, grocery3Pack,
   airport2Pack, salon2Pack, business1Pack, tech1Pack, police1Pack, street1Pack, travel3Pack, chat1Pack,
-  cinema1Pack, foodWeather1Pack, nightlife1Pack, mall2Pack, bible3Pack, bible4Pack, bible5Pack,
+  cinema1Pack, foodWeather1Pack, nightlife1Pack, mall2Pack, religion3Pack, bible3Pack, mind2Pack, environment1Pack,
+  history1Pack, literature1Pack, health4Pack, sports4Pack, work3Pack, grocery4Pack, bible4Pack, bible5Pack,
 ].map(named)

@@ -298,6 +298,8 @@ const VERBS: Record<string, VerbSpec> = {
   cliquer: {}, connecter: {}, télécharger: {}, sauvegarder: {}, supprimer: {}, redémarrer: {}, imprimer: {}, endetter: {},
   piger: {}, barrer: {}, marrer: {}, désabonner: {}, liker: {}, taguer: {}, clavarder: {}, harceler: { mute: 'harcèl' }, ghoster: {}, divulgâcher: {}, décapsuler: {}, tituber: {},
   disperser: {}, consumer: {}, délaisser: {}, dompter: {}, glaner: {}, discerner: {}, purifier: {}, humilier: {}, périr: {}, resplendir: {}, flétrir: {}, embraser: {}, transpercer: {}, tondre: {}, tarir: {}, prolonger: {}, épuiser: {}, fortifier: {}, ôter: {}, distinguer: {}, forger: {}, conformer: {}, amasser: {}, raisonner: {}, mépriser: {}, reprocher: {}, dévorer: {}, bannir: {}, souper: {},
+  canoniser: {}, confier: {}, feuilleter: { mute: 'feuillett' }, dédicacer: {},
+  pointer: {}, étrenner: {},
 }
 
 /** The verb without the reflexive pronoun: s'appeler → appeler, se lever → lever. */
