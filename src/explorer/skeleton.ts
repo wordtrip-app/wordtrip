@@ -1,6 +1,6 @@
 import { guessGender } from '../content/es/forms.ts'
-import { guessGender as guessItalianGender } from '../content/it/forms.ts'
 import { frenchGender } from '../dictionary/french.ts'
+import { italianGender } from '../dictionary/italian.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import type { GapSentence, PartOfSpeech, VerbForms } from '../content/types.ts'
 import { synonymPt } from '../content/wordPt.ts'
@@ -122,9 +122,9 @@ export function guessVerbForms(lemma: string, regular = false): VerbForms {
   }
 }
 
-const suggestedGender = byLanguage({ en: guessGender, es: guessGender, fr: frenchGender, it: guessItalianGender })
+const suggestedGender = byLanguage({ en: guessGender, es: guessGender, fr: frenchGender, it: italianGender })
 
-/** What the app fills in once the class of the word is known: an English verb's forms, a Spanish or French noun's gender. */
+/** What the app fills in once the class of the word is known: an English verb's forms, a noun's gender in the other courses. */
 export function withPos(s: Skeleton, pos: PartOfSpeech): Skeleton {
   if (!isEnglish) return { ...s, pos, gender: pos === 'noun' ? (s.gender ?? suggestedGender(s.lemma.trim())) : undefined }
   return { ...s, pos, forms: pos === 'verb' ? (s.forms ?? guessVerbForms(s.lemma)) : s.forms }

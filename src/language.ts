@@ -27,8 +27,7 @@ export const isItalian = LANGUAGE === 'it'
 export const ONE_ACCENT = isItalian
 
 /**
- * What each course uses, picked once: a new language has to say what it does here. In the parts Italian
- * doesn't have yet, all closed in App.tsx, its value is only a stand-in (the English one).
+ * What each course uses, picked once: a new language has to say what it does here.
  */
 export const byLanguage = <T>(options: Record<LanguageCode, T>): T => options[LANGUAGE]
 

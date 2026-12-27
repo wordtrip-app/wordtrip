@@ -2,7 +2,7 @@ import { allSenses } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { Dictionary, type DictionaryData } from './dictionary.ts'
 
-// What the Spanish and the French dictionaries share: they always know the course's own words, found
+// What the Spanish, the French and the Italian dictionaries share: they always know the course's own words, found
 // by any of their forms, and the search box ignores the accents.
 
 export const COURSE_ONLY: DictionaryData = { v: 1, synsets: [], lemmas: {} }

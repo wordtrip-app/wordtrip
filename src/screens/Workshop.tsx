@@ -8,6 +8,7 @@ import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { SUGGESTED_ANCHORS } from '../content/en/anchorsA1.ts'
 import { SPANISH_ANCHORS } from '../content/es/anchorsA1.ts'
 import { FRENCH_ANCHORS } from '../content/fr/anchorsA1.ts'
+import { ITALIAN_ANCHORS } from '../content/it/anchorsA1.ts'
 import { makeGap } from '../explorer/explorer.ts'
 import { byLanguage, COURSE, isEnglish } from '../language.ts'
 import CardPictureField from '../components/CardPictureField.tsx'
@@ -182,9 +183,9 @@ function WordHeader({ sense, accent }: { sense: Sense; accent: Accent }) {
   )
 }
 
-const ANCHORS = byLanguage({ en: SUGGESTED_ANCHORS, es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS, it: SUGGESTED_ANCHORS })
+const ANCHORS = byLanguage({ en: SUGGESTED_ANCHORS, es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS, it: ITALIAN_ANCHORS })
 
-/** How to make an anchor in each course: by the sound in English, by what changes in Spanish, by the sound again in French. */
+/** How to make an anchor in each course: by the sound in English, by what changes in Spanish, by the sound again in French, by what changes again in Italian. */
 const ANCHOR_HELP = byLanguage({
   en: {
     how: <>Ligue o <strong>som</strong> da palavra a uma imagem em português, quanto mais absurda melhor.</>,

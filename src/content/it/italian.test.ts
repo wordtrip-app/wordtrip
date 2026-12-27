@@ -17,7 +17,6 @@ import { COURSE, ONE_ACCENT } from '../../language.ts'
 import { ITALIAN_EDITS } from '../../manual/italian.ts'
 import { MANUAL } from '../../manual/topics.ts'
 import source from '../../manual/topics.ts?raw'
-import { dictationPacks } from '../../dictation/packs.ts'
 import { checkAnswer } from '../../study/answer.ts'
 import { errorKind, topicOfMistake } from '../../study/errorKind.ts'
 import { grammarTip } from '../../study/grammarTip.ts'
@@ -27,7 +26,6 @@ import { isCardSynonym } from '../../study/synonym.ts'
 import { countryOf } from '../countries.ts'
 import { allCities } from '../en/journey.ts'
 import { packs as englishPacks } from '../en/packs/index.ts'
-import { SHOP_DECKS } from '../en/whoami/shop.ts'
 import { englishIpa, englishParts } from '../es/english.ts'
 import { spanishCities } from '../es/journey.ts'
 import { frenchCities } from '../fr/journey.ts'
@@ -86,9 +84,9 @@ describe('the Italian course', () => {
     expect(FINAL_BOSS.name).toContain('Dante')
     expect(MOTORHOME_UPGRADES).toHaveLength(4)
   })
-  it('opens the map without the CNH, and only the parts that work with the bosses', () => {
+  it('opens the map without the CNH, and the parts with the bosses', () => {
     expect(tripState([], 'zero').license).toBe(true)
-    expect(featuresOpenedBy('it:a1:02')).toEqual([])
+    expect(featuresOpenedBy('it:a1:02').map((f) => f.id)).toEqual(['workshop'])
     expect(featuresOpenedBy('it:a1:03').map((f) => f.id)).toEqual(['sync'])
     expect(openTeams(['it'])).toEqual(['en', 'es'])
   })
@@ -147,8 +145,6 @@ describe('Italian shop packs', () => {
       expect(`${p.about} ${p.boss.about}`, p.id).not.toMatch(/inglês|espanhol/)
     }
     expect(new Set(packs.map((p) => p.id)).size).toBe(packs.length)
-    // The decks and the themed dictations come with later stages.
-    expect([...SHOP_DECKS, ...dictationPacks]).toEqual([])
   })
   it('teaches words that are neither on the route nor in another pack', () => {
     const route = new Set([...senses, ...phases.flatMap((p) => p.phrases ?? [])].map((s) => s.lemma.toLowerCase()))
