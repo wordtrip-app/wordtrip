@@ -2,10 +2,12 @@
 // A single string means both accents say it the same way.
 import { spanishIpa } from '../content/es/ipa.ts'
 import type { Accent } from '../db/db.ts'
-import { isFrench, isSpanish } from '../language.ts'
+import { isFrench, isItalian, isSpanish } from '../language.ts'
 import { LETTER_NAMES } from './es/lessons.ts'
 import { FRENCH_LETTERS, FRENCH_LETTER_SPEECH } from './fr/lessons.ts'
+import { ITALIAN_LETTERS, ITALIAN_LETTER_SPEECH } from './it/lessons.ts'
 import { numbersIpa } from '../numbers/fr/ipa.ts'
+import { numbersIpa as italianNumbersIpa } from '../numbers/it/ipa.ts'
 
 type Ipa = string | [us: string, uk: string]
 
@@ -68,6 +70,7 @@ const WORDS: Record<string, Ipa> = {
 /** What the voice reads for an item: the word itself, or the name of a letter ("eñe", "uve", "i grec"). */
 export function schoolSpeech(en: string, accent: Accent): string {
   if (isFrench) return FRENCH_LETTER_SPEECH[en] ?? en
+  if (isItalian) return ITALIAN_LETTER_SPEECH[en] ?? en
   const name = isSpanish ? LETTER_NAMES[en] : undefined
   return name ? (accent === 'UK' && name[1]) || name[0] : en
 }
@@ -76,6 +79,7 @@ export function schoolSpeech(en: string, accent: Accent): string {
 export function schoolIpa(en: string, accent: Accent): string | undefined {
   if (isSpanish) return `/${spanishIpa(schoolSpeech(en, accent).replace('…', ''), accent === 'UK' ? 'spain' : 'latin')}/`
   if (isFrench) return `/${FRENCH_LETTERS[en] ?? numbersIpa(en.replace('…', ''), accent === 'UK' ? 'quebec' : 'france')}/`
+  if (isItalian) return `/${ITALIAN_LETTERS[en] ?? italianNumbersIpa(en.replace(/[…?]/g, ''))}/`
   const ipa = en.length === 1 ? LETTERS[en] : WORDS[en]
   if (!ipa) return undefined
   return `/${typeof ipa === 'string' ? ipa : ipa[accent === 'UK' ? 1 : 0]}/`

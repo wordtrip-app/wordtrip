@@ -15,6 +15,7 @@ import { packs as frenchPacks } from '../src/content/fr/packs/index.ts'
 import { packs as italianPacks } from '../src/content/it/packs/index.ts'
 import { wildcards as spanishWildcards } from '../src/content/es/wildcards/index.ts'
 import { wildcards as frenchWildcards } from '../src/content/fr/wildcards/index.ts'
+import { wildcards as italianWildcards } from '../src/content/it/wildcards/index.ts'
 import { loadCourse } from '../src/content/course.ts'
 import { cmuToUs, readCmu } from './cmu.mjs'
 
@@ -26,6 +27,7 @@ const cmu = readCmu(process.argv[2])
 
 /** Words whose first transcription would be the wrong one: another word, or a weak form. */
 const OVERRIDES = {
+  'first-name': 'ˈfɝːstˌneɪm',
   're-enact': 'ˌɹiɪˈnækt',
   sceptical: 'ˈskɛptɪkəl', 'back-of-the-envelope': 'ˌbækəvðiˈɛnvəˌloʊp',
   watercolour: 'ˈwɔtɚˌkʌlɚ', 'passer-by': 'ˌpæsɚˈbaɪ', 'good-for-nothing': 'ˈɡʊdfɚˌnʌθɪŋ', gritted: 'ˈɡɹɪtɪd',
@@ -172,7 +174,7 @@ async function citySenses(language) {
 const tableOf = (senses) => new Map(senses.flatMap((sense) => englishParts(sense.english).map((part) => [part, partIpa(part)])))
 const spanish = tableOf([...(await citySenses('es')), ...spanishPacks.flatMap((p) => p.senses), ...spanishWildcards.flatMap((c) => c.senses)])
 const french = tableOf([...(await citySenses('fr')), ...frenchPacks.flatMap((p) => p.senses), ...frenchWildcards.flatMap((c) => c.senses)])
-const italian = tableOf([...(await citySenses('it')), ...italianPacks.flatMap((p) => p.senses)])
+const italian = tableOf([...(await citySenses('it')), ...italianPacks.flatMap((p) => p.senses), ...italianWildcards.flatMap((c) => c.senses)])
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 

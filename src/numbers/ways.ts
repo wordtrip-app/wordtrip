@@ -2,7 +2,7 @@ import { byLanguage } from '../language.ts'
 
 // An answer can list several ways of saying it: "seven fifteen, or a quarter past seven" in
 // English, "las siete quince, o las siete y cuarto" in Spanish,
-// "sept heures quinze, ou sept heures et quart" in French.
+// "sept heures quinze, ou sept heures et quart" in French, "le sette e quindici, o le sette e un quarto" in Italian.
 
 /** The word that joins the ways, read aloud between them. */
 export const WAY_WORD = byLanguage({ en: 'or', es: 'o', fr: 'ou', it: 'o' })

@@ -4,6 +4,7 @@ import { countsForBoss, lightOf } from '../study/scheduler.ts'
 import { DECKS, type AskMode, type DeckItem } from './deck.ts'
 import { SPANISH_STAGE_TEXTS } from './es/trail.ts'
 import { FRENCH_STAGE_TEXTS } from './fr/trail.ts'
+import { ITALIAN_STAGE_TEXTS } from './it/trail.ts'
 import type { Category, Exercise } from './exercises.ts'
 import { mainWords, withoutResult } from './ways.ts'
 import { byLanguage, COURSE } from '../language.ts'
@@ -58,8 +59,8 @@ const ENGLISH_STAGES: NumberStage[] = [
     gate: { cefr: 'B1', km: 15000, text: 'chegar ao B1 (depois da fronteira da América do Sul) ou ter 15.000 km' } },
 ]
 
-/** The stages are the same in every course; the Spanish and the French ones describe them in their own words. */
-const STAGE_TEXTS: Record<string, { name?: string; about?: string }> = byLanguage({ en: {}, es: SPANISH_STAGE_TEXTS, fr: FRENCH_STAGE_TEXTS, it: {} })
+/** The stages are the same in every course; the others describe them in their own words. */
+const STAGE_TEXTS: Record<string, { name?: string; about?: string }> = byLanguage({ en: {}, es: SPANISH_STAGE_TEXTS, fr: FRENCH_STAGE_TEXTS, it: ITALIAN_STAGE_TEXTS })
 export const NUMBER_STAGES: NumberStage[] = ENGLISH_STAGES.map((s) => ({ ...s, ...STAGE_TEXTS[s.id] }))
 
 /**

@@ -4,6 +4,7 @@
 import { byLanguage } from '../language.ts'
 import { SPANISH_PAIR_IPA, SPANISH_PAIRS, SPANISH_SOUNDS } from './es/sounds.ts'
 import { FRENCH_PAIR_IPA, FRENCH_PAIRS, FRENCH_SOUNDS } from './fr/sounds.ts'
+import { ITALIAN_PAIR_IPA, ITALIAN_PAIRS, ITALIAN_SOUNDS } from './it/sounds.ts'
 
 export type SoundKind = 'vowel' | 'diphthong' | 'consonant'
 
@@ -146,7 +147,7 @@ const ENGLISH_SOUNDS: Sound[] = [
 ]
 
 /** The sounds of the language being studied. */
-export const SOUNDS = byLanguage({ en: ENGLISH_SOUNDS, es: SPANISH_SOUNDS, fr: FRENCH_SOUNDS, it: ENGLISH_SOUNDS })
+export const SOUNDS = byLanguage({ en: ENGLISH_SOUNDS, es: SPANISH_SOUNDS, fr: FRENCH_SOUNDS, it: ITALIAN_SOUNDS })
 
 export interface MinimalPair {
   a: string
@@ -175,7 +176,7 @@ const ENGLISH_PAIR_IPA: Record<string, [string, string]> = {
   sing: ['sɪŋ', 'sɪŋ'], sin: ['sɪn', 'sɪn'], win: ['wɪn', 'wɪn'], wing: ['wɪŋ', 'wɪŋ'],
 }
 
-export const PAIR_IPA = byLanguage({ en: ENGLISH_PAIR_IPA, es: SPANISH_PAIR_IPA, fr: FRENCH_PAIR_IPA, it: ENGLISH_PAIR_IPA })
+export const PAIR_IPA = byLanguage({ en: ENGLISH_PAIR_IPA, es: SPANISH_PAIR_IPA, fr: FRENCH_PAIR_IPA, it: ITALIAN_PAIR_IPA })
 
 export const pairIpa = (word: string, accent: 'US' | 'UK') => PAIR_IPA[word]?.[accent === 'US' ? 0 : 1]
 
@@ -209,7 +210,7 @@ const ENGLISH_PAIRS: MinimalPair[] = [
   { a: 'win', b: 'wing', sounds: ['ng', 'ng'], ptA: 'ganhar', ptB: 'asa' },
 ]
 
-export const MINIMAL_PAIRS = byLanguage({ en: ENGLISH_PAIRS, es: SPANISH_PAIRS, fr: FRENCH_PAIRS, it: ENGLISH_PAIRS })
+export const MINIMAL_PAIRS = byLanguage({ en: ENGLISH_PAIRS, es: SPANISH_PAIRS, fr: FRENCH_PAIRS, it: ITALIAN_PAIRS })
 
 export function soundById(id: string): Sound | undefined {
   return SOUNDS.find((s) => s.id === id)

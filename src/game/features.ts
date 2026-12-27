@@ -83,7 +83,7 @@ export interface TripState {
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
   // Only travelers who start from zero take the CNH exam; the others start with it. In the
-  // other courses the CNH is optional (and Italian has none yet): everyone starts with the map open.
+  // other courses the CNH is optional : everyone starts with the map open.
   const license = !isEnglish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))
   return { license, beaten }
 }
@@ -118,10 +118,10 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
-/** Features that a boss opens: shown as "new part" cards when it is beaten. */
-/** The parts that work without content of their own: the ones the Italian course has so far. */
-const IN_ITALIAN: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export']
+/** The parts the Italian course has so far (App.tsx, WITH_SCHOOL and WITH_SHOP). */
+const IN_ITALIAN: FeatureId[] = ['numbers', 'directions', 'wildcards', 'ipa', 'dictation', 'grammar', 'shop', 'reviews', 'hotel', 'sync', 'export']
 
+/** Features that a boss opens: shown as "new part" cards when it is beaten. */
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isItalian || IN_ITALIAN.includes(f.id)))
 
 /** Where a milestone falls along the route, to sort what opens. */
@@ -196,7 +196,21 @@ const FRENCH_TOPIC_OPENS: Record<string, Milestone> = {
   'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start', 'country-words': 'start',
 }
 
-export const GRAMMAR_TOPIC_OPENS = byLanguage<Record<string, Milestone>>({ en: ENGLISH_TOPIC_OPENS, es: SPANISH_TOPIC_OPENS, fr: FRENCH_TOPIC_OPENS, it: {} })
+/** The Italian topics, near the first cities whose sentences use them. */
+const ITALIAN_TOPIC_OPENS: Record<string, Milestone> = {
+  // Tempos verbais
+  'presente': 'start', 'presente-irregolare': 'start', 'stare-gerundio': 'it:a1:04', 'passato-prossimo': 'it:a1:06', 'passato-prossimo-essere': 'it:a1:08', 'imperfetto': 'it:a2:01',
+  'futuro': 'it:a2:05', 'imperativo': 'it:a2:08', 'condizionale': 'it:b1:01', 'congiuntivo': 'it:b1:04', 'congiuntivo-imperfetto': 'it:b1:12',
+  // Regrinhas
+  'gender': 'start', 'articles': 'start', 'plural': 'start', 'there-is': 'it:a1:02', 'avere-fame': 'it:a1:03', 'essere-stare': 'it:a1:04', 'joined': 'it:a1:05', 'places': 'it:a1:06', 'possessive': 'it:a1:07',
+  'piacere': 'it:a1:08', 'adjectives': 'it:a1:10', 'reflexive': 'it:a1:12', 'tu-lei': 'it:a2:02', 'time': 'it:a2:04', 'comparative': 'it:a2:06', 'pronouns': 'it:a2:09', 'ci-ne': 'it:b1:02', 'relative': 'it:b1:06',
+  // Conectivos
+  'link-basic': 'start', 'link-sequence': 'it:a1:12', 'link-contrast': 'it:a2:07', 'link-talk': 'it:a2:12', 'link-formal': 'it:b1:12',
+  // Armadilhas: useful from day one
+  'pronunciation': 'start', 'false-friends': 'start', 'polite': 'start', 'regional-words': 'start',
+}
+
+export const GRAMMAR_TOPIC_OPENS = byLanguage<Record<string, Milestone>>({ en: ENGLISH_TOPIC_OPENS, es: SPANISH_TOPIC_OPENS, fr: FRENCH_TOPIC_OPENS, it: ITALIAN_TOPIC_OPENS })
 
 export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPENS[topic] ?? routeId('en:a1:02')
 

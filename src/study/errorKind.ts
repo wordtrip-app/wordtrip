@@ -3,6 +3,8 @@ import { spanishSlot } from '../content/es/forms.ts'
 import { conjugate } from '../content/es/verbs.ts'
 import { frenchSlot } from '../content/fr/forms.ts'
 import { conjugate as conjugateFrench } from '../content/fr/verbs.ts'
+import { italianSlot } from '../content/it/forms.ts'
+import { conjugate as conjugateItalian } from '../content/it/verbs.ts'
 import { isEnglish, isFrench, isItalian } from '../language.ts'
 import { canonical, isMisspelling, levenshtein, sameLetters } from './answer.ts'
 import { COURSE_FORMS, isVerbSlot, type CourseSlot } from './courseForms.ts'
@@ -65,10 +67,10 @@ const FRENCH_KINDS: Partial<Record<ErrorKind, ErrorKindInfo>> = {
   accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: où (onde) e ou (ou), parle (fala) e parlé (falado).' },
 }
 
-/** The same in the Italian course, which has no Gramática yet: no topic to point to. */
+/** The same in the Italian course. */
 const ITALIAN_KINDS: Partial<Record<ErrorKind, ErrorKindInfo>> = {
-  conjugation: { icon: '🧩', label: 'Conjugação', form: true, advice: 'O verbo certo em outra pessoa ou tempo: io parlo, tu parli, ho parlato.' },
-  agreement: { icon: '👥', label: 'Gênero e número', form: true, advice: 'Combina com o substantivo: un libro nuovo, una casa nuova, due case nuove.' },
+  conjugation: { icon: '🧩', label: 'Conjugação', topic: 'presente', advice: 'O verbo certo em outra pessoa ou tempo: io parlo, tu parli, ho parlato.' },
+  agreement: { icon: '👥', label: 'Gênero e número', topic: 'adjectives', advice: 'Combina com o substantivo: un libro nuovo, una casa nuova, due case nuove.' },
   accent: { icon: '✏️', label: 'Acento que muda a palavra', form: true, advice: 'O acento separa palavras: è (é) e e (e), là (lá) e la (a).' },
 }
 
@@ -99,15 +101,32 @@ function frenchTopicOfMistake(kind: ErrorKind, lemma: string, expected: string):
   return usual
 }
 
+const ITALIAN_TENSE_TOPIC: Record<string, string> = {
+  presente: 'presente', imperfetto: 'imperfetto', futuro: 'futuro', condizionale: 'condizionale', congiuntivo: 'congiuntivo', congiuntivoImperfetto: 'congiuntivo-imperfetto', imperativo: 'imperativo', gerundio: 'stare-gerundio',
+}
+
+function italianTopicOfMistake(kind: ErrorKind, lemma: string, expected: string): string | undefined {
+  const usual = ERROR_KINDS[kind].topic
+  const slot = italianSlot(lemma, expected)
+  if (kind === 'conjugation') {
+    const verb = conjugateItalian(lemma.toLowerCase().split(' ')[0])
+    if (slot?.startsWith('it:v:participio')) return verb?.auxiliary === 'essere' ? 'passato-prossimo-essere' : 'passato-prossimo'
+    const topic = ITALIAN_TENSE_TOPIC[slot?.split(':')[2] ?? ''] ?? usual
+    return topic === 'presente' && verb?.irregular ? 'presente-irregolare' : topic
+  }
+  if (kind === 'agreement') return slot === 'it:short' ? 'articles' : /:[mf]p$/.test(slot ?? '') ? 'plural' : slot ? 'adjectives' : 'gender'
+  return usual
+}
+
 /**
- * The Gramática topic that trains one mistake. In English the kind says it all; in Spanish and French the kind
+ * The Gramática topic that trains one mistake. In English the kind says it all; in the other courses the kind
  * is broader (any tense is "Conjugação"), so the form that was asked for picks the topic.
  */
 export function topicOfMistake(kind: ErrorKind, lemma?: string, expected?: string): string | undefined {
   const usual = ERROR_KINDS[kind].topic
-  // Italian has no Gramática yet.
-  if (isEnglish || isItalian || !lemma || !expected) return usual
+  if (isEnglish || !lemma || !expected) return usual
   if (isFrench) return frenchTopicOfMistake(kind, lemma, expected)
+  if (isItalian) return italianTopicOfMistake(kind, lemma, expected)
   const slot = spanishSlot(lemma, expected)
   if (kind === 'conjugation') {
     // The infinitive was asked for: voy a comer, quiero comer.

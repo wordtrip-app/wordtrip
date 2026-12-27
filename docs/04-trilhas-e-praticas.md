@@ -18,6 +18,8 @@ sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título 
 **Francês:** as trilhas da Autoescola também têm conteúdo próprio, em subpastas `fr/` ([12-frances.md](12-frances.md), seções
 Autoescola, Painel do motorhome e Qui suis-je ?).
 
+**Italiano:** idem, em subpastas `it/` ([13-italiano.md](13-italiano.md), seção "Autoescola").
+
 ## 🚗 Autoescola e CNH (`src/school/`)
 
 - Para quem se declarou "do zero" ou "pré-iniciante": o mapa fica trancado (cidades com cadeado)
