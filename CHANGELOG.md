@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.253 | 27/12 | #339 | Conteúdo | Inglês: 💬 Explicação nos 41 pacotes Especiais e Premium da lojinha (1.230 cards) e nos sentidos novos das Palavras-coringa. Todos os cards do inglês têm Explicação |
 | 1.252 | 27/12 | #338 | Conteúdo | Inglês: 💬 Explicação nos 32 pacotes Básicos e Do dia a dia da lojinha (960 cards, incluindo as Bíblias 1 e 2) |
 | 1.251 | 27/12 | #337 | Conteúdo | Inglês: 💬 Explicação em todo o B2 (cidades 51 a 80, 1.500 palavras e as 450 expressões). O mapa inteiro do inglês tem Explicação |
 | 1.250 | 27/12 | #336 | Conteúdo | Inglês: 💬 Explicação em todo o B1 (cidades 25 a 50, 1.300 palavras e as 260 frases do dia a dia) |
