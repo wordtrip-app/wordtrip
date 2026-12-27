@@ -44,7 +44,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Bíblia:** Bíblia en Español Sencillo (domínio público, eBible.org,
   `spabes`). Feitas as Bíblias 1 a 5 (ver "Lojinha").
 - **Veículo:** cada idioma tem o seu. O do inglês é o motorhome original; o do espanhol, um jipe
-  camper no estilo de um Defender 110, sem marca nem logotipo. Ainda não feito.
+  camper no estilo de um Defender 110, sem marca nem logotipo. Estilo e nomes de todas as imagens: [14-estilo-das-imagens.md](14-estilo-das-imagens.md).
 - **Ponte entre idiomas:** a base é sempre o português; cada card guarda a palavra em inglês
   (`english`), mostrada em "Mais sobre a palavra". O francês segue o mesmo modelo ([12-frances.md](12-frances.md)).
 
