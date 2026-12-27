@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.256 | 27/12 | #343 | Conteúdo | Modo desenvolvedor: Painel do motorhome e jogo Chi sono? do italiano: 13 baralhos (390 cartas), Oficina com 600 âncoras, Diário, Porta-luvas, Passeio, Caravana, duelo, Rádio com 14 estações, 3 ditados temáticos, VIP, Sobre e dicionário offline (28 mil palavras) |
 | 1.255 | 27/12 | #342 | Conteúdo | Modo desenvolvedor: Autoescola do italiano completa: 10 aulas e CNH, números (11 baralhos), direções, gramática (38 desafios), 39 sons, ditado e 8 palavras-coringa (de fare a passare) |
 | 1.254 | 27/12 | #341 | Conteúdo | Modo desenvolvedor: lojinha do italiano completa, com os 73 pacotes (2.190 cards com Explicação, incluindo as Bíblias 1 a 5 com o texto da Riveduta), mini chefões, Bagageiro e busca |
 | — | 27/12 | #340 | Melhoria | Estilo detalhado das imagens e padrão dos nomes de arquivo, para todos os idiomas (`docs/14`) |

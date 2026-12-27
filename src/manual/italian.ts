@@ -1,20 +1,23 @@
 import type { ManualTopic } from './topics.ts'
 
-// What the in-app manual says differently in the Italian course, by topic id. The course is being
-// built: the parts that don't exist yet say so, ITALIAN_TOPICS has the trails of the Autoescola, whose
-// challenges and examples are its own, and ITALIAN_EDITS changes a few words of the others
-// (a city, an example, the language, the single accent).
+// What the in-app manual says differently in the Italian course, by topic id. ITALIAN_TOPICS has the
+// Autoescola trails and the guessing game, whose challenges and examples are its own; ITALIAN_EDITS
+// changes a few words of the others (a city, an example, the language, the single accent).
 
-/** Topics of the parts the Italian course doesn't have yet (App.tsx, WITH_PANEL). */
-const NOT_YET = [
-  'who-am-i', 'oficina', 'porta-luvas', 'caravana', 'radio',
-  'diario', 'completar', 'baralhos', 'compartilhar-baralho', 'passeio', 'sobre',
-]
-/** Sections of a topic that wait for the Painel and the game. */
-const SECTIONS_NOT_YET: Record<string, string[]> = { lojinha: ['🎧 Ditados temáticos', '🎫 VIP'] }
 const TITLES: Record<string, string> = { 'who-am-i': '🕵️ Chi sono?', ipa: '🏕️ IPA (os sons do italiano)', aparencia: '🎨 Aparência, voz e sons' }
 
 const ITALIAN_TOPICS: Record<string, string[]> = {
+  'who-am-i': [
+    'Jogo de adivinhar: a carta diz "Sono un luogo." e você descobre quem ela é com o mínimo de pistas em italiano. Abre ao passar na 🛂 Aduana do B1.',
+    'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
+    '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta. A cada erro, um aviso diz quantas tentativas restam.',
+    'O 🔊 de cada pista lê a frase, e a carta virada mostra como se pronuncia a resposta (🔊 🐢 e IPA), o nome em português e, quando há mais de um, os outros nomes. Travou? **Pular esta carta**, no fim da página, deixa a carta para o fim da rodada.',
+    'Vale escrever com ou sem *il* e *la*, com ou sem acento, e um errinho de digitação passa em nomes longos. Outro nome da mesma coisa também vale: frigo ou frigorifero, infermiere ou infermiera.',
+    '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
+    '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
+    '**Baralhos:** 🍔 Comida é o presente da Aduana do B1. Os outros abrem um a um, vencendo o chefão das cidades 56, 62, 68, 74 e 80: primeiro 🛋️ Objetos de casa; depois 👩‍⚕️ Profissões, 🎬 Filmes e séries e 💼 Negócios e finanças, na ordem que você escolher; e por último 🏞️ Lugares da Itália, o mais difícil.',
+    '**Na 🏪 Lojinha:** Países 1 a 4, Capitais 1 e 2 e Literatura 2, com o botão **Traduzir** em cada pista.',
+  ],
   habilitacao: [
     'O aquecimento de quem nunca estudou italiano. O mapa já começa aberto: faça as aulas quando quiser, de preferência antes da primeira cidade.',
     'As aulas: alfabeto, cumprimentos, números, pronomes com essere e avere, cores, família, casa, comida, dias e meses, e perguntas básicas.',
@@ -108,10 +111,21 @@ export const ITALIAN_EDITS: Record<string, [from: string, to: string][]> = {
   hotel: [['abre no chefão dos Lençóis Maranhenses', 'abre no chefão de Campos do Jordão']],
   drive: [['do chefão do Rio de Janeiro', 'do chefão de Venda Nova do Imigrante']],
   exportar: [['do chefão de Fernando de Noronha', 'do chefão de Santos']],
-  dicionario: [[
-    'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Para completar** com a frase do card.',
-    'Por enquanto, o dicionário só conhece as palavras do curso, em qualquer forma: toque em **parliamo** e ele abre parlare.',
-  ]],
+  dicionario: [['Palavra que o dicionário não conhece pede o significado em inglês', 'Palavra que o dicionário não conhece pede o significado em italiano']],
+  oficina: [
+    ['Erro de digitação e erro de forma (-s, -ed…) não contam.', 'Erro de digitação e erro de forma (o verbo em outra pessoa ou tempo, o gênero, o plural) não contam.'],
+    ['No A1, cada palavra traz uma 💡 sugestão.', 'No A1, cada palavra traz uma 💡 sugestão. Como muita palavra italiana é quase igual à nossa, a âncora costuma prender o que muda: a letra dupla, o gênero ou o sentido.'],
+    ['quando o mesmo erro de forma (como a 3ª pessoa sem -s) se repete', 'quando o mesmo erro de forma (como o passado de um verbo, ou o plural) se repete'],
+    ['Algumas vêm como estão no card; as outras são variações delas, com outra pessoa, a negativa e a pergunta (no presente simples). Depois de cada resposta aparece a frase original do card.', 'Elas vêm como estão no card, e as que faltam para 10 são frases novas do mesmo assunto.'],
+  ],
+  radio: [['o significado em inglês', 'o significado em italiano']],
+  diario: [['uma palavra em inglês', 'uma palavra em italiano']],
+  completar: [
+    ['(com a IPA quando o app conhece)', '(com a IPA, que o app calcula sozinho)'],
+    ['**Significado** em inglês', '**Significado** em italiano'],
+    ['as formas do verbo (o app sugere, regular ou irregular)', 'o gênero do substantivo (un ou una: o app sugere, confira), as formas que o app já conjuga'],
+  ],
+  passeio: [['um texto ou PDF em inglês', 'um texto ou PDF em italiano']],
   nota: [
     ['Valem contrações, grafia britânica e as outras respostas que o card aceita.', 'Valem as outras respostas que o card aceita.'],
     ['(-s, -ed, -ing, plural, ortografia…)', '(pessoa do verbo, gênero, plural, ortografia…)'],
@@ -138,15 +152,13 @@ const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em p
 /** A topic of the manual as the Italian course shows it. */
 export function inItalian(topic: ManualTopic): ManualTopic {
   const title = TITLES[topic.id] ?? topic.title
-  if (NOT_YET.includes(topic.id)) return { id: topic.id, title, bullets: ['🚧 Em preparo: esta parte ainda não chegou ao curso de italiano.'] }
   const own = ITALIAN_TOPICS[topic.id]
   if (own) return { ...topic, title, bullets: own }
   const edits = ITALIAN_EDITS[topic.id] ?? []
-  const missing = SECTIONS_NOT_YET[topic.id] ?? []
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {
     ...topic, title,
     bullets: [...topic.bullets.map(edit), ...(topic.id === 'nota' ? TYPED_ANSWER : topic.id === 'card' ? [EXPLANATION] : [])],
-    ...(topic.sections && { sections: topic.sections.filter((s) => !missing.includes(s.title)).map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
+    ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
   }
 }

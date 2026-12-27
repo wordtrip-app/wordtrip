@@ -4,6 +4,7 @@
 
 import { SPANISH_SONG_WORDS } from '../content/es/commonWords.ts'
 import { FRENCH_SONG_WORDS } from '../content/fr/commonWords.ts'
+import { ITALIAN_SONG_WORDS } from '../content/it/commonWords.ts'
 import { LETTERS, wordPattern } from '../dictionary/lemmatize.ts'
 import { byLanguage } from '../language.ts'
 
@@ -69,7 +70,25 @@ const FRENCH_GENRES: Genre[] = [
   { id: 'other', icon: '🎶', name: 'Outros' },
 ]
 
-export const GENRES = byLanguage({ en: ENGLISH_GENRES, es: SPANISH_GENRES, fr: FRENCH_GENRES, it: ENGLISH_GENRES })
+/** The stations of the Italian course: the singer-songwriters, the opera and the songs of the regions come in. */
+const ITALIAN_GENRES: Genre[] = [
+  { id: 'pop', icon: '🎤', name: 'Pop e Sanremo' },
+  { id: 'rock', icon: '🎸', name: 'Rock' },
+  { id: 'cantautori', icon: '🪕', name: 'Cantautori' },
+  { id: 'classics', icon: '📻', name: 'Clássicos dos anos 50 e 60' },
+  { id: 'opera', icon: '🎭', name: 'Ópera' },
+  { id: 'napoletana', icon: '🌋', name: 'Canção napolitana' },
+  { id: 'hiphop', icon: '🥁', name: 'Rap e trap' },
+  { id: 'indie', icon: '🎧', name: 'Indie' },
+  { id: 'electronic', icon: '💿', name: 'Eletrônica e Italo disco' },
+  { id: 'folk', icon: '🪗', name: 'Pizzica, tarantella e canções do povo' },
+  { id: 'jazz', icon: '🎷', name: 'Jazz e Blues' },
+  { id: 'gospel', icon: '🕊️', name: 'Gospel' },
+  { id: 'soundtrack', icon: '🎻', name: 'Trilhas sonoras e musicais' },
+  { id: 'other', icon: '🎶', name: 'Outros' },
+]
+
+export const GENRES = byLanguage({ en: ENGLISH_GENRES, es: SPANISH_GENRES, fr: FRENCH_GENRES, it: ITALIAN_GENRES })
 
 export function genreOf(id: string): Genre {
   return GENRES.find((g) => g.id === id) ?? GENRES[GENRES.length - 1]
@@ -183,7 +202,7 @@ export function gapOf(verse: string, tokens: Token[], from: number, to: number):
 }
 
 /** Very common words that are never suggested (they are still selectable). */
-const COMMON = new Set(byLanguage({ es: SPANISH_SONG_WORDS, fr: FRENCH_SONG_WORDS, it: [], en:
+const COMMON = new Set(byLanguage({ es: SPANISH_SONG_WORDS, fr: FRENCH_SONG_WORDS, it: ITALIAN_SONG_WORDS, en:
   `a an the and or but if so than that this these those there here of in on at to for from by with as
   into up down out off i me my you your he him his she her it its we us our they them their who what
   when where why how is am are was were be been have has had do does did not no yes will would can could

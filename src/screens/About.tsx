@@ -11,12 +11,15 @@ import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 const N = ({ children }: { children: number }) => <strong className="about-number">{fmtCount(children)}</strong>
 
+/** "Da Argentina ao Peru" follows "cidades" as it is; a plain list of countries needs a preposition. */
+const placeOf = (leg: string) => (/^D[ao]s? /.test(leg) ? leg.charAt(0).toLowerCase() + leg.slice(1) : `em ${leg}`)
+
 export default function About({ onStart }: { onStart?: () => void }) {
   const s = contentStats(useDevMode())
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
-  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isEnglish ? (leg.cefr === 'A2' ? 'da ' : 'pela ') : ''}{isEnglish ? leg.name : leg.name.charAt(0).toLowerCase() + leg.name.slice(1)}</span>)
+  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isEnglish ? (leg.cefr === 'A2' ? 'da ' : 'pela ') : ''}{isEnglish ? leg.name : placeOf(leg.name)}</span>)
   return (
     <section className="screen about">
       <img className="about-cover" src={cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={655} />

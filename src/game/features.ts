@@ -1,5 +1,5 @@
 import type { BossAttempt, EnglishLevel } from '../db/db.ts'
-import { byLanguage, GUESS_GAME, isCityId, isEnglish, isItalian, routeId } from '../language.ts'
+import { byLanguage, GUESS_GAME, isCityId, isEnglish, routeId } from '../language.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
 import { DEFAULT_HOME, routeCities } from './route.ts'
@@ -62,7 +62,6 @@ const FRENCH_ABOUT: Partial<Record<FeatureId, string>> = {
 
 /** What changes in the Italian course. */
 const ITALIAN_ABOUT: Partial<Record<FeatureId, string>> = {
-  shop: 'A lojinha: gaste o combustível em pacotes de palavras e estepes.',
   wildcards: 'Os outros sentidos de fare, prendere, mettere e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
   whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em italiano. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do italiano comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
@@ -118,11 +117,8 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
   return `vencer o chefão de ${city?.name ?? m}`
 }
 
-/** The parts the Italian course has so far (App.tsx, WITH_SCHOOL and WITH_SHOP). */
-const IN_ITALIAN: FeatureId[] = ['numbers', 'directions', 'wildcards', 'ipa', 'dictation', 'grammar', 'shop', 'reviews', 'hotel', 'sync', 'export']
-
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
-export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isItalian || IN_ITALIAN.includes(f.id)))
+export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId)
 
 /** Where a milestone falls along the route, to sort what opens. */
 export function milestoneOrder(m: Milestone): number {

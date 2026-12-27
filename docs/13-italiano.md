@@ -3,7 +3,7 @@
 Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
 espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
 código, as 80 cidades completas (4.000 palavras, com as Aduanas da ponte de São Borja, do porto de Fremantle, de Chiasso e do
-Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha, a Autoescola, o Painel do motorhome e o jogo Chi sono?**, só no modo desenvolvedor. Etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -28,20 +28,16 @@ Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha e a Auto
   condizionale e congiuntivo; B2 todos, com o passato remoto só para reconhecer: ele nunca é a resposta e só aparece
   explicado na nota de uma palavra ou em provérbio.
 - **Bíblia:** Riveduta de 1927 (domínio público), que chama Deus de **l'Eterno**. A tradução em português é nossa.
-- **Dicionário:** Wikcionário em italiano (CC BY-SA, com crédito na tela). Ainda não feito.
+- **Dicionário:** Wikcionário em italiano (CC BY-SA, com crédito na tela).
 - **Veículo:** triciclo-camper italiano. Ainda não feito.
-- **Jogo:** o Who am I? se chama **Chi sono?**. Ainda não feito.
+- **Jogo:** o Who am I? se chama **Chi sono?**.
 
 ## No código
 
 - Escolha do idioma, banco próprio (`wordtrip-it`) e recarga: iguais aos do espanhol ([11-espanhol.md](11-espanhol.md)).
 - **Um sotaque:** `ONE_ACCENT` (`src/language.ts`) esconde a escolha no cadastro e em Ajustes, a segunda voz e a segunda
   pronúncia do card. Os dois espaços de voz (`US` e `UK`) guardam o mesmo italiano, para o resto do app não mudar.
-- **Página sem conteúdo em italiano** fica em `OnlyIn` (`App.tsx`, lista `WITH_PANEL`; a lojinha usa `WITH_SHOP` e a Autoescola, `WITH_SCHOOL`), que mostra "🚧 Em preparo". Ao
-  criar o conteúdo, inclua o italiano nela, tire o tópico de `NOT_YET` (`src/manual/italian.ts`) e a peça do filtro
-  `IN_ITALIAN` (`src/game/features.ts`).
-- **Valor emprestado:** nas partes fechadas, `byLanguage` recebe o valor do inglês no lugar do italiano, só para o app
-  compilar. Ninguém o vê; troque pelo de verdade ao abrir a parte.
+- **Todas as telas estão abertas** (`App.tsx`). Só a prova de nivelamento é exclusiva do inglês (`OnlyIn`).
 
 ## Conteúdo (`src/content/it/`)
 
@@ -57,6 +53,9 @@ Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha e a Auto
 | `englishIpa.ts` | IPA americano da palavra em inglês (tabela gerada) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)`, `passage(...)` e `why(...)` de `packs/helpers.ts` |
 | `wildcards/<verbo>.ts` | as 🃏 Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
+| `whoami/<baralho>.ts` | os 13 baralhos do 🕵️ Chi sono?, com `cards(...)` e `card(...)` de `whoami/helpers.ts` |
+| `anchorsA1.ts` | uma âncora sugerida para cada palavra do A1 |
+| `commonWords.ts` | palavras básicas que o Passeio e a Rádio deixam de fora |
 | `course.ts` | junta as partes do curso para o app carregar |
 
 - **Ids:** `it:<palavra>:<classe>:<n>`, sem acentos (`it:citta:n:1`). Nunca mudam. Duas palavras que só diferem no acento
@@ -94,7 +93,7 @@ Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha e a Auto
 
 Mesmos 73 temas, ids de prateleira, preços, ícones e imagens dos outros cursos, com palavras, textos, ímãs e mini chefões
 próprios (`it:pack:<slug>`, 30 cards). Todos prontos: 🧃 Básicos (12), 🥨 Do dia a dia (20), ☕ Especiais (26) e 🎁 Premium (15).
-Ditados temáticos, 🎫 VIP e baralhos chegam com o Painel e o jogo.
+Os ditados temáticos e a 🎫 VIP estão em "Painel do motorhome"; os baralhos, em "Chi sono?".
 
 - **Palavras:** nenhuma repete a rota, uma frase do dia a dia das cidades nem outro pacote (o teste confere).
 - **Card:** uma frase só, nível A2, original, sem algarismos e sem passato remoto; definição simples sem a resposta.
@@ -151,17 +150,69 @@ conteúdo próprio numa subpasta `it/` de cada trilha (`src/numbers/it/`…). O 
 ## Voz e dicionário
 
 - Voz `it-IT` nos dois espaços. Ajustes mostra só uma escolha: feminina ou masculina.
-- O dicionário só conhece as palavras do curso, achadas por qualquer forma (`parliamo` → parlare), com a palavra curta
-  grudada (`l'amico`) e com o pronome no fim (`vederti` → vedere). O link do Wiktionary abre a página online.
+- O link do Wiktionary abre a página online. O dicionário do app está abaixo.
+
+### Dicionário offline
+
+- **Conteúdo:** 28 mil palavras em uso (das 120 mil mais comuns da lista `wordfreq`, sem nomes próprios), 53 mil
+  sentidos (até 6 por palavra) e 39 mil formas. Download de 2,3 MB, uma vez só.
+- **Antes de baixar:** a busca já conhece as palavras do curso (`ItalianDictionary`, em `src/dictionary/italian.ts`).
+- **Busca:** acha pela forma (`parliamo` → parlare), com a palavra curta grudada (`l'amico`), com o pronome no fim
+  (`vederti` → vedere, `guardandolo` → guardare) e sem acento (`citta`).
+- **Cada sentido:** definição em italiano, com uso e lugar na frente: "(familiare)", "(⚠️ volgare)". Sentidos antigos vão
+  para o fim. Umas 9 mil palavras têm tradução em português, a maior parte do Wikcionário em português; ela aparece só em
+  palavra de fora do curso.
+- **Gênero:** os dados trazem a lista dos substantivos femininos, usada no Diário. Com dois gêneros, vale o do sentido
+  mais comum (*la radio*).
+- **Limite:** o Wikcionário italiano é menor que o francês. Faltam algumas formas e palavras; no Passeio, elas não aparecem.
+- **Dados:** `scripts/data/italian-dictionary.json.gz`, aberto em `public/data/it/` no `predev`/`prebuild`. Para
+  atualizar, rode `scripts/build-italian-dictionary.mjs` (fontes e comando no topo).
+
+## Painel do motorhome
+
+As telas são as mesmas dos outros cursos; o que muda no italiano:
+
+- **Texto e formas:** a palavra curta sai da seguinte (`l'`, `dell'`, `c'`). Achar a palavra numa frase usa a conjugação, o
+  plural e o feminino do app (`italianFormScore`).
+- **📓 Diário e 🧤 Porta-luvas:** a IPA é calculada pelo app. O substantivo pede o gênero, **un** ou **una**: o app sugere pelo
+  curso, pelo dicionário ou pela terminação (`italianGender`). O verbo mostra a conjugação do app.
+- **🛣️ Passeio:** tira as palavras básicas (`src/content/it/commonWords.ts`) e escolhe a base (`pickItalianLemma`): palavra do
+  curso fica como está, plural e feminino viram a forma do card (nuova → nuovo) e o verbo vai para o infinitivo.
+  Passeio e Rádio pedem o dicionário offline baixado.
+- **📻 Rádio:** 14 estações próprias: Pop e Sanremo, Rock, Cantautori, Clássicos dos anos 50 e 60, Ópera, Canção napolitana, Rap e
+  trap, Indie, Eletrônica e Italo disco, Pizzica e tarantella, Jazz e Blues, Gospel, Trilhas sonoras e Outros.
+- **🔧 Oficina:** 600 âncoras sugeridas, uma por palavra do A1 (`src/content/it/anchorsA1.ts`). Onde a palavra é quase igual à
+  nossa, a âncora prende o que **muda**: a letra dupla, o gênero ou o sentido (*burro* é manteiga).
+- **🩺 Reforço sob medida:** a forma pedida diz o assunto da Gramática (`topicOfMistake`): "mangiato" → passado com avere,
+  "nuova" → adjetivos, "case" → plural. "Suas frases" traz as do card, sem variações.
+- **🚌 Caravana e duelo:** convites falam de italiano e Roma. Link de duelo de outro idioma diz qual é o idioma e avisa para trocar.
+- **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel), em `src/dictation/it/`, e a
+  🎫 VIP completa.
+
+## 🕵️ Chi sono? (`src/content/it/whoami/`)
+
+Regras, medalhas, placar e telas são as do Who am I? ([04-trilhas-e-praticas.md](04-trilhas-e-praticas.md)); o conteúdo é
+próprio: 13 baralhos de 30 cartas com 10 pistas, da mais difícil à mais fácil.
+
+- **No mapa:** Comida (metade é da mesa italiana, da lasanha ao arancino), Objetos de casa, Profissões, Filmes e séries (metade é do
+  cinema e da TV da Itália; os outros, com o título em italiano: *Lo squalo* é Tubarão), Negócios e finanças e
+  **Lugares da Itália** (com San Marino e Bellinzona), no lugar dos EUA.
+- **Na lojinha:** Países 1 a 4, Capitais 1 e 2 e Literatura 2 (metade nasceu em italiano, metade muda de título), com a
+  tradução de cada pista e a bandeira nos países e capitais. Ids e prateleiras são os do inglês.
+- **Resposta:** vale com ou sem artigo e acento, o feminino das profissões e o outro nome da mesma coisa (frigo, frigorifero).
+- **IPA:** pela grafia; as respostas em que ela não mostra a sílaba forte, o e/o aberto ou o som estrangeiro estão em `ipa.ts`,
+  escritas à mão.
+- **Teste** (`chi-sono.test.ts`): 30 cartas, 10 pistas diferentes, nenhuma pista entrega a resposta e nenhuma resposta
+  serve para outra carta do baralho.
 
 ## Fontes
 
 - **FrequencyWords** e **wordfreq** (CC BY-SA 4.0), para a ordem de frequência, e **Morph-it!**, para conferir formas: só consulta, nada copiado.
+- **Wikcionário em italiano e em português** (CC BY-SA 4.0), pelo extrato do kaikki.org: dicionário offline.
 - **Wikcionário em inglês**, pelo extrato do kaikki.org (CC BY-SA): confere a pronúncia.
 - **CMU Pronouncing Dictionary:** IPA da palavra em inglês.
 - **PhonItalia não serve:** só permite pesquisa não comercial.
 
 ## O que falta
 
-Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
-Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.
+Imagens, mapa, personagens e veículo · revisão por um falante nativo.
