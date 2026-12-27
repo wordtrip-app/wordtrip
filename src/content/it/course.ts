@@ -80,6 +80,7 @@ import { phase77 } from './phases/77-panteao.ts'
 import { phase78 } from './phases/78-piazzanavona.ts'
 import { phase79 } from './phases/79-fontanaditrevi.ts'
 import { phase80 } from './phases/80-coliseu.ts'
+import { packs } from './packs/index.ts'
 
 // Everything the Italian course teaches, in a file of its own: the app loads only the one in use (content/course.ts).
 
@@ -93,4 +94,4 @@ const phases = [
   phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80,
 ]
 
-export const course: CourseContent = { phases, cities: italianCities, packs: [], wildcards: [], extraExamples: {} }
+export const course: CourseContent = { phases, cities: italianCities, packs, wildcards: [], extraExamples: {} }

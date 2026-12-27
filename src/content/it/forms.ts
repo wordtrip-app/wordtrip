@@ -15,19 +15,33 @@ const PLURAL: Record<string, string> = {
   amico: 'amici', pendio: 'pendii', reciproco: 'reciproci', nemico: 'nemici', greco: 'greci', porco: 'porci', antico: 'antichi', fico: 'fichi', carico: 'carichi', incarico: 'incarichi', asparago: 'asparagi', allergia: 'allergie', energia: 'energie',
   miagolio: 'miagolii', re: 're', farmacia: 'farmacie', bugia: 'bugie', camicia: 'camicie', ciliegia: 'ciliegie', belga: 'belgi', nostalgia: 'nostalgie',
   cassaforte: 'casseforti', intonaco: 'intonaci',
+  sopracciglio: 'sopracciglia', monaco: 'monaci', parroco: 'parroci', 'Antico Testamento': 'Antichi Testamenti', leggio: 'leggii', chirurgia: 'chirurgie', liturgia: 'liturgie', cardiaco: 'cardiaci',
+  capofamiglia: 'capifamiglia', 'vagone letto': 'vagoni letto', 'posto finestrino': 'posti finestrino', 'posto corridoio': 'posti corridoio', 'buono regalo': 'buoni regalo',
+  'pacchetto regalo': 'pacchetti regalo', 'asilo nido': 'asili nido', 'Babbo Natale': 'Babbi Natale', 'busta paga': 'buste paga', 'buono pasto': 'buoni pasto',
+  'buono acquisto': 'buoni acquisto', 'notte prima degli esami': 'notti prima degli esami', 'pesce spada': 'pesci spada', 'franchigia bagaglio': 'franchigie bagaglio',
+  'nome utente': 'nomi utente', 'cane poliziotto': 'cani poliziotto', 'cambio valuta': 'cambi valuta', 'telo mare': 'teli mare', 'parco giochi': 'parchi giochi',
+  'anno luce': 'anni luce', 'conferenza stampa': 'conferenze stampa', 'decreto legge': 'decreti legge', 'raccolta firme': 'raccolte firme', 'rimborso spese': 'rimborsi spese',
+  'punto e virgola': 'punti e virgola', 'metro a nastro': 'metri a nastro',
 }
 /** Words that never change: short ones (foto, moto), foreign ones and colours that come from a thing. */
-const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza', 'mozzafiato', 'fuorigioco', 'madrelingua', 'detective', 'garage', 'boutique', 'purosangue', 'portafortuna'])
+const INVARIABLE = new Set(['io', 'foto', 'moto', 'auto', 'radio', 'cinema', 'bici', 'video', 'euro', 'metro', 'zoo', 'frigo', 'pigiama party', 'rosa', 'viola', 'blu', 'arancione', 'ogni', 'qualche', 'loro', 'più', 'meno', 'abbastanza', 'mozzafiato', 'fuorigioco', 'madrelingua', 'detective', 'garage', 'boutique', 'purosangue', 'portafortuna',
+  'cringe', 'puzzle', 'karaoke', 'tournée', 'infradito', 'single', 'ex voto', 'portabandiera', 'tostapane', 'scolapasta', 'passamontagna', 'capolinea', 'guardalinee', 'rompiscatole',
+  'ficcanaso', 'guastafeste', 'guardaroba', 'duty free', 'manicure', 'coma', 'cyclette', 'gorilla', 'mascotte', 'badge', 'fuorisede', 'fuoricorso', 'poggiatesta',
+  'lucidalabbra', 'fondotinta', 'mascara', 'peluche', 'luna park', 'escape room', 'aspirapolvere', 'temperamatite', 'antifurto', 'meme', 'software', 'portavoce',
+  'voltagabbana', 'scioglilingua', 'manga', 'flebo', 'sbatti', 'sdraio', 'pirla', 'andata e ritorno', 'box doccia', 'modalità aereo', 'foto profilo', 'lieto fine',
+  'fine serie', 'via crucis', 'calcio balilla',
+])
 
 /** Plural: casa → case, libro → libri, amica → amiche, città → città; stazione di servizio → stazioni di servizio. */
 export function italianPlural(word: string, gender: Gender | undefined = genderOf(word)): string {
   if (Object.hasOwn(PLURAL, word)) return PLURAL[word]
+  if (INVARIABLE.has(word) || PLURAL_ONLY.has(word)) return word
   if (word.includes(' ')) {
     const words = word.split(' ')
-    const at = words.findIndex((w) => /^(?:d[aei]|del.*|dal.*|a|al.*|in|con|per|senza|su|d'.+|all'.+|dell'.+)$/.test(w))
+    const at = words.findIndex((w) => /^(?:d[aei]|(?:de|da|a|ne|su)(?:l|ll[aeo]|ll'.+|i|gli)|a|in|con|per|senza|su|d'.+)$/.test(w))
     return words.map((w, i) => (at >= 0 && i >= at ? w : italianPlural(w, gender))).join(' ')
   }
-  if (INVARIABLE.has(word) || /[^aeo]$|ie$/.test(word)) return word
+  if (/[^aeo]$|ie$/.test(word)) return word
   if (word.endsWith('a')) {
     if (gender === 'm') return word.replace(/([cg])?a$/, (_, c) => (c ? `${c}hi` : 'i'))
     // arancia → arance, but valigia → valigie: the i stays after a vowel.
@@ -51,9 +65,32 @@ export const COLLECTIVE = new Set<string>(['gente', 'fame', 'sete', 'pazienza', 
   'legna', 'malocchio', 'sfortuna', 'jella', 'gestualità', 'chiasso', 'allegria', 'abbondanza', 'generosità', 'vicinanza', 'privacy', 'gossip',
   'mondanità', 'notorietà', 'panico', 'quotidianità', 'clero', 'segretezza', 'incenso', 'calcestruzzo', 'eternità', 'occidente', 'oriente', 'giornalismo',
   'dissenso', 'beneficenza', 'scaramanzia', 'avarizia', 'inflazione', 'volontariato', 'consumismo', 'consapevolezza', 'gratitudine', 'fierezza', 'frattempo', 'odio',
+  'giardinaggio', 'fai da te', 'nascondino', 'cucito', 'aeromodellismo', 'pesca sportiva', 'calcio balilla', 'briscola', 'san valentino', 'pane integrale', 'pasqua',
+  'quaresima', 'venerdì santo', 'epifania', 'natività', 'acido lattico', 'pugilato', 'yoga', 'stretching', 'infanzia', 'gioventù', 'adolescenza', 'pubertà', 'mezza età',
+  'befana', 'pasquetta', 'ferragosto', 'capodanno', 'festa della donna', 'festa del papà', 'carta igienica', 'acqua frizzante', 'passata di pomodoro', 'maionese', 'senape',
+  'uvetta', 'candeggina', 'bassa stagione', 'aria condizionata', 'vista mare', 'buddismo', 'ebraismo', 'induismo', 'ateismo', 'islam', 'corano', 'ramadan', 'la mecca', 'torah',
+  'laicità', 'tolleranza', 'karma', 'buonumore', 'noia', 'pigrizia', 'empatia', 'malinconia', 'disgusto', 'disperazione', 'impazienza', 'carta stagnola', 'pronto soccorso',
+  'rianimazione', 'riabilitazione', 'atletica leggera', 'canottaggio', 'pallanuoto', 'tennistavolo', 'decathlon', 'triathlon', 'ginnastica artistica', 'sollevamento pesi',
+  'pattinaggio artistico', 'sci di fondo', 'scherma', 'lavoro nero', 'disoccupazione', 'maturità', 'trenta e lode', 'frequenza obbligatoria', 'arlecchino', 'pulcinella',
+  'colombina', 'san gennaro', 'festa della repubblica', 'festa della liberazione', 'martedì grasso', 'palio', 'zucchero filato', 'pancetta', 'trippa', 'mascarpone',
+  'pane raffermo', 'lievito madre', 'carne macinata', 'gorgonzola', 'guanciale', 'chirurgia estetica', 'contorno occhi', 'fantascienza', 'redenzione', 'trinità',
+  'spirito santo', 'giudizio universale', 'monoteismo', 'antico testamento', 'clausura', 'catechismo', 'santa sede', 'progenie', 'primogenitura', 'manna', 'salute mentale',
+  'autostima', 'autocontrollo', 'inconscio', 'resilienza', 'sesto senso', 'forza di volontà', 'riscaldamento globale', 'effetto serra', 'raccolta differenziata', 'smog',
+  'compost', 'estinzione', 'bracconaggio', 'chilometro zero', 'anidride carbonica', 'peste nera', 'impero romano', 'medioevo', 'saliva', 'previdenza sociale',
+  'cassa integrazione', 'parità salariale', 'assistenza clienti', 'grana', 'sicurezza informatica', 'phishing', 'realtà virtuale', 'legittima difesa',
+  'presunzione di innocenza', 'pena di morte', 'politichese', 'camera dei deputati', 'senato', 'idrogeno', 'dna', 'assenza di gravità', 'via lattea', 'big bang', 'etica',
+  'scetticismo', 'materialismo', 'immortalità', 'moralità', 'causa prima', 'libero arbitrio', 'verità assoluta', 'bene comune', 'porpora', 'vigore', 'ricino', 'timidità',
+  'risorgimento', "unità d'italia", 'tricolore', 'rivoluzione industriale', 'guerra fredda', 'muro di berlino', 'fascismo', 'miracolo economico', 'dopoguerra', 'mercato nero',
+  'spedizione dei mille', 'copia e incolla', 'sapienza', 'cordoglio', 'discernimento', 'stima', 'movida', 'caciara', 'forfora',
 ])
 /** Nouns used only in the plural. */
-export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze', 'confetti', 'mura', 'faccende', 'spinaci', 'fondamenta', 'terme'])
+export const PLURAL_ONLY = new Set<string>(['soldi', 'occhiali', 'pantaloni', 'forbici', 'ferie', 'dintorni', 'nozze', 'confetti', 'mura', 'faccende', 'spinaci', 'fondamenta', 'terme',
+  'tempi supplementari', 'gradinate', 'scacchi', 'parole crociate', 'bocce', 'cuffie', 'quinte', 'mutande', 'scarpe da ginnastica', 'coccole', 'percussioni', 'primi passi',
+  'coriandoli', "fuochi d'artificio", 'surgelati', 'patatine', 'patatine fritte', 'cereali', 'oggetti smarriti', 'doppie punte', 'saldi', 'tenebre', 'condoglianze',
+  "nozze d'oro", 'primi soccorsi', 'risorse umane', 'ferie pagate', 'referenze', 'tasse universitarie', 'ripetizioni', 'luminarie', 'chiacchiere', 'punti neri', 'ciglia finte',
+  'fanghi', 'manette', 'rovine', 'titoli di coda', 'sottotitoli', 'papere', 'postumi della sbornia', 'freccette', 'montagne russe', 'strisce pedonali', 'idi di marzo',
+  'contributi', 'spese di spedizione', 'quattrini', 'tonsille', 'diritti umani', 'piccioncini', 'addominali',
+])
 
 /** The feminine of the nouns that have one. An adjective follows the rule below. */
 const FEMININE: Record<string, string> = {
@@ -157,7 +194,7 @@ export function inItalianSlot(word: string, slot: ItalianSlot | null): string | 
   if (slot === 'it:short') return shortForm(base) ?? null
   const [, kind, form, detail] = slot.split(':')
   if (kind === 'v') {
-    const split = verbAndRest(base)
+    const split = verbAndRest(word)
     if (split) {
       const changed = inItalianSlot(split[0], slot)
       return changed && `${changed} ${split[1]}`
@@ -223,7 +260,7 @@ export function rememberGender(noun: string, gender: Gender) {
   if (plural !== noun && !genders.has(plural)) genders.set(plural, { gender: ODD_PLURAL.has(noun) ? 'f' : gender, plural: true })
 }
 /** Masculine nouns whose plural is feminine: l'uovo, le uova. */
-const ODD_PLURAL = new Set(['uovo', 'dito', 'braccio', 'labbro', 'ginocchio', 'osso', 'orecchio', 'paio', 'lenzuolo', 'centinaio', 'migliaio'])
+const ODD_PLURAL = new Set(['sopracciglio', 'uovo', 'dito', 'braccio', 'labbro', 'ginocchio', 'osso', 'orecchio', 'paio', 'lenzuolo', 'centinaio', 'migliaio'])
 
 /** The likely gender of a noun that is not in the course, from its ending: la stazione, la città; il giornale. */
 export function guessGender(noun: string): Gender {

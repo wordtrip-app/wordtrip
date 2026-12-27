@@ -242,6 +242,19 @@ const VERBS: Record<string, VerbSpec> = {
   ripercorrere: { participio: 'ripercorso' },
   sopraffare: { presente: ['sopraffaccio', 'sopraffai', 'sopraffà', 'sopraffacciamo', 'sopraffate', 'sopraffanno'], oldStem: 'sopraffac', participio: 'sopraffatto' },
   significare: {}, coronare: {},
+  // The shop packs.
+  espellere: { participio: 'espulso' }, ammonire: { isc: true }, esordire: { isc: true }, dimagrire: { isc: true, essere: true }, ingrassare: { essere: true },
+  risuscitare: { essere: true }, sgorgare: { essere: true }, partorire: { isc: true }, soffriggere: { participio: 'soffritto' },
+  sfottere: {}, discernere: {}, risplendere: {}, appassire: { isc: true, essere: true }, ardere: { participio: 'arso' }, trafiggere: { participio: 'trafitto' },
+  esaurire: { isc: true }, pascere: { participio: 'pasciuto' }, rivivere: { futureStem: 'rivivr', participio: 'rivissuto', essere: true },
+  rimettere: { participio: 'rimesso' }, cascare: { essere: true }, riavviare: { presente: ['riavvio', 'riavvii', 'riavvia', 'riavviamo', 'riavviate', 'riavviano'], congiuntivo: 'riavvii' },
+  dribblare: {}, collezionare: {}, barare: {}, colorare: {}, canticchiare: {}, scodinzolare: {}, ringhiare: {}, viziare: {}, coccolare: {}, fidanzare: {},
+  flirtare: {}, mollare: {}, timbrare: {}, picchiare: {}, consolare: {}, perseguitare: {}, espirare: {}, allattare: {}, gattonare: {}, bocciare: {}, pettinare: {},
+  accorciare: {}, confidare: {}, ammaestrare: {}, rialzare: {}, brontolare: {}, tritare: {}, spolverizzare: {}, scolare: {}, mantecare: {},
+  lessare: {}, scrostare: {}, sturare: {}, verniciare: {}, avvitare: {}, squamare: {}, cliccare: {}, fregare: {}, spaccare: {}, beccare: {}, scroccare: {},
+  sgamare: {}, scottare: {}, chattare: {}, inoltrare: {}, silenziare: {}, taggare: {}, canonizzare: {}, spigolare: {}, umiliare: {}, sfogare: {}, autografare: {},
+  mercanteggiare: {}, sganciare: {}, programmare: {}, rosicare: {}, friendzonare: {}, bigiare: {}, cannare: {}, scatenare: {}, confutare: {}, annaffiare: {},
+  prolungare: {}, battezzare: {}, conformare: {}, rinfacciare: {}, divorare: {}, cenare: {}, allacciare: {}, schiacciare: {},
 }
 
 /** The verb without the reflexive pronoun: chiamarsi → chiamare, opporsi → opporre. */

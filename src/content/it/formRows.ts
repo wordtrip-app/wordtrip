@@ -15,7 +15,7 @@ export function italianRows({ lemma, pos, gender }: FormWord): FormTable | null 
     // un, uno, una and un' come first: the gender doesn't show in l'amico.
     return {
       title: 'Gênero e plural', badge, irregular: false,
-      rows: [['Singular', withArticle(lemma, gender)], ['Com "o, a"', theOf(lemma, gender)], ...(COLLECTIVE.has(lemma) ? [] : [[italianPlural(lemma, gender) === lemma ? 'Plural (não muda)' : 'Plural', thePlural(lemma, gender)] as FormRow])],
+      rows: [['Singular', withArticle(lemma, gender)], ['Com "o, a"', theOf(lemma, gender)], ...(COLLECTIVE.has(lemma.toLowerCase()) ? [] : [[italianPlural(lemma, gender) === lemma ? 'Plural (não muda)' : 'Plural', thePlural(lemma, gender)] as FormRow])],
     }
   }
   if (pos === 'adjective' || pos === 'pronoun') {

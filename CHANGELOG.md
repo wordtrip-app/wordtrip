@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.254 | 27/12 | #341 | Conteúdo | Modo desenvolvedor: lojinha do italiano completa, com os 73 pacotes (2.190 cards com Explicação, incluindo as Bíblias 1 a 5 com o texto da Riveduta), mini chefões, Bagageiro e busca |
 | — | 27/12 | #340 | Melhoria | Estilo detalhado das imagens e padrão dos nomes de arquivo, para todos os idiomas (`docs/14`) |
 | 1.253 | 27/12 | #339 | Conteúdo | Inglês: 💬 Explicação nos 41 pacotes Especiais e Premium da lojinha (1.230 cards) e nos sentidos novos das Palavras-coringa. Todos os cards do inglês têm Explicação |
 | 1.252 | 27/12 | #338 | Conteúdo | Inglês: 💬 Explicação nos 32 pacotes Básicos e Do dia a dia da lojinha (960 cards, incluindo as Bíblias 1 e 2) |
