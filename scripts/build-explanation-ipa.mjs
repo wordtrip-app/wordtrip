@@ -31,8 +31,14 @@ const OVERRIDES = {
   no: ['noʊ', 'nəʊ'], tv: same('ˌtiːˈviː'), "can't": ['kænt', 'kɑːnt'], "you're": ['jʊr', 'jɔː'], there: ['ðer', 'ðeər'],
   every: same('ˈevri'), parents: ['ˈperənts', 'ˈpeərənts'], news: ['nuːz', 'njuːz'], coming: same('ˈkʌmɪŋ'),
   excuse: same('ɪkˈskjuːz'), congratulations: same('kənˌɡrætʃəˈleɪʃənz'),
-  // Whole examples: "the" before a vowel.
-  'i know the answer': ['aɪ noʊ ði ˈænsɚ', 'aɪ nəʊ ði ˈɑːnsə'],
+  what: ['wʌt', 'wɒt'], from: ['frʌm', 'frɒm'], was: ['wəz', 'wəz'], than: same('ðən'), been: ['bɪn', 'biːn'], off: ['ɔːf', 'ɒf'],
+  lost: ['lɔːst', 'lɒst'], raw: same('rɔː'), rob: ['rɑːb', 'rɒb'], gas: same('ɡæs'), sour: ['ˈsaʊɚ', 'ˈsaʊə'],
+  favorite: same('ˈfeɪvərɪt'), tennis: same('ˈtenɪs'), currently: ['ˈkɝːəntli', 'ˈkʌrəntli'], battery: same('ˈbætəri'),
+  stranger: ['ˈstreɪndʒɚ', 'ˈstreɪndʒə'], directions: ['dəˈrekʃənz', 'daɪˈrekʃənz'], terrific: same('təˈrɪfɪk'),
+  advice: same('ədˈvaɪs'), employer: ['ɪmˈplɔɪɚ', 'ɪmˈplɔɪə'], sympathetic: same('ˌsɪmpəˈθetɪk'), subscribe: same('səbˈskraɪb'),
+  prices: same('ˈpraɪsɪz'), remind: same('rɪˈmaɪnd'), remove: same('rɪˈmuːv'), café: ['kæˈfeɪ', 'ˈkæfeɪ'], 60: same('ˈsɪksti'),
+  // Spellings with two sounds: the adjective "close", the verb "present".
+  close: ['kloʊs', 'kləʊs'], present: same('prɪˈzent'),
 }
 
 /** Verb forms and special plurals: coming, children. */
@@ -42,12 +48,19 @@ for (const [lemma, forms] of Object.entries(FORM_IPA)) {
 }
 for (const { plural, ipa } of Object.values(NOUN_PLURALS)) if (plural && ipa) formIpa.set(plural, ipa)
 
+/** One-syllable verbs carry no stress mark, but their longer forms do: ˈswɪmɪŋ. */
+const withStress = (ipa) => (!ipa.includes('ˈ') && /[aeiouæɑɒɔəɜɝɪʊʌ].*ɪ[ŋzd]$/.test(ipa) ? `ˈ${ipa}` : ipa)
+
+/** "The" and "to" change before a vowel sound: ði ˈænsɚ, tu ə. */
+const linked = (sounds) =>
+  sounds.map((s, i) => (/^ˈ?ˌ?[aeiouæɑɒɔəɜɝɪʊʌ]/.test(sounds[i + 1] ?? '') ? ({ ðə: 'ði', tə: 'tu' }[s] ?? s) : s))
+
 const missing = new Set()
 function wordIpa(word) {
   if (OVERRIDES[word]) return OVERRIDES[word]
   const own = ipaOf(word, 'US')
   if (own) return [own, ipaOf(word, 'UK') ?? own]
-  if (formIpa.has(word)) return formIpa.get(word)
+  if (formIpa.has(word)) return formIpa.get(word).map(withStress)
   const phones = cmu.get(word)
   if (!phones) { missing.add(word); return null }
   const us = cmuToUs(phones)
@@ -61,7 +74,7 @@ for (const { blocks } of Object.values(EXPLANATIONS)) {
     const plain = text.toLowerCase().replace(/[.,!?"]/g, '')
     const words = OVERRIDES[plain] ? [OVERRIDES[plain]] : plain.split(/[ -]/).map(wordIpa)
     if (words.some((w) => !w)) continue
-    const [us, uk] = [0, 1].map((i) => words.map((w) => w[i]).join(' '))
+    const [us, uk] = [0, 1].map((i) => linked(words.map((w) => w[i])).join(' '))
     lines.set(text, `  ${JSON.stringify(text)}: ['${us}', '${uk}'],`)
   }
 }
