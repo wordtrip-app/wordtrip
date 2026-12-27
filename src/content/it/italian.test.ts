@@ -50,7 +50,7 @@ describe('the Italian course', () => {
   it('serves only Italian content, in a database of its own', () => {
     expect(DB_NAME).toBe('wordtrip-it-dev')
     expect(allSenses().every((s) => s.id.startsWith('it:'))).toBe(true)
-    expect(wildcards).toEqual([])
+    expect(wildcards.every((c) => c.id.startsWith('it:'))).toBe(true)
   })
   it('has one accent only, in both slots', () => {
     expect(ONE_ACCENT).toBe(true)
@@ -161,7 +161,8 @@ describe('Italian shop packs', () => {
     expect(englishIpa(s.english!).split(', '), 'IPA of the English word').toHaveLength(englishParts(s.english!).length)
     if (s.pos === 'noun') expect(s.gender).toBeTruthy()
     if (s.pos === 'verb') for (const v of [s.lemma, ...s.synonyms]) expect(conjugate(v), v).not.toBeNull()
-    expect(s.examples).toHaveLength(1)
+    // One sentence of its own, and three more when the card is also in a wildcard challenge.
+    expect(s.examples).toHaveLength(wildcards.some((c) => c.fromRoute.some((r) => r.id === s.id)) ? 4 : 1)
     const [e] = s.examples
     expect(e.text.split('____')).toHaveLength(2)
     expect(e.text).not.toMatch(/\d/)
@@ -359,7 +360,7 @@ describe('Italian answers', () => {
     ['un amica', 'amica', 'typo'], ['il studente', 'studente', 'typo'], ['lo studente', 'studente', 'correct'], ['la città', 'città', 'correct'], ['la citta', 'città', 'typo'], ['il zio', 'zio', 'typo'], ['la zio', 'zio', 'wrong'],
   ] as const)('%s for %s: %s', (typed, expected, check) => expect(checkAnswer(typed, expected)).toBe(check))
 
-  it('names the mistake and explains it, with no Gramática topic to point to', () => {
+  it('names the mistake and explains it, with the Gramática topic that trains it', () => {
     expect(errorKind('avere', 'ha', 'ho')).toBe('conjugation')
     expect(grammarTip('avere', 'ha', 'ho')?.title).toBe('Presente, com io: avere → ho')
     expect(errorKind('nuovo', 'nuovo', 'nuova')).toBe('agreement')
@@ -368,7 +369,14 @@ describe('Italian answers', () => {
     expect(grammarTip('studente', 'il studente', 'studente')?.title).toBe('studente é masculino: uno studente, lo studente')
     expect(errorKind('sempre', 'sempe', 'sempre')).toBe('spelling')
     expect(errorKind('casa', 'giorno', 'casa')).toBe('word')
-    for (const kind of ['conjugation', 'agreement', 'accent'] as const) expect(topicOfMistake(kind, 'avere', 'ho')).toBeUndefined()
+    const topics = [
+      ['conjugation', 'avere', 'ho', 'presente-irregolare'], ['conjugation', 'parlare', 'parlo', 'presente'], ['conjugation', 'parlare', 'parlavo', 'imperfetto'], ['conjugation', 'parlare', 'parlerò', 'futuro'],
+      ['conjugation', 'parlare', 'parlerei', 'condizionale'], ['conjugation', 'parlare', 'parlassi', 'congiuntivo-imperfetto'], ['conjugation', 'parlare', 'parlando', 'stare-gerundio'],
+      ['conjugation', 'fare', 'fatto', 'passato-prossimo'], ['conjugation', 'andare', 'andata', 'passato-prossimo-essere'], ['conjugation', 'fare finta', 'fatto finta', 'passato-prossimo'],
+      ['agreement', 'nuovo', 'nuova', 'adjectives'], ['agreement', 'casa', 'case', 'plural'], ['agreement', 'casa', 'casa', 'gender'],
+    ] as const
+    for (const [kind, lemma, expected, topic] of topics) expect(topicOfMistake(kind, lemma, expected), expected).toBe(topic)
+    expect(topicOfMistake('accent', 'città', 'città')).toBeUndefined()
   })
   it('takes a synonym of the card in the same form', () => {
     expect(isCardSynonym(sense('avere'), 'possiedo', 'ho')).toBe(true)

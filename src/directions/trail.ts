@@ -6,6 +6,7 @@
 import { byLanguage } from '../language.ts'
 import { SPANISH_CHALLENGES } from './es/trail.ts'
 import { FRENCH_CHALLENGES } from './fr/trail.ts'
+import { ITALIAN_CHALLENGES } from './it/trail.ts'
 
 export interface DirectionWord {
   en: string
@@ -376,8 +377,8 @@ const ENGLISH_CHALLENGES: DirectionsChallenge[] = [
   },
 ]
 
-/** The Spanish and French courses walk on the same maps, with their own words, routes and place names. */
-const translated = (texts: typeof SPANISH_CHALLENGES | typeof FRENCH_CHALLENGES, exit: string) => (c: DirectionsChallenge): DirectionsChallenge => {
+/** The other courses walk on the same maps, with their own words, routes and place names. */
+const translated = (texts: typeof SPANISH_CHALLENGES | typeof FRENCH_CHALLENGES | typeof ITALIAN_CHALLENGES, exit: string) => (c: DirectionsChallenge): DirectionsChallenge => {
   const { about, words, routes, places, intro } = texts[c.id]
   return {
     ...c, about, words, routes,
@@ -390,7 +391,7 @@ const translated = (texts: typeof SPANISH_CHALLENGES | typeof FRENCH_CHALLENGES,
 
 export const CHALLENGES = byLanguage({
   en: () => ENGLISH_CHALLENGES, es: () => ENGLISH_CHALLENGES.map(translated(SPANISH_CHALLENGES, 'SALIDA')), fr: () => ENGLISH_CHALLENGES.map(translated(FRENCH_CHALLENGES, 'SORTIE')),
-  it: () => ENGLISH_CHALLENGES,
+  it: () => ENGLISH_CHALLENGES.map(translated(ITALIAN_CHALLENGES, 'USCITA')),
 })()
 
 export const directionsLessonId = (challengeId: string) => `dir:${challengeId}`

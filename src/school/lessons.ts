@@ -1,6 +1,7 @@
 import { byLanguage } from '../language.ts'
 import { SPANISH_LESSONS } from './es/lessons.ts'
 import { FRENCH_LESSONS } from './fr/lessons.ts'
+import { ITALIAN_LESSONS } from './it/lessons.ts'
 
 // Autoescola: first lessons for learners starting from zero. Each item pairs the English word
 // with Portuguese and an emoji, so no English definition is needed yet. Passing the driving test
@@ -237,4 +238,4 @@ const ENGLISH_LESSONS: Lesson[] = [
   },
 ]
 
-export const LESSONS = byLanguage({ en: ENGLISH_LESSONS, es: SPANISH_LESSONS, fr: FRENCH_LESSONS, it: ENGLISH_LESSONS })
+export const LESSONS = byLanguage({ en: ENGLISH_LESSONS, es: SPANISH_LESSONS, fr: FRENCH_LESSONS, it: ITALIAN_LESSONS })

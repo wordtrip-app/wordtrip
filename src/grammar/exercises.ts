@@ -4,9 +4,10 @@ import { VERB_FORMS } from '../content/en/verbForms.ts'
 import type { VerbForms } from '../content/types.ts'
 import { checkAnswer } from '../study/answer.ts'
 import { NOTHING, RULE_SENTENCES, RULE_TOPICS, type RuleTopic } from './rules.ts'
-import { byLanguage, isEnglish, isFrench, isSpanish } from '../language.ts'
+import { byLanguage, isEnglish, isFrench, isItalian, isSpanish } from '../language.ts'
 import { makeSpanishQuestion, SPANISH_TOPICS, type SpanishTense } from './es/tenses.ts'
 import { FRENCH_TOPICS, makeFrenchQuestion, type FrenchTense } from './fr/tenses.ts'
+import { ITALIAN_TOPICS, makeItalianQuestion, type ItalianTense } from './it/tenses.ts'
 import { estar, future, gerund, mainVerb, past, present, type Person } from './portuguese.ts'
 
 // "Treino de gramática": free practice of verb tenses, generated from the verbs of the route.
@@ -17,7 +18,7 @@ type EnglishTense =
   | 'present-simple' | 'present-negative' | 'past-simple' | 'present-continuous'
   | 'future-will' | 'going-to' | 'present-perfect'
 
-export type GrammarTopic = EnglishTense | SpanishTense | FrenchTense
+export type GrammarTopic = EnglishTense | SpanishTense | FrenchTense | ItalianTense
 
 export interface TopicInfo {
   id: GrammarTopic
@@ -38,7 +39,7 @@ const ENGLISH_TOPICS: (TopicInfo & { id: EnglishTense })[] = [
 ]
 
 /** The tenses of the language being studied. */
-export const TOPICS: TopicInfo[] = byLanguage<TopicInfo[]>({ en: ENGLISH_TOPICS, es: SPANISH_TOPICS, fr: FRENCH_TOPICS, it: ENGLISH_TOPICS })
+export const TOPICS: TopicInfo[] = byLanguage<TopicInfo[]>({ en: ENGLISH_TOPICS, es: SPANISH_TOPICS, fr: FRENCH_TOPICS, it: ITALIAN_TOPICS })
 
 export type GrammarMode = 'choice' | 'type'
 
@@ -200,6 +201,7 @@ function formsFor(topic: EnglishTense, verb: Verb, subject: Subject): { right: s
 
 export function makeQuestion(topic: GrammarTopic, rng: Rng = Math.random): GrammarQuestion {
   if (isFrench) return makeFrenchQuestion(topic as FrenchTense, rng)
+  if (isItalian) return makeItalianQuestion(topic as ItalianTense, rng)
   return isSpanish ? makeSpanishQuestion(topic as SpanishTense, rng) : makeEnglishQuestion(topic as EnglishTense, rng)
 }
 
@@ -238,8 +240,8 @@ function translate(topic: EnglishTense, verb: Verb, subject: Subject, marker: st
 const withoutAccents = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 /**
- * Typed answers are compared without case or extra spaces; contractions count as right. In Spanish
- * and French a missing accent mark also passes, unless it makes another word (hablo/habló, mange/mangé).
+ * Typed answers are compared without case or extra spaces; contractions count as right. In the
+ * other courses a missing accent mark also passes, unless it makes another word (hablo/habló, mange/mangé).
  */
 export function isRight(question: GrammarQuestion, typed: string, mode: GrammarMode): boolean {
   if (mode === 'choice') return question.accepted.includes(typed)
@@ -257,8 +259,8 @@ export function makeRuleQuestion(topic: RuleTopic, index: number): GrammarQuesti
   const sentence = RULE_SENTENCES[topic][index % RULE_SENTENCES[topic].length]
   // A pronunciation option is "word /ipa/"; the sentence gets the word alone.
   const word = (option: string) => option.split(' /')[0]
-  /** The answer in its place; a French short form joins the next word: l'hôtel. */
-  const inPlace = (answer: string) => sentence.text.replace(isFrench && answer.endsWith("'") ? '____ ' : '____', answer)
+  /** The answer in its place; a French or Italian short form joins the next word: l'hôtel. */
+  const inPlace = (answer: string) => sentence.text.replace(isFrench && answer.endsWith("'") || isItalian && /^(?!sta'|mo').*'$/i.test(answer) ? '____ ' : '____', answer)
   const filled = !sentence.text.includes('____') ? sentence.text
     : sentence.answer === NOTHING ? sentence.text.replace('____ ', '') : inPlace(word(sentence.answer))
   // Sentences with their own choices list them in a fixed but answer-independent order.

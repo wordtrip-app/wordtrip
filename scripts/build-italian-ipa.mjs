@@ -1,7 +1,7 @@
 // Builds src/content/it/ipaExceptions.ts: the words of the Italian course whose IPA doesn't follow
 // the spelling rules of src/content/it/ipa.ts (stress, open e and o, voiced z and s).
 //
-// Usage (needs Node 22+), after adding Italian cities, packs or verbs:
+// Usage (needs Node 22+), after adding Italian cities, packs, verbs or trails of the Autoescola:
 //   Download the Italian entries of the English Wiktionary (CC BY-SA 4.0), extracted by kaikki.org (780 MB):
 //   curl -o /tmp/italian.jsonl https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl
 //   node --experimental-strip-types --no-warnings scripts/build-italian-ipa.mjs /tmp/italian.jsonl
@@ -14,7 +14,13 @@ import { createInterface } from 'node:readline'
 import { adjectiveForms, italianPlural, participleForms } from '../src/content/it/forms.ts'
 import { likeTwin, ruleIpa } from '../src/content/it/ipa.ts'
 import { packs } from '../src/content/it/packs/index.ts'
+import { wildcards } from '../src/content/it/wildcards/index.ts'
 import { conjugate, knownVerbs, PERSONAL_TENSES, reflexiveInfinitives, stressTwin } from '../src/content/it/verbs.ts'
+import { ITALIAN_CHALLENGES } from '../src/directions/it/trail.ts'
+import { ITALIAN_RULE_SENTENCES } from '../src/grammar/it/rules.ts'
+import { ITALIAN_PAIRS, ITALIAN_SOUNDS } from '../src/ipa/it/sounds.ts'
+import { ITALIAN_COLORS } from '../src/numbers/it/exercises.ts'
+import { ITALIAN_LESSONS } from '../src/school/it/lessons.ts'
 
 if (!process.argv[2]) throw new Error('Pass the path to the Wiktionary file')
 
@@ -88,6 +94,8 @@ const OVERRIDES = {
   colonizzano: 'koloˈniddzano', mitologico: 'mitoˈlɔdʒiko', estorto: 'eˈstɔrto', scorta: 'ˈskɔrta', scorte: 'ˈskɔrte', rocca: 'ˈrɔkka',
   rocche: 'ˈrɔkke', panico: 'ˈpaniko', sede: 'ˈsɛde', sorte: 'ˈsɔrte', sorti: 'ˈsɔrti', spiato: 'spiˈato',
   riscoperto: 'riskoˈpɛrto',
+  // The trails of the Autoescola.
+  beige: 'bɛʒ', ricalcolo: 'riˈkalkolo', tassametro: 'tasˈsametro', centesimi: 'tʃenˈtɛzimi',
   // The shop packs.
   abbronzatura: 'abbrondzaˈtura', abbronzature: 'abbrondzaˈture', acquasantiera: 'akkwasanˈtjɛra', acquasantiere: 'akkwasanˈtjɛre', aerea: 'aˈɛrea', aeree: 'aˈɛree',
   allegorici: 'alleˈɡɔritʃi', antiaerei: 'antiaˈɛrei', antidolorifici: 'antidoloˈrifitʃi', antidolorifico: 'antidoloˈrifiko', antonio: 'anˈtɔnjo', aree: 'ˈaree', armadietti: 'armaˈdjetti',
@@ -128,7 +136,7 @@ for (const verb of knownVerbs()) {
   for (const form of [verb, ...PERSONAL_TENSES.flatMap((t) => c[t]), ...c.imperativo, c.gerundio, ...participleForms(c.participio).map(([, f]) => f)]) add(form)
 }
 const dir = new URL('../src/content/it/phases/', import.meta.url)
-const groups = [...packs]
+const groups = [...packs, ...wildcards]
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) groups.push(Object.values(await import(new URL(file, dir)))[0])
 for (const group of groups) {
   for (const s of [...group.senses, ...(group.phrases ?? [])]) {
@@ -140,6 +148,14 @@ for (const group of groups) {
     if (s.pos === 'adjective' || s.pos === 'noun') for (const [, form] of adjectiveForms(s.lemma)) { add(form); formOf.set(form, s.lemma) }
   }
 }
+// The trails of the Autoescola: lessons, directions, sounds, numbers and the traps of pronunciation.
+for (const word of [
+  ...ITALIAN_LESSONS.flatMap((l) => l.items.map((i) => i.en)), ...Object.values(ITALIAN_CHALLENGES).flatMap((c) => c.words.map((w) => w.en)),
+  ...ITALIAN_SOUNDS.flatMap((s) => s.examples.map((e) => e.word)), ...ITALIAN_PAIRS.flatMap((p) => [p.a, p.b]), ...ITALIAN_COLORS.map(([color]) => color),
+  ...ITALIAN_RULE_SENTENCES.pronunciation.flatMap((s) => s.options),
+  'uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti trenta quaranta cinquanta sessanta settanta ottanta novanta cento mille mila milione milioni miliardo miliardi bilione',
+  'mezzogiorno mezzanotte mezzo mezza quarto meno primo gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre euro centesimo centesimi',
+]) add(word)
 for (const w of Object.keys(OVERRIDES)) words.add(w)
 
 /** A transcription of the Wiktionary in the style of the cards: /vorˈrɛj/ → vorˈrɛi, /ˈɛ/ → ɛ. */

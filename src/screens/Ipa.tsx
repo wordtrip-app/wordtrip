@@ -22,7 +22,7 @@ import { tallyText } from '../game/stats.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import { lightOf } from '../study/scheduler.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
-import { byLanguage, COURSE } from '../language.ts'
+import { byLanguage, COURSE, ONE_ACCENT } from '../language.ts'
 import { useDevMode } from '../dev.ts'
 import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
@@ -98,8 +98,8 @@ export default function Ipa() {
       <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os {SOUNDS.length} sons do {COURSE.name} em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos ({byLanguage({ en: 'ship × sheep', es: 'pero × perro', fr: 'rue × roue', it: 'casa × cassa' })}). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
-        como /{byLanguage({ en: 'ʃɪp', es: 'ˈpero', fr: 'ʁy', it: 'ˈɲɔkki' })}/. No camping, cada atividade ensina alguns sons, comparados com o português. Os símbolos seguem o
-        sotaque escolhido nos Ajustes ({COURSE.accents[accent].label}).
+        como /{byLanguage({ en: 'ʃɪp', es: 'ˈpero', fr: 'ʁy', it: 'ˈɲɔkki' })}/. No camping, cada atividade ensina alguns sons, comparados com o português.{!ONE_ACCENT && <> Os símbolos seguem o
+        sotaque escolhido nos Ajustes ({COURSE.accents[accent].label}).</>}
       </MoreText>
       {passed(RANGER.id, lessons) && (
         <div className="card license-badge">

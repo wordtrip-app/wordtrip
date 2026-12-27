@@ -1,8 +1,8 @@
 import { spanishIpa } from '../content/es/ipa.ts'
 import type { Accent } from '../db/db.ts'
 import { byLanguage, isEnglish } from '../language.ts'
-import { italianIpa } from '../content/it/ipa.ts'
 import { numbersIpa } from './fr/ipa.ts'
+import { numbersIpa as italianNumbersIpa } from './it/ipa.ts'
 
 // IPA for every word the numbers trail says (numbers, ordinals, times, prices, dates, measures,
 // math and colors), so a whole answer can be shown with its pronunciation. [US, UK]; one value = both.
@@ -77,7 +77,7 @@ export function phraseIpa(text: string, accent: Accent): string | null {
     // A whole sentence (the quiz cards) goes without it, like in English.
     if (/[.?!]$/.test(text)) return null
     const say = (chunk: string) => byLanguage({
-      en: () => '', es: () => spanishIpa(chunk, accent === 'UK' ? 'spain' : 'latin'), fr: () => numbersIpa(chunk, accent === 'UK' ? 'quebec' : 'france'), it: () => italianIpa(chunk),
+      en: () => '', es: () => spanishIpa(chunk, accent === 'UK' ? 'spain' : 'latin'), fr: () => numbersIpa(chunk, accent === 'UK' ? 'quebec' : 'france'), it: () => italianNumbersIpa(chunk),
     })()
     return text.split(/\s*,\s*/).map((chunk) => say(chunk)).join(', ') || null
   }

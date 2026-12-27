@@ -6,14 +6,16 @@ import { SPANISH_COLORS, SPANISH_PHRASES } from './es/exercises.ts'
 import * as spanish from './es/words.ts'
 import { FRENCH_COLORS, FRENCH_PHRASES } from './fr/exercises.ts'
 import * as french from './fr/words.ts'
+import { ITALIAN_COLORS, ITALIAN_PHRASES } from './it/exercises.ts'
+import * as italian from './it/words.ts'
 import { ENGLISH_PHRASES } from './phrases.ts'
 import { joinWays } from './ways.ts'
 import * as english from './words.ts'
 
-const { dateToWords, formatPrice, formatTime, MONTHS_PT, measureToWords, numberToWords, priceToWords, timeToWords, UNITS, yearToWords } = byLanguage<typeof english | typeof spanish | typeof french>({ en: english, es: spanish, fr: french, it: english })
-const OPERATIONS: readonly { symbol: string; words: string }[] = byLanguage<readonly { symbol: string; words: string }[]>({ en: english.OPERATIONS, es: spanish.OPERATIONS, fr: french.OPERATIONS, it: english.OPERATIONS })
-const SAY = byLanguage({ en: ENGLISH_PHRASES, es: SPANISH_PHRASES, fr: FRENCH_PHRASES, it: ENGLISH_PHRASES })
-const digits = (n: number) => byLanguage({ en: () => n.toLocaleString('en-US'), es: () => spanish.formatNumber(n), fr: () => french.formatNumber(n), it: () => n.toLocaleString('it-IT') })()
+const { dateToWords, formatPrice, formatTime, MONTHS_PT, measureToWords, numberToWords, priceToWords, timeToWords, UNITS, yearToWords } = byLanguage<typeof english | typeof spanish | typeof french | typeof italian>({ en: english, es: spanish, fr: french, it: italian })
+const OPERATIONS: readonly { symbol: string; words: string }[] = byLanguage<readonly { symbol: string; words: string }[]>({ en: english.OPERATIONS, es: spanish.OPERATIONS, fr: french.OPERATIONS, it: italian.OPERATIONS })
+const SAY = byLanguage({ en: ENGLISH_PHRASES, es: SPANISH_PHRASES, fr: FRENCH_PHRASES, it: ITALIAN_PHRASES })
+const digits = (n: number) => byLanguage({ en: () => n.toLocaleString('en-US'), es: () => spanish.formatNumber(n), fr: () => french.formatNumber(n), it: () => italian.formatNumber(n) })()
 
 // Random practice questions for numbers, times, prices, dates, measures and spoken math.
 
@@ -306,7 +308,7 @@ const ENGLISH_COLORS: Color[] = [
   ['dark red', 'dark red', 'vermelho-escuro', '#7f1d1d'],
   ['light green', 'light green', 'verde-claro', '#86efac'],
 ]
-export const COLORS = byLanguage({ en: ENGLISH_COLORS, es: SPANISH_COLORS, fr: FRENCH_COLORS, it: ENGLISH_COLORS })
+export const COLORS = byLanguage({ en: ENGLISH_COLORS, es: SPANISH_COLORS, fr: FRENCH_COLORS, it: ITALIAN_COLORS })
 const BASIC_COLORS = 11
 
 /** Level 1: pick the name of a basic color. Level 2: more shades. Level 3: type the name. */

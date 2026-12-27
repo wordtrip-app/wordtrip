@@ -3,7 +3,7 @@
 Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
 espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
 código, as 80 cidades completas (4.000 palavras, com as Aduanas da ponte de São Borja, do porto de Fremantle, de Chiasso e do
-Coliseu, e o Chefão Final Dante e Virgílio) e os 73 pacotes da lojinha**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha e a Autoescola**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -37,7 +37,7 @@ Coliseu, e o Chefão Final Dante e Virgílio) e os 73 pacotes da lojinha**, só 
 - Escolha do idioma, banco próprio (`wordtrip-it`) e recarga: iguais aos do espanhol ([11-espanhol.md](11-espanhol.md)).
 - **Um sotaque:** `ONE_ACCENT` (`src/language.ts`) esconde a escolha no cadastro e em Ajustes, a segunda voz e a segunda
   pronúncia do card. Os dois espaços de voz (`US` e `UK`) guardam o mesmo italiano, para o resto do app não mudar.
-- **Página sem conteúdo em italiano** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`; a lojinha usa `WITH_SHOP`), que mostra "🚧 Em preparo". Ao
+- **Página sem conteúdo em italiano** fica em `OnlyIn` (`App.tsx`, lista `WITH_PANEL`; a lojinha usa `WITH_SHOP` e a Autoescola, `WITH_SCHOOL`), que mostra "🚧 Em preparo". Ao
   criar o conteúdo, inclua o italiano nela, tire o tópico de `NOT_YET` (`src/manual/italian.ts`) e a peça do filtro
   `IN_ITALIAN` (`src/game/features.ts`).
 - **Valor emprestado:** nas partes fechadas, `byLanguage` recebe o valor do inglês no lugar do italiano, só para o app
@@ -56,6 +56,7 @@ Coliseu, e o Chefão Final Dante e Virgílio) e os 73 pacotes da lojinha**, só 
 | `ipa.ts`, `ipaExceptions.ts` | IPA pela grafia e as palavras que fogem das regras: sílaba forte, e/o abertos, s/z (tabela gerada) |
 | `englishIpa.ts` | IPA americano da palavra em inglês (tabela gerada) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)`, `passage(...)` e `why(...)` de `packs/helpers.ts` |
+| `wildcards/<verbo>.ts` | as 🃏 Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
 | `course.ts` | junta as partes do curso para o app carregar |
 
 - **Ids:** `it:<palavra>:<classe>:<n>`, sem acentos (`it:citta:n:1`). Nunca mudam. Duas palavras que só diferem no acento
@@ -107,6 +108,28 @@ Ditados temáticos, 🎫 VIP e baralhos chegam com o Painel e o jogo.
   (`forms.ts`); plural composto irregular (*vagoni letto*), em `PLURAL`.
 - **Pacote novo:** arquivo em `packs/`, import em `packs/index.ts` e os dois scripts de IPA, como nas cidades.
 
+## Autoescola
+
+As sete trilhas estão prontas (v1.255), com as regras, telas e chefões do inglês ([04-trilhas-e-praticas.md](04-trilhas-e-praticas.md)) e
+conteúdo próprio numa subpasta `it/` de cada trilha (`src/numbers/it/`…). O módulo da trilha escolhe pelo idioma com
+`byLanguage`. Os ids dos desafios são os do inglês quando o assunto é o mesmo.
+
+- **Habilitação:** 10 aulas (essere e avere no lugar do to be) e a prova da CNH, sem trancar o mapa.
+- **Números:** os mesmos 11 baralhos. O foco é o número numa palavra só (*ventuno*, *ventotto*, *ventitré*), *mille* × *mila*, *un miliardo*
+  × *un bilione* e *è l'una* × *sono le due*. Horas e preços aceitam qualquer forma certa (`numbers/ways.ts`). "Conversões" virou
+  **Medidas 2: na feira e no bar** (*un etto*). O IPA do número composto é montado por pedaços, em `numbers/it/ipa.ts`.
+- **Direções:** os mesmos 5 mapas e desenhos, com palavras, rotas e nomes de lugares em italiano. As instruções usam **Lei**.
+- **Gramática:** 38 desafios próprios: 11 tempos (até *se facessi*, com os dois passados, com avere e com essere), 18 regrinhas, 5
+  conectivos e 4 armadilhas, com palavras que mudam de região. io, tu, noi e voi ficam fora da frase e aparecem na dica ("com
+  io"), menos no congiuntivo. O erro de forma num card aponta para o desafio do assunto (`italianTopicOfMistake`, em `study/errorKind.ts`).
+- **IPA:** 39 sons e 35 pares mínimos (casa × cassa), nos mesmos 5 desafios. A consoante dupla é um som à parte, porque muda a palavra.
+- **Ditado:** **🔗 Contrações** virou **Apóstrofos** (*l'amico*, *c'è*, *dov'è*). Médias têm 7 ou 8 palavras e longas, 9 ou mais.
+- **Palavras-coringa:** fare, prendere, mettere, dare, stare, tenere, andare e passare: outros sentidos do verbo (`n: 2` em diante) e
+  expressões (`it:fare-finta:expr:1`). O sentido 1 e as expressões dos pacotes entram por `fromRoute`, com 3 frases a mais. Nenhuma
+  expressão nova repete uma frase do dia a dia das cidades. Só o verbo é conjugado, e o pronome de *mettersi a* fica fora da lacuna.
+- **Palavra nova numa trilha:** rode `build-italian-ipa.mjs`, que lê também as aulas, direções, sons, cores e pares.
+- **Manual do app:** os tópicos dessas trilhas têm texto próprio (`ITALIAN_TOPICS`, em `src/manual/italian.ts`).
+
 ## Resposta digitada (`src/study/italianAnswer.ts`)
 
 | Digitou | Resposta | Vale |
@@ -140,5 +163,5 @@ Ditados temáticos, 🎫 VIP e baralhos chegam com o Painel e o jogo.
 
 ## O que falta
 
-Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

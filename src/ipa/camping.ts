@@ -3,6 +3,7 @@ import { countsForBoss } from '../study/scheduler.ts'
 import { byLanguage } from '../language.ts'
 import { SPANISH_STAGES } from './es/sounds.ts'
 import { FRENCH_STAGES } from './fr/sounds.ts'
+import { ITALIAN_STAGES } from './it/sounds.ts'
 import { soundById, type Sound } from './sounds.ts'
 
 // Trilha no camping: the IPA sounds split into five stages around the campsite.
@@ -45,7 +46,7 @@ const ENGLISH_STAGES: Stage[] = [
   },
 ]
 
-export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: SPANISH_STAGES, fr: FRENCH_STAGES, it: ENGLISH_STAGES })
+export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: SPANISH_STAGES, fr: FRENCH_STAGES, it: ITALIAN_STAGES })
 
 export const RANGER = { id: 'guarda', icon: '🧑‍🌾', name: 'Guarda-florestal', badge: '👂 Ouvido afiado' }
 

@@ -83,10 +83,21 @@ const FRENCH_CHANGES: Record<string, Partial<DictationStage>> = {
   long: SPANISH_CHANGES.long,
 }
 
+/** The stages that change in Italian: the same lengths, and the words that lose a vowel (l'amico, c'è, dov'è). */
+const ITALIAN_CHANGES: Record<string, Partial<DictationStage>> = {
+  medium: SPANISH_CHANGES.medium,
+  contractions: {
+    name: 'Apóstrofos',
+    about: "l'amico, c'è, dov'è, un'idea… Antes de vogal, a palavrinha perde o fim e gruda na outra: no áudio, as duas são uma só. Escreva com o apóstrofo.",
+    fits: (d) => /[a-zàèéìòù]['’][a-zàèéìòù]/i.test(d.text) && count(d) <= 12,
+  },
+  long: SPANISH_CHANGES.long,
+}
+
 /** The English stages with a course's own changes, recommended at the same points of its route. */
 const adapted = (changes: Record<string, Partial<DictationStage>>) => ENGLISH_STAGES.map((s) => ({ ...s, ...changes[s.id] })).map((s) => ({ ...s, opens: routeId(s.opens) }))
 
-export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: adapted(SPANISH_CHANGES), fr: adapted(FRENCH_CHANGES), it: ENGLISH_STAGES })
+export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: adapted(SPANISH_CHANGES), fr: adapted(FRENCH_CHANGES), it: adapted(ITALIAN_CHANGES) })
 
 export const TRAIN_ROUND = 10
 export const BOSS_ROUND = 8
