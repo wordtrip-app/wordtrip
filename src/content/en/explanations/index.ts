@@ -79,6 +79,18 @@ import { b2_27 } from './b2-27.ts'
 import { b2_28 } from './b2-28.ts'
 import { b2_29 } from './b2-29.ts'
 import { b2_30 } from './b2-30.ts'
+import { pack_bible_1 } from './pack-bible-1.ts'
+import { pack_clothes } from './pack-clothes.ts'
+import { pack_dating } from './pack-dating.ts'
+import { pack_family } from './pack-family.ts'
+import { pack_grocery_1 } from './pack-grocery-1.ts'
+import { pack_health_1 } from './pack-health-1.ts'
+import { pack_hobbies } from './pack-hobbies.ts'
+import { pack_music } from './pack-music.ts'
+import { pack_pets } from './pack-pets.ts'
+import { pack_religion_1 } from './pack-religion-1.ts'
+import { pack_sports } from './pack-sports.ts'
+import { pack_travel_1 } from './pack-travel-1.ts'
 import type { Explanations } from './helpers.ts'
 import { EXAMPLE_IPA } from './ipa.ts'
 
@@ -86,7 +98,7 @@ import { EXAMPLE_IPA } from './ipa.ts'
 const withIpa = ([shown, pt]: ExplanationRow): ExplanationRow => [shown, pt, ...(EXAMPLE_IPA[shown.replaceAll('**', '')] ?? [])]
 
 /** The "💬 Explicação" of each English card, by sense id. */
-export const EXPLANATIONS: Explanations = { ...a1_01, ...a1_02, ...a1_03, ...a1_04, ...a1_05, ...a1_06, ...a1_07, ...a1_08, ...a1_09, ...a1_10, ...a1_11, ...a1_12, ...a2_01, ...a2_02, ...a2_03, ...a2_04, ...a2_05, ...a2_06, ...a2_07, ...a2_08, ...a2_09, ...a2_10, ...a2_11, ...a2_12, ...b1_01, ...b1_02, ...b1_03, ...b1_04, ...b1_05, ...b1_06, ...b1_07, ...b1_08, ...b1_09, ...b1_10, ...b1_11, ...b1_12, ...b1_13, ...b1_14, ...b1_15, ...b1_16, ...b1_17, ...b1_18, ...b1_19, ...b1_20, ...b1_21, ...b1_22, ...b1_23, ...b1_24, ...b1_25, ...b1_26, ...b2_01, ...b2_02, ...b2_03, ...b2_04, ...b2_05, ...b2_06, ...b2_07, ...b2_08, ...b2_09, ...b2_10, ...b2_11, ...b2_12, ...b2_13, ...b2_14, ...b2_15, ...b2_16, ...b2_17, ...b2_18, ...b2_19, ...b2_20, ...b2_21, ...b2_22, ...b2_23, ...b2_24, ...b2_25, ...b2_26, ...b2_27, ...b2_28, ...b2_29, ...b2_30 }
+export const EXPLANATIONS: Explanations = { ...a1_01, ...a1_02, ...a1_03, ...a1_04, ...a1_05, ...a1_06, ...a1_07, ...a1_08, ...a1_09, ...a1_10, ...a1_11, ...a1_12, ...a2_01, ...a2_02, ...a2_03, ...a2_04, ...a2_05, ...a2_06, ...a2_07, ...a2_08, ...a2_09, ...a2_10, ...a2_11, ...a2_12, ...b1_01, ...b1_02, ...b1_03, ...b1_04, ...b1_05, ...b1_06, ...b1_07, ...b1_08, ...b1_09, ...b1_10, ...b1_11, ...b1_12, ...b1_13, ...b1_14, ...b1_15, ...b1_16, ...b1_17, ...b1_18, ...b1_19, ...b1_20, ...b1_21, ...b1_22, ...b1_23, ...b1_24, ...b1_25, ...b1_26, ...b2_01, ...b2_02, ...b2_03, ...b2_04, ...b2_05, ...b2_06, ...b2_07, ...b2_08, ...b2_09, ...b2_10, ...b2_11, ...b2_12, ...b2_13, ...b2_14, ...b2_15, ...b2_16, ...b2_17, ...b2_18, ...b2_19, ...b2_20, ...b2_21, ...b2_22, ...b2_23, ...b2_24, ...b2_25, ...b2_26, ...b2_27, ...b2_28, ...b2_29, ...b2_30, ...pack_bible_1, ...pack_clothes, ...pack_dating, ...pack_family, ...pack_grocery_1, ...pack_health_1, ...pack_hobbies, ...pack_music, ...pack_pets, ...pack_religion_1, ...pack_sports, ...pack_travel_1 }
 
 for (const explanation of Object.values(EXPLANATIONS)) {
   explanation.blocks = explanation.blocks.map((b) => ({ ...b, rows: b.rows.map(withIpa) }))
