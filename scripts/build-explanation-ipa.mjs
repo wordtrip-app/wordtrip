@@ -30,6 +30,7 @@ const OVERRIDES = {
   for: ['fɚ', 'fə'], you: same('juː'), her: ['hɝː', 'hɜː'], me: same('miː'), i: same('aɪ'), am: same('æm'), is: same('ɪz'), have: same('hæv'),
   no: ['noʊ', 'nəʊ'], tv: same('ˌtiːˈviː'), "can't": ['kænt', 'kɑːnt'], "you're": ['jʊr', 'jɔː'], there: ['ðer', 'ðeər'],
   every: same('ˈevri'), parents: ['ˈperənts', 'ˈpeərənts'], news: ['nuːz', 'njuːz'], coming: same('ˈkʌmɪŋ'),
+  tissues: same('ˈtɪʃuːz'), summary: ['ˈsʌmɚi', 'ˈsʌməri'], military: ['ˈmɪləteri', 'ˈmɪlɪtri'], call: same('kɔːl'),
   excuse: same('ɪkˈskjuːz'), human: same('ˈhjuːmən'), survey: ['ˈsɝːveɪ', 'ˈsɜːveɪ'], dollars: ['ˈdɑːlɚz', 'ˈdɒləz'], refund: same('ˈriːfʌnd'),
   prosecute: ['ˈprɑːsəkjuːt', 'ˈprɒsɪkjuːt'], minority: ['məˈnɔːrəti', 'maɪˈnɒrəti'], congratulations: same('kənˌɡrætʃəˈleɪʃənz'),
   what: ['wʌt', 'wɒt'], from: ['frʌm', 'frɒm'], was: ['wəz', 'wəz'], than: same('ðən'), been: ['bɪn', 'biːn'], off: ['ɔːf', 'ɒf'],
