@@ -49,6 +49,12 @@ import { b1_23 } from './b1-23.ts'
 import { b1_24 } from './b1-24.ts'
 import { b1_25 } from './b1-25.ts'
 import { b1_26 } from './b1-26.ts'
+import { b2_01 } from './b2-01.ts'
+import { b2_02 } from './b2-02.ts'
+import { b2_03 } from './b2-03.ts'
+import { b2_04 } from './b2-04.ts'
+import { b2_05 } from './b2-05.ts'
+import { b2_06 } from './b2-06.ts'
 import type { Explanations } from './helpers.ts'
 import { EXAMPLE_IPA } from './ipa.ts'
 
@@ -56,7 +62,7 @@ import { EXAMPLE_IPA } from './ipa.ts'
 const withIpa = ([shown, pt]: ExplanationRow): ExplanationRow => [shown, pt, ...(EXAMPLE_IPA[shown.replaceAll('**', '')] ?? [])]
 
 /** The "💬 Explicação" of each English card, by sense id. */
-export const EXPLANATIONS: Explanations = { ...a1_01, ...a1_02, ...a1_03, ...a1_04, ...a1_05, ...a1_06, ...a1_07, ...a1_08, ...a1_09, ...a1_10, ...a1_11, ...a1_12, ...a2_01, ...a2_02, ...a2_03, ...a2_04, ...a2_05, ...a2_06, ...a2_07, ...a2_08, ...a2_09, ...a2_10, ...a2_11, ...a2_12, ...b1_01, ...b1_02, ...b1_03, ...b1_04, ...b1_05, ...b1_06, ...b1_07, ...b1_08, ...b1_09, ...b1_10, ...b1_11, ...b1_12, ...b1_13, ...b1_14, ...b1_15, ...b1_16, ...b1_17, ...b1_18, ...b1_19, ...b1_20, ...b1_21, ...b1_22, ...b1_23, ...b1_24, ...b1_25, ...b1_26 }
+export const EXPLANATIONS: Explanations = { ...a1_01, ...a1_02, ...a1_03, ...a1_04, ...a1_05, ...a1_06, ...a1_07, ...a1_08, ...a1_09, ...a1_10, ...a1_11, ...a1_12, ...a2_01, ...a2_02, ...a2_03, ...a2_04, ...a2_05, ...a2_06, ...a2_07, ...a2_08, ...a2_09, ...a2_10, ...a2_11, ...a2_12, ...b1_01, ...b1_02, ...b1_03, ...b1_04, ...b1_05, ...b1_06, ...b1_07, ...b1_08, ...b1_09, ...b1_10, ...b1_11, ...b1_12, ...b1_13, ...b1_14, ...b1_15, ...b1_16, ...b1_17, ...b1_18, ...b1_19, ...b1_20, ...b1_21, ...b1_22, ...b1_23, ...b1_24, ...b1_25, ...b1_26, ...b2_01, ...b2_02, ...b2_03, ...b2_04, ...b2_05, ...b2_06 }
 
 for (const explanation of Object.values(EXPLANATIONS)) {
   explanation.blocks = explanation.blocks.map((b) => ({ ...b, rows: b.rows.map(withIpa) }))
