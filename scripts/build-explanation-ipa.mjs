@@ -43,7 +43,8 @@ const OVERRIDES = {
   uninhabited: same('ˌʌnɪnˈhæbɪtɪd'), message: same('ˈmesɪdʒ'), postage: ['ˈpoʊstɪdʒ', 'ˈpəʊstɪdʒ'], muscle: same('ˈmʌsəl'),
   vitamin: ['ˈvaɪtəmɪn', 'ˈvɪtəmɪn'], serious: ['ˈsɪriəs', 'ˈsɪəriəs'], pastor: ['ˈpæstɚ', 'ˈpɑːstə'],
   // Spellings with two sounds: the adjectives "close" and "live", the verb "present".
-  close: ['kloʊs', 'kləʊs'], present: same('prɪˈzent'), 'live music': same('laɪv ˈmjuːzɪk'),
+  close: ['kloʊs', 'kləʊs'], present: same('prɪˈzent'), 'live music': same('laɪv ˈmjuːzɪk'), 'the letter a': ['ðə ˈletɚ eɪ', 'ðə ˈletə eɪ'],
+  diary: ['ˈdaɪəri', 'ˈdaɪəri'], "song's": ['sɔːŋz', 'sɒŋz'], manicurist: ['ˈmænɪkjʊrɪst', 'ˈmænɪkjʊərɪst'], education: ['ˌedʒəˈkeɪʃən', 'ˌedʒʊˈkeɪʃən'],
 }
 
 /** Verb forms and special plurals: coming, children. */
