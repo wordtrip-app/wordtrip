@@ -14,7 +14,6 @@ export const brooklynPhrases: Sense[] = [
     definitionPt: "Diz-se a quem acredita em algo obviamente falso.",
     translationPt: "Se você acredita nisso, acredita em qualquer coisa",
     example: { text: "If you believe that, I have a ____ to sell you.", answer: "bridge", wrong: ["bride", "bridges", "fridge"], pt: "Se você acredita nisso, acredita em qualquer coisa." },
-    note: "A versão completa é “I have a bridge in Brooklyn to sell you”: a ponte do Brooklyn, que ninguém pode vender.",
     topics: ['communication'],
   }),
   p("Cross that bridge when you come to it", "krɔːs ðæt brɪdʒ wen juː kʌm tuː ɪt", "krɒs ðæt brɪdʒ wen juː kʌm tuː ɪt", {
@@ -106,7 +105,6 @@ export const brooklynPhrases: Sense[] = [
     definitionPt: "Longe dos lugares aonde a maioria dos turistas vai.",
     translationPt: "Fora do roteiro turístico",
     example: { text: "We found a great café off the beaten ____.", answer: "path", wrong: ["paths", "pass", "bath"], pt: "Achamos um café ótimo fora do roteiro turístico." },
-    note: "No inglês britânico, é mais comum “off the beaten track”.",
     topics: ['places'],
   }),
   p("Make ends meet", "meɪk endz miːt", "meɪk endz miːt", {

@@ -49,7 +49,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'past simple', text: "The court ____ nineteen people to death.", answer: "condemned", pt: "O tribunal condenou dezenove pessoas à morte." }, { tense: 'present simple', text: "Today everyone ____ the trials.", answer: "condemns", pt: "Hoje todo mundo condena os julgamentos." }, { tense: 'modal verb', text: "We should ____ hate, not people.", answer: "condemn", pt: "Devemos condenar o ódio, não as pessoas." }],
       synonyms: [],
       topics: ['communication'],
-      note: "O \"n\" final não se pronuncia: /kənˈdem/.",
     }),
     sense("acquit", 'verb', "əˈkwɪt", "əˈkwɪt", {
       definition: "to decide officially in court that someone is not guilty",
@@ -211,7 +210,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'past simple', text: "A small ____ started the whole panic.", answer: "rumor", pt: "Um pequeno boato começou o pânico todo." }, { tense: 'present simple', text: "____ travel fast in a small town.", answer: "Rumors", pt: "Boatos correm rápido numa cidade pequena." }, { tense: 'imperative', text: "Don’t believe every ____ you hear.", answer: "rumor", pt: "Não acredite em todo boato que você ouve." }],
       synonyms: [],
       topics: ['communication'],
-      note: "No inglês britânico, escreve-se \"rumour\".",
     }),
     sense("hoax", 'noun', "hoʊks", "həʊks", {
       definition: "a trick that makes people believe something false",
@@ -228,7 +226,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'present simple', text: "I’m a ____: I need to see it to believe it.", answer: "skeptic", pt: "Sou cético: preciso ver para crer." }, { tense: 'past simple', text: "Even the ____ in our group screamed in the dark room.", answer: "skeptic", pt: "Até o cético do nosso grupo gritou no quarto escuro." }, { tense: 'present simple', text: "____ say ghosts are just old houses making noise.", answer: "Skeptics", pt: "Os céticos dizem que fantasmas são só casas velhas fazendo barulho." }],
       synonyms: [],
       topics: ['people'],
-      note: "No inglês britânico, escreve-se \"sceptic\".",
     }),
     sense("superstition", 'noun', "ˌsuːpɚˈstɪʃən", "ˌsuːpəˈstɪʃən", {
       definition: "a belief that some objects, actions or numbers bring good or bad luck",
@@ -253,7 +250,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'past simple', text: "A fortune teller read my ____ cards for twenty dollars.", answer: "tarot", pt: "Uma cartomante leu as minhas cartas de tarô por vinte dólares." }, { tense: 'present simple', text: "Every shop on this street offers ____ readings.", answer: "tarot", pt: "Toda loja desta rua oferece leitura de tarô." }, { tense: 'present simple', text: "The \"Death\" card in ____ usually means change.", answer: "tarot", pt: "A carta da \"Morte\" no tarô geralmente significa mudança." }],
       synonyms: [],
       topics: ['hobbies'],
-      note: "O \"t\" final não se pronuncia: /ˈtæroʊ/.",
     }),
     sense("horoscope", 'noun', "ˈhɔːrəskoʊp", "ˈhɒrəskəʊp", {
       definition: "a description of what will happen to you, based on the position of the stars when you were born",
@@ -270,7 +266,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'present simple', text: "____ isn’t science, but millions of people follow it.", answer: "Astrology", pt: "A astrologia não é ciência, mas milhões de pessoas a seguem." }, { tense: 'past simple', text: "We argued about ____ all night.", answer: "astrology", pt: "Discutimos sobre astrologia a noite inteira." }, { tense: 'present simple', text: "She uses ____ to choose her boyfriends.", answer: "astrology", pt: "Ela usa a astrologia para escolher os namorados." }],
       synonyms: [],
       topics: ['hobbies'],
-      note: "Astronomia é \"astronomy\": a ciência dos astros.",
     }),
     sense("coincidence", 'noun', "koʊˈɪnsɪdəns", "kəʊˈɪnsɪdəns", {
       definition: "a surprising situation when two things happen together by chance",
@@ -352,7 +347,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'present simple', text: "I’m ____ about fortune tellers.", answer: "skeptical", pt: "Eu sou cético em relação a cartomantes." }, { tense: 'past simple', text: "My father was ____, but he loved the tour.", answer: "skeptical", pt: "O meu pai estava desconfiado, mas adorou o passeio." }, { tense: 'modal verb', text: "You should be ____ of easy money.", answer: "skeptical", pt: "Você deveria desconfiar de dinheiro fácil." }],
       synonyms: [],
       topics: ['descriptions', 'feelings'],
-      note: "No inglês britânico, escreve-se \"sceptical\".",
     }),
     sense("hysterical", 'adjective', "hɪˈsterɪkəl", "hɪˈsterɪkəl", {
       definition: "unable to control your feelings because you are very afraid, angry or excited; also very funny",
@@ -393,7 +387,6 @@ export const phase69: Phase = {
       examples: [{ tense: 'present simple', text: "She says she’s ____ and can talk to the dead.", answer: "psychic", pt: "Ela diz que é vidente e que fala com os mortos." }, { tense: 'past simple', text: "How did you know? Are you ____?", answer: "psychic", pt: "Como você sabia? Você é vidente?" }, { tense: 'present simple', text: "____ readings cost fifty dollars an hour here.", answer: "Psychic", pt: "Aqui, uma consulta com vidente custa cinquenta dólares a hora." }],
       synonyms: [],
       topics: ['descriptions', 'people'],
-      note: "O \"p\" inicial não se pronuncia: /ˈsaɪkɪk/.",
     }),
     // Adverbs
     sense("falsely", 'adverb', "ˈfɔːlsli", "ˈfɔːlsli", {

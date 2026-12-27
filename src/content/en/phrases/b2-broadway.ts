@@ -49,7 +49,6 @@ export const broadwayPhrases: Sense[] = [
     definitionPt: "Pronto para ocupar o lugar de alguém ou agir quando chegar a hora.",
     translationPt: "Esperando a sua vez",
     example: { text: "The old manager is leaving, and his assistant is waiting in the ____.", answer: "wings", wrong: ["wing", "winds", "kings"], pt: "O velho gerente está saindo, e o assistente dele está esperando a vez dele." },
-    note: "“Wings” são as coxias, as laterais escondidas do palco.",
     topics: ['work'],
   }),
   p("Ham it up", "hæm ɪt ʌp", "hæm ɪt ʌp", {
@@ -106,7 +105,6 @@ export const broadwayPhrases: Sense[] = [
     definitionPt: "Diz-se para desejar sorte antes de uma apresentação: impressione muito.",
     translationPt: "Arrasa!",
     example: { text: "Good luck tonight! Knock ’em ____!", answer: "dead", wrong: ["died", "death", "deaf"], pt: "Boa sorte hoje à noite! Arrasa!" },
-    note: "Gente de teatro também diz “Break a leg!” para desejar sorte.",
     topics: ['greetings'],
   }),
   p("Go off without a hitch", "ɡoʊ ɔːf wɪˈðaʊt ə hɪtʃ", "ɡəʊ ɒf wɪˈðaʊt ə hɪtʃ", {

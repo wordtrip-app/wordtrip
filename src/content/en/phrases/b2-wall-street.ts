@@ -56,7 +56,6 @@ export const wallStreetPhrases: Sense[] = [
     definitionPt: "Dando lucro; sem dever dinheiro.",
     translationPt: "No azul",
     example: { text: "After two bad years, the store is finally in the ____.", answer: "black", wrong: ["back", "block", "blank"], pt: "Depois de dois anos ruins, a loja finalmente está no azul." },
-    note: "Em inglês, o lucro é preto (black), e não azul.",
     topics: ['money'],
   }),
   p("Money doesn't grow on trees", "ˈmʌni ˈdʌzənt ɡroʊ ɑːn triːz", "ˈmʌni ˈdʌzənt ɡrəʊ ɒn triːz", {

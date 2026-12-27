@@ -14,7 +14,6 @@ export const philadelphiaPhrases: Sense[] = [
     definitionPt: "Assinar um documento com o seu nome.",
     translationPt: "Pôr a sua assinatura",
     example: { text: "Here’s the contract. Just put your John ____ on it.", answer: "Hancock", wrong: ["Hancocks", "Henderson", "Hammock"], pt: "Aqui está o contrato. É só pôr a sua assinatura." },
-    note: "John Hancock foi o primeiro a assinar a Declaração de Independência, com uma assinatura enorme.",
     topics: ['communication'],
   }),
   p("Sign on the dotted line", "saɪn ɑːn ðə ˈdɑːtɪd laɪn", "saɪn ɒn ðə ˈdɒtɪd laɪn", {

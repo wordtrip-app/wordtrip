@@ -49,7 +49,6 @@ export const centralParkPhrases: Sense[] = [
     definitionPt: "Prestar tanta atenção aos detalhes que não se entende o quadro geral.",
     translationPt: "Não enxergar o todo",
     example: { text: "You’re worried about small details. You can’t see the forest for the ____.", answer: "trees", wrong: ["tree", "trays", "threes"], pt: "Você está preocupado com detalhezinhos. Não está enxergando o todo." },
-    note: "No inglês britânico, diz-se “can’t see the wood for the trees”.",
     topics: ['communication'],
   }),
   p("Turn over a new leaf", "tɝːn ˈoʊvər ə nuː liːf", "tɜːn ˈəʊvər ə njuː liːf", {
