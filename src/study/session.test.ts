@@ -4,7 +4,9 @@ import { Rating } from 'ts-fsrs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { db, DEFAULT_SETTINGS } from '../db/db.ts'
-import { applyReview, newStudyCard } from './scheduler.ts'
+import { applyReview, applyKnownShortcut, applySuperEasy, lightOf, newStudyCard } from './scheduler.ts'
+import { isSkipped } from './skipped.ts'
+import { NO_FILTERS } from './customRound.ts'
 import { buildQueue, dailySplit, dayPlan, distractors, endOfDay, saveAnswer, usesReviewSlot, interleave, localDate, nextRecovery, packDailyLimit, packNewRoom, planToday } from './session.ts'
 
 const now = new Date('2026-11-27T10:00:00')
@@ -32,12 +34,12 @@ describe('day plan', () => {
   })
 
   it('plans the day: overflow reviews wait, done cards count', () => {
-    expect(planToday(15, 30, 0, 0, false)).toEqual({ reviewsPlanned: 10, newRoom: 5 })
-    expect(planToday(15, 30, 4, 2, false)).toEqual({ reviewsPlanned: 6, newRoom: 3 })
+    expect(planToday(15, 30, 0, 0, false)).toMatchObject({ reviewsPlanned: 10, newRoom: 5 })
+    expect(planToday(15, 30, 4, 2, false)).toMatchObject({ reviewsPlanned: 6, newRoom: 3 })
     // 50 a day: 35 review slots; with 34 due, the free slot goes to new words (15 + 1).
-    expect(planToday(50, 34, 0, 0, false)).toEqual({ reviewsPlanned: 34, newRoom: 16 })
-    expect(planToday(15, 8, 0, 0, false)).toEqual({ reviewsPlanned: 8, newRoom: 7 })
-    expect(planToday(15, 40, 0, 0, true)).toEqual({ reviewsPlanned: 15, newRoom: 0 })
+    expect(planToday(50, 34, 0, 0, false)).toMatchObject({ reviewsPlanned: 34, newRoom: 16 })
+    expect(planToday(15, 8, 0, 0, false)).toMatchObject({ reviewsPlanned: 8, newRoom: 7 })
+    expect(planToday(15, 40, 0, 0, true)).toMatchObject({ reviewsPlanned: 15, newRoom: 0 })
   })
 
   it('turns recovery on above the goal and off once reviews fit the day', () => {
@@ -101,6 +103,65 @@ describe('reviews due on a day', () => {
     const day = await db.days.get(localDate(now))
     expect(day).toMatchObject({ cardsReviewed: 1, dueReviewsDone: 0 })
     expect((await dayPlan(now)).reviewsPlanned).toBe(1)
+  })
+})
+
+describe('words skipped by a placement test', () => {
+  const skippedAt = (id: string, at = now) => applyKnownShortcut(newStudyCard(id, 'side-trip', at), at)
+  const typedRight = { mode: 'typing' as const, selfScore: 10, finalScore: 10, correct: true, typo: false, usedTranslation: false, usedHint: false, knownShortcut: true, durationMs: 1000 }
+
+  it('takes up to a third of the review slots, and none in recovery', () => {
+    expect(planToday(15, 30, 0, 0, false, { waiting: 550, done: 0 })).toEqual({ reviewsPlanned: 7, skippedPlanned: 3, newRoom: 5 })
+    expect(planToday(30, 0, 0, 0, false, { waiting: 550, done: 0 }).skippedPlanned).toBe(7)
+    expect(planToday(50, 0, 0, 0, false, { waiting: 550, done: 0 }).skippedPlanned).toBe(11)
+    expect(planToday(15, 30, 5, 0, false, { waiting: 550, done: 3 })).toMatchObject({ reviewsPlanned: 5, skippedPlanned: 0 })
+    expect(planToday(15, 40, 0, 0, true, { waiting: 550, done: 0 })).toMatchObject({ reviewsPlanned: 15, skippedPlanned: 0 })
+  })
+
+  it('never makes a backlog, however many words wait, and brings the highest leg first', async () => {
+    const a2 = phases.find((p) => p.id.startsWith('en:a2'))!
+    const longAgo = new Date('2026-01-01T10:00:00')
+    await db.cards.bulkPut([...phases[0].senses, ...a2.senses.slice(0, 40)].map((s) => skippedAt(s.id, longAgo)))
+    expect(await dayPlan(now)).toMatchObject({ reviewsDue: 0, skippedPlanned: 3, skippedLeft: 90, recovery: false, newRemaining: 7 })
+    const queue = await buildQueue('mixed', now)
+    const skipped = queue.filter((q) => q.skipped)
+    expect(skipped.map((q) => q.skipped)).toEqual(['plan', 'plan', 'plan'])
+    expect(skipped.every((q) => q.sense.id.startsWith(a2.id) || a2.senses.some((s) => s.id === q.sense.id))).toBe(true)
+  })
+
+  it('is answered as a new card the first time, then follows its own history', async () => {
+    const id = phases[0].senses[0].id
+    await db.cards.put(skippedAt(id))
+    const [item] = await buildQueue('reviews', now)
+    expect(item).toMatchObject({ isNew: false, skipped: 'plan' })
+    expect(lightOf(item.card.fsrs)).toBeUndefined()
+    await saveAnswer(applySuperEasy(item.card, now), { ...typedRight, cardId: item.card.id, senseId: id, at: now }, item.isNew, item.skipped)
+    const saved = (await db.cards.get(item.card.id))!
+    expect(lightOf(saved.fsrs)).toBe('learned')
+    expect(isSkipped(saved)).toBe(false)
+    expect(await db.days.get(localDate(now))).toMatchObject({ newCards: 0, dueReviewsDone: 1, skippedDone: 1 })
+  })
+
+  it('can be trained ahead in Revisitar without using the daily goal', async () => {
+    await db.cards.bulkPut(phases[0].senses.map((s) => skippedAt(s.id)))
+    const [item] = await buildQueue('revisit', now, undefined, phases[0].id)
+    expect(item.skipped).toBe('training')
+    await saveAnswer(applySuperEasy(item.card, now), { ...typedRight, cardId: item.card.id, senseId: item.sense.id, at: now }, item.isNew, item.skipped)
+    expect(await dayPlan(now)).toMatchObject({ skippedPlanned: 3, skippedLeft: 49 })
+  })
+
+  it('comes in 🔁 Revisões with no daily ceiling, then goes back to the normal reviews on its own date', async () => {
+    await db.cards.bulkPut(phases[0].senses.map((s) => skippedAt(s.id)))
+    const queue = await buildQueue('custom', now, undefined, undefined, undefined, { filters: NO_FILTERS, size: 20, weakestFirst: false })
+    expect(queue).toHaveLength(20)
+    expect(queue.every((q) => q.skipped === 'training' && lightOf(q.card.fsrs) === undefined)).toBe(true)
+    const [{ card, sense, isNew, skipped }] = queue
+    const saved = applySuperEasy(card, now)
+    await saveAnswer(saved, { ...typedRight, cardId: card.id, senseId: sense.id, at: now }, isNew, skipped)
+    expect(await db.days.get(localDate(now))).toMatchObject({ cardsReviewed: 1, dueReviewsDone: 0 })
+    expect(await dayPlan(now)).toMatchObject({ skippedPlanned: 3, skippedLeft: 49 })
+    // On its date it is a due review like any other.
+    expect((await dayPlan(saved.fsrs.due)).reviewsDue).toBe(1)
   })
 })
 

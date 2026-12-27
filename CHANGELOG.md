@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.248 | 27/12 | #334 | Correção | Prova de nivelamento: passar libera as cidades do trecho sem dar os 🏆 (antes rendia 13 ouros na Platina) e a Aduana fica com a nota real. Acerto vale Super Fácil, erro vai para 🔴, e as palavras puladas voltam aos poucos, em até 1/3 das revisões do dia, sem pausar as novas. Vale também para quem já tinha passado, com aviso no Quadro |
 | 1.247 | 26/12 | #333 | Novidade | Inglês: o card ganha o retrátil 💬 Explicação, com uma ideia curta e, onde a palavra engana, um quadro de exemplos com áudio e IPA nos dois sotaques. Começa pelas 50 palavras da cidade 1 |
 | 1.246 | 26/12 | #332 | Conteúdo | Modo desenvolvedor: trecho B2 do italiano completo, com as cidades 51 a 80 (do Lago de Como ao Coliseu, 1.500 palavras com Explicação, 450 expressões, 30 diálogos longos, 61 conversas de chefão e curiosidades), a Aduana do Coliseu e o Chefão Final com Dante e Virgílio. As 80 cidades do italiano estão prontas |
 | 1.245 | 26/12 | #331 | Conteúdo | Modo desenvolvedor: trecho B1 do italiano completo, com as cidades 25 a 50 (de Massaua a Lugano, 1.300 palavras com Explicação, 260 frases do dia a dia, 78 mini-diálogos, 78 conversas de chefão e curiosidades) e a Aduana de Chiasso |

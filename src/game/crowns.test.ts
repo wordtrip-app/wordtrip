@@ -42,13 +42,15 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     expect(platinumScore(groups).won).toBe(false)
   })
 
-  it('wins the Platina with gold everywhere, even a city skipped by placement', () => {
+  it('wins the Platina with gold everywhere, but not with a city only released by placement', () => {
     const skipped = run(cities[0].phaseId, 0, 1, { passed: true, skipped: true })
     const tests = crownTests(input([skipped])).map((t): CrownTest => (t.id === cities[0].phaseId ? t : { ...t, gold: true }))
     const groups = platinumGroups(tests, [run(finalRoundId(1), 70, 100), run(finalRoundId(2), 70, 100)])
-    expect(platinumScore(groups).won).toBe(true)
-    // A skipped city is gold for the Platina, but 0% for the 💯 until it is redone.
-    expect(tests.find((t) => t.id === cities[0].phaseId)).toMatchObject({ gold: true, best: 0 })
+    // A released city is no gold for the Platina and 0% for the 💯 until its boss is beaten.
+    expect(platinumScore(groups).won).toBe(false)
+    expect(tests.find((t) => t.id === cities[0].phaseId)).toMatchObject({ gold: false, best: 0 })
+    const beaten = crownTests(input([skipped, run(cities[0].phaseId, 14, 20)])).map((t): CrownTest => (t.id === cities[0].phaseId ? t : { ...t, gold: true }))
+    expect(platinumScore(platinumGroups(beaten, [run(finalRoundId(1), 70, 100), run(finalRoundId(2), 70, 100)])).won).toBe(true)
   })
 
   it('weighs the 💯 by questions inside each block and 60/25/15 between blocks', () => {

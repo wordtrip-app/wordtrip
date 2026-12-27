@@ -36,11 +36,13 @@ export default function LightBadge({ light, compact = false, detail }: { light?:
 
 /**
  * The light of a card with its tone: "🟡 frágil" on the study card; with `comesBack`, also when it
- * comes back ("🟡 frágil · volta em 5 dias"), as in the Dictionary and the card view.
+ * comes back ("🟡 frágil · volta em 5 dias"), as in the Dictionary and the card view. `skipped`: a
+ * word waiting in the placement line has no date.
  */
-export function ToneBadge({ fsrs, comesBack = false }: { fsrs: TrackedCard; comesBack?: boolean }) {
+export function ToneBadge({ fsrs, comesBack = false, skipped = false }: { fsrs: TrackedCard; comesBack?: boolean; skipped?: boolean }) {
   const [now] = useState(() => new Date())
   const light = lightOf(fsrs)
+  if (comesBack && skipped) return <LightBadge light={light} detail="pulada no nivelamento · volta aos poucos" />
   if (comesBack) return <LightBadge light={light} detail={lightDetail(light, fsrs.scheduled_days, new Date(fsrs.due), now)} />
   const tone = toneOf(light, fsrs.scheduled_days)
   return tone ? <LightBadge light={light} detail={TONE_LABEL[tone]} /> : <LightBadge light={light} compact />

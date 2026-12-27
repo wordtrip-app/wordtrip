@@ -1,3 +1,4 @@
+import { releasedByOldRule } from '../game/released.ts'
 import { COURSE, GUESS_GAME } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { SchoolIcon } from '../components/MotorhomeIcon.tsx'
@@ -87,6 +88,7 @@ export default function Home() {
     const customsTryAt = customs ? nextTryAt(customsId(customs), bosses, now) : null
     return { km, customs, frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, blockOrders: settings.blockOrders, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
+      releasedByOldRule: releasedByOldRule(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
       insuranceDue: cards.length > 0 && backupDue(settings.backupReminderDays, settings.lastBackupAt, profile?.createdAt, now),
       panel: keepOpen(tripState(bosses, profile?.level), partsKeptOpen(purchases, songs)) }
@@ -165,9 +167,12 @@ export default function Home() {
         {plan ? (
           <>
             <p>
-              <strong>{plan.reviewsPlanned}</strong> revisões + <strong>{plan.newRemaining}</strong> novas
+              <strong>{plan.reviewsPlanned + plan.skippedPlanned}</strong> revisões + <strong>{plan.newRemaining}</strong> novas
               {plan.estimatedMinutes > 0 && <> · cerca de {plan.estimatedMinutes} min</>}
             </p>
+            {plan.skippedPlanned > 0 && (
+              <p className="muted">Nas revisões {plan.skippedPlanned === 1 ? 'vem 1 palavra pulada' : `vêm ${plan.skippedPlanned} palavras puladas`} no nivelamento ({plan.skippedLeft === 1 ? 'falta 1' : `faltam ${fmt(plan.skippedLeft)}`}).</p>
+            )}
             {plan.reviewsDue > plan.reviewsPlanned && !plan.recovery && (
               <p className="muted">Mais {plan.reviewsDue - plan.reviewsPlanned} revisões ficam para amanhã. Quer adiantar? Use "Só revisão".</p>
             )}
@@ -214,10 +219,10 @@ export default function Home() {
 
       {trip?.offerPlacement && (
         <div className="card school-gate">
-          <h2>📝 Prova de nivelamento <InfoIcon>Uma prova para quem já sabe inglês pular trechos. Começou, valeu: sair conta como tentativa. São {PLACEMENT_TRIES} tentativas, com espera crescente entre elas. Passando, as cidades do trecho ficam concluídas e você ganha km e ⛽ de bônus.</InfoIcon></h2>
+          <h2>📝 Prova de nivelamento <InfoIcon>Uma prova para quem já sabe inglês pular trechos. Começou, valeu: sair conta como tentativa. São {PLACEMENT_TRIES} tentativas, com espera crescente entre elas. Passando, as cidades do trecho ficam liberadas, a Aduana dele fica vencida com a sua nota e você ganha km e ⛽ de bônus. Os 🏆 vêm dos chefões, quando você quiser.</InfoIcon></h2>
           <MoreText className="">{trip.offerPlacement === 'A1'
-            ? `Já sabe o básico? Passe na prova do trecho A1, as cidades do Brasil ficam concluídas e você ganha ${fmt(PLACEMENT_BONUS.A1)} km e ⛽ de bônus. Antes, vale fazer alguns exercícios das cidades do Brasil para pegar o jeito do app.`
-            : `Vai bem no A2? Passe na prova do trecho A2, as cidades da América do Sul ficam concluídas, o B1 abre e você ganha ${fmt(PLACEMENT_BONUS.A2)} km e ⛽ de bônus.`}</MoreText>
+            ? `Já sabe o básico? Passe na prova do trecho A1, as cidades do Brasil ficam liberadas, o A2 abre e você ganha ${fmt(PLACEMENT_BONUS.A1)} km e ⛽ de bônus. Antes, vale fazer alguns exercícios das cidades do Brasil para pegar o jeito do app.`
+            : `Vai bem no A2? Passe na prova do trecho A2, as cidades da América do Sul ficam liberadas, o B1 abre e você ganha ${fmt(PLACEMENT_BONUS.A2)} km e ⛽ de bônus.`}</MoreText>
           <Link className="button primary" to="/nivelamento">Fazer a prova</Link>
         </div>
       )}
@@ -239,10 +244,15 @@ const INVITE: Record<WorkshopReason, string> = {
 
 /** The 📢 Quadro de avisos notices that come from the trip on Home (the board adds trails, parts and news). */
 function homeNotices(trip: {
-  bossNow: boolean; customsNow: boolean; customs: string | null; insuranceDue: boolean; panel: ReturnType<typeof tripState>
+  releasedByOldRule: boolean; bossNow: boolean; customsNow: boolean; customs: string | null; insuranceDue: boolean; panel: ReturnType<typeof tripState>
   current?: { city: { name: string; phaseId: string }; share: number }; frontier?: { status: string; city: { name: string; phaseId: string } }
 }, workshop: WorkshopReason | null | undefined, dev: boolean): Notice[] {
   const out: Notice[] = []
+  if (trip.releasedByOldRule) {
+    out.push({ id: 'placement-released', group: 'attention', icon: '📝', title: 'O nivelamento mudou',
+      text: 'As cidades que você pulou agora aparecem como liberadas: o 🏆 vem ao vencer cada chefão, quando quiser. A Aduana ficou com a nota da sua prova. Km, ⛽, peças e a 💎 Platina já conquistada continuam iguais, e as palavras puladas voltam poucas por dia.',
+      action: { label: 'Ver no mapa ›', to: '/mapa' } })
+  }
   if (trip.bossNow && trip.current) {
     const gifts = featuresOpenedBy(trip.current.city.phaseId)
     out.push({ id: `boss:${trip.current.city.phaseId}`, group: 'attention', icon: '⚔️', title: `O chefão de ${trip.current.city.name} apareceu!`,

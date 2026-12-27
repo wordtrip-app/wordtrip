@@ -253,7 +253,9 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   soundEffects: boolean
   onDone: (xp: number, updated: StudyCard) => void
 }) {
-  const { sense, card, isNew } = item
+  const { sense, card } = item
+  // A word skipped by a placement test is answered (and graded) as a new one the first time.
+  const isNew = item.isNew || !!item.skipped
   // One of the card's sentences, not yet seen in this round (picked once per card on screen).
   const [exampleIndex] = useState(() => pickExample(sense.examples.length, card.seenExamples))
   const example = sense.examples[exampleIndex] ?? sense.examples[0]
@@ -378,7 +380,8 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         ...(kind ? { errorKind: kind, expected: example.answer, typed: typed.trim() } : {}),
         ...(grade ? { autoGraded: true, openedOptions } : {}),
       },
-      isNew,
+      item.isNew,
+      item.skipped,
     )
     onDone(gained, updated)
   }
@@ -408,7 +411,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
         <ToneBadge fsrs={(updated ?? card).fsrs} />
         <span className="badge">{sense.kind === 'phrase' ? '💬 frase do dia a dia' : POS_PT[sense.pos]}</span>
         {example.tense && <span className="badge">{example.tense}</span>}
-        {isNew && <span className="badge badge-new">nova</span>}
+        {isNew && <span className="badge badge-new">{item.skipped ? 'pulada' : 'nova'}</span>}
         {card.source === 'explorer' && <span className="badge">{diaryEntry?.own.badge ?? '📓 Diário'}</span>}
         {card.source === 'pack' && <span className="badge">{getWildcardOfSense(card.senseId) && !getPackOfSense(card.senseId) ? '🃏 Coringa' : '🏪 Lojinha'}</span>}
       </OneLine>
@@ -432,7 +435,9 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
 
           {auto && !openedOptions && (
             <MoreText>
-              {isNew
+              {item.skipped
+                ? 'Palavra pulada no nivelamento, aqui pela primeira vez: se não souber, use as ajudas. Digitou de memória, vale Super Fácil.'
+                : isNew
                 ? 'Palavra nova: se não souber, use as ajudas. O app avalia sozinho quando ela volta para revisão.'
                 : autoInput.isReview
                   ? 'Tente lembrar e digitar. Abrir as alternativas vale no máximo Difícil, e a palavra volta em 1/4 do prazo.'

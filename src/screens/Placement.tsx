@@ -5,20 +5,33 @@ import ExamGate from '../components/ExamGate.tsx'
 import { phases } from '../content/index.ts'
 import { citiesA1, citiesA2 } from '../content/en/journey.ts'
 import { LEGS } from '../content/legs.ts'
-import { db, type BossAttempt } from '../db/db.ts'
+import { db, type BossAttempt, type ReviewEntry } from '../db/db.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import { makeBossQuestions, passMark, hasPassed, type BossQuestion } from '../game/boss.ts'
 import { fmt } from '../game/shop.ts'
-import { customsId } from '../game/customs.ts'
-import { currentPlacementLeg, PLACEMENT_BONUS, placementPerfectFuelFor, placementId, PLACEMENT_QUESTIONS, PLACEMENT_TRIES, PLACEMENT_WAITS_HOURS, placementNextTry, placementState, skippedCards, waitLabel, type PlacementLeg } from '../game/placement.ts'
+import { mistakeOf } from '../study/errorKind.ts'
+import { currentPlacementLeg, PLACEMENT_BONUS, placementPerfectFuelFor, placementId, PLACEMENT_QUESTIONS, PLACEMENT_TRIES, PLACEMENT_WAITS_HOURS, placementNextTry, placementRows, placementState, askedCards, skippedCards, waitLabel, type PlacementLeg } from '../game/placement.ts'
 import { timeUntil } from '../study/when.ts'
 import { BossQuestionCard, type Answer } from './Boss.tsx'
 
 // Prova de nivelamento, in steps: 50 questions drawn from the whole leg (A1, then A2), five tries per
-// step, more and more spread out. Passing finishes every city of the leg and gives a ⛽ bonus.
+// step, more and more spread out. Passing opens every city of the leg (bosses still to beat),
+// passes its customs with the test's score and gives a ⛽ bonus.
 
 const LEG_CITIES: Record<PlacementLeg, typeof citiesA1> = { A1: citiesA1, A2: citiesA2 }
+
+/** The history of the words asked: like any test, no km and out of the accuracy reports (`exam`). */
+function placementReviews(answers: Answer[], at: Date): Omit<ReviewEntry, 'id'>[] {
+  return answers.map((a) => {
+    const right = a.check !== 'wrong'
+    const kind = right ? undefined : mistakeOf(a).kind
+    return {
+      cardId: `${a.question.sense.id}#meaning`, senseId: a.question.sense.id, at, mode: 'typing', selfScore: right ? 10 : 0, finalScore: right ? 10 : 0, correct: right,
+      typo: a.check === 'typo', usedTranslation: false, usedHint: false, knownShortcut: right, durationMs: 0, exam: true, ...(kind ? { errorKind: kind } : {}),
+    }
+  })
+}
 
 export default function Placement() {
   const data = useLiveQuery(async () => ({ attempts: await db.bossAttempts.toArray(), now: new Date() }))
@@ -54,14 +67,14 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
     const share = Math.round((result.correct / answers.length) * 100)
     return (
       <section className="screen">
-        <h1>{result.passed ? '🏆 Aprovado no nivelamento!' : '📘 Resultado do nivelamento'}</h1>
+        <h1>{result.passed ? '✅ Aprovado no nivelamento!' : '📘 Resultado do nivelamento'}</h1>
         <div className="card">
           <p><strong>{result.correct}</strong> de {answers.length} acertos ({share}%). Precisava de {passMark(answers.length)} (70%).</p>
           {result.passed && (
             <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">⛽</span><span>Bônus de <strong>+{fmt(PLACEMENT_BONUS[leg])} km e ⛽</strong>{result.correct === answers.length ? <>, mais <strong>{fmt(placementPerfectFuelFor(leg))} ⛽</strong> por gabaritar!</> : '!'} Já dá para gastar na lojinha do posto.</span></p>
           )}
           {result.passed ? (
-            <p>Todas as cidades do trecho {legName} ({leg}) foram concluídas, e as palavras delas entram como revisões leves, espalhadas pelas próximas semanas. O trecho {nextLeg.cefr} ({nextLeg.name}) já está aberto no mapa.{leg === 'A1' && ' Quando quiser, faça também o nivelamento do A2 para pular direto para o B1.'}</p>
+            <p>As cidades do trecho {legName} ({leg}) estão liberadas e a 🛂 Aduana dele ficou com a sua nota. Os chefões esperam por você, sem pressa: cada um vale o seu 🏆. O que você acertou já está 🟢, o que errou volta primeiro, e as outras palavras do trecho aparecem aos poucos nas revisões. O trecho {nextLeg.cefr} ({nextLeg.name}) já está aberto no mapa.{leg === 'A1' && ' Quando quiser, faça também o nivelamento do A2 para pular direto para o B1.'}</p>
           ) : state === 'open' ? (
             <p>Não foi dessa vez, mas você ainda tem mais {PLACEMENT_TRIES - tries} {PLACEMENT_TRIES - tries === 1 ? 'tentativa' : 'tentativas'}. A próxima, com perguntas novas, abre {waitLabel(PLACEMENT_WAITS_HOURS[tries - 1])}. Até lá, faça exercícios das cidades do mapa para pegar o jeito do app.</p>
           ) : (
@@ -79,13 +92,15 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
       const correct = all.filter((a) => a.check !== 'wrong').length
       const passed = hasPassed(correct, all.length)
       const now = new Date()
-      await db.transaction('rw', db.bossAttempts, db.cards, async () => {
-        if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed)
+      await db.transaction('rw', db.bossAttempts, db.cards, db.reviews, async () => {
+        if (attemptId !== null) await finishAttempt(attemptId, correct, all.length, passed, passed ? all.filter((a) => a.check === 'wrong').map(mistakeOf) : undefined)
         if (passed) {
-          // Every city of the leg and its customs count as done, and its unseen words become known cards.
-          const ids = [...cities.map((c) => c.phaseId), customsId(leg)]
-          await db.bossAttempts.bulkAdd(ids.map((phaseId) => ({ phaseId, at: now, correct, total: all.length, passed: true, skipped: true })))
-          await db.cards.bulkPut(skippedCards(cities, phases, await db.cards.toArray(), now))
+          await db.bossAttempts.bulkAdd(placementRows(leg, cities, correct, all.length, now))
+          // The words asked are graded; the leg's other unseen words wait in the line of skipped words.
+          const existing = await db.cards.toArray()
+          const asked = askedCards(all.map((a) => ({ senseId: a.question.sense.id, right: a.check !== 'wrong' })), existing, now)
+          await db.cards.bulkPut([...asked, ...skippedCards(cities, phases, [...existing, ...asked], now)])
+          await db.reviews.bulkAdd(placementReviews(all, now))
         }
       })
       setResult({ passed, correct })
@@ -120,7 +135,7 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
       <div className="card boss-intro">
         <p>{PLACEMENT_QUESTIONS} perguntas escritas, sorteadas entre as {pool.length} palavras do trecho {leg} ({legName}). Sem tradução e sem dica.</p>
         <ul>
-          <li>Acerte {passMark(PLACEMENT_QUESTIONS)} de {PLACEMENT_QUESTIONS} (70%): as {cities.length} cidades do trecho ficam concluídas e o trecho {nextLeg.cefr} ({nextLeg.name}) abre.</li>
+          <li>Acerte {passMark(PLACEMENT_QUESTIONS)} de {PLACEMENT_QUESTIONS} (70%): as {cities.length} cidades do trecho ficam liberadas, a 🛂 Aduana dele fica vencida com a sua nota e o trecho {nextLeg.cefr} ({nextLeg.name}) abre. Os 🏆 das cidades você ganha vencendo cada chefão, quando quiser.</li>
           <li>Passou? Ganha os km do trecho pulado, {fmt(PLACEMENT_BONUS[leg])} km e ⛽, como se tivesse rodado ele todo, e mais {fmt(placementPerfectFuelFor(leg))} ⛽ se acertar tudo.</li>
           <li>Você tem {PLACEMENT_TRIES} tentativas no total. A segunda pode ser na hora; depois, cada nova tentativa espera mais: 24 horas, 1 semana e, a última, 1 mês. Assim dá tempo de estudar no mapa entre uma e outra, e muitas vezes você chega lá pelo caminho normal.</li>
           <li>Os acertos ficam escondidos durante a prova. No fim você vê o total, o percentual e se passou.</li>

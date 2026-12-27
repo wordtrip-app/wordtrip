@@ -1,4 +1,5 @@
 import type { LanguageCode } from '../content/types.ts'
+import { withoutReleases } from '../game/released.ts'
 import { byLanguage, COURSE, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
 import type { RoteiroTarget } from '../components/roteiroTarget.ts'
 import { postcardCardOf, stampCardOf, useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -98,7 +99,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const locked = Boolean(profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses))
   const license = bosses.find((b) => b.phaseId === EXAM_ID && b.passed)
   // The first win gives the date (a test taken again later doesn't change it).
-  const beatenAt = new Map(bosses.filter((b) => b.passed).reverse().map((b) => [b.phaseId, b.at]))
+  const beatenAt = new Map(withoutReleases(bosses).filter((b) => b.passed).reverse().map((b) => [b.phaseId, b.at]))
   const postcards = route.filter((c) => beatenAt.has(c.phaseId))
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
   const dev = useDevMode()
@@ -255,7 +256,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
 }) {
   const { city, status } = p
   const pct = Math.round(p.share * 100)
-  const reached = status === 'current' || status === 'open'
+  const reached = status === 'current' || status === 'open' || status === 'released'
   const tryAt = reached ? nextTryAt(city.phaseId, bosses, now) : null
   const phase = phases.find((ph) => ph.id === city.phaseId)
   const arrival = phase?.arrival
@@ -303,6 +304,12 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
         )}
         {opening && city.available && (
           <p className="muted">🔒 Abre para estudo quando {opening.bossOf ? <>você vencer o chefão de {opening.bossOf.name} e </> : null}{opening.goalsOf.name} tiver todas as palavras vistas e 80% delas amarelas ou verdes{opening.bossOf ? ` (no máximo ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome)` : ''}.</p>
+        )}
+        {status === 'released' && city.available && (
+          <>
+            <p className="muted">🔓 Liberada pelo nivelamento: vença o chefão quando quiser para ganhar o 🏆 e o cartão-postal.</p>
+            <Link className="button" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>
+          </>
         )}
         {status === 'open' && city.available && (
           <>

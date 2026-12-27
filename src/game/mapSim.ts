@@ -47,10 +47,10 @@ export const isMapAttempt = (attempt: BossAttempt, route: City[]): boolean =>
 
 const DAY = 86_400_000
 
-/** The wins of the first `count` stops, one a day, the last one now. Marked `skipped`: they are not real scores. */
+/** The wins of the first `count` stops, one a day, the last one now. Marked `simulated`: they are not real scores. */
 export function simulatedAttempts(stops: SimStop[], count: number, now: Date): BossAttempt[] {
   return stops.slice(0, count).flatMap((stop, i) =>
-    stop.ids.map((phaseId) => ({ phaseId, at: new Date(now.getTime() - (count - 1 - i) * DAY), correct: 8, total: 10, passed: true, skipped: true })))
+    stop.ids.map((phaseId) => ({ phaseId, at: new Date(now.getTime() - (count - 1 - i) * DAY), correct: 8, total: 10, passed: true, simulated: true })))
 }
 
 /** Notices about the map's bosses, shown again at each simulated stop. */

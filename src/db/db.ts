@@ -122,7 +122,7 @@ export const DEFAULT_SETTINGS: Settings = {
 /** How a sense is answered: multiple choice first, typing once it is mastered. */
 export type AnswerMode = 'choice' | 'typing'
 
-/** Where a card came from. Explorer and side-trip words count as "already known" on the route; 'pack' = a shop pack. */
+/** Where a card came from. 'side-trip' = skipped by a placement test and not seen yet (study/skipped.ts); 'pack' = a shop pack. */
 export type CardSource = 'route' | 'side-trip' | 'explorer' | 'pack'
 
 export interface StudyCard {
@@ -298,6 +298,8 @@ export interface StudyDay {
   packNewCards?: number
   /** Answers that used one of the day's review slots (a due card, its first answer of the day; see usesReviewSlot). */
   dueReviewsDone?: number
+  /** Words skipped by a placement test answered in the plan today (inside dueReviewsDone; see study/skipped.ts). */
+  skippedDone?: number
   xp: number
   /** Answers in practice outside the review schedule (Autoescola, IPA, grammar, numbers, Oficina). */
   practiceAnswers?: number
@@ -343,8 +345,12 @@ export interface BossAttempt {
   passed: boolean
   /** True while the test runs; a test left in the middle keeps it, and counts as a lost try. */
   unfinished?: boolean
-  /** A city finished by a placement test, not a real try (left out of the test stats). */
+  /** Written by a placement test, not a real try: a city it released (see game/released.ts) or the leg's customs, with the test's score. */
   skipped?: boolean
+  /** With `skipped`: saved since 1.248, when a skipped city stopped counting as beaten. */
+  released?: boolean
+  /** A win made up by the trip simulator (developer mode). */
+  simulated?: boolean
   /** The wrong answers, with their kind (city bosses and pack mini-bosses, from v1.27 on). */
   mistakes?: ExamMistake[]
   /** Final Boss: the words of this try, in order (kept out of new tries for 24 h, and used to resume). */

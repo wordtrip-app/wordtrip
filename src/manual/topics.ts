@@ -1,3 +1,4 @@
+import { skippedPerDay } from '../study/skipped.ts'
 import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { DECK_VOUCHER_PRICE, FEATURE_VOUCHERS } from '../game/vouchers.ts'
 import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
@@ -73,10 +74,13 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           '**Do zero ou pré-iniciante:** começa na Autoescola. O mapa abre com a CNH.',
           '**Iniciante:** vai direto para o mapa.',
           '**Intermediário ou avançado:** as cidades do Brasil (A1) já começam abertas, e você pode fazer a prova de nivelamento quando quiser.',
-          'A prova vem em degraus: a do A1 (50 perguntas; passando, o Brasil fica concluído e o A2 abre) e depois a do A2 (passando, o B1 abre).',
+          'A prova vem em degraus: a do A1 (50 perguntas; passando, o Brasil fica liberado e o A2 abre) e depois a do A2 (passando, o B1 abre).',
           `Passar dá os km do trecho pulado, que também viram ⛽ (${fmt(PLACEMENT_BONUS.A1)} no A1 e ${fmt(PLACEMENT_BONUS.A2)} no A2). Acertando tudo, mais ${pct(PERFECT_BONUS_SHARE)} em ⛽.`,
           'Cada degrau tem 5 tentativas: a 2ª na hora, depois esperas de 24 horas, 1 semana e 1 mês.',
-          'Vale só a palavra exata do card: faça antes alguns exercícios das cidades para pegar o jeito. As palavras puladas entram como revisões leves.',
+          'Vale só a palavra exata do card: faça antes alguns exercícios das cidades para pegar o jeito.',
+          '**Cidades liberadas:** passar abre todas as cidades do trecho e vence a 🛂 Aduana dele com a sua nota. O 🏆 e o cartão-postal de cada cidade você ganha vencendo o chefão, quando quiser e em qualquer ordem. O ⛽ delas já vem na prova.',
+          '**Palavras da prova:** as que você acertou contam como Super Fácil e ficam 🟢 por semanas. As que errou vão para o 🔴 e voltam primeiro, 3 por dia.',
+          `**Palavras puladas:** as outras do trecho entram em 🟡 e aparecem aos poucos, em até um terço das revisões do dia (${skippedPerDay(dailySplit(15).reviews)} na meta de 15), sem pausar as novas. Digitou de memória na primeira vez, vale Super Fácil. Fazer duas provas seguidas não aumenta esse limite. Quer adiantar? Treine em 🏙️ Visitar a cidade ou nas 🔁 Revisões.`,
         ],
       },
       {
@@ -784,7 +788,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               'Cada prova mostra as notas até passar, as refeitas, as datas e a média geral. A prova que você deixou no meio (🚪) conta como tentativa, mas fica fora da média.',
               'Só a melhor nota ganha cor: verde se passou, vermelha se ainda não. A data da melhor nota só aparece quando é diferente da data da vitória (ou da última prova).',
               'Nas trilhas aparecem a melhor nota e a data em que você venceu.',
-              'Os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele, e o chefão que você está tentando fica no topo.',
+              'Os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele (ou passa na Aduana pelo nivelamento), e o chefão que você está tentando fica no topo.',
               'Os mini chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
             ],
           },

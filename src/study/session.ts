@@ -1,5 +1,5 @@
 import { State } from 'ts-fsrs'
-import { allSenses, cities, packs, phaseCards, phases, wildcards } from '../content/index.ts'
+import { allSenses, cities, getPhaseOfSense, packs, phaseCards, phases, wildcards } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
@@ -9,6 +9,7 @@ import { startOf, startsAfter } from '../content/it/elision.ts'
 import { isFrench, isItalian } from '../language.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
 import { answeredToday, newStudyCard, retrievability } from './scheduler.ts'
+import { cardToAnswer, isSkipped, skippedLine, skippedPerDay } from './skipped.ts'
 import { COURSE_FORMS } from './courseForms.ts'
 import { formSlot, inSlot } from './examples.ts'
 import { cardKmKind } from '../game/km.ts'
@@ -53,10 +54,11 @@ export function endOfDay(d: Date): Date {
 /**
  * Whether an answer uses one of the day's review slots: the card was already studied, was due
  * today and had not been answered yet today. Free training of cards that were not due (Revisitar,
- * Revisões) and the repeats of a mistake in the same session don't use the daily goal.
+ * Revisões) and the repeats of a mistake in the same session don't use the daily goal. Skipped words
+ * (study/skipped.ts) use a slot only when the plan brought them (QueueItem.skipped).
  */
 export function usesReviewSlot(before: StudyCard | undefined, at: Date): boolean {
-  if (!before || before.fsrs.state === State.New) return false
+  if (!before || before.fsrs.state === State.New || isSkipped(before)) return false
   return before.fsrs.due <= endOfDay(at) && !answeredToday(before.fsrs, at)
 }
 
@@ -64,6 +66,8 @@ export interface QueueItem {
   card: StudyCard
   sense: Sense
   isNew: boolean
+  /** A word skipped by a placement test, seen for the first time: graded as a new card, counted as a review. `plan` = it came in the day's plan, not in free training. */
+  skipped?: 'plan' | 'training'
   /** A dictation of one of this word's sentences, instead of the word's card (see src/dictation). */
   dictation?: { senseId: string; text: string; pt?: string }
 }
@@ -73,6 +77,10 @@ export interface DayPlan {
   reviewsDue: number
   /** Reviews the daily session still brings today, most at risk first; the rest wait for tomorrow. */
   reviewsPlanned: number
+  /** Words skipped by a placement test that today still brings, beside those reviews (in the same slots). */
+  skippedPlanned: number
+  /** Skipped words still waiting in the line. */
+  skippedLeft: number
   newToday: number
   /** New words still allowed today (by the goal), before checking how many are left to learn. */
   newRoom: number
@@ -88,9 +96,19 @@ export interface DayPlan {
 export async function dueReviews(now: Date): Promise<StudyCard[]> {
   const due = await db.cards.where('fsrs.due').belowOrEqual(endOfDay(now)).toArray()
   return due
-    .filter((c) => c.fsrs.state !== State.New)
+    .filter((c) => c.fsrs.state !== State.New && !isSkipped(c))
     .sort((a, b) => retrievability(a.fsrs, now) - retrievability(b.fsrs, now))
 }
+
+/** The words skipped by placement tests, in the order they come back. */
+async function waitingSkipped(): Promise<StudyCard[]> {
+  const cards = await db.cards.where('source').equals('side-trip').toArray()
+  return skippedLine(cards.filter((c) => getPhaseOfSense(c.senseId)), (id) => cities.find((c) => c.phaseId === getPhaseOfSense(id)?.id)?.cefr)
+}
+
+/** A studied card in the queue; a skipped word comes as the new card it is for the learner. */
+const studiedItem = (card: StudyCard, sense: Sense, now: Date, from: 'plan' | 'training' = 'training'): QueueItem =>
+  ({ card: cardToAnswer(card, now), sense, isNew: false, ...(isSkipped(card) ? { skipped: from } : {}) })
 
 export interface NewSense {
   sense: Sense
@@ -145,15 +163,20 @@ async function updateRecovery(reviewsDue: number): Promise<boolean> {
   return recovery
 }
 
-/** Today's numbers for the daily goal, from what is due and what was already done today. */
-export function planToday(goal: number, due: number, reviewsDone: number, newDone: number, recovery: boolean) {
+/**
+ * Today's numbers for the daily goal, from what is due and what was already done today. The words
+ * skipped by placement tests (`waiting` in the line, `done` today) take up to a third of the review
+ * slots, and none in recovery.
+ */
+export function planToday(goal: number, due: number, reviewsDone: number, newDone: number, recovery: boolean, skipped = { waiting: 0, done: 0 }) {
   const split = dailySplit(goal)
   // In recovery the whole goal goes to reviews.
   const reviewSlots = Math.max(0, (recovery ? goal : split.reviews) - reviewsDone)
-  const reviewsPlanned = Math.min(due, reviewSlots)
-  const unusedSlots = Math.max(0, split.reviews - reviewsDone - due)
+  const skippedPlanned = recovery ? 0 : Math.min(skipped.waiting, reviewSlots, Math.max(0, skippedPerDay(split.reviews) - skipped.done))
+  const reviewsPlanned = Math.min(due, reviewSlots - skippedPlanned)
+  const unusedSlots = Math.max(0, split.reviews - reviewsDone - due - skippedPlanned)
   const newRoom = recovery ? 0 : Math.max(0, Math.min(split.fresh + unusedSlots, newCap(goal)) - newDone)
-  return { reviewsPlanned, newRoom }
+  return { reviewsPlanned, skippedPlanned, newRoom }
 }
 
 export async function dayPlan(now: Date): Promise<DayPlan> {
@@ -165,12 +188,13 @@ export async function dayPlan(now: Date): Promise<DayPlan> {
   const newToday = (today?.newCards ?? 0) - (today?.packNewCards ?? 0)
   // Days saved before 1.61 don't know which answers used a review slot: every review counted then.
   const reviewsDone = today?.dueReviewsDone ?? Math.max(0, (today?.cardsReviewed ?? 0) - (today?.newCards ?? 0))
-  const { reviewsPlanned, newRoom } = planToday(settings.cardsPerDay, reviews.length, reviewsDone, newToday, recovery)
+  const skippedLeft = (await waitingSkipped()).length
+  const { reviewsPlanned, skippedPlanned, newRoom } = planToday(settings.cardsPerDay, reviews.length, reviewsDone, newToday, recovery, { waiting: skippedLeft, done: today?.skippedDone ?? 0 })
   const unseen = (await unseenSenses()).length
   const newRemaining = Math.min(newRoom, unseen)
-  // Rough estimate: ~12 s per review, ~30 s per new card.
-  const estimatedMinutes = Math.ceil((reviewsPlanned * 12 + newRemaining * 30) / 60)
-  return { reviewsDue: reviews.length, reviewsPlanned, newToday, newRoom, newRemaining, recovery, estimatedMinutes }
+  // Rough estimate: ~12 s per review, ~30 s per new card (a skipped word is as unknown as a new one).
+  const estimatedMinutes = Math.ceil((reviewsPlanned * 12 + (skippedPlanned + newRemaining) * 30) / 60)
+  return { reviewsDue: reviews.length, reviewsPlanned, skippedPlanned, skippedLeft, newToday, newRoom, newRemaining, recovery, estimatedMinutes }
 }
 
 export type SessionKind = 'mixed' | 'reviews' | 'new' | 'detour' | 'city' | 'pack' | 'revisit' | 'custom'
@@ -230,7 +254,7 @@ export async function packPlan(pack: { senses: Sense[] }, now: Date): Promise<{ 
   const seenIds = new Set(seen)
   const studied = pack.senses.filter((s) => seenIds.has(`${s.id}#meaning`)).length
   const doneToday = today?.packNewCards ?? 0
-  const sessionFinished = !!today?.sessionDone || (plan.reviewsPlanned === 0 && plan.newRemaining === 0)
+  const sessionFinished = !!today?.sessionDone || (plan.reviewsPlanned === 0 && plan.skippedPlanned === 0 && plan.newRemaining === 0)
   const result = packNewRoom({ goal: settings.cardsPerDay, packNewToday: doneToday, sessionFinished, recovery: plan.recovery, studied })
   return { ...result, limit: packDailyLimit(settings.cardsPerDay), doneToday }
 }
@@ -296,7 +320,7 @@ async function buildRevisitQueue(phaseId: string | undefined, packId: string | u
     .filter((c) => c.fsrs.state !== State.New)
     .sort((a, b) => retrievability(a.fsrs, now) - retrievability(b.fsrs, now))
     .slice(0, REVISIT_SESSION)
-  return shuffled(cards).map((card) => ({ card, sense: senses.get(card.senseId) as Sense, isNew: false }))
+  return shuffled(cards).map((card) => studiedItem(card, senses.get(card.senseId) as Sense, now))
 }
 
 /**
@@ -306,7 +330,7 @@ async function buildRevisitQueue(phaseId: string | undefined, packId: string | u
 async function buildCustomQueue(request: RoundRequest | undefined, now: Date): Promise<QueueItem[]> {
   if (!request) return []
   const pool = (await loadRoundCandidates()).filter((c) => matchesFilters(c, request.filters))
-  return pickRound(pool, request.size, request.weakestFirst, now, Math.random, request.filters).map(({ card, sense }) => ({ card, sense, isNew: false }))
+  return pickRound(pool, request.size, request.weakestFirst, now, Math.random, request.filters).map(({ card, sense }) => studiedItem(card, sense, now))
 }
 
 /**
@@ -368,6 +392,8 @@ export async function buildQueue(kind: SessionKind, now: Date, detourId?: number
   // The daily session brings the day's share of reviews (most at risk first); "Só revisão" brings them all.
   const due = kind === 'new' ? [] : await dueReviews(now)
   const reviews = kind === 'mixed' ? due.slice(0, plan.reviewsPlanned) : due
+  // The day's skipped words come among the reviews, in both.
+  const skipped = kind === 'new' ? [] : (await waitingSkipped()).slice(0, plan.skippedPlanned)
   const newSenses = kind === 'reviews' ? [] : (await unseenSenses()).slice(0, plan.newRemaining)
   const senses = await senseMap()
 
@@ -376,6 +402,10 @@ export async function buildQueue(kind: SessionKind, now: Date, detourId?: number
     const sense = senses.get(card.senseId)
     if (sense) reviewItems.push({ card, sense, isNew: false })
   }
+  const skippedItems = skipped.flatMap((card) => {
+    const sense = senses.get(card.senseId)
+    return sense ? [studiedItem(card, sense, now, 'plan')] : []
+  })
   // Which words are new today follows the city's order; the order they show up in is shuffled,
   // so a new profile doesn't meet them in the same sequence every time.
   const newItems: QueueItem[] = shuffled(newSenses).map(({ sense, source }) => ({
@@ -384,17 +414,18 @@ export async function buildQueue(kind: SessionKind, now: Date, detourId?: number
     isNew: true,
   }))
 
-  if (kind !== 'mixed') return [...reviewItems, ...newItems]
+  const reviewsAndSkipped = interleave(reviewItems, skippedItems)
+  if (kind !== 'mixed') return [...reviewsAndSkipped, ...newItems]
 
-  return interleave(reviewItems, newItems)
+  return interleave(reviewsAndSkipped, newItems)
 }
 
 /** Saves an answered card, its review entry and the day's totals in one transaction; returns the km gained. */
-export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'>, isNew: boolean): Promise<number> {
+export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'>, isNew: boolean, skipped?: QueueItem['skipped']): Promise<number> {
   const xp = await kmNow(cardKmKind(card.source, isNew))
   const date = localDate(review.at)
   await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
-    const usedSlot = !isNew && usesReviewSlot(await db.cards.get(card.id), review.at)
+    const usedSlot = skipped === 'plan' || (!isNew && usesReviewSlot(await db.cards.get(card.id), review.at))
     await db.cards.put(card)
     await db.reviews.add(review)
     const day = (await db.days.get(date)) ?? { date, activeSeconds: 0, cardsReviewed: 0, newCards: 0, xp: 0 }
@@ -404,6 +435,7 @@ export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'
       newCards: day.newCards + (isNew ? 1 : 0),
       packNewCards: (day.packNewCards ?? 0) + (isNew && (card.source === 'pack' || card.source === 'explorer') ? 1 : 0),
       dueReviewsDone: (day.dueReviewsDone ?? Math.max(0, day.cardsReviewed - day.newCards)) + (usedSlot ? 1 : 0),
+      ...(skipped === 'plan' ? { skippedDone: (day.skippedDone ?? 0) + 1 } : {}),
       xp: day.xp + xp,
     })
   })

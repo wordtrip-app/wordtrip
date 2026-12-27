@@ -1,3 +1,4 @@
+import { withoutReleases } from '../game/released.ts'
 import { Album } from '../components/Album.tsx'
 import { useAlbum } from '../components/albumData.ts'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -48,7 +49,7 @@ export default function IllustratedMap() {
     // The day each boss was first beaten, by city number (retakes don't move it).
     const beatenOn = new Map<number, Date>()
     route.forEach((c, i) => {
-      const first = bosses.filter((b) => b.passed && b.phaseId === c.phaseId).map((b) => b.at).sort((a, b) => a.getTime() - b.getTime())[0]
+      const first = withoutReleases(bosses).filter((b) => b.passed && b.phaseId === c.phaseId).map((b) => b.at).sort((a, b) => a.getTime() - b.getTime())[0]
       if (first) beatenOn.set(i + 1, first)
     })
     return { route, beatenOn, stops: simStops(route), beatenStops: stopsBeaten(simStops(route), bosses), trip: tripOnMap(statuses, customsPassed(bosses), finalTrophy(bosses)) }
@@ -457,7 +458,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
             </span>
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : trip.released?.has(n) ? '🔓 Liberada pelo nivelamento' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>
@@ -470,7 +471,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
           <Photo look={pictureLook(n, 'boss', trip)} src={bossPicture(n)} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
           <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
           <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
-          <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
+          <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' || trip.released?.has(n) ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
           {reached && <div className="imap-note">{boss?.about}</div>}
           {reached && <Link className="imap-go" to={`/chefao/${city.phaseId}`}>⚔️ Ir para a página do chefão ›</Link>}
         </>
