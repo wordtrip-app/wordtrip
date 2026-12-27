@@ -292,7 +292,6 @@ export const phase32: Phase = {
       examples: [{ tense: 'modal verb', text: 'You can see ____ everywhere in the Texas countryside.', answer: 'cattle', pt: 'Dá para ver gado em todo lugar no interior do Texas.' }],
       synonyms: ['cows'],
       topics: ['animals'],
-      note: 'cattle já é plural: The cattle are in the field (nunca "cattles").',
     }),
     sense('saddle', 'noun', 'ˈsædəl', 'ˈsædl', {
       definition: 'a leather seat that you put on a horse to ride it',

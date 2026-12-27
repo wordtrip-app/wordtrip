@@ -282,7 +282,6 @@ export const phase30: Phase = {
       examples: [{ tense: 'present simple', text: 'At night, the diver jumps with a ____ in each hand.', answer: 'torch', pt: 'À noite, o mergulhador pula com uma tocha em cada mão.' }],
       synonyms: ['flame'],
       topics: ['hobbies'],
-      note: 'No Reino Unido, torch também é a lanterna de pilha (nos EUA, flashlight).',
     }),
     sense('glamour', 'noun', 'ˈɡlæmɚ', 'ˈɡlæmə', {
       definition: 'the special and exciting beauty of rich and famous people and places',
@@ -427,7 +426,6 @@ export const phase30: Phase = {
       examples: [{ tense: 'past simple', text: 'The music was so loud that I could ____ hear my friend.', answer: 'hardly', pt: 'A música estava tão alta que eu mal ouvia o meu amigo.' }],
       synonyms: ['barely'],
       topics: ['descriptions'],
-      note: 'hardly não é o advérbio de hard! hard já é advérbio: I work hard (trabalho muito). I hardly work = quase não trabalho.',
     }),
   ],
   phrases: acapulcoPhrases,

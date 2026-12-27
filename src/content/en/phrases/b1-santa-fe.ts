@@ -12,7 +12,6 @@ export const santaFePhrases: Sense[] = [
     definitionPt: "O garçom do Novo México quer saber a cor da pimenta no seu prato.",
     translationPt: "Pimenta vermelha ou verde?",
     example: { text: "The waiter smiles and asks: “Red or ____?”", answer: "green", wrong: ["grey", "greed", "greens"], pt: "O garçom sorri e pergunta: “Vermelha ou verde?”" },
-    note: "Quem quer as duas responde “Christmas”, porque o prato fica vermelho e verde, como o Natal.",
     topics: ['food'],
   }),
   p("Fill it up, please", "fɪl ɪt ʌp pliːz", "fɪl ɪt ʌp pliːz", {

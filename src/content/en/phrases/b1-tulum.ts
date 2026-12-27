@@ -12,7 +12,6 @@ export const tulumPhrases: Sense[] = [
     definitionPt: 'Você chegou cedo e o quarto ainda não está pronto.',
     translationPt: 'Posso deixar a minha bagagem aqui?',
     example: { text: 'Check-in is at three. Can I leave my ____ here until then?', answer: 'luggage', accepted: ['bags', 'baggage'], wrong: ['baggages', 'luggages', 'suitcase of'], pt: 'O check-in é às três. Posso deixar a minha bagagem aqui até lá?' },
-    note: 'luggage não tem plural: diga my luggage ou my bags, nunca "luggages".',
     topics: ['places', 'transport'],
   }),
   p('I’m allergic to nuts', 'aɪm əˈlɝːdʒɪk tə nʌts', 'aɪm əˈlɜːdʒɪk tə nʌts', {
@@ -20,7 +19,6 @@ export const tulumPhrases: Sense[] = [
     definitionPt: 'Antes de pedir, você avisa que não pode comer castanhas.',
     translationPt: 'Tenho alergia a castanhas',
     example: { text: 'Does this smoothie have peanuts? I’m ____ to nuts.', answer: 'allergic', wrong: ['allergy', 'allergical', 'alergic'], pt: 'Esta vitamina tem amendoim? Tenho alergia a castanhas.' },
-    note: 'Em inglês é allergic TO: I’m allergic to cats, to shrimp, to dust.',
     topics: ['health', 'food'],
   }),
   p('What time is check-out?', 'wʌt taɪm ɪz ˈtʃek aʊt', 'wɒt taɪm ɪz ˈtʃek aʊt', {
@@ -42,7 +40,6 @@ export const tulumPhrases: Sense[] = [
     definitionPt: 'O passeio foi caro, mas você não se arrepende.',
     translationPt: 'Valeu cada centavo',
     example: { text: 'The retreat was expensive, but it was worth every ____.', answer: 'penny', wrong: ['cent of it', 'coin', 'money'], pt: 'O retiro foi caro, mas valeu cada centavo.' },
-    note: 'penny é a moedinha de um centavo. Também se diz: It was totally worth it!',
     topics: ['money', 'feelings'],
   }),
   p('I’m feeling a bit off', 'aɪm ˈfiːlɪŋ ə bɪt ɑːf', 'aɪm ˈfiːlɪŋ ə bɪt ɒf', {
@@ -57,7 +54,6 @@ export const tulumPhrases: Sense[] = [
     definitionPt: 'Você gostou da sandália, mas ela ficou pequena.',
     translationPt: 'Vocês têm em outro tamanho?',
     example: { text: 'These sandals are too small. Do you have them in another ____?', answer: 'size', wrong: ['number', 'measure', 'tall'], pt: 'Estas sandálias estão pequenas. Vocês têm em outro número?' },
-    note: 'Para sapato, em inglês também é size, nunca "number": What size are you? I’m a size 9.',
     topics: ['clothes', 'money'],
   }),
   p('I’ll take it', 'aɪl teɪk ɪt', 'aɪl teɪk ɪt', {
@@ -65,7 +61,6 @@ export const tulumPhrases: Sense[] = [
     definitionPt: 'Você gostou do chapéu e resolve comprar.',
     translationPt: 'Vou levar',
     example: { text: 'The hat is only ten dollars? Great, I’ll ____ it!', answer: 'take', wrong: ['bring', 'carry', 'get to'], pt: 'O chapéu custa só dez dólares? Ótimo, vou levar!' },
-    note: 'bring é trazer; take é levar. Na loja, quem leva é você: I’ll take it.',
     topics: ['money', 'clothes'],
   }),
   p('Is it within walking distance?', 'ɪz ɪt wɪˈðɪn ˈwɑːkɪŋ ˈdɪstəns', 'ɪz ɪt wɪˈðɪn ˈwɔːkɪŋ ˈdɪstəns', {
@@ -80,7 +75,6 @@ export const tulumPhrases: Sense[] = [
     definitionPt: 'Um grupo está fazendo ioga na praia e você quer participar.',
     translationPt: 'Se importam se eu me juntar a vocês?',
     example: { text: 'The yoga class looks fun. Mind if I ____ you?', answer: 'join', wrong: ['joint', 'participate', 'enter'], pt: 'A aula de ioga parece divertida. Se importam se eu participar?' },
-    note: 'É a forma curta de "Do you mind if I join you?". A resposta educada para deixar é: Not at all! (de jeito nenhum).',
     topics: ['communication', 'people'],
   }),
 ]

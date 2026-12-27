@@ -12,7 +12,6 @@ export const acapulcoPhrases: Sense[] = [
     definitionPt: 'Chamam você para olhar lá de cima do penhasco, mas você tem medo.',
     translationPt: 'Tenho medo de altura',
     example: { text: 'I can’t jump from there. I’m afraid of ____!', answer: 'heights', wrong: ['height', 'highs', 'tall'], pt: 'Não consigo pular dali. Tenho medo de altura!' },
-    note: 'Em inglês é no plural: afraid of heights. E afraid sempre vem com of.',
     topics: ['feelings'],
   }),
   p('Hold on tight!', 'hoʊld ɑːn taɪt', 'həʊld ɒn taɪt', {
@@ -34,7 +33,6 @@ export const acapulcoPhrases: Sense[] = [
     definitionPt: 'Uma onda quase derrubou vocês, mas passou.',
     translationPt: 'Foi por pouco!',
     example: { text: 'The wave almost hit us. That was ____!', answer: 'close', wrong: ['near', 'closed', 'tight'], pt: 'A onda quase pegou a gente. Foi por pouco!' },
-    note: 'Aqui close se fala com som de "s" (klous), não com som de "z" como o verbo to close (fechar).',
     topics: ['feelings', 'communication'],
   }),
   p('You scared me!', 'ju skerd miː', 'ju skeəd miː', {
@@ -49,7 +47,6 @@ export const acapulcoPhrases: Sense[] = [
     definitionPt: 'Já são duas da manhã e você quer ir embora da balada.',
     translationPt: 'Vamos encerrar por hoje',
     example: { text: 'It’s two in the morning. Let’s call it a ____.', answer: 'night', wrong: ['dream', 'evening', 'sleep'], pt: 'São duas da manhã. Vamos encerrar por hoje.' },
-    note: 'Durante o dia, para parar de trabalhar, diz-se: Let’s call it a day.',
     topics: ['time', 'communication'],
   }),
   p('Shall we dance?', 'ʃæl wi dæns', 'ʃæl wi dɑːns', {
@@ -57,7 +54,6 @@ export const acapulcoPhrases: Sense[] = [
     definitionPt: 'A banda começou uma salsa e você chama alguém para a pista.',
     translationPt: 'Vamos dançar?',
     example: { text: 'The band is playing salsa. Shall we ____?', answer: 'dance', wrong: ['dancing', 'to dance', 'dances'], pt: 'A banda está tocando salsa. Vamos dançar?' },
-    note: 'Shall we...? é um convite educado: Shall we go? Shall we start?',
     topics: ['music', 'hobbies'],
   }),
   p('Can we sit outside?', 'kæn wi sɪt ˌaʊtˈsaɪd', 'kæn wi sɪt ˌaʊtˈsaɪd', {

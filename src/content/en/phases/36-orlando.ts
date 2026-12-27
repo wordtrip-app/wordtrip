@@ -24,7 +24,6 @@ export const phase36: Phase = {
       translationPt: 'fazer fila',
       examples: [{ tense: 'past simple', text: 'We ____ for two hours to ride the new roller coaster.', answer: 'queued', accepted: ['waited'], pt: 'A gente ficou duas horas na fila para andar na montanha-russa nova.' }],
       synonyms: ['wait', 'line up'],
-      note: 'Nos EUA é mais comum dizer wait in line; queue é bem britânico.',
       topics: ['actions', 'places'],
     }),
     sense('spin', 'verb', 'spɪn', 'spɪn', {
@@ -299,7 +298,6 @@ export const phase36: Phase = {
       translationPt: 'raio, relâmpago',
       examples: [{ tense: 'present simple', text: 'The rides close when there is ____ near the park.', answer: 'lightning', pt: 'Os brinquedos fecham quando tem raio perto do parque.' }],
       synonyms: ['flash'],
-      note: 'Não confunda com lighting (iluminação), sem o n do meio.',
       topics: ['nature'],
     }),
     sense('airboat', 'noun', 'ˈerboʊt', 'ˈeəbəʊt', {

@@ -12,7 +12,6 @@ export const houstonPhrases: Sense[] = [
     definitionPt: 'Você quer saber quanto tempo leva a visita ou a viagem.',
     translationPt: 'Quanto tempo leva?',
     example: { text: 'The trip to Mars? How long does it ____?', answer: 'take', wrong: ['last of', 'spend', 'need'], pt: 'A viagem para Marte? Quanto tempo leva?' },
-    note: 'A resposta usa o mesmo verbo: It takes two hours. It took three days.',
     topics: ['time'],
   }),
   p('Is it far from here?', 'ɪz ɪt fɑːr frəm hɪr', 'ɪz ɪt fɑː frəm hɪə', {
@@ -20,7 +19,6 @@ export const houstonPhrases: Sense[] = [
     definitionPt: 'Você quer saber se o lugar fica longe de onde você está.',
     translationPt: 'É longe daqui?',
     example: { text: 'I want to visit Space Center Houston. Is it ____ from here?', answer: 'far', wrong: ['long', 'distant of', 'away'], pt: 'Quero visitar o Space Center Houston. É longe daqui?' },
-    note: 'Em inglês é far para distância e long para tempo: It’s far. It takes a long time.',
     topics: ['places', 'transport'],
   }),
   p('I’d like it well done', 'aɪd laɪk ɪt wel dʌn', 'aɪd laɪk ɪt wel dʌn', {
@@ -28,7 +26,6 @@ export const houstonPhrases: Sense[] = [
     definitionPt: 'O garçom pergunta o ponto da carne e você quer bem passada.',
     translationPt: 'Quero bem passado',
     example: { text: 'The steak? I’d like it well ____, please.', answer: 'done', wrong: ['made', 'cooked of', 'passed'], pt: 'O bife? Quero bem passado, por favor.' },
-    note: 'Os pontos da carne: rare (mal passado), medium (ao ponto), well done (bem passado).',
     topics: ['food'],
   }),
   p('Can I get a refill?', 'kæn aɪ ɡet ə ˈriːfɪl', 'kæn aɪ ɡet ə ˈriːfɪl', {
@@ -43,7 +40,6 @@ export const houstonPhrases: Sense[] = [
     definitionPt: 'No restaurante ou no museu, você procura o banheiro.',
     translationPt: 'Onde fica o banheiro?',
     example: { text: 'Excuse me, where is the ____?', answer: 'restroom', accepted: ['bathroom'], wrong: ['toilet room', 'rest room of', 'bath'], pt: 'Com licença, onde fica o banheiro?' },
-    note: 'Nos EUA se diz restroom ou bathroom; no Reino Unido, toilet ou loo.',
     topics: ['places'],
   }),
   p('It’s out of this world!', 'ɪts aʊt əv ðɪs wɝːld', 'ɪts aʊt əv ðɪs wɜːld', {
@@ -58,7 +54,6 @@ export const houstonPhrases: Sense[] = [
     definitionPt: 'O carro não liga e você brinca com a frase famosa da Apollo 13.',
     translationPt: 'Houston, temos um problema',
     example: { text: 'My car won’t start. Houston, we have a ____!', answer: 'problem', wrong: ['trouble of', 'issue of', 'broken'], pt: 'O meu carro não pega. Houston, temos um problema!' },
-    note: 'Em 1970, o astronauta Jack Swigert disse "Houston, we’ve had a problem". O filme Apollo 13 deixou a frase do jeito que todo mundo repete hoje.',
     topics: ['communication'],
   }),
   p('I can’t believe it!', 'aɪ kænt bɪˈliːv ɪt', 'aɪ kɑːnt bɪˈliːv ɪt', {
@@ -80,7 +75,6 @@ export const houstonPhrases: Sense[] = [
     definitionPt: 'Você conhece alguém novo e quer saber em que a pessoa trabalha.',
     translationPt: 'Você trabalha com o quê?',
     example: { text: 'Nice to meet you! What do you do for a ____?', answer: 'living', wrong: ['life', 'work', 'live'], pt: 'Prazer! Você trabalha com o quê?' },
-    note: 'Também se pergunta só: What do you do?',
     topics: ['work', 'greetings'],
   }),
 ]

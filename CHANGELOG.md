@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.250 | 27/12 | #336 | Conteúdo | Inglês: 💬 Explicação em todo o B1 (cidades 25 a 50, 1.300 palavras e as 260 frases do dia a dia) |
 | 1.249 | 27/12 | #335 | Conteúdo | Inglês: 💬 Explicação em todo o A1 e o A2 (cidades 2 a 24, 1.150 palavras e as 15 frases do dia a dia). Em todos os idiomas, o retrátil vem fechado na primeira vez e depois lembra como você deixou |
 | 1.248 | 27/12 | #334 | Correção | Prova de nivelamento: passar libera as cidades do trecho sem dar os 🏆 (antes rendia 13 ouros na Platina) e a Aduana fica com a nota real. Acerto vale Super Fácil, erro vai para 🔴, e as palavras puladas voltam aos poucos, em até 1/3 das revisões do dia, sem pausar as novas. Vale também para quem já tinha passado, com aviso no Quadro |
 | 1.247 | 26/12 | #333 | Novidade | Inglês: o card ganha o retrátil 💬 Explicação, com uma ideia curta e, onde a palavra engana, um quadro de exemplos com áudio e IPA nos dois sotaques. Começa pelas 50 palavras da cidade 1 |

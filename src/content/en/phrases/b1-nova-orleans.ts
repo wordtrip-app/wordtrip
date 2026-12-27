@@ -12,7 +12,6 @@ export const newOrleansPhrases: Sense[] = [
     definitionPt: 'Começou o Mardi Gras e todo mundo grita a frase da cidade.',
     translationPt: 'Que comece a festa!',
     example: { text: 'It’s Mardi Gras! Let the good times ____!', answer: 'roll', wrong: ['run', 'go on of', 'rolling'], pt: 'É Mardi Gras! Que comece a festa!' },
-    note: 'Vem do francês cajun "Laissez les bons temps rouler".',
     topics: ['feelings', 'greetings'],
   }),
   p('Throw me something!', 'θroʊ mi ˈsʌmθɪŋ', 'θrəʊ mi ˈsʌmθɪŋ', {
@@ -34,7 +33,6 @@ export const newOrleansPhrases: Sense[] = [
     definitionPt: 'Você quer saber se vai ter banda tocando no bar.',
     translationPt: 'Tem música ao vivo hoje?',
     example: { text: 'Excuse me, is there ____ music tonight?', answer: 'live', wrong: ['living', 'alive', 'life'], pt: 'Com licença, tem música ao vivo hoje?' },
-    note: 'Aqui live se fala "laiv", como em five, e não "liv" como o verbo to live.',
     topics: ['music', 'places'],
   }),
   p('Keep it down, please', 'kiːp ɪt daʊn pliːz', 'kiːp ɪt daʊn pliːz', {
@@ -49,7 +47,6 @@ export const newOrleansPhrases: Sense[] = [
     definitionPt: 'A história de fantasma é tão assustadora que você se arrepia.',
     translationPt: 'Estou arrepiado',
     example: { text: 'This ghost story is scary. I’ve got ____!', answer: 'goosebumps', wrong: ['chicken skin', 'goose skin', 'bumps of'], pt: 'Esta história de fantasma dá medo. Estou arrepiado!' },
-    note: 'Em português é "pele de galinha"; em inglês é de ganso: goose.',
     topics: ['feelings', 'health'],
   }),
   p('Count me out', 'kaʊnt mi aʊt', 'kaʊnt mi aʊt', {
@@ -57,7 +54,6 @@ export const newOrleansPhrases: Sense[] = [
     definitionPt: 'Os amigos querem visitar o cemitério à noite, mas você não vai.',
     translationPt: 'Tô fora',
     example: { text: 'A night tour of the cemetery? Count me ____!', answer: 'out', wrong: ['off', 'away', 'of'], pt: 'Um passeio noturno pelo cemitério? Tô fora!' },
-    note: 'O contrário é Count me in! (Tô dentro!)',
     topics: ['communication'],
   }),
   p('It’s to die for!', 'ɪts tə daɪ fɔːr', 'ɪts tə daɪ fɔː', {
@@ -72,7 +68,6 @@ export const newOrleansPhrases: Sense[] = [
     definitionPt: 'Você está com pressa e quer levar o pedido para viagem.',
     translationPt: 'Pode ser para viagem?',
     example: { text: 'I’m in a hurry. Can I have it to ____?', answer: 'go', wrong: ['walk', 'carry', 'leave'], pt: 'Estou com pressa. Pode ser para viagem?' },
-    note: 'No Reino Unido também se diz takeaway: Is it to eat in or takeaway?',
     topics: ['food'],
   }),
   p('Where’s the nearest ATM?', 'werz ðə ˈnɪrɪst ˌeɪtiːˈem', 'weəz ðə ˈnɪərɪst ˌeɪtiːˈem', {
