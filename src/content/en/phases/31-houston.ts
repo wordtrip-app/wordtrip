@@ -73,7 +73,6 @@ export const phase31: Phase = {
       examples: [{ tense: 'past simple', text: 'The surgeons ____ on his heart for six hours.', answer: 'operated', pt: 'Os cirurgiões operaram o coração dele por seis horas.' }],
       synonyms: ['do surgery'],
       topics: ['health'],
-      note: 'Em inglês se opera ON alguém: The doctors operated on her.',
     }),
     sense('calculate', 'verb', 'ˈkælkjəleɪt', 'ˈkælkjʊleɪt', {
       definition: 'to find a number or an answer using mathematics',
@@ -292,7 +291,6 @@ export const phase31: Phase = {
       examples: [{ tense: 'past simple', text: 'Houston became rich because of ____.', answer: 'oil', pt: 'Houston ficou rica por causa do petróleo.' }],
       synonyms: ['petroleum'],
       topics: ['money', 'nature'],
-      note: 'oil também é óleo de cozinha (olive oil, azeite) e de carro.',
     }),
     sense('pilot', 'noun', 'ˈpaɪlət', 'ˈpaɪlət', {
       definition: 'a person who flies a plane or a spacecraft',
@@ -350,7 +348,6 @@ export const phase31: Phase = {
       examples: [{ tense: 'present simple', text: 'She is a ____ engineer who works at NASA.', answer: 'brilliant', pt: 'Ela é uma engenheira brilhante que trabalha na NASA.' }],
       synonyms: ['clever', 'smart'],
       topics: ['people', 'descriptions'],
-      note: 'No Reino Unido, brilliant também quer dizer ótimo: That’s brilliant!',
     }),
     sense('reliable', 'adjective', 'rɪˈlaɪəbəl', 'rɪˈlaɪəbl', {
       definition: 'that you can trust to work well or to do what you need',

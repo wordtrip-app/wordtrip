@@ -81,7 +81,6 @@ export const phase38: Phase = {
       translationPt: 'superar, vencer',
       examples: [{ tense: 'future (will)', text: 'In the famous song, people sing that they will ____ one day.', answer: 'overcome', accepted: ['win'], pt: 'Na música famosa, as pessoas cantam que um dia vão vencer.' }],
       synonyms: ['beat', 'defeat'],
-      note: 'We Shall Overcome (Nós venceremos) foi o hino do movimento pelos direitos civis.',
       topics: ['actions', 'feelings'],
     }),
     sense('strike', 'verb', 'straɪk', 'straɪk', {
@@ -90,7 +89,6 @@ export const phase38: Phase = {
       translationPt: 'fazer greve',
       examples: [{ tense: 'present simple', text: 'In this city, workers ____ when their pay is too low.', answer: 'strike', accepted: ['protest'], pt: 'Nesta cidade, os trabalhadores fazem greve quando o salário é baixo demais.' }],
       synonyms: ['protest'],
-      note: 'Também se diz go on strike: entrar em greve.',
       topics: ['work', 'money'],
     }),
     sense('rebel', 'verb', 'rɪˈbel', 'rɪˈbel', {
@@ -182,7 +180,6 @@ export const phase38: Phase = {
       translationPt: 'blues',
       examples: [{ tense: 'present simple', text: 'On Beale Street, you can hear the ____ in every bar.', answer: 'blues', pt: 'Na Beale Street, dá para ouvir blues em todo bar.' }],
       synonyms: [],
-      note: 'Também quer dizer tristeza: I’ve got the blues (estou na fossa).',
       topics: ['music'],
     }),
     sense('gospel', 'noun', 'ˈɡɑːspəl', 'ˈɡɒspəl', {
@@ -199,7 +196,6 @@ export const phase38: Phase = {
       translationPt: 'coral, coro',
       examples: [{ tense: 'past simple', text: 'The church ____ sang so loudly that the walls shook.', answer: 'choir', pt: 'O coral da igreja cantou tão alto que as paredes tremeram.' }],
       synonyms: [],
-      note: 'A pronúncia surpreende: /ˈkwaɪɚ/, como “cuáier”.',
       topics: ['music', 'people'],
     }),
     sense('sermon', 'noun', 'ˈsɝːmən', 'ˈsɜːmən', {
@@ -241,7 +237,6 @@ export const phase38: Phase = {
       translationPt: 'motel (hotel de estrada)',
       examples: [{ tense: 'present simple', text: 'The civil rights museum is in an old ____.', answer: 'motel', accepted: ['hotel'], pt: 'O museu dos direitos civis fica num antigo hotel de estrada.' }],
       synonyms: ['hotel', 'inn'],
-      note: 'Cuidado: nos EUA, motel é só um hotel simples de beira de estrada.',
       topics: ['places', 'transport'],
     }),
     sense('duck', 'noun', 'dʌk', 'dʌk', {
@@ -341,7 +336,6 @@ export const phase38: Phase = {
       examples: [{ tense: 'past simple', text: 'The ribs were so ____ that the meat fell off the bone.', answer: 'tender', accepted: ['soft'], pt: 'A costela estava tão macia que a carne soltava do osso.' }],
       synonyms: ['soft'],
       antonym: 'tough',
-      note: 'Tender também é carinhoso: a tender kiss.',
       topics: ['food', 'descriptions'],
     }),
     sense('rebellious', 'adjective', 'rɪˈbeljəs', 'rɪˈbeljəs', {

@@ -89,7 +89,6 @@ export const phase33: Phase = {
       examples: [{ tense: 'present simple', text: 'Every night, local musicians ____ in the bars of Frenchmen Street.', answer: 'jam', pt: 'Toda noite, os músicos da cidade tocam de improviso nos bares da Frenchmen Street.' }],
       synonyms: ['play together'],
       topics: ['music', 'hobbies'],
-      note: 'jam também é geleia, e traffic jam é engarrafamento.',
     }),
     sense('march', 'verb', 'mɑːrtʃ', 'mɑːtʃ', {
       definition: 'to walk together in a group with regular steps, often in a parade',

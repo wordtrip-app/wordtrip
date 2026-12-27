@@ -12,7 +12,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'O amigo pergunta qual passeio fazer e você deixa ele escolher.',
     translationPt: 'Você que sabe, você decide',
     example: { text: '“Sunrise tour or afternoon tour?” “It’s ____ to you.”', answer: 'up', wrong: ['on', 'for', 'with'], pt: '“Passeio do nascer do sol ou da tarde?” “Você que sabe.”' },
-    note: 'Também serve para dizer de quem é a responsabilidade: "It’s up to you to book the tickets."',
     topics: ['communication'],
   }),
   p('Watch your step', 'wɑːtʃ jʊr step', 'wɒtʃ jɔː step', {
@@ -27,7 +26,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'O guia fala rápido e você não entende uma palavra.',
     translationPt: 'Não entendi, não peguei',
     example: { text: 'Sorry, I didn’t ____ that. Could you say it again?', answer: 'catch', accepted: ['get', 'hear', 'understand'], wrong: ['take', 'grab', 'listen'], pt: 'Desculpa, não entendi. Pode repetir?' },
-    note: 'catch = pegar no ar, e aqui é pegar o que alguém disse. "I didn’t listen" quer dizer que você não prestou atenção.',
     topics: ['communication'],
   }),
   p('What does it mean?', 'wʌt dʌz ɪt miːn', 'wɒt dʌz ɪt miːn', {
@@ -35,7 +33,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'Você vê um símbolo maia entalhado na pedra e pergunta ao guia.',
     translationPt: 'O que significa?',
     example: { text: 'This symbol is beautiful. What does it ____?', answer: 'mean', wrong: ['means', 'meaning', 'want'], pt: 'Este símbolo é lindo. O que ele significa?' },
-    note: 'Depois de does o verbo fica sem s: What does it mean? Para uma palavra: "What does ‘drought’ mean?"',
     topics: ['communication'],
   }),
   p('I’m running out of water', 'aɪm ˈrʌnɪŋ aʊt əv ˈwɔːtɚ', 'aɪm ˈrʌnɪŋ aʊt əv ˈwɔːtə', {
@@ -43,7 +40,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'Faz calor na trilha e sua garrafa está quase vazia.',
     translationPt: 'Minha água está acabando',
     example: { text: 'It’s so hot. I’m running ____ of water.', answer: 'out', wrong: ['off', 'away', 'over'], pt: 'Está tão quente. Minha água está acabando.' },
-    note: 'run out of serve para qualquer coisa: run out of time, run out of money, run out of gas.',
     topics: ['communication', 'food'],
   }),
   p('Let’s take a break', 'lets teɪk ə breɪk', 'lets teɪk ə breɪk', {
@@ -58,7 +54,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'O guia conta que o templo tem mais de mil anos.',
     translationPt: 'Não acredito! Sério?',
     example: { text: '“This temple is more than a thousand years old.” “No ____!”', answer: 'way', wrong: ['road', 'how', 'yes'], pt: '“Este templo tem mais de mil anos.” “Não acredito!”' },
-    note: 'Também quer dizer "de jeito nenhum": "Swim with crocodiles? No way!"',
     topics: ['feelings', 'communication'],
   }),
   p('Make sure', 'meɪk ʃʊr', 'meɪk ʃɔː', {
@@ -66,7 +61,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'O guia avisa o que levar para o passeio na selva.',
     translationPt: 'Certifique-se, não esqueça de',
     example: { text: 'Make ____ you bring enough water and a hat.', answer: 'sure', wrong: ['safe', 'true', 'right'], pt: 'Não esqueça de trazer água suficiente e um chapéu.' },
-    note: 'make sure + frase: Make sure the door is closed. É bem mais comum do que "certify".',
     topics: ['communication'],
   }),
   p('It’s getting late', 'ɪts ˈɡetɪŋ leɪt', 'ɪts ˈɡetɪŋ leɪt', {
@@ -74,7 +68,6 @@ export const tikalPhrases: Sense[] = [
     definitionPt: 'O parque vai fechar e você avisa o grupo.',
     translationPt: 'Está ficando tarde',
     example: { text: 'It’s getting ____. The park closes at six.', answer: 'late', wrong: ['later', 'lately', 'last'], pt: 'Está ficando tarde. O parque fecha às seis.' },
-    note: 'get + adjetivo = ficar: It’s getting dark, it’s getting cold, I’m getting tired.',
     topics: ['time'],
   }),
   p('Take your time', 'teɪk jʊr taɪm', 'teɪk jɔː taɪm', {

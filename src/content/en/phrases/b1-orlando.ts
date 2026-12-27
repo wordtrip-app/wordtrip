@@ -12,7 +12,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'A fila do brinquedo é enorme e você quer saber quanto tempo vai demorar.',
     translationPt: 'Quanto tempo de espera?',
     example: { text: 'Excuse me, how long is the ____ for this ride?', answer: 'wait', wrong: ['waiting', 'line of', 'queue of'], pt: 'Com licença, quanto tempo de espera para este brinquedo?' },
-    note: 'Aqui wait é substantivo: a espera. It’s a two-hour wait = são duas horas de espera.',
     topics: ['time', 'hobbies'],
   }),
   p('Are you tall enough?', 'ɑːr ju tɔːl ɪˈnʌf', 'ɑː ju tɔːl ɪˈnʌf', {
@@ -20,7 +19,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'Na entrada do brinquedo, tem uma régua com a altura mínima.',
     translationPt: 'Você tem altura suficiente?',
     example: { text: 'You have to be 1.20 meters for this ride. Are you tall ____?', answer: 'enough', wrong: ['enought', 'so', 'too'], pt: 'Precisa ter 1,20 metro para este brinquedo. Você tem altura suficiente?' },
-    note: 'Enough vem depois do adjetivo: old enough, tall enough, big enough.',
     topics: ['descriptions', 'people'],
   }),
   p('Let’s split up', 'lets splɪt ʌp', 'lets splɪt ʌp', {
@@ -28,7 +26,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'O grupo quer ir a brinquedos diferentes e se encontrar depois.',
     translationPt: 'Vamos nos separar',
     example: { text: 'The lines are long. Let’s split ____ and meet at noon.', answer: 'up', wrong: ['off', 'out', 'down of'], pt: 'As filas estão compridas. Vamos nos separar e nos encontrar ao meio-dia.' },
-    note: 'Split up também quer dizer terminar um namoro: They split up last year.',
     topics: ['communication', 'people'],
   }),
   p('It’s pouring!', 'ɪts ˈpɔːrɪŋ', 'ɪts ˈpɔːrɪŋ', {
@@ -36,7 +33,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'Começa uma chuva fortíssima de repente no meio do parque.',
     translationPt: 'Está caindo um toró!',
     example: { text: 'Run to the shelter! It’s ____!', answer: 'pouring', wrong: ['pour', 'poring', 'raining of'], pt: 'Corre para o abrigo! Está caindo um toró!' },
-    note: 'Pour é despejar: pour the milk. A chuva “despeja” água do céu.',
     topics: ['nature'],
   }),
   p('Smile for the camera!', 'smaɪl fɚ ðə ˈkæmərə', 'smaɪl fə ðə ˈkæmərə', {
@@ -44,7 +40,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'Você vai tirar uma foto da família na frente do castelo.',
     translationPt: 'Sorria para a foto!',
     example: { text: 'Everybody together now. Smile for the ____!', answer: 'camera', wrong: ['camara', 'cameras', 'picture of'], pt: 'Todo mundo junto agora. Sorriam para a foto!' },
-    note: 'Também se diz: Say cheese! (Diga “xis”!)',
     topics: ['hobbies', 'communication'],
   }),
   p('Where’s the lost and found?', 'werz ðə lɔːst ən faʊnd', 'weəz ðə lɒst ən faʊnd', {
@@ -52,7 +47,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'Você perdeu alguma coisa no parque e quer saber onde ficam os achados e perdidos.',
     translationPt: 'Onde ficam os achados e perdidos?',
     example: { text: 'I lost my phone on the ride. Where’s the lost and ____?', answer: 'found', wrong: ['find', 'founded', 'losing'], pt: 'Perdi o celular no brinquedo. Onde ficam os achados e perdidos?' },
-    note: 'Em inglês a ordem é ao contrário do português: lost and found.',
     topics: ['places'],
   }),
   p('Never again!', 'ˈnevɚ əˈɡen', 'ˈnevə əˈɡen', {
@@ -60,7 +54,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'Você desce do brinquedo pálido e tremendo.',
     translationPt: 'Nunca mais!',
     example: { text: 'That ride was terrible. Never ____!', answer: 'again', wrong: ['more', 'ever', 'gain'], pt: 'Aquele brinquedo foi horrível. Nunca mais!' },
-    note: 'Cuidado: “nunca mais” não é never more, é never again.',
     topics: ['feelings'],
   }),
   p('One more time!', 'wʌn mɔːr taɪm', 'wʌn mɔː taɪm', {
@@ -75,7 +68,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'A porta do brinquedo é baixinha e alguém alto vai passar.',
     translationPt: 'Cuidado com a cabeça!',
     example: { text: 'The door is very low here. Watch your ____!', answer: 'head', wrong: ['heads', 'had', 'hat'], pt: 'A porta é bem baixa aqui. Cuidado com a cabeça!' },
-    note: 'Watch your step = cuidado com o degrau.',
     topics: ['health', 'communication'],
   }),
   p('Meet me at the entrance', 'miːt mi ət ði ˈentrəns', 'miːt mi ət ði ˈentrəns', {
@@ -83,7 +75,6 @@ export const orlandoPhrases: Sense[] = [
     definitionPt: 'Você combina um ponto de encontro para o caso de o grupo se perder.',
     translationPt: 'Me encontre na entrada',
     example: { text: 'If we get lost, meet me at the ____ at six.', answer: 'entrance', wrong: ['entrances', 'entering', 'enter'], pt: 'Se a gente se perder, me encontre na entrada às seis.' },
-    note: 'Entrance é a entrada; exit é a saída.',
     topics: ['places', 'communication'],
   }),
 ]

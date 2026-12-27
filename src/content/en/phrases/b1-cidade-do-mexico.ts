@@ -12,7 +12,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'Você está no centro e não sabe o caminho até o museu.',
     translationPt: 'Como eu chego ao museu?',
     example: { text: 'Excuse me, how do I ____ to the Frida Kahlo Museum?', answer: 'get', wrong: ['arrive', 'reach to', 'come'], pt: 'Com licença, como eu chego ao Museu Frida Kahlo?' },
-    note: 'get to = chegar a. Serve para qualquer lugar: How do I get to the station? To the airport?',
     topics: ['places', 'transport'],
   }),
   p('Which line goes downtown?', 'wɪtʃ laɪn ɡoʊz ˌdaʊnˈtaʊn', 'wɪtʃ laɪn ɡəʊz ˌdaʊnˈtaʊn', {
@@ -20,7 +19,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'No metrô, você quer saber que linha vai para o centro.',
     translationPt: 'Que linha vai para o centro?',
     example: { text: 'Sorry, which ____ goes downtown? The pink one or the blue one?', answer: 'line', wrong: ['row', 'queue', 'lane'], pt: 'Desculpe, que linha vai para o centro? A rosa ou a azul?' },
-    note: 'downtown é o centro da cidade, sem "to": go downtown, live downtown.',
     topics: ['transport', 'places'],
   }),
   p('Is this seat taken?', 'ɪz ðɪs siːt ˈteɪkən', 'ɪz ðɪs siːt ˈteɪkən', {
@@ -28,7 +26,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'Tem uma cadeira vazia do lado de alguém e você quer sentar.',
     translationPt: 'Este lugar está ocupado?',
     example: { text: 'Excuse me, is this ____ taken? Can I sit here?', answer: 'seat', wrong: ['chair of', 'sit', 'seating'], pt: 'Com licença, este lugar está ocupado? Posso sentar aqui?' },
-    note: 'A resposta mais comum quando está livre: No, go ahead! (Não, pode sentar!)',
     topics: ['communication', 'transport'],
   }),
   p('Could you take a picture of us?', 'kʊd ju teɪk ə ˈpɪktʃɚ əv ʌs', 'kʊd ju teɪk ə ˈpɪktʃə əv ʌs', {
@@ -36,7 +33,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'Você e seus amigos querem uma foto juntos na frente da catedral.',
     translationPt: 'Você pode tirar uma foto da gente?',
     example: { text: 'We’re in front of the cathedral! Could you take a ____ of us?', answer: 'picture', accepted: ['photo'], wrong: ['foto', 'painting', 'pictures'], pt: 'Estamos na frente da catedral! Você pode tirar uma foto da gente?' },
-    note: 'Em inglês se "pega" a foto: take a picture, nunca "pull" nem "draw".',
     topics: ['communication', 'hobbies'],
   }),
   p('What is this made of?', 'wʌt ɪz ðɪs meɪd əv', 'wɒt ɪz ðɪs meɪd ɒv', {
@@ -44,7 +40,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'No mercado, você vê uma caveira colorida e quer saber do que é feita.',
     translationPt: 'Do que isto é feito?',
     example: { text: 'This skull is so colorful! What is it made ____?', answer: 'of', wrong: ['in', 'by', 'for'], pt: 'Esta caveira é tão colorida! Do que ela é feita?' },
-    note: 'A resposta usa o mesmo of: It’s made of sugar. It’s made of wood.',
     topics: ['communication', 'food'],
   }),
   p('Not too spicy, please', 'nɑːt tuː ˈspaɪsi pliːz', 'nɒt tuː ˈspaɪsi pliːz', {
@@ -52,7 +47,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'Na barraca de tacos, você pede para não vir muito ardido.',
     translationPt: 'Não muito apimentado, por favor',
     example: { text: 'Two tacos with chili sauce, but not too ____, please.', answer: 'spicy', accepted: ['hot'], wrong: ['spice', 'spiced', 'peppered'], pt: 'Dois tacos com molho de pimenta, mas não muito apimentado, por favor.' },
-    note: 'hot pode ser quente ou apimentado. Para não ter dúvida, use spicy.',
     topics: ['food'],
   }),
   p('I think I’m lost', 'aɪ θɪŋk aɪm lɔːst', 'aɪ θɪŋk aɪm lɒst', {
@@ -74,7 +68,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'Você paga o táxi com uma nota grande e deixa o resto de gorjeta.',
     translationPt: 'Pode ficar com o troco',
     example: { text: 'Here are a hundred pesos. Keep the ____!', answer: 'change', wrong: ['rest', 'money back', 'coins'], pt: 'Aqui estão cem pesos. Pode ficar com o troco!' },
-    note: 'Troco é change, não "rest". Para pedir o troco: Can I have my change, please?',
     topics: ['money'],
   }),
   p('Cheers!', 'tʃɪrz', 'tʃɪəz', {
@@ -82,7 +75,6 @@ export const mexicoCityPhrases: Sense[] = [
     definitionPt: 'Na mesa do bar, todo mundo levanta o copo para brindar.',
     translationPt: 'Saúde! (no brinde)',
     example: { text: 'Let’s raise our glasses. ____!', answer: 'Cheers', wrong: ['Health', 'Cheer', 'Salute'], pt: 'Vamos levantar os copos. Saúde!' },
-    note: 'No Reino Unido, cheers também quer dizer obrigado ou tchau, bem informal.',
     topics: ['greetings', 'food'],
   }),
 ]

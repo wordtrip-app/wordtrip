@@ -12,7 +12,6 @@ export const sanAntonioPhrases: Sense[] = [
     definitionPt: 'O caubói cumprimenta você na entrada do rancho.',
     translationPt: 'Olá! E aí!',
     example: { text: '____, partner! Welcome to Texas!', answer: 'Howdy', wrong: ['Howday', 'Hallo', 'Hey of'], pt: 'E aí, parceiro! Bem-vindo ao Texas!' },
-    note: 'Vem de "How do you do?". No Texas, você também vai ouvir y’all (vocês): How are y’all?',
     topics: ['greetings'],
   }),
   p('Remember the Alamo!', 'rɪˈmembɚ ðə ˈæləmoʊ', 'rɪˈmembə ðə ˈæləməʊ', {
@@ -27,7 +26,6 @@ export const sanAntonioPhrases: Sense[] = [
     definitionPt: 'O bife que chegou na mesa é enorme, e o garçom brinca com o ditado.',
     translationPt: 'No Texas tudo é maior',
     example: { text: 'Look at the size of this steak! Everything is ____ in Texas.', answer: 'bigger', wrong: ['more big', 'biggest', 'big'], pt: 'Olha o tamanho deste bife! No Texas tudo é maior.' },
-    note: 'Adjetivo curto faz o comparativo com -er: big → bigger, hot → hotter. Nunca "more big".',
     topics: ['descriptions', 'places'],
   }),
   p('Can I pay by card?', 'kæn aɪ peɪ baɪ kɑːrd', 'kæn aɪ peɪ baɪ kɑːd', {
@@ -35,7 +33,6 @@ export const sanAntonioPhrases: Sense[] = [
     definitionPt: 'Você está sem dinheiro vivo e quer pagar com cartão.',
     translationPt: 'Posso pagar com cartão?',
     example: { text: 'I don’t have cash. Can I pay by ____?', answer: 'card', wrong: ['cart', 'credit of', 'cards'], pt: 'Estou sem dinheiro. Posso pagar com cartão?' },
-    note: 'Em inglês se paga BY card e IN cash: Can I pay in cash?',
     topics: ['money'],
   }),
   p('Could we get a table by the river?', 'kʊd wi ɡet ə ˈteɪbəl baɪ ðə ˈrɪvɚ', 'kʊd wi ɡet ə ˈteɪbl baɪ ðə ˈrɪvə', {
@@ -43,7 +40,6 @@ export const sanAntonioPhrases: Sense[] = [
     definitionPt: 'No passeio à beira-rio de San Antonio, você quer uma mesa na beira do rio.',
     translationPt: 'Podemos ficar numa mesa na beira do rio?',
     example: { text: 'It’s a beautiful night. Could we get a table by the ____?', answer: 'river', wrong: ['rive', 'riverside of', 'rivers'], pt: 'A noite está linda. Podemos ficar numa mesa na beira do rio?' },
-    note: 'by = ao lado de: a table by the window (perto da janela).',
     topics: ['food', 'places'],
   }),
   p('What’s in it?', 'wʌts ɪn ɪt', 'wɒts ɪn ɪt', {
@@ -72,7 +68,6 @@ export const sanAntonioPhrases: Sense[] = [
     definitionPt: 'Na hora de pagar, vocês querem dividir a conta.',
     translationPt: 'Podemos dividir a conta?',
     example: { text: 'Dinner was great. Can we ____ the bill?', answer: 'split', accepted: ['share', 'divide'], wrong: ['separate of', 'splitted', 'cut'], pt: 'O jantar estava ótimo. Podemos dividir a conta?' },
-    note: 'split é irregular e não muda: split, split, split. Nunca "splitted".',
     topics: ['money', 'food'],
   }),
   p('Have a safe trip!', 'hæv ə seɪf trɪp', 'hæv ə seɪf trɪp', {

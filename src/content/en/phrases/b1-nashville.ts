@@ -12,7 +12,6 @@ export const nashvillePhrases: Sense[] = [
     definitionPt: 'Começa a tocar a sua música favorita e o som está baixo.',
     translationPt: 'Aumenta o som!',
     example: { text: 'This is my favorite song! Turn it ____!', answer: 'up', wrong: ['upper', 'high', 'top'], pt: 'Esta é a minha música favorita! Aumenta o som!' },
-    note: 'O contrário é turn it down: abaixa o som.',
     topics: ['music', 'communication'],
   }),
   p('I’ve got goosebumps', 'aɪv ɡɑːt ˈɡuːsbʌmps', 'aɪv ɡɒt ˈɡuːsbʌmps', {
@@ -20,7 +19,6 @@ export const nashvillePhrases: Sense[] = [
     definitionPt: 'A cantora tem uma voz tão linda que os pelos do seu braço arrepiam.',
     translationPt: 'Estou arrepiado!',
     example: { text: 'Her voice is so beautiful. I’ve got ____!', answer: 'goosebumps', wrong: ['goosebump', 'goose bump of', 'geese bumps'], pt: 'A voz dela é tão linda. Estou arrepiado!' },
-    note: 'Goose é ganso: a pele arrepiada parece pele de ganso.',
     topics: ['feelings', 'health'],
   }),
   p('Is there a cover charge?', 'ɪz ðer ə ˈkʌvɚ tʃɑːrdʒ', 'ɪz ðeər ə ˈkʌvə tʃɑːdʒ', {
@@ -35,7 +33,6 @@ export const nashvillePhrases: Sense[] = [
     definitionPt: 'Está com fome e quer comer alguma coisa rápida antes do show.',
     translationPt: 'Vamos comer alguma coisa',
     example: { text: 'I’m hungry. Let’s grab a ____ before the show.', answer: 'bite', wrong: ['bit', 'bait', 'bites of'], pt: 'Estou com fome. Vamos comer alguma coisa antes do show.' },
-    note: 'Grab é agarrar, pegar rápido: grab a coffee, grab a taxi.',
     topics: ['food'],
   }),
   p('Let’s hear it for the band!', 'lets hɪr ɪt fɚ ðə bænd', 'lets hɪər ɪt fə ðə bænd', {
@@ -57,7 +54,6 @@ export const nashvillePhrases: Sense[] = [
     definitionPt: 'Você ouviu uma música de manhã e ela não sai da sua cabeça.',
     translationPt: 'Essa música grudou na minha cabeça',
     example: { text: 'I can’t stop humming it. That song is ____ in my head!', answer: 'stuck', wrong: ['stick', 'stucked', 'sticky'], pt: 'Não consigo parar de cantarolar. Essa música grudou na minha cabeça!' },
-    note: 'Stuck é o passado de stick (grudar).',
     topics: ['music', 'feelings'],
   }),
   p('How spicy do you want it?', 'haʊ ˈspaɪsi du ju wɑːnt ɪt', 'haʊ ˈspaɪsi du ju wɒnt ɪt', {
@@ -65,7 +61,6 @@ export const nashvillePhrases: Sense[] = [
     definitionPt: 'No restaurante de frango apimentado, você escolhe o nível de pimenta.',
     translationPt: 'Quão apimentado você quer?',
     example: { text: 'Mild, medium or hot? How ____ do you want it?', answer: 'spicy', wrong: ['spice', 'spicily', 'hot of'], pt: 'Fraco, médio ou forte? Quão apimentado você quer?' },
-    note: 'Mild = suave; hot, aqui, é apimentado (não quente).',
     topics: ['food'],
   }),
   p('I’m a big fan', 'aɪm ə bɪɡ fæn', 'aɪm ə bɪɡ fæn', {
@@ -80,7 +75,6 @@ export const nashvillePhrases: Sense[] = [
     definitionPt: 'Uma amiga vai subir no palco pela primeira vez.',
     translationPt: 'Merda! Boa sorte!',
     example: { text: 'Your first show tonight? Break a ____!', answer: 'leg', wrong: ['legs', 'arm', 'lag'], pt: 'Seu primeiro show hoje? Boa sorte!' },
-    note: 'No teatro, desejar good luck dá azar. Por isso se diz break a leg, como o nosso “merda”.',
     topics: ['communication', 'music'],
   }),
 ]

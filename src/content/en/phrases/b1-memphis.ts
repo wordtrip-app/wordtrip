@@ -19,7 +19,6 @@ export const memphisPhrases: Sense[] = [
     definitionPt: 'A comida chegou à mesa e você chama todo mundo para atacar.',
     translationPt: 'Podem atacar! Bom apetite!',
     example: { text: 'The ribs are on the table. Dig ____!', answer: 'in', wrong: ['on', 'into of', 'inside'], pt: 'A costela está na mesa. Podem atacar!' },
-    note: 'Dig é cavar: “cavar” no prato é começar a comer com vontade.',
     topics: ['food'],
   }),
   p('Can I get a napkin?', 'kæn aɪ ɡet ə ˈnæpkɪn', 'kæn aɪ ɡet ə ˈnæpkɪn', {

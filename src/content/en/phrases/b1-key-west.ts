@@ -12,7 +12,6 @@ export const keyWestPhrases: Sense[] = [
     definitionPt: 'Depois de horas de estrada, alguém no banco de trás quer saber se falta muito.',
     translationPt: 'Já chegamos?',
     example: { text: 'Three hours in the motorhome... Are we there ____?', answer: 'yet', wrong: ['already', 'still', 'now of'], pt: 'Três horas no motorhome... Já chegamos?' },
-    note: 'Yet, no fim de perguntas, quer dizer “já”: Have you eaten yet?',
     topics: ['transport', 'time'],
   }),
   p('Take it easy', 'teɪk ɪt ˈiːzi', 'teɪk ɪt ˈiːzi', {
@@ -20,7 +19,6 @@ export const keyWestPhrases: Sense[] = [
     definitionPt: 'Você está correndo e estressado, mas está de férias.',
     translationPt: 'Vai com calma, relaxa',
     example: { text: 'You’re on vacation! Take it ____.', answer: 'easy', wrong: ['easily', 'slow of', 'calm'], pt: 'Você está de férias! Vai com calma.' },
-    note: 'Também serve para se despedir: Take it easy! (Até mais, se cuida!)',
     topics: ['feelings', 'communication'],
   }),
   p('Just in time!', 'dʒʌst ɪn taɪm', 'dʒʌst ɪn taɪm', {
@@ -28,7 +26,6 @@ export const keyWestPhrases: Sense[] = [
     definitionPt: 'Você chega correndo bem na hora em que o sol começa a se pôr.',
     translationPt: 'Bem na hora!',
     example: { text: 'The sun is going down. We’re just in ____!', answer: 'time', wrong: ['hour', 'times', 'on time'], pt: 'O sol está se pondo. Chegamos bem na hora!' },
-    note: 'On time é “no horário marcado”; just in time é “no último minuto”.',
     topics: ['time'],
   }),
   p('Can I pet the cat?', 'kæn aɪ pet ðə kæt', 'kæn aɪ pet ðə kæt', {
@@ -57,7 +54,6 @@ export const keyWestPhrases: Sense[] = [
     definitionPt: 'O barco balança muito e o seu estômago reclama.',
     translationPt: 'Estou enjoado (no mar)',
     example: { text: 'The waves are too big. I feel ____.', answer: 'seasick', wrong: ['sea sick of', 'seasickness', 'sick sea'], pt: 'As ondas estão grandes demais. Estou enjoado.' },
-    note: 'No carro é carsick; no avião, airsick.',
     topics: ['health', 'transport'],
   }),
   p('What a catch!', 'wʌt ə kætʃ', 'wɒt ə kætʃ', {
@@ -65,7 +61,6 @@ export const keyWestPhrases: Sense[] = [
     definitionPt: 'Alguém do barco tira da água um peixe enorme.',
     translationPt: 'Que peixão! Que pescaria!',
     example: { text: 'Look at the size of that fish! What a ____!', answer: 'catch', wrong: ['fishing', 'catches', 'cash'], pt: 'Olha o tamanho desse peixe! Que pescaria!' },
-    note: 'Também se diz de uma pessoa ótima para namorar: He’s a real catch!',
     topics: ['sports', 'feelings'],
   }),
   p('Better late than never', 'ˈbetɚ leɪt ðæn ˈnevɚ', 'ˈbetə leɪt ðæn ˈnevə', {
@@ -80,7 +75,6 @@ export const keyWestPhrases: Sense[] = [
     definitionPt: 'O grupo começa a andar e você ficou para trás.',
     translationPt: 'Me espera!',
     example: { text: 'Hey, don’t go without me! Wait ____ me!', answer: 'for', wrong: ['to', 'me of', 'at'], pt: 'Ei, não vão sem mim! Me esperem!' },
-    note: 'Wait sempre pede for antes de quem você espera: I’m waiting for the bus.',
     topics: ['communication'],
   }),
 ]

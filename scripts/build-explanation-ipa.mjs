@@ -37,8 +37,12 @@ const OVERRIDES = {
   stranger: ['ˈstreɪndʒɚ', 'ˈstreɪndʒə'], directions: ['dəˈrekʃənz', 'daɪˈrekʃənz'], terrific: same('təˈrɪfɪk'),
   advice: same('ədˈvaɪs'), employer: ['ɪmˈplɔɪɚ', 'ɪmˈplɔɪə'], sympathetic: same('ˌsɪmpəˈθetɪk'), subscribe: same('səbˈskraɪb'),
   prices: same('ˈpraɪsɪz'), remind: same('rɪˈmaɪnd'), remove: same('rɪˈmuːv'), café: ['kæˈfeɪ', 'ˈkæfeɪ'], 60: same('ˈsɪksti'),
-  // Spellings with two sounds: the adjective "close", the verb "present".
-  close: ['kloʊs', 'kləʊs'], present: same('prɪˈzent'),
+  strawberry: ['ˈstrɔːberi', 'ˈstrɔːbəri'], made: same('meɪd'), luxury: ['ˈlʌɡʒəri', 'ˈlʌkʃəri'], solid: ['ˈsɑːlɪd', 'ˈsɒlɪd'],
+  disappointed: same('ˌdɪsəˈpɔɪntɪd'), review: same('rɪˈvjuː'), reputation: same('ˌrepjəˈteɪʃən'), pasta: ['ˈpɑːstə', 'ˈpæstə'],
+  uninhabited: same('ˌʌnɪnˈhæbɪtɪd'), message: same('ˈmesɪdʒ'), postage: ['ˈpoʊstɪdʒ', 'ˈpəʊstɪdʒ'], muscle: same('ˈmʌsəl'),
+  vitamin: ['ˈvaɪtəmɪn', 'ˈvɪtəmɪn'], serious: ['ˈsɪriəs', 'ˈsɪəriəs'], pastor: ['ˈpæstɚ', 'ˈpɑːstə'],
+  // Spellings with two sounds: the adjectives "close" and "live", the verb "present".
+  close: ['kloʊs', 'kləʊs'], present: same('prɪˈzent'), 'live music': same('laɪv ˈmjuːzɪk'),
 }
 
 /** Verb forms and special plurals: coming, children. */
@@ -51,9 +55,9 @@ for (const { plural, ipa } of Object.values(NOUN_PLURALS)) if (plural && ipa) fo
 /** One-syllable verbs carry no stress mark, but their longer forms do: ˈswɪmɪŋ. */
 const withStress = (ipa) => (!ipa.includes('ˈ') && /[aeiouæɑɒɔəɜɝɪʊʌ].*ɪ[ŋzd]$/.test(ipa) ? `ˈ${ipa}` : ipa)
 
-/** "The" and "to" change before a vowel sound: ði ˈænsɚ, tu ə. */
+/** "The", "to" and the British "for" change before a vowel sound: ði ˈænsɚ, tu ə, fər ə. */
 const linked = (sounds) =>
-  sounds.map((s, i) => (/^ˈ?ˌ?[aeiouæɑɒɔəɜɝɪʊʌ]/.test(sounds[i + 1] ?? '') ? ({ ðə: 'ði', tə: 'tu' }[s] ?? s) : s))
+  sounds.map((s, i) => (/^ˈ?ˌ?[aeiouæɑɒɔəɜɝɪʊʌ]/.test(sounds[i + 1] ?? '') ? ({ ðə: 'ði', tə: 'tu', fə: 'fər' }[s] ?? s) : s))
 
 const missing = new Set()
 function wordIpa(word) {

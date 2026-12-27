@@ -12,7 +12,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'No check-in, você quer saber se o café da manhã já está pago.',
     translationPt: 'O café da manhã está incluído?',
     example: { text: 'Excuse me, is breakfast ____ in the price?', answer: 'included', wrong: ['include', 'inclusive', 'including'], pt: 'Com licença, o café da manhã está incluído no preço?' },
-    note: 'Serve para tudo: Is the tip included? Are drinks included?',
     topics: ['money', 'food'],
   }),
   p('There must be a mistake', 'ðer mʌst bi ə mɪˈsteɪk', 'ðeə mʌst bi ə mɪˈsteɪk', {
@@ -20,7 +19,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'A conta veio com um valor que você não consumiu.',
     translationPt: 'Deve haver algum engano',
     example: { text: 'I didn’t order this. There must be a ____.', answer: 'mistake', accepted: ['error'], wrong: ['fault', 'wrong', 'confusion'], pt: 'Eu não pedi isto. Deve haver algum engano.' },
-    note: 'must aqui é dedução: "deve ser". É bem mais educado do que dizer "You are wrong".',
     topics: ['communication', 'money'],
   }),
   p('It’s not working', 'ɪts nɑːt ˈwɝːkɪŋ', 'ɪts nɒt ˈwɜːkɪŋ', {
@@ -28,7 +26,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'O ar-condicionado do quarto não liga.',
     translationPt: 'Não está funcionando',
     example: { text: 'The air conditioning in my room is not ____.', answer: 'working', wrong: ['functioning', 'running on', 'going'], pt: 'O ar-condicionado do meu quarto não está funcionando.' },
-    note: 'work também quer dizer funcionar: My phone doesn’t work. Does this machine work?',
     topics: ['home', 'communication'],
   }),
   p('Could I speak to the manager?', 'kʊd aɪ spiːk tə ðə ˈmænɪdʒɚ', 'kʊd aɪ spiːk tə ðə ˈmænɪdʒə', {
@@ -43,7 +40,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'Amanhã é o passeio de mergulho e você está ansioso, no bom sentido.',
     translationPt: 'Estou ansioso por isso, mal posso esperar',
     example: { text: 'The snorkel tour is tomorrow. I’m looking ____ to it!', answer: 'forward', wrong: ['front', 'ahead', 'after'], pt: 'O passeio de snorkel é amanhã. Estou ansioso!' },
-    note: 'Depois de look forward to, o verbo vai com -ing: I’m looking forward to seeing you.',
     topics: ['feelings', 'time'],
   }),
   p('We had a blast', 'wi hæd ə blæst', 'wi hæd ə blɑːst', {
@@ -58,7 +54,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'Um amigo recomenda muito o museu subaquático.',
     translationPt: 'Não deixe de ir! Não perca!',
     example: { text: 'The underwater museum is incredible. Don’t ____ it!', answer: 'miss', wrong: ['lose', 'forget', 'leave'], pt: 'O museu subaquático é incrível. Não perca!' },
-    note: 'lose é perder um objeto (I lost my keys); miss é perder uma chance, um voo ou um passeio.',
     topics: ['communication'],
   }),
   p('It’s on me', 'ɪts ɑːn miː', 'ɪts ɒn miː', {
@@ -66,7 +61,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'Na hora da conta, você diz que vai pagar tudo.',
     translationPt: 'É por minha conta, eu pago',
     example: { text: 'Put your wallet away. Dinner is ____ me tonight.', answer: 'on', wrong: ['for', 'with', 'by'], pt: 'Guarde a carteira. O jantar hoje é por minha conta.' },
-    note: 'Outro jeito: "My treat!"',
     topics: ['money', 'food'],
   }),
   p('It’s fully booked', 'ɪts ˈfʊli bʊkt', 'ɪts ˈfʊli bʊkt', {
@@ -74,7 +68,6 @@ export const cancunPhrases: Sense[] = [
     definitionPt: 'Você tenta reservar o passeio, mas não tem mais vaga.',
     translationPt: 'Está lotado, não tem mais vaga',
     example: { text: 'Sorry, the boat trip is fully ____ today.', answer: 'booked', wrong: ['full', 'reserved of', 'complete'], pt: 'Desculpe, o passeio de barco está lotado hoje.' },
-    note: 'Também se diz: We’re sold out (esgotado) ou No vacancy (sem vagas, na placa do hotel).',
     topics: ['places'],
   }),
   p('Go for it!', 'ɡoʊ fɔːr ɪt', 'ɡəʊ fɔːr ɪt', {

@@ -15,7 +15,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'O guia avisa para vocês prestarem atenção nos animais da trilha.',
     translationPt: 'Fique de olho, fique atento',
     example: { text: 'Keep an ____ out for sloths in the trees.', answer: 'eye', wrong: ['look', 'eyes', 'view'], pt: 'Fiquem de olho nas preguiças nas árvores.' },
-    note: 'keep an eye out for = ficar atento a algo que pode aparecer. Keep an eye on = vigiar, cuidar: "Can you keep an eye on my bag?".',
     topics: ['communication', 'nature'],
   }),
   p('It’s worth the trip', 'ɪts wɝːθ ðə trɪp', 'ɪts wɜːθ ðə trɪp', {
@@ -23,7 +22,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Um amigo pergunta se vale a pena ir até o vulcão.',
     translationPt: 'Vale a viagem, vale a pena',
     example: { text: '“Is Arenal far?” “A bit, but it’s ____ the trip.”', answer: 'worth', wrong: ['value', 'worthy', 'cost'], pt: '“O Arenal é longe?” “Um pouco, mas vale a viagem.”' },
-    note: 'be worth + substantivo ou verbo com -ing: It’s worth visiting. Nunca "It values the trip".',
     topics: ['places', 'communication'],
   }),
   p('I can’t wait!', 'aɪ kænt weɪt', 'aɪ kɑːnt weɪt', {
@@ -31,7 +29,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Amanhã é o passeio de tirolesa e você está ansioso.',
     translationPt: 'Mal posso esperar!',
     example: { text: 'The zip line tour is tomorrow. I can’t ____!', answer: 'wait', wrong: ['hope', 'expect', 'stay'], pt: 'O passeio de tirolesa é amanhã. Mal posso esperar!' },
-    note: 'Não é reclamação: mostra empolgação. Com o que você espera: I can’t wait to see the volcano.',
     topics: ['feelings'],
   }),
   p('What a view!', 'wʌt ə vjuː', 'wɒt ə vjuː', {
@@ -39,7 +36,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Do alto do mirante, você vê o vulcão e o lago.',
     translationPt: 'Que vista!',
     example: { text: 'Look at the lake and the volcano. What a ____!', answer: 'view', accepted: ['sight'], wrong: ['vision', 'look', 'see'], pt: 'Olha o lago e o vulcão. Que vista!' },
-    note: 'What a + substantivo, para exclamar: What a day! What a beautiful place! Vision é a capacidade de enxergar, não a paisagem.',
     topics: ['descriptions', 'places'],
   }),
   p('Count me in!', 'kaʊnt mi ɪn', 'kaʊnt miː ɪn', {
@@ -47,7 +43,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Os amigos do hostel convidam você para o rafting.',
     translationPt: 'Tô dentro! Pode contar comigo!',
     example: { text: '“We’re going rafting tomorrow. Want to come?” “Count me ____!”', answer: 'in', wrong: ['on', 'up', 'with'], pt: '“Vamos fazer rafting amanhã. Quer vir?” “Tô dentro!”' },
-    note: 'O contrário é Count me out (tô fora). "Count with me" é tradução literal e não se usa.',
     topics: ['communication'],
   }),
   p('Let’s head back', 'lets hed bæk', 'lets hed bæk', {
@@ -55,7 +50,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Está escurecendo na trilha e você sugere voltar.',
     translationPt: 'Vamos voltar',
     example: { text: 'It’s getting dark. Let’s ____ back to the hotel.', answer: 'head', accepted: ['go', 'get'], wrong: ['return', 'make', 'take'], pt: 'Está escurecendo. Vamos voltar para o hotel.' },
-    note: 'head = ir em direção a: head home, head to the beach. "Return back" repete a ideia: diga só return ou go back.',
     topics: ['transport', 'communication'],
   }),
   p('Better safe than sorry', 'ˈbetɚ seɪf ðən ˈsɑːri', 'ˈbetə seɪf ðən ˈsɒri', {
@@ -70,7 +64,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Você quer fazer o passeio noturno e pergunta se precisa reservar.',
     translationPt: 'Preciso reservar com antecedência?',
     example: { text: 'The night tour looks great. Do I need to book in ____?', answer: 'advance', wrong: ['before', 'antecedence', 'early'], pt: 'O passeio noturno parece ótimo. Preciso reservar com antecedência?' },
-    note: 'in advance = com antecedência. "Antecedence" quase não se usa em inglês.',
     topics: ['communication', 'time'],
   }),
   p('I’m worn out', 'aɪm wɔːrn aʊt', 'aɪm wɔːn aʊt', {
@@ -78,7 +71,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Depois de seis horas de trilha, você chega ao hotel.',
     translationPt: 'Estou exausto, estou acabado',
     example: { text: 'Six hours of hiking! I’m ____ out.', answer: 'worn', accepted: ['tired', 'wiped'], wrong: ['used', 'broken', 'finished'], pt: 'Seis horas de trilha! Estou acabado.' },
-    note: 'worn-out também serve para coisas gastas: worn-out shoes (sapatos gastos).',
     topics: ['feelings', 'health'],
   }),
   p('Hang on a second', 'hæŋ ɑːn ə ˈsekənd', 'hæŋ ɒn ə ˈsekənd', {
@@ -86,7 +78,6 @@ export const costaRicaPhrases: Sense[] = [
     definitionPt: 'Você quer tirar uma foto do tucano antes de seguir.',
     translationPt: 'Espera um segundo',
     example: { text: '____ on a second! I want a photo of that toucan.', answer: 'Hang', accepted: ['Hold'], wrong: ['Stay', 'Keep', 'Wait'], pt: 'Espera um segundo! Quero uma foto daquele tucano.' },
-    note: 'Hold on a second também serve. Ao telefone: "Hang on, I’ll check."',
     topics: ['communication', 'time'],
   }),
 ]

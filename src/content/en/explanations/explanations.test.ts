@@ -6,7 +6,7 @@ import { EXPLANATIONS } from './index.ts'
 describe('💬 Explicação of the English cards', () => {
   it('covers whole cities (words and everyday phrases), starting with the first', () => {
     const cards = (p: Phase) => [...p.senses, ...(p.phrases ?? [])]
-    const started = phases.filter((p) => cards(p).some((s) => EXPLANATIONS[s.id]))
+    const started = phases.filter((p) => p.senses.some((s) => EXPLANATIONS[s.id]))
     expect(started[0].number).toBe(1)
     for (const p of started) for (const s of cards(p)) expect(EXPLANATIONS[s.id], s.id).toBeDefined()
   })

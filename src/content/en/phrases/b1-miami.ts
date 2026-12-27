@@ -19,7 +19,6 @@ export const miamiPhrases: Sense[] = [
     definitionPt: 'Você sabe a palavra em espanhol ou português e quer aprender em inglês.',
     translationPt: 'Como se diz isso em inglês?',
     example: { text: '“Cafecito”? How do you ____ it in English?', answer: 'say', wrong: ['speak', 'tell', 'talk'], pt: '“Cafecito”? Como se diz isso em inglês?' },
-    note: 'Com say não se usa “to me”; com tell, sim: Tell me how to say it.',
     topics: ['communication'],
   }),
   p('We’re on the guest list', 'wɪr ɑːn ðə ɡest lɪst', 'wɪər ɒn ðə ɡest lɪst', {
@@ -48,7 +47,6 @@ export const miamiPhrases: Sense[] = [
     definitionPt: 'Você chegou ao hotel ou ao café e quer usar a internet.',
     translationPt: 'Qual é a senha do Wi-Fi?',
     example: { text: 'Excuse me, what’s the Wi-Fi ____?', answer: 'password', wrong: ['passport', 'pass of', 'keyword'], pt: 'Com licença, qual é a senha do Wi-Fi?' },
-    note: 'Wi-Fi se fala “uai-fai” em inglês.',
     topics: ['communication', 'places'],
   }),
   p('Can you turn up the AC?', 'kæn ju tɝːn ʌp ði ˌeɪˈsiː', 'kæn ju tɜːn ʌp ði ˌeɪˈsiː', {
@@ -56,7 +54,6 @@ export const miamiPhrases: Sense[] = [
     definitionPt: 'Está um calor de matar e você quer o ar-condicionado mais forte.',
     translationPt: 'Pode aumentar o ar-condicionado?',
     example: { text: 'It’s so hot in here! Can you turn ____ the AC?', answer: 'up', wrong: ['upper', 'of', 'in to'], pt: 'Está muito quente aqui! Pode aumentar o ar-condicionado?' },
-    note: 'AC (“ei-si”) é o jeito curto de dizer air conditioning.',
     topics: ['home', 'transport'],
   }),
   p('Let’s hit the beach!', 'lets hɪt ðə biːtʃ', 'lets hɪt ðə biːtʃ', {
@@ -64,7 +61,6 @@ export const miamiPhrases: Sense[] = [
     definitionPt: 'O sol abriu e você chama os amigos para a praia.',
     translationPt: 'Bora pra praia!',
     example: { text: 'The sun is out. Let’s ____ the beach!', answer: 'hit', wrong: ['beat', 'hits', 'knock of'], pt: 'O sol saiu. Bora pra praia!' },
-    note: 'Hit aqui não é bater: é “ir para”. Também se diz hit the road (pegar a estrada).',
     topics: ['nature', 'hobbies'],
   }),
   p('Can I take a rain check?', 'kæn aɪ teɪk ə reɪn tʃek', 'kæn aɪ teɪk ə reɪn tʃek', {
@@ -72,7 +68,6 @@ export const miamiPhrases: Sense[] = [
     definitionPt: 'Você recebe um convite, mas hoje não dá: fica para a próxima.',
     translationPt: 'Fica para a próxima?',
     example: { text: 'Dinner tonight? I’m really tired. Can I take a ____ check?', answer: 'rain', wrong: ['raining', 'rainy', 'storm'], pt: 'Jantar hoje? Estou muito cansado. Fica para a próxima?' },
-    note: 'Vem do beisebol: quando chovia, o público ganhava um ingresso para outro jogo.',
     topics: ['communication'],
   }),
   p('What a small world!', 'wʌt ə smɔːl wɝːld', 'wɒt ə smɔːl wɜːld', {

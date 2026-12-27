@@ -24,7 +24,6 @@ export const phase37: Phase = {
       translationPt: 'cantar tirolesa (iodelei)',
       examples: [{ tense: 'past simple', text: 'The old cowboy ____ at the end of every song.', answer: 'yodeled', accepted: ['yodelled', 'sang'], pt: 'O velho caubói cantava tirolesa no fim de cada música.' }],
       synonyms: ['sing'],
-      note: 'O iodelei veio dos Alpes e entrou na música country nos anos 1920.',
       topics: ['music'],
     }),
     sense('pluck', 'verb', 'plʌk', 'plʌk', {
@@ -155,7 +154,6 @@ export const phase37: Phase = {
       translationPt: 'gravadora',
       examples: [{ tense: 'past simple', text: 'A big record ____ signed the young singer.', answer: 'label', accepted: ['company'], pt: 'Uma grande gravadora contratou a jovem cantora.' }],
       synonyms: ['company'],
-      note: 'Label também é etiqueta, rótulo. Na música, record label é gravadora.',
       topics: ['music', 'work'],
     }),
     sense('whiskey', 'noun', 'ˈwɪski', 'ˈwɪski', {
@@ -164,7 +162,6 @@ export const phase37: Phase = {
       translationPt: 'uísque',
       examples: [{ tense: 'present simple', text: 'Tennessee ____ is famous all over the world.', answer: 'whiskey', accepted: ['whisky'], pt: 'O uísque do Tennessee é famoso no mundo inteiro.' }],
       synonyms: [],
-      note: 'Nos EUA e na Irlanda se escreve whiskey; na Escócia, whisky.',
       topics: ['food'],
     }),
     sense('barrel', 'noun', 'ˈbærəl', 'ˈbærəl', {
@@ -229,7 +226,6 @@ export const phase37: Phase = {
       translationPt: 'franja (de roupa)',
       examples: [{ tense: 'past simple', text: 'I bought a cowboy jacket with ____ on the sleeves.', answer: 'fringe', pt: 'Comprei uma jaqueta de caubói com franjas nas mangas.' }],
       synonyms: [],
-      note: 'No inglês britânico, fringe também é a franja do cabelo (nos EUA, bangs).',
       topics: ['clothes'],
     }),
     sense('denim', 'noun', 'ˈdenɪm', 'ˈdenɪm', {
@@ -278,7 +274,6 @@ export const phase37: Phase = {
       translationPt: 'balada (música lenta)',
       examples: [{ tense: 'past simple', text: 'She sang a sad ____ about her hometown.', answer: 'ballad', accepted: ['song'], pt: 'Ela cantou uma balada triste sobre a cidade natal dela.' }],
       synonyms: ['song'],
-      note: 'Cuidado: ballad é música lenta, não festa. Festa, “balada”, é party.',
       topics: ['music'],
     }),
     sense('duet', 'noun', 'duˈet', 'djuˈet', {
@@ -303,7 +298,6 @@ export const phase37: Phase = {
       translationPt: 'pãozinho (biscuit)',
       examples: [{ tense: 'past simple', text: 'For breakfast, I had a warm ____ with butter and honey.', answer: 'biscuit', pt: 'No café da manhã, comi um pãozinho quente com manteiga e mel.' }],
       synonyms: ['bread'],
-      note: 'No Reino Unido, biscuit é biscoito; nos EUA, biscoito é cookie.',
       topics: ['food'],
     }),
     sense('replica', 'noun', 'ˈreplɪkə', 'ˈreplɪkə', {
