@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allSenses, getSense, phases } from '../../index.ts'
+import { allSenses, getSense, packs, phases } from '../../index.ts'
 import type { Phase } from '../../types.ts'
 import { EXPLANATIONS } from './index.ts'
 
@@ -9,6 +9,12 @@ describe('💬 Explicação of the English cards', () => {
     const started = phases.filter((p) => p.senses.some((s) => EXPLANATIONS[s.id]))
     expect(started[0].number).toBe(1)
     for (const p of started) for (const s of cards(p)) expect(EXPLANATIONS[s.id], s.id).toBeDefined()
+  })
+
+  it('covers whole shop packs', () => {
+    for (const p of packs.filter((p) => p.senses.some((s) => EXPLANATIONS[s.id]))) {
+      for (const s of p.senses) expect(EXPLANATIONS[s.id], s.id).toBeDefined()
+    }
   })
 
   it('takes the place of the note', () => {

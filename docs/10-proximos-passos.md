@@ -21,8 +21,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Cards
 
-- ✅ **💬 Explicação no inglês** (todas as cidades do mapa feitas; regras em [08-conteudo.md](08-conteudo.md)). Próximas entregas, uma por PR e só
-  com ordem: lojinha Básicos e Do dia a dia; lojinha Especiais e Premium com as palavras-coringa.
+- ✅ **💬 Explicação no inglês** (mapa e lojinha Básicos e Do dia a dia feitos; regras em [08-conteudo.md](08-conteudo.md)). Última entrega, só
+  com ordem: lojinha Especiais e Premium com as palavras-coringa.
 
 ## Trilhas da Autoescola
 
