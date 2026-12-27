@@ -115,7 +115,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **Passando:** +200 ⛽, o upgrade do motorhome do trecho e a 1ª cidade do próximo trecho abre.
 - Não é cidade: fica fora de "N de M cidades" no mapa e de "🏆 12 de 12" no Dashboard (aparece no
   retrátil do nível com 🛂 quando vencida). O nivelamento que pula um trecho grava também a
-  Aduana dele como vencida.
+  Aduana dele como vencida, com a nota da prova.
 
 ## 🏆 Chefão Final: a prova da viagem inteira (`finalBoss.ts`, tela `FinalBoss`)
 
@@ -153,11 +153,28 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 | Mini chefão de pacote | `pack:<packId>` | 20 perguntas escritas; abre com as metas do chefão da cidade (todas vistas, 80% 🟡/🟢, 30% 🟢) e, depois de enfrentado uma vez, não fecha mais; erros contam como nas cidades |
 | Mini chefões das trilhas | linhas em `schoolLessons` | sem limite de tentativas; sair só recomeça do zero (aviso mais leve) |
 
-**Nivelamento** (só intermediário e avançado, em degraus A1 → A2): passar marca todas as cidades do
-trecho como vencidas (tentativas `skipped: true`, fora das estatísticas), cria as palavras não
-estudadas como 🟡 com 1ª revisão espalhada entre 2 e 12 semanas (intervalo limitado a 20 dias para
-nunca contarem como 🟢), e dá os km estimados do trecho (A1 6.000, A2 9.000) como bônus; gabarito
-dá +10% disso em ⛽. A prova só aceita a palavra exata do card, e avisa isso antes.
+**Nivelamento** (só intermediário e avançado, em degraus A1 → A2; `placement.ts`, `released.ts`).
+A prova só aceita a palavra exata do card, e avisa isso antes. Passar:
+
+- **Cidades:** ficam **liberadas** (`CityStatus` `released`, "🔓 Liberada pelo nivelamento"), não
+  vencidas: sem 🏆, sem cartão-postal, sem ouro na 💎 e 0 no 💯. Todos os chefões do trecho ficam
+  abertos, em qualquer ordem, e o motorhome segue para o trecho seguinte. O que abre pela viagem
+  (peças do painel, trilhas) abre como se as cidades tivessem sido vencidas.
+- **Aduana do trecho:** vencida, com a **nota real** da prova (vale 1 ouro e entra no 💯). Nos
+  relatórios, a prova e a Aduana contam como uma prova só.
+- **Km e ⛽:** os km estimados do trecho (A1 6.000, A2 9.000), o ⛽ dos chefões e da Aduana e, no
+  gabarito, +10% dos km em ⛽. Vencer depois o chefão de uma cidade liberada dá 🏆 e cartão-postal,
+  mas não paga o ⛽ de novo nem repete as peças novas.
+- **As 50 palavras da prova** (`askedCards`): certa = **Super Fácil** (🟢), de volta entre 21 e 60
+  dias; errada = **Errei** (🔴), 3 por dia a partir de hoje, somando as provas seguidas. Palavra que
+  já tinha card guarda o histórico: o acerto nunca adianta a revisão dela, e o erro conta normal.
+- **As outras palavras não estudadas** (`skippedCards`): entram em 🟡 na **fila das puladas**
+  (docs/02), uma fila só para todas as provas.
+
+Reprovar não mexe em nenhuma palavra. No banco, passar grava uma linha `passed` + `skipped` +
+`released` por cidade e para a Aduana. Quem passou antes da 1.248 (linhas sem `released`) segue a
+mesma regra, lida na hora, sem migração, e vê uma vez o aviso "O nivelamento mudou" no 📢 Quadro de
+avisos; a 💎 já conquistada não se perde.
 
 ## Medalhas e troféus
 
@@ -355,11 +372,11 @@ das melhores marcas, sobre 300; os baralhos de Países da lojinha também, quand
   **Mini chefões da Autoescola** (a CNH e os mini chefões das trilhas; tocar na linha abre a conta
   da CNH e de cada trilha, `parts`), baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
   gastar ⛽) e **Mini chefões da lojinha** (tocar na linha abre a conta de cada prateleira: 🧃 Básicos, 🥨 Do dia a dia, ☕ Especiais, 🎁 Premium; todos os publicados; pacote não comprado = sem
-  ouro; pacote novo aumenta o total). Cidade e Aduana puladas pelo
-  nivelamento contam como ouro. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
+  ouro; pacote novo aumenta o total). A cidade liberada pelo
+  nivelamento só conta depois de vencer o chefão; a Aduana conta com a nota da prova. Conquistada, a data vai para `settings.platinumAt` e ela nunca se
   perde, mesmo quando entra prova nova.
-- **💯 Zerar o app:** cada prova vale a sua **melhor nota** (0 se nunca feita; cidade pulada pelo
-  nivelamento = 0 até ser refeita; pacote não comprado = 0). Dentro de cada bloco, a prova pesa
+- **💯 Zerar o app:** cada prova vale a sua **melhor nota** (0 se nunca feita; cidade liberada pelo
+  nivelamento = 0 até enfrentar o chefão; pacote não comprado = 0). Dentro de cada bloco, a prova pesa
   pelo nº de perguntas (cidade 20, Aduana 50, round 100, CNH 30, pacote 20, trilha = o total salvo
   ou 10 se nunca feita, baralho do Who am I? = 30). Blocos com peso fixo (`COMPLETION_BLOCKS`): 🗺️ Viagem 60%, 🏫 Autoescola e
   trilhas 25%, 🏪 Lojinha 15%. O % mostrado arredonda para baixo (99% até completar). Com 100%, o

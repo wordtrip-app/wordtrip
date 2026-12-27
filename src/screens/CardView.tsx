@@ -1,3 +1,4 @@
+import { isSkipped } from '../study/skipped.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -46,7 +47,7 @@ export default function CardView() {
       <div className="card study study-answered">
         <div className="study-meta">
           {trail && <span className="badge">{trail}</span>}
-          {card && <ToneBadge fsrs={card.fsrs} comesBack />}
+          {card && <ToneBadge fsrs={card.fsrs} comesBack skipped={isSkipped(card)} />}
         </div>
         <WordHero sense={sense} accent={accent} onWord={setLookup} marks={!!card} />
         <OtherPronunciation sense={sense} accent={other} />

@@ -49,6 +49,7 @@ import { useExamGuard } from '../game/examGuard.ts'
 import { featuresOpenedBy } from '../game/features.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
+import { paidByPlacement, releasedCities, withoutReleases } from '../game/released.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
@@ -109,13 +110,15 @@ export default function Boss() {
 
   const legEnd = isLegEnd(city, cities)
   const title = `Chefão de ${city.name}`
+  // Skipped by a placement test, which already paid its ⛽ and opened the road ahead.
+  const paid = paidByPlacement(city.phaseId, data.attempts)
 
   if (result) {
     const retryAt = nextTryAt(city.phaseId, data.attempts, data.now)
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
     const tryAgain = () => { setQuestions(null); setAnswers([]); setTalk(null); setChosenTalk(null); setResult(null); setAttemptId(null); setRetake(false) }
     const firstTry = data.attempts.filter((a) => a.phaseId === city.phaseId).length === 1
-    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} />
+    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} paid={paid} />
   }
 
   /** Saves the attempt; the words the boss caught count as wrong answers (🔴, review right away). */
@@ -135,7 +138,7 @@ export default function Boss() {
 
   // The boss's portrait (developer mode, with the illustrated map): grey on the page until the boss
   // is beaten, but in colour in the conversation.
-  const beaten = data.attempts.some((b) => b.phaseId === city.phaseId && b.passed)
+  const beaten = withoutReleases(data.attempts).some((b) => b.phaseId === city.phaseId && b.passed)
   const portrait = dev ? bossPicture(city.number) : null
   const bossFace = portrait ? { src: portrait } : undefined
 
@@ -227,12 +230,13 @@ export default function Boss() {
           ) : <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>}
           <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
           <li>Se perder, {bossTalk ? 'as palavras das falas' : 'as palavras'} que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, o chefão espera 24 horas pela revanche.</li>
-          {legEnd && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
+          {legEnd && !paid && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
         </ul>
         {leftLastTry(city.phaseId, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
         {data.reward && !data.reward.claimedAt && <p>🎁 Sua recompensa ao vencer: <strong>{data.reward.text}</strong></p>}
-        {tryAt !== null && <p>⛽ Vencendo: <strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
-        {featuresOpenedBy(city.phaseId).length > 0 && (
+        {releasedCities(data.attempts).has(city.phaseId) && <p>🔓 Cidade liberada pelo nivelamento, que já pagou o ⛽ dela. Vencendo, você ganha o 🏆 e o cartão-postal.</p>}
+        {tryAt !== null && !paid && <p>⛽ Vencendo: <strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
+        {!paid && featuresOpenedBy(city.phaseId).length > 0 && (
           <p>🎛️ Peças novas para o motorhome ao vencer: <strong>{featuresOpenedBy(city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}</strong>.</p>
         )}
         {dev ? (
@@ -405,7 +409,9 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
   )
 }
 
-function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes }: {
+function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes, paid }: {
+  /** Already paid and passed by a placement test: only the 🏆 and the postcard are new. */
+  paid: boolean
   retryNow: boolean; onRetry: () => void; retake: boolean; previousBest?: number; perfectFirst: boolean; mistakes: ExamMistake[]
   cities: City[]; cityIndex: number; legEnd: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
 }) {
@@ -457,16 +463,16 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
         {passed ? (
           <>
             <Postcard icon={city.icon} picture={dev ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} share={share} />
-            <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
+            {!paid && <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>}
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
-            <NewParts milestone={city.phaseId} />
+            {!paid && <NewParts milestone={city.phaseId} />}
             {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">{GUESS_GAME}</Link>: abra e jogue.</p>}
             <div className="row share-row">
               <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>
             <Link className="button" to="/mapa" state={{ postcard: city.phaseId } satisfies RoteiroTarget}>📮 Ver nos meus cartões-postais</Link>
             {dev && isEnglish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
-            {legEnd ? (
+            {paid ? null : legEnd ? (
               <>
                 <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>
                 <Link className="button" to={`/aduana/${city.cefr}`}>🛂 Ir para a Aduana</Link>

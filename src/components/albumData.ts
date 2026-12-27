@@ -1,3 +1,4 @@
+import { withoutReleases } from '../game/released.ts'
 import { COURSE } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Profile } from '../db/db.ts'
@@ -37,12 +38,12 @@ export function useAlbum() {
     const [profile, bosses] = await Promise.all([db.profile.get('me'), db.bossAttempts.toArray()])
     if (!profile) return null
     const beatenAt = new Map<string, Date>()
-    for (const b of bosses) if (b.passed && !beatenAt.has(b.phaseId)) beatenAt.set(b.phaseId, b.at)
+    for (const b of withoutReleases(bosses)) if (b.passed && !beatenAt.has(b.phaseId)) beatenAt.set(b.phaseId, b.at)
     const route = routeCities(profile.homeCity)
     const dates = albumDates(route, beatenAt, finalTrophyAt(bosses) ?? undefined)
     // Waiting at a customs, the next leg is still closed.
     const waiting = pendingCustoms(route, bosses)
-    const frontier = waiting ? route.findLast((c) => c.cefr === waiting)!.number : firstUnbeaten(route, beatenAt)
+    const frontier = waiting ? route.findLast((c) => c.cefr === waiting)!.number : firstUnbeaten(route, new Map(bosses.filter((b) => b.passed).map((b) => [b.phaseId, b.at])))
     const items: AlbumItem[] = ALBUM.map((photo) => ({ photo, at: dates.get(photo.id), look: photoLook(photo, dates.has(photo.id), frontier) }))
     return { items, profile, ...teamOf(profile) }
   })

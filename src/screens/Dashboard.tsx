@@ -37,6 +37,7 @@ import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 import { wordOrigin } from '../content/origin.ts'
 import { EXPLORER_PREFIX } from '../explorer/explorer.ts'
+import { isSkipped } from '../study/skipped.ts'
 import type { StudyCard } from '../db/db.ts'
 import { firmCounts, dueAfter, forecast, heatShades, forecastOrigins, groupByTopic, lastWeek, hardestWords, lightCounts, minutesPerDay, streak, studyAverages, topicStats, worstFirst, type DayBar } from '../game/stats.ts'
 import { LIGHTS, lightSummary } from '../study/lights.ts'
@@ -62,10 +63,10 @@ export default function Dashboard() {
     const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const route = routeCities(profile?.homeCity)
     const city = route.find((c) => !beaten.has(c.phaseId)) ?? route[route.length - 1]
-    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), spareDays: spareDates(purchases), hotelDays: hotelDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, now }
+    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), spareDays: spareDates(purchases), hotelDays: hotelDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, skippedLeft: plan.skippedLeft, now }
   }, [day])
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, spareDays, hotelDays, usedSpares, spares, plannedToday, now } = data
+  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, spareDays, hotelDays, usedSpares, spares, plannedToday, skippedLeft, now } = data
   const inARow = streak(days, now, covered)
   const senses = new Map(allSenses().map((s) => [s.id, s]))
   const counts = lightCounts(cards)
@@ -133,7 +134,8 @@ export default function Dashboard() {
           </Fold>
 
           <Fold title="📅 Revisões dos próximos dias" info={<>Quantas palavras voltam em cada dia; hoje inclui as atrasadas. A parte escura de hoje cabe na sua meta e está no Plano de hoje. A parte clara não cabe: fica para amanhã e já aparece somada na coluna de amanhã. Para adiantar, use Só revisão. Toque numa barra para ver de onde vêm as revisões do dia. Em 30 e 60 dias, cada quadrado é um dia: quanto mais escuro, mais revisões; toque nele para ver a data e a origem.</>}>
-            <Forecast cards={cards} now={now} plannedToday={plannedToday} />
+            <Forecast cards={cards.filter((c) => !isSkipped(c))} now={now} plannedToday={plannedToday} />
+            {skippedLeft > 0 && <p className="muted small-note">Fora da conta: {skippedLeft === 1 ? '1 palavra pulada' : `${skippedLeft} palavras puladas`} no nivelamento, que {skippedLeft === 1 ? 'volta' : 'voltam'} aos poucos, em até um terço das revisões do dia.</p>}
           </Fold>
 
           <Fold title="🎯 Acertos" info="Como suas respostas se dividem entre as notas: Errei, Difícil, Bom, Fácil e Super Fácil. As barras comparam o histórico com os seus últimos 30 dias de estudo (dias parados ficam de fora). Embaixo, o total de cada nota desde o começo e os acertos dos últimos 30 dias de estudo. Usar a tradução não é problema: ela serve para o app saber quando mostrar a palavra de novo. Palavras pegas nas provas não entram.">

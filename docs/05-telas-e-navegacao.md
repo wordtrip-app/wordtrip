@@ -141,7 +141,8 @@ dois circulinhos no lugar dos emojis.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›". A
    peça aberta por 🎫 voucher conta como instalada e sai da "Próxima"; na Aduana e no 📢 Quadro ela
    não aparece de novo como peça nova.
-8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa).
+8. Prova de nivelamento (intermediário/avançado, enquanto houver tentativa). No Roteiro, a cidade
+   liberada por ela mostra "🔓 Liberada pelo nivelamento", ⚔️ Enfrentar o chefão e 🏙️ Visitar a cidade.
 9. 🚦 Como ler o semáforo (retrátil, começa fechado) + link para o manual.
 
 ## Mapa (`Map`)

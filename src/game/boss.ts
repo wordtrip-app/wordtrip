@@ -1,3 +1,4 @@
+import { withoutReleases } from './released.ts'
 import { originalOf } from '../bodyshop/overlay.ts'
 import type { City, Dialogue, DialogueTurn, Passage, Phase, Sense } from '../content/types.ts'
 import { byLanguage } from '../language.ts'
@@ -110,10 +111,10 @@ export function makeBossQuestions(pool: Sense[], count: number, rng: () => numbe
 /**
  * When the boss can be faced again. Losses come in rounds of BOSS_TRIES_IN_A_ROW tries: after
  * the first loss of a round the rematch is right away; after the last one it opens 24 h later.
- * Null once the boss was beaten.
+ * Null once the boss was beaten (a city released by a placement test was not).
  */
 export function nextTryAt(phaseId: string, attempts: BossAttempt[], now: Date): Date | null {
-  const mine = attempts.filter((a) => a.phaseId === phaseId)
+  const mine = withoutReleases(attempts).filter((a) => a.phaseId === phaseId)
   if (mine.some((a) => a.passed)) return null
   const last = mine.reduce<BossAttempt | undefined>((latest, a) => (!latest || a.at > latest.at ? a : latest), undefined)
   if (!last || mine.length % BOSS_TRIES_IN_A_ROW !== 0) return now

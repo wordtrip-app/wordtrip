@@ -1,3 +1,4 @@
+import { isSkipped } from '../study/skipped.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate } from 'react-router-dom'
 import { getPackOfSense, getPhaseOfSense, getSensesByLemma, getWildcardOfSense } from '../content/index.ts'
@@ -93,7 +94,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
             return (
               <div key={s.id} className="route-sense">
                 <div className="route-sense-head">
-                  {card ? <ToneBadge fsrs={card.fsrs} comesBack /> : <span className="badge">{place ? `na rota · ${place}` : wildcard ? `🃏 Palavras-coringa · ${wildcard.verb}` : `🏪 lojinha · ${getPackOfSense(s.id)?.name}`}</span>}
+                  {card ? <ToneBadge fsrs={card.fsrs} comesBack skipped={isSkipped(card)} /> : <span className="badge">{place ? `na rota · ${place}` : wildcard ? `🃏 Palavras-coringa · ${wildcard.verb}` : `🏪 lojinha · ${getPackOfSense(s.id)?.name}`}</span>}
                   {card && (
                     <span className="route-sense-actions">
                       <FavoriteStar senseId={s.id} />

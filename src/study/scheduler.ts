@@ -186,9 +186,9 @@ export const SUPER_EASY_DAYS = { min: 21, max: 30 } as const
  * help at all, goes straight to green, back in 21–30 days. The stability is raised to match, so the
  * first review is due when FSRS expects about 90% recall; a miss there sends it to red as usual.
  */
-export function applySuperEasy(card: StudyCard, now: Date, random = Math.random): StudyCard {
+export function applySuperEasy(card: StudyCard, now: Date, random = Math.random, range: { min: number; max: number } = SUPER_EASY_DAYS): StudyCard {
   const once = step(card.fsrs, now, Rating.Easy)
-  const days = SUPER_EASY_DAYS.min + Math.floor(random() * (SUPER_EASY_DAYS.max - SUPER_EASY_DAYS.min + 1))
+  const days = range.min + Math.floor(random() * (range.max - range.min + 1))
   const fsrs = {
     ...once,
     state: State.Review,

@@ -39,7 +39,7 @@ export default function Revisit() {
   const story = STORIES[city.phaseId]
   const best = done ? bestPct(city.phaseId, data.bosses) : undefined
   const studied = p.discovering + p.learning + p.learned
-  const reached = status === 'current' || status === 'open'
+  const reached = status === 'current' || status === 'open' || status === 'released'
   const tryAt = reached && p.bossReady ? nextTryAt(city.phaseId, data.bosses, data.now) : null
   const photo = dev ? cityPicture(city.number) : null
   const face = dev ? bossPicture(city.number) : null

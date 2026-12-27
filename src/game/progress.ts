@@ -3,6 +3,7 @@ import type { BossAttempt, EnglishLevel, StudyCard, StudyDay } from '../db/db.ts
 import { addLight, countsForBoss } from '../study/scheduler.ts'
 import { addFirm, type FirmCounts } from '../study/lights.ts'
 import { customsId, isLegEnd } from './customs.ts'
+import { releasedCities } from './released.ts'
 
 // The road trip: how far the learner has driven (Km), the fuel they have (⛽) and where each
 // city of the route stands. Kept free of the database so it is easy to test.
@@ -80,8 +81,9 @@ export function levelOf(km: number): { level: number; kmIntoLevel: number; kmFor
 /**
  * `open`: a city ahead that intermediate and advanced travelers can already study (the whole A1 leg).
  * `early`: a city ahead of the motorhome already open for study (see unlockedPhaseIds); its boss waits for the one before.
+ * `released`: skipped by a placement test, behind the motorhome, with its boss still to beat, in any order.
  */
-export type CityStatus = 'done' | 'current' | 'open' | 'early' | 'ahead'
+export type CityStatus = 'done' | 'released' | 'current' | 'open' | 'early' | 'ahead'
 
 export interface CityProgress {
   city: City
@@ -114,6 +116,7 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
   const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
   const openedBefore = new Set([...opened, ...bosses.map((b) => b.phaseId)])
   const unlocked = unlockedPhaseIds(cities, bosses, level, { phases, cards })
+  const released = releasedCities(bosses)
   let currentFound = false
   return cities.map((city) => {
     const senses = phases.find((p) => p.id === city.phaseId)?.senses ?? []
@@ -130,14 +133,15 @@ export function routeProgress(cities: City[], phases: Phase[], cards: StudyCard[
     const total = senses.length
     const share = total ? ready / total : 0
     let status: CityStatus = 'ahead'
-    if (beaten.has(city.phaseId)) status = 'done'
+    if (released.has(city.phaseId)) status = 'released'
+    else if (beaten.has(city.phaseId)) status = 'done'
     else if (!currentFound) {
       status = 'current'
       currentFound = true
     } else if (openFromStart.has(city.phaseId)) status = 'open'
     else if (unlocked.has(city.phaseId)) status = 'early'
     // The leg's last city beaten but its customs not passed: the motorhome waits at the customs.
-    if (status === 'done' && !currentFound && isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) currentFound = true
+    if ((status === 'done' || status === 'released') && !currentFound && isLegEnd(city, cities) && !beaten.has(customsId(city.cefr))) currentFound = true
     const goals = bossGoals(total)
     const goalsMet = meetsBossGoals(total, { seen, ready, green: counts.learned })
     return { city, total, ...counts, firm, seen, share, goals, goalsMet, bossReady: goalsMet || openedBefore.has(city.phaseId), status }

@@ -2,6 +2,7 @@ import type { BossAttempt } from '../db/db.ts'
 import type { City } from '../content/types.ts'
 import { LEGS } from '../content/legs.ts'
 import { customsId, isCustomsId } from './customs.ts'
+import { withoutReleases } from './released.ts'
 
 // Numbers for the "Provas" card of the Dashboard: every test taken (city bosses, customs, pack
 // mini-bosses, the CNH test and the placement tests), with tries, best and average score and the
@@ -33,16 +34,19 @@ export interface TestStats {
 
 const pctOf = (a: BossAttempt) => tryPct(a.correct, a.total)
 
-/** Real tries only: cities finished by a placement test are not tries (older ones share its time). */
+/** Everything with a real score: the customs a placement test passed keeps the test's score; the cities it released have none. */
+const scored = (attempts: BossAttempt[]) => withoutReleases(attempts).filter((a) => !a.simulated)
+
+/** Real tries only: the customs passed by a placement test is the same try as the test itself, so it doesn't count twice. */
 export function realTries(attempts: BossAttempt[]): BossAttempt[] {
   const placements = new Set(attempts.filter((a) => a.phaseId.startsWith('placement:')).map((a) => a.at.getTime()))
-  return attempts.filter((a) => !a.skipped && (a.phaseId.startsWith('placement:') || !placements.has(a.at.getTime())))
+  return scored(attempts).filter((a) => !a.skipped && (a.phaseId.startsWith('placement:') || !placements.has(a.at.getTime())))
 }
 
 /** One entry per test, the most recent first; each test's tries in the order they happened. */
 export function testStats(attempts: BossAttempt[]): TestStats[] {
   const byTest = new Map<string, BossAttempt[]>()
-  for (const a of realTries(attempts)) byTest.set(a.phaseId, [...(byTest.get(a.phaseId) ?? []), a])
+  for (const a of scored(attempts)) byTest.set(a.phaseId, [...(byTest.get(a.phaseId) ?? []), a])
   return [...byTest.entries()]
     .map(([id, list]) => {
       const sorted = [...list].sort((a, b) => a.at.getTime() - b.at.getTime())
@@ -115,9 +119,9 @@ export function recordNote(previousBest: number | undefined, pct: number): Recor
   return { tone: 'down', icon: '💪', title: 'Não foi dessa vez.', text: `Você fez ${pct}%, e o seu recorde continua ${previousBest}%. As palavras que escaparam já voltaram para a revisão: estude mais um pouco e tente de novo.` }
 }
 
-/** Best score (%) in one test, real tries only (finished or not); undefined if never taken. */
+/** Best score (%) in one test, finished or not; undefined if never taken. */
 export function bestPct(testId: string, attempts: BossAttempt[]): number | undefined {
-  const tries = realTries(attempts).filter((a) => a.phaseId === testId && a.total > 0)
+  const tries = scored(attempts).filter((a) => a.phaseId === testId && a.total > 0)
   return tries.length ? Math.max(...tries.map(pctOf)) : undefined
 }
 
@@ -154,7 +158,7 @@ export interface LegTests {
 
 /**
  * The city bosses (and each leg's customs) grouped by level, so the list stays short. A level shows up only after its
- * first boss is beaten. `next` is the boss being tried now (first city not beaten, with tries):
+ * first boss is beaten (or its customs, by a placement test). `next` is the boss being tried now (first city not beaten, with tries):
  * it stays on top, even when it is the first boss of a level that has not shown up yet.
  */
 export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' | 'cefr'>[]): { next?: TestStats; legs: LegTests[] } {
@@ -163,13 +167,15 @@ export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' |
   const passed = new Set(tests.filter((t) => t.passed).map((t) => t.id))
   // The route in test order: each leg's cities, then its customs.
   const steps = route.flatMap((c, i) => (route[i + 1]?.cefr !== c.cefr ? [c.phaseId, customsId(c.cefr)] : [c.phaseId]))
-  const current = steps.find((id) => !passed.has(id))
+  // A leg whose customs was passed is behind, even with bosses a placement test left waiting.
+  const behind = new Set(LEGS.filter((leg) => passed.has(customsId(leg.cefr))).map((leg) => leg.cefr as string))
+  const current = steps.find((id) => !passed.has(id) && !behind.has(cefrOf.get(id) ?? ''))
   const next = current && tests.find((t) => t.id === current)
   const legs = LEGS.map((leg) => {
     const list = tests.filter((t) => cefrOf.get(t.id) === leg.cefr)
     // The customs is listed with its leg but is not a city: it stays out of "🏆 12 de 12".
     const cityTests = list.filter((t) => !isCustomsId(t.id))
     return { cefr: leg.cefr, name: leg.name, beaten: cityTests.filter((t) => t.passed).length, total: route.filter((c) => c.cefr === leg.cefr).length, tests: list }
-  }).filter((leg) => leg.beaten > 0)
+  }).filter((leg) => leg.beaten > 0 || behind.has(leg.cefr))
   return { ...(next ? { next } : {}), legs }
 }

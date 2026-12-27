@@ -2,11 +2,13 @@ import { cities } from '../content/index.ts'
 import type { City, Phase } from '../content/types.ts'
 import { legKm } from './km.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
-import { applyKnownShortcut, newStudyCard } from '../study/scheduler.ts'
+import { Rating } from 'ts-fsrs'
+import { answeredToday, applyKnownShortcut, applyReview, applySuperEasy, newStudyCard, UNTYPED_MAX_DAYS } from '../study/scheduler.ts'
+import { isSkipped } from '../study/skipped.ts'
 import { customsId } from './customs.ts'
 
 // Prova de nivelamento: for intermediate and advanced travelers, a test over a whole leg, with two
-// tries in total. Passing finishes every city of the leg (and its customs) at once. It comes in steps, one per leg:
+// tries in total. Passing opens every city of the leg (their bosses still wait, see released.ts) and passes its customs. It comes in steps, one per leg:
 // A1 (opens A2), then A2 (opens B1). B1 joins when its leg is complete.
 
 export type PlacementLeg = 'A1' | 'A2'
@@ -78,11 +80,51 @@ export function currentPlacementLeg(attempts: BossAttempt[]): PlacementLeg | nul
   return PLACEMENT_LEGS.find((leg) => !beaten.has(customsId(leg))) ?? null
 }
 
+/** The words asked in the test, as the result needs them. */
+export interface PlacementAnswer { senseId: string; right: boolean }
+
+/** Days until the words answered right come back: spread wider than a plain Super Fácil, so two tests in a row don't pile up. */
+export const PLACEMENT_RIGHT_DAYS = { min: 21, max: 60 } as const
+/** New words answered wrong that come back each day, the first ones today; two tests in a row share the days. */
+export const PLACEMENT_WRONG_PER_DAY = 3
+
+const DAY = 86_400_000
+/** Calendar days from one moment to another (reviews are due on a day, not at an hour). */
+const daysBetween = (from: Date, to: Date) => Math.round((new Date(to).setHours(0, 0, 0, 0) - new Date(from).setHours(0, 0, 0, 0)) / DAY)
+
 /**
- * After passing: the leg's words not studied yet enter as "already known" (yellow) cards, with their first
- * review spread over the next 2–12 weeks so they do not all come back on the same day.
+ * After passing, the cards of the words asked: right = Super Fácil (🟢), wrong = Errei (🔴). A word
+ * already studied keeps its history: a right answer never brings its next review closer, and
+ * doesn't count if the word was already answered today (as in any session).
  */
-export function skippedCards(leg: City[], phases: Phase[], existing: StudyCard[], now: Date, rng: () => number = Math.random): StudyCard[] {
+export function askedCards(answers: PlacementAnswer[], existing: StudyCard[], now: Date, rng: () => number = Math.random): StudyCard[] {
+  const byId = new Map(existing.filter((c) => !isSkipped(c)).map((c) => [c.senseId, c]))
+  // How many of these words each day already has (from a test passed just before).
+  const taken = new Map<number, number>()
+  const take = (day: number) => taken.set(day, (taken.get(day) ?? 0) + 1)
+  for (const { fsrs } of existing) if (fsrs.missed && fsrs.reps <= 1) take(Math.max(0, daysBetween(now, fsrs.due)))
+  return answers.map(({ senseId, right }) => {
+    const known = byId.get(senseId)
+    const card = known ?? newStudyCard(senseId, 'route', now)
+    if (right) {
+      if (known && answeredToday(known.fsrs, now)) return known
+      const next = applySuperEasy(card, now, rng, PLACEMENT_RIGHT_DAYS)
+      return known && known.fsrs.due > next.fsrs.due ? known : next
+    }
+    const missed = applyReview(card, Rating.Again, 0, false, now)
+    if (known) return missed
+    let day = 0
+    while ((taken.get(day) ?? 0) >= PLACEMENT_WRONG_PER_DAY) day++
+    take(day)
+    return { ...missed, fsrs: { ...missed.fsrs, due: new Date(missed.fsrs.due.getTime() + day * DAY) } }
+  })
+}
+
+/**
+ * After passing: the leg's words neither studied nor asked enter as yellow cards and wait in the
+ * line of the skipped words (study/skipped.ts). `existing` includes the cards of the words asked.
+ */
+export function skippedCards(leg: City[], phases: Phase[], existing: StudyCard[], now: Date): StudyCard[] {
   const seen = new Set(existing.map((c) => c.senseId))
   const ids = new Set(leg.map((c) => c.phaseId))
   return phases
@@ -91,8 +133,12 @@ export function skippedCards(leg: City[], phases: Phase[], existing: StudyCard[]
     .filter((s) => !seen.has(s.id))
     .map((s) => {
       const card = applyKnownShortcut(newStudyCard(s.id, 'side-trip', now), now)
-      const days = 14 + Math.floor(rng() * 70)
-      // Kept yellow (under 21 days) so skipped words never count as learned until really reviewed.
-      return { ...card, fsrs: { ...card.fsrs, due: new Date(now.getTime() + days * 86_400_000), scheduled_days: Math.min(days, 20) } }
+      // Kept yellow (under 21 days) so skipped words never count as learned until really answered.
+      return { ...card, fsrs: { ...card.fsrs, scheduled_days: Math.min(card.fsrs.scheduled_days, UNTYPED_MAX_DAYS) } }
     })
+}
+
+/** The rows a passed test leaves on the map: its cities released (no 🏆) and its customs passed, with the test's score. */
+export function placementRows(leg: PlacementLeg, cities: City[], correct: number, total: number, at: Date): BossAttempt[] {
+  return [...cities.map((c) => c.phaseId), customsId(leg)].map((phaseId) => ({ phaseId, at, correct, total, passed: true, skipped: true, released: true }))
 }

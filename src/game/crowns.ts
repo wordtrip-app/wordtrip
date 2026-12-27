@@ -9,6 +9,7 @@ import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalRoundId, finalTrophy } from './fina
 import { PACK_BOSS_QUESTIONS, packBossId, SHELVES, shelfInfo } from './shop.ts'
 import type { Shelf } from '../content/types.ts'
 import { bestPct } from './testStats.ts'
+import { withoutReleases } from './released.ts'
 import { TRAIL_BOSSES, TRAIL_ICON } from './trailBosses.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { releasedShopDecks } from '../content/en/whoami/shop.ts'
@@ -37,9 +38,9 @@ export interface CrownTest {
   block: BlockId
   /** Questions in the test: its weight inside the block. */
   size: number
-  /** Best real score, from 0 to 1 (0 if never taken; a city skipped by placement is 0 until redone). */
+  /** Best real score, from 0 to 1 (0 if never taken; a city released by a placement test is 0 until its boss is faced). */
   best: number
-  /** Won with gold (70% or more); cities and customs skipped by placement count too. */
+  /** Won with gold (70% or more); a city released by a placement test only counts after its boss is beaten. */
   gold: boolean
   /** The line it counts in when its 💎 Platina group opens ("🪪 CNH", "📝 Gramática", "🧃 Básicos"). */
   part?: string
@@ -54,7 +55,7 @@ export interface CrownInput {
   shopDecks?: WhoAmIDeck[]
 }
 
-const passed = (id: string, attempts: BossAttempt[]) => attempts.some((a) => a.passed && a.phaseId === id)
+const passed = (id: string, attempts: BossAttempt[]) => withoutReleases(attempts).some((a) => a.passed && a.phaseId === id)
 const best = (id: string, attempts: BossAttempt[]) => (bestPct(id, attempts) ?? 0) / 100
 
 /** Directions challenges still being written ("em breve") are not tests yet. */

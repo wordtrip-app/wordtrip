@@ -203,6 +203,16 @@ que a tela mostra.
   Treinar cards não vencidos (Revisitar, 🔁 Revisões) e repetir um erro na mesma sessão não tiram
   vaga. Dias salvos antes da 1.62 não têm o campo: vale a conta antiga (cards − novas).
 - Vaga de revisão sobrando vira palavra nova, até no máximo **metade da meta** (`newCap`).
+- **Fila das puladas** (`skipped.ts`): as palavras que o nivelamento pulou e que ainda não
+  apareceram (`isSkipped`: `source: 'side-trip'`, sem resposta) ficam fora das vencidas e do modo
+  recuperação. A cada dia vêm até **1/3 das vagas de revisão** (`skippedPerDay`: meta 15 → 3, 30 → 7,
+  50 → 11), dentro dessas vagas, na Sessão do dia e na Só revisão; no modo recuperação a fila para. O
+  teto é um só, mesmo com duas provas seguidas, e o trecho mais alto vem primeiro. Na 1ª vez a
+  palavra é um **card novo** para a nota (selo "pulada"; digitou sem ajuda = Super Fácil), mas conta
+  como revisão nos km e na meta (`days.skippedDone`); depois segue o próprio histórico. Em Revisitar
+  a cidade e nas 🔁 Revisões dá para adiantar a fila sem gastar a meta. O Plano de hoje mostra
+  quantas vêm e quantas faltam; a previsão do Dashboard avisa que elas estão fora da conta, e o
+  Dicionário mostra "pulada no nivelamento · volta aos poucos".
 - **Modo recuperação:** liga quando as revisões vencidas passam da meta inteira; aí as novas pausam
   e a meta toda vai para revisões. Desliga quando as vencidas cabem nas vagas de revisão do dia.
 - As novas da Sessão do dia são **só da rota**, na ordem das cidades **desbloqueadas**. As
