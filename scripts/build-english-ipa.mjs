@@ -12,6 +12,7 @@ import { englishParts } from '../src/content/es/english.ts'
 import { WORD_IPA } from '../src/content/en/wordIpa.ts'
 import { packs as spanishPacks } from '../src/content/es/packs/index.ts'
 import { packs as frenchPacks } from '../src/content/fr/packs/index.ts'
+import { packs as italianPacks } from '../src/content/it/packs/index.ts'
 import { wildcards as spanishWildcards } from '../src/content/es/wildcards/index.ts'
 import { wildcards as frenchWildcards } from '../src/content/fr/wildcards/index.ts'
 import { loadCourse } from '../src/content/course.ts'
@@ -124,6 +125,14 @@ const OVERRIDES = {
   moolah: 'ˈmuːlə', chatbot: 'ˈtʃætˌbɑːt',
   'lie-in': 'ˈlaɪˌɪn', hungover: 'ˌhʌŋˈoʊvər', 'cock-and-bull': 'ˌkɑːkəndˈbʊl', Ancien: 'ɑːnˈsjæ̃', Régime: 'reɪˈʒiːm', cockade: 'kɑːˈkeɪd', tricolor: 'ˈtraɪˌkʌlər', WWI: 'ˌdʌbəljuːˌdʌbəljuːˈwʌn', decolonization: 'ˌdiːˌkɑːlənəˈzeɪʃən', "d'état": 'deɪˈtɑː',
   'mid-sentence': 'ˌmɪdˈsentəns', 'Cinco de Mayo': 'ˌsɪŋkoʊ də ˈmaɪoʊ',
+  'hat-trick': 'ˈhætˌtrɪk', linesman: 'ˈlaɪnzmən', 'do-it-yourself': 'ˌduː ɪt jɚˈself', briscola: 'ˈbrɪskələ', cuddles: 'ˈkʌdəlz', breadstick: 'ˈbredˌstɪk', votive: 'ˈvoʊtɪv',
+  novena: 'noʊˈviːnə', 'only-begotten': 'ˌoʊnlibɪˈɡɑːtən', breathlessness: 'ˈbreθləsnəs', bidet: 'bɪˈdeɪ', Befana: 'bəˈfɑːnə', panettone: 'ˌpænəˈtoʊni', pandoro: 'pænˈdɔːroʊ',
+  'dove-shaped': 'ˈdʌvˌʃeɪpt', 'mid-August': 'ˌmɪdˈɔːɡəst', 'salt-and-pepper': 'ˌsɔːltənˈpepɚ', salesclerk: 'ˈseɪlzˌklɝːk', 'off-the-books': 'ˌɔːfðəˈbʊks', 'out-of-town': 'ˌaʊtəvˈtaʊn',
+  Palio: 'ˈpɑːlioʊ', Punchinello: 'ˌpʌntʃəˈneloʊ', tarantella: 'ˌterənˈtelə', Januarius: 'ˌdʒænjuˈeriəs', torchlight: 'ˈtɔːrtʃˌlaɪt', zeppola: 'ˈzepələ', 'wood-fired': 'ˈwʊdˌfaɪɚd',
+  mascarpone: 'ˌmæskɚˈpoʊni', scamorza: 'skəˈmɔːrtsə', 'cream-filled': 'ˈkriːmˌfɪld', 'roll-up': 'ˈroʊlˌʌp', blackheads: 'ˈblækˌhedz', Carabinieri: 'ˌkærəbɪˈnjeri', mooch: 'muːtʃ',
+  "couldn't-care-less": 'ˌkʊdəntˌkerˈles', 'scaredy-cat': 'ˈskerdiˌkæt', autocorrect: 'ˌɔːtoʊkəˈrekt', 'stand-in': 'ˈstændˌɪn', spritz: 'sprɪts', teetotal: 'ˌtiːˈtoʊtəl', grappa: 'ˈɡrɑːpə',
+  thornbush: 'ˈθɔːrnˌbʊʃ', 'white-haired': 'ˌwaɪtˈherd', sourced: 'sɔːrst', 'she-wolf': 'ˈʃiːˌwʊlf', Ides: 'aɪdz', tercet: 'ˈtɝːsət', closeout: 'ˈkloʊzˌaʊt', 'rock-bottom': 'ˌrɑːkˈbɑːtəm',
+  '3D': 'ˌθriːˈdiː', 'friend-zone': 'ˈfrendˌzoʊn', 'pitch-dark': 'ˌpɪtʃˈdɑːrk', sophism: 'ˈsɑːfɪzəm', supplication: 'ˌsʌpləˈkeɪʃən', Redshirt: 'ˈredˌʃɝːt', 'air-raid': 'ˈerˌreɪd',
 }
 
 const missing = new Set()
@@ -163,7 +172,7 @@ async function citySenses(language) {
 const tableOf = (senses) => new Map(senses.flatMap((sense) => englishParts(sense.english).map((part) => [part, partIpa(part)])))
 const spanish = tableOf([...(await citySenses('es')), ...spanishPacks.flatMap((p) => p.senses), ...spanishWildcards.flatMap((c) => c.senses)])
 const french = tableOf([...(await citySenses('fr')), ...frenchPacks.flatMap((p) => p.senses), ...frenchWildcards.flatMap((c) => c.senses)])
-const italian = tableOf(await citySenses('it'))
+const italian = tableOf([...(await citySenses('it')), ...italianPacks.flatMap((p) => p.senses)])
 
 if (missing.size > 0) throw new Error(`No IPA for: ${[...missing].join(', ')}. Add them to OVERRIDES`)
 

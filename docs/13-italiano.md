@@ -2,8 +2,8 @@
 
 Quarto idioma do WordTrip, ensinado **a partir do português**, no modelo do francês ([12-frances.md](12-frances.md)) e do
 espanhol ([11-espanhol.md](11-espanhol.md)): mesmos cards, FSRS e chefões, com conteúdo próprio. Hoje existem a **base do
-código e as 80 cidades completas (4.000 palavras, com as Aduanas da ponte de São Borja, do porto de Fremantle, de Chiasso e do
-Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
+código, as 80 cidades completas (4.000 palavras, com as Aduanas da ponte de São Borja, do porto de Fremantle, de Chiasso e do
+Coliseu, e o Chefão Final Dante e Virgílio) e os 73 pacotes da lojinha**, só no modo desenvolvedor. O resto mostra "🚧 Em preparo". Cidades, pacotes e etapas novas só com ordem do dono do projeto.
 
 ## Regras aprovadas
 
@@ -27,7 +27,7 @@ Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O re
 - **tu e Lei desde o A1.** Tempos: A1 presente e passato prossimo; A2 mais imperfetto, futuro e imperativo; B1 mais
   condizionale e congiuntivo; B2 todos, com o passato remoto só para reconhecer: ele nunca é a resposta e só aparece
   explicado na nota de uma palavra ou em provérbio.
-- **Bíblia:** Riveduta de 1927 (domínio público). Ainda não feito.
+- **Bíblia:** Riveduta de 1927 (domínio público), que chama Deus de **l'Eterno**. A tradução em português é nossa.
 - **Dicionário:** Wikcionário em italiano (CC BY-SA, com crédito na tela). Ainda não feito.
 - **Veículo:** triciclo-camper italiano. Ainda não feito.
 - **Jogo:** o Who am I? se chama **Chi sono?**. Ainda não feito.
@@ -37,7 +37,7 @@ Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O re
 - Escolha do idioma, banco próprio (`wordtrip-it`) e recarga: iguais aos do espanhol ([11-espanhol.md](11-espanhol.md)).
 - **Um sotaque:** `ONE_ACCENT` (`src/language.ts`) esconde a escolha no cadastro e em Ajustes, a segunda voz e a segunda
   pronúncia do card. Os dois espaços de voz (`US` e `UK`) guardam o mesmo italiano, para o resto do app não mudar.
-- **Página sem conteúdo em italiano** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`), que mostra "🚧 Em preparo". Ao
+- **Página sem conteúdo em italiano** fica em `OnlyIn` (`App.tsx`, lista `WITH_TRAILS`; a lojinha usa `WITH_SHOP`), que mostra "🚧 Em preparo". Ao
   criar o conteúdo, inclua o italiano nela, tire o tópico de `NOT_YET` (`src/manual/italian.ts`) e a peça do filtro
   `IN_ITALIAN` (`src/game/features.ts`).
 - **Valor emprestado:** nas partes fechadas, `byLanguage` recebe o valor do inglês no lugar do italiano, só para o app
@@ -55,6 +55,7 @@ Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O re
 | `elision.ts` | lo → l', dove → dov'; que começo de palavra cada artigo pede (il, lo, l') |
 | `ipa.ts`, `ipaExceptions.ts` | IPA pela grafia e as palavras que fogem das regras: sílaba forte, e/o abertos, s/z (tabela gerada) |
 | `englishIpa.ts` | IPA americano da palavra em inglês (tabela gerada) |
+| `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)`, `passage(...)` e `why(...)` de `packs/helpers.ts` |
 | `course.ts` | junta as partes do curso para o app carregar |
 
 - **Ids:** `it:<palavra>:<classe>:<n>`, sem acentos (`it:citta:n:1`). Nunca mudam. Duas palavras que só diferem no acento
@@ -87,6 +88,24 @@ Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O re
 6. Leia as opções erradas sorteadas: se uma também serve, ou se o número entrega a resposta (`due film`), escreva `wrong` no `x`.
    Conjunções, preposições e pronomes levam `wrong` sempre: sorteados, eles servem na frase com frequência.
 7. Rode os testes (`it/italian.test.ts`).
+
+### Lojinha
+
+Mesmos 73 temas, ids de prateleira, preços, ícones e imagens dos outros cursos, com palavras, textos, ímãs e mini chefões
+próprios (`it:pack:<slug>`, 30 cards). Todos prontos: 🧃 Básicos (12), 🥨 Do dia a dia (20), ☕ Especiais (26) e 🎁 Premium (15).
+Ditados temáticos, 🎫 VIP e baralhos chegam com o Painel e o jogo.
+
+- **Palavras:** nenhuma repete a rota, uma frase do dia a dia das cidades nem outro pacote (o teste confere).
+- **Card:** uma frase só, nível A2, original, sem algarismos e sem passato remoto; definição simples sem a resposta.
+- **💬 Explicação:** o `lead` e no máximo um quadro. Nas passagens da Bíblia, só o `lead`.
+- **Verbo e expressão com verbo:** a lacuna leva a forma conjugada ou o particípio, nunca o auxiliar nem o pronome
+  (*ha ____*, *si è ____*). Com essere ou avere como verbo principal, a resposta é a expressão inteira (*è in rosso*).
+- **Expressão invariável** ou com pronome preso (*svignarsela*): as 3 opções erradas são escritas à mão, em `wrong`.
+- **Bíblia:** trechos encurtados da Riveduta, com o crédito no texto do pacote. Duas lacunas por passagem; a primeira é a palavra
+  nova. Ids `it:bible:…`: ali a palavra pode já existir na rota. Nenhuma referência se repete entre os 5 pacotes.
+- **Substantivo novo** que não tem plural, só existe no plural ou não muda entra em `COLLECTIVE`, `PLURAL_ONLY` ou `INVARIABLE`
+  (`forms.ts`); plural composto irregular (*vagoni letto*), em `PLURAL`.
+- **Pacote novo:** arquivo em `packs/`, import em `packs/index.ts` e os dois scripts de IPA, como nas cidades.
 
 ## Resposta digitada (`src/study/italianAnswer.ts`)
 
@@ -121,5 +140,5 @@ Coliseu, e o Chefão Final Dante e Virgílio)**, só no modo desenvolvedor. O re
 
 ## O que falta
 
-lojinha · Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
+Autoescola · Painel do motorhome (Diário, Porta-luvas, Oficina, Rádio, Caravana) ·
 Chi sono? · dicionário offline · texto do ℹ️ Sobre · imagens, mapa, personagens e veículo.

@@ -6,9 +6,11 @@ import type { ManualTopic } from './topics.ts'
 
 /** Topics of the parts the Italian course doesn't have yet (App.tsx, WITH_TRAILS). */
 const NOT_YET = [
-  'habilitacao', 'gramatica', 'coringas', 'numeros', 'direcoes', 'ditado', 'ipa', 'who-am-i', 'trilhas', 'oficina', 'lojinha', 'porta-luvas', 'caravana', 'radio',
+  'habilitacao', 'gramatica', 'coringas', 'numeros', 'direcoes', 'ditado', 'ipa', 'who-am-i', 'trilhas', 'oficina', 'porta-luvas', 'caravana', 'radio',
   'diario', 'completar', 'baralhos', 'compartilhar-baralho', 'passeio', 'sobre',
 ]
+/** Sections of a topic that wait for the Painel and the game. */
+const SECTIONS_NOT_YET: Record<string, string[]> = { lojinha: ['🎧 Ditados temáticos', '🎫 VIP'] }
 const TITLES: Record<string, string> = { 'who-am-i': '🕵️ Chi sono?', ipa: '🏕️ IPA (os sons do italiano)', aparencia: '🎨 Aparência, voz e sons' }
 
 /** Words of the English manual changed in a topic: [what it says, what it says in Italian]. */
@@ -49,6 +51,7 @@ export const ITALIAN_EDITS: Record<string, [from: string, to: string][]> = {
     ['(client no lugar de customer)', '(gradevole no lugar de piacevole)'],
     ['Em **frases longas**, uma letra trocada numa palavra comprida é perdoada, menos no verbo ou quando vira outra palavra (then × than).', 'Em **frases longas**, valem as mesmas regras, palavra por palavra.'],
   ],
+  lojinha: [['(em inglês ou português)', '(em italiano ou português)']],
   aparencia: [
     ['**Sotaque principal:** americano ou britânico. Define o áudio e o primeiro IPA mostrado.', '**Sotaque:** o italiano tem um só, o padrão, entendido no país inteiro.'],
     ['feminina ou masculina para cada sotaque (padrão: americana feminina e britânica masculina)', 'feminina ou masculina (padrão: feminina)'],
@@ -70,10 +73,11 @@ export function inItalian(topic: ManualTopic): ManualTopic {
   const title = TITLES[topic.id] ?? topic.title
   if (NOT_YET.includes(topic.id)) return { id: topic.id, title, bullets: ['🚧 Em preparo: esta parte ainda não chegou ao curso de italiano.'] }
   const edits = ITALIAN_EDITS[topic.id] ?? []
+  const missing = SECTIONS_NOT_YET[topic.id] ?? []
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {
     ...topic, title,
     bullets: [...topic.bullets.map(edit), ...(topic.id === 'nota' ? TYPED_ANSWER : topic.id === 'card' ? [EXPLANATION] : [])],
-    ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
+    ...(topic.sections && { sections: topic.sections.filter((s) => !missing.includes(s.title)).map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
   }
 }

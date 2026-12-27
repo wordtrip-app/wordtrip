@@ -27,6 +27,7 @@ const ONE_LETTER_WORDS = new Set([
   'stela', 'tufo', 'feta', 'oso', 'osa', 'osi', 'loto', 'fata',
   'vile', 'vili', 'dote', 'doti', 'rota', 'taco', 'acceso', 'accesa', 'accesi', 'accese', 'casata', 'casate', 'tese',
   'canone', 'canoni', 'corali', 'anelo', 'aneli', 'grafia', 'patina', 'patinare', 'patinato',
+  'aringa', 'aringhe', 'colare', 'molare', 'poro', 'compresa', 'latina', 'lesa', 'calo', 'cali', 'risa',
 ])
 
 /** The accent is missing, wrong or typed as an apostrophe (citta'), unless that makes another real word or form (parlo, parlò). */

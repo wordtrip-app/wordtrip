@@ -13,6 +13,7 @@ import { createReadStream, readdirSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { adjectiveForms, italianPlural, participleForms } from '../src/content/it/forms.ts'
 import { likeTwin, ruleIpa } from '../src/content/it/ipa.ts'
+import { packs } from '../src/content/it/packs/index.ts'
 import { conjugate, knownVerbs, PERSONAL_TENSES, reflexiveInfinitives, stressTwin } from '../src/content/it/verbs.ts'
 
 if (!process.argv[2]) throw new Error('Pass the path to the Wiktionary file')
@@ -87,6 +88,35 @@ const OVERRIDES = {
   colonizzano: 'koloˈniddzano', mitologico: 'mitoˈlɔdʒiko', estorto: 'eˈstɔrto', scorta: 'ˈskɔrta', scorte: 'ˈskɔrte', rocca: 'ˈrɔkka',
   rocche: 'ˈrɔkke', panico: 'ˈpaniko', sede: 'ˈsɛde', sorte: 'ˈsɔrte', sorti: 'ˈsɔrti', spiato: 'spiˈato',
   riscoperto: 'riskoˈpɛrto',
+  // The shop packs.
+  abbronzatura: 'abbrondzaˈtura', abbronzature: 'abbrondzaˈture', acquasantiera: 'akkwasanˈtjɛra', acquasantiere: 'akkwasanˈtjɛre', aerea: 'aˈɛrea', aeree: 'aˈɛree',
+  allegorici: 'alleˈɡɔritʃi', antiaerei: 'antiaˈɛrei', antidolorifici: 'antidoloˈrifitʃi', antidolorifico: 'antidoloˈrifiko', antonio: 'anˈtɔnjo', aree: 'ˈaree', armadietti: 'armaˈdjetti',
+  armadietto: 'armaˈdjetto', armonica: 'arˈmɔnika', armoniche: 'arˈmɔnike', asina: 'ˈazina', asine: 'ˈazine', attendibili: 'attenˈdibili', aule: 'ˈaule', babysitter: 'bebiˈsitter',
+  badge: 'bɛdʒ', bang: 'bɛnɡ', barbabietola: 'barbaˈbjɛtola', barbabietole: 'barbaˈbjɛtole', biberon: 'bibeˈrɔn', bidet: 'biˈdɛ', boh: 'bɔ', boomer: 'ˈbumer', bowling: 'ˈbulinɡ',
+  brontola: 'ˈbrontola', brontoli: 'ˈbrontoli', brontolo: 'ˈbrontolo', bug: 'baɡ', calami: 'ˈkalami', cardiaca: 'karˈdiaka', cardiache: 'karˈdiake', cardiaci: 'karˈdiatʃi',
+  cesarei: 'tʃeˈzarei', chatbot: 'tʃatˈbɔt', ciclabili: 'tʃiˈklabili', compagnie: 'kompaɲˈɲie', cortocircuiti: 'kortotʃirˈkuiti', cortocircuito: 'kortotʃirˈkuito', cotton: 'ˈkɔtton',
+  crush: 'kraʃ', dermatologi: 'dermaˈtɔlodʒi', dermatologo: 'dermaˈtɔloɡo', dna: 'diɛnneˈa', dog: 'dɔɡ', duty: 'ˈdjuti', empatia: 'empaˈtia', empatie: 'empaˈtie', eolica: 'eˈɔlika',
+  eoliche: 'eˈɔlike', epifanie: 'epifaˈnie', erboristeria: 'erboristeˈria', erboristerie: 'erboristeˈrie', escape: 'eˈskeip', estetiche: 'eˈstɛtike', estetici: 'eˈstɛtitʃi', ferie: 'ˈfɛrje',
+  ferri: 'ˈfɛrri', wi: 'wai', fi: 'fai', fioc: 'fjɔk', fiocchi: 'ˈfjɔkki', fisarmonica: 'fizarˈmɔnika', fisarmoniche: 'fizarˈmɔnike', fischietti: 'fiˈskjetti', fischietto: 'fiˈskjetto',
+  fogli: 'ˈfɔʎʎi', follower: 'ˈfɔllouer', food: 'fud', free: 'fri', fotocamera: 'fotoˈkamera', fotocamere: 'fotoˈkamere', fotosintesi: 'fotoˈsintezi', frigobar: 'friɡoˈbar',
+  frizzanti: 'fridˈdzanti', fuorisede: 'fworiˈsɛde', genealogici: 'dʒeneaˈlɔdʒitʃi', genealogico: 'dʒeneaˈlɔdʒiko', ginnastiche: 'dʒinˈnastike', giocattoli: 'dʒoˈkattoli',
+  globuli: 'ˈɡlɔbuli', gonfiabili: 'ɡonˈfjabili', gruzzoli: 'ˈɡruttsoli', gruzzolo: 'ˈɡruttsolo', happy: 'ˈɛppi', hour: 'ˈauar', ignoti: 'iɲˈɲɔti', induismi: 'induˈizmi',
+  induismo: 'induˈizmo', islam: 'izˈlam', jet: 'dʒɛt', lag: 'lɛɡ', lattea: 'ˈlattea', lattee: 'ˈlattee', lattici: 'ˈlattitʃi', lattico: 'ˈlattiko', lunatica: 'luˈnatika',
+  lunatiche: 'luˈnatike', lunatici: 'luˈnatitʃi', lunatico: 'luˈnatiko', mammut: 'mamˈmut', mascotte: 'maˈskɔt', mediche: 'ˈmɛdike', mensola: 'ˈmɛnsola', mensole: 'ˈmɛnsole',
+  microchip: 'mikroˈtʃip', militi: 'ˈmiliti', minigolf: 'miniˈɡɔlf', minimi: 'ˈminimi', mizzica: 'ˈmittsika', morfeo: 'morˈfɛo', network: 'ˈnɛtwork', nottambuli: 'notˈtambuli',
+  nottambulo: 'notˈtambulo', novena: 'noˈvɛna', novene: 'noˈvɛne', oneri: 'ˈɔneri', orti: 'ˈɔrti', ottiche: 'ˈɔttike', overbooking: 'overˈbukinɡ', papillon: 'papiˈjɔn', pause: 'ˈpauze',
+  peluche: 'peˈluʃ', perseguita: 'perˈsɛɡwita', perseguiti: 'perˈsɛɡwiti', perseguito: 'perˈsɛɡwito', personal: 'ˈpɛrsonal', pescivendoli: 'peʃʃiˈvendoli', pescivendolo: 'peʃʃiˈvendolo',
+  phishing: 'ˈfiʃinɡ', pioli: 'piˈɔli', postumi: 'ˈpɔstumi', profumeria: 'profumeˈria', profumerie: 'profumeˈrie', prossime: 'ˈprɔssime', quaresima: 'kwaˈrezima', quaresime: 'kwaˈrezime',
+  ramadan: 'ramaˈdan', rapper: 'ˈrɛpper', rigidi: 'ˈridʒidi', risuscita: 'riˈzuʃʃita', risusciti: 'riˈzuʃʃiti', risuscito: 'riˈzuʃʃito', room: 'rum', rotula: 'ˈrɔtula', rotule: 'ˈrɔtule',
+  roulant: 'ruˈlan', router: 'ˈruter', sbronza: 'ˈzbrondza', sbronze: 'ˈzbrondze', scapola: 'ˈskapola', scapole: 'ˈskapole', sciacquone: 'ʃakˈkwone', sciacquoni: 'ʃakˈkwoni',
+  scodinzola: 'skoˈdintsola', scodinzoli: 'skoˈdintsoli', scodinzolo: 'skoˈdintsolo', scolastica: 'skoˈlastika', scolastiche: 'skoˈlastike', screenshot: 'skrinˈʃɔt', scrosta: 'ˈskrɔsta',
+  scrosti: 'ˈskrɔsti', scrosto: 'ˈskrɔsto', segreterie: 'seɡreteˈrie', sesti: 'ˈsɛsti', sinfonia: 'sinfoˈnia', sinfonie: 'sinfoˈnie', sonnambuli: 'sonˈnambuli', sonnambulo: 'sonˈnambulo',
+  spolverizza: 'spolveˈriddza', spolverizzi: 'spolveˈriddzi', spolverizzo: 'spolveˈriddzo', spritz: 'sprits', squat: 'skwɔt', streaming: 'ˈstriminɡ', stretching: 'ˈstrɛtʃinɡ',
+  suoneria: 'swoneˈria', suonerie: 'swoneˈrie', superalcolici: 'superalˈkɔlitʃi', superalcolico: 'superalˈkɔliko', tachimetri: 'taˈkimetri', tachimetro: 'taˈkimetro', tapis: 'taˈpi',
+  tascabili: 'taˈskabili', tatuatore: 'tatuaˈtore', tatuatori: 'tatuaˈtori', tavole: 'ˈtavole', telecamere: 'teleˈkamere', tendini: 'ˈtɛndini', tenebre: 'ˈtɛnebre', toracica: 'toˈratʃika',
+  toraciche: 'toˈratʃike', torah: 'toˈra', trappole: 'ˈtrappole', trailer: 'ˈtrɛiler', trainer: 'ˈtrɛiner', tredicesima: 'trediˈtʃɛzima', tredicesime: 'trediˈtʃɛzime', trenti: 'ˈtrenti',
+  triathlon: 'ˈtriatlon', trolley: 'ˈtrɔllei', vomere: 'ˈvɔmere', vomeri: 'ˈvɔmeri', zeri: 'ˈdzɛri', serri: 'ˈsɛrri',
+  bacino: 'baˈtʃino', bacini: 'baˈtʃini', cancellino: 'kantʃelˈlino', cancellini: 'kantʃelˈlini', imbianchino: 'imbjanˈkino', imbianchini: 'imbjanˈkini', modellino: 'modelˈlino', modellini: 'modelˈlini', passeggino: 'passedˈdʒino', passeggini: 'passedˈdʒini', provino: 'proˈvino', provini: 'proˈvini', reduce: 'ˈrɛdutʃe', reduci: 'ˈrɛdutʃi', retina: 'ˈrɛtina', colla: 'ˈkɔlla',
 }
 
 const words = new Set()
@@ -98,9 +128,10 @@ for (const verb of knownVerbs()) {
   for (const form of [verb, ...PERSONAL_TENSES.flatMap((t) => c[t]), ...c.imperativo, c.gerundio, ...participleForms(c.participio).map(([, f]) => f)]) add(form)
 }
 const dir = new URL('../src/content/it/phases/', import.meta.url)
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) {
-  const phase = Object.values(await import(new URL(file, dir)))[0]
-  for (const s of [...phase.senses, ...(phase.phrases ?? [])]) {
+const groups = [...packs]
+for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')).sort()) groups.push(Object.values(await import(new URL(file, dir)))[0])
+for (const group of groups) {
+  for (const s of [...group.senses, ...(group.phrases ?? [])]) {
     for (const w of [s.lemma, ...s.synonyms, s.antonym ?? '', ...s.examples.map((e) => e.answer)]) add(w)
     if (/rsi$/.test(s.lemma)) for (const w of reflexiveInfinitives(s.lemma)) add(w)
     // The examples of the Explicação, unless they bring their own IPA.

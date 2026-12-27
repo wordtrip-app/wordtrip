@@ -62,6 +62,7 @@ const FRENCH_ABOUT: Partial<Record<FeatureId, string>> = {
 
 /** What changes in the Italian course. */
 const ITALIAN_ABOUT: Partial<Record<FeatureId, string>> = {
+  shop: 'A lojinha: gaste o combustível em pacotes de palavras e estepes.',
   wildcards: 'Os outros sentidos de fare, prendere, mettere e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
   whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em italiano. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do italiano comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
@@ -119,7 +120,7 @@ export function milestoneText(m: Milestone, homeCity?: string): string {
 
 /** Features that a boss opens: shown as "new part" cards when it is beaten. */
 /** The parts that work without content of their own: the ones the Italian course has so far. */
-const IN_ITALIAN: FeatureId[] = ['reviews', 'hotel', 'sync', 'export']
+const IN_ITALIAN: FeatureId[] = ['shop', 'reviews', 'hotel', 'sync', 'export']
 
 export const featuresOpenedBy = (phaseId: string) => FEATURES.filter((f) => f.opens === phaseId && (!isItalian || IN_ITALIAN.includes(f.id)))
 

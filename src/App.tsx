@@ -91,8 +91,9 @@ const tabs = [
 
 /** The courses that already have the deck builder of the Diário. */
 const WITH_DECKS: LanguageCode[] = ['en', 'fr']
-/** The courses that already have the trails, the shop, the Diário and the Painel; Italian is still being built. */
+/** The courses that already have the trails, the Diário and the Painel; Italian is still being built. */
 const WITH_TRAILS: LanguageCode[] = ['en', 'es', 'fr']
+const WITH_SHOP: LanguageCode[] = [...WITH_TRAILS, 'it']
 const ONLY_ENGLISH: LanguageCode[] = ['en']
 
 export default function App() {
@@ -157,12 +158,12 @@ export default function App() {
             <Route path="/diario/desvio/:id" element={<OnlyIn courses={WITH_TRAILS} title="📓 Diário"><DetourView /></OnlyIn>} />
             <Route path="/painel" element={<Dashboard />} />
             <Route path="/garagem" element={<Garage />} />
-            <Route path="/loja" element={<OnlyIn courses={WITH_TRAILS} title="🏪 Lojinha"><FeatureGate id="shop"><Shop /></FeatureGate></OnlyIn>} />
-            <Route path="/bagageiro" element={<OnlyIn courses={WITH_TRAILS} title="🏪 Lojinha"><FeatureGate id="shop"><Luggage /></FeatureGate></OnlyIn>} />
+            <Route path="/loja" element={<OnlyIn courses={WITH_SHOP} title="🏪 Lojinha"><FeatureGate id="shop"><Shop /></FeatureGate></OnlyIn>} />
+            <Route path="/bagageiro" element={<OnlyIn courses={WITH_SHOP} title="🏪 Lojinha"><FeatureGate id="shop"><Luggage /></FeatureGate></OnlyIn>} />
             <Route path="/caravana" element={<OnlyIn courses={WITH_TRAILS} title="🚌 Caravana"><FeatureGate id="caravan" openPart={<AppInvite />}><Caravan /></FeatureGate></OnlyIn>} />
             <Route path="/duelo" element={<OnlyIn courses={WITH_TRAILS} title="🚌 Caravana"><DuelScreen /></OnlyIn>} />
             <Route path="/duelo/novo" element={<OnlyIn courses={WITH_TRAILS} title="🚌 Caravana"><DuelScreen /></OnlyIn>} />
-            <Route path="/loja/:slug" element={<OnlyIn courses={WITH_TRAILS} title="🏪 Lojinha"><FeatureGate id="shop"><PackScreen /></FeatureGate></OnlyIn>} />
+            <Route path="/loja/:slug" element={<OnlyIn courses={WITH_SHOP} title="🏪 Lojinha"><FeatureGate id="shop"><PackScreen /></FeatureGate></OnlyIn>} />
             <Route path="/dicionario" element={<Dictionary />} />
             <Route path="/dicionario/:word" element={<Dictionary />} />
             <Route path="/numeros" element={<OnlyIn courses={WITH_TRAILS} title="🔢 Números"><Numbers /></OnlyIn>} />
