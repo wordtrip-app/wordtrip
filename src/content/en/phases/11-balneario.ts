@@ -178,7 +178,6 @@ export const phase11: Phase = {
     sense("apartment", 'noun', "əˈpɑːrtmənt", "əˈpɑːtmənt", {
       definition: "a set of rooms for living in, inside a larger building",
       definitionPt: "conjunto de cômodos para morar, dentro de um prédio maior",
-      note: "No Reino Unido se diz flat.",
       translationPt: "apartamento",
       examples: [{ tense: 'present simple', text: "Our ____ is on the thirtieth floor.", answer: "apartment", accepted: ["flat"], pt: "Nosso apartamento fica no trigésimo andar." }],
       synonyms: ["flat"],
@@ -203,7 +202,6 @@ export const phase11: Phase = {
     sense("elevator", 'noun', "ˈelɪveɪtɚ", "ˈelɪveɪtə", {
       definition: "a machine that carries people up and down in a building",
       definitionPt: "máquina que leva pessoas para cima e para baixo num prédio",
-      note: "No Reino Unido se diz lift.",
       translationPt: "elevador",
       examples: [{ tense: 'present simple', text: "The ____ is very fast. Sixty floors in one minute!", answer: "elevator", accepted: ["lift"], pt: "O elevador é muito rápido. Sessenta andares em um minuto!" }],
       synonyms: ["lift"],

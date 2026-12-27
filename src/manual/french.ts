@@ -154,7 +154,7 @@ const TYPED_ANSWER = [
 ]
 
 /** The fold that only the French card has, at the end of the topic of the card. */
-const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, ensina o que engana quem fala português: um bloco por ideia, com exemplos para ouvir (🔊 e 🐢) e o som escrito (IPA). Toque no título para fechar ou abrir: o app lembra a sua escolha.'
+const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, ensina o que engana quem fala português: um bloco por ideia, com exemplos para ouvir (🔊 e 🐢) e o som escrito (IPA). Começa fechada: toque no título para abrir. O próximo card vem do jeito que você deixou.'
 
 /** A topic of the manual as the French course shows it. */
 export function inFrench(topic: ManualTopic): ManualTopic {

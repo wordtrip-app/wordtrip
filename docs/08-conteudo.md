@@ -15,7 +15,7 @@ O conteúdo do espanhol (`src/content/es/`) está em [11-espanhol.md](11-espanho
 | `phrases/b1.ts`, `phrases/b1-<cidade>.ts` | por cidade do B1: frases do dia a dia, mini-diálogos e conversas do chefão |
 | `phrases/b2-<cidade>.ts` | por cidade do B2: ~15 expressões idiomáticas, um diálogo longo e as conversas de argumentação do chefão |
 | `examples/a1-NN.ts`, `a2-NN.ts`, `b1-NN.ts` | frases extras (2 por card) das cidades que nasceram com uma frase só; somadas aos exemplos do card em `content/index.ts` |
-| `explanations/a1-NN.ts` | 💬 Explicação dos cards, por id do sentido; um arquivo por cidade, ligado em `explanations/index.ts` |
+| `explanations/a1-NN.ts`, `a2-NN.ts` | 💬 Explicação dos cards, por id do sentido; um arquivo por cidade, ligado em `explanations/index.ts` |
 | `explanations/ipa.ts` | IPA dos exemplos da Explicação, nos dois sotaques (gerado por `scripts/build-explanation-ipa.mjs`, não editar à mão) |
 | `stories.ts` | chefão (nome, ícone, descrição em PT) e curiosidade (PT e EN) de cada cidade, por phaseId |
 | `packs/<tema>.ts`, `packs/index.ts` | pacotes da lojinha (30 palavras cada). Pacote novo entra com `devOnly: true` (só no modo desenvolvedor) até sair junto com o mapa ilustrado e as imagens |
@@ -89,11 +89,11 @@ Criado com `sense(lemma, pos, ipaUS, ipaUK, {...})` ou, numa fase, `senseAt('A2'
 - Formas gramaticais crescem com a viagem: presente, 3ª pessoa e plurais desde o início; contínuo
   a partir da cidade 6; passado a partir da 8; perfeitos e outros tempos no A2 em diante.
 
-**💬 Explicação do inglês** (`explanations/`, `why(ideia, block?)`): por enquanto, só a cidade 1. As próximas partes estão em
+**💬 Explicação do inglês** (`explanations/`, `why(ideia, block?)`): por enquanto, A1 e A2 (cidades 1 a 24). As próximas partes estão em
 [10-proximos-passos.md](10-proximos-passos.md). Regras:
 
 - **Uma ideia** de uma ou duas frases em todo card. **No máximo um quadro**, com 2 ou 3 exemplos, só onde a palavra engana quem
-  fala português (meta: 60% dos cards no A1, 40% no A2, 25% no B1, 15% no B2, 5% na lojinha e nas palavras-coringa).
+  fala português (meta: 40% dos cards no A1 e 20% no A2; previsão de até 25% no B1, 15% no B2, 5% na lojinha e nas palavras-coringa).
 - **A armadilha mais importante**, nesta ordem: falso cognato ou tradução ao pé da letra; preposição ou combinação fixa; palavras
   que se confundem; som que a escrita esconde; EUA × Reino Unido e tom. Sem armadilha, a combinação mais usada.
 - **Não repita** conjugação, plural, comparação, sinônimos nem o outro sotaque: já estão em "Mais sobre a palavra".

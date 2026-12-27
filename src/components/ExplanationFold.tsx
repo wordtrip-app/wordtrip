@@ -6,14 +6,14 @@ import { isEnglish, isFrench } from '../language.ts'
 import { COURSE_FORMS } from '../study/courseForms.ts'
 import AudioPair from './AudioPair.tsx'
 
-const OPEN_KEY = 'wordtrip:explanation-open'
+const OPEN_KEY = 'wordtrip:explanation-fold'
 
-/** The learner's last choice; open until they close it once. */
+/** The learner's last choice; closed until they open it once. */
 function startsOpen(): boolean {
   try {
-    return localStorage.getItem(OPEN_KEY) !== '0'
+    return localStorage.getItem(OPEN_KEY) === '1'
   } catch {
-    return true
+    return false
   }
 }
 
@@ -21,7 +21,7 @@ function remember(open: boolean) {
   try {
     localStorage.setItem(OPEN_KEY, open ? '1' : '0')
   } catch {
-    // Storage blocked: the fold just starts open next time.
+    // Storage blocked: the fold just starts closed next time.
   }
 }
 

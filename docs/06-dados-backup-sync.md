@@ -21,7 +21,7 @@
   devolve tudo; prova do mapa feita durante a simulação se perde. CNH, pacotes e cards não mudam.
 - **Preferências do aparelho** em `localStorage` (não vão no backup): tema (`wordtrip-theme`),
   modo desenvolvedor (`wordtrip.devMode`), estado da sincronização (`wordtrip:sync`), token do
-  Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`), "💬 Explicação" aberta (`wordtrip:explanation-open`).
+  Google (`wordtrip:drive-token`, vale ~1 h), "Mais sobre a palavra" aberto (`wordtrip:more-word-open`), "💬 Explicação" aberta (`wordtrip:explanation-fold`).
 - **Dicionário:** `public/data/<idioma>/dictionary.json` (WordNet no inglês, Wikcionário no espanhol), gerado no build,
   baixado sob demanda e guardado no Cache Storage (fora do precache do PWA).
 

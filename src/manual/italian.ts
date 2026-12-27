@@ -63,7 +63,7 @@ const TYPED_ANSWER = [
 ]
 
 /** The fold of the Italian card, at the end of the topic of the card. */
-const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em poucas linhas o que engana quem fala português, com no máximo um quadro de exemplos para ouvir (🔊 e 🐢). Toque no título para fechar ou abrir: o app lembra a sua escolha.'
+const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em poucas linhas o que engana quem fala português, com no máximo um quadro de exemplos para ouvir (🔊 e 🐢). Começa fechada: toque no título para abrir. O próximo card vem do jeito que você deixou.'
 
 /** A topic of the manual as the Italian course shows it. */
 export function inItalian(topic: ManualTopic): ManualTopic {

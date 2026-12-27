@@ -64,7 +64,7 @@ lojinha, a Autoescola, o Painel do motorhome, o jogo Qui suis-je ? e o dicionár
   das suas falas repete, com lacuna, uma frase de exemplo da cidade, e assim vale a revisão daquela palavra; as outras são frases
   inteiras, com 3 opções erradas escritas à mão.
 - **💬 Explicação** (`explanation`, obrigatória, no lugar da `note`): retrátil próprio logo abaixo do Significado
-  (`ExplanationFold.tsx`), fora de "Mais sobre a palavra". Começa aberto e lembra a escolha no aparelho. Formato:
+  (`ExplanationFold.tsx`), fora de "Mais sobre a palavra". Começa fechado e lembra a escolha no aparelho (o próximo card vem como o último ficou). Formato:
   - `lead`: uma ou duas frases com o essencial, para quem parte do zero;
   - `blocks`: 1 ou 2 (no máximo 3) `block(título, texto curto, exemplos)`, **um por ideia**;
   - cada exemplo é `['je **parle**', 'eu falo']`, e a tela põe 🔊, 🐢 e o IPA. O terceiro valor, opcional, é um IPA escrito à
