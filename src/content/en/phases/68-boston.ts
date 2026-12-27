@@ -25,7 +25,6 @@ export const phase68: Phase = {
       examples: [{ tense: 'past simple', text: "She ____ in a summer course at the university.", answer: "enrolled", pt: "Ela se matriculou num curso de verão da universidade." }, { tense: 'present simple', text: "Thousands of students ____ every September.", answer: "enroll", pt: "Milhares de alunos se matriculam todo setembro." }, { tense: 'modal verb', text: "You must ____ before the end of the month.", answer: "enroll", pt: "Você precisa se matricular antes do fim do mês." }],
       synonyms: [],
       topics: ['work'],
-      note: "No inglês britânico, escreve-se \"enrol\".",
     }),
     sense("major", 'verb', "ˈmeɪdʒɚ", "ˈmeɪdʒə", {
       definition: "to study one subject as the main part of your university degree (followed by \"in\")",
@@ -151,7 +150,6 @@ export const phase68: Phase = {
     sense("dorm", 'noun', "dɔːrm", "dɔːm", {
       definition: "a building where university students live",
       definitionPt: "prédio onde moram os estudantes da universidade",
-      note: "É a forma curta de dormitory.",
       translationPt: "alojamento, república estudantil",
       examples: [{ tense: 'past simple', text: "I shared a tiny ____ room with two students.", answer: "dorm", pt: "Dividi um quartinho do alojamento com dois estudantes." }, { tense: 'present simple', text: "The ____ are noisy on Friday nights.", answer: "dorms", pt: "Os alojamentos são barulhentos nas sextas à noite." }, { tense: 'future (will)', text: "You’ll live in a ____ in your first year.", answer: "dorm", pt: "Você vai morar num alojamento no primeiro ano." }],
       synonyms: [],
@@ -188,7 +186,6 @@ export const phase68: Phase = {
       examples: [{ tense: 'present simple', text: "The ____ includes art, science and philosophy.", answer: "curriculum", pt: "A grade inclui arte, ciência e filosofia." }, { tense: 'modal verb', text: "Schools should add money skills to the ____.", answer: "curriculum", pt: "As escolas deveriam incluir educação financeira no currículo." }, { tense: 'past simple', text: "The new ____ was too heavy for young kids.", answer: "curriculum", pt: "O novo currículo era pesado demais para crianças pequenas." }],
       synonyms: [],
       topics: ['work'],
-      note: "Não é o currículo de emprego: esse é \"résumé\" (EUA) ou \"CV\" (Reino Unido).",
     }),
     sense("thesis", 'noun', "ˈθiːsɪs", "ˈθiːsɪs", {
       definition: "a long piece of writing based on your own research, done to get a university degree",
@@ -205,7 +202,6 @@ export const phase68: Phase = {
       examples: [{ tense: 'present simple', text: "The ____ includes several Nobel Prize winners.", answer: "faculty", pt: "O corpo docente inclui vários ganhadores do Prêmio Nobel." }, { tense: 'past simple', text: "She joined the ____ in 2010.", answer: "faculty", pt: "Ela entrou para o corpo docente em 2010." }, { tense: 'present simple', text: "Students and ____ eat in the same hall.", answer: "faculty", pt: "Alunos e professores comem no mesmo refeitório." }],
       synonyms: [],
       topics: ['work', 'people'],
-      note: "Em inglês americano, \"faculty\" é o corpo docente; a faculdade em si é \"college\" ou \"school\".",
     }),
     sense("academia", 'noun', "ˌækəˈdiːmiə", "ˌækəˈdiːmiə", {
       definition: "the world of universities, research and teaching",
@@ -214,7 +210,6 @@ export const phase68: Phase = {
       examples: [{ tense: 'present simple', text: "Life in ____ is far from the real world.", answer: "academia", pt: "A vida no meio acadêmico é longe do mundo real." }, { tense: 'past simple', text: "She left ____ to start a company.", answer: "academia", pt: "Ela saiu do meio acadêmico para abrir uma empresa." }, { tense: 'present simple', text: "Jobs in ____ are hard to find.", answer: "academia", pt: "Empregos no meio acadêmico são difíceis de encontrar." }],
       synonyms: [],
       topics: ['work'],
-      note: "Não é academia de ginástica: essa é \"gym\".",
     }),
     sense("diploma", 'noun', "dɪˈploʊmə", "dɪˈpləʊmə", {
       definition: "an official paper that shows you have finished a course of study",
@@ -247,7 +242,6 @@ export const phase68: Phase = {
       examples: [{ tense: 'present simple', text: "Many students finish college with a huge ____.", answer: "debt", pt: "Muitos estudantes terminam a faculdade com uma dívida enorme." }, { tense: 'past simple', text: "It took me ten years to pay off my ____.", answer: "debt", pt: "Levei dez anos para quitar a minha dívida." }, { tense: 'present simple', text: "Credit cards can lead to ____.", answer: "debts", pt: "Cartões de crédito podem levar a dívidas." }],
       synonyms: [],
       topics: ['money'],
-      note: "O \"b\" não se pronuncia: /det/.",
     }),
     sense("loan", 'noun', "loʊn", "ləʊn", {
       definition: "money that a bank or person lends you and that you must pay back",

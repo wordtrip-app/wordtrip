@@ -1,4 +1,4 @@
-import { block, why, type Explanations } from './helpers.ts'
+import { why, type Explanations } from './helpers.ts'
 
 // Brooklyn (B2 · 24).
 export const b2_24: Explanations = {

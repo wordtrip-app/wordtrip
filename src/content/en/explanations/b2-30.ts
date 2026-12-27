@@ -1,4 +1,4 @@
-import { block, why, type Explanations } from './helpers.ts'
+import { why, type Explanations } from './helpers.ts'
 
 // Empire State Building (B2 · 30).
 export const b2_30: Explanations = {

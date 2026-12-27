@@ -25,7 +25,7 @@ export const b2_18: Explanations = {
   'en:semester:n:1': why('A força fica no **MÉS**: si-**MÉS**-ter. Dividido em três partes, é **term** ou **trimester**.'),
   'en:syllabus:n:1': why('É a folha com temas, provas e datas do curso. A força fica no começo: **SI**-la-bâs.'),
   'en:curriculum:n:1': why('É a grade da escola, e não o papel para pedir emprego.',
-    block('O currículo de emprego', 'Muda com o país.', [['EUA: a **résumé**', 'um currículo de emprego'], ['Reino Unido: a **CV**', 'um currículo de emprego']])),
+    block('O currículo de emprego', 'Muda com o país.', [['a **résumé**', 'um currículo de emprego (EUA)'], ['a **CV**', 'um currículo de emprego (Reino Unido)']])),
   'en:thesis:n:1': why('O plural é **theses**. O **th** é com a língua entre os dentes: **THI**-sis.'),
   'en:faculty:n:1': why('EUA: são os professores. A instituição tem outro nome.',
     block('Faculdade', 'Faculty são pessoas.', [['the **faculty**', 'o corpo docente'], ["I'm in **college**.", 'Estou na faculdade.']])),
