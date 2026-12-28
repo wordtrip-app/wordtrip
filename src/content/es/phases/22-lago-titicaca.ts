@@ -34,7 +34,6 @@ export const phase22: Phase = {
         x('Yo siempre ____ libros.', 'regalo', 'Eu sempre dou livros de presente.'),
         x('¿Qué le ____ tú a tu suegra?', 'regalas', 'O que você dá de presente para a sua sogra?'),
       ],
-      note: 'É "dar de presente". "Ganhei um livro" é me regalaron un libro.',
     }),
     s('criar', 'verb', {
       definition: 'cuidar a un niño o a un animal mientras crece',
@@ -55,7 +54,6 @@ export const phase22: Phase = {
         x('Yo ____ esta bolsa en la escuela.', 'cosí', 'Eu costurei esta bolsa na escola.', 'pp'),
         x('Las vecinas ____ los trajes del carnaval.', 'cosen', 'As vizinhas costuram as fantasias do carnaval.'),
       ],
-      note: 'Falso amigo: coser é "costurar". "Cozer" é cocer.',
     }),
     s('tejer', 'verb', {
       definition: 'hacer ropa o telas con lana',
@@ -108,7 +106,6 @@ export const phase22: Phase = {
         x('Mis vecinos se ____ el lunes.', 'mudan', 'Meus vizinhos se mudam na segunda.'),
         x('¿Por qué te ____ tanto?', 'mudas', 'Por que você se muda tanto?'),
       ],
-      note: 'Só para casa (ou roupa). Mudar de ideia, de plano ou de canal é cambiar.',
     }),
     s('bañarse', 'verb', {
       definition: 'meterse en el agua para lavarse o nadar',
@@ -129,7 +126,6 @@ export const phase22: Phase = {
         x('Mi sobrino ____ a su perro.', 'adora', 'Meu sobrinho adora o cachorro dele.'),
         x('Yo ____ esta isla.', 'adoro', 'Eu adoro esta ilha.'),
       ],
-      note: 'Para comida e coisas do dia a dia, o normal é me encanta: me encanta el chocolate.',
     }),
     s('separar', 'verb', {
       definition: 'poner lejos cosas que estaban juntas',
@@ -172,7 +168,6 @@ export const phase22: Phase = {
         x('Uno se ____ a todo.', 'acostumbra', 'A gente se acostuma com tudo.'),
         x('Los turistas no se ____ al frío.', 'acostumbran', 'Os turistas não se acostumam com o frio.'),
       ],
-      note: 'Pede a: me acostumbro a la altura, me acostumbro a dormir poco.',
     }),
     s('anteayer', 'adverb', {
       definition: 'el día antes de ayer',
@@ -183,7 +178,6 @@ export const phase22: Phase = {
         x('Hablé con mi madre ____.', 'anteayer', 'Falei com a minha mãe anteontem.', 'pp'),
         x('El pan es de ____.', 'anteayer', 'O pão é de anteontem.'),
       ],
-      note: 'Copacabana é uma cidade na beira do Titicaca; a praia do Rio ganhou o nome dela.',
     }),
     s('aparte', 'adverb', {
       definition: 'en otro lugar, separado de lo demás',
@@ -226,7 +220,6 @@ export const phase22: Phase = {
         x('Cocinamos ____ los domingos.', 'juntos', 'Cozinhamos juntos aos domingos.'),
         x('Toda la familia ____ canta en la barca.', 'junta', 'A família toda junta canta no barco.'),
       ],
-      note: 'Junto a, sem mudar, é "ao lado de": la casa está junto al lago.',
     }),
     s('tradicional', 'adjective', {
       definition: 'que se hace igual desde hace mucho',
@@ -279,7 +272,6 @@ export const phase22: Phase = {
         x('Es un libro muy ____.', 'grueso', 'É um livro muito grosso.'),
         x('Las paredes son ____ por el frío.', 'gruesas', 'As paredes são grossas por causa do frio.'),
       ],
-      note: 'Falso amigo: grosero é "grosseiro, mal-educado". Pessoa grossa é grosera.',
     }),
     s('delgado', 'adjective', {
       definition: 'que pesa poco, no gordo; también, fino',
@@ -291,7 +283,6 @@ export const phase22: Phase = {
         x('Usa un hilo más ____.', 'delgado', 'Use uma linha mais fina.', 'i'),
         x('Las modelos son muy ____.', 'delgadas', 'As modelos são muito magras.'),
       ],
-      note: 'Falso amigo: magro, em espanhol, só se usa para carne sem gordura.',
     }),
     s('humilde', 'adjective', {
       definition: 'que no se cree mejor que los demás; también, pobre',
@@ -344,7 +335,6 @@ export const phase22: Phase = {
         x('Las ____ de aquí cuentan historias.', 'telas', 'Os tecidos daqui contam histórias.'),
         x('Esta ____ es muy suave.', 'tela', 'Este tecido é muito macio.'),
       ],
-      note: 'Falso amigo: a tela do celular é pantalla.',
     }),
     s('falda', 'noun', {
       definition: 'prenda de mujer que va de la cintura a las piernas',
@@ -355,7 +345,6 @@ export const phase22: Phase = {
         x('Las cholitas llevan muchas ____ juntas.', 'faldas', 'As cholitas usam muitas saias juntas.'),
         x('Se manchó la ____ de café.', 'falda', 'Manchou a saia de café.', 'pp'),
       ],
-      note: 'Na Argentina e no Uruguai se diz pollera.',
     }),
     s('pantalón', 'noun', {
       definition: 'prenda que cubre las dos piernas',
@@ -396,7 +385,6 @@ export const phase22: Phase = {
         x('Mi abrigo tiene seis ____.', 'bolsillos', 'Meu casaco tem seis bolsos.'),
         x('Saca las manos de los ____.', 'bolsillos', 'Tire as mãos dos bolsos.', 'i'),
       ],
-      note: 'Falso amigo em dupla: bolso, em espanhol, é a bolsa; o bolso da calça é bolsillo.',
     }),
     s('botón', 'noun', {
       definition: 'pieza redonda para cerrar una camisa; también, lo que apretamos en una máquina',
@@ -417,7 +405,6 @@ export const phase22: Phase = {
         x('Los ____ de colores forman un cóndor.', 'hilos', 'Os fios coloridos formam um condor.'),
         x('Perdí el ____ de la conversación.', 'hilo', 'Perdi o fio da conversa.', 'pp'),
       ],
-      note: 'Linha de costura é hilo; linha no papel ou de ônibus é línea.',
     }),
     s('madera', 'noun', {
       definition: 'material que viene de los árboles',
@@ -448,7 +435,6 @@ export const phase22: Phase = {
         x('No tengo ____ para el taxi, che.', 'plata', 'Não tenho grana para o táxi, cara.'),
         x('La ____ viene de las minas de Potosí.', 'plata', 'A prata vem das minas de Potosí.'),
       ],
-      note: 'Em quase toda a América do Sul, plata é o jeito comum de dizer "dinheiro".',
     }),
     s('papel', 'noun', {
       definition: 'material fino para escribir',
@@ -519,7 +505,6 @@ export const phase22: Phase = {
         x('Compro los huevos en la ____.', 'granja', 'Compro os ovos na granja.'),
         x('Hay dos ____ junto al camino.', 'granjas', 'Tem duas fazendas ao lado da estrada.'),
       ],
-      note: 'A fazenda grande de gado muda de nome: estancia (Argentina, Uruguai), hacienda, rancho, finca.',
     }),
     s('tradición', 'noun', {
       definition: 'costumbre que pasa de padres a hijos',

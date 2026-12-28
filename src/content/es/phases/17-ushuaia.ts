@@ -22,7 +22,6 @@ export const phase17: Phase = {
         x('No ____ la caja de arriba.', 'alcanzo', 'Não alcanço a caixa de cima.'),
         x('La nieve ____ un metro en julio.', 'alcanza', 'A neve alcança um metro em julho.'),
       ],
-      note: 'Na América Latina, alcanza também é "é suficiente": el dinero no alcanza.',
     }),
     s('abandonar', 'verb', {
       definition: 'dejar un lugar o a alguien para siempre',
@@ -54,7 +53,6 @@ export const phase17: Phase = {
         x('Nosotros ____ a pie.', 'continuamos', 'Nós continuamos a pé.'),
         x('La tormenta ____ toda la noche.', 'continuó', 'A tempestade continuou a noite toda.', 'pp'),
       ],
-      note: 'Repare no acento: continúo, continúas, continúa.',
     }),
     s('resistir', 'verb', {
       definition: 'no caer ante algo difícil',
@@ -127,7 +125,6 @@ export const phase17: Phase = {
         x('El zorro ____ cuando oye pasos.', 'huye', 'A raposa foge quando ouve passos.'),
         x('Yo no ____ de mis problemas.', 'huyo', 'Eu não fujo dos meus problemas.'),
       ],
-      note: 'Entra um y: huyo, huyes, huye. Como construir.',
     }),
     s('robar', 'verb', {
       definition: 'tomar lo que es de otro sin permiso',
@@ -223,7 +220,6 @@ export const phase17: Phase = {
         x('El viento ____ me corta la cara.', 'helado', 'O vento gelado corta o meu rosto.'),
         x('El agua del canal está ____.', 'helada', 'A água do canal está gelada.'),
       ],
-      note: 'O substantivo el helado é "sorvete": un helado de limón.',
     }),
     s('culpable', 'adjective', {
       definition: 'que hizo algo malo',
@@ -299,7 +295,6 @@ export const phase17: Phase = {
         x('Las aguas del canal están ____.', 'quietas', 'As águas do canal estão paradas.'),
         x('Mi hijo no está ____ ni un minuto.', 'quieto', 'Meu filho não fica quieto nem um minuto.'),
       ],
-      note: 'É "sem se mexer". Quieto de "calado" é callado.',
     }),
     s('falso', 'adjective', {
       definition: 'que no es verdad',
@@ -425,7 +420,6 @@ export const phase17: Phase = {
         x('Los guardias llevaban ____.', 'armas', 'Os guardas usavam armas.', 'im'),
         x('Su mejor ____ es la palabra.', 'arma', 'A melhor arma dele é a palavra.'),
       ],
-      note: 'É feminina, mas no singular leva el: el arma, las armas.',
     }),
     s('aventura', 'noun', {
       definition: 'viaje o experiencia con emoción y peligro',
@@ -457,7 +451,6 @@ export const phase17: Phase = {
         x('La gente del ____ habla diferente.', 'norte', 'O pessoal do norte fala diferente.'),
         x('El viento del ____ trae calor.', 'norte', 'O vento do norte traz calor.'),
       ],
-      note: 'No hemisfério sul o frio vem do sul: é o contrário dos filmes americanos.',
     }),
     s('sur', 'noun', {
       definition: 'punto contrario al norte',
@@ -480,7 +473,6 @@ export const phase17: Phase = {
         x('Al ____ están los Andes.', 'oeste', 'A oeste ficam os Andes.'),
         x('Vi una película del ____.', 'Oeste', 'Vi um filme de faroeste.', 'pp'),
       ],
-      note: 'Leste é este, igual ao pronome: el Este de España.',
     }),
     s('testigo', 'noun', {
       definition: 'persona que vio lo que pasó',
@@ -491,7 +483,6 @@ export const phase17: Phase = {
         x('No hay ____ del accidente.', 'testigos', 'Não há testemunhas do acidente.'),
         x('Mi hermana fue ____ en mi boda.', 'testigo', 'Minha irmã foi testemunha no meu casamento.', 'pp'),
       ],
-      note: 'Vale para homem e mulher: el testigo, la testigo.',
     }),
     s('mentira', 'noun', {
       definition: 'lo que decimos cuando no decimos la verdad',
@@ -544,7 +535,6 @@ export const phase17: Phase = {
         x('El ____ de la estufa es agradable.', 'calor', 'O calor do aquecedor é agradável.'),
         x('Tengo ____, abre la ventana.', 'calor', 'Estou com calor, abra a janela.'),
       ],
-      note: 'Tengo calor (eu), hace calor (o tempo). Estoy caliente, para pessoa, tem duplo sentido: evite.',
     }),
   ],
 }

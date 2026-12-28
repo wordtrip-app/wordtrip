@@ -18,7 +18,6 @@ export const nazcaTalk: Pick<Phase, 'phrases'> = {
       definitionPt: 'Você ia tirar uma foto das linhas de Nazca.',
       translationPt: 'Fiquei sem bateria', english: 'My phone died', topics: ['communication'],
       example: { text: 'No te llamé porque se me acabó la ____.', answer: 'batería', wrong: ['baterías', 'botella', 'bandera'], pt: 'Não liguei porque fiquei sem bateria.' },
-      note: 'Se me acabó = "acabou-se para mim", sem culpa: se me perdió, se me cayó, se me olvidó.',
     }),
     p('Me mareo', {
       definition: 'lo que dices cuando el avión o el barco te hace sentir mal',
@@ -31,7 +30,6 @@ export const nazcaTalk: Pick<Phase, 'phrases'> = {
       definitionPt: 'Você está sozinho com o seu motorhome e o deserto.',
       translationPt: 'Você tira uma foto minha?', english: 'Can you take my picture?', topics: ['communication', 'hobbies'],
       example: { text: 'Perdón, ¿me ____ una foto con el desierto?', answer: 'sacas', wrong: ['sacamos', 'sales', 'secas'], pt: 'Com licença, você tira uma foto minha com o deserto?' },
-      note: 'Sacar ou tomar una foto. Tirar em espanhol é jogar fora!',
     }),
     p('¿Quién sabe?', {
       definition: 'lo que dices cuando nadie conoce la respuesta',

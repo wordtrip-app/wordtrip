@@ -32,7 +32,6 @@ export const phase15: Phase = {
         x('El peluquero me ____ demasiado el pelo.', 'cortó', 'O cabeleireiro cortou demais o meu cabelo.', 'pp'),
         x('____ el pan en ocho partes.', 'Corta', 'Corte o pão em oito partes.', 'i'),
       ],
-      note: 'Corte! no telefone: se cortó (caiu a ligação).',
     }),
     s('cocinar', 'verb', {
       definition: 'preparar la comida con fuego',
@@ -64,7 +63,6 @@ export const phase15: Phase = {
         x('Yo ____ el vino antes de beberlo.', 'huelo', 'Eu cheiro o vinho antes de beber.'),
         x('La bodega ____ a madera.', 'olía', 'A adega cheirava a madeira.', 'im'),
       ],
-      note: 'Muda para hue-: huelo, hueles, huele; mas olemos. Com a: huele a pan.',
     }),
     s('mezclar', 'verb', {
       definition: 'poner juntas varias cosas diferentes',
@@ -86,7 +84,6 @@ export const phase15: Phase = {
         x('Yo te ____ en el hotel a las seis.', 'recojo', 'Eu te busco no hotel às seis.'),
         x('El camarero ____ los platos.', 'recogió', 'O garçom recolheu os pratos.', 'pp'),
       ],
-      note: 'Serve para fruta, para arrumar a mesa e para ir buscar alguém.',
     }),
     s('producir', 'verb', {
       definition: 'hacer algo para vender o usar',
@@ -118,7 +115,6 @@ export const phase15: Phase = {
         x('A mis hijas les ____ las uvas.', 'encantan', 'Minhas filhas adoram uvas.'),
         x('Nos ____ la visita a la bodega.', 'encantó', 'Adoramos a visita à adega.', 'pp'),
       ],
-      note: 'Funciona como gustar: me encanta el queso, me encantan los quesos. Encantado! = muito prazer!',
     }),
     s('echar', 'verb', {
       definition: 'poner un líquido u otra cosa en un lugar',
@@ -129,7 +125,6 @@ export const phase15: Phase = {
         x('Mi abuela ____ vino a todas las salsas.', 'echaba', 'Minha avó punha vinho em todos os molhos.', 'im'),
         x('____ más agua a la sopa.', 'Echa', 'Ponha mais água na sopa.', 'i'),
       ],
-      note: 'Verbo-coringa: echar de menos (sentir saudade), echar una mano (dar uma mão), echar a alguien (expulsar).',
     }),
     s('quemar', 'verb', {
       definition: 'hacer daño con fuego o calor',
@@ -150,7 +145,6 @@ export const phase15: Phase = {
         x('¿Qué ____ ustedes en Brasil?', 'desayunan', 'O que vocês comem no café da manhã no Brasil?'),
         x('Hoy no he ____.', 'desayunado', 'Hoje não tomei café da manhã.', 'pf'),
       ],
-      note: 'Um verbo só para "tomar café da manhã". Nada de tomar café, que é só o cafezinho.',
     }),
     s('almorzar', 'verb', {
       definition: 'comer al mediodía',
@@ -161,7 +155,6 @@ export const phase15: Phase = {
         x('Yo ____ en la oficina.', 'almuerzo', 'Eu almoço no escritório.'),
         x('El domingo ____ con mis suegros.', 'almorzamos', 'No domingo almoçamos com meus sogros.'),
       ],
-      note: 'O o vira ue: almuerzo. Na Espanha se diz mais comer para o almoço.',
     }),
     s('alimentar', 'verb', {
       definition: 'dar de comer',
@@ -202,7 +195,6 @@ export const phase15: Phase = {
         x('La casa está ____ pintada.', 'recién', 'A casa está recém-pintada.'),
         x('____ llego del trabajo.', 'Recién', 'Acabei de chegar do trabalho.'),
       ],
-      note: 'Na América do Sul, recién sozinho é "acabei de": recién llegué.',
     }),
     s('totalmente', 'adverb', {
       definition: 'del todo, al cien por cien',
@@ -310,7 +302,6 @@ export const phase15: Phase = {
         x('La lista de la compra está ____.', 'completa', 'A lista de compras está completa.'),
         x('El hotel está ____ hasta el domingo.', 'completo', 'O hotel está lotado até domingo.'),
       ],
-      note: 'Na porta do hotel, Completo quer dizer "lotado".',
     }),
     s('crudo', 'adjective', {
       definition: 'que no pasó por el fuego',
@@ -351,7 +342,6 @@ export const phase15: Phase = {
         x('Pon seis ____ en la mesa.', 'copas', 'Ponha seis taças na mesa.', 'i'),
         x('Argentina ganó la ____ del Mundo en 2022.', 'Copa', 'A Argentina ganhou a Copa do Mundo em 2022.', 'pp'),
       ],
-      note: 'Copo é vaso; taça é copa. Ir de copas = sair para beber.',
     }),
     s('vaso', 'noun', {
       definition: 'objeto de cristal o plástico para beber agua',
@@ -362,7 +352,6 @@ export const phase15: Phase = {
         x('Los ____ limpios están arriba.', 'vasos', 'Os copos limpos estão em cima.'),
         x('Bebe la leche en un ____ azul.', 'vaso', 'Bebe o leite em um copo azul.'),
       ],
-      note: 'Falso amigo: vaso de planta é maceta; de flor cortada, florero. O vaso sanitário é inodoro.',
     }),
     s('botella', 'noun', {
       definition: 'objeto de cristal o plástico que guarda líquidos',
@@ -393,7 +382,6 @@ export const phase15: Phase = {
         x('Los ____ van a la derecha del plato.', 'cuchillos', 'As facas vão à direita do prato.'),
         x('Trae un ____ para el queso.', 'cuchillo', 'Traga uma faca para o queijo.', 'i'),
       ],
-      note: 'Garfo é tenedor, colher é cuchara. Falso amigo: garfio é "gancho".',
     }),
     s('queso', 'noun', {
       definition: 'alimento que se hace con leche',
@@ -434,7 +422,6 @@ export const phase15: Phase = {
         x('El ____ de oliva de aquí es excelente.', 'aceite', 'O azeite de oliva daqui é excelente.'),
         x('Esta tienda vende ____ y vinagres.', 'aceites', 'Esta loja vende azeites e vinagres.'),
       ],
-      note: 'Falso amigo: aceite é "óleo" ou "azeite". O verbo "aceito" é acepto.',
     }),
     s('sal', 'noun', {
       definition: 'polvo blanco que viene del mar y da sabor',
@@ -445,7 +432,6 @@ export const phase15: Phase = {
         x('Esta pasta no tiene ____.', 'sal', 'Esta massa não tem sal.'),
         x('Demasiada ____ es mala para el corazón.', 'sal', 'Sal demais faz mal ao coração.'),
       ],
-      note: 'Em espanhol é feminina: la sal. O mesmo com la leche (o leite) e la miel (o mel).',
     }),
     s('fruta', 'noun', {
       definition: 'manzana, uva, naranja o plátano, por ejemplo',
@@ -476,7 +462,6 @@ export const phase15: Phase = {
         x('Hago un pastel con seis ____.', 'manzanas', 'Faço uma torta com seis maçãs.'),
         x('Una ____ al día es muy sana.', 'manzana', 'Uma maçã por dia é muito saudável.'),
       ],
-      note: 'Também é "quarteirão" na Espanha e no Uruguai: dar la vuelta a la manzana.',
     }),
     s('almuerzo', 'noun', {
       definition: 'comida del mediodía',
@@ -517,7 +502,6 @@ export const phase15: Phase = {
         x('El bebé llora de ____.', 'hambre', 'O bebê chora de fome.'),
         x('Volvieron de la montaña muertos de ____.', 'hambre', 'Voltaram da montanha mortos de fome.', 'pp'),
       ],
-      note: 'Com tener: tengo hambre. É feminina: mucha hambre, embora se diga el hambre.',
     }),
     s('sed', 'noun', {
       definition: 'ganas de beber',
@@ -528,7 +512,6 @@ export const phase15: Phase = {
         x('El perro tiene ____, ponle agua.', 'sed', 'O cachorro está com sede, ponha água para ele.'),
         x('Correr me da mucha ____.', 'sed', 'Correr me dá muita sede.'),
       ],
-      note: 'Sede de empresa também existe: la sede. E sed é ainda o imperativo de ser, bem raro.',
     }),
     s('sabor', 'noun', {
       definition: 'lo que notamos en la boca al comer',
@@ -539,7 +522,6 @@ export const phase15: Phase = {
         x('¿Qué ____ de empanada hay?', 'sabores', 'Que sabores de empanada tem?'),
         x('El ____ del ajo es muy fuerte.', 'sabor', 'O sabor do alho é muito forte.'),
       ],
-      note: 'Sabor a: helado con sabor a limón.',
     }),
   ],
 }

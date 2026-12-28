@@ -132,6 +132,8 @@ export const SPANISH_EDITS: Record<string, [from: string, to: string][]> = {
   ],
 }
 
+const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em poucas linhas o que engana quem fala português, com no máximo um quadro de exemplos para ouvir (🔊 e 🐢). Está nas cidades 1 a 24; nos outros cards, a dica 💬 fica em **Mais sobre a palavra**. Começa fechada: toque no título para abrir. O próximo card vem do jeito que você deixou.'
+
 /** A topic of the manual as the Spanish course shows it. */
 export function inSpanish(topic: ManualTopic): ManualTopic {
   const own = SPANISH_TOPICS[topic.id]
@@ -140,7 +142,7 @@ export function inSpanish(topic: ManualTopic): ManualTopic {
   const edit = (text: string) => edits.reduce((t, [from, to]) => t.replace(from, to), text)
   return {
     ...topic,
-    bullets: topic.bullets.map(edit),
+    bullets: [...topic.bullets.map(edit), ...(topic.id === 'card' ? [EXPLANATION] : [])],
     ...(topic.sections && { sections: topic.sections.map((s) => ({ ...s, bullets: s.bullets.map(edit) })) }),
   }
 }

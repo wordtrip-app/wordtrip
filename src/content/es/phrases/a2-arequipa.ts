@@ -24,7 +24,6 @@ export const arequipaTalk: Pick<Phase, 'phrases'> = {
       definitionPt: 'O despertador toca às quatro pela quinta vez.',
       translationPt: 'Estou farto', english: 'I\'m fed up', topics: ['feelings'],
       example: { text: '¡Basta de ruido! Estoy ____.', answer: 'harto', wrong: ['alto', 'hartos', 'hasta'], pt: 'Chega de barulho! Estou farto.' },
-      note: 'Mulher diz harta. Com de: estoy harto de esperar.',
     }),
     p('¡Qué vergüenza!', {
       definition: 'lo que dices cuando todos te ven hacer algo tonto',

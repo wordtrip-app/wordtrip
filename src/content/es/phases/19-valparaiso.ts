@@ -33,7 +33,6 @@ export const phase19: Phase = {
         x('Yo no sé ____ manos.', 'dibujar', 'Eu não sei desenhar mãos.', 'inf'),
         x('De niño ____ en todos los cuadernos.', 'dibujaba', 'Quando criança eu desenhava em todos os cadernos.', 'im'),
       ],
-      note: 'Falso amigo: diseñar é "projetar" (design). Desenho é dibujo.',
     }),
     s('inventar', 'verb', {
       definition: 'crear algo nuevo con la cabeza',
@@ -55,7 +54,6 @@ export const phase19: Phase = {
         x('La cantante ____ su vida a la música.', 'dedicó', 'A cantora dedicou a vida à música.', 'pp'),
         x('Yo me ____ a restaurar muebles.', 'dedico', 'Eu trabalho restaurando móveis.'),
       ],
-      note: '¿A qué te dedicas? = o que você faz (profissão)?',
     }),
     s('expresar', 'verb', {
       definition: 'decir o mostrar lo que sentimos',
@@ -126,7 +124,6 @@ export const phase19: Phase = {
         x('¿Te ____ los museos?', 'interesan', 'Você se interessa por museus?'),
         x('A Diego no le ____ la poesía.', 'interesaba', 'O Diego não se interessava por poesia.', 'im'),
       ],
-      note: 'Funciona como gustar: me interesa el arte, me interesan los libros.',
     }),
     s('admirar', 'verb', {
       definition: 'mirar o pensar en alguien con mucho respeto',
@@ -258,7 +255,6 @@ export const phase19: Phase = {
         x('Tengo el ojo ____ por el golpe.', 'morado', 'Estou com o olho roxo por causa da pancada.'),
         x('Se pintó las uñas ____.', 'moradas', 'Pintou as unhas de roxo.', 'pp'),
       ],
-      note: 'Falso amigo: a morada (casa) é vivienda ou hogar.',
     }),
     s('romántico', 'adjective', {
       definition: 'que habla de amor',
@@ -300,7 +296,6 @@ export const phase19: Phase = {
         x('Estoy ____, ¿jugamos a algo?', 'aburrido', 'Estou entediado, vamos jogar alguma coisa?'),
         x('Los domingos de lluvia son ____.', 'aburridos', 'Os domingos de chuva são chatos.'),
       ],
-      note: 'Ser aburrido é "ser chato"; estar aburrido é "estar entediado". Falso amigo: aborrecido (bravo) é enojado.',
     }),
     s('bello', 'adjective', {
       definition: 'muy bonito',
@@ -322,7 +317,6 @@ export const phase19: Phase = {
         x('Cada cerro tiene sus ____.', 'colores', 'Cada morro tem as suas cores.'),
         x('El ____ del mar cambia por la tarde.', 'color', 'A cor do mar muda à tarde.'),
       ],
-      note: 'Em espanhol é masculino: el color.',
     }),
     s('arte', 'noun', {
       definition: 'la pintura, la música o el teatro, por ejemplo',
@@ -333,7 +327,6 @@ export const phase19: Phase = {
         x('Estudio ____ en Valparaíso.', 'arte', 'Estudo arte em Valparaíso.'),
         x('Cocinar bien es un ____.', 'arte', 'Cozinhar bem é uma arte.'),
       ],
-      note: 'No singular é masculino (el arte); no plural, feminino (las bellas artes).',
     }),
     s('artista', 'noun', {
       definition: 'persona que pinta, canta o actúa',
@@ -364,7 +357,6 @@ export const phase19: Phase = {
         x('Hay ____ en las escaleras.', 'pinturas', 'Tem pinturas nas escadas.'),
         x('Necesito ____ azul para la puerta.', 'pintura', 'Preciso de tinta azul para a porta.'),
       ],
-      note: 'Tinta de parede é pintura; tinta, em espanhol, é a da caneta.',
     }),
     s('cuadro', 'noun', {
       definition: 'obra que ponemos en la pared',
@@ -375,7 +367,6 @@ export const phase19: Phase = {
         x('Los ____ del pasillo son de mi tía.', 'cuadros', 'Os quadros do corredor são da minha tia.'),
         x('El ____ está torcido.', 'cuadro', 'O quadro está torto.'),
       ],
-      note: 'A lousa da escola é pizarra. A equipe (quadro de futebol) também pode ser cuadro no Uruguai.',
     }),
     s('dibujo', 'noun', {
       definition: 'figura hecha con lápiz',
@@ -416,7 +407,6 @@ export const phase19: Phase = {
         x('El ____ termina con una boda.', 'cuento', 'O conto termina com um casamento.'),
         x('Leo un ____ cada noche.', 'cuento', 'Leio um conto toda noite.'),
       ],
-      note: 'Contar cuentos também é "inventar desculpas".',
     }),
     s('novela', 'noun', {
       definition: 'libro largo que cuenta una historia',
@@ -427,7 +417,6 @@ export const phase19: Phase = {
         x('Escribe ____ de misterio.', 'novelas', 'Escreve romances de mistério.'),
         x('Mi abuela no se pierde la ____ de las ocho.', 'novela', 'Minha avó não perde a novela das oito.'),
       ],
-      note: 'O livro que chamamos de "romance" é novela. Romance, em espanhol, é namoro.',
     }),
     s('escritor', 'noun', {
       definition: 'persona que hace libros',
@@ -489,7 +478,6 @@ export const phase19: Phase = {
         x('La banda tiene dos ____ eléctricas.', 'guitarras', 'A banda tem duas guitarras elétricas.'),
         x('Aprendí ____ con mi tío.', 'guitarra', 'Aprendi violão com o meu tio.', 'pp'),
       ],
-      note: 'Violão é guitarra; a do rock é guitarra eléctrica. Falso amigo: violón é "contrabaixo".',
     }),
     s('imagen', 'noun', {
       definition: 'foto o figura de algo',

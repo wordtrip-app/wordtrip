@@ -1,4 +1,5 @@
 import type { CourseContent } from '../course.ts'
+import { EXPLANATIONS } from './explanations/index.ts'
 import { packs } from './packs/index.ts'
 import { wildcards } from './wildcards/index.ts'
 import { spanishCities } from './journey.ts'
@@ -96,4 +97,4 @@ const phases = [
   phase71, phase72, phase73, phase74, phase75, phase76, phase77, phase78, phase79, phase80,
 ]
 
-export const course: CourseContent = { phases, cities: spanishCities, packs, wildcards, extraExamples: {} }
+export const course: CourseContent = { phases, cities: spanishCities, packs, wildcards, extraExamples: {}, explanations: EXPLANATIONS }

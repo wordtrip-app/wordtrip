@@ -306,7 +306,7 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   do idioma e Ajustes avisa.
 - Sotaque principal (US ou UK) decide o áudio e o IPA principal; o outro fica em "Mais sobre a palavra".
 - O italiano tem um sotaque só: a escolha e a segunda pronúncia não aparecem ([13-italiano.md](13-italiano.md)).
-- No francês e no italiano, a nota de uso dá lugar ao retrátil "💬 Explicação", logo abaixo do Significado ([12-frances.md](12-frances.md)). No inglês também, em todos os cards do mapa, da lojinha e das Palavras-coringa ([08-conteudo.md](08-conteudo.md)). Em todos os idiomas o retrátil vem fechado na primeira vez, e depois cada card vem do jeito que o aluno deixou o anterior.
+- No francês e no italiano, a nota de uso dá lugar ao retrátil "💬 Explicação", logo abaixo do Significado ([12-frances.md](12-frances.md)). No inglês também, em todos os cards do mapa, da lojinha e das Palavras-coringa ([08-conteudo.md](08-conteudo.md)), e no espanhol nas cidades 1 a 24 ([11-espanhol.md](11-espanhol.md)); os outros cards do espanhol seguem com a nota. Em todos os idiomas o retrátil vem fechado na primeira vez, e depois cada card vem do jeito que o aluno deixou o anterior.
 
 ## Tempo ativo e pomodoro
 

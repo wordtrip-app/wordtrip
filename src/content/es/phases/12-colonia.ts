@@ -24,7 +24,6 @@ export const phase12: Phase = {
         x('La empresa ____ el paquete mañana.', 'envía', 'A empresa envia o pacote amanhã.'),
         x('¿Me puedes ____ la dirección?', 'enviar', 'Você pode me enviar o endereço?', 'inf'),
       ],
-      note: 'Repare no acento: envío, envías, envía.',
     }),
     s('despedirse', 'verb', {
       definition: 'decir adiós',
@@ -36,7 +35,6 @@ export const phase12: Phase = {
         x('Yo me ____ siempre con un abrazo.', 'despido', 'Eu sempre me despeço com um abraço.'),
         x('Mi abuela se ____ desde el balcón.', 'despide', 'Minha avó se despede da varanda.'),
       ],
-      note: 'Sem o pronome, despedir é "demitir": lo despiden (vão demiti-lo).',
     }),
     s('extrañar', 'verb', {
       definition: 'sentir tristeza porque alguien no está',
@@ -47,7 +45,6 @@ export const phase12: Phase = {
         x('¿Tú ____ a tus amigos de Brasil?', 'extrañas', 'Você sente saudade dos seus amigos do Brasil?'),
         x('Los niños ____ a su perro.', 'extrañan', 'As crianças sentem saudade do cachorro.'),
       ],
-      note: 'É o "ter saudade" da América Latina: te extraño. Na Espanha: te echo de menos.',
     }),
     s('soñar', 'verb', {
       definition: 'ver historias en la mente al dormir; también, desear mucho algo',
@@ -58,7 +55,6 @@ export const phase12: Phase = {
         x('Mi hijo ____ que vuela.', 'sueña', 'Meu filho sonha que voa.'),
         x('¿Con qué ____ los perros?', 'sueñan', 'Com o que os cachorros sonham?'),
       ],
-      note: 'Pede con: sueño contigo (sonho com você), sueño con ser médico.',
     }),
     s('mover', 'verb', {
       definition: 'cambiar algo de lugar',
@@ -120,7 +116,6 @@ export const phase12: Phase = {
         x('Me ____ una carta para ganar.', 'falta', 'Falta uma carta para eu ganhar.'),
         x('¿Quién ____? Somos nueve y no diez.', 'falta', 'Quem está faltando? Somos nove e não dez.'),
       ],
-      note: 'Hace falta = é preciso: hace falta paciencia.',
     }),
     s('devolver', 'verb', {
       definition: 'dar otra vez algo a su dueño',
@@ -143,7 +138,6 @@ export const phase12: Phase = {
         x('El gato ____ abrir la puerta.', 'intenta', 'O gato tenta abrir a porta.'),
         x('¿Por qué no lo ____ tú otra vez?', 'intentas', 'Por que você não tenta de novo?'),
       ],
-      note: 'Diferente de tratar, não leva de: intento dormir, trato de dormir.',
     }),
     s('cualquiera', 'adjective', {
       definition: 'no importa cuál o quién',
@@ -154,7 +148,6 @@ export const phase12: Phase = {
         x('Puedes llamar a ____ hora.', 'cualquier', 'Você pode ligar a qualquer hora.', 'p', { wrong: ['ninguna', 'algún', 'todas'] }),
         x('____ puede aprender a nadar.', 'Cualquiera', 'Qualquer um pode aprender a nadar.', 'p', { wrong: ['Alguno', 'Ambos', 'Varios'] }),
       ],
-      note: 'Antes de substantivo, encurta nos dois gêneros: cualquier día, cualquier hora.',
     }),
     s('según', 'preposition', {
       definition: 'de acuerdo con lo que alguien dice',
@@ -185,7 +178,6 @@ export const phase12: Phase = {
         x('____ volvamos a vernos.', 'Ojalá', 'Tomara que a gente se veja de novo.', 'p', { wrong: ['Adiós', 'Hola', 'Gracias'] }),
         x('—¿Vienes en verano? —¡____!', 'Ojalá', '— Você vem no verão? — Tomara!', 'p', { wrong: ['Hola', 'Adiós', 'Perdón'] }),
       ],
-      note: 'É parente do nosso "oxalá". Pede o verbo no subjuntivo: ojalá llueva, ojalá venga.',
     }),
     s('triste', 'adjective', {
       definition: 'que tiene ganas de llorar',
@@ -229,7 +221,6 @@ export const phase12: Phase = {
         x('La novia está muy ____.', 'nerviosa', 'A noiva está muito nervosa.'),
         x('Los perros están ____ por los truenos.', 'nerviosos', 'Os cachorros estão nervosos por causa dos trovões.'),
       ],
-      note: 'É "ansioso", mais do que "bravo". Bravo é enojado (América Latina) ou enfadado (Espanha).',
     }),
     s('serio', 'adjective', {
       definition: 'que no ríe ni hace bromas; también, importante',
@@ -241,7 +232,6 @@ export const phase12: Phase = {
         x('Es un problema ____.', 'serio', 'É um problema sério.'),
         x('¿Por qué estás tan ____, Carla?', 'seria', 'Por que você está tão séria, Carla?'),
       ],
-      note: '¿En serio? = sério?',
     }),
     s('ocupado', 'adjective', {
       definition: 'que tiene mucho que hacer; también, que alguien ya usa',
@@ -263,7 +253,6 @@ export const phase12: Phase = {
         x('La cena está ____.', 'lista', 'O jantar está pronto.'),
         x('Tu perro es muy ____.', 'listo', 'Seu cachorro é muito esperto.'),
       ],
-      note: 'Muda com o verbo: estar listo é "estar pronto"; ser listo é "ser esperto".',
     }),
     s('oscuro', 'adjective', {
       definition: 'con poca luz',
@@ -297,7 +286,6 @@ export const phase12: Phase = {
         x('¡Qué historia tan ____!', 'extraña', 'Que história estranha!'),
         x('Aquí las noches son ____ y bellas.', 'extrañas', 'Aqui as noites são estranhas e belas.'),
       ],
-      note: 'O sinônimo raro engana: em espanhol, raro é quase sempre "esquisito".',
     }),
     s('tonto', 'adjective', {
       definition: 'que piensa poco o hace cosas sin sentido',
@@ -309,7 +297,6 @@ export const phase12: Phase = {
         x('Es una pregunta ____, pero la hago.', 'tonta', 'É uma pergunta boba, mas vou fazer.'),
         x('Me río con chistes ____.', 'tontos', 'Eu rio de piadas bobas.'),
       ],
-      note: 'Falso amigo: tonto não é "com tontura", que é mareado.',
     }),
     s('faro', 'noun', {
       definition: 'torre con luz que guía a los barcos',
@@ -320,7 +307,6 @@ export const phase12: Phase = {
         x('Subo al ____ para ver el río.', 'faro', 'Subo no farol para ver o rio.'),
         x('En esta costa hay tres ____.', 'faros', 'Nesta costa tem três faróis.'),
       ],
-      note: 'O farol de trânsito é semáforo; os do carro também são faros.',
     }),
     s('luna', 'noun', {
       definition: 'lo que brilla en el cielo de noche, unas veces redondo y otras no',
@@ -331,7 +317,6 @@ export const phase12: Phase = {
         x('Júpiter tiene muchas ____.', 'lunas', 'Júpiter tem muitas luas.'),
         x('Los lobos cantan a la ____.', 'luna', 'Os lobos cantam para a lua.'),
       ],
-      note: 'Luna de miel = lua de mel.',
     }),
     s('cielo', 'noun', {
       definition: 'lo que vemos arriba, azul de día y negro de noche',
@@ -362,7 +347,6 @@ export const phase12: Phase = {
         x('Mi ____ es conocer Toledo.', 'sueño', 'Meu sonho é conhecer Toledo.'),
         x('Cuenta sus ____ en un cuaderno.', 'sueños', 'Conta os sonhos em um caderno.'),
       ],
-      note: 'A mesma palavra vale para "sonho" e "sono": tengo un sueño, tengo sueño.',
     }),
     s('recuerdo', 'noun', {
       definition: 'algo del pasado que tenemos en la mente; también, objeto que traemos de un viaje',
@@ -373,7 +357,6 @@ export const phase12: Phase = {
         x('Compro un ____ para mi hermana.', 'recuerdo', 'Compro uma lembrança para a minha irmã.'),
         x('Mi primer ____ es del mar.', 'recuerdo', 'Minha primeira lembrança é do mar.'),
       ],
-      note: 'Recuerdos a tu familia = lembranças à sua família.',
     }),
     s('abrazo', 'noun', {
       definition: 'acción de rodear a alguien con los brazos',
@@ -384,7 +367,6 @@ export const phase12: Phase = {
         x('Los ____ de mi abuela curan todo.', 'abrazos', 'Os abraços da minha avó curam tudo.'),
         x('Un ____ y hasta pronto.', 'abrazo', 'Um abraço e até logo.'),
       ],
-      note: 'Un abrazo fecha mensagem entre amigos, como em português.',
     }),
     s('sonrisa', 'noun', {
       definition: 'gesto de la boca cuando estamos contentos',
@@ -405,7 +387,6 @@ export const phase12: Phase = {
         x('Mi hijo no tiene ____ a la oscuridad.', 'miedo', 'Meu filho não tem medo do escuro.'),
         x('En el diario cuenta sus ____.', 'miedos', 'No diário conta os seus medos.'),
       ],
-      note: 'Dar miedo = assustar: me dan miedo las arañas.',
     }),
     s('suerte', 'noun', {
       definition: 'lo que tiene quien gana la lotería',
@@ -416,7 +397,6 @@ export const phase12: Phase = {
         x('Qué ____ tienes con el tiempo.', 'suerte', 'Que sorte você tem com o tempo.'),
         x('El trece me da mala ____.', 'suerte', 'O treze me dá azar.'),
       ],
-      note: 'Azar é mala suerte. Falso amigo: azar, em espanhol, é "acaso".',
     }),
     s('fin', 'noun', {
       definition: 'parte última de algo',
@@ -428,7 +408,6 @@ export const phase12: Phase = {
         x('El ____ de semana viajamos.', 'fin', 'No fim de semana viajamos.'),
         x('Trabajo dos ____ de semana al mes.', 'fines', 'Trabalho dois fins de semana por mês.'),
       ],
-      note: 'Por fin = até que enfim! Al fin y al cabo = afinal de contas.',
     }),
     s('principio', 'noun', {
       definition: 'primera parte de algo',
@@ -450,7 +429,6 @@ export const phase12: Phase = {
         x('Mudarme fue un gran ____.', 'cambio', 'Mudar de casa foi uma grande mudança.', 'pp'),
         x('No me gustan los ____ de planes.', 'cambios', 'Não gosto de mudanças de planos.'),
       ],
-      note: 'Troco é cambio na Espanha e vuelto em boa parte da América Latina. Casa de cambio = casa de câmbio.',
     }),
     s('carta', 'noun', {
       definition: 'papel que escribimos a alguien; también, lista de platos',
@@ -461,7 +439,6 @@ export const phase12: Phase = {
         x('La ____, por favor.', 'carta', 'O cardápio, por favor.'),
         x('Jugamos a las ____ en el barco.', 'cartas', 'Jogamos cartas no barco.'),
       ],
-      note: 'No restaurante, la carta é o cardápio; el menú costuma ser o prato do dia.',
     }),
     s('mensaje', 'noun', {
       definition: 'texto corto que enviamos a alguien',
@@ -482,7 +459,6 @@ export const phase12: Phase = {
         x('¿Me das tu número de ____?', 'teléfono', 'Você me dá o seu número de telefone?'),
         x('Los ____ deben estar apagados.', 'teléfonos', 'Os telefones devem estar desligados.'),
       ],
-      note: 'Celular é móvil na Espanha e celular na América Latina.',
     }),
     s('salida', 'noun', {
       definition: 'lugar por donde se va hacia fuera',
@@ -515,7 +491,6 @@ export const phase12: Phase = {
         x('Mis ____ se conocieron en un baile.', 'abuelos', 'Meus avós se conheceram em um baile.', 'pp'),
         x('Llevo el reloj de mi ____.', 'abuelo', 'Uso o relógio do meu avô.'),
       ],
-      note: 'O feminino é abuela. Los abuelos são "os avós", o casal.',
     }),
     s('sorpresa', 'noun', {
       definition: 'algo que no esperábamos',

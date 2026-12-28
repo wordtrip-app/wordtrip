@@ -23,7 +23,6 @@ export const phase10: Phase = {
         x('Yo ____ poco, pero me gusta mi trabajo.', 'gano', 'Eu ganho pouco, mas gosto do meu trabalho.'),
         x('Los camareros ____ más en enero.', 'ganan', 'Os garçons ganham mais em janeiro.'),
       ],
-      note: 'Ganhar presente não é ganar: diga me regalaron un libro (ganhei um livro).',
     }),
     s('vender', 'verb', {
       definition: 'dar algo a cambio de dinero',
@@ -35,7 +34,6 @@ export const phase10: Phase = {
         x('Yo ____ mi bicicleta vieja.', 'vendo', 'Eu vendo a minha bicicleta velha.'),
         x('Las tiendas ____ recuerdos muy caros.', 'venden', 'As lojas vendem lembranças muito caras.'),
       ],
-      note: 'Na placa: se vende (vende-se), se alquila (aluga-se).',
     }),
     s('gastar', 'verb', {
       definition: 'usar dinero para pagar algo',
@@ -58,7 +56,6 @@ export const phase10: Phase = {
         x('Los hoteles ____ el doble en verano.', 'cuestan', 'Os hotéis custam o dobro no verão.'),
         x('Va a ____ mucho arreglar el techo.', 'costar', 'Vai custar muito consertar o teto.', 'inf'),
       ],
-      note: 'Me cuesta + verbo = tenho dificuldade para: me cuesta levantarme temprano.',
     }),
     s('valer', 'verb', {
       definition: 'tener un precio o una utilidad',
@@ -70,7 +67,6 @@ export const phase10: Phase = {
         x('Los billetes viejos ya no ____.', 'valen', 'As notas velhas já não valem.'),
         x('¿Cuánto ____ la entrada?', 'vale', 'Quanto custa o ingresso?'),
       ],
-      note: 'Vale, na Espanha, é o "tá bom, combinado": —¿Vamos? —¡Vale!',
     }),
     s('elegir', 'verb', {
       definition: 'tomar una cosa entre varias',
@@ -82,7 +78,6 @@ export const phase10: Phase = {
         x('Mi hija ____ su propia ropa.', 'elige', 'Minha filha escolhe a própria roupa.'),
         x('¿Puedes ____ tú el restaurante?', 'elegir', 'Você pode escolher o restaurante?', 'inf'),
       ],
-      note: 'Yo elijo, com j; tú eliges, él elige, com g. É o "escolher" de todo dia, não só "eleger".',
     }),
     s('mandar', 'verb', {
       definition: 'decir a otro lo que tiene que hacer; también, enviar',
@@ -104,7 +99,6 @@ export const phase10: Phase = {
         x('Mis vecinos nos ____ a un asado.', 'invitan', 'Meus vizinhos nos convidam para um churrasco.'),
         x('Guarda la cartera, hoy ____ yo.', 'invito', 'Guarde a carteira, hoje eu pago.'),
       ],
-      note: 'Quem invita, paga: te invito a un café = eu te pago um café.',
     }),
     s('disfrutar', 'verb', {
       definition: 'pasarlo bien con algo',
@@ -126,7 +120,6 @@ export const phase10: Phase = {
         x('Este jabón ____ todas las manchas.', 'quita', 'Este sabão tira todas as manchas.'),
         x('¿Me ____ tú esta araña del hombro?', 'quitas', 'Você tira esta aranha do meu ombro?'),
       ],
-      note: 'Tirar a roupa é quitarse la ropa. Falso amigo: não é "quitar" uma dívida, que é saldar.',
     }),
     s('prestar', 'verb', {
       definition: 'dar algo a alguien por un tiempo',
@@ -138,7 +131,6 @@ export const phase10: Phase = {
         x('Yo nunca ____ mis libros.', 'presto', 'Eu nunca empresto os meus livros.'),
         x('¿Me ____ tú una toalla?', 'prestas', 'Você me empresta uma toalha?'),
       ],
-      note: 'Pedir emprestado é pedir prestado.',
     }),
     s('saltar', 'verb', {
       definition: 'levantar los pies del suelo con fuerza',
@@ -170,7 +162,6 @@ export const phase10: Phase = {
         x('Che, ____ sabés mucho de fútbol.', 'vos', 'Ei, você sabe muito de futebol.', 'p', { wrong: ['ella', 'yo', 'usted'] }),
         x('Este mate es para ____, Nico.', 'vos', 'Este mate é para você, Nico.', 'p', { wrong: ['mí', 'yo', 'tuyo'] }),
       ],
-      note: 'É para reconhecer, não precisa usar. O verbo perde o ditongo e ganha força no fim: vos tenés, vos podés, vos sos.',
     }),
     s('poco', 'adverb', {
       definition: 'en una cantidad pequeña',
@@ -182,7 +173,6 @@ export const phase10: Phase = {
         x('Aquí llueve ____ en verano.', 'poco', 'Aqui chove pouco no verão.'),
         x('Duermo ____ y trabajo demasiado.', 'poco', 'Durmo pouco e trabalho demais.'),
       ],
-      note: 'Un poco = um pouco. Un poquito = um pouquinho.',
     }),
     s('incluso', 'adverb', {
       definition: 'palabra que añade algo que sorprende',
@@ -205,7 +195,6 @@ export const phase10: Phase = {
         x('Mis primos viven ____, en Australia.', 'allá', 'Meus primos moram lá, na Austrália.'),
         x('Vamos más ____, hay menos gente.', 'allá', 'Vamos mais para lá, tem menos gente.'),
       ],
-      note: 'Na América Latina, acá e allá se ouvem mais do que aquí e allí.',
     }),
     s('caro', 'adjective', {
       definition: 'que cuesta mucho dinero',
@@ -250,7 +239,6 @@ export const phase10: Phase = {
         x('¡Qué ____ estás hoy!', 'guapa', 'Como você está bonita hoje!'),
         x('Los tres hermanos son ____.', 'guapos', 'Os três irmãos são bonitos.'),
       ],
-      note: 'É só para pessoas e muito usado na Espanha; na América Latina se ouve mais lindo ou buen mozo.',
     }),
     s('elegante', 'adjective', {
       definition: 'que viste bien y con buen gusto',
@@ -293,7 +281,6 @@ export const phase10: Phase = {
         x('Me gusta tu pelo ____.', 'corto', 'Gosto do seu cabelo curto.'),
         x('Esta falda es muy ____.', 'corta', 'Esta saia é muito curta.'),
       ],
-      note: 'Gente "baixa" não é corta: diga baja ou de baja estatura.',
     }),
     s('ancho', 'adjective', {
       definition: 'que mide mucho de un lado al otro',
@@ -305,7 +292,6 @@ export const phase10: Phase = {
         x('Estos pantalones son demasiado ____.', 'anchos', 'Esta calça é larga demais.'),
         x('El río es ____ y profundo.', 'ancho', 'O rio é largo e profundo.'),
       ],
-      note: 'O par que mais engana: ancho é "largo"; largo é "comprido".',
     }),
     s('pobre', 'adjective', {
       definition: 'que tiene muy poco dinero',
@@ -317,7 +303,6 @@ export const phase10: Phase = {
         x('Los países más ____ necesitan ayuda.', 'pobres', 'Os países mais pobres precisam de ajuda.'),
         x('El ____ gato está mojado.', 'pobre', 'O pobre gato está molhado.'),
       ],
-      note: 'Antes do substantivo é "coitado": el pobre hombre.',
     }),
     s('divertido', 'adjective', {
       definition: 'que nos hace reír o pasarlo bien',
@@ -350,7 +335,6 @@ export const phase10: Phase = {
         x('Mis ____ empiezan mañana.', 'vacaciones', 'Minhas férias começam amanhã.'),
         x('¡Felices ____!', 'vacaciones', 'Boas férias!'),
       ],
-      note: 'Sempre no plural: las vacaciones. Falso amigo: ferias são feiras.',
     }),
     s('hotel', 'noun', {
       definition: 'edificio donde los viajeros pagan por dormir',
@@ -402,7 +386,6 @@ export const phase10: Phase = {
         x('Hoy no hay ____ para surfear.', 'olas', 'Hoje não tem ondas para surfar.'),
         x('La ____ se lleva el castillo.', 'ola', 'A onda leva o castelo embora.'),
       ],
-      note: 'Soa igualzinho a hola (oi). Só a escrita separa.',
     }),
     s('isla', 'noun', {
       definition: 'tierra con agua por todos los lados',
@@ -423,7 +406,6 @@ export const phase10: Phase = {
         x('En el acuario hay ____ de colores.', 'peces', 'No aquário tem peixes coloridos.'),
         x('Mi hijo quiere un ____ para su cumpleaños.', 'pez', 'Meu filho quer um peixe de aniversário.'),
       ],
-      note: 'Vivo é pez; no prato é pescado. Plural: peces.',
     }),
     s('pescado', 'noun', {
       definition: 'animal del mar en el plato, listo para comer',
@@ -434,7 +416,6 @@ export const phase10: Phase = {
         x('Compramos ____ fresco en el puerto.', 'pescado', 'Compramos peixe fresco no porto.'),
         x('Los ____ están sobre el hielo.', 'pescados', 'Os peixes estão sobre o gelo.'),
       ],
-      note: 'Pez nada no mar; pescado é o que já foi pescado e vai para a panela.',
     }),
     s('camisa', 'noun', {
       definition: 'prenda con botones para la parte de arriba del cuerpo',
@@ -485,7 +466,6 @@ export const phase10: Phase = {
         x('Llevo las ____ del supermercado.', 'bolsas', 'Levo as sacolas do supermercado.'),
         x('Hay fruta en esa ____.', 'bolsa', 'Tem fruta nessa sacola.'),
       ],
-      note: 'Falso amigo: a bolsa de mulher é bolso (Espanha) ou cartera (América do Sul).',
     }),
     s('tienda', 'noun', {
       definition: 'lugar donde venden cosas',
@@ -496,7 +476,6 @@ export const phase10: Phase = {
         x('Las ____ de lujo están en la calle 20.', 'tiendas', 'As lojas de luxo ficam na rua 20.'),
         x('Trabajo en una ____ de juguetes.', 'tienda', 'Trabalho em uma loja de brinquedos.'),
       ],
-      note: 'Barraca de acampar também é tienda (tienda de campaña).',
     }),
     s('tarjeta', 'noun', {
       definition: 'pieza de plástico para pagar',
@@ -527,7 +506,6 @@ export const phase10: Phase = {
         x('Compré los ____ de avión.', 'billetes', 'Comprei as passagens de avião.', 'pp'),
         x('¿Cuánto cuesta el ____ de ida y vuelta?', 'billete', 'Quanto custa a passagem de ida e volta?'),
       ],
-      note: 'Na América Latina a passagem é pasaje ou boleto. Bilhete (recado) é nota.',
     }),
     s('coche', 'noun', {
       definition: 'vehículo de cuatro ruedas para pocas personas',
@@ -539,7 +517,6 @@ export const phase10: Phase = {
         x('Hay ____ de lujo en cada esquina.', 'coches', 'Tem carros de luxo em cada esquina.'),
         x('Vamos en ____ hasta el faro.', 'coche', 'Vamos de carro até o farol.'),
       ],
-      note: 'Muda por país: coche (Espanha), auto (Argentina, Uruguai, Chile), carro (México, Colômbia).',
     }),
     s('estrella', 'noun', {
       definition: 'punto de luz en el cielo de noche',

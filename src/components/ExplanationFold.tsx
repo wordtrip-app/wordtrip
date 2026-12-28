@@ -30,7 +30,7 @@ const Rich = ({ text }: { text: string }) => text.split('**').map((part, i) => (
 
 /**
  * "💬 Explicação" of a card, right below Significado: one idea per block, each with examples to hear.
- * Spanish cards, and the English ones still without it, keep their one-line 💬 note.
+ * The Spanish cards still without it keep their one-line 💬 note.
  */
 export default function ExplanationFold({ sense, accent }: { sense: Sense; accent: Accent }) {
   const [open] = useState(startsOpen)

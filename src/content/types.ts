@@ -150,7 +150,7 @@ export interface Sense {
   kind?: 'phrase' | 'dialogue' | 'passage'
   /** A short tip (how a phrase is used, a common trap), shown after answering. */
   note?: string
-  /** French, Italian and English cards, in place of the note: the "💬 Explicação" fold (English: en/explanations/). */
+  /** In place of the note: the "💬 Explicação" fold (English and Spanish: in explanations/, by sense id). */
   explanation?: Explanation
   /** Only for mini-dialogues. */
   dialogue?: Dialogue
@@ -173,7 +173,7 @@ export interface ExplanationBlock {
 }
 
 /**
- * An example with audio. French and Italian: `ipa` only when the spelling can't tell it (the "six" of
+ * An example with audio. French, Italian and Spanish: `ipa` only when the spelling can't tell it (the "six" of
  * "six amis"). English: `ipa` is American and `ipaUK` British, from en/explanations/ipa.ts.
  */
 export type ExplanationRow = [shown: string, pt: string, ipa?: string, ipaUK?: string]

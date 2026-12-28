@@ -23,7 +23,6 @@ export const phase11: Phase = {
         x('La película ____ de un viejo pescador.', 'trata', 'O filme trata de um velho pescador.'),
         x('Mis padres ____ a todos con cariño.', 'tratan', 'Meus pais tratam todos com carinho.'),
       ],
-      note: 'Tratar de + verbo = tentar: trato de entender.',
     }),
     s('lograr', 'verb', {
       definition: 'llegar a hacer algo difícil',
@@ -35,7 +34,6 @@ export const phase11: Phase = {
         x('El equipo ____ un empate en el último minuto.', 'logra', 'O time consegue um empate no último minuto.'),
         x('Es difícil ____ entradas para la final.', 'lograr', 'É difícil conseguir ingressos para a final.', 'inf'),
       ],
-      note: 'Falso amigo: lograr é "conseguir", nunca "enganar".',
     }),
     s('decidir', 'verb', {
       definition: 'pensar y elegir qué hacer',
@@ -108,7 +106,6 @@ export const phase11: Phase = {
         x('Me ____ mucho las noticias de hoy.', 'preocupan', 'As notícias de hoje me preocupam muito.'),
         x('No quiero ____ a mi madre.', 'preocupar', 'Não quero preocupar a minha mãe.', 'inf'),
       ],
-      note: 'No te preocupes = não se preocupe.',
     }),
     s('funcionar', 'verb', {
       definition: 'hacer bien su trabajo (una máquina o un plan)',
@@ -119,7 +116,6 @@ export const phase11: Phase = {
         x('¿Cómo ____ esta cámara?', 'funciona', 'Como funciona esta câmera?'),
         x('Los semáforos no ____ con la tormenta.', 'funcionan', 'Os semáforos não funcionam com a tempestade.'),
       ],
-      note: 'Pessoa trabaja; máquina funciona.',
     }),
     s('crear', 'verb', {
       definition: 'hacer algo que no existía',
@@ -131,7 +127,6 @@ export const phase11: Phase = {
         x('Quieren ____ un museo del carnaval.', 'crear', 'Querem criar um museu do carnaval.', 'inf'),
         x('Los artistas ____ disfraces enormes.', 'crean', 'Os artistas criam fantasias enormes.'),
       ],
-      note: 'Criar filhos ou animais é criar; inventar, fazer do zero, é crear.',
     }),
     s('preferir', 'verb', {
       definition: 'querer más una cosa que otra',
@@ -162,7 +157,6 @@ export const phase11: Phase = {
         x('¿____ crees esa noticia?', 'Realmente', 'Você realmente acredita nessa notícia?'),
         x('Estoy ____ cansada hoy.', 'realmente', 'Estou realmente cansada hoje.'),
       ],
-      note: 'O "-mente" é igual ao do português: feliz, felizmente; rápido, rápidamente (e o acento fica).',
     }),
     s('finalmente', 'adverb', {
       definition: 'después de mucho tiempo',
@@ -185,7 +179,6 @@ export const phase11: Phase = {
         x('Da un paso ____, por favor.', 'atrás', 'Dê um passo para trás, por favor.'),
         x('No mires ____: corre.', 'atrás', 'Não olhe para trás: corra.'),
       ],
-      note: '"Dois anos atrás" é hace dos años.',
     }),
     s('público', 'adjective', {
       definition: 'que es para toda la gente',
@@ -261,7 +254,6 @@ export const phase11: Phase = {
         x('Las personas ____ viajan gratis.', 'mayores', 'Os idosos viajam de graça.'),
         x('El ____ problema es el tráfico.', 'mayor', 'O maior problema é o trânsito.'),
       ],
-      note: 'Gente mayor é o jeito educado de dizer "idosos". Ser mayor de edad = ser maior de idade.',
     }),
     s('menor', 'adjective', {
       definition: 'que tiene menos años; también, más pequeño',
@@ -305,7 +297,6 @@ export const phase11: Phase = {
         x('Tu pronunciación es ____.', 'perfecta', 'Sua pronúncia é perfeita.'),
         x('Nadie tiene padres ____.', 'perfectos', 'Ninguém tem pais perfeitos.'),
       ],
-      note: '¡Perfecto!, sozinho, é o nosso "perfeito, combinado".',
     }),
     s('equipo', 'noun', {
       definition: 'grupo que juega o trabaja unido',
@@ -326,7 +317,6 @@ export const phase11: Phase = {
         x('Vemos todos los ____ de la selección.', 'partidos', 'Vemos todos os jogos da seleção.'),
         x('El árbitro termina el ____.', 'partido', 'O árbitro encerra o jogo.'),
       ],
-      note: 'É a partida de futebol, no masculino. Também é "partido político", como em português.',
     }),
     s('juego', 'noun', {
       definition: 'actividad con reglas para divertirse',
@@ -337,7 +327,6 @@ export const phase11: Phase = {
         x('Mi abuelo sabe todos los ____ de cartas.', 'juegos', 'Meu avô sabe todos os jogos de cartas.'),
         x('Explícame las reglas del ____.', 'juego', 'Explique-me as regras do jogo.'),
       ],
-      note: 'Juego é o xadrez, o baralho, o videogame; o jogo de futebol é partido.',
     }),
     s('jugador', 'noun', {
       definition: 'persona que participa en un deporte',
@@ -380,7 +369,6 @@ export const phase11: Phase = {
         x('Leo el ____ en el autobús.', 'periódico', 'Leio o jornal no ônibus.'),
         x('Los ____ hablan de la final.', 'periódicos', 'Os jornais falam da final.'),
       ],
-      note: 'Falso amigo: jornal, em espanhol, é o pagamento de um dia de trabalho.',
     }),
     s('televisión', 'noun', {
       definition: 'aparato con pantalla para ver programas',
@@ -402,7 +390,6 @@ export const phase11: Phase = {
         x('Me gustan las ____ de terror.', 'películas', 'Gosto de filmes de terror.'),
         x('¿A qué hora empieza la ____?', 'película', 'A que horas começa o filme?'),
       ],
-      note: 'A película do celular é protector de pantalla.',
     }),
     s('canción', 'noun', {
       definition: 'música con letra',
@@ -413,7 +400,6 @@ export const phase11: Phase = {
         x('Sé todas las ____ de Jorge Drexler.', 'canciones', 'Sei todas as músicas do Jorge Drexler.'),
         x('Escribe una ____ para su novia.', 'canción', 'Escreve uma música para a namorada.'),
       ],
-      note: '"Essa música é linda" é esa canción es linda. Música, em espanhol, é a arte em geral.',
     }),
     s('voz', 'noun', {
       definition: 'sonido que sale de la garganta al hablar',
@@ -434,7 +420,6 @@ export const phase11: Phase = {
         x('Hacemos el trabajo en ____ de tres.', 'grupos', 'Fazemos o trabalho em grupos de três.'),
         x('Viajo con un ____ de amigos.', 'grupo', 'Viajo com um grupo de amigos.'),
       ],
-      note: 'Banda de música também é grupo.',
     }),
     s('ley', 'noun', {
       definition: 'regla que todos en un país deben seguir',
@@ -456,7 +441,6 @@ export const phase11: Phase = {
         x('Lucha por los ____ de las mujeres.', 'derechos', 'Luta pelos direitos das mulheres.'),
         x('Mi sobrina estudia ____.', 'Derecho', 'Minha sobrinha estuda Direito.'),
       ],
-      note: 'Seguir reto é seguir derecho; à direita é a la derecha.',
     }),
     s('libertad', 'noun', {
       definition: 'estado de quien puede hacer lo que quiere',
@@ -487,7 +471,6 @@ export const phase11: Phase = {
         x('Las ____ cierran a las seis.', 'oficinas', 'Os escritórios fecham às seis.'),
         x('Hoy no voy a la ____.', 'oficina', 'Hoje não vou ao escritório.'),
       ],
-      note: 'Falso amigo: a oficina de carro é taller.',
     }),
     s('empresa', 'noun', {
       definition: 'grupo de personas que trabajan para vender algo',
@@ -508,7 +491,6 @@ export const phase11: Phase = {
         x('No como ____ los viernes.', 'carne', 'Não como carne às sextas.'),
         x('¿Cómo quiere la ____?', 'carne', 'Como o senhor quer a carne?'),
       ],
-      note: 'Carne de vaca é de ternera (Espanha) ou de res (América Latina). Mal passada: poco hecha ou jugosa.',
     }),
     s('cerveza', 'noun', {
       definition: 'bebida amarilla con espuma',
@@ -539,7 +521,6 @@ export const phase11: Phase = {
         x('Los ____ se besan en la iglesia.', 'novios', 'Os noivos se beijam na igreja.'),
         x('Sofía viene con su ____.', 'novio', 'A Sofía vem com o namorado dela.'),
       ],
-      note: 'É "namorado" e também "noivo" no dia do casamento. O feminino é novia.',
     }),
     s('esposo', 'noun', {
       definition: 'hombre con quien una persona está casada',
@@ -551,7 +532,6 @@ export const phase11: Phase = {
         x('Los ____ celebran sus bodas de plata.', 'esposos', 'Os esposos comemoram as bodas de prata.'),
         x('Le presento a mi ____.', 'esposo', 'Este é o meu marido.'),
       ],
-      note: 'O feminino é esposa (na Espanha, mujer). Cuidado: esposas também são "algemas".',
     }),
   ],
 }

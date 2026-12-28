@@ -25,7 +25,6 @@ export const phase23: Phase = {
         x('Yo me ____ para no discutir.', 'callé', 'Eu me calei para não brigar.', 'pp'),
         x('El bebé por fin se ____.', 'calló', 'O bebê finalmente ficou quieto.', 'pp'),
       ],
-      note: '¡Cállate! = cale a boca! Não confunda com caerse (cair): se cayó, se calló soam igual na América Latina.',
     }),
     s('destruir', 'verb', {
       definition: 'romper algo del todo',
@@ -47,7 +46,6 @@ export const phase23: Phase = {
         x('¿____ tú en ese vendedor?', 'Confías', 'Você confia nesse vendedor?'),
         x('Mi madre ____ en la persona equivocada.', 'confió', 'Minha mãe confiou na pessoa errada.', 'pp'),
       ],
-      note: 'Repare no acento: confío, confías, confía. Pede en.',
     }),
     s('odiar', 'verb', {
       definition: 'no querer nada a alguien o algo, con mucha fuerza',
@@ -152,7 +150,6 @@ export const phase23: Phase = {
         x('Yo me ____ cuando me mienten.', 'enojo', 'Eu fico bravo quando mentem para mim.'),
         x('¿Por qué te ____? Era una broma.', 'enojas', 'Por que você fica bravo? Era uma brincadeira.'),
       ],
-      note: 'Enojarse é da América Latina; na Espanha, enfadarse. Falso amigo: enojo não é "nojo" (asco).',
     }),
     s('calmar', 'verb', {
       definition: 'hacer que alguien o algo esté más tranquilo',
@@ -173,7 +170,6 @@ export const phase23: Phase = {
         x('Yo me ____ de cada ciudad.', 'enamoro', 'Eu me apaixono por cada cidade.'),
         x('Mi prima se ____ de un peruano.', 'enamoró', 'Minha prima se apaixonou por um peruano.', 'pp'),
       ],
-      note: 'Pede de: se enamoró de ti (se apaixonou por você).',
     }),
     s('sinceramente', 'adverb', {
       definition: 'con la verdad, de corazón',
@@ -205,7 +201,6 @@ export const phase23: Phase = {
         x('El abuelo murió, ____, en enero.', 'desgraciadamente', 'O avô morreu, infelizmente, em janeiro.', 'pp'),
         x('____ no puedo ir a tu fiesta.', 'Desgraciadamente', 'Infelizmente não posso ir à sua festa.'),
       ],
-      note: 'Falso amigo: desgraciado é insulto; desgraciadamente é só "infelizmente".',
     }),
     s('ay', 'interjection', {
       definition: 'palabra que decimos cuando algo nos duele o nos asusta',
@@ -216,7 +211,6 @@ export const phase23: Phase = {
         x('¡____, qué pena me da ese perrito!', 'Ay', 'Ai, que pena eu tenho desse cachorrinho!', 'p', { wrong: ['Adiós', 'Perdón', 'Gracias'] }),
         x('¡____, Dios mío, otro terremoto!', 'Ay', 'Ai, meu Deus, outro terremoto!', 'p', { wrong: ['Hola', 'Ojalá', 'Adiós'] }),
       ],
-      note: 'São três que soam parecido: ay (ai), hay (há, tem) e ahí (aí).',
     }),
     s('enojado', 'adjective', {
       definition: 'que siente rabia',
@@ -342,7 +336,6 @@ export const phase23: Phase = {
         x('En Perú hay muchos ____.', 'terremotos', 'No Peru há muitos terremotos.'),
         x('Después del ____ nadie quería entrar.', 'terremoto', 'Depois do terremoto ninguém queria entrar.', 'im'),
       ],
-      note: 'Um tremor pequeno é temblor.',
     }),
     s('monja', 'noun', {
       definition: 'mujer que dedica su vida a Dios',
@@ -404,7 +397,6 @@ export const phase23: Phase = {
         x('¡Qué ____, olvidé tu nombre!', 'vergüenza', 'Que vergonha, esqueci o seu nome!', 'pp'),
         x('Se puso rojo de ____.', 'vergüenza', 'Ficou vermelho de vergonha.', 'pp'),
       ],
-      note: 'Falso amigo: embarazada não é "embaraçada", é "grávida".',
     }),
     s('odio', 'noun', {
       definition: 'lo contrario del amor',
@@ -437,7 +429,6 @@ export const phase23: Phase = {
         x('¡Qué ____ que no puedas venir!', 'pena', 'Que pena que você não possa vir!'),
         x('Canta sus ____ con la guitarra.', 'penas', 'Canta as suas tristezas com o violão.'),
       ],
-      note: 'Na Colômbia, na América Central e no México, pena também é "vergonha": me da pena. Valer la pena = valer a pena.',
     }),
     s('alegría', 'noun', {
       definition: 'lo que sentimos cuando estamos contentos',
@@ -459,7 +450,6 @@ export const phase23: Phase = {
         x('Cocina con ____ para todos.', 'cariño', 'Cozinha com carinho para todos.'),
         x('Buenas noches, ____.', 'cariño', 'Boa noite, querida.'),
       ],
-      note: 'Entre casais e com filhos, cariño é "amor, querido": ven, cariño.',
     }),
     s('amistad', 'noun', {
       definition: 'relación entre amigos',
@@ -500,7 +490,6 @@ export const phase23: Phase = {
         x('Mi tío siempre hace ____.', 'bromas', 'Meu tio sempre faz brincadeiras.'),
         x('No entendí la ____.', 'broma', 'Não entendi a brincadeira.', 'pp'),
       ],
-      note: 'Piada contada é chiste; brincadeira, pegadinha, é broma. Brincar com brinquedo é jugar.',
     }),
     s('risa', 'noun', {
       definition: 'sonido que hacemos cuando algo es divertido',
@@ -511,7 +500,6 @@ export const phase23: Phase = {
         x('Me muero de ____ con ese actor.', 'risa', 'Morro de rir com esse ator.'),
         x('Se oían ____ en el patio.', 'risas', 'Ouviam-se risadas no pátio.', 'im'),
       ],
-      note: 'Dar risa = dar vontade de rir: me da risa.',
     }),
     s('consejo', 'noun', {
       definition: 'lo que decimos a alguien para ayudarlo a decidir',
@@ -542,7 +530,6 @@ export const phase23: Phase = {
         x('Somos hermanos, pero de ____ diferente.', 'carácter', 'Somos irmãos, mas de personalidade diferente.'),
         x('La novela tiene un personaje de mal ____.', 'carácter', 'O romance tem um personagem de mau gênio.'),
       ],
-      note: 'Tener buen carácter = ter bom gênio. No plural o acento muda de lugar: caracteres.',
     }),
   ],
   ...arequipaTalk,
