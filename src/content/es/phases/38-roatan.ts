@@ -134,7 +134,6 @@ export const phase38: Phase = {
         x('Fue una ____ única.', 'experiencia', 'Foi uma experiência única.', 'pp'),
         x('Compartieron sus ____ en la cena.', 'experiencias', 'Compartilharam as suas experiências no jantar.', 'pp'),
       ],
-      note: 'Experiência de laboratório é experimento.',
     }),
     s('pulpo', 'noun', {
       definition: 'animal del mar con ocho brazos',
@@ -145,7 +144,6 @@ export const phase38: Phase = {
         x('Los ____ son muy inteligentes.', 'pulpos', 'Os polvos são muito inteligentes.'),
         x('Pedimos ____ a la plancha.', 'pulpo', 'Pedimos polvo na chapa.'),
       ],
-      note: 'Falso amigo duplo: polvo, em espanhol, é "pó, poeira".',
     }),
     s('sensación', 'noun', {
       definition: 'lo que notamos en el cuerpo o en la mente',
@@ -206,7 +204,6 @@ export const phase38: Phase = {
         x('Renové mi ____ de conducir.', 'licencia', 'Renovei a minha carteira de motorista.', 'pp'),
         x('La tienda tiene todas las ____.', 'licencias', 'A loja tem todas as licenças.'),
       ],
-      note: 'Na Espanha, carné de conducir. "Com licença" é con permiso.',
     }),
     s('atención', 'noun', {
       definition: 'acto de mirar o escuchar con interés',
@@ -299,7 +296,6 @@ export const phase38: Phase = {
         x('____ un cambio en su voz.', 'Percibí', 'Percebi uma mudança na voz dele.', 'pp'),
         x('Los peces ____ el movimiento.', 'perciben', 'Os peixes percebem o movimento.'),
       ],
-      note: 'No dia a dia, "perceber" é darse cuenta: me di cuenta de que era tarde.',
     }),
     s('detectar', 'verb', {
       definition: 'descubrir algo que no se ve fácilmente',
@@ -330,7 +326,6 @@ export const phase38: Phase = {
         x('Allí ____ una paz enorme.', 'experimenté', 'Ali experimentei uma paz enorme.', 'pp'),
         x('Los artistas ____ con luces.', 'experimentan', 'Os artistas experimentam com luzes.'),
       ],
-      note: 'Provar comida ou roupa é probar / probarse.',
     }),
     s('inspirar', 'verb', {
       definition: 'dar ideas o ganas de crear; también, tomar aire',
@@ -371,7 +366,6 @@ export const phase38: Phase = {
         x('Aprendió a ____ a los sesenta.', 'bucear', 'Aprendeu a mergulhar aos sessenta.', 'inf'),
         x('Mi hermana ____ mejor que yo.', 'bucea', 'Minha irmã mergulha melhor que eu.'),
       ],
-      note: 'Pular na água de cabeça é tirarse de cabeza ou zambullirse.',
     }),
     s('sumergirse', 'verb', {
       definition: 'meterse completamente en el agua',
@@ -402,7 +396,6 @@ export const phase38: Phase = {
         x('¿Te ____ en los colores?', 'fijas', 'Você repara nas cores?'),
         x('Mi madre se ____ en todo.', 'fija', 'Minha mãe repara em tudo.'),
       ],
-      note: 'Pede en: fíjate en ese pez (repare nesse peixe).',
     }),
     s('vaciar', 'verb', {
       definition: 'sacar todo lo que hay dentro',
@@ -434,7 +427,6 @@ export const phase38: Phase = {
         x('Tengo la piel ____ al sol.', 'sensible', 'Tenho a pele sensível ao sol.'),
         x('Los corales son ____ al calor.', 'sensibles', 'Os corais são sensíveis ao calor.'),
       ],
-      note: 'Sensato, em espanhol, é sensato; sensible nunca quer dizer isso (é armadilha do inglês).',
     }),
     s('experimentado', 'adjective', {
       definition: 'que sabe mucho porque lo ha hecho muchas veces',

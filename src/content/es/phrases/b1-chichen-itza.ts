@@ -25,14 +25,12 @@ export const chichenItzaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'O show de luzes já vai começar.',
       translationPt: 'Daqui a pouco', english: 'Before long', topics: ['time'],
       example: { text: 'Siéntate, empieza dentro de ____.', answer: 'poco', wrong: ['poca', 'pocos', 'pronto'], pt: 'Sente-se, começa daqui a pouco.' },
-      note: 'Dentro de + tempo olha para a frente: dentro de una hora, dentro de dos días.',
     }),
     p('¿Cuánto tiempo llevas aquí?', {
       definition: 'pregunta para saber desde cuándo estás en un lugar',
       definitionPt: 'Um mexicano puxa conversa com você na fila.',
       translationPt: 'Há quanto tempo você está aqui?', english: 'How long have you been here?', topics: ['time', 'communication'],
       example: { text: 'Hablas como nosotros. ¿Cuánto tiempo ____ aquí?', answer: 'llevas', wrong: ['llevar', 'lleva', 'llegas'], pt: 'Você fala como nós. Há quanto tempo está aqui?' },
-      note: 'Resposta: llevo dos semanas aquí. Llevar conta o tempo que você já está.',
     }),
     p('A tiempo', {
       definition: 'expresión para llegar en el momento correcto, no después',
@@ -57,14 +55,12 @@ export const chichenItzaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'O sol sempre volta depois da chuva.',
       translationPt: 'Mais cedo ou mais tarde', english: 'Sooner or later', topics: ['time'],
       example: { text: 'Tranquilo, tarde o ____ sale el sol.', answer: 'temprano', wrong: ['temprana', 'tiempo', 'pronto'], pt: 'Calma, mais cedo ou mais tarde o sol sai.' },
-      note: 'A ordem é o contrário do português.',
     }),
     p('Date prisa', {
       definition: 'lo que dices a alguien que va demasiado lento',
       definitionPt: 'O ônibus vai sair e sua amiga tira mais uma foto.',
       translationPt: 'Anda logo', english: 'Hurry up', topics: ['time', 'communication'],
       example: { text: '¡El bus se va! ¡Date ____!', answer: 'prisa', wrong: ['prisas', 'presa', 'brisa'], pt: 'O ônibus está indo embora! Anda logo!' },
-      note: 'Na América Latina também se diz ¡apúrate!',
     }),
     p('Era solo cuestión de tiempo', {
       definition: 'lo que dices cuando algo que esperabas por fin pasó',

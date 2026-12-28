@@ -441,7 +441,6 @@ export const phase79: Phase = {
         x('Trabaja en una ____ infantil.', 'editorial', 'Trabalha numa editora infantil.'),
         x('Tres ____ quieren su libro.', 'editoriales', 'Três editoras querem o livro dela.'),
       ],
-      note: 'El editorial (masculino) é o artigo de opinião do jornal.',
     }),
     s('publicación', 'noun', {
       definition: 'acción de sacar un texto al público; también, revista o mensaje en redes',

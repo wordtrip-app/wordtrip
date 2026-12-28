@@ -491,7 +491,6 @@ export const phase69: Phase = {
         x('Volvió lleno de ____.', 'moretones', 'Voltou cheio de roxos.', 'pp'),
         x('El ____ cambia de color cada día.', 'moretón', 'O roxo muda de cor todo dia.'),
       ],
-      note: 'Na Espanha também se diz moratón.',
     }),
     s('hinchado', 'adjective', {
       definition: 'más grande de lo normal por un golpe o por aire',

@@ -13,7 +13,6 @@ export const havanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Um amigo cubano cumprimenta você na esquina.',
       translationPt: 'E aí, beleza?', english: 'What\'s up?', topics: ['greetings'],
       example: { text: '¡Oye, asere! ¿Qué ____?', answer: 'bolá', wrong: ['bola', 'bolas', 'bolsa'], pt: 'Ei, amigo! E aí, beleza?' },
-      note: 'Só em Cuba. Asere é amigo. Em outros países: ¿qué onda? (México), ¿qué más? (Colômbia).',
     }),
     p('Me suena', {
       definition: 'lo que dices cuando algo te parece conocido',
@@ -26,21 +25,18 @@ export const havanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Todos levantam o copo no bar.',
       translationPt: 'Saúde!', english: 'Cheers', topics: ['food', 'greetings'],
       example: { text: 'Por los amigos: ¡____!', answer: 'salud', wrong: ['saludo', 'salida', 'saludos'], pt: 'Pelos amigos: saúde!' },
-      note: 'Também se diz quando alguém espirra.',
     }),
     p('Me cae bien', {
       definition: 'lo que dices de una persona que te parece simpática',
       definitionPt: 'Você acabou de conhecer o trompetista e gostou dele.',
       translationPt: 'Vou com a cara dele(a)', english: 'I like him', topics: ['people', 'feelings'],
       example: { text: 'Tu primo es muy amable. Me cae ____.', answer: 'bien', wrong: ['buen', 'bueno', 'bienes'], pt: 'O seu primo é muito gentil. Vou com a cara dele.' },
-      note: 'Caer bien fala de simpatia. Me gusta uma pessoa pode soar como interesse amoroso.',
     }),
     p('Te echo de menos', {
       definition: 'lo que dices a una persona que está lejos',
       definitionPt: 'Você liga para casa no fim do dia.',
       translationPt: 'Sinto a sua falta', english: 'I miss you', topics: ['feelings', 'people'],
       example: { text: 'Vuelve pronto, te echo de ____.', answer: 'menos', wrong: ['menor', 'más', 'mesas'], pt: 'Volte logo, sinto a sua falta.' },
-      note: 'Na América Latina é mais comum te extraño. Os dois são entendidos em todo lugar.',
     }),
     p('No me lo creo', {
       definition: 'lo que dices cuando una noticia parece mentira',
@@ -53,7 +49,6 @@ export const havanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'O vizinho baixa a voz e chega mais perto.',
       translationPt: 'Cá entre nós', english: 'Between you and me', topics: ['communication'],
       example: { text: 'Entre tú y ____, canta muy mal.', answer: 'yo', wrong: ['mí', 'mi', 'ti'], pt: 'Cá entre nós, ele canta muito mal.' },
-      note: 'Depois de entre vai tú y yo, nunca "ti y mí".',
     }),
     p('¿Bailamos?', {
       definition: 'lo que dices para invitar a alguien a la pista',
@@ -72,7 +67,6 @@ export const havanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você quer continuar a conversa num lugar tranquilo.',
       translationPt: 'Eu pago um café para você', english: 'Let me buy you a coffee', topics: ['food', 'communication'],
       example: { text: '¿Tienes tiempo? Te ____ a un café.', answer: 'invito', wrong: ['invita', 'invitas', 'invitado'], pt: 'Tem tempo? Eu pago um café para você.' },
-      note: 'Atenção: te invito em espanhol costuma querer dizer que quem convida paga.',
     }),
   ],
   dialogues: [

@@ -13,7 +13,6 @@ export const puntaCanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'Você liga para o hotel antes da viagem.',
       translationPt: 'Gostaria de fazer uma reserva', english: 'I\'d like to make a reservation', topics: ['transport', 'communication'],
       example: { text: 'Buenas tardes, quisiera hacer una ____.', answer: 'reserva', wrong: ['reservas', 'reservado', 'reservar'], pt: 'Boa tarde, gostaria de fazer uma reserva.' },
-      note: 'Quisiera é o "gostaria" do espanhol: mais educado que quiero.',
     }),
     p('¿A nombre de quién?', {
       definition: 'pregunta de la recepción para encontrar tu cuarto en la lista',
@@ -26,7 +25,6 @@ export const puntaCanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'Você confere o que vem com a diária.',
       translationPt: 'O café da manhã está incluído?', english: 'Is breakfast included?', topics: ['food', 'money'],
       example: { text: 'La habitación cuesta cien. ¿Está ____ el desayuno?', answer: 'incluido', wrong: ['incluida', 'incluir', 'incluso'], pt: 'O quarto custa cem. O café da manhã está incluído?' },
-      note: 'Desayuno é o café da manhã; almuerzo, o almoço; cena, o jantar.',
     }),
     p('Todo incluido', {
       definition: 'sistema de hotel donde pagas una sola vez por la comida y la bebida',
@@ -39,7 +37,6 @@ export const puntaCanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'O chefe liga e você está na rede.',
       translationPt: 'Estou de férias', english: 'I\'m on vacation', topics: ['transport', 'work'],
       example: { text: 'Hoy no contesto: estoy de ____.', answer: 'vacaciones', wrong: ['vacación', 'vacas', 'ferias'], pt: 'Hoje não atendo: estou de férias.' },
-      note: 'Férias = vacaciones, sempre no plural. Feria é feira.',
     }),
     p('¿Me trae la cuenta?', {
       definition: 'lo que dices en un restaurante cuando quieres pagar',
@@ -58,21 +55,18 @@ export const puntaCanaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'Você passa por uma mesa e as pessoas estão almoçando.',
       translationPt: 'Bom apetite!', english: 'Enjoy your meal', topics: ['food', 'greetings'],
       example: { text: 'Aquí tienen el pescado. ¡Buen ____!', answer: 'provecho', wrong: ['provecha', 'apetitos', 'proveedor'], pt: 'Aqui está o peixe. Bom apetite!' },
-      note: 'Na América Latina, até desconhecidos dizem provecho ao passar pela mesa.',
     }),
     p('Me hace falta una toalla', {
       definition: 'lo que dices cuando necesitas algo para secarte',
       definitionPt: 'Você saiu do banho e não há com que se secar.',
       translationPt: 'Preciso de uma toalha', english: 'I need a towel', topics: ['home'],
       example: { text: 'En el baño no hay nada. Me hace ____ una toalla.', answer: 'falta', wrong: ['falto', 'faltan', 'necesito'], pt: 'No banheiro não tem nada. Preciso de uma toalha.' },
-      note: 'Me hace falta = preciso de. Se faltam várias coisas: me hacen falta dos toallas.',
     }),
     p('De parte de', {
       definition: 'expresión para decir quién manda un saludo o un regalo',
       definitionPt: 'Chegam flores ao quarto com um cartão.',
       translationPt: 'Da parte de', english: 'On behalf of', topics: ['communication'],
       example: { text: 'Estas flores son de ____ del hotel.', answer: 'parte', wrong: ['partes', 'pared', 'partir'], pt: 'Estas flores são da parte do hotel.' },
-      note: 'No telefone, ¿de parte de quién? é "quem gostaria?".',
     }),
   ],
   dialogues: [

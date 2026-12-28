@@ -371,7 +371,6 @@ export const phase70: Phase = {
         x('La tortilla lleva ____ y huevo.', 'patata', 'A tortilha leva batata e ovo.'),
         x('¡Di ____! Salió la foto.', 'patata', 'Diga "xis"! A foto saiu.', 'pp'),
       ],
-      note: 'Na América Latina se diz papa.',
     }),
     s('bocado', 'noun', {
       definition: 'cantidad de comida que se mete en la boca de una vez',

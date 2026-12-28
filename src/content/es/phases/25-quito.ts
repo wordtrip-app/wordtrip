@@ -24,7 +24,6 @@ export const phase25: Phase = {
         x('Vivo lejos del ____, pero hay metro.', 'centro', 'Moro longe do centro, mas tem metrô.'),
         x('Han abierto dos ____ comerciales aquí.', 'centros', 'Abriram dois shoppings aqui.', 'pf'),
       ],
-      note: 'Shopping é centro comercial (na Argentina, shopping).',
     }),
     s('zona', 'noun', {
       definition: 'parte de una ciudad o de un país',
@@ -36,7 +35,6 @@ export const phase25: Phase = {
         x('Las ____ altas son más frías.', 'zonas', 'As zonas altas são mais frias.'),
         x('Busco piso en esta ____.', 'zona', 'Procuro apartamento nesta área.'),
       ],
-      note: 'Zona não tem sentido de bagunça: "que zona!" é ¡qué desorden!',
     }),
     s('mitad', 'noun', {
       definition: 'cada una de las dos partes iguales de algo',
@@ -57,7 +55,6 @@ export const phase25: Phase = {
         x('Se dio un golpe en la ____.', 'frente', 'Levou uma pancada na testa.', 'pp'),
         x('Tienen las ____ llenas de sudor.', 'frentes', 'Estão com as testas cheias de suor.'),
       ],
-      note: 'La frente é a testa. Já "em frente a" é frente a ou enfrente de.',
     }),
     s('interior', 'noun', {
       definition: 'parte de dentro',
@@ -91,7 +88,6 @@ export const phase25: Phase = {
         x('Mi casa es la segunda a la ____.', 'derecha', 'Minha casa é a segunda à direita.'),
         x('Siéntate a mi ____.', 'derecha', 'Sente-se à minha direita.'),
       ],
-      note: 'Não confunda: a la derecha (à direita), todo derecho (sempre em frente).',
     }),
     s('vista', 'noun', {
       definition: 'lo que vemos desde un lugar; también, la capacidad de ver',
@@ -102,7 +98,6 @@ export const phase25: Phase = {
         x('Mi abuela está perdiendo la ____.', 'vista', 'Minha avó está perdendo a visão.'),
         x('Quiero un cuarto con ____ al parque.', 'vistas', 'Quero um quarto com vista para o parque.'),
       ],
-      note: 'Hasta la vista = até a próxima.',
     }),
     s('fondo', 'noun', {
       definition: 'la parte más baja o más lejana de algo',
@@ -183,7 +178,6 @@ export const phase25: Phase = {
         x('Es una ____ contra el tráfico.', 'medida', 'É uma medida contra o trânsito.'),
         x('¿Qué ____ tiene la mesa?', 'medida', 'Qual é a medida da mesa?'),
       ],
-      note: 'A medida que = à medida que. Hecho a medida = feito sob medida.',
     }),
     s('tamaño', 'noun', {
       definition: 'lo grande o pequeño que es algo',
@@ -194,7 +188,6 @@ export const phase25: Phase = {
         x('Hay papas de todos los ____.', 'tamaños', 'Tem batatas de todos os tamanhos.'),
         x('Son del mismo ____.', 'tamaño', 'São do mesmo tamanho.'),
       ],
-      note: 'Para roupa se usa talla: ¿qué talla usas?',
     }),
     s('círculo', 'noun', {
       definition: 'figura redonda',
@@ -245,7 +238,6 @@ export const phase25: Phase = {
         x('La niña perdió su ____ rojo.', 'globo', 'A menina perdeu o balão vermelho dela.', 'pp'),
         x('Busca Quito en el ____ de la escuela.', 'globo', 'Procure Quito no globo da escola.', 'i'),
       ],
-      note: 'O balão de voar também é globo.',
     }),
     s('avenida', 'noun', {
       definition: 'calle grande y ancha',
@@ -327,7 +319,6 @@ export const phase25: Phase = {
         x('¿Hay ____ para uno más?', 'sitio', 'Tem lugar para mais um?'),
         x('Los mejores ____ no salen en la guía.', 'sitios', 'Os melhores lugares não aparecem no guia.'),
       ],
-      note: 'Falso amigo: sítio no campo é finca ou granja. Sitio web é "site".',
     }),
     s('dirección', 'noun', {
       definition: 'calle y número de una casa; también, hacia dónde va algo',
@@ -349,7 +340,6 @@ export const phase25: Phase = {
         x('Ellos ____ el hotel enseguida.', 'ubicaron', 'Eles localizaram o hotel na hora.', 'pp'),
         x('Me cuesta ____ el norte.', 'ubicar', 'Tenho dificuldade de localizar o norte.', 'inf'),
       ],
-      note: 'É muito usado na América Latina: ¿lo ubicas? = você sabe quem ou onde é?',
     }),
     s('marcar', 'verb', {
       definition: 'poner una señal; también, tocar los números del teléfono',
@@ -360,7 +350,6 @@ export const phase25: Phase = {
         x('____ mal el número.', 'Marqué', 'Disquei o número errado.', 'pp'),
         x('____ con una cruz tu respuesta.', 'Marca', 'Marque com um xis a sua resposta.', 'i'),
       ],
-      note: 'Marcar um encontro ou consulta não é marcar: é quedar ou pedir cita.',
     }),
     s('indicar', 'verb', {
       definition: 'mostrar algo con una señal o con palabras',
@@ -444,7 +433,6 @@ export const phase25: Phase = {
         x('Los países ____ se reunieron en Quito.', 'americanos', 'Os países americanos se reuniram em Quito.', 'pp'),
         x('Soy ____: nací en Brasil.', 'americano', 'Sou americano: nasci no Brasil.'),
       ],
-      note: 'Em espanhol, americano é de toda a América. Dos Estados Unidos: estadounidense.',
     }),
     s('europeo', 'adjective', {
       definition: 'de España, Francia o Italia, por ejemplo',

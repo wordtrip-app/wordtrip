@@ -73,7 +73,6 @@ export const phase34: Phase = {
         x('Vemos la tele en la ____.', 'sala', 'Vemos tevê na sala.'),
         x('El museo tiene doce ____.', 'salas', 'O museu tem doze salas.'),
       ],
-      note: 'Sala de aula é aula ou salón de clase.',
     }),
     s('armario', 'noun', {
       definition: 'mueble grande para guardar la ropa',
@@ -94,7 +93,6 @@ export const phase34: Phase = {
         x('El ____ está lleno de cables.', 'cajón', 'A gaveta está cheia de cabos.'),
         x('Busca en los ____ de abajo.', 'cajones', 'Procure nas gavetas de baixo.', 'i'),
       ],
-      note: 'Falso amigo: cajón é "gaveta"; caixão de defunto é ataúd.',
     }),
     s('cortina', 'noun', {
       definition: 'tela que cubre la ventana',
@@ -135,7 +133,6 @@ export const phase34: Phase = {
         x('Leo con una ____ pequeña.', 'lámpara', 'Leio com uma luminária pequena.'),
         x('Las ____ son de cristal.', 'lámparas', 'Os lustres são de cristal.'),
       ],
-      note: 'A lâmpada em si é bombilla (Espanha), bombillo (Cuba, Colômbia), foco (México).',
     }),
     s('vidrio', 'noun', {
       definition: 'material transparente de las ventanas',
@@ -157,7 +154,6 @@ export const phase34: Phase = {
         x('Se sentó sobre un ____.', 'clavo', 'Sentou-se em cima de um prego.', 'pp'),
         x('Guarda los ____ en una lata.', 'clavos', 'Guarda os pregos em uma lata.'),
       ],
-      note: 'O cravo da cozinha também é clavo (de olor).',
     }),
     s('martillo', 'noun', {
       definition: 'instrumento para golpear',
@@ -228,7 +224,6 @@ export const phase34: Phase = {
         x('El ____ no funciona, grita.', 'timbre', 'A campainha não funciona, grite.'),
         x('Tocan los ____ y salen corriendo.', 'timbres', 'Tocam as campainhas e saem correndo.'),
       ],
-      note: 'O timbre da voz também é timbre. Em alguns países, é ainda o selo de correio.',
     }),
     s('vecindario', 'noun', {
       definition: 'barrio y la gente que vive cerca',
@@ -292,7 +287,6 @@ export const phase34: Phase = {
         x('Alquilan ____ a turistas.', 'apartamentos', 'Alugam apartamentos a turistas.'),
         x('Se oye todo en este ____.', 'apartamento', 'Ouve-se tudo neste apartamento.'),
       ],
-      note: 'Departamento no México, na Argentina e no Peru; piso na Espanha.',
     }),
     s('residencia', 'noun', {
       definition: 'lugar donde alguien vive; también, casa para estudiantes o ancianos',
@@ -313,7 +307,6 @@ export const phase34: Phase = {
         x('Llegamos a un ____ con el vecino.', 'arreglo', 'Chegamos a um acordo com o vizinho.', 'pp'),
         x('La casa necesita varios ____.', 'arreglos', 'A casa precisa de vários consertos.'),
       ],
-      note: 'Falso amigo: concierto é show de música, não conserto.',
     }),
     s('rincón', 'noun', {
       definition: 'parte de la habitación donde se juntan dos paredes; también, lugar apartado',
@@ -324,7 +317,6 @@ export const phase34: Phase = {
         x('Conozco cada ____ del pueblo.', 'rincón', 'Conheço cada canto da cidade.'),
         x('El gato busca los ____ frescos.', 'rincones', 'O gato procura os cantos frescos.'),
       ],
-      note: 'Canto, em espanhol, é o de cantar. A esquina da rua é esquina.',
     }),
     s('cable', 'noun', {
       definition: 'hilo de metal por donde pasa la electricidad',
@@ -356,7 +348,6 @@ export const phase34: Phase = {
         x('Bajaron los ____ a la mitad.', 'costos', 'Baixaram os custos pela metade.', 'pp'),
         x('La visita no tiene ____.', 'costo', 'A visita não tem custo.'),
       ],
-      note: 'Na Espanha se diz coste.',
     }),
     s('trozo', 'noun', {
       definition: 'parte de algo que se cortó o rompió',
@@ -504,7 +495,6 @@ export const phase34: Phase = {
         x('Duermo en una casa ____.', 'particular', 'Durmo em uma casa particular.'),
         x('La casa tiene un olor ____.', 'particular', 'A casa tem um cheiro particular.'),
       ],
-      note: 'Em Cuba, a casa particular é o quarto alugado na casa de uma família.',
     }),
     s('elevado', 'adjective', {
       definition: 'alto',

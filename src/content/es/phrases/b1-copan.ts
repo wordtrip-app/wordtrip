@@ -19,7 +19,6 @@ export const copanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'A arqueóloga explica por que o templo fica ali.',
       translationPt: 'Faz sentido', english: 'It makes sense', topics: ['communication'],
       example: { text: 'Sin agua no hay ciudad: tiene ____.', answer: 'sentido', wrong: ['sentidos', 'sentir', 'sensato'], pt: 'Sem água não há cidade: faz sentido.' },
-      note: 'Em espanhol o sentido se tem, não se faz: tiene sentido, no tiene sentido.',
     }),
     p('Que yo sepa', {
       definition: 'expresión para algo de lo que no estás seguro',

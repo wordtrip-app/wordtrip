@@ -23,7 +23,6 @@ export const phase56: Phase = {
         x('Trabajo en la ____ del libro.', 'feria', 'Trabalho na feira do livro.'),
         x('En la ____ nadie duerme.', 'feria', 'Na feira ninguém dorme.'),
       ],
-      note: 'A feira de verduras da rua é el mercadillo ou el mercado.',
     }),
     s('procesión', 'noun', {
       definition: 'grupo de gente que camina en orden detrás de una imagen religiosa',
@@ -216,7 +215,6 @@ export const phase56: Phase = {
         x('Hizo un ____ larguísimo.', 'brindis', 'Fez um brinde compridíssimo.', 'pp'),
         x('Tras el ____, todos lloraban.', 'brindis', 'Depois do brinde, todos choravam.', 'im'),
       ],
-      note: 'Não é o presente grátis: o brinde de loja é un regalo ou un obsequio.',
     }),
     s('brindar', 'verb', {
       definition: 'levantar la copa por alguien; también, ofrecer',
@@ -363,7 +361,6 @@ export const phase56: Phase = {
         x('Las ____ llevan flores en el pelo.', 'chicas', 'As moças usam flores no cabelo.', 'p', { wrong: ['abogadas', 'bailarinas', 'enfermeras'] }),
         x('¡Hola, ____! ¿Entráis?', 'chicos', 'Oi, pessoal! Vocês entram?'),
       ],
-      note: 'Em boa parte da América, chico como adjetivo quer dizer pequeno.',
     }),
     s('señorito', 'noun', {
       definition: 'joven rico que no trabaja; palabra antigua o irónica',
@@ -394,7 +391,6 @@ export const phase56: Phase = {
         x('Me dio la ____ por el examen.', 'enhorabuena', 'Ele me deu os parabéns pela prova.', 'pp'),
         x('Estáis de ____.', 'enhorabuena', 'Vocês estão de parabéns.'),
       ],
-      note: 'Para aniversário se diz ¡felicidades!; na América Latina, felicitaciones.',
     }),
     s('tarta', 'noun', {
       definition: 'dulce grande y redondo para cumpleaños (España)',

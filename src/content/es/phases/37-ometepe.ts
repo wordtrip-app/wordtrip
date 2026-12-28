@@ -104,7 +104,6 @@ export const phase37: Phase = {
         x('Los ____ del sol entran por la ventana.', 'rayos', 'Os raios de sol entram pela janela.'),
         x('Salió como un ____.', 'rayo', 'Saiu como um raio.', 'pp'),
       ],
-      note: 'A luz do raio, o relâmpago, é relámpago.',
     }),
     s('clima', 'noun', {
       definition: 'tiempo que hace normalmente en un lugar',
@@ -165,7 +164,6 @@ export const phase37: Phase = {
         x('¿Hay ____ para llegar?', 'gasolina', 'Tem gasolina para chegar?'),
         x('Este auto gasta poca ____.', 'gasolina', 'Este carro gasta pouca gasolina.'),
       ],
-      note: 'Posto de gasolina = gasolinera; na Argentina, nafta e estación de servicio.',
     }),
     s('carbón', 'noun', {
       definition: 'material negro que se quema, para asar por ejemplo',
@@ -276,7 +274,6 @@ export const phase37: Phase = {
         x('¿Te hiciste ____?', 'daño', 'Você se machucou?', 'pp'),
         x('Pagaron los ____ del auto.', 'daños', 'Pagaram os danos do carro.', 'pp'),
       ],
-      note: 'Hacer daño = machucar ou fazer mal; hacerse daño = se machucar.',
     }),
     s('consumo', 'noun', {
       definition: 'cantidad que se usa o se compra de algo',
@@ -348,7 +345,6 @@ export const phase37: Phase = {
         x('Esa empresa ____ a sus trabajadores.', 'explota', 'Essa empresa explora os seus trabalhadores.'),
         x('Un día voy a ____ de rabia.', 'explotar', 'Um dia vou explodir de raiva.', 'inf'),
       ],
-      note: 'Explorar um lugar é explorar; explorar uma pessoa é explotar.',
     }),
     s('arder', 'verb', {
       definition: 'estar en llamas; también, dar mucho calor en la piel',

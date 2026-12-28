@@ -13,7 +13,6 @@ export const cordobaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você olha o corredor antes de pegar um doce.',
       translationPt: 'A barra está limpa', english: 'The coast is clear', topics: ['actions'],
       example: { text: 'Sal ya, no hay moros en la ____.', answer: 'costa', wrong: ['cosa', 'cuesta', 'costas'], pt: 'Saia logo, a barra está limpa.' },
-      note: 'Vem dos avisos de ataque pelo mar; hoje há quem ache ofensivo, então basta entender.',
     }),
     p('Vivir y dejar vivir', {
       definition: 'expresión para respetar cómo son los demás',

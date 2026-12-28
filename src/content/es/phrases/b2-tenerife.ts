@@ -25,7 +25,6 @@ export const tenerifeTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'Você chamou a cientista de "senhor".',
       translationPt: 'Que vergonha, quero sumir', english: 'I wish the ground would swallow me up', topics: ['feelings'],
       example: { text: '¡La saludé con otro nombre! ____, trágame.', answer: 'Tierra', wrong: ['Tierno', 'Terreno', 'Tienda'], pt: 'Eu a cumprimentei com outro nome! Quero sumir.' },
-      note: 'Só para vergonha, e sempre com humor.',
     }),
     p('Poner el grito en el cielo', {
       definition: 'expresión para protestar mucho y con ruido',
@@ -44,14 +43,12 @@ export const tenerifeTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'A guia ri para acalmar o grupo.',
       translationPt: 'Minimizar a situação', english: 'To play it down', topics: ['communication'],
       example: { text: 'La guía sonríe para quitarle ____ al asunto.', answer: 'hierro', wrong: ['hiena', 'yerno', 'acero'], pt: 'A guia sorri para minimizar a situação.' },
-      note: 'Muito usado na Espanha.',
     }),
     p('Estar hasta las narices', {
       definition: 'expresión para decir que ya no aguantas más algo',
       definitionPt: 'O alarme tocou pela quinta vez.',
       translationPt: 'Estar de saco cheio', english: 'To be fed up', topics: ['feelings'],
       example: { text: 'Estoy hasta las ____ de esa alarma.', answer: 'narices', wrong: ['nariz', 'nueces', 'orejas'], pt: 'Estou de saco cheio desse alarme.' },
-      note: 'Informal. O jeito neutro é estoy harto.',
     }),
     p('De un momento a otro', {
       definition: 'expresión para algo que puede pasar muy pronto',

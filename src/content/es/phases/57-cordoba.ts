@@ -64,7 +64,6 @@ export const phase57: Phase = {
         x('Tenía un ____ contra la gente del norte.', 'prejuicio', 'Tinha um preconceito contra as pessoas do norte.', 'im'),
         x('Escucha sin ____.', 'prejuicios', 'Escute sem preconceitos.', 'i'),
       ],
-      note: 'Falso amigo: o prejuízo de dinheiro é la pérdida ou el perjuicio.',
     }),
     s('discriminación', 'noun', {
       definition: 'trato injusto por el origen, el sexo o la religión',
@@ -489,7 +488,6 @@ export const phase57: Phase = {
         x('Se me cayó una ____ al patio.', 'maceta', 'Deixei cair um vaso no pátio.', 'pp'),
         x('Pinta las ____ de azul.', 'macetas', 'Pinte os vasos de azul.', 'i'),
       ],
-      note: 'Não confunda: vaso em espanhol é o copo de beber.',
     }),
     s('fragancia', 'noun', {
       definition: 'olor suave y agradable',

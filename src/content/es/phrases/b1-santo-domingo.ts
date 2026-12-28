@@ -13,14 +13,12 @@ export const santoDomingoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'
       definitionPt: 'Você vê o altar todo de ouro.',
       translationPt: 'Meu Deus!', english: 'My goodness', topics: ['feelings'],
       example: { text: '¡Dios ____! ¡Cuánto oro!', answer: 'mío', wrong: ['mi', 'mía', 'míos'], pt: 'Meu Deus! Quanto ouro!' },
-      note: 'Depois do substantivo, mi vira mío: amigo mío, hija mía.',
     }),
     p('Si Dios quiere', {
       definition: 'lo que dice la gente cuando habla de un plan futuro',
       definitionPt: 'Alguém marca de voltar no ano que vem.',
       translationPt: 'Se Deus quiser', english: 'God willing', topics: ['communication', 'time'],
       example: { text: 'Nos vemos el domingo, si Dios ____.', answer: 'quiere', wrong: ['quisiera', 'querer', 'quiera'], pt: 'A gente se vê no domingo, se Deus quiser.' },
-      note: 'Em português, "se Deus quiser"; em espanhol, com si vai o presente: si Dios quiere, si tengo tiempo.',
     }),
     p('En aquel entonces', {
       definition: 'expresión para hablar de un tiempo muy lejano',
@@ -33,7 +31,6 @@ export const santoDomingoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'
       definitionPt: 'A igreja está cheia e você quer passar.',
       translationPt: 'Com licença', english: 'Excuse me', topics: ['communication', 'greetings'],
       example: { text: 'Con ____, quiero pasar.', answer: 'permiso', wrong: ['licencia', 'permisos', 'permito'], pt: 'Com licença, quero passar.' },
-      note: 'Para passar: con permiso. Para chamar alguém: disculpe. Licencia é a carteira de motorista.',
     }),
     p('Es de mala educación', {
       definition: 'lo que dices de algo que no se hace delante de otras personas',
@@ -58,7 +55,6 @@ export const santoDomingoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'
       definitionPt: 'Uma placa na entrada da capela.',
       translationPt: 'Não é permitido tirar fotos', english: 'No photos allowed', topics: ['places'],
       example: { text: 'Guarde la cámara: no se ____ fotos.', answer: 'permiten', wrong: ['permite', 'permitir', 'permiso'], pt: 'Guarde a câmera: não é permitido tirar fotos.' },
-      note: 'O verbo concorda com fotos: se permiten fotos, se venden casas, se hablan idiomas.',
     }),
     p('¡Por fin!', {
       definition: 'lo que dices cuando termina una espera',

@@ -43,14 +43,12 @@ export const veracruzTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'A mala está pronta, mas o coração não.',
       translationPt: 'Tenho pena de ir embora', english: 'I\'m sad to leave', topics: ['feelings'],
       example: { text: 'Me gusta esta ciudad y me da ____ irme.', answer: 'pena', wrong: ['penas', 'peña', 'pan'], pt: 'Gosto desta cidade e tenho pena de ir embora.' },
-      note: 'No México, dar pena também quer dizer dar vergonha: me da pena cantar.',
     }),
     p('No te olvides de mí', {
       definition: 'lo que dices a alguien que se va lejos',
       definitionPt: 'A dona do café abraça você na porta.',
       translationPt: 'Não se esqueça de mim', english: 'Don\'t forget me', topics: ['feelings'],
       example: { text: 'Escribe pronto y no te ____ de mí.', answer: 'olvides', wrong: ['olvidas', 'olvidar', 'olivos'], pt: 'Escreva logo e não se esqueça de mim.' },
-      note: 'Olvidarse de alguien, com de: me olvidé de ti.',
     }),
     p('Hasta siempre', {
       definition: 'una despedida para una separación muy larga',
@@ -63,14 +61,12 @@ export const veracruzTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'Oferecem ajuda com as três malas.',
       translationPt: 'Eu me viro sozinho', english: 'I can manage on my own', topics: ['actions'],
       example: { text: 'Gracias, pero me las ____ solo.', answer: 'arreglo', wrong: ['arreglas', 'arreglar', 'alegro'], pt: 'Obrigado, mas eu me viro sozinho.' },
-      note: 'Uma mulher diz: me las arreglo sola.',
     }),
     p('El mundo es un pañuelo', {
       definition: 'lo que dices cuando encuentras a un conocido muy lejos',
       definitionPt: 'No porto você encontra o amigo do Rosário.',
       translationPt: 'Que mundo pequeno', english: 'It\'s a small world', topics: ['people', 'places'],
       example: { text: '¿Tú aquí? ¡El mundo es un ____!', answer: 'pañuelo', wrong: ['paño', 'pañal', 'pequeño'], pt: 'Você aqui? Que mundo pequeno!' },
-      note: 'Ao pé da letra: o mundo é um lenço.',
     }),
   ],
   dialogues: [

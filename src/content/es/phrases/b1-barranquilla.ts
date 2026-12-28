@@ -31,35 +31,30 @@ export const barranquillaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'
       definitionPt: 'O show acabou, mas ninguém quer ir embora.',
       translationPt: 'Mais um, mais um!', english: 'Encore', topics: ['music'],
       example: { text: 'El público grita: "¡Otra, ____!".', answer: 'otra', wrong: ['otro', 'mas', 'más una'], pt: 'O público grita: "Mais uma, mais uma!".' },
-      note: 'É otra porque se pensa em otra canción.',
     }),
     p('Me muero de risa', {
       definition: 'lo que dices cuando algo es muy gracioso',
       definitionPt: 'O palhaço caiu na poça de água.',
       translationPt: 'Estou morrendo de rir', english: 'I\'m dying laughing', topics: ['feelings'],
       example: { text: '¡Mira al payaso! Me muero de ____.', answer: 'risa', wrong: ['reír', 'rizo', 'risas'], pt: 'Olhe o palhaço! Estou morrendo de rir.' },
-      note: 'Em espanhol é com o substantivo: morir de risa, de hambre, de sueño.',
     }),
     p('¡Que te diviertas!', {
       definition: 'lo que dices a alguien que va a una fiesta',
       definitionPt: 'Um amigo está saindo para o carnaval.',
       translationPt: 'Divirta-se!', english: 'Have fun', topics: ['communication', 'feelings'],
       example: { text: '¿Vas al carnaval? ¡Que te ____!', answer: 'diviertas', wrong: ['diviertes', 'divertir', 'divertido'], pt: 'Vai ao carnaval? Divirta-se!' },
-      note: 'Que + subjuntivo serve para desejar: ¡que descanses!, ¡que te mejores!',
     }),
     p('¡Qué bacano!', {
       definition: 'manera informal de decir que algo es muy bueno en Colombia',
       definitionPt: 'Uma amiga colombiana elogia a festa.',
       translationPt: 'É muito legal', english: 'It\'s really cool', topics: ['descriptions', 'feelings'],
       example: { text: 'Hay música en cada esquina. ¡Qué ____!', answer: 'bacano', wrong: ['bacana', 'vaca', 'bailando'], pt: 'Tem música em cada esquina. Que legal!' },
-      note: 'Cada país tem o seu "legal": bacano (Colômbia), padre (México), chévere (Caribe), guay (Espanha).',
     }),
     p('¿Hay entradas?', {
       definition: 'pregunta para saber si todavía puedes comprar boletos',
       definitionPt: 'Você chega à bilheteria do show.',
       translationPt: 'Tem ingresso?', english: 'Are there any tickets left?', topics: ['money', 'hobbies'],
       example: { text: 'Quiero ver el espectáculo. ¿Hay ____?', answer: 'entradas', wrong: ['entrados', 'enteradas', 'ingresos'], pt: 'Quero ver o espetáculo. Tem ingresso?' },
-      note: 'Ingressos de show são entradas (ou boletos, boletas na Colômbia). Ingresos é renda.',
     }),
     p('Me da vergüenza', {
       definition: 'lo que dices cuando algo te pone rojo',
@@ -72,7 +67,6 @@ export const barranquillaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'
       definitionPt: 'Sua amiga ganhou o concurso de fantasia.',
       translationPt: 'Parabéns!', english: 'Congratulations', topics: ['greetings', 'feelings'],
       example: { text: '¡Ganaste el premio! ¡____!', answer: 'Felicitaciones', wrong: ['Felicidad', 'Feliz', 'Felicitar'], pt: 'Você ganhou o prêmio! Parabéns!' },
-      note: 'No aniversário se diz ¡feliz cumpleaños! ou ¡felicidades!',
     }),
   ],
   dialogues: [

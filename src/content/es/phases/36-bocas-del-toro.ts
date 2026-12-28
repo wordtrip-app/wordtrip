@@ -24,7 +24,6 @@ export const phase36: Phase = {
         x('Los ____ van en la nevera.', 'medicamentos', 'Os remédios ficam na geladeira.'),
         x('Tomo el ____ con agua.', 'medicamento', 'Tomo o remédio com água.'),
       ],
-      note: 'Remedio existe, mas é mais "solução" ou remédio caseiro.',
     }),
     s('pastilla', 'noun', {
       definition: 'medicina pequeña y dura que se traga',
@@ -326,7 +325,6 @@ export const phase36: Phase = {
         x('Tuvo dos ____ tranquilos.', 'embarazos', 'Teve duas gestações tranquilas.', 'pp'),
         x('Anunciaron el ____ en la cena.', 'embarazo', 'Anunciaram a gravidez no jantar.', 'pp'),
       ],
-      note: 'Falso amigo: embarazo não é "embaraço" (vergüenza).',
     }),
     s('dieta', 'noun', {
       definition: 'lo que come una persona cada día; también, plan para bajar de peso',
@@ -347,7 +345,6 @@ export const phase36: Phase = {
         x('Dejó la ____ hace años.', 'droga', 'Largou a droga há anos.', 'pp'),
         x('La policía buscaba ____ en el barco.', 'drogas', 'A polícia procurava drogas no barco.', 'im'),
       ],
-      note: '"Que droga!" (irritação) é ¡qué lata! ou ¡qué fastidio!',
     }),
     s('rostro', 'noun', {
       definition: 'cara',
@@ -359,7 +356,6 @@ export const phase36: Phase = {
         x('No recuerdo su ____.', 'rostro', 'Não me lembro do rosto dele.'),
         x('Vi ____ cansados en la sala.', 'rostros', 'Vi rostos cansados na sala.', 'pp'),
       ],
-      note: 'No dia a dia se diz cara. Falso amigo: rostro é só "rosto"; roto é "quebrado".',
     }),
     s('sangrar', 'verb', {
       definition: 'perder sangre',
@@ -420,7 +416,6 @@ export const phase36: Phase = {
         x('Me ____ la espalda.', 'pica', 'Minhas costas estão coçando.'),
         x('Los mosquitos ____ al atardecer.', 'pican', 'Os mosquitos picam ao entardecer.'),
       ],
-      note: 'Pimenta que arde também pica: esta salsa pica mucho.',
     }),
     s('aliviar', 'verb', {
       definition: 'hacer que algo duela o moleste menos',
@@ -461,7 +456,6 @@ export const phase36: Phase = {
         x('Estos zapatos me ____.', 'lastiman', 'Estes sapatos me machucam.'),
         x('No te ____ con ese cuchillo.', 'lastimes', 'Não se machuque com essa faca.', 's'),
       ],
-      note: 'Falso amigo: lastimar é "machucar"; lamentar é "lamentar". Que lástima = que pena.',
     }),
     s('alérgico', 'adjective', {
       definition: 'que se pone mal con una comida, un animal o una medicina',
@@ -482,7 +476,6 @@ export const phase36: Phase = {
         x('Las mujeres ____ no hacen fila.', 'embarazadas', 'As mulheres grávidas não pegam fila.', 'p', { wrong: ['cansadas', 'casadas', 'solas'] }),
         x('¿Estás ____? ¡Felicidades!', 'embarazada', 'Você está grávida? Parabéns!', 'p', { wrong: ['celosa', 'casada', 'sana'] }),
       ],
-      note: 'Falso amigo clássico: embarazada = grávida. Envergonhada é avergonzada.',
     }),
     s('saludable', 'adjective', {
       definition: 'bueno para el cuerpo',

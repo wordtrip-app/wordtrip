@@ -42,7 +42,7 @@ export const religion4Pack: PackSource = {
     masc('politeísmo', 'politeísmo', 'polytheism', 'creencia en muchos dioses', 'crença em muitos deuses',
       ['El ____ griego está lleno de peleas familiares.', 'O politeísmo grego está cheio de brigas de família.']),
     masc('materialismo', 'materialismo', 'materialism', 'idea de que solo existe lo que se puede tocar', 'ideia de que só existe o que se pode tocar',
-      ['Para el ____, el alma no existe.', 'Para o materialismo, a alma não existe.'], { note: 'No dia a dia, também é o apego a dinheiro e coisas.' }),
+      ['Para el ____, el alma no existe.', 'Para o materialismo, a alma não existe.']),
     masc('naturalismo', 'naturalismo', 'naturalism', 'idea de que todo se explica sin nada sobrenatural', 'ideia de que tudo se explica sem nada sobrenatural',
       ['El ____ no acepta milagros.', 'O naturalismo não aceita milagres.']),
     masc('relativismo', 'relativismo', 'relativism', 'idea de que la verdad depende de cada uno', 'ideia de que a verdade depende de cada um',

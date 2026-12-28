@@ -13,7 +13,6 @@ export const guadalajaraTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'Você se despede da sua mãe ao telefone.',
       translationPt: 'Eu te amo (gosto muito de você)', english: 'I love you', topics: ['feelings'],
       example: { text: 'Mamá, te llamo mañana. Te ____.', answer: 'quiero', wrong: ['quieres', 'querer', 'quiere'], pt: 'Mãe, ligo amanhã. Eu te amo.' },
-      note: 'Te quiero serve para família, amigos e namoro. Te amo é mais forte e romântico.',
     }),
     p('¡Que vivan los novios!', {
       definition: 'lo que gritan todos en una boda',
@@ -26,7 +25,6 @@ export const guadalajaraTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'Você suspira e sorri sem motivo.',
       translationPt: 'Estou apaixonado', english: 'I\'m in love', topics: ['feelings'],
       example: { text: 'No como, no duermo: ¡estoy ____!', answer: 'enamorado', wrong: ['enamorar', 'enamora', 'apasionado'], pt: 'Não como, não durmo: estou apaixonado!' },
-      note: 'Enamorarse de: se enamoró de Lupe, nunca "con Lupe".',
     }),
     p('Me rompió el corazón', {
       definition: 'lo que dices cuando un amor te hizo sufrir',
@@ -39,7 +37,6 @@ export const guadalajaraTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'Você cria coragem e fala com a violinista.',
       translationPt: 'Quer sair comigo?', english: 'Will you go out with me?', topics: ['feelings', 'people'],
       example: { text: 'El sábado hay baile. ¿Quieres salir ____?', answer: 'conmigo', wrong: ['con', 'migo', 'contento'], pt: 'No sábado tem baile. Quer sair comigo?' },
-      note: 'Conmigo e contigo são uma palavra só; com os outros é con él, con ella, con nosotros.',
     }),
     p('Hicimos las paces', {
       definition: 'lo que dices cuando ya no estás enojado con alguien',
@@ -64,7 +61,6 @@ export const guadalajaraTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'O vizinho quer saber quanto você ganha.',
       translationPt: 'Não é da sua conta', english: 'It\'s none of your business', topics: ['communication'],
       example: { text: '¿Cuánto gano? No es ____ tuyo.', answer: 'asunto', wrong: ['asuntos', 'asusto', 'cuenta'], pt: 'Quanto eu ganho? Não é da sua conta.' },
-      note: 'Seco! Com humor funciona; a sério, soa grosseiro.',
     }),
     p('Es de confianza', {
       definition: 'lo que dices de una persona que nunca te falla',

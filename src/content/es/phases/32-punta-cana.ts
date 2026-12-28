@@ -53,7 +53,6 @@ export const phase32: Phase = {
         x('Los niños no salen de la ____.', 'piscina', 'As crianças não saem da piscina.'),
         x('El hotel tiene cinco ____.', 'piscinas', 'O hotel tem cinco piscinas.'),
       ],
-      note: 'No México, alberca; na Argentina, pileta.',
     }),
     s('ascensor', 'noun', {
       definition: 'máquina que nos sube y baja en un edificio',
@@ -64,7 +63,6 @@ export const phase32: Phase = {
         x('Nos quedamos en el ____ una hora.', 'ascensor', 'Ficamos uma hora no elevador.', 'pp'),
         x('Los ____ están a la derecha.', 'ascensores', 'Os elevadores ficam à direita.'),
       ],
-      note: 'Em boa parte da América Latina se diz elevador, como em português.',
     }),
     s('turista', 'noun', {
       definition: 'persona que viaja para conocer lugares',
@@ -125,7 +123,6 @@ export const phase32: Phase = {
         x('La ____ no está incluida.', 'propina', 'A gorjeta não está incluída.'),
         x('Vive de las ____.', 'propinas', 'Vive das gorjetas.'),
       ],
-      note: 'Falso amigo: propina, em espanhol, é a gorjeta honesta. A propina brasileira é soborno ou coima.',
     }),
     s('siesta', 'noun', {
       definition: 'sueño corto después de comer',
@@ -156,7 +153,6 @@ export const phase32: Phase = {
         x('Los ____ bailan entre las mesas.', 'camareros', 'Os garçons dançam entre as mesas.'),
         x('Fui ____ un verano.', 'camarero', 'Fui garçom por um verão.', 'pp'),
       ],
-      note: 'Mozo na Argentina, mesero no México e na Colômbia.',
     }),
     s('piso', 'noun', {
       definition: 'cada nivel de un edificio; en España, apartamento',
@@ -167,7 +163,6 @@ export const phase32: Phase = {
         x('El hotel tiene pocos ____.', 'pisos', 'O hotel tem poucos andares.'),
         x('El ____ está mojado, cuidado.', 'piso', 'O chão está molhado, cuidado.'),
       ],
-      note: 'Andar de prédio nunca é andar (que é "caminhar").',
     }),
     s('balcón', 'noun', {
       definition: 'espacio fuera de la ventana, con vista a la calle',
@@ -178,7 +173,6 @@ export const phase32: Phase = {
         x('Los ____ están llenos de toallas.', 'balcones', 'As sacadas estão cheias de toalhas.'),
         x('Desde el ____ se ve el mar.', 'balcón', 'Da sacada se vê o mar.'),
       ],
-      note: 'Falso amigo: o balcão da loja é mostrador; o do bar, barra.',
     }),
     s('terraza', 'noun', {
       definition: 'lugar abierto con mesas, en un bar o encima de una casa',
@@ -299,7 +293,6 @@ export const phase32: Phase = {
         x('Dejó su ____ para viajar.', 'cargo', 'Deixou o cargo para viajar.', 'pp'),
         x('¿Quién está a ____ aquí?', 'cargo', 'Quem é o responsável aqui?'),
       ],
-      note: 'Estar a cargo de = ser responsável por. Na conta, um cargo é uma cobrança.',
     }),
     s('disculpa', 'noun', {
       definition: 'palabras para pedir perdón',
@@ -310,7 +303,6 @@ export const phase32: Phase = {
         x('Aceptamos sus ____.', 'disculpas', 'Aceitamos as suas desculpas.'),
         x('Mandó flores como ____.', 'disculpa', 'Mandou flores como desculpa.', 'pp'),
       ],
-      note: 'Desculpa esfarrapada, pretexto, é excusa.',
     }),
     s('gusto', 'noun', {
       definition: 'placer; también, lo que nos parece bonito o bueno',
@@ -391,7 +383,6 @@ export const phase32: Phase = {
         x('Me ____ del aire acondicionado.', 'quejé', 'Reclamei do ar-condicionado.', 'pp'),
         x('No te ____, estamos en la playa.', 'quejes', 'Não reclame, estamos na praia.', 's'),
       ],
-      note: 'Reclamar, em espanhol, é exigir um direito. Reclamar da vida é quejarse.',
     }),
     s('solicitar', 'verb', {
       definition: 'pedir algo de manera formal',
@@ -413,7 +404,6 @@ export const phase32: Phase = {
         x('____ el servicio con una carta.', 'Agradecieron', 'Agradeceram o serviço com uma carta.', 'pp'),
         x('Hay que ____ cada día.', 'agradecer', 'É preciso agradecer cada dia.', 'inf'),
       ],
-      note: 'Em espanhol se agradece a coisa sem "por": te agradezco la ayuda.',
     }),
     s('incluir', 'verb', {
       definition: 'poner algo dentro de un grupo o de un precio',

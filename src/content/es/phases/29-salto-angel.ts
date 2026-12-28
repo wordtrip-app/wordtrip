@@ -34,7 +34,6 @@ export const phase29: Phase = {
         x('Nos bañamos bajo la ____.', 'cascada', 'Tomamos banho debaixo da cachoeira.', 'pp'),
         x('Hay ____ que solo existen cuando llueve.', 'cascadas', 'Há cachoeiras que só existem quando chove.'),
       ],
-      note: 'Também se diz salto, como em Salto Ángel, ou catarata.',
     }),
     s('expedición', 'noun', {
       definition: 'viaje de un grupo a un lugar difícil',
@@ -75,7 +74,6 @@ export const phase29: Phase = {
         x('Cierra la puerta, que hay ____.', 'corriente', 'Feche a porta, que tem corrente de ar.', 'i'),
         x('Las ____ del río cambian cada día.', 'corrientes', 'As correntes do rio mudam todo dia.'),
       ],
-      note: 'Como adjetivo, corriente é "comum": un día corriente.',
     }),
     s('gota', 'noun', {
       definition: 'parte muy pequeña de agua',
@@ -96,7 +94,6 @@ export const phase29: Phase = {
         x('Las ____ tienen más miedo que tú.', 'serpientes', 'As cobras têm mais medo que você.'),
         x('El guía cogió la ____ con un palo.', 'serpiente', 'O guia pegou a cobra com um pau.', 'pp'),
       ],
-      note: 'Falso amigo: cobra, em espanhol, é só a naja. As outras são serpiente ou culebra.',
     }),
     s('tigre', 'noun', {
       definition: 'animal grande y salvaje, de la familia del gato',
@@ -107,7 +104,6 @@ export const phase29: Phase = {
         x('Aquí llaman ____ al jaguar.', 'tigre', 'Aqui chamam a onça de tigre.'),
         x('Los ____ nadan muy bien.', 'tigres', 'Os tigres nadam muito bem.'),
       ],
-      note: 'Na Venezuela e em outros países, tigre pode ser a onça (jaguar).',
     }),
     s('araña', 'noun', {
       definition: 'animal de ocho patas que hace una red',
@@ -148,7 +144,6 @@ export const phase29: Phase = {
         x('La silla tiene una ____ rota.', 'pata', 'A cadeira está com um pé quebrado.'),
         x('La araña tiene ocho ____.', 'patas', 'A aranha tem oito patas.'),
       ],
-      note: 'Meter la pata = dar um fora.',
     }),
     s('huella', 'noun', {
       definition: 'marca que deja un pie o un dedo',
@@ -211,7 +206,6 @@ export const phase29: Phase = {
         x('Está en la ____ de su carrera.', 'cima', 'Está no topo da carreira.'),
         x('Las ____ tienen plantas únicas.', 'cimas', 'Os topos têm plantas únicas.'),
       ],
-      note: '"Em cima de" é encima de ou sobre: encima de la mesa.',
     }),
     s('riesgo', 'noun', {
       definition: 'posibilidad de que pase algo malo',
@@ -232,7 +226,6 @@ export const phase29: Phase = {
         x('Tuvo el ____ de decir la verdad.', 'coraje', 'Teve a coragem de dizer a verdade.', 'pp'),
         x('Me da ____ tanta basura.', 'coraje', 'Tanto lixo me dá raiva.'),
       ],
-      note: 'No México, me da coraje = me dá raiva.',
     }),
     s('pánico', 'noun', {
       definition: 'miedo muy fuerte',
@@ -387,7 +380,6 @@ export const phase29: Phase = {
         x('El perro no se ____ por suerte.', 'ahogó', 'O cachorro não se afogou, por sorte.', 'pp'),
         x('Se ____ en un vaso de agua.', 'ahoga', 'Ele se afoga em um copo d\'água.'),
       ],
-      note: 'Ahogarse en un vaso de agua = fazer tempestade em copo d\'água.',
     }),
     s('resbalar', 'verb', {
       definition: 'perder el equilibrio en un suelo mojado',
@@ -439,7 +431,6 @@ export const phase29: Phase = {
         x('No quiero ____ de nadie.', 'depender', 'Não quero depender de ninguém.', 'inf'),
         x('Los pueblos ____ del río.', 'dependen', 'Os povoados dependem do rio.'),
       ],
-      note: 'Sempre com de: depende de ti.',
     }),
     s('atrapar', 'verb', {
       definition: 'coger algo que se mueve o quiere escapar',
@@ -492,7 +483,6 @@ export const phase29: Phase = {
         x('Necesito una respuesta ____.', 'inmediata', 'Preciso de uma resposta imediata.'),
         x('Salimos de ____.', 'inmediato', 'Saímos imediatamente.'),
       ],
-      note: 'De inmediato = imediatamente.',
     }),
     s('ciego', 'adjective', {
       definition: 'que no puede ver',

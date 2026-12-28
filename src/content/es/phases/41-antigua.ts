@@ -23,7 +23,6 @@ export const phase41: Phase = {
         x('Odio los ____ orales.', 'exámenes', 'Odeio as provas orais.'),
         x('Copió en el ____ y lo vieron.', 'examen', 'Colou na prova e viram.', 'pp'),
       ],
-      note: 'Colar na prova é copiar; a cola é chuleta (Espanha), acordeón (México), machete (Argentina).',
     }),
     s('curso', 'noun', {
       definition: 'serie de clases sobre algo',
@@ -104,7 +103,6 @@ export const phase41: Phase = {
         x('Tengo tres ____ para mañana.', 'tareas', 'Tenho três tarefas para amanhã.'),
         x('Lavar los platos es tu ____.', 'tarea', 'Lavar a louça é a sua tarefa.'),
       ],
-      note: 'Na Espanha, a lição de casa é deberes.',
     }),
     s('nota', 'noun', {
       definition: 'número que recibe un estudiante; también, texto corto',
@@ -125,7 +123,6 @@ export const phase41: Phase = {
         x('La ____ cierra a las ocho.', 'biblioteca', 'A biblioteca fecha às oito.'),
         x('Las ____ son gratis.', 'bibliotecas', 'As bibliotecas são gratuitas.'),
       ],
-      note: 'Falso amigo do inglês: librería é onde se compram livros.',
     }),
     s('beca', 'noun', {
       definition: 'dinero que recibe un estudiante para pagar sus estudios',
@@ -146,7 +143,6 @@ export const phase41: Phase = {
         x('Copia lo que está en la ____.', 'pizarra', 'Copie o que está na lousa.', 'i'),
         x('Las ____ de ahora son blancas.', 'pizarras', 'As lousas de agora são brancas.'),
       ],
-      note: 'No México e na Guatemala também se ouve pizarrón.',
     }),
     s('aprendizaje', 'noun', {
       definition: 'proceso de conocer cosas nuevas',
@@ -207,7 +203,6 @@ export const phase41: Phase = {
         x('Se sabe el poema de ____.', 'memoria', 'Sabe o poema de cor.'),
         x('Escribió sus ____ a los noventa.', 'memorias', 'Escreveu as suas memórias aos noventa.', 'pp'),
       ],
-      note: 'Saber de cor = saber de memoria. A lembrança de um momento é recuerdo.',
     }),
     s('texto', 'noun', {
       definition: 'conjunto de palabras escritas',
@@ -319,7 +314,6 @@ export const phase41: Phase = {
         x('Hay varios ____ de idiomas.', 'institutos', 'Há vários institutos de idiomas.'),
         x('Trabaja en un ____ de ciencias.', 'instituto', 'Trabalha em um instituto de ciências.'),
       ],
-      note: 'Na Espanha, instituto é a escola de ensino médio.',
     }),
     s('pronunciar', 'verb', {
       definition: 'decir los sonidos de una palabra',
@@ -370,7 +364,6 @@ export const phase41: Phase = {
         x('____ matemáticas dos veces.', 'Suspendí', 'Fui reprovado em matemática duas vezes.', 'pp'),
         x('Van a ____ el viaje.', 'suspender', 'Vão suspender a viagem.', 'inf'),
       ],
-      note: '"Reprovar na prova" é suspender na Espanha; reprobar no México, na Colômbia e em outros países.',
     }),
     s('resumir', 'verb', {
       definition: 'decir lo más importante en pocas palabras',
@@ -431,7 +424,6 @@ export const phase41: Phase = {
         x('Solo ____ tres alumnos.', 'asistieron', 'Só compareceram três alunos.', 'pp'),
         x('No puedo ____ a la reunión.', 'asistir', 'Não posso comparecer à reunião.', 'inf'),
       ],
-      note: 'Falso amigo: assistir a um filme é ver una película.',
     }),
     s('capacidad', 'noun', {
       definition: 'lo que alguien puede hacer; también, cantidad que cabe en algo',

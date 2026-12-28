@@ -63,7 +63,6 @@ export const phase40: Phase = {
         x('Los precios bajan con la ____.', 'competencia', 'Os preços caem com a concorrência.'),
         x('Ganó varias ____ de natación.', 'competencias', 'Ganhou várias competições de natação.', 'pp'),
       ],
-      note: 'Na Espanha, o evento esportivo é competición.',
     }),
     s('torneo', 'noun', {
       definition: 'competición con varios equipos o jugadores',
@@ -114,7 +113,6 @@ export const phase40: Phase = {
         x('Alquilan ____ de tenis por hora.', 'canchas', 'Alugam quadras de tênis por hora.'),
         x('Nos vemos en la ____ a las seis.', 'cancha', 'A gente se vê na quadra às seis.'),
       ],
-      note: 'Quadra, em espanhol: cancha (esporte) e cuadra (quarteirão).',
     }),
     s('árbitro', 'noun', {
       definition: 'persona que hace cumplir las reglas del juego',
@@ -155,7 +153,6 @@ export const phase40: Phase = {
         x('Ganamos por tres ____ a uno.', 'goles', 'Ganhamos por três gols a um.', 'pp'),
         x('Metió un ____ con la rodilla.', 'gol', 'Fez um gol com o joelho.', 'pp'),
       ],
-      note: 'Fazer um gol = meter ou marcar un gol. A trave/baliza é portería ou arco.',
     }),
     s('balón', 'noun', {
       definition: 'pelota grande para jugar al fútbol o baloncesto',
@@ -167,7 +164,6 @@ export const phase40: Phase = {
         x('Inflan los ____ antes del partido.', 'balones', 'Enchem as bolas antes da partida.'),
         x('Pásame el ____.', 'balón', 'Passe a bola para mim.', 'i'),
       ],
-      note: 'Falso amigo: balão de festa é globo; balón é bola grande.',
     }),
     s('rival', 'noun', {
       definition: 'persona o equipo que juega contra nosotros',
@@ -208,7 +204,6 @@ export const phase40: Phase = {
         x('El ____ abre a las seis.', 'gimnasio', 'A academia abre às seis.'),
         x('Los ____ están llenos en enero.', 'gimnasios', 'As academias ficam cheias em janeiro.'),
       ],
-      note: 'Falso amigo: academia é escola de cursos (de idiomas, de dança).',
     }),
     s('deporte', 'noun', {
       definition: 'actividad física con reglas, como el fútbol',
@@ -229,7 +224,6 @@ export const phase40: Phase = {
         x('Los ____ del delfín son hermosos.', 'saltos', 'Os saltos do golfinho são lindos.'),
         x('Fue un ____ de siete metros.', 'salto', 'Foi um salto de sete metros.', 'pp'),
       ],
-      note: 'Salto do sapato é tacón. Salto também é "cachoeira": Salto Ángel.',
     }),
     s('bicicleta', 'noun', {
       definition: 'vehículo de dos ruedas que se mueve con los pies',
@@ -250,7 +244,6 @@ export const phase40: Phase = {
         x('Las ____ hacen mucho ruido.', 'motos', 'As motos fazem muito barulho.'),
         x('Se cayó de la ____, pero está bien.', 'moto', 'Caiu da moto, mas está bem.', 'pp'),
       ],
-      note: 'La moto e la foto são femininas mesmo terminando em -o.',
     }),
     s('patada', 'noun', {
       definition: 'golpe con el pie',
@@ -311,7 +304,6 @@ export const phase40: Phase = {
         x('Oí tres ____ en la puerta.', 'golpes', 'Ouvi três batidas na porta.', 'pp'),
         x('Dejó de fumar de ____.', 'golpe', 'Parou de fumar de uma vez.', 'pp'),
       ],
-      note: 'De golpe = de repente, de uma vez.',
     }),
     s('competir', 'verb', {
       definition: 'intentar ganar a otros',
@@ -373,7 +365,6 @@ export const phase40: Phase = {
         x('____ los huevos con azúcar.', 'Bate', 'Bata os ovos com açúcar.', 'i'),
         x('____ a todos sus rivales.', 'Batió', 'Bateu todos os rivais.', 'pp'),
       ],
-      note: 'Bater em alguém é pegar ou golpear; bater na porta é tocar la puerta.',
     }),
     s('apostar', 'verb', {
       definition: 'jugar dinero a que algo va a pasar',
@@ -455,7 +446,6 @@ export const phase40: Phase = {
         x('Mucho ____ en tu trabajo.', 'éxito', 'Muito sucesso no seu trabalho.'),
         x('Canta todos sus ____.', 'éxitos', 'Canta todos os seus sucessos.'),
       ],
-      note: 'Falso amigo: éxito é "sucesso"; suceso é "acontecimento". Tener éxito = fazer sucesso.',
     }),
     s('olímpico', 'adjective', {
       definition: 'de los Juegos que se hacen cada cuatro años',
@@ -519,7 +509,6 @@ export const phase40: Phase = {
         x('____ como un profesional.', 'Actúa', 'Age como um profissional.'),
         x('____ en un teatro pequeño.', 'Actuaron', 'Atuaram em um teatro pequeno.', 'pp'),
       ],
-      note: 'Agir se diz actuar no dia a dia.',
     }),
     s('actuación', 'noun', {
       definition: 'trabajo de un actor, músico o deportista ante el público',

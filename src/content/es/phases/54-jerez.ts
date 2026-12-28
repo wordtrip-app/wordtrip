@@ -145,7 +145,6 @@ export const phase54: Phase = {
         x('Tiene muchas ____, pero llega tarde.', 'cualidades', 'Tem muitas qualidades, mas chega atrasado.'),
         x('¿Qué ____ buscas en un amigo?', 'cualidad', 'Que qualidade você procura em um amigo?'),
       ],
-      note: 'Cualidad é característica boa; calidad é o nível de um produto: ropa de calidad.',
     }),
     s('lealtad', 'noun', {
       definition: 'cuando nunca traicionas a los tuyos',
@@ -312,7 +311,6 @@ export const phase54: Phase = {
         x('Dos bueyes tiran del ____.', 'carro', 'Dois bois puxam a carroça.'),
         x('En la feria pasean en ____ con flores.', 'carros', 'Na feira passeiam em carroças com flores.'),
       ],
-      note: 'Na América Latina, carro é o automóvel; na Espanha o automóvel é coche.',
     }),
     s('látigo', 'noun', {
       definition: 'cuerda larga para golpear, que usaban los domadores',
@@ -343,7 +341,6 @@ export const phase54: Phase = {
         x('El ____ se durmió en mi zapato.', 'cachorro', 'O filhote dormiu no meu sapato.', 'pp'),
         x('Adoptamos un ____ de dos meses.', 'cachorro', 'Adotamos um filhote de dois meses.', 'pp'),
       ],
-      note: 'Falso amigo: o cachorro adulto é perro.',
     }),
     s('acostumbrado', 'adjective', {
       definition: 'que ya no se sorprende de algo porque lo hace siempre',
@@ -439,7 +436,6 @@ export const phase54: Phase = {
         x('El potro da pasos ____.', 'torpes', 'O potro dá passos desajeitados.'),
         x('¡Qué ____! Se me cayó otra copa.', 'torpe', 'Que desajeitado! Deixei cair outra taça.', 'pp'),
       ],
-      note: 'Falso amigo: não quer dizer indecente, só desajeitado ou lento.',
     }),
     s('destreza', 'noun', {
       definition: 'habilidad para hacer algo con las manos o el cuerpo',

@@ -13,14 +13,12 @@ export const bogotaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você quer saber o que um amigo acha da ideia.',
       translationPt: 'O que você acha?', english: 'What do you think?', topics: ['communication'],
       example: { text: 'Yo voto por salir. ¿Y tú, qué ____?', answer: 'opinas', wrong: ['opinión', 'opina', 'achas'], pt: 'Eu voto por sair. E você, o que acha?' },
-      note: 'Achar no sentido de opinião é creer, pensar ou opinar. Hallar é encontrar.',
     }),
     p('Estoy de acuerdo', {
       definition: 'lo que dices cuando piensas lo mismo que otra persona',
       definitionPt: 'Seu amigo diz algo e você pensa igual.',
       translationPt: 'Concordo', english: 'I agree', topics: ['communication'],
       example: { text: 'Tienes razón. Estoy de ____.', answer: 'acuerdo', wrong: ['acuerda', 'acordo', 'recuerdo'], pt: 'Você tem razão. Concordo.' },
-      note: 'O verbo é estar: estoy de acuerdo, nunca "soy de acuerdo".',
     }),
     p('Desde mi punto de vista', {
       definition: 'expresión para presentar lo que piensas',
@@ -33,7 +31,6 @@ export const bogotaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'A conversa esquentou e você quer falar de outra coisa.',
       translationPt: 'Mudando de assunto', english: 'Changing the subject', topics: ['communication'],
       example: { text: 'Cambiando de ____, ¿ya comiste?', answer: 'tema', wrong: ['tomo', 'temas', 'tiempo'], pt: 'Mudando de assunto, você já comeu?' },
-      note: 'Em espanhol se muda de tema. Mudar em espanhol é só de casa ou de roupa.',
     }),
     p('No me digas', {
       definition: 'lo que dices cuando una noticia te sorprende',
@@ -46,7 +43,6 @@ export const bogotaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você pesa os prós e os contras.',
       translationPt: 'Por um lado e por outro', english: 'On the one hand and on the other', topics: ['communication'],
       example: { text: 'Por un lado me gusta, y por ____ me da miedo.', answer: 'otro', wrong: ['otra', 'ocho', 'otros'], pt: 'Por um lado eu gosto, e por outro me dá medo.' },
-      note: 'Em espanhol não se diz "un otro": é só otro.',
     }),
     p('Déjame terminar', {
       definition: 'lo que dices cuando alguien te interrumpe',
@@ -59,14 +55,12 @@ export const bogotaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você deu uma explicação longa e quer conferir se ficou claro.',
       translationPt: 'Fui claro?', english: 'Am I making sense?', topics: ['communication'],
       example: { text: 'El voto es secreto y libre. ¿Me ____?', answer: 'explico', wrong: ['explica', 'explicas', 'explicar'], pt: 'O voto é secreto e livre. Fui claro?' },
-      note: 'Mais educado que ¿me entiendes?, porque a responsabilidade é de quem fala.',
     }),
     p('Qué pena con usted', {
       definition: 'manera colombiana de pedir perdón',
       definitionPt: 'Você chega atrasado ao encontro com um senhor.',
       translationPt: 'Me desculpe', english: 'I\'m so sorry about that', topics: ['communication', 'feelings'],
       example: { text: 'Llegué tarde. ¡Qué ____ con usted!', answer: 'pena', wrong: ['pina', 'penas', 'piedra'], pt: 'Cheguei atrasado. Me desculpe!' },
-      note: 'Na Colômbia, pena é vergonha, e a frase serve de desculpa. Em outros países, ¡qué pena! é só "que pena".',
     }),
     p('Vale la pena', {
       definition: 'lo que dices de algo que merece el esfuerzo',

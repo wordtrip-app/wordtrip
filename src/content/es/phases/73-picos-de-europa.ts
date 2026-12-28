@@ -33,7 +33,6 @@ export const phase73: Phase = {
         x('Vimos un ____ rojo en la nieve.', 'zorro', 'Vimos uma raposa vermelha na neve.', 'pp'),
         x('Mi tío es un viejo ____.', 'zorro', 'Meu tio é uma velha raposa.'),
       ],
-      note: 'Em espanhol, raposa é masculino: el zorro.',
     }),
     s('águila', 'noun', {
       definition: 'ave grande con muy buena vista',
@@ -44,7 +43,6 @@ export const phase73: Phase = {
         x('Las ____ viven en pareja.', 'águilas', 'As águias vivem em casal.'),
         x('Tiene ojos de ____.', 'águila', 'Tem olhos de águia.'),
       ],
-      note: 'É feminina, mas no singular se diz el águila, como el agua.',
     }),
     s('buitre', 'noun', {
       definition: 'ave grande que come animales muertos',
@@ -389,7 +387,6 @@ export const phase73: Phase = {
         x('Mi abuelo hacía sombreros de ____.', 'paja', 'Meu avô fazia chapéus de palha.', 'im'),
         x('Quita la ____ y ve al grano.', 'paja', 'Tire a enrolação e vá direto ao ponto.', 'i'),
       ],
-      note: 'Cuidado: em vários países hacerse una paja é vulgar.',
     }),
     s('cubo', 'noun', {
       definition: 'recipiente con asa para llevar agua; también, forma de seis caras iguales',
@@ -441,7 +438,6 @@ export const phase73: Phase = {
         x('Fuimos a buscar ____.', 'setas', 'Fomos procurar cogumelos.', 'pp'),
         x('Pidió arroz con ____.', 'setas', 'Pediu arroz com cogumelos.', 'pp'),
       ],
-      note: 'Na América Latina se diz hongo.',
     }),
     s('salpicar', 'verb', {
       definition: 'mojar con gotas',

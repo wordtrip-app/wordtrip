@@ -64,7 +64,6 @@ export const phase50: Phase = {
         x('Los ____ se agotan en verano.', 'pasajes', 'As passagens se esgotam no verão.'),
         x('Leyó un ____ de la carta.', 'pasaje', 'Leu uma passagem da carta.', 'pp'),
       ],
-      note: 'Na Espanha, billete; no México, boleto.',
     }),
     s('boleto', 'noun', {
       definition: 'papel para viajar o entrar a un espectáculo',
@@ -76,7 +75,6 @@ export const phase50: Phase = {
         x('Quedan dos ____ para hoy.', 'boletos', 'Restam dois ingressos para hoje.'),
         x('Muestre su ____, por favor.', 'boleto', 'Mostre a sua passagem, por favor.', 'i'),
       ],
-      note: 'Falso amigo: boleto bancário não existe em espanhol; seria factura ou recibo.',
     }),
     s('permiso', 'noun', {
       definition: 'autorización para hacer algo',
@@ -138,7 +136,6 @@ export const phase50: Phase = {
         x('Jugamos una ____ de dominó.', 'partida', 'Jogamos uma partida de dominó.'),
         x('Perdí tres ____ seguidas.', 'partidas', 'Perdi três partidas seguidas.', 'pp'),
       ],
-      note: 'Partida de futebol é partido.',
     }),
     s('llegada', 'noun', {
       definition: 'acción de alcanzar un lugar',
@@ -377,7 +374,6 @@ export const phase50: Phase = {
         x('____ para dormir.', 'Aproveché', 'Aproveitei para dormir.', 'pp'),
         x('¡Que ____!', 'aproveche', 'Bom apetite!', 's'),
       ],
-      note: '¡Que aproveche! ou ¡Buen provecho! = bom apetite.',
     }),
     s('insistir', 'verb', {
       definition: 'pedir o decir algo muchas veces',
@@ -451,7 +447,6 @@ export const phase50: Phase = {
         x('Queda un pago ____.', 'pendiente', 'Resta um pagamento pendente.'),
         x('Hay dos asuntos ____.', 'pendientes', 'Há dois assuntos pendentes.'),
       ],
-      note: 'Na Espanha, pendientes são também "brincos" (aretes na América).',
     }),
     s('obligatorio', 'adjective', {
       definition: 'que hay que hacer sin elección',

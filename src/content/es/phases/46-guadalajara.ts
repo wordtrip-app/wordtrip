@@ -33,7 +33,6 @@ export const phase46: Phase = {
         x('Un mariachi lleva varios ____.', 'violines', 'Um mariachi tem vários violinos.'),
         x('Aprendió ____ con su padre.', 'violín', 'Aprendeu violino com o pai.', 'pp'),
       ],
-      note: 'Falso amigo: violão é guitarra.',
     }),
     s('amante', 'noun', {
       definition: 'persona que ama algo; también, relación secreta de alguien casado',
@@ -54,7 +53,6 @@ export const phase46: Phase = {
         x('El ____ duró lo que la canción.', 'romance', 'O romance durou o tempo da canção.', 'pp'),
         x('Sus ____ salen en las revistas.', 'romances', 'Os romances dela saem nas revistas.'),
       ],
-      note: 'Falso amigo: o livro (romance) é novela.',
     }),
     s('matrimonio', 'noun', {
       definition: 'unión de dos personas casadas',
@@ -65,7 +63,6 @@ export const phase46: Phase = {
         x('Le pidió ____ con mariachis.', 'matrimonio', 'Pediu-a em casamento com mariachis.', 'pp'),
         x('Los ____ del edificio se llevan bien.', 'matrimonios', 'Os casais do prédio se dão bem.'),
       ],
-      note: 'A festa é la boda; matrimonio é também o próprio casal.',
     }),
     s('divorcio', 'noun', {
       definition: 'final legal de un matrimonio',
@@ -302,7 +299,6 @@ export const phase46: Phase = {
         x('Les deseo mucha ____.', 'felicidad', 'Desejo a vocês muita felicidade.'),
         x('¡____ a los novios!', 'Felicidades', 'Parabéns aos noivos!'),
       ],
-      note: 'No plural, ¡Felicidades! = parabéns!',
     }),
     s('personalidad', 'noun', {
       definition: 'manera de ser de una persona',
@@ -323,7 +319,6 @@ export const phase46: Phase = {
         x('El banco cobra ____ altos.', 'intereses', 'O banco cobra juros altos.'),
         x('Se casó por ____.', 'interés', 'Casou-se por interesse.', 'pp'),
       ],
-      note: 'Juros = intereses.',
     }),
     s('deseo', 'noun', {
       definition: 'lo que queremos mucho',
@@ -447,7 +442,6 @@ export const phase46: Phase = {
         x('Es ____ de la ópera.', 'apasionada', 'É apaixonada por ópera.'),
         x('Los aficionados aquí son ____.', 'apasionados', 'Os torcedores aqui são apaixonados.'),
       ],
-      note: 'Estar apaixonado por alguém é estar enamorado de alguien.',
     }),
     s('honesto', 'adjective', {
       definition: 'que no miente ni roba',

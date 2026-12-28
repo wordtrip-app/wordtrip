@@ -42,7 +42,7 @@ export const health4Pack: PackSource = {
     masc('glóbulo rojo', 'glóbulo vermelho', 'red blood cell', 'célula que lleva el oxígeno por el cuerpo', 'célula que leva o oxigênio pelo corpo',
       ['Un ____ vive unos cuatro meses.', 'Um glóbulo vermelho vive uns quatro meses.']),
     masc('sistema inmunitario', 'sistema imunológico', 'immune system', 'defensas del cuerpo contra las enfermedades', 'defesas do corpo contra as doenças',
-      ['Dormir fortalece el ____.', 'Dormir fortalece o sistema imunológico.'], { note: 'Na América, sistema inmunológico.' }),
+      ['Dormir fortalece el ____.', 'Dormir fortalece o sistema imunológico.']),
     fem('glándula', 'glândula', 'gland', 'órgano pequeño que produce sudor, saliva u otra sustancia', 'órgão pequeno que produz suor, saliva ou outra substância',
       ['Una ____ inflamada le hinchó el cuello.', 'Uma glândula inflamada inchou o pescoço dela.', 'pp']),
     fem('hormona', 'hormônio', 'hormone', 'sustancia que controla el crecimiento o el sueño', 'substância que controla o crescimento ou o sono',

@@ -43,7 +43,6 @@ export const phase28: Phase = {
         x('Coso los ____ de mis hijos.', 'disfraces', 'Costuro as fantasias dos meus filhos.'),
         x('Con ese ____ nadie te conoce.', 'disfraz', 'Com essa fantasia ninguém te reconhece.'),
       ],
-      note: 'Falso amigo: fantasía, em espanhol, é só a imaginação.',
     }),
     s('máscara', 'noun', {
       definition: 'objeto que cubre la cara',
@@ -84,7 +83,6 @@ export const phase28: Phase = {
         x('Los ____ de cumbia son blancos.', 'trajes', 'Os trajes de cúmbia são brancos.'),
         x('Olvidé el ____ de baño.', 'traje', 'Esqueci a roupa de banho.', 'pp'),
       ],
-      note: 'Traje de baño = maiô, sunga, roupa de banho.',
     }),
     s('tambor', 'noun', {
       definition: 'instrumento que se toca con las manos o con palos',
@@ -95,7 +93,6 @@ export const phase28: Phase = {
         x('Oigo ____ a lo lejos.', 'tambores', 'Ouço tambores ao longe.'),
         x('Mi primo toca el ____ alegre.', 'tambor', 'Meu primo toca o tambor alegre.'),
       ],
-      note: 'O "tambor alegre" é o tambor mais agudo da cúmbia.',
     }),
     s('danza', 'noun', {
       definition: 'baile, sobre todo el artístico o tradicional',
@@ -137,7 +134,6 @@ export const phase28: Phase = {
         x('Barranquilla tiene ____ famosos.', 'cantantes', 'Barranquilla tem cantores famosos.'),
         x('¿Quién es el ____ de esta banda?', 'cantante', 'Quem é o cantor desta banda?'),
       ],
-      note: 'Uma cantora: una cantante (não muda). Cantora quase não se usa.',
     }),
     s('músico', 'noun', {
       definition: 'persona que toca un instrumento',
@@ -219,7 +215,6 @@ export const phase28: Phase = {
         x('Hay tres ____ en la plaza.', 'escenarios', 'Tem três palcos na praça.'),
         x('El ____ está lleno de flores.', 'escenario', 'O palco está cheio de flores.'),
       ],
-      note: 'Falso amigo: palco, em espanhol, é o camarote do teatro.',
     }),
     s('espectáculo', 'noun', {
       definition: 'función de música, teatro o baile para el público',
@@ -312,7 +307,6 @@ export const phase28: Phase = {
         x('Me duele la ____ de tanto tocar.', 'muñeca', 'Meu pulso dói de tanto tocar.'),
         x('Hace ____ de trapo.', 'muñecas', 'Faz bonecas de pano.'),
       ],
-      note: 'São duas palavras numa só: boneca e pulso.',
     }),
     s('evento', 'noun', {
       definition: 'algo importante que se organiza, como una fiesta o un concierto',
@@ -415,7 +409,6 @@ export const phase28: Phase = {
         x('____ de buena salud.', 'Gozamos', 'Temos boa saúde.'),
         x('La gente ____ hasta el lunes.', 'gozó', 'O povo curtiu até segunda.', 'pp'),
       ],
-      note: 'É de uso normal, "curtir". "Quien lo vive es quien lo goza" é o lema do carnaval de Barranquilla.',
     }),
     s('impresionar', 'verb', {
       definition: 'causar sorpresa o admiración',
@@ -436,7 +429,6 @@ export const phase28: Phase = {
         x('Te ____ por el premio.', 'felicito', 'Parabéns pelo prêmio.'),
         x('Me ____ por mi cumpleaños.', 'felicitaron', 'Eles me deram parabéns pelo aniversário.', 'pp'),
       ],
-      note: 'Parabéns! = ¡Felicidades! ou ¡Felicitaciones!',
     }),
     s('lucir', 'verb', {
       definition: 'llevar algo bonito para que se vea; también, verse bien',
@@ -479,7 +471,6 @@ export const phase28: Phase = {
         x('Contó una historia ____.', 'graciosa', 'Contou uma história engraçada.', 'pp'),
         x('Los monos son ____.', 'graciosos', 'Os macacos são engraçados.'),
       ],
-      note: 'Falso amigo: gracioso não é "bonito, delicado", é engraçado.',
     }),
     s('ridículo', 'adjective', {
       definition: 'tan raro que da risa o vergüenza',

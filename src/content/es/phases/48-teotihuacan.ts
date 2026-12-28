@@ -106,7 +106,6 @@ export const phase48: Phase = {
         x('Lo rompió a ____.', 'propósito', 'Quebrou de propósito.', 'pp'),
         x('En enero hago ____ y en febrero los olvido.', 'propósitos', 'Em janeiro faço promessas e em fevereiro esqueço.'),
       ],
-      note: 'A propósito tem dois sentidos: "de propósito" e "aliás, a propósito".',
     }),
     s('objetivo', 'noun', {
       definition: 'lo que queremos lograr',
@@ -199,7 +198,6 @@ export const phase48: Phase = {
         x('El soldado recibió dos ____.', 'órdenes', 'O soldado recebeu duas ordens.', 'pp'),
         x('Me gusta el ____ en la cocina.', 'orden', 'Gosto de ordem na cozinha.'),
       ],
-      note: 'El orden = arrumação, sequência; la orden = comando, mandado.',
     }),
     s('caos', 'noun', {
       definition: 'falta total de organización',
@@ -261,7 +259,6 @@ export const phase48: Phase = {
         x('Los ____ ocurrieron de noche.', 'hechos', 'Os fatos aconteceram de noite.', 'pp'),
         x('De ____, vivo aquí.', 'hecho', 'Na verdade, eu moro aqui.'),
       ],
-      note: 'De hecho = na verdade, aliás.',
     }),
     s('asunto', 'noun', {
       definition: 'tema o problema que hay que tratar',
@@ -313,7 +310,6 @@ export const phase48: Phase = {
         x('Estoy de ____ contigo.', 'acuerdo', 'Concordo com você.'),
         x('Firmaron dos ____ de paz.', 'acuerdos', 'Assinaram dois acordos de paz.', 'pp'),
       ],
-      note: 'Concordar = estar de acuerdo.',
     }),
     s('plantear', 'verb', {
       definition: 'presentar una idea, una duda o un problema',
@@ -386,7 +382,6 @@ export const phase48: Phase = {
         x('No me ____.', 'provoques', 'Não me provoque.', 's'),
         x('Estas flores ____ alergia.', 'provocan', 'Estas flores provocam alergia.'),
       ],
-      note: 'Na Colômbia e na Venezuela, ¿te provoca un café? = está a fim de um café?',
     }),
     s('causar', 'verb', {
       definition: 'hacer que algo pase',
@@ -439,7 +434,6 @@ export const phase48: Phase = {
         x('Es la verdad ____.', 'absoluta', 'É a verdade absoluta.'),
         x('No hay reglas ____.', 'absolutas', 'Não há regras absolutas.'),
       ],
-      note: 'En absoluto = de jeito nenhum: ¿Te molesta? En absoluto.',
     }),
     s('relativo', 'adjective', {
       definition: 'que depende de con qué se compara',
@@ -524,7 +518,6 @@ export const phase48: Phase = {
         x('Lleva agua, por si ____.', 'acaso', 'Leve água, por via das dúvidas.', 'i'),
         x('¿____ tengo cara de guía?', 'Acaso', 'Por acaso eu tenho cara de guia?'),
       ],
-      note: 'Por si acaso = por via das dúvidas.',
     }),
     s('infinito', 'adjective', {
       definition: 'que no tiene final',

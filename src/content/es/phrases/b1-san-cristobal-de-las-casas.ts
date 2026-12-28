@@ -13,7 +13,6 @@ export const sanCristobalDeLasCasasTalk: Pick<Phase, 'phrases' | 'dialogues' | '
       definitionPt: 'A primeira mordida no taco.',
       translationPt: 'Que delícia!', english: 'Delicious', topics: ['food'],
       example: { text: 'Probé el mole. ¡Qué ____!', answer: 'rico', wrong: ['rica', 'ricos', 'risa'], pt: 'Provei o mole. Que delícia!' },
-      note: 'Rico é gostoso (comida) e também rico (dinheiro). Exquisito também é delicioso, nunca esquisito!',
     }),
     p('Me muero de hambre', {
       definition: 'lo que dices cuando necesitas comer ya',
@@ -26,7 +25,6 @@ export const sanCristobalDeLasCasasTalk: Pick<Phase, 'phrases' | 'dialogues' | '
       definitionPt: 'O molho verde está olhando para você.',
       translationPt: 'Arde muito?', english: 'Is it very spicy?', topics: ['food'],
       example: { text: 'Esa salsa verde, ¿____ mucho?', answer: 'pica', wrong: ['pico', 'picas', 'picar'], pt: 'Esse molho verde, arde muito?' },
-      note: 'Quente de temperatura é caliente; quente de pimenta é picante.',
     }),
     p('Estoy lleno', {
       definition: 'lo que dices cuando ya no puedes comer más',
@@ -39,7 +37,6 @@ export const sanCristobalDeLasCasasTalk: Pick<Phase, 'phrases' | 'dialogues' | '
       definitionPt: 'A sopa está sem gosto e o saleiro está longe.',
       translationPt: 'Pode me passar o sal?', english: 'Could you pass me the salt?', topics: ['food', 'communication'],
       example: { text: 'A la sopa le falta algo. ¿Me pasa la ____?', answer: 'sal', wrong: ['sale', 'sol', 'salsas'], pt: 'Está faltando alguma coisa na sopa. Pode me passar o sal?' },
-      note: 'Em espanhol é feminino: la sal, la leche, la miel.',
     }),
     p('Para chuparse los dedos', {
       definition: 'expresión para una comida buenísima',
@@ -52,7 +49,6 @@ export const sanCristobalDeLasCasasTalk: Pick<Phase, 'phrases' | 'dialogues' | '
       definitionPt: 'Você quer comer no motorhome.',
       translationPt: 'Para viagem', english: 'To go', topics: ['food'],
       example: { text: 'Dos tamales para ____, por favor.', answer: 'llevar', wrong: ['llevo', 'llegar', 'viajar'], pt: 'Dois tamales para viagem, por favor.' },
-      note: 'Comer no lugar: para comer aquí (ou para aquí).',
     }),
     p('Se me hace agua la boca', {
       definition: 'lo que dices cuando ves u hueles una comida rica',
@@ -65,14 +61,12 @@ export const sanCristobalDeLasCasasTalk: Pick<Phase, 'phrases' | 'dialogues' | '
       definitionPt: 'Você faz o pedido na barraca de tacos.',
       translationPt: 'Sem pimenta, por favor', english: 'No chili, please', topics: ['food'],
       example: { text: 'Un taco de pollo, ____ picante, por favor.', answer: 'sin', wrong: ['son', 'si', 'sino'], pt: 'Um taco de frango, sem pimenta, por favor.' },
-      note: 'Em espanhol, pimienta é só a pimenta-do-reino; a que arde é chile (México) ou ají.',
     }),
     p('Está recién hecho', {
       definition: 'lo que dices de una comida que salió ahora de la cocina',
       definitionPt: 'O pão ainda queima os dedos.',
       translationPt: 'Acabou de sair do forno', english: 'It\'s freshly made', topics: ['food'],
       example: { text: 'El pan está recién ____.', answer: 'hecho', wrong: ['hacho', 'hacer', 'hecha'], pt: 'O pão acabou de sair do forno.' },
-      note: 'Recién + particípio = acabou de ser: recién llegado, recién pintado.',
     }),
   ],
   dialogues: [

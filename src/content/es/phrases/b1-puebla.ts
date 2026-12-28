@@ -43,7 +43,6 @@ export const pueblaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'O ladrão estava com o livro debaixo do casaco.',
       translationPt: 'Com a boca na botija', english: 'Red-handed', topics: ['communication'],
       example: { text: 'Lo atraparon con las manos en la ____.', answer: 'masa', wrong: ['mesa', 'masas', 'misa'], pt: 'Pegaram-no com a boca na botija.' },
-      note: 'Ao pé da letra: "com as mãos na massa". Não é trabalhar: é ser pego em flagrante!',
     }),
     p('No tengo nada que esconder', {
       definition: 'lo que dices cuando eres inocente y quieres probarlo',
@@ -68,7 +67,6 @@ export const pueblaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'O conto acabou e as crianças já dormem.',
       translationPt: 'E foram felizes para sempre (acabou a história)', english: 'And they lived happily ever after', topics: ['communication'],
       example: { text: 'Y colorín ____, este cuento se ha acabado.', answer: 'colorado', wrong: ['colorada', 'color', 'rojo'], pt: 'E assim acabou a história.' },
-      note: 'A frase inteira rima: colorín colorado, este cuento se ha acabado.',
     }),
   ],
   dialogues: [

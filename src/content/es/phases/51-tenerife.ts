@@ -183,7 +183,6 @@ export const phase51: Phase = {
         x('Estamos en ____ amarilla.', 'alerta', 'Estamos em alerta amarelo.'),
         x('Me llegó una ____ al teléfono.', 'alerta', 'Chegou um alerta no meu telefone.', 'pp'),
       ],
-      note: 'Em espanhol é feminino: la alerta roja.',
     }),
     s('aumento', 'noun', {
       definition: 'acción de crecer o subir algo',
@@ -312,7 +311,6 @@ export const phase51: Phase = {
         x('No ____ este calor.', 'soporto', 'Não suporto este calor.'),
         x('¿Cómo ____ a tu jefe?', 'soportas', 'Como você aguenta o seu chefe?'),
       ],
-      note: 'To support alguém é apoyar; soportar é só aguentar.',
     }),
     s('alzar', 'verb', {
       definition: 'poner algo más alto, sobre todo la mano o la voz',

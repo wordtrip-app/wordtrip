@@ -457,7 +457,6 @@ export const phase58: Phase = {
         x('La escultura es ____ y gira con el viento.', 'metálica', 'A escultura é metálica e gira com o vento.'),
         x('Usa colores ____.', 'metálicos', 'Usa cores metálicas.'),
       ],
-      note: 'Na Espanha, pagar en metálico é pagar em dinheiro vivo.',
     }),
     s('prestado', 'adjective', {
       definition: 'que alguien deja usar y hay que devolver',
@@ -488,7 +487,6 @@ export const phase58: Phase = {
         x('Limpia la ____ antes de irte.', 'paleta', 'Limpe a paleta antes de ir embora.', 'i'),
         x('Mezcla los azules en la ____.', 'paleta', 'Mistura os azuis na paleta.'),
       ],
-      note: 'No México, la paleta é o picolé.',
     }),
     s('plasmar', 'verb', {
       definition: 'expresar una idea en una obra',

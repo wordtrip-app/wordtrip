@@ -83,7 +83,6 @@ export const phase52: Phase = {
         x('Los ____ caminan en fila.', 'camellos', 'Os camelos andam em fila.'),
         x('Un ____ puede estar días sin beber.', 'camello', 'Um camelo pode ficar dias sem beber.'),
       ],
-      note: 'Na gíria da Espanha, camello também é quem vende drogas.',
     }),
     s('jinete', 'noun', {
       definition: 'persona que va sobre un caballo',
@@ -205,7 +204,6 @@ export const phase52: Phase = {
         x('Limpia la ____ con un paño.', 'lente', 'Limpe a lente com um pano.', 'i'),
         x('Uso ____ de contacto.', 'lentes', 'Uso lentes de contato.'),
       ],
-      note: 'Na América Latina, los lentes são os óculos; na Espanha se diz gafas.',
     }),
     s('simular', 'verb', {
       definition: 'hacer algo como si fuera real, para practicar o engañar',
@@ -249,7 +247,6 @@ export const phase52: Phase = {
         x('____ de paciencia por la mañana.', 'Carezco', 'Não tenho paciência de manhã.'),
         x('Muchos barrios ____ de luz.', 'carecían', 'Muitos bairros não tinham luz.', 'im'),
       ],
-      note: 'Pede sempre de: carece de sentido.',
     }),
     s('regar', 'verb', {
       definition: 'echar agua a las plantas',
@@ -290,7 +287,6 @@ export const phase52: Phase = {
         x('Guardan una piedra ____ en el museo.', 'lunar', 'Guardam uma pedra lunar no museu.'),
         x('Hay un calendario de fases ____.', 'lunares', 'Há um calendário de fases lunares.'),
       ],
-      note: 'Como substantivo, un lunar é uma pinta na pele, e os vestidos de flamenco são de lunares (bolinhas).',
     }),
     s('espacial', 'adjective', {
       definition: 'de lo que está fuera de la Tierra',
@@ -445,7 +441,6 @@ export const phase52: Phase = {
         x('Trabaja en el ____ de ventas.', 'área', 'Trabalha na área de vendas.'),
         x('Hay ____ que nadie visita.', 'áreas', 'Há áreas que ninguém visita.'),
       ],
-      note: 'É feminino, mas no singular leva el: el área, las áreas.',
     }),
     s('objeto', 'noun', {
       definition: 'cosa que se puede tocar',

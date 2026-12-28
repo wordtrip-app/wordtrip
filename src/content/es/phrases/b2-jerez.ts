@@ -31,7 +31,6 @@ export const jerezTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você precisa falar com o chefe hoje.',
       translationPt: 'Pegar o touro à unha', english: 'To take the bull by the horns', topics: ['actions'],
       example: { text: 'Hoy cojo el ____ por los cuernos y hablo con él.', answer: 'toro', wrong: ['toros', 'todo', 'tono'], pt: 'Hoje pego o touro à unha e falo com ele.' },
-      note: 'Na Espanha coger é pegar, sem problema; em vários países da América é palavrão: lá se diz agarrar.',
     }),
     p('Estar chapado a la antigua', {
       definition: 'expresión para alguien con costumbres de otra época',

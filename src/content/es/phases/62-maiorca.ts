@@ -45,7 +45,6 @@ export const phase62: Phase = {
         x('Llamé al ____ por la gotera.', 'casero', 'Liguei para o dono do imóvel por causa da goteira.', 'pp'),
         x('Hay ____ honrados, te lo juro.', 'caseros', 'Há proprietários honestos, eu juro.'),
       ],
-      note: 'Como adjetivo, casero quer dizer caseiro: pan casero.',
     }),
     s('desalojar', 'verb', {
       definition: 'obligar a alguien a salir de un lugar',
@@ -99,7 +98,6 @@ export const phase62: Phase = {
         x('La ____ mide mil metros.', 'parcela', 'O lote mede mil metros.'),
         x('Vendió sus ____ a un hotel.', 'parcelas', 'Vendeu os seus terrenos a um hotel.', 'pp'),
       ],
-      note: 'Falso amigo: a parcela de um pagamento é la cuota ou el plazo.',
     }),
     s('urbanización', 'noun', {
       definition: 'conjunto de casas nuevas, a veces con piscina común',
@@ -411,7 +409,6 @@ export const phase62: Phase = {
         x('La ____ media bajó.', 'renta', 'A renda média caiu.', 'pp'),
         x('Declaró la ____ en junio.', 'renta', 'Declarou o imposto de renda em junho.', 'pp'),
       ],
-      note: 'No México, la renta é o aluguel.',
     }),
     s('amparo', 'noun', {
       definition: 'protección, ayuda',

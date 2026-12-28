@@ -114,7 +114,6 @@ export const phase31: Phase = {
         x('La ____ no lo tocó.', 'bala', 'A bala não o atingiu.', 'pp'),
         x('Encontraron una ____ en el suelo.', 'bala', 'Encontraram uma bala no chão.', 'pp'),
       ],
-      note: 'Falso amigo: bala de chupar é caramelo ou dulce.',
     }),
     s('pistola', 'noun', {
       definition: 'arma pequeña de mano',
@@ -209,7 +208,6 @@ export const phase31: Phase = {
         x('Los ____ también tienen miedo.', 'héroes', 'Os heróis também têm medo.'),
         x('La ciudad recuerda a su ____.', 'héroe', 'A cidade lembra o seu herói.'),
       ],
-      note: 'O feminino é heroína, igual à palavra da droga.',
     }),
     s('guardia', 'noun', {
       definition: 'persona que cuida un lugar',
@@ -220,7 +218,6 @@ export const phase31: Phase = {
         x('Los ____ cambian cada ocho horas.', 'guardias', 'Os guardas trocam a cada oito horas.'),
         x('Pregúntale al ____.', 'guardia', 'Pergunte ao guarda.', 'i'),
       ],
-      note: 'La guardia é o serviço ou o plantão: farmacia de guardia.',
     }),
     s('conquista', 'noun', {
       definition: 'acción de ganar un territorio, o algo difícil',
@@ -291,7 +288,6 @@ export const phase31: Phase = {
         x('Los ____ comen aparte.', 'coroneles', 'Os coronéis comem à parte.'),
         x('Su abuelo fue ____.', 'coronel', 'O avô dele foi coronel.', 'pp'),
       ],
-      note: '"El coronel no tiene quien le escriba" é um romance de García Márquez.',
     }),
     s('honor', 'noun', {
       definition: 'respeto que alguien merece por hacer lo correcto',
@@ -302,7 +298,6 @@ export const phase31: Phase = {
         x('Luchó por el ____ de su familia.', 'honor', 'Lutou pela honra da família.', 'pp'),
         x('Hicieron una fiesta en su ____.', 'honor', 'Fizeram uma festa em sua honra.', 'pp'),
       ],
-      note: 'Masculino em espanhol: el honor, un honor.',
     }),
     s('vigilancia', 'noun', {
       definition: 'acción de cuidar un lugar mirándolo todo el tiempo',
@@ -436,7 +431,6 @@ export const phase31: Phase = {
         x('Los sábados yo ____ mi cuarto.', 'ordeno', 'Aos sábados eu arrumo o meu quarto.'),
         x('____ tus libros por tamaño.', 'Ordena', 'Arrume os seus livros por tamanho.', 'i'),
       ],
-      note: 'No México e em outros países, também é "pedir" no restaurante.',
     }),
     s('destrozar', 'verb', {
       definition: 'romper algo en muchos trozos',

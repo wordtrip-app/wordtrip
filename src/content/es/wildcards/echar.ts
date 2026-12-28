@@ -34,12 +34,12 @@ export const echarChallenge: WildcardChallenge = {
       ['Lo ____ del bar por gritar.', 'echaron', 'Expulsaram ele do bar por gritar.', 'pp'],
       ['Si llego tarde otra vez, me ____ del trabajo.', 'echan', 'Se eu chegar atrasado outra vez, me mandam embora do trabalho.'],
       ['El profesor va a ____ a los que hablen.', 'echar', 'O professor vai expulsar os que falarem.', 'inf'],
-    ], { n: 2, topics: ['work'], note: 'Do trabalho também se diz despedir: me despidieron.' }),
+    ], { n: 2, topics: ['work'] }),
     wild('echar', 'B2', 'dar, chutar (a idade)', 'to guess (an age)', 'calcular la edad de alguien por su aspecto', 'calcular a idade de alguém pela aparência', [
       ['¿Cuántos años me ____?', 'echas', 'Quantos anos você me dá?'],
       ['Yo le ____ unos cuarenta años.', 'echo', 'Eu dou a ele uns quarenta anos.'],
       ['Por la voz, todos le ____ veinte años.', 'echaban', 'Pela voz, todos davam vinte anos a ela.', 'im'],
-    ], { n: 3, topics: ['people'], note: 'Coloquial, mais na Espanha.' }),
+    ], { n: 3, topics: ['people'] }),
     wild('echarse', 'B1', 'deitar-se, esticar-se', 'to lie down', 'ponerse en horizontal para descansar un poco', 'pôr-se na horizontal para descansar um pouco', [
       ['Estoy cansado: me ____ un rato.', 'echo', 'Estou cansado: vou me deitar um pouco.'],
       ['El perro se ____ junto al fuego.', 'echa', 'O cachorro se deita junto do fogo.'],
@@ -49,7 +49,7 @@ export const echarChallenge: WildcardChallenge = {
       ['¿Me ____ con estas cajas?', 'echas una mano', 'Você me dá uma mão com estas caixas?'],
       ['Mis amigos me ____ con la mudanza.', 'echaron una mano', 'Meus amigos me deram uma força na mudança.', 'pp'],
       ['Mi vecina siempre está dispuesta a ____.', 'echar una mano', 'Minha vizinha está sempre disposta a dar uma mão.', 'inf'],
-    ], { note: 'Na América, também dar una mano. Em inglês, a mesma imagem: to lend a hand.' }),
+    ]),
     wild('echar un vistazo', 'B1', 'dar uma olhada', 'to take a look', 'mirar algo rápido, sin detalle', 'olhar algo rápido, sem detalhe', [
       ['¿Puedes ____ a mi currículum?', 'echar un vistazo', 'Você pode dar uma olhada no meu currículo?', 'inf'],
       ['Yo ____ al periódico mientras desayuno.', 'echo un vistazo', 'Eu dou uma olhada no jornal enquanto tomo café.'],
@@ -69,7 +69,7 @@ export const echarChallenge: WildcardChallenge = {
       ['Paremos: hay que ____ antes del desierto.', 'echar gasolina', 'Vamos parar: é preciso abastecer antes do deserto.', 'inf'],
       ['Ayer ____ y me costó una fortuna.', 'eché gasolina', 'Ontem abasteci e me custou uma fortuna.', 'pp'],
       ['Mi tío siempre ____ en la misma estación.', 'echa gasolina', 'Meu tio sempre abastece no mesmo posto.'],
-    ], { topics: ['transport'], note: 'Na Argentina, cargar nafta.' }),
+    ], { topics: ['transport'] }),
     wild('echar la llave', 'B1', 'trancar, passar a chave', 'to lock the door', 'cerrar bien una puerta para que nadie entre', 'fechar bem uma porta para ninguém entrar', [
       ['Antes de dormir, mi padre ____.', 'echa la llave', 'Antes de dormir, meu pai tranca a porta.'],
       ['¿____ al salir? Hay ladrones en el barrio.', 'Echaste la llave', 'Você trancou a porta ao sair? Há ladrões no bairro.', 'pp'],
@@ -84,12 +84,12 @@ export const echarChallenge: WildcardChallenge = {
       ['Escuchó la noticia y se ____ llorar.', 'echó a', 'Ouviu a notícia e desatou a chorar.', 'pp', { accepted: ['puso a'] }],
       ['Al ver al perro, los gatos se ____ correr.', 'echaron a', 'Ao ver o cachorro, os gatos desataram a correr.', 'pp', { accepted: ['pusieron a'] }],
       ['Cada vez que cuenta ese chiste, me ____ reír.', 'echo a', 'Cada vez que ele conta essa piada, eu desato a rir.', 'p', { accepted: ['pongo a'] }],
-    ], { note: 'Só com poucos verbos: llorar, reír, correr, volar, temblar. Para os outros, ponerse a.' }),
+    ]),
     wild('echar en cara', 'B2', 'jogar na cara', 'to throw it in your face', 'recordar a alguien un favor o un error para hacerlo sentir mal', 'lembrar a alguém um favor ou um erro para fazê-lo se sentir mal', [
       ['Mi suegra siempre me ____ lo que hizo por mí.', 'echa en cara', 'Minha sogra sempre me joga na cara o que fez por mim.'],
       ['Me ____ que no fui a su boda.', 'echó en cara', 'Ele jogou na minha cara que não fui ao casamento dele.', 'pp'],
       ['No está bien ____ los favores.', 'echar en cara', 'Não é bonito jogar os favores na cara.', 'inf'],
-    ], { note: 'A mesma imagem nas três línguas.' }),
+    ]),
     wild('echarse atrás', 'B2', 'voltar atrás, dar para trás', 'to back out', 'cambiar de idea y no cumplir lo prometido', 'mudar de ideia e não cumprir o prometido', [
       ['Iba a casarse, pero se ____ el último día.', 'echó atrás', 'Ia se casar, mas deu para trás no último dia.', 'pp'],
       ['Lo prometiste: no te ____ ahora.', 'eches atrás', 'Você prometeu: não volte atrás agora.', 's'],
@@ -99,7 +99,7 @@ export const echarChallenge: WildcardChallenge = {
       ['Vino por un mes y ____ en este pueblo.', 'echó raíces', 'Veio por um mês e criou raízes nesta cidadezinha.', 'pp'],
       ['Viajan siempre: no quieren ____.', 'echar raíces', 'Viajam sempre: não querem criar raízes.', 'inf'],
       ['Los inmigrantes ____ en el barrio del puerto.', 'echaron raíces', 'Os imigrantes criaram raízes no bairro do porto.', 'pp'],
-    ], { note: 'A mesma imagem nas três línguas. Vale também para plantas.' }),
+    ]),
     wild('echar por tierra', 'B2', 'pôr por água abaixo', 'to ruin', 'destruir un plan o un trabajo', 'destruir um plano ou um trabalho', [
       ['La lluvia ____ nuestros planes.', 'echó por tierra', 'A chuva pôs nossos planos por água abaixo.', 'pp'],
       ['Un solo error puede ____ años de trabajo.', 'echar por tierra', 'Um só erro pode pôr anos de trabalho por água abaixo.', 'inf'],
@@ -109,6 +109,6 @@ export const echarChallenge: WildcardChallenge = {
       ['Para la boda de su hija, mis tíos ____.', 'echaron la casa por la ventana', 'Para o casamento da filha, meus tios gastaram sem dó.', 'pp'],
       ['Cada cumpleaños ____: orquesta y cien invitados.', 'echa la casa por la ventana', 'Todo aniversário ele faz um festão: orquestra e cem convidados.'],
       ['No hace falta ____: un pastel es suficiente.', 'echar la casa por la ventana', 'Não precisa gastar sem dó: um bolo basta.', 'inf'],
-    ], { note: 'Ao pé da letra, "jogar a casa pela janela": quem ganhava na loteria fazia isso com os móveis velhos.' }),
+    ]),
   ],
 }
