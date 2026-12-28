@@ -19,7 +19,6 @@ export const trinidadTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'Você recebe um amigo na porta.',
       translationPt: 'A casa é sua', english: 'Make yourself at home', topics: ['home', 'greetings'],
       example: { text: 'Pasa, siéntate: estás en tu ____.', answer: 'casa', wrong: ['caja', 'casas', 'hogares'], pt: 'Entre, sente-se: a casa é sua.' },
-      note: 'Também muito usado: mi casa es tu casa.',
     }),
     p('No tiene arreglo', {
       definition: 'lo que dices de algo que está roto para siempre',
@@ -32,7 +31,6 @@ export const trinidadTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'O armário é pesado demais para uma pessoa.',
       translationPt: 'Você me dá uma mão?', english: 'Can you give me a hand?', topics: ['communication', 'home'],
       example: { text: 'Este sofá pesa mucho. ¿Me echas una ____?', answer: 'mano', wrong: ['manos', 'ayudar', 'mono'], pt: 'Este sofá pesa muito. Você me dá uma mão?' },
-      note: 'Também se diz ¿me das una mano? em vários países da América Latina.',
     }),
     p('Se fue la luz', {
       definition: 'lo que dices cuando no hay electricidad',
@@ -51,7 +49,6 @@ export const trinidadTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'O conserto leva só um minuto.',
       translationPt: 'É moleza', english: 'It\'s a piece of cake', topics: ['communication'],
       example: { text: '¿Cambiar una lámpara? Es pan ____.', answer: 'comido', wrong: ['comida', 'comer', 'cocido'], pt: 'Trocar uma lâmpada? É moleza.' },
-      note: 'Ao pé da letra: "é pão comido".',
     }),
     p('Mejor así', {
       definition: 'lo que dices cuando un cambio te parece bueno',
@@ -64,7 +61,6 @@ export const trinidadTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'O prato escorregou da sua mão.',
       translationPt: 'Caiu (sem querer)', english: 'I dropped it', topics: ['actions', 'home'],
       example: { text: '¡Perdón por el plato! Se me ____.', answer: 'cayó', wrong: ['caí', 'cayeron', 'calló'], pt: 'Desculpe pelo prato! Caiu sem querer.' },
-      note: 'Cayó (caiu) e calló (calou) soam iguais em quase toda a América Latina.',
     }),
     p('¿Dónde lo pongo?', {
       definition: 'pregunta para saber el lugar de una cosa',

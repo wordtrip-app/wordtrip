@@ -53,7 +53,6 @@ export const phase35: Phase = {
         x('Esta canción me da ____.', 'nostalgia', 'Esta canção me dá saudade.'),
         x('Llora de ____ cada Navidad.', 'nostalgia', 'Chora de saudade todo Natal.'),
       ],
-      note: 'Saudade não tem palavra exata: extrañar ou echar de menos (te extraño), nostalgia.',
     }),
     s('soledad', 'noun', {
       definition: 'hecho de estar solo',
@@ -115,7 +114,6 @@ export const phase35: Phase = {
         x('Dejó los ____ hace un año.', 'cigarros', 'Largou os cigarros há um ano.', 'pp'),
         x('Pide un ____ a un desconocido.', 'cigarro', 'Pede um cigarro a um desconhecido.'),
       ],
-      note: 'O charuto é puro, habano ou, em Cuba, tabaco.',
     }),
     s('tabaco', 'noun', {
       definition: 'planta que se fuma',
@@ -286,7 +284,6 @@ export const phase35: Phase = {
         x('Perdió la ____ por su trabajo.', 'ilusión', 'Perdeu a empolgação com o trabalho.', 'pp'),
         x('Es una ____ óptica.', 'ilusión', 'É uma ilusão de ótica.'),
       ],
-      note: 'Na Espanha é quase sempre positivo: ¡qué ilusión! = que alegria!',
     }),
     s('confianza', 'noun', {
       definition: 'sentimiento de creer en alguien',
@@ -429,7 +426,6 @@ export const phase35: Phase = {
         x('Los músicos ____ entre canción y canción.', 'bromean', 'Os músicos brincam entre uma canção e outra.'),
         x('Siempre ____ con los turistas.', 'bromeaba', 'Sempre brincava com os turistas.', 'im'),
       ],
-      note: 'Brincar tem três traduções: jugar (crianças), bromear (piada) e pular carnaval é bailar. Brincar, em espanhol, é "pular".',
     }),
     s('interrumpir', 'verb', {
       definition: 'hacer que algo o alguien pare un momento',

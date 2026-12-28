@@ -2,7 +2,7 @@ import { block, why, type Explanations } from './helpers.ts'
 
 // Toledo (B2 · 30).
 export const b2_30: Explanations = {
-  'es:molino:n:1': why('O "nh" virou **n**: moinho, **molino**. **Molino de viento** é o de vento. O **l** é um só.'),
+  'es:molino:n:1': why('O "nh" virou **n**: moinho, **molino**. **Molino de viento** é o de vento. Moer é **moler**, com **ue**.'),
   'es:hazanha:n:1': why('O **f** virou **h** mudo e o "ç", **z**: façanha, **hazaña**. É feito de herói.'),
   'es:gloria:n:1': why('**Saber a gloria** é estar delicioso. **¡Qué gloria!** é "que delícia!", de descanso ou calor.'),
   'es:ideal:n:1': why('O plural é **ideales**. **Lo ideal es** é "o ideal é". Também é adjetivo: **el momento ideal**.'),

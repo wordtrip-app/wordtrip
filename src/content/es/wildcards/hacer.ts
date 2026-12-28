@@ -29,17 +29,17 @@ export const hacerChallenge: WildcardChallenge = {
       ['En agosto ____ muchísimo calor en Sevilla.', 'hace', 'Em agosto faz muito calor em Sevilha.'],
       ['Ayer ____ viento todo el día.', 'hizo', 'Ontem ventou o dia todo.', 'pp'],
       ['Mañana va a ____ sol, por fin.', 'hacer', 'Amanhã vai fazer sol, enfim.', 'inf'],
-    ], { n: 2, topics: ['nature'], note: 'Nunca com ser nem estar: hace frío, hace sol. Já a chuva e a neve têm verbo próprio: llueve, nieva.' }),
+    ], { n: 2, topics: ['nature'] }),
     wild('hacer', 'A2', 'há, faz (tempo)', 'ago, for', 'dice cuánto tiempo pasó desde una cosa', 'diz quanto tempo passou desde uma coisa', [
       ['Llegué a esta ciudad ____ tres semanas.', 'hace', 'Cheguei a esta cidade há três semanas.'],
       ['____ mucho que no veo a mi primo.', 'Hace', 'Faz tempo que não vejo meu primo.'],
       ['Cuando la conocí, ____ un año que vivía sola.', 'hacía', 'Quando a conheci, fazia um ano que ela morava sozinha.', 'im'],
-    ], { n: 3, topics: ['time'], note: 'Sempre no singular: hace tres años, nunca "hacen".' }),
+    ], { n: 3, topics: ['time'] }),
     wild('hacer falta', 'A2', 'ser preciso, fazer falta', 'to be needed', 'ser necesario', 'ser necessário', [
       ['Para abrir la puerta ____ una clave.', 'hace falta', 'Para abrir a porta é preciso uma senha.'],
       ['No ____ que traigas nada a la cena.', 'hace falta', 'Não precisa trazer nada para o jantar.'],
       ['Somos ocho: ____ dos sillas más.', 'hacen falta', 'Somos oito: faltam mais duas cadeiras.'],
-    ], { note: 'O verbo combina com o que falta: hace falta una silla, hacen falta dos sillas.' }),
+    ]),
     wild('hacer caso', 'A2', 'dar ouvidos, obedecer', 'to listen, to pay attention', 'escuchar un consejo o una orden y seguirlos', 'escutar um conselho ou uma ordem e seguir', [
       ['Lo llamo mil veces, pero mi perro nunca me ____.', 'hace caso', 'Eu chamo mil vezes, mas meu cachorro nunca me obedece.'],
       ['Le ____ al médico y dejé el azúcar.', 'hice caso', 'Dei ouvidos ao médico e larguei o açúcar.', 'pp'],
@@ -49,12 +49,12 @@ export const hacerChallenge: WildcardChallenge = {
       ['Profe, ¿le puedo ____?', 'hacer una pregunta', 'Professor, posso fazer uma pergunta?', 'inf'],
       ['El niño me ____ y no supe contestar.', 'hizo una pregunta', 'O menino me fez uma pergunta e eu não soube responder.', 'pp'],
       ['Cada vez que levanta la mano, ____ difícil.', 'hace una pregunta', 'Cada vez que levanta a mão, faz uma pergunta difícil.'],
-    ], { note: 'Pedir é outra coisa: pido un café, mas hago una pregunta.' }),
+    ]),
     wild('hacer la maleta', 'A2', 'fazer a mala', 'to pack', 'preparar la ropa y otras cosas antes de un viaje', 'preparar a roupa e outras coisas antes de uma viagem', [
       ['Salimos mañana y todavía tengo que ____.', 'hacer la maleta', 'Saímos amanhã e ainda tenho que fazer a mala.', 'inf'],
       ['Ella ____ en diez minutos y olvidó el pasaporte.', 'hizo la maleta', 'Ela fez a mala em dez minutos e esqueceu o passaporte.', 'pp'],
       ['Yo siempre ____ la noche antes del vuelo.', 'hago la maleta', 'Eu sempre faço a mala na noite antes do voo.'],
-    ], { topics: ['transport'], note: 'No México, também empacar; na Argentina, hacer la valija.' }),
+    ], { topics: ['transport'] }),
     wild('hacer ejercicio', 'A2', 'fazer exercício, malhar', 'to exercise, to work out', 'mover el cuerpo para estar sano', 'mexer o corpo para ter saúde', [
       ['El doctor dice que debo ____ tres veces por semana.', 'hacer ejercicio', 'O médico diz que devo fazer exercício três vezes por semana.', 'inf'],
       ['Mi abuela ____ en el parque con sus amigas.', 'hace ejercicio', 'Minha avó faz exercício no parque com as amigas.'],
@@ -74,7 +74,7 @@ export const hacerChallenge: WildcardChallenge = {
       ['Me ____ ver a mis primos en Navidad.', 'hace ilusión', 'Estou animado para ver meus primos no Natal.'],
       ['Le ____ recibir tu carta.', 'hizo ilusión', 'Ele ficou feliz em receber a sua carta.', 'pp'],
       ['De pequeño me ____ viajar en tren.', 'hacía ilusión', 'Quando pequeno eu ficava animado em viajar de trem.', 'im'],
-    ], { topics: ['feelings'], note: 'Comum na Espanha; na América, mais me emociona. Não tem nada a ver com ilusão.' }),
+    ], { topics: ['feelings'] }),
     wild('hacer como si', 'B1', 'fingir que', 'to pretend', 'actuar de una manera que no es verdad', 'agir de um jeito que não é verdade', [
       ['Me vio, pero ____ no me conociera.', 'hizo como si', 'Me viu, mas fingiu que não me conhecia.', 'pp'],
       ['Sabes la respuesta: no ____ no supieras nada.', 'hagas como si', 'Você sabe a resposta: não finja que não sabe nada.', 's'],

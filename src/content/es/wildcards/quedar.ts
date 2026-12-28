@@ -34,17 +34,17 @@ export const quedarChallenge: WildcardChallenge = {
       ['¿____ a las ocho delante del cine?', 'Quedamos', 'A gente se encontra às oito na frente do cinema?'],
       ['He ____ con Marta para tomar un café.', 'quedado', 'Combinei com a Marta de tomar um café.', 'pf'],
       ['Ayer ____ con mis primos en el centro.', 'quedé', 'Ontem me encontrei com meus primos no centro.', 'pp'],
-    ], { n: 3, note: 'Uso da Espanha; no México, quedar de verse; na Argentina, arreglar para verse.' }),
+    ], { n: 3 }),
     wild('quedarse', 'A2', 'ficar (surdo, calado, sozinho)', 'to go, to end up', 'pasar a un estado que dura', 'passar a um estado que dura', [
       ['Mi abuelo se ____ sordo a los ochenta.', 'quedó', 'Meu avô ficou surdo aos oitenta.', 'pp'],
       ['Cuando no sé la respuesta, me ____ callado.', 'quedo', 'Quando não sei a resposta, fico calado.'],
       ['Se fueron todos y nos ____ solos.', 'quedamos', 'Todos foram embora e nós ficamos sozinhos.', 'pp'],
-    ], { note: 'Para humor que passa logo, ponerse: me puse nervioso.' }),
+    ]),
     wild('quedarse dormido', 'A2', 'pegar no sono; perder a hora', 'to fall asleep, to oversleep', 'empezar a dormir sin querer, o no despertarse a la hora', 'começar a dormir sem querer, ou não acordar na hora', [
       ['No sonó el despertador y me ____.', 'quedé dormido', 'O despertador não tocou e eu perdi a hora.', 'pp'],
       ['Mi padre se ____ delante de la tele.', 'queda dormido', 'Meu pai pega no sono na frente da TV.'],
       ['El niño se ____ en el coche.', 'quedó dormido', 'O menino pegou no sono no carro.', 'pp'],
-    ], { note: 'Mulher diz me quedé dormida.' }),
+    ]),
     wild('quedarse con', 'A2', 'ficar com, levar', 'to keep, to take', 'tener algo y no devolverlo; en una tienda, elegirlo', 'ter algo e não devolver; numa loja, escolher', [
       ['Prefiero la camisa azul: me ____ esta.', 'quedo con', 'Prefiro a camisa azul: fico com esta.'],
       ['El camarero se ____ el cambio.', 'quedó con', 'O garçom ficou com o troco.', 'pp'],
@@ -64,12 +64,12 @@ export const quedarChallenge: WildcardChallenge = {
       ['Mi hermano ____ llamarme, pero no lo hizo.', 'quedó en', 'Meu irmão combinou de me ligar, mas não ligou.', 'pp'],
       ['Ellos ____ pagar la mitad cada uno.', 'quedaron en', 'Eles combinaron de pagar metade cada um.', 'pp'],
       ['Siempre ____ vernos y nunca lo hacemos.', 'quedamos en', 'Sempre combinamos de nos ver e nunca nos vemos.'],
-    ], { note: 'No México, quedar de: quedó de llamarme.' }),
+    ]),
     wild('quedar mal', 'B1', 'fazer feio, passar má impressão', 'to make a bad impression', 'dar una mala imagen a los demás', 'passar uma imagem ruim aos outros', [
       ['Olvidé el regalo y ____ con mi suegra.', 'quedé mal', 'Esqueci o presente e fiz feio com minha sogra.', 'pp'],
       ['No quiero ____ con los vecinos: llevemos un postre.', 'quedar mal', 'Não quero fazer feio com os vizinhos: vamos levar uma sobremesa.', 'inf'],
       ['Si no saludas a nadie, ____.', 'quedas mal', 'Se você não cumprimenta ninguém, passa má impressão.'],
-    ], { note: 'De uma roupa ou uma cor, é "ficar mal": ese color te queda mal.' }),
+    ]),
     wild('quedarse atrás', 'B1', 'ficar para trás', 'to fall behind, to be left behind', 'ir más lento que los demás', 'ir mais devagar que os outros', [
       ['Caminaba despacio y se ____.', 'quedó atrás', 'Caminhava devagar e ficou para trás.', 'pp'],
       ['Quien no estudia inglés se ____.', 'queda atrás', 'Quem não estuda inglês fica para trás.'],
@@ -79,12 +79,12 @@ export const quedarChallenge: WildcardChallenge = {
       ['Subí al escenario y me ____.', 'quedé en blanco', 'Subi no palco e me deu um branco.', 'pp'],
       ['Estudió mucho, pero se ____ en el examen.', 'quedó en blanco', 'Estudou muito, mas deu branco na prova.', 'pp'],
       ['Siempre me ____ cuando me preguntan la fecha.', 'quedo en blanco', 'Sempre me dá um branco quando me perguntam a data.'],
-    ], { note: 'A mesma imagem nas três línguas.' }),
+    ]),
     wild('quedarse de piedra', 'B2', 'ficar de queixo caído, pasmo', 'to be stunned', 'recibir una sorpresa enorme', 'levar uma surpresa enorme', [
       ['Cuando vi el precio, me ____.', 'quedé de piedra', 'Quando vi o preço, fiquei de queixo caído.', 'pp'],
       ['Se ____ al abrir la puerta: estaban todos sus amigos.', 'quedó de piedra', 'Ficou pasma ao abrir a porta: estavam todos os amigos dela.', 'pp'],
       ['Leímos la noticia y nos ____.', 'quedamos de piedra', 'Lemos a notícia e ficamos pasmos.', 'pp'],
-    ], { note: 'Ao pé da letra, "ficar de pedra".' }),
+    ]),
     wild('quedar en nada', 'B2', 'dar em nada', 'to come to nothing', 'terminar sin ningún resultado', 'terminar sem nenhum resultado', [
       ['Aquel proyecto tan caro ____.', 'quedó en nada', 'Aquele projeto tão caro deu em nada.', 'pp'],
       ['Sus promesas siempre ____.', 'quedan en nada', 'As promessas dele sempre dão em nada.'],

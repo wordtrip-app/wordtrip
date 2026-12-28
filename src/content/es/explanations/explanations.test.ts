@@ -5,15 +5,14 @@ vi.hoisted(() => {
   vi.stubGlobal('localStorage', { getItem: (k: string) => saved[k] ?? null, setItem: () => {}, removeItem: () => {} })
 })
 
-import { allSenses, getSense, phases } from '../../index.ts'
+import { allSenses, getSense } from '../../index.ts'
 import { EXPLANATIONS } from './index.ts'
 
 const plain = (text: string) => text.replaceAll('**', '')
 
 describe('💬 Explicação of the Spanish cards', () => {
-  it('covers every word and everyday phrase of cities 1 to 24', () => {
-    const cards = phases.slice(0, 24).flatMap((p) => [...p.senses, ...(p.phrases ?? [])])
-    expect(cards.filter((s) => !EXPLANATIONS[s.id]).map((s) => s.id)).toEqual([])
+  it('covers every card of the map, the shop and the wildcards', () => {
+    expect(allSenses().filter((s) => s.kind !== 'dialogue' && !EXPLANATIONS[s.id]).map((s) => s.id)).toEqual([])
   })
 
   it('takes the place of the note', () => {

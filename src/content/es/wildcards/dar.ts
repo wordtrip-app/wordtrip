@@ -29,7 +29,7 @@ export const darChallenge: WildcardChallenge = {
       ['Esta noche ____ una película de terror.', 'dan', 'Esta noite passa um filme de terror.'],
       ['Ayer ____ el partido en directo.', 'dieron', 'Ontem passaram o jogo ao vivo.', 'pp'],
       ['En esa cadena ____ dibujos animados por la mañana.', 'daban', 'Nesse canal passavam desenhos de manhã.', 'im'],
-    ], { n: 2, note: 'Sempre no plural, sem dizer quem: ¿qué dan hoy en la tele?' }),
+    ], { n: 2 }),
     wild('dar', 'B1', 'dar, bater (as horas)', 'to strike', 'sonar el reloj para marcar la hora', 'tocar o relógio para marcar a hora', [
       ['El reloj de la iglesia ____ las doce.', 'da', 'O relógio da igreja bate meio-dia.'],
       ['____ las tres cuando salimos del bar.', 'Daban', 'Batiam três horas quando saímos do bar.', 'im'],
@@ -39,7 +39,7 @@ export const darChallenge: WildcardChallenge = {
       ['Mi ventana ____ al mar.', 'da', 'Minha janela dá para o mar.'],
       ['Las habitaciones ____ a un patio con flores.', 'dan', 'Os quartos dão para um pátio com flores.'],
       ['Mi cuarto de niño ____ a un cementerio.', 'daba', 'Meu quarto de criança dava para um cemitério.', 'im'],
-    ], { n: 4, topics: ['home'], note: 'Com a: da al mar, da a la calle.' }),
+    ], { n: 4, topics: ['home'] }),
     wild('dar un paseo', 'A2', 'dar um passeio, uma volta', 'to go for a walk', 'caminar por gusto, sin prisa', 'caminhar por prazer, sem pressa', [
       ['Después de cenar, mis padres ____ por el barrio.', 'dan un paseo', 'Depois do jantar, meus pais dão uma volta pelo bairro.'],
       ['Hace sol: ¿quieres ____ por la playa?', 'dar un paseo', 'Está sol: quer dar um passeio pela praia?', 'inf'],
@@ -74,7 +74,7 @@ export const darChallenge: WildcardChallenge = {
       ['Me ____ ese perro sin dueño.', 'da pena', 'Me dá pena esse cachorro sem dono.'],
       ['Nos ____ vender la casa de los abuelos.', 'dio pena', 'Nos deu pena vender a casa dos avós.', 'pp'],
       ['Me ____ los peces en una pecera tan pequeña.', 'dan pena', 'Me dão dó os peixes num aquário tão pequeno.'],
-    ], { topics: ['feelings'], note: 'Cuidado: no México, na Colômbia e na América Central, me da pena costuma ser "tenho vergonha".' }),
+    ], { topics: ['feelings'] }),
     wild('dar vergüenza', 'B1', 'dar vergonha', 'to be embarrassing, to embarrass', 'hacer que uno se ponga rojo delante de los demás', 'fazer a pessoa ficar vermelha na frente dos outros', [
       ['Me ____ hablar en público.', 'da vergüenza', 'Me dá vergonha falar em público.'],
       ['Nos ____ llegar tan tarde a la boda.', 'dio vergüenza', 'Ficamos com vergonha de chegar tão tarde ao casamento.', 'pp'],
@@ -84,12 +84,12 @@ export const darChallenge: WildcardChallenge = {
       ['Si no nos ____, perderemos el avión.', 'damos prisa', 'Se não nos apressarmos, perderemos o avião.'],
       ['Se ____ y terminó antes que nadie.', 'dio prisa', 'Ela se apressou e terminou antes de todo mundo.', 'pp'],
       ['Ya empieza la película. ¿Por qué no te ____?', 'das prisa', 'O filme já vai começar. Por que você não anda logo?'],
-    ], { note: 'Na América se diz mais apurarse: ¡apúrate!' }),
+    ]),
     wild('darse una ducha', 'B1', 'tomar um banho', 'to take a shower', 'lavarse el cuerpo de pie, con agua que cae', 'lavar o corpo de pé, com água que cai', [
       ['Vengo del gimnasio: me ____ y salimos.', 'doy una ducha', 'Venho da academia: tomo um banho e a gente sai.'],
       ['Se ____ fría para despertarse.', 'dio una ducha', 'Tomou um banho frio para acordar.', 'pp'],
       ['En verano nos ____ antes de dormir.', 'damos una ducha', 'No verão tomamos um banho antes de dormir.'],
-    ], { note: 'Num verbo só: ducharse na Espanha, bañarse em boa parte da América.' }),
+    ]),
     wild('dar con', 'B2', 'encontrar, descobrir', 'to find, to come up with', 'encontrar algo o a alguien después de buscar', 'encontrar algo ou alguém depois de procurar', [
       ['Busqué toda la tarde hasta ____ las llaves.', 'dar con', 'Procurei a tarde toda até encontrar as chaves.', 'inf'],
       ['Después de mil pruebas, los ingenieros ____ la solución.', 'dieron con', 'Depois de mil testes, os engenheiros descobriram a solução.', 'pp'],
@@ -104,6 +104,6 @@ export const darChallenge: WildcardChallenge = {
       ['No te ____: falta muy poco.', 'des por vencido', 'Não desista: falta muito pouco.', 's'],
       ['Buscó el anillo tres días y al final se ____.', 'dio por vencido', 'Procurou o anel por três dias e no fim desistiu.', 'pp'],
       ['Dime la respuesta, me ____.', 'doy por vencido', 'Me diz a resposta, desisto.'],
-    ], { note: 'Mulher diz me doy por vencida.' }),
+    ]),
   ],
 }

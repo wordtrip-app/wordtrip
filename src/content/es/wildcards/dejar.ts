@@ -34,12 +34,12 @@ export const dejarChallenge: WildcardChallenge = {
       ['¿Me ____ tu bolígrafo un momento?', 'dejas', 'Você me empresta a caneta um momento?', 'p', { accepted: ['prestas'] }],
       ['Mi hermana me ____ su coche los domingos.', 'deja', 'Minha irmã me empresta o carro dela aos domingos.', 'p', { accepted: ['presta'] }],
       ['Le ____ cien euros y nunca me los devolvió.', 'dejé', 'Emprestei cem euros a ele e ele nunca me devolveu.', 'pp', { accepted: ['presté'] }],
-    ], { n: 3, note: 'Uso da Espanha; na América, prestar.' }),
+    ], { n: 3 }),
     wild('dejar de', 'A2', 'parar de', 'to stop, to quit', 'no hacer más algo que hacías', 'não fazer mais algo que você fazia', [
       ['Por fin ____ llover y salió el sol.', 'dejó de', 'Enfim parou de chover e saiu o sol.', 'pp'],
       ['¡____ gritar, que el bebé duerme!', 'Deja de', 'Para de gritar, que o bebê está dormindo!', 'i'],
       ['Hace un mes que ____ fumar.', 'dejé de', 'Faz um mês que parei de fumar.', 'pp'],
-    ], { note: 'No deja de llover = não para de chover.' }),
+    ]),
     wild('dejar un mensaje', 'A2', 'deixar um recado', 'to leave a message', 'decir o escribir algo para una persona que no está', 'dizer ou escrever algo para uma pessoa que não está', [
       ['La doctora no está. ¿Quiere ____?', 'dejar un mensaje', 'A médica não está. Quer deixar um recado?', 'inf'],
       ['Llamé dos veces y ____ en el contestador.', 'dejé un mensaje', 'Liguei duas vezes e deixei um recado na secretária eletrônica.', 'pp'],
@@ -74,7 +74,7 @@ export const dejarChallenge: WildcardChallenge = {
       ['El mago me ____ con su truco.', 'dejó boquiabierto', 'O mágico me deixou de boca aberta com o truque.', 'pp'],
       ['La ciudad de noche siempre me ____.', 'deja boquiabierto', 'A cidade à noite sempre me deixa de boca aberta.'],
       ['Tus ideas me ____.', 'dejan boquiabierto', 'Suas ideias me deixam de boca aberta.'],
-    ], { note: 'Combina com a pessoa: la dejó boquiabierta, nos dejó boquiabiertos.' }),
+    ]),
     wild('dejar en ridículo', 'B2', 'ridicularizar, fazer passar vergonha', 'to make a fool of', 'hacer que otros se rían de alguien', 'fazer os outros rirem de alguém', [
       ['Contó mi secreto y me ____.', 'dejó en ridículo', 'Contou meu segredo e me fez passar vergonha.', 'pp'],
       ['Le encanta ____ a sus compañeros.', 'dejar en ridículo', 'Adora ridicularizar os colegas.', 'inf'],
@@ -94,11 +94,11 @@ export const dejarChallenge: WildcardChallenge = {
       ['El hotel era caro y ____.', 'dejaba mucho que desear', 'O hotel era caro e deixava muito a desejar.', 'im'],
       ['La limpieza de este bar ____.', 'deja mucho que desear', 'A limpeza deste bar deixa muito a desejar.'],
       ['Tus notas ____ este año.', 'dejan mucho que desear', 'Suas notas deixam muito a desejar este ano.'],
-    ], { note: 'Aqui é que, não "a": deja mucho que desear.' }),
+    ]),
     wild('dejar con la palabra en la boca', 'B2', 'deixar falando sozinho', 'to walk off mid-sentence', 'irse o colgar cuando el otro todavía habla', 'ir embora ou desligar quando o outro ainda fala', [
       ['Colgó el teléfono y me ____.', 'dejó con la palabra en la boca', 'Desligou o telefone e me deixou falando sozinho.', 'pp'],
       ['No me ____: escúchame.', 'dejes con la palabra en la boca', 'Não me deixe falando sozinho: me escute.', 's'],
       ['Siempre se va y nos ____.', 'deja con la palabra en la boca', 'Ele sempre vai embora e nos deixa falando sozinhos.'],
-    ], { note: 'Ao pé da letra, "com a palavra na boca".' }),
+    ]),
   ],
 }

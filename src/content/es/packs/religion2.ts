@@ -42,7 +42,7 @@ export const religion2Pack: PackSource = {
     masc('Corán', 'Alcorão', 'Quran', 'libro sagrado de los musulmanes', 'livro sagrado dos muçulmanos',
       ['Aprendió el ____ de memoria.', 'Aprendeu o Alcorão de cor.', 'pp']),
     masc('imán', 'imã (líder religioso)', 'imam', 'hombre que dirige la oración en una mezquita', 'homem que dirige a oração numa mesquita',
-      ['El ____ recibe a los visitantes con té.', 'O imã recebe os visitantes com chá.'], { note: 'Imán também é o ímã de geladeira.' }),
+      ['El ____ recibe a los visitantes con té.', 'O imã recebe os visitantes com chá.']),
     masc('Ramadán', 'Ramadã', 'Ramadan', 'mes en que los musulmanes no comen durante el día', 'mês em que os muçulmanos não comem durante o dia',
       ['En ____ cenamos cuando cae el sol.', 'No Ramadã jantamos quando o sol se põe.']),
     masc('ayuno', 'jejum', 'fasting', 'tiempo sin comer, por fe o por salud', 'tempo sem comer, por fé ou por saúde',
