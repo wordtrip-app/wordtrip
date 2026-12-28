@@ -29,7 +29,7 @@ export const pack_street_2: Explanations = {
   'es:rumba:n:1': why('É da Colômbia e da Venezuela. O verbo é **rumbear**. Também é um ritmo de Cuba e do flamenco.'),
   'es:buena-onda:n:1': why('É da América. Serve para pessoa: **es buena onda**, sem artigo. O contrário é **mala onda**.'),
   'es:a-tope:expr:1': why('É da Espanha: **vamos a tope**, "vamos com tudo". **El metro va a tope** é "está lotado".'),
-  'es:en-plan:expr:1': why('É da Espanha, e os jovens usam o tempo todo, como o nosso "tipo". **En plan broma** é "de brincadeira".'),
+  'es:en-plan:expr:1': why('É da Espanha, e os jovens usam o tempo todo, como o nosso "tipo" ou o "like" do inglês. **En plan broma** é "de brincadeira".'),
   'es:que-fuerte:expr:1': why('É da Espanha. **Fuerte** aqui é chocante, bom ou ruim. Reage a uma fofoca ou notícia.'),
   'es:de-locos:expr:1': why('Em todo lugar. Pode elogiar ou reclamar: **una fiesta de locos**, "uma festa de outro mundo".'),
 }

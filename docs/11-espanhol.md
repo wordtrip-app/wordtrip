@@ -29,7 +29,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
   Final: Madri (79), **Toledo (80)** e o Chefão Final **Dom Quixote e Sancho Pança**.
 - **Variante:** espanhol latino-americano neutro como base. No último trecho (Espanha) entra o
   `vosotros`, só para reconhecer; o `vos` é explicado na Argentina e no Uruguai. Palavra comum num
-  país e ofensiva em outro (coger, concha) leva aviso na 💬 Explicação ou na nota do card.
+  país e ofensiva em outro (coger, concha) leva aviso (⚠️) na 💬 Explicação do card.
 - **Personagens:** 12 por curso, mais 3 cachorros e 3 gatos, com as histórias ajustadas à viagem
   (campo `trip` em `game/traveler.ts`). Estados Unidos: Beto, Davi, Rafa, Lucas, Gabriel, Júnior,
   Lara, Bia, Mei, Jéssica, Luana, Dora; Caramelo, Thor, Luna; Mia, Simba, Tim Maia. Espanha: Kenji,
@@ -78,7 +78,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/es) de cada cidade, fiscais das Aduanas, Chefão Final |
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('B1')` (o nível) e `x(...)` de `helpers.ts` |
-| `explanations/a1-NN.ts`, `a2-NN.ts` | 💬 Explicação dos cards, por id do sentido; um arquivo por cidade, ligado em `explanations/index.ts` |
+| `explanations/a1-NN.ts`, `a2-NN.ts`, `b1-NN.ts`, `b2-NN.ts`, `pack-<pacote>.ts`, `wild-<verbo>.ts` | 💬 Explicação dos cards, por id do sentido; um arquivo por cidade, pacote ou verbo, ligado em `explanations/index.ts` |
 | `phrases/<nível>-<cidade>.ts` | frases do dia a dia, mini-diálogos e conversas do chefão (a partir da cidade 22) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)` e `passage(...)` de `packs/helpers.ts` |
 | `wildcards/<verbo>.ts` | os 8 desafios das Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
@@ -92,8 +92,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
   Duas palavras que só diferem no acento (dónde e donde, quién e quien) dividem o id: a segunda leva `n: 2`.
 - **Card:** definição simples em espanhol (sem a resposta nem um sinônimo dela), tradução, 3 frases em
   pessoas ou formas diferentes, sinônimos e antônimo com a tradução, `gender` nos substantivos,
-  `english`, e a 💬 Explicação (abaixo). Os cards que ainda não têm Explicação levam uma nota curta (`note`) quando há falso amigo,
-  som ou regra que engana o brasileiro.
+  `english`, e a 💬 Explicação (abaixo).
 - **Tempos das frases** (último valor do `x`): presente, `pp` pretérito, `im` imperfecto, `pf` pretérito
   perfecto, `f` futuro, `i` imperativo, `inf` infinitivo,
   `s` subjuntivo, `c` condicional. O A1 usa presente e pretérito; o A2 mistura os seis primeiros; o B1 começa o
@@ -112,11 +111,12 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 
 ### 💬 Explicação
 
-Está em todas as palavras e frases do dia a dia das **cidades 1 a 24** (A1 e A2). Segue o formato do inglês
-([08-conteudo.md](08-conteudo.md)): `why(ideia, block?)`, num arquivo por cidade.
+Está em **todos os cards** do mapa (palavras e frases do dia a dia), da lojinha e das Palavras-coringa. Segue o formato
+do inglês ([08-conteudo.md](08-conteudo.md)): `why(ideia, block?)`, num arquivo por cidade, pacote ou verbo.
 
 - **Uma ideia** de uma ou duas frases (até 170 letras) em todo card. **No máximo um quadro**, com 2 ou 3 exemplos, só onde a
-  palavra engana ou precisa ser ouvida (cerca de metade dos cards no A1 e 20% no A2).
+  palavra engana ou precisa ser ouvida (cerca de metade dos cards no A1, 20% no A2, 6% no B1, 4% no B2, 2% na lojinha
+  e 12% nas Palavras-coringa).
 - **Ordem do que explicar:** falso amigo; palavra ofensiva em algum país (com ⚠️); gênero trocado; verbo que muda; som; grafia.
 - **Palavra igual ao português** nunca recebe "é igual" e só: ela ganha uma combinação comum, a família da palavra, o som
   ou o nome em outro país.
@@ -155,11 +155,11 @@ Os 73 temas do inglês ganham versão em espanhol, **todos prontos (v1.224)**: �
   Tema, prateleira, ícone, nome e imagem do chefão são os do inglês; os textos são próprios.
 - **Palavras:** por frequência, com **1 frase** cada (nível A2). Nenhuma repete a rota nem outro pacote (o teste confere);
   só a Bíblia pode repetir a rota, e por isso o id dos cards dela é `es:bible:…`.
-- **Palavra que muda de país** leva nota (geladeira: nevera, refrigerador, heladera). As expressões do Namoro 2 são do
+- **Palavra que muda de país** diz isso na Explicação (geladeira: nevera, refrigerador, heladera). As expressões do Namoro 2 são do
   próprio espanhol, e os Feriados 1 são os hispânicos (Reis Magos, doze uvas, Dia dos Inocentes).
 - **Inglês das expressões:** a linha do inglês é o que um falante diria na mesma situação, nunca a tradução ao pé da
   letra (`ser uña y carne` → "to be joined at the hip"). Quando o inglês usa a mesma imagem (`perder la cabeza` → "to lose
-  your head"), uma nota avisa. Se a imagem do espanhol for curiosa, a nota traz o sentido ao pé da letra.
+  your head"), a Explicação avisa. Se a imagem do espanhol for curiosa, ela traz o sentido ao pé da letra.
 - **Assunto trocado:** Escola 2 (colégio e universidade), Feriados 2 (festas do mundo hispânico) e Política 1 (eleições e
   imprensa) eram sobre os EUA. As imagens deles também, então ficam com o emoji até haver desenho novo
   (`REDRAW_IN_SPANISH`, em `components/pictures.ts`).
@@ -290,6 +290,6 @@ cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.t
 
 ## O que falta
 
-💬 Explicação nas cidades 25 a 80, na lojinha e nas Palavras-coringa · imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
+Imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
 e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
 idioma certo, quando o espanhol for liberado.

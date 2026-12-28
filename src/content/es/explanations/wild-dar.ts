@@ -12,7 +12,7 @@ export const wild_dar: Explanations = {
   'es:dar-clase:expr:1': why('É do professor. ⚠️ Na Espanha, o aluno também **da clase**. Na América, **dar clases**, no plural.'),
   'es:dar-igual:expr:1': why('Vai com **me, te, le**: **me da igual**, "tanto faz". Também **me da lo mismo**. Mais seco: **¿y a mí qué?**'),
   'es:dar-pena:expr:1': why('É dar dó.',
-    block('Pena ou vergonha?', '⚠️ Muda de país para país.', [['Me **da pena** el perro.', 'Tenho dó do cachorro.'], ['Me **da pena** cantar.', 'Tenho vergonha de cantar. (México)']])),
+    block('Pena ou vergonha?', '⚠️ No México, na Colômbia e na América Central, é vergonha.', [['Me **da pena** el perro.', 'Tenho dó do cachorro.'], ['Me **da pena** cantar.', 'Tenho vergonha de cantar. (México)']])),
   'es:dar-verguenza:expr:1': why('O verbo combina com a coisa: **me dan vergüenza mis fotos**. **Vergüenza ajena** é a vergonha alheia.'),
   'es:darse-prisa:expr:1': why('É **darse**, com o reflexivo: **¡date prisa!** Na América se diz mais **apurarse**: **¡apúrate!**'),
   'es:darse-una-ducha:expr:1': why('Num verbo só, **ducharse** na Espanha e **bañarse** em boa parte da América. ⚠️ **Ducha** é o chuveiro.'),

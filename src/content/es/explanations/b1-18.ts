@@ -19,7 +19,7 @@ export const b1_18: Explanations = {
     block('Falso amigo', 'A fruta é masculina.', [['una camisa de **manga** larga', 'uma camisa de manga comprida'], ['un **mango** maduro', 'uma manga madura']])),
   'es:cartera:n:1': why('Em boa parte da América do Sul, cartera é a bolsa feminina; a carteira é **billetera**.'),
   'es:joya:n:1': why('O "i" virou **y**: joia, **joya**. A loja é **joyería**. **Eres una joya** é elogio.'),
-  'es:talla:n:1': why('É o tamanho da roupa. O de sapato é **número**. O de objetos é **tamaño**.'),
+  'es:talla:n:1': why('É o tamanho da roupa; na Argentina, **talle**. O de sapato é **número**. O de objetos é **tamaño**.'),
   'es:moda:n:1': why('**Estar de moda** é estar na moda. **Pasado de moda** é fora de moda.'),
   'es:encargar:v:1': why('É pedir por encomenda e também dar uma tarefa. **Encargarse de** é cuidar de: **yo me encargo**.'),
   'es:aguja:n:1': why('O "lh" virou **j**: agulha, **aguja**. Também é o ponteiro do relógio.'),

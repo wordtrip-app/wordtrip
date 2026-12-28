@@ -15,7 +15,7 @@ export const wild_llevar: Explanations = {
   'es:llevarse-una-sorpresa:expr:1': why('É a surpresa que se recebe, boa ou ruim: **me llevé una sorpresa**. **Sorpresa** leva **o** no começo.'),
   'es:llevar-la-contraria:expr:1': why('É discordar por gosto: **me lleva siempre la contraria**. Quem faz isso é **llevacontraria**, na Colômbia.'),
   'es:llevar-a-cabo:expr:1': why('É formal, igual a **realizar**: **llevaron a cabo el proyecto**. **Cabo** aqui é o fim.'),
-  'es:llevar-en-la-sangre:expr:1': why('É talento de família: **lleva la música en la sangre**. **Sangre** é feminina: **la sangre**.'),
+  'es:llevar-en-la-sangre:expr:1': why('É talento de família: **lleva la música en la sangre**. **Sangre** é feminina: **la sangre**. O inglês usa a mesma imagem.'),
   'es:llevarse-la-palma:expr:1': why('A **palma** era o prêmio dos vencedores em Roma. Quase sempre é irônico: **su excusa se lleva la palma**.'),
   'es:llevar-las-de-perder:expr:1': why('Vai no feminino plural, sem dizer o nome. **Llevas las de perder** é "você vai perder". O contrário é **las de ganar**.'),
 }

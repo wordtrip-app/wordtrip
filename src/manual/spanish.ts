@@ -132,7 +132,7 @@ export const SPANISH_EDITS: Record<string, [from: string, to: string][]> = {
   ],
 }
 
-const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em poucas linhas o que engana quem fala português, com no máximo um quadro de exemplos para ouvir (🔊 e 🐢). Está nas cidades 1 a 24; nos outros cards, a dica 💬 fica em **Mais sobre a palavra**. Começa fechada: toque no título para abrir. O próximo card vem do jeito que você deixou.'
+const EXPLANATION = '**💬 Explicação**, logo abaixo do significado, diz em poucas linhas o que engana quem fala português, com no máximo um quadro de exemplos para ouvir (🔊 e 🐢). Está em todos os cards do mapa, da lojinha e das Palavras-coringa. Começa fechada: toque no título para abrir. O próximo card vem do jeito que você deixou.'
 
 /** A topic of the manual as the Spanish course shows it. */
 export function inSpanish(topic: ManualTopic): ManualTopic {

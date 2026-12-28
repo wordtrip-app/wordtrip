@@ -45,7 +45,7 @@ export const b1_07: Explanations = {
   'es:combatir:v:1': why('O nome da ação é **el combate**. O remédio também **combate** a doença.'),
   'es:herir:v:1': why('O **f** virou **h** e o **e** vira **ie**: ferir, **herir**, **hiero**. Magoar é **herir los sentimientos**.'),
   'es:golpear:v:1': why('Bater na porta é **llamar** ou **tocar**. **Golpearse la cabeza** é bater a cabeça.'),
-  'es:ordenar:v:1': why('É mandar e também arrumar.',
+  'es:ordenar:v:1': why('É mandar e arrumar; no México, também pedir no restaurante.',
     block('Ordenar', 'Arrumar o quarto ou mandar?', [['**Ordena** tu cuarto.', 'Arrume o seu quarto.'], ['El jefe **ordena**.', 'O chefe manda.']])),
   'es:destrozar:v:1': why('Também é o coração: **me destrozó el corazón**. Vem de **trozo**, pedaço.'),
   'es:militar:adj:1': why('Como nome, **un militar**. Serviço militar é **la mili**, na fala da Espanha.'),

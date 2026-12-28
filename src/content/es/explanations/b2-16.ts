@@ -27,7 +27,7 @@ export const b2_16: Explanations = {
   'es:ilegalmente:adv:1': why('É o advérbio de **ilegal**. **De forma ilegal** é mais comum na fala.'),
   'es:dolar:n:1': why('O plural é **dólares**. Leva acento: **dólar**. **En dólares** é "em dólares".'),
   'es:caravana:n:1': why('É o trailer e a fila de carros. **Hay caravana** é "tem congestionamento", na Espanha.'),
-  'es:bolso:n:1': why('É a bolsa.',
+  'es:bolso:n:1': why('É a bolsa; no México, **bolsa**.',
     block('Falso amigo', 'O bolso da calça é bolsillo.', [['el **bolso** de mi madre', 'a bolsa da minha mãe'], ['el **bolsillo** del pantalón', 'o bolso da calça']])),
   'es:billetera:n:1': why('É a de dinheiro, na América; na Espanha, **cartera**. **Billete** é a nota.'),
   'es:centavo:n:1': why('No euro, a fração é **el céntimo**.'),

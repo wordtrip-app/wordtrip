@@ -28,7 +28,7 @@ export const pack_nightlife_1: Explanations = {
   'es:documento-falso:n:1': why('**Falso** é falso. **DNI falso** é a identidade falsa, na Espanha. É crime usar um.'),
   'es:guardarropa:n:1': why('No México, **guardarropa** também é o armário de roupas.'),
   'es:pista-de-baile:n:1': why('**Baile** é a dança. **Bailar** é dançar. **Pista** também é a dica e a de pouso.'),
-  'es:pinchadiscos:n:1': why('Junta **pinchar** e **discos**. Não muda no plural. **Pinchar** é tocar, nesse caso.'),
+  'es:pinchadiscos:n:1': why('É da Espanha; em todo lugar se diz **DJ**. Junta **pinchar** e **discos**, e não muda no plural.'),
   'es:regueton:n:1': why('A força fica no fim, com acento: re-ge-**TÓN**. Vem do Panamá e de Porto Rico.'),
   'es:conductor-designado:n:1': why('**Conductor** é quem dirige. **Designado** é o escolhido. Bebe só **refresco**. A mulher é **conductora**.'),
   'es:ir-de-copas:expr:1': why('**Copa** é a taça e o drinque. **Tomar una copa** é beber algo. **Vamos de copas** é da Espanha.'),

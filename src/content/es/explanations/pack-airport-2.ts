@@ -5,7 +5,7 @@ export const pack_airport_2: Explanations = {
   'es:azafata:n:1': why('Hoje, mais **auxiliar de vuelo**, para todos; na Argentina, azafata.'),
   'es:copiloto:n:1': why('Serve para os dois. **Piloto** é igual. No carro, também é quem vai ao lado do motorista.'),
   'es:cabina-de-mando:n:1': why('**Mando** é o comando e o controle da TV. **Cabina** também é a do telefone.'),
-  'es:piloto-automatico:n:1': why('É o do avião. Também se diz de quem faz sem pensar: **en piloto automático**.'),
+  'es:piloto-automatico:n:1': why('É o do avião. Também se diz de quem faz sem pensar: **en piloto automático**. Em inglês, "on autopilot".'),
   'es:megafonia:n:1': why('Leva acento no **NÍ**, e o **g** é duro. **Por megafonía** é "pelo alto-falante".'),
   'es:primera-clase:n:1': why('**Primera** não perde o **a**, porque é feminina. **Viajar en primera** é a forma curta.'),
   'es:clase-ejecutiva:n:1': why('**Ejecutiva** leva **j** raspado. Na Espanha se diz mais **business** ou **preferente**.'),

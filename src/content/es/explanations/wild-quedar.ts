@@ -13,7 +13,7 @@ export const wild_quedar: Explanations = {
   'es:quedar-en:expr:1': why('Vai com verbo ou com **que**: **quedamos en vernos**. No México, **quedar de**: **quedó de llamarme**.'),
   'es:quedar-mal:expr:1': why('É passar má impressão: **quedé mal con mi suegra**. De roupa ou cor é outra coisa: **ese color te queda mal**.'),
   'es:quedarse-atras:expr:1': why('**Atrás** leva acento. É andar devagar ou aprender menos que os outros. **No te quedes atrás** é o conselho.'),
-  'es:quedarse-en-blanco:expr:1': why('**Blanco** é branco. É esquecer tudo na hora: **me quedé en blanco en el examen**. **Dar un blanco** não existe.'),
+  'es:quedarse-en-blanco:expr:1': why('**Blanco** é branco. É esquecer tudo na hora: **me quedé en blanco en el examen**. **Dar un blanco** não existe. Em inglês a imagem é a mesma.'),
   'es:quedarse-de-piedra:expr:1': why('Ao pé da letra, "ficar de pedra". É de surpresa: **me quedé de piedra**. **Piedra** é a pedra.'),
   'es:quedar-en-nada:expr:1': why('É plano ou promessa que não acontece: **todo quedó en nada**. ⚠️ Não use **dar en nada**.'),
   'es:quedar-fuera:expr:1': why('É não entrar na lista ou no time. Vai com **de**: **quedó fuera del equipo**. Lá fora é **afuera**, na América.'),

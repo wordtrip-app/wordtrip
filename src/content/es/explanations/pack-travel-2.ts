@@ -5,7 +5,7 @@ export const pack_travel_2: Explanations = {
   'es:reservacion:n:1': why('Na Espanha e no Cone Sul se diz **reserva**. O verbo é **reservar** em todo lugar: **reservé una mesa**.'),
   'es:hospedarse:v:1': why('É reflexivo e vai com **en**: **me hospedé en un hostal**. Também se diz **alojarse**, mais comum na Espanha.'),
   'es:hostal:n:1': why('O hostel de quartos coletivos é **albergue** ou hostel.'),
-  'es:casa-rural:n:1': why('**Rural** é do campo. Aluga-se a casa toda ou um quarto. **Turismo rural** é o turismo no campo.'),
+  'es:casa-rural:n:1': why('**Rural** é do campo. Aluga-se a casa toda ou um quarto. **Turismo rural** é o turismo no campo. É muito comum na Espanha.'),
   'es:habitacion-individual:n:1': why('**Habitación** é o quarto. Na América também **habitación sencilla**. O **h** não se fala.'),
   'es:habitacion-doble:n:1': why('**Doble** é duplo e não muda no feminino. Com duas camas, peça **con dos camas**.'),
   'es:cama-matrimonial:n:1': why('Na Espanha, **cama de matrimonio**.'),

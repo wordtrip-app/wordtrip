@@ -10,7 +10,7 @@ export const pack_mind_1: Explanations = {
   'es:remordimiento:n:1': why('O verbo é **remorder**: **me remuerde la conciencia** é "estou com a consciência pesada".'),
   'es:asco:n:1': why('**¡Qué asco!** é "que nojo!". **Me da asco** é "me dá nojo". **Asqueroso** é nojento.'),
   'es:empatia:n:1': why('Leva acento no **TÍ**: em-pa-**TÍ**-a. O adjetivo é **empático**. O contrário é **antipatía**.'),
-  'es:pereza:n:1': why('**Me da pereza** é "me dá preguiça". Preguiçoso é **perezoso**, que também é o bicho-preguiça. No México, **flojera**.'),
+  'es:pereza:n:1': why('**Me da pereza** é "me dá preguiça". Preguiçoso é **perezoso**. No México, **flojera**; na Argentina, **fiaca**.'),
   'es:berrinche:n:1': why('O **ch** soa "tch". Na Espanha, **rabieta** ou **pataleta**. **Hacer un berrinche** é fazer birra.'),
   'es:furioso:adj:1': why('A mulher é **furiosa**. **Ponerse furioso** é ficar furioso. O **s** soa "ss".'),
   'es:harto:adj:1': why('Vai com **de**: **estoy harta de esperar**. **Me tiene harto** é "me cansou".'),

@@ -44,7 +44,7 @@ export const b1_09: Explanations = {
   'es:imponer:v:1': why('Muda como **poner**: **impongo**. **Imponerse** é se impor. O nome é **la imposición**.'),
   'es:colonial:adj:1': why('O plural é **coloniales**. **Ciudad colonial** é cidade histórica da época espanhola.'),
   'es:divino:adj:1': why('É divino, e na gíria também é "maravilhoso". O **v** soa quase como **b**.'),
-  'es:catolico:adj:1': why('O acento cai no **TÓ**: ka-**TÓ**-li-ko. O feminino é **católica**.'),
+  'es:catolico:adj:1': why('O acento cai no **TÓ**: ka-**TÓ**-li-ko. O feminino é **católica**. Na Espanha, **no estar muy católico** é não se sentir bem.'),
   'es:cristiano:adj:1': why('O "ão" virou **ano**: cristão, **cristiano**. O feminino é **cristiana**. O nome Cristiano vem daqui.'),
   'es:judio:adj:1': why('O feminino é **judía**, com **í**. ⚠️ Na Espanha, **judías** também são vagens e feijões.'),
   'es:musulman:adj:1': why('O **ç** virou **s**: muçulmano, **musulmán**. O feminino é **musulmana**.'),

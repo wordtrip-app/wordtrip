@@ -17,7 +17,7 @@ export const wild_poner: Explanations = {
   'es:ponerse-de-acuerdo:expr:1': why('É reflexivo: **nos pusimos de acuerdo**. Vai com **con** e com **en**. Já combinado, **estar de acuerdo**.'),
   'es:poner-excusas:expr:1': why('É criticar quem se justifica: **siempre pone excusas**. ⚠️ Pedir desculpas é **pedir perdón**.'),
   'es:poner-en-marcha:expr:1': why('É da máquina e do projeto. **Marcha** também é a do carro. **Ya está en marcha** é "já está funcionando".'),
-  'es:poner-a-prueba:expr:1': why('É igual ao português. Vai com **a** de pessoa: **puso a prueba a su novio**. **Prueba** é a prova.'),
+  'es:poner-a-prueba:expr:1': why('É igual ao português. Vai com **a** de pessoa: **puso a prueba a su novio**. **Prueba** é a prova. O inglês diz igual.'),
   'es:poner-los-pelos-de-punta:expr:1': why('É de medo ou emoção: **se me ponen los pelos de punta**. O arrepio da pele é **la piel de gallina**.'),
   'es:ponerse-las-pilas:expr:1': why('Ao pé da letra, "colocar as pilhas". É informal, em todos os países: **¡ponte las pilas!**'),
 }
