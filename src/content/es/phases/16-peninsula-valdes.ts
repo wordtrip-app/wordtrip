@@ -87,7 +87,6 @@ export const phase16: Phase = {
         x('Mi gata ____ una mosca.', 'cazó', 'Minha gata caçou uma mosca.', 'pp'),
         x('Antes los hombres ____ ballenas aquí.', 'cazaban', 'Antes os homens caçavam baleias aqui.', 'im'),
       ],
-      note: 'Não confunda com casar, que soa igual na América Latina.',
     }),
     s('volar', 'verb', {
       definition: 'ir por el aire',
@@ -149,7 +148,6 @@ export const phase16: Phase = {
         x('Los médicos ____ vidas.', 'salvan', 'Os médicos salvam vidas.'),
         x('Queremos ____ este bosque.', 'salvar', 'Queremos salvar esta floresta.', 'inf'),
       ],
-      note: 'Salvar arquivo no computador é guardar.',
     }),
     s('soltar', 'verb', {
       definition: 'dejar libre algo que teníamos en la mano',
@@ -278,7 +276,6 @@ export const phase16: Phase = {
         x('Es una especie muy ____.', 'rara', 'É uma espécie muito rara.'),
         x('¡Qué ____ son tus vecinos!', 'raros', 'Como são estranhos os seus vizinhos!'),
       ],
-      note: 'Quase sempre é "esquisito". Falso amigo: exquisito, em espanhol, é "delicioso".',
     }),
     s('gris', 'adjective', {
       definition: 'del color de las nubes de lluvia',
@@ -321,7 +318,6 @@ export const phase16: Phase = {
         x('En invierno las playas están ____.', 'vacías', 'No inverno as praias estão vazias.'),
         x('Encontramos una concha ____.', 'vacía', 'Encontramos uma concha vazia.'),
       ],
-      note: '⚠️ Concha (de praia) é normal na Espanha, no México e no Caribe; na Argentina e no Uruguai é palavrão. Lá, diga caracol.',
     }),
     s('ballena', 'noun', {
       definition: 'el animal más grande del mar',
@@ -412,7 +408,6 @@ export const phase16: Phase = {
         x('Los ____ saltan de rama en rama.', 'monos', 'Os macacos pulam de galho em galho.'),
         x('Ese ____ imita a los turistas.', 'mono', 'Esse macaco imita os turistas.'),
       ],
-      note: 'Na Espanha, como adjetivo, mono é "fofo, bonitinho": ¡qué mono!',
     }),
     s('cola', 'noun', {
       definition: 'parte de atrás de un animal; también, fila de personas',
@@ -423,7 +418,6 @@ export const phase16: Phase = {
         x('Hay mucha ____ para subir al barco.', 'cola', 'Tem muita fila para subir no barco.'),
         x('Los perros hablan con sus ____.', 'colas', 'Os cachorros falam com os rabos.'),
       ],
-      note: 'Hacer cola = fazer fila. Falso amigo: a cola de papel é pegamento.',
     }),
     s('ala', 'noun', {
       definition: 'parte del cuerpo de un pájaro para volar',
@@ -434,7 +428,6 @@ export const phase16: Phase = {
         x('El pájaro tiene un ____ rota.', 'ala', 'O pássaro está com uma asa quebrada.'),
         x('Las ____ del avión se mueven con el viento.', 'alas', 'As asas do avião se mexem com o vento.'),
       ],
-      note: 'É feminina, mas no singular leva el: el ala, las alas. Como el agua.',
     }),
     s('hueso', 'noun', {
       definition: 'parte dura y blanca dentro del cuerpo',
@@ -455,7 +448,6 @@ export const phase16: Phase = {
         x('Las ____ de Chile son muy largas.', 'costas', 'As costas do Chile são muito compridas.'),
         x('Hay un faro en la ____.', 'costa', 'Tem um farol na costa.'),
       ],
-      note: 'As costas do corpo são la espalda.',
     }),
     s('especie', 'noun', {
       definition: 'grupo de animales o plantas iguales',
@@ -476,7 +468,6 @@ export const phase16: Phase = {
         x('Hay ocho ____ alrededor del Sol.', 'planetas', 'Há oito planetas em volta do Sol.'),
         x('Parece otro ____, sin árboles ni casas.', 'planeta', 'Parece outro planeta, sem árvores nem casas.'),
       ],
-      note: 'Termina em a, mas é masculino, como em português: el planeta, el mapa, el problema.',
     }),
     s('naturaleza', 'noun', {
       definition: 'las plantas, los animales, el mar y las montañas',
@@ -517,7 +508,6 @@ export const phase16: Phase = {
         x('Los ____ conocen cada playa.', 'guías', 'Os guias conhecem cada praia.'),
         x('Nuestro ____ nació en Puerto Madryn.', 'guía', 'Nosso guia nasceu em Puerto Madryn.', 'pp'),
       ],
-      note: 'El guía é a pessoa (la guía, se mulher); la guía também é o livro.',
     }),
     s('hierba', 'noun', {
       definition: 'planta pequeña y verde que cubre el campo',
@@ -529,7 +519,6 @@ export const phase16: Phase = {
         x('Mi abuela cura todo con ____.', 'hierbas', 'Minha avó cura tudo com ervas.'),
         x('Nos sentamos en la ____ húmeda.', 'hierba', 'Nós nos sentamos na grama úmida.'),
       ],
-      note: 'Na América do Sul a grama é pasto ou césped. A erva do mate se escreve yerba.',
     }),
     s('pluma', 'noun', {
       definition: 'lo que cubre el cuerpo de un pájaro',
@@ -540,7 +529,6 @@ export const phase16: Phase = {
         x('Las ____ del pingüino no dejan pasar el agua.', 'plumas', 'As penas do pinguim não deixam passar a água.'),
         x('Antes se escribía con ____ y tinta.', 'pluma', 'Antes se escrevia com pena e tinta.', 'im'),
       ],
-      note: 'Falso amigo: pena, em espanhol, é "tristeza". A pena do pássaro é pluma, que também é "caneta-tinteiro".',
     }),
   ],
 }

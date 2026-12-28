@@ -24,7 +24,6 @@ export const phase04: Phase = {
         x('Mi equipo ____ todos los partidos.', 'pierde', 'Meu time perde todos os jogos.'),
         x('No quiero ____ el avión.', 'perder', 'Não quero perder o avião.', 'inf'),
       ],
-      note: 'O e vira ie: pierdo, pierdes, pierde.',
     }),
     s('empezar', 'verb', {
       definition: 'hacer la primera parte de algo',
@@ -36,7 +35,6 @@ export const phase04: Phase = {
         x('Yo ____ el día con un vaso de agua.', 'empiezo', 'Eu começo o dia com um copo de água.'),
         x('Las clases ____ en marzo.', 'empiezan', 'As aulas começam em março.'),
       ],
-      note: 'Antes de outro verbo, pede a: empiezo a trabajar (começo a trabalhar).',
     }),
     s('terminar', 'verb', {
       definition: 'llegar al final de algo',
@@ -59,7 +57,6 @@ export const phase04: Phase = {
         x('El policía ____ los documentos.', 'pide', 'O policial pede os documentos.'),
         x('¿Ustedes ____ postre?', 'piden', 'Vocês pedem sobremesa?'),
       ],
-      note: 'Pedir algo, pedir; fazer uma pergunta, preguntar.',
     }),
     s('traer', 'verb', {
       definition: 'mover algo hacia el lugar donde está la persona que habla',
@@ -71,7 +68,6 @@ export const phase04: Phase = {
         x('Yo ____ pan caliente para todos.', 'traigo', 'Eu trago pão quente para todos.'),
         x('¿Me ____ tú un café de la cocina?', 'traes', 'Você me traz um café da cozinha?'),
       ],
-      note: 'No restaurante: ¿me trae la cuenta, por favor? = pode me trazer a conta?',
     }),
     s('preguntar', 'verb', {
       definition: 'usar palabras para conseguir una información',
@@ -83,7 +79,6 @@ export const phase04: Phase = {
         x('Yo ____ el precio antes de comprar.', 'pregunto', 'Eu pergunto o preço antes de comprar.'),
         x('Los turistas ____ por la catedral.', 'preguntan', 'Os turistas perguntam pela catedral.'),
       ],
-      note: 'Repare na ordem das letras: preguntar, com pre (o português tem per).',
     }),
     s('responder', 'verb', {
       definition: 'decir algo después de una pregunta',
@@ -95,7 +90,6 @@ export const phase04: Phase = {
         x('Yo ____ los correos por la mañana.', 'respondo', 'Eu respondo aos e-mails de manhã.'),
         x('Los alumnos ____ en voz alta.', 'responden', 'Os alunos respondem em voz alta.'),
       ],
-      note: 'Falso amigo: contestar não é discordar; é "responder" (contestar el teléfono, atender).',
     }),
     s('entrar', 'verb', {
       definition: 'ir de fuera hacia dentro',
@@ -107,7 +101,6 @@ export const phase04: Phase = {
         x('Yo ____ al trabajo a las nueve.', 'entro', 'Eu entro no trabalho às nove.'),
         x('¿Se puede ____ con el perro?', 'entrar', 'Pode entrar com o cachorro?', 'inf'),
       ],
-      note: 'Na América Latina, entrar a; na Espanha, entrar en. Os dois valem.',
     }),
     s('abrir', 'verb', {
       definition: 'mover una puerta, una tapa o una ventana para poder pasar o ver dentro',
@@ -119,7 +112,6 @@ export const phase04: Phase = {
         x('Yo ____ la carta con mucho cuidado.', 'abro', 'Eu abro a carta com muito cuidado.'),
         x('Los museos no ____ los lunes.', 'abren', 'Os museus não abrem às segundas.'),
       ],
-      note: 'O particípio é irregular: abierto (aberto).',
     }),
     s('cerrar', 'verb', {
       definition: 'mover una puerta o una tapa para que nada pase',
@@ -131,7 +123,6 @@ export const phase04: Phase = {
         x('Yo ____ los ojos y pienso en el mar.', 'cierro', 'Eu fecho os olhos e penso no mar.'),
         x('Las tiendas ____ temprano los sábados.', 'cierran', 'As lojas fecham cedo aos sábados.'),
       ],
-      note: 'Na porta da loja: abierto (aberto) e cerrado (fechado).',
     }),
     s('pagar', 'verb', {
       definition: 'dar dinero por algo',
@@ -154,7 +145,6 @@ export const phase04: Phase = {
         x('Mi abuela ____ flores todos los lunes.', 'compra', 'Minha avó compra flores todas as segundas.'),
         x('Quiero ____ un imán de la catedral.', 'comprar', 'Quero comprar um ímã da catedral.', 'inf'),
       ],
-      note: 'Hacer la compra = fazer as compras do mercado; ir de compras = passear nas lojas.',
     }),
     s('usar', 'verb', {
       definition: 'hacer algo con un objeto',
@@ -166,7 +156,6 @@ export const phase04: Phase = {
         x('El arquitecto ____ mucho cristal en sus edificios.', 'usa', 'O arquiteto usa muito vidro nos prédios dele.'),
         x('¿Puedo ____ tu ordenador un minuto?', 'usar', 'Posso usar o seu computador um minuto?', 'inf'),
       ],
-      note: 'O s nunca soa z: "ussar". Computador é ordenador na Espanha e computadora na América Latina.',
     }),
     // Prepositions and conjunctions
     s('sobre', 'preposition', {
@@ -179,7 +168,6 @@ export const phase04: Phase = {
         x('Leo un libro ____ los mayas.', 'sobre', 'Leio um livro sobre os maias.', 'p', { wrong: ['entre', 'hasta', 'desde'] }),
         x('Tengo una pregunta ____ el examen.', 'sobre', 'Tenho uma pergunta sobre a prova.', 'p', { wrong: ['entre', 'contra', 'desde'] }),
       ],
-      note: 'Como substantivo, un sobre é um envelope.',
     }),
     s('contra', 'preposition', {
       definition: 'indica oposición, o que algo toca otra cosa con fuerza',
@@ -200,7 +188,6 @@ export const phase04: Phase = {
         x('____ hace frío, tomo chocolate caliente.', 'Cuando', 'Quando faz frio, tomo chocolate quente.', 'p', { wrong: ['Pero', 'Que', 'Ni'] }),
         x('El perro salta ____ ve la correa.', 'cuando', 'O cachorro pula quando vê a coleira.', 'p', { wrong: ['pero', 'que', 'ni'] }),
       ],
-      note: 'Sem acento, liga ideias; com acento, pergunta: ¿cuándo llegas?',
     }),
     s('ni', 'conjunction', {
       definition: 'palabra que une dos ideas negativas',
@@ -233,7 +220,6 @@ export const phase04: Phase = {
         x('Quiero trabajar ____ y dormir más.', 'menos', 'Quero trabalhar menos e dormir mais.'),
         x('En agosto hay ____ gente en la oficina.', 'menos', 'Em agosto há menos gente no escritório.'),
       ],
-      note: 'Nas horas: las tres menos diez = dez para as três. Por lo menos = pelo menos.',
     }),
     s('demasiado', 'adverb', {
       definition: 'más de lo que es bueno o necesario',
@@ -244,7 +230,6 @@ export const phase04: Phase = {
         x('El café está ____ caliente para beberlo.', 'demasiado', 'O café está quente demais para beber.'),
         x('Mi jefe habla ____ en las reuniones.', 'demasiado', 'Meu chefe fala demais nas reuniões.'),
       ],
-      note: 'Vem antes do adjetivo: demasiado caro (caro demais). Falso amigo: demás é "os outros" (los demás).',
     }),
     s('todavía', 'adverb', {
       definition: 'indica que algo sigue igual hasta ahora',
@@ -256,7 +241,6 @@ export const phase04: Phase = {
         x('____ no sé qué hacer mañana.', 'Todavía', 'Ainda não sei o que fazer amanhã.'),
         x('Mi abuelo ____ conduce a los noventa años.', 'todavía', 'Meu avô ainda dirige aos noventa anos.'),
       ],
-      note: 'Falso amigo: "todavia" (mas, porém) é sin embargo. Todavía é sempre "ainda".',
     }),
     s('dentro', 'adverb', {
       definition: 'en la parte interior',
@@ -268,7 +252,6 @@ export const phase04: Phase = {
         x('¿Qué hay ____ de la caja?', 'dentro', 'O que tem dentro da caixa?'),
         x('El gato duerme ____ del armario.', 'dentro', 'O gato dorme dentro do armário.'),
       ],
-      note: 'Com tempo, é "daqui a": dentro de dos días (daqui a dois dias).',
     }),
     // Adjectives
     s('cada', 'adjective', {
@@ -280,7 +263,6 @@ export const phase04: Phase = {
         x('____ alumno tiene su propio libro.', 'Cada', 'Cada aluno tem o seu próprio livro.', 'p', { wrong: ['Todos', 'Estos', 'Muchos'] }),
         x('Hay un regalo para ____ niña.', 'cada', 'Há um presente para cada menina.', 'p', { wrong: ['todas', 'estas', 'mismo'] }),
       ],
-      note: 'Nunca muda: cada día, cada semana. "A cada" perde o a: cada dos horas.',
     }),
     s('importante', 'adjective', {
       definition: 'que tiene mucho valor o interés',
@@ -302,7 +284,6 @@ export const phase04: Phase = {
         x('¿Estás ____, Ana? Yo creo que no es aquí.', 'segura', 'Você tem certeza, Ana? Eu acho que não é aqui.'),
         x('Los niños están ____ con sus abuelos.', 'seguros', 'As crianças estão seguras com os avós.'),
       ],
-      note: '"Tenho certeza" = estoy seguro ou estoy segura. Um seguro de carro também é un seguro.',
     }),
     s('claro', 'adjective', {
       definition: 'con mucha luz, o fácil de comprender',
@@ -314,7 +295,6 @@ export const phase04: Phase = {
         x('Prefiero el color azul ____.', 'claro', 'Prefiro a cor azul-clara.'),
         x('Tiene los ojos ____ como su padre.', 'claros', 'Tem os olhos claros como o pai.'),
       ],
-      note: 'Sozinho, é resposta: ¡claro! ou ¡claro que sí! = claro!',
     }),
     s('último', 'adjective', {
       definition: 'que va detrás de todos los demás',
@@ -336,7 +316,6 @@ export const phase04: Phase = {
         x('Toma la ____ calle a la derecha.', 'segunda', 'Pegue a segunda rua à direita.', 'i'),
         x('Hoy es el ____ día del congreso.', 'segundo', 'Hoje é o segundo dia do congresso.'),
       ],
-      note: 'Não encurta, ao contrário de primero: el primer piso, el segundo piso. Un segundo é o do relógio.',
     }),
     s('largo', 'adjective', {
       definition: 'que mide mucho de un extremo al otro, o que dura mucho',
@@ -348,7 +327,6 @@ export const phase04: Phase = {
         x('Mi hermana tiene el pelo ____ y rizado.', 'largo', 'Minha irmã tem o cabelo comprido e cacheado.'),
         x('Las colas del banco son muy ____.', 'largas', 'As filas do banco são muito longas.'),
       ],
-      note: 'Falso amigo: largo é "comprido". O nosso "largo" é ancho.',
     }),
     s('alto', 'adjective', {
       definition: 'que mide mucho desde el suelo hasta arriba',
@@ -360,7 +338,6 @@ export const phase04: Phase = {
         x('Es la montaña más ____ del país.', 'alta', 'É a montanha mais alta do país.'),
         x('Los edificios del centro son muy ____.', 'altos', 'Os prédios do centro são muito altos.'),
       ],
-      note: 'O l é de verdade: "al-to", nunca "auto" (que é carro na Argentina!).',
     }),
     // Nouns
     s('ciudad', 'noun', {
@@ -373,7 +350,6 @@ export const phase04: Phase = {
         x('Visitamos cinco ____ en dos semanas.', 'ciudades', 'Visitamos cinco cidades em duas semanas.'),
         x('Me gusta el centro de la ____.', 'ciudad', 'Gosto do centro da cidade.'),
       ],
-      note: 'O "-dade" do português vira "-dad": ciudad, verdad, universidad. São todas femininas.',
     }),
     s('país', 'noun', {
       definition: 'territorio con gobierno, leyes y bandera propios',
@@ -395,7 +371,6 @@ export const phase04: Phase = {
         x('Los ____ de los dos países firman un acuerdo.', 'gobiernos', 'Os governos dos dois países assinam um acordo.'),
         x('Mi tía trabaja para el ____.', 'gobierno', 'Minha tia trabalha para o governo.'),
       ],
-      note: 'Escreve-se com b: gobierno, gobernar.',
     }),
     s('presidente', 'noun', {
       definition: 'persona que dirige un país o una empresa',
@@ -406,7 +381,6 @@ export const phase04: Phase = {
         x('Cinco ____ se reúnen en la capital.', 'presidentes', 'Cinco presidentes se reúnem na capital.'),
         x('Mi vecino es ____ del club de ajedrez.', 'presidente', 'Meu vizinho é presidente do clube de xadrez.'),
       ],
-      note: 'O feminino mais usado é la presidenta.',
     }),
     s('dinero', 'noun', {
       definition: 'monedas y billetes que usamos para comprar',
@@ -418,7 +392,6 @@ export const phase04: Phase = {
         x('Guarda su ____ en una caja azul.', 'dinero', 'Guarda o dinheiro dele em uma caixa azul.'),
         x('El tiempo es ____, dice mi jefa.', 'dinero', 'Tempo é dinheiro, diz a minha chefe.'),
       ],
-      note: 'Dinheiro vivo é efectivo: ¿paga en efectivo o con tarjeta?',
     }),
     s('cuenta', 'noun', {
       definition: 'papel que dice cuánto hay que pagar; también, servicio de un banco',
@@ -429,7 +402,6 @@ export const phase04: Phase = {
         x('Quiero abrir una ____ en este banco.', 'cuenta', 'Quero abrir uma conta neste banco.'),
         x('El tesorero revisa las ____ del club.', 'cuentas', 'O tesoureiro revisa as contas do clube.'),
       ],
-      note: 'Conta de luz ou de água é factura ou recibo. Darse cuenta = perceber.',
     }),
     s('idea', 'noun', {
       definition: 'algo que se nos ocurre en la mente',
@@ -440,7 +412,6 @@ export const phase04: Phase = {
         x('Tu hijo tiene ____ muy originales.', 'ideas', 'Seu filho tem ideias muito originais.'),
         x('¡Qué buena ____!', 'idea', 'Que boa ideia!'),
       ],
-      note: 'Ni idea = não faço ideia.',
     }),
     s('razón', 'noun', {
       definition: 'causa de algo',
@@ -452,7 +423,6 @@ export const phase04: Phase = {
         x('Tienes ____: hoy es martes.', 'razón', 'Você tem razão: hoje é terça.'),
         x('Tengo mis ____ para no ir a la fiesta.', 'razones', 'Tenho as minhas razões para não ir à festa.'),
       ],
-      note: 'O "-ão" vira "-ón": razón, corazón, avión. No plural, perde o acento: razones.',
     }),
     s('forma', 'noun', {
       definition: 'figura exterior de algo; también, modo de hacer una cosa',
@@ -475,7 +445,6 @@ export const phase04: Phase = {
         x('El pastel está dividido en ocho ____.', 'partes', 'O bolo está dividido em oito partes.'),
         x('Una ____ del grupo va en taxi.', 'parte', 'Uma parte do grupo vai de táxi.'),
       ],
-      note: 'En todas partes = em todo lugar. ¿De parte de quién? = quem gostaria? (ao telefone).',
     }),
     s('mano', 'noun', {
       definition: 'parte del cuerpo con cinco dedos',
@@ -486,7 +455,6 @@ export const phase04: Phase = {
         x('Tienes las ____ muy frías.', 'manos', 'Você está com as mãos muito frias.'),
         x('El niño cruza la calle de la ____ de su padre.', 'mano', 'O menino atravessa a rua de mãos dadas com o pai.'),
       ],
-      note: 'Termina em o, mas é feminina: la mano, las manos.',
     }),
     s('cabeza', 'noun', {
       definition: 'parte del cuerpo donde están los ojos y la boca',
@@ -497,7 +465,6 @@ export const phase04: Phase = {
         x('El dragón de la estatua tiene tres ____.', 'cabezas', 'O dragão da estátua tem três cabeças.'),
         x('Ponte el casco en la ____.', 'cabeza', 'Ponha o capacete na cabeça.', 'i'),
       ],
-      note: 'O ç não existe em espanhol: vira z (cabeza, plaza, corazón).',
     }),
     s('número', 'noun', {
       definition: 'signo que usamos para contar',
@@ -539,7 +506,6 @@ export const phase04: Phase = {
         x('Un cuadrado tiene cuatro ____.', 'lados', 'Um quadrado tem quatro lados.'),
         x('Prefiero dormir en este ____ de la cama.', 'lado', 'Prefiro dormir deste lado da cama.'),
       ],
-      note: 'Al lado de = ao lado de. Al lado, sozinho, é "aqui do lado".',
     }),
     s('punto', 'noun', {
       definition: 'marca redonda muy pequeña; también, lugar exacto',
@@ -550,7 +516,6 @@ export const phase04: Phase = {
         x('Mi equipo gana por tres ____.', 'puntos', 'Meu time ganha por três pontos.'),
         x('La torre es el ____ más alto de la ciudad.', 'punto', 'A torre é o ponto mais alto da cidade.'),
       ],
-      note: 'A las ocho en punto = às oito em ponto. Ponto de ônibus é parada.',
     }),
     s('historia', 'noun', {
       definition: 'relato de algo real o inventado; también, los hechos del pasado',
@@ -562,7 +527,6 @@ export const phase04: Phase = {
         x('Estudio la ____ de América Latina.', 'historia', 'Estudo a história da América Latina.'),
         x('Es una ____ de amor muy triste.', 'historia', 'É uma história de amor muito triste.'),
       ],
-      note: 'Sem acento: a força já cai no "to" (his-TO-ria).',
     }),
     s('pregunta', 'noun', {
       definition: 'frase que pide una información',
@@ -574,7 +538,6 @@ export const phase04: Phase = {
         x('El examen tiene veinte ____.', 'preguntas', 'A prova tem vinte perguntas.'),
         x('Esa es una ____ muy difícil.', 'pregunta', 'Essa é uma pergunta muito difícil.'),
       ],
-      note: 'Por escrito, começa com o sinal virado: ¿…? O mesmo vale para ¡…!',
     }),
     s('jefe', 'noun', {
       definition: 'persona que manda en un trabajo',
@@ -586,7 +549,6 @@ export const phase04: Phase = {
         x('Los ____ comen en otra mesa.', 'jefes', 'Os chefes almoçam em outra mesa.'),
         x('El ____ de cocina prueba la salsa.', 'jefe', 'O chefe de cozinha prova o molho.'),
       ],
-      note: 'O feminino é la jefa. O chef de restaurante também se chama chef.',
     }),
   ],
 }

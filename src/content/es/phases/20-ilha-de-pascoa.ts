@@ -22,7 +22,6 @@ export const phase20: Phase = {
         x('Todos ____ que la isla estaba vacía.', 'suponen', 'Todos supõem que a ilha estava vazia.'),
         x('Yo ____ que ya lo sabías.', 'supuse', 'Eu supus que você já sabia.', 'pp'),
       ],
-      note: 'Por supuesto = é claro, com certeza!',
     }),
     s('dudar', 'verb', {
       definition: 'no estar seguro de algo',
@@ -53,7 +52,6 @@ export const phase20: Phase = {
         x('Quiero ____ cómo llegaron aquí.', 'averiguar', 'Quero descobrir como chegaram aqui.', 'inf'),
         x('Los periodistas ____ la verdad.', 'averiguan', 'Os jornalistas apuram a verdade.'),
       ],
-      note: 'Não é só "averiguar" formal: averigua a qué hora abre (descubra a que horas abre).',
     }),
     s('investigar', 'verb', {
       definition: 'estudiar algo a fondo para saber más',
@@ -129,7 +127,6 @@ export const phase20: Phase = {
         x('La lluvia ____ el camino en barro.', 'convierte', 'A chuva transforma o caminho em barro.'),
         x('Yo ____ mis dudas en preguntas.', 'convierto', 'Eu transformo as minhas dúvidas em perguntas.'),
       ],
-      note: 'Virar é convertirse en: se convirtió en piedra (virou pedra).',
     }),
     s('jurar', 'verb', {
       definition: 'prometer algo con mucha seriedad',
@@ -193,7 +190,6 @@ export const phase20: Phase = {
         x('Tu maleta ____ está en otro avión.', 'seguramente', 'Sua mala com certeza está em outro avião.'),
         x('____ tienes hambre después del vuelo.', 'Seguramente', 'Com certeza você está com fome depois do voo.'),
       ],
-      note: 'É "muito provável", não 100%. Certeza total é sin duda.',
     }),
     s('absolutamente', 'adverb', {
       definition: 'del todo, sin ninguna excepción',
@@ -214,7 +210,6 @@ export const phase20: Phase = {
         x('¿Qué ____ el viaje, amigos?', 'tal', 'Como foi a viagem, amigos?', 'p', { wrong: ['tan', 'cómo', 'cuál'] }),
         x('Hacía ____ frío que nadie salió.', 'tal', 'Fazia tanto frio que ninguém saiu.', 'pp', { wrong: ['tan', 'tanta', 'cual'] }),
       ],
-      note: '¿Qué tal? = como vai, e aí? Tal vez = talvez.',
     }),
     s('misterioso', 'adjective', {
       definition: 'que nadie puede explicar',
@@ -309,7 +304,6 @@ export const phase20: Phase = {
         x('Dame el número ____, por favor.', 'exacto', 'Me dê o número exato, por favor.', 'i'),
         x('Son copias ____ de las originales.', 'exactas', 'São cópias exatas das originais.'),
       ],
-      note: '¡Exacto!, sozinho, é o nosso "exatamente, isso mesmo!".',
     }),
     s('correcto', 'adjective', {
       definition: 'que no tiene errores',
@@ -361,7 +355,6 @@ export const phase20: Phase = {
         x('Te lo agradezco con toda el ____.', 'alma', 'Eu te agradeço de toda a alma.'),
         x('Dicen que las ____ viven en las estatuas.', 'almas', 'Dizem que as almas vivem nas estátuas.'),
       ],
-      note: 'É feminina, mas no singular leva el: el alma, las almas.',
     }),
     s('espíritu', 'noun', {
       definition: 'ser sin cuerpo',
@@ -422,7 +415,6 @@ export const phase20: Phase = {
         x('Mi familia es de ____ italiano.', 'origen', 'Minha família é de origem italiana.'),
         x('Hablamos de los ____ del pueblo.', 'orígenes', 'Falamos das origens do povo.'),
       ],
-      note: 'Em espanhol é masculino: el origen.',
     }),
     s('señal', 'noun', {
       definition: 'marca o gesto que nos dice algo',
@@ -433,7 +425,6 @@ export const phase20: Phase = {
         x('Espera mi ____ para empezar.', 'señal', 'Espere o meu sinal para começar.', 'i'),
         x('Las ____ del camino están borradas.', 'señales', 'As placas do caminho estão apagadas.'),
       ],
-      note: 'Em espanhol é feminina: la señal. O sinal de trânsito (luzes) é semáforo.',
     }),
     s('prueba', 'noun', {
       definition: 'lo que muestra que algo es verdad; también, examen',

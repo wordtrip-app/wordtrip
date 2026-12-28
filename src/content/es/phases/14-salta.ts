@@ -22,7 +22,6 @@ export const phase14: Phase = {
         x('¿Cuánto ____ tú en llegar al trabajo?', 'tardas', 'Quanto você demora para chegar ao trabalho?'),
         x('La grúa ____ mucho.', 'tardó', 'O guincho demorou muito.', 'pp'),
       ],
-      note: 'Com en: tarda una hora en llegar. Falso amigo: tarde é outra coisa (a tarde, ou "tarde").',
     }),
     s('partir', 'verb', {
       definition: 'empezar un viaje; también, cortar en partes',
@@ -34,7 +33,6 @@ export const phase14: Phase = {
         x('Los mineros ____ antes del sol.', 'partieron', 'Os mineiros partiram antes do sol.', 'pp'),
         x('Mi abuela ____ el pan con las manos.', 'parte', 'Minha avó parte o pão com as mãos.'),
       ],
-      note: 'A partir de = a partir de: a partir de mañana.',
     }),
     s('conducir', 'verb', {
       definition: 'llevar un coche o un camión',
@@ -46,7 +44,6 @@ export const phase14: Phase = {
         x('Mi tía ____ un camión enorme.', 'conduce', 'Minha tia dirige um caminhão enorme.'),
         x('Ayer ____ diez horas sin parar.', 'condujo', 'Ontem dirigiu dez horas sem parar.', 'pp'),
       ],
-      note: 'Conducir é da Espanha; na América Latina, manejar. Falso amigo: dirigir é comandar.',
     }),
     s('tirar', 'verb', {
       definition: 'hacer que algo vaya lejos o a la basura; también, llevar algo hacia uno',
@@ -58,7 +55,6 @@ export const phase14: Phase = {
         x('Los niños ____ piedras al río.', 'tiran', 'As crianças jogam pedras no rio.'),
         x('Para abrir, ____ de la puerta.', 'tira', 'Para abrir, puxe a porta.', 'i'),
       ],
-      note: 'Falso amigo: na porta, Tire quer dizer PUXE; "tirar" (remover) é quitar ou sacar.',
     }),
     s('arreglar', 'verb', {
       definition: 'hacer que algo roto funcione otra vez',
@@ -81,7 +77,6 @@ export const phase14: Phase = {
         x('Mi hijo ____ el pie en el barro.', 'metió', 'Meu filho enfiou o pé no barro.', 'pp'),
         x('¿Dónde ____ los pasaportes?', 'metiste', 'Onde você enfiou os passaportes?', 'pp'),
       ],
-      note: 'É palavra normal, sem malícia: mete la mano en el bolsillo.',
     }),
     s('molestar', 'verb', {
       definition: 'hacer que alguien no esté cómodo',
@@ -92,7 +87,6 @@ export const phase14: Phase = {
         x('Me ____ los pasajeros que gritan.', 'molestan', 'Os passageiros que gritam me incomodam.'),
         x('No quiero ____, solo una pregunta.', 'molestar', 'Não quero incomodar, só uma pergunta.', 'inf'),
       ],
-      note: 'Falso amigo: não é "molestar" (abusar). É só "incomodar". Na placa: No molestar.',
     }),
     s('avisar', 'verb', {
       definition: 'decir algo a alguien antes de que pase',
@@ -146,7 +140,6 @@ export const phase14: Phase = {
         x('¿Te ____ a cruzar ese puente?', 'atreves', 'Você tem coragem de cruzar essa ponte?'),
         x('Nadie se ____ a preguntar.', 'atrevió', 'Ninguém se atreveu a perguntar.', 'pp'),
       ],
-      note: 'Pede a: me atrevo a saltar.',
     }),
     s('revisar', 'verb', {
       definition: 'mirar algo con atención para ver si está bien',
@@ -178,7 +171,6 @@ export const phase14: Phase = {
         x('La campana ____ y el tren salió.', 'sonó', 'O sino tocou e o trem saiu.', 'pp'),
         x('Tu cara me ____: ¿eres de Salta?', 'suena', 'Seu rosto não me é estranho: você é de Salta?'),
       ],
-      note: 'Não confunda com soñar (sonhar): sueno é "eu soo", sueño é "eu sonho".',
     }),
     s('llenar', 'verb', {
       definition: 'poner tanto que no cabe más',
@@ -201,7 +193,6 @@ export const phase14: Phase = {
         x('Dormimos ____ las estrellas.', 'bajo', 'Dormimos sob as estrelas.', 'p', { wrong: ['entre', 'desde', 'contra'] }),
         x('Esperamos ____ la lluvia una hora.', 'bajo', 'Esperamos na chuva uma hora.', 'pp', { wrong: ['según', 'hacia', 'desde'] }),
       ],
-      note: 'É mais formal que debajo de. Temperatura: tres grados bajo cero.',
     }),
     s('tras', 'preposition', {
       definition: 'después de, o detrás de',
@@ -245,7 +236,6 @@ export const phase14: Phase = {
         x('No comas tan ____.', 'deprisa', 'Não coma tão depressa.'),
         x('Los días pasan ____ en vacaciones.', 'deprisa', 'Os dias passam depressa nas férias.'),
       ],
-      note: 'Na América Latina se ouve mais rápido ou apúrate. Tener prisa = estar com pressa.',
     }),
     s('peligroso', 'adjective', {
       definition: 'que puede hacernos daño',
@@ -402,7 +392,6 @@ export const phase14: Phase = {
         x('Los ____ suben muy despacio.', 'camiones', 'Os caminhões sobem muito devagar.'),
         x('Mi vecino compró un ____ rojo.', 'camión', 'Meu vizinho comprou um caminhão vermelho.', 'pp'),
       ],
-      note: 'No México, camión também é "ônibus".',
     }),
     s('rueda', 'noun', {
       definition: 'pieza redonda que gira debajo de un coche',
@@ -434,7 +423,6 @@ export const phase14: Phase = {
         x('Las ____ del norte son de tierra.', 'carreteras', 'As estradas do norte são de terra.'),
         x('Paramos junto a la ____ a comer.', 'carretera', 'Paramos ao lado da estrada para comer.'),
       ],
-      note: 'Na Argentina e no Uruguai se diz ruta: la ruta 40. Falso amigo: estrada não existe.',
     }),
     s('kilómetro', 'noun', {
       definition: 'mil metros',

@@ -34,7 +34,6 @@ export const phase24: Phase = {
         x('María Reiche ____ los estudios durante años.', 'dirigió', 'Maria Reiche dirigiu os estudos durante anos.', 'pp'),
         x('Yo ____ una escuela pequeña.', 'dirijo', 'Eu dirijo uma escola pequena.'),
       ],
-      note: 'Falso amigo: dirigir carro é conducir ou manejar.',
     }),
     s('anunciar', 'verb', {
       definition: 'decir algo a mucha gente',
@@ -55,7 +54,6 @@ export const phase24: Phase = {
         x('Ayer ____ todas las fotos.', 'borré', 'Ontem apaguei todas as fotos.', 'pp'),
         x('____ la pizarra, por favor.', 'Borra', 'Apague a lousa, por favor.', 'i'),
       ],
-      note: 'Apagar a luz é apagar; apagar um texto ou arquivo é borrar. Falso amigo: borracha é "bêbada"; a de apagar é goma.',
     }),
     s('copiar', 'verb', {
       definition: 'hacer otra cosa igual',
@@ -88,7 +86,6 @@ export const phase24: Phase = {
         x('Las avionetas ____ desde las siete.', 'despegan', 'Os aviõezinhos decolam desde as sete.'),
         x('____ con mucho viento.', 'Despegamos', 'Decolamos com muito vento.'),
       ],
-      note: 'Também é "descolar" (o que estava colado): despegar una etiqueta.',
     }),
     s('aterrizar', 'verb', {
       definition: 'bajar del aire al suelo (un avión)',
@@ -111,7 +108,6 @@ export const phase24: Phase = {
         x('En la esquina, ____ a la derecha.', 'gira', 'Na esquina, vire à direita.', 'i'),
         x('La Tierra ____ alrededor del Sol.', 'gira', 'A Terra gira em volta do Sol.'),
       ],
-      note: 'Virar a esquina: girar (Espanha) ou doblar (América do Sul).',
     }),
     s('informar', 'verb', {
       definition: 'dar datos sobre algo',
@@ -133,7 +129,6 @@ export const phase24: Phase = {
         x('Ella ____ todos los mensajes.', 'contesta', 'Ela responde todas as mensagens.'),
         x('Yo no ____ números desconocidos.', 'contesto', 'Eu não atendo números desconhecidos.'),
       ],
-      note: 'Falso amigo: não é "contestar" (discordar), é só "responder".',
     }),
     s('calcular', 'verb', {
       definition: 'usar números para saber una cantidad',
@@ -216,7 +211,6 @@ export const phase24: Phase = {
         x('Una mujer ____ vida fue el desierto.', 'cuya', 'Uma mulher cuja vida foi o deserto.', 'pp', { wrong: ['cuyo', 'cuyas', 'que'] }),
         x('Figuras ____ formas se ven desde el aire.', 'cuyas', 'Figuras cujas formas se veem do ar.', 'p', { wrong: ['cuyos', 'cuya', 'que'] }),
       ],
-      note: 'Concorda com o que vem depois, como em português: cuyo nombre, cuya casa.',
     }),
     s('recto', 'adjective', {
       definition: 'que no tiene curvas',
@@ -237,7 +231,6 @@ export const phase24: Phase = {
         x('Leo revistas ____.', 'científicas', 'Leio revistas científicas.'),
         x('No hay pruebas ____ de eso.', 'científicas', 'Não há provas científicas disso.'),
       ],
-      note: 'A pessoa também: un científico (um cientista), una científica.',
     }),
     s('visible', 'adjective', {
       definition: 'que se puede ver',
@@ -280,7 +273,6 @@ export const phase24: Phase = {
         x('La economía ____ está en crisis.', 'mundial', 'A economia mundial está em crise.'),
         x('Tiene dos récords ____.', 'mundiales', 'Tem dois recordes mundiais.'),
       ],
-      note: 'El Mundial, sozinho, é a Copa do Mundo.',
     }),
     s('inmenso', 'adjective', {
       definition: 'muy, muy grande',
@@ -374,7 +366,6 @@ export const phase24: Phase = {
         x('Un astronauta fotografió Nazca desde el ____.', 'espacio', 'Um astronauta fotografou Nazca do espaço.', 'pp'),
         x('Deja un ____ entre las dos palabras.', 'espacio', 'Deixe um espaço entre as duas palavras.', 'i'),
       ],
-      note: 'Não confunda com despacio (devagar).',
     }),
     s('distancia', 'noun', {
       definition: 'espacio entre dos puntos',
@@ -416,7 +407,6 @@ export const phase24: Phase = {
         x('Trabajo con dos ____.', 'ordenadores', 'Trabalho com dois computadores.'),
         x('Guardé el mapa en el ____.', 'ordenador', 'Salvei o mapa no computador.', 'pp'),
       ],
-      note: 'Ordenador é da Espanha. Na América Latina se diz computadora (ou computador, na Colômbia e no Chile).',
     }),
     s('celular', 'noun', {
       definition: 'teléfono que llevamos en el bolsillo',
@@ -428,7 +418,6 @@ export const phase24: Phase = {
         x('Apaguen los ____ durante el vuelo.', 'celulares', 'Desliguem os celulares durante o voo.'),
         x('Se le cayó el ____ desde el mirador.', 'celular', 'O celular dele caiu do mirante.', 'pp'),
       ],
-      note: 'Celular na América Latina; móvil na Espanha.',
     }),
     s('pantalla', 'noun', {
       definition: 'parte de la tele o del celular donde vemos la imagen',
@@ -459,7 +448,6 @@ export const phase24: Phase = {
         x('El pescador arregla sus ____.', 'redes', 'O pescador conserta as redes dele.'),
         x('La pelota tocó la ____.', 'red', 'A bola tocou na rede.', 'pp'),
       ],
-      note: 'Falso amigo: a rede de dormir é hamaca.',
     }),
     s('correo', 'noun', {
       definition: 'mensajes o cartas; también, el servicio que los lleva',
@@ -470,7 +458,6 @@ export const phase24: Phase = {
         x('Tengo cien ____ sin leer.', 'correos', 'Tenho cem e-mails não lidos.'),
         x('El ____ pasa los martes por la mañana.', 'correo', 'O correio passa às terças de manhã.'),
       ],
-      note: 'E-mail é correo electrónico, ou só correo.',
     }),
     s('información', 'noun', {
       definition: 'lo que nos dicen sobre algo',
@@ -491,7 +478,6 @@ export const phase24: Phase = {
         x('Escriba aquí sus ____, por favor.', 'datos', 'Escreva aqui os seus dados, por favor.'),
         x('Los ____ no mienten.', 'datos', 'Os dados não mentem.'),
       ],
-      note: 'O dado de jogar também é dado: tirar los dados.',
     }),
     s('invento', 'noun', {
       definition: 'cosa nueva que alguien creó',
@@ -532,7 +518,6 @@ export const phase24: Phase = {
         x('Un ____ japonés encontró figuras nuevas.', 'experto', 'Um especialista japonês encontrou figuras novas.', 'pp'),
         x('Mi abuelo es un ____ en mapas.', 'experto', 'Meu avô é um especialista em mapas.'),
       ],
-      note: 'Falso amigo: "esperto" é listo.',
     }),
     s('piloto', 'noun', {
       definition: 'persona que lleva un avión',

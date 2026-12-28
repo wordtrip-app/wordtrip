@@ -34,7 +34,6 @@ export const phase21: Phase = {
         x('¿Ya lo ____, señor?', 'atienden', 'O senhor já está sendo atendido?'),
         x('El médico me ____ muy bien.', 'atendió', 'O médico me atendeu muito bem.', 'pp'),
       ],
-      note: 'Atender o telefone é contestar (Espanha, México) ou atender (Argentina, Bolívia).',
     }),
     s('cobrar', 'verb', {
       definition: 'pedir o recibir dinero por algo',
@@ -57,7 +56,6 @@ export const phase21: Phase = {
         x('Con esta lámpara ____ energía.', 'ahorramos', 'Com esta lâmpada economizamos energia.'),
         x('Mi hija ____ para una bicicleta.', 'ahorró', 'Minha filha economizou para uma bicicleta.', 'pp'),
       ],
-      note: 'Salvar dinheiro não existe: é ahorrar.',
     }),
     s('entregar', 'verb', {
       definition: 'dar algo a la persona que lo espera',
@@ -78,7 +76,6 @@ export const phase21: Phase = {
         x('¿Dónde ____, señorita?', 'firmo', 'Onde eu assino, senhorita?'),
         x('Los dos presidentes ____ la paz.', 'firmaron', 'Os dois presidentes assinaram a paz.', 'pp'),
       ],
-      note: 'Assinar uma revista é suscribirse. Assinatura do nome é firma.',
     }),
     s('votar', 'verb', {
       definition: 'elegir a un candidato en las elecciones',
@@ -110,7 +107,6 @@ export const phase21: Phase = {
         x('Ayer me ____ con el director.', 'reuní', 'Ontem me reuni com o diretor.', 'pp'),
         x('La familia se ____ en Navidad.', 'reúne', 'A família se reúne no Natal.'),
       ],
-      note: 'Repare no acento do presente: reúno, reúnes, reúne.',
     }),
     s('aumentar', 'verb', {
       definition: 'hacer o ser más grande',
@@ -227,7 +223,6 @@ export const phase21: Phase = {
         x('No discuto temas ____ en la mesa.', 'políticos', 'Não discuto temas políticos à mesa.'),
         x('Es un discurso muy ____.', 'político', 'É um discurso muito político.'),
       ],
-      note: 'Família: hermano político é "cunhado" (o mais comum é cuñado).',
     }),
     s('social', 'adjective', {
       definition: 'que tiene que ver con la gente y cómo vive',
@@ -281,7 +276,6 @@ export const phase21: Phase = {
         x('Necesitamos ayuda ____.', 'legal', 'Precisamos de ajuda jurídica.'),
         x('Los documentos son ____.', 'legales', 'Os documentos são legais.'),
       ],
-      note: 'Falso amigo: "que legal!" é ¡qué bueno! ou ¡qué chévere!',
     }),
     s('nacional', 'adjective', {
       definition: 'que es de todo el país',
@@ -333,7 +327,6 @@ export const phase21: Phase = {
         x('Los ____ de aquí ocupan calles enteras.', 'mercados', 'As feiras daqui ocupam ruas inteiras.'),
         x('Compro la fruta en el ____.', 'mercado', 'Compro as frutas na feira.'),
       ],
-      note: 'O supermercado é supermercado mesmo; mercado é mais a feira ou o mercadão.',
     }),
     s('negocio', 'noun', {
       definition: 'trabajo de comprar y vender; también, tienda',
@@ -344,7 +337,6 @@ export const phase21: Phase = {
         x('Los ____ van bien este año.', 'negocios', 'Os negócios vão bem este ano.'),
         x('Mi ____ cierra a las ocho.', 'negocio', 'Minha loja fecha às oito.'),
       ],
-      note: '"Um negócio" no sentido de "uma coisa" é una cosa.',
     }),
     s('cliente', 'noun', {
       definition: 'persona que compra en una tienda',
@@ -437,7 +429,6 @@ export const phase21: Phase = {
         x('Mi ____ cambia cada vez.', 'firma', 'Minha assinatura muda toda vez.'),
         x('Necesitan mil ____ para abrir el parque.', 'firmas', 'Precisam de mil assinaturas para abrir o parque.'),
       ],
-      note: 'Falso amigo: a firma (empresa) é empresa.',
     }),
     s('impuesto', 'noun', {
       definition: 'dinero que pagamos al gobierno',
@@ -468,7 +459,6 @@ export const phase21: Phase = {
         x('La ____ cerró muchas tiendas.', 'crisis', 'A crise fechou muitas lojas.', 'pp'),
         x('Tuvo una ____ a los cuarenta.', 'crisis', 'Teve uma crise aos quarenta.', 'pp'),
       ],
-      note: 'Não muda no plural: la crisis, las crisis.',
     }),
     s('alcalde', 'noun', {
       definition: 'persona que gobierna una ciudad',

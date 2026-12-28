@@ -24,7 +24,6 @@ export const phase13: Phase = {
         x('Mis primos ____ la carrera este año.', 'acaban', 'Meus primos terminam a faculdade este ano.'),
         x('¿Ya has ____ los deberes?', 'acabado', 'Você já acabou a lição de casa?', 'pf'),
       ],
-      note: 'Acabar de + verbo = ter acabado de: acabo de llegar (acabei de chegar).',
     }),
     s('conseguir', 'verb', {
       definition: 'llegar a tener o a hacer algo que queríamos',
@@ -36,7 +35,6 @@ export const phase13: Phase = {
         x('Yo no ____ dormir con este calor.', 'consigo', 'Eu não consigo dormir com este calor.'),
         x('¿Dónde ____ tú esos alfajores?', 'consigues', 'Onde você consegue esses alfajores?'),
       ],
-      note: 'O e vira i: consigo, consigues, consigue. Sem de: consigo dormir.',
     }),
     s('importar', 'verb', {
       definition: 'tener valor o interés para alguien',
@@ -47,7 +45,6 @@ export const phase13: Phase = {
         x('¿Te ____ si abro la ventana?', 'importa', 'Você se importa se eu abrir a janela?'),
         x('Antes a mi abuelo no le ____ el fútbol.', 'importaba', 'Antes meu avô não ligava para futebol.', 'im'),
       ],
-      note: 'Funciona como gustar: me importa, te importa, les importa.',
     }),
     s('suceder', 'verb', {
       definition: 'pasar, tener lugar',
@@ -81,7 +78,6 @@ export const phase13: Phase = {
         x('La lluvia ____ durante la boda.', 'comenzó', 'A chuva começou durante o casamento.', 'pp'),
         x('Yo ____ las clases en marzo.', 'comienzo', 'Eu começo as aulas em março.'),
       ],
-      note: 'Igual a empezar, um pouco mais formal. Pede a antes de verbo: comienza a llover.',
     }),
     s('regresar', 'verb', {
       definition: 'ir otra vez al lugar de antes',
@@ -103,7 +99,6 @@ export const phase13: Phase = {
         x('Mi primo se ____ en primavera.', 'casa', 'Meu primo se casa na primavera.'),
         x('¿Te ____ con él algún día?', 'casarás', 'Você vai se casar com ele algum dia?', 'f'),
       ],
-      note: 'Falso amigo de som: cazar, com z, é "caçar". Na América Latina soam iguais.',
     }),
     s('cumplir', 'verb', {
       definition: 'hacer lo que prometimos; también, llegar a una edad',
@@ -114,7 +109,6 @@ export const phase13: Phase = {
         x('Tú nunca ____ tus promesas.', 'cumples', 'Você nunca cumpre as suas promessas.'),
         x('Ayer mi padre ____ setenta.', 'cumplió', 'Ontem meu pai fez setenta.', 'pp'),
       ],
-      note: '"Fazer anos" é cumplir años, nunca hacer años.',
     }),
     s('alegrarse', 'verb', {
       definition: 'sentir felicidad por algo',
@@ -136,7 +130,6 @@ export const phase13: Phase = {
         x('¿Te ____ de la casa del río?', 'acuerdas', 'Você se lembra da casa do rio?'),
         x('De repente se ____ del horno.', 'acordó', 'De repente se lembrou do forno.', 'pp'),
       ],
-      note: 'Falso amigo: não é "acordar" (despertarse). Pede de: me acuerdo de ti.',
     }),
     s('soler', 'verb', {
       definition: 'hacer algo casi siempre',
@@ -147,7 +140,6 @@ export const phase13: Phase = {
         x('Los argentinos ____ cenar tarde.', 'suelen', 'Os argentinos costumam jantar tarde.'),
         x('De niño ____ pescar en este río.', 'solía', 'Quando criança eu costumava pescar neste rio.', 'im'),
       ],
-      note: 'Vem sempre com outro verbo no infinitivo: suelo comer, suele llegar.',
     }),
     s('amar', 'verb', {
       definition: 'querer muchísimo',
@@ -159,7 +151,6 @@ export const phase13: Phase = {
         x('Mi madre ____ las plantas.', 'ama', 'Minha mãe ama as plantas.'),
         x('Te ____ siempre.', 'amaré', 'Eu vou te amar sempre.', 'f'),
       ],
-      note: 'No dia a dia, entre pessoas, o normal é te quiero. Te amo é mais forte.',
     }),
     s('acompañar', 'verb', {
       definition: 'ir o estar con alguien',
@@ -181,7 +172,6 @@ export const phase13: Phase = {
         x('Mi prima de Sevilla ____ naranjas del árbol.', 'coge', 'Minha prima de Sevilha pega laranjas da árvore.'),
         x('En España la gente ____ un taxi; en Argentina lo toma.', 'coge', 'Na Espanha as pessoas "cogen" um táxi; na Argentina o "toman".'),
       ],
-      note: '⚠️ Só na Espanha. Na Argentina, no Uruguai, no México e em boa parte da América Latina é palavrão (sexo). Use tomar ou agarrar.',
     }),
     s('presentar', 'verb', {
       definition: 'decir quién es alguien a otra persona',
@@ -202,7 +192,6 @@ export const phase13: Phase = {
         x('Busco un bar ____ ponen tango.', 'donde', 'Procuro um bar onde toca tango.', 'p', { wrong: ['quien', 'porque', 'cual'] }),
         x('Siéntate ____ quieras.', 'donde', 'Sente-se onde quiser.', 'i', { wrong: ['quien', 'que', 'porque'] }),
       ],
-      note: 'Com acento só na pergunta: ¿dónde vives? / la calle donde vivo.',
       n: 2, // the question word (dónde, quién) is sense 1
     }),
     s('quien', 'pronoun', {
@@ -214,7 +203,6 @@ export const phase13: Phase = {
         x('El chico con ____ bailaste es mi primo.', 'quien', 'O rapaz com quem você dançou é meu primo.', 'pp', { wrong: ['donde', 'que', 'cual'] }),
         x('____ llega primero elige la mesa.', 'Quien', 'Quem chega primeiro escolhe a mesa.', 'p', { wrong: ['Donde', 'Cual', 'Como'] }),
       ],
-      note: 'Plural: quienes. Com acento só na pergunta: ¿quién es?',
       n: 2, // the question word (dónde, quién) is sense 1
     }),
     s('aún', 'adverb', {
@@ -227,7 +215,6 @@ export const phase13: Phase = {
         x('____ no conozco a tu familia.', 'Aún', 'Ainda não conheço a sua família.'),
         x('¿____ vives con tus padres?', 'Aún', 'Você ainda mora com seus pais?'),
       ],
-      note: 'É o mesmo que todavía. Sem acento, aun quer dizer "até, inclusive".',
     }),
     s('acá', 'adverb', {
       definition: 'en este lugar, cerca de mí',
@@ -239,7 +226,6 @@ export const phase13: Phase = {
         x('____ en Rosario hace mucho calor.', 'Acá', 'Aqui em Rosário faz muito calor.'),
         x('¿Hace mucho que vivís ____?', 'acá', 'Faz tempo que você mora aqui?'),
       ],
-      note: 'Na Argentina se diz muito mais acá do que aquí. Vení e vivís são formas do vos.',
     }),
     s('solamente', 'adverb', {
       definition: 'y nada más, y nadie más',
@@ -271,7 +257,6 @@ export const phase13: Phase = {
         x('Mis ____ amigos, gracias por venir.', 'queridos', 'Meus queridos amigos, obrigado por virem.'),
         x('Era un profesor muy ____ en el barrio.', 'querido', 'Era um professor muito querido no bairro.', 'im'),
       ],
-      note: 'Querido abre cartas e mensagens. Em português, igualzinho.',
     }),
     s('lindo', 'adjective', {
       definition: 'que nos gusta mirar',
@@ -283,7 +268,6 @@ export const phase13: Phase = {
         x('Rosario tiene una costanera muy ____.', 'linda', 'Rosário tem uma beira-rio muito bonita.'),
         x('Llevas unos zapatos muy ____.', 'lindos', 'Você está com uns sapatos muito bonitos.'),
       ],
-      note: 'É o "bonito" de todo dia na América do Sul. Na Espanha se usa mais bonito.',
     }),
     s('casado', 'adjective', {
       definition: 'que tiene marido o mujer',
@@ -306,7 +290,6 @@ export const phase13: Phase = {
         x('Mis tías están muy ____ con la fiesta.', 'contentas', 'Minhas tias estão muito contentes com a festa.'),
         x('No pareces muy ____, Elena.', 'contenta', 'Você não parece muito contente, Elena.'),
       ],
-      note: 'Vai com estar: estoy contento.',
     }),
     s('feo', 'adjective', {
       definition: 'que no nos gusta mirar',
@@ -351,7 +334,6 @@ export const phase13: Phase = {
         x('Leo un libro ____ sobre la familia real.', 'gordo', 'Leio um livro grosso sobre a família real.'),
         x('Las palomas de la plaza son ____.', 'gordas', 'Os pombos da praça são gordos.'),
       ],
-      note: 'El gordo é também o grande prêmio da loteria. Na Argentina, gordo e gorda são apelidos carinhosos.',
     }),
     s('general', 'adjective', {
       definition: 'que es de todos o de casi todos',
@@ -362,7 +344,6 @@ export const phase13: Phase = {
         x('El médico habló de su estado ____.', 'general', 'O médico falou do estado geral dele.', 'pp'),
         x('Tengo unas ideas ____ para la fiesta.', 'generales', 'Tenho umas ideias gerais para a festa.'),
       ],
-      note: 'En general = em geral. Por lo general = geralmente.',
     }),
     s('verdadero', 'adjective', {
       definition: 'que no es mentira ni copia',
@@ -395,7 +376,6 @@ export const phase13: Phase = {
         x('Mis ____ viven en un pueblo del norte.', 'tíos', 'Meus tios moram em uma cidadezinha do norte.'),
         x('El ____ Ernesto siempre cuenta chistes.', 'tío', 'O tio Ernesto sempre conta piadas.'),
       ],
-      note: 'Na Espanha, tío também é "cara, mano": ¡qué tal, tío!',
     }),
     s('marido', 'noun', {
       definition: 'hombre con quien una mujer está casada',
@@ -427,7 +407,6 @@ export const phase13: Phase = {
         x('Mi ____ trabaja de noche.', 'pareja', 'Meu companheiro trabalha à noite.'),
         x('Hay muchas ____ junto al río.', 'parejas', 'Tem muitos casais perto do rio.'),
       ],
-      note: 'É feminina mesmo para homem: mi pareja se llama Pedro.',
     }),
     s('primo', 'noun', {
       definition: 'hijo de mi tío o de mi tía',
@@ -459,7 +438,6 @@ export const phase13: Phase = {
         x('Este año tengo cuatro ____.', 'bodas', 'Este ano tenho quatro casamentos.'),
         x('Mi tía lloró en mi ____.', 'boda', 'Minha tia chorou no meu casamento.', 'pp'),
       ],
-      note: 'Boda é a festa; matrimonio é a vida de casados. Bodas de oro = bodas de ouro.',
     }),
     s('edad', 'noun', {
       definition: 'número de años que tiene una persona',
@@ -480,7 +458,6 @@ export const phase13: Phase = {
         x('Mi ____ es el tres de julio.', 'cumpleaños', 'Meu aniversário é em três de julho.'),
         x('Le regalé una bufanda por su ____.', 'cumpleaños', 'Dei um cachecol de presente de aniversário para ele.', 'pp'),
       ],
-      note: 'Não muda no plural: el cumpleaños, los cumpleaños. Falso amigo: aniversario é de casamento ou de empresa.',
     }),
     s('bandera', 'noun', {
       definition: 'tela de colores que representa a un país',
@@ -511,7 +488,6 @@ export const phase13: Phase = {
         x('Su primera ____ fue en una heladería.', 'cita', 'O primeiro encontro deles foi em uma sorveteria.', 'pp'),
         x('Mi jefe tiene tres ____ hoy.', 'citas', 'Meu chefe tem três compromissos hoje.'),
       ],
-      note: 'Vale para médico e para namoro. Marcar hora = pedir cita.',
     }),
     s('clase', 'noun', {
       definition: 'hora en que un profesor enseña; también, tipo de cosa',
@@ -523,7 +499,6 @@ export const phase13: Phase = {
         x('Doy ____ de guitarra a niños.', 'clases', 'Dou aulas de violão para crianças.'),
         x('¿Qué ____ de música te gusta?', 'clase', 'Que tipo de música você gosta?'),
       ],
-      note: 'Falso amigo: aula, em espanhol, é a sala; a aula é clase.',
     }),
     s('profesor', 'noun', {
       definition: 'persona que enseña en un colegio o una universidad',
@@ -556,7 +531,6 @@ export const phase13: Phase = {
         x('Mi abuelo tiene ____ extrañas.', 'costumbres', 'Meu avô tem costumes estranhos.'),
         x('Me levanto temprano por ____.', 'costumbre', 'Eu me levanto cedo por costume.'),
       ],
-      note: 'Em espanhol é feminina: la costumbre.',
     }),
     s('beso', 'noun', {
       definition: 'lo que damos con los labios a alguien que queremos',

@@ -24,7 +24,6 @@ export const phase05: Phase = {
         x('Los caballos ____ manzanas.', 'comen', 'Os cavalos comem maçãs.'),
         x('¿A qué hora ____ ustedes los domingos?', 'comen', 'A que horas vocês almoçam aos domingos?'),
       ],
-      note: 'Na Espanha e no México, comer é também "almoçar"; na América do Sul, almorzar.',
     }),
     s('beber', 'verb', {
       definition: 'tragar un líquido',
@@ -36,7 +35,6 @@ export const phase05: Phase = {
         x('Mi gata ____ leche de su plato.', 'bebe', 'Minha gata bebe leite no prato dela.'),
         x('¿Qué quieren ____ los señores?', 'beber', 'O que os senhores querem beber?', 'inf'),
       ],
-      note: 'Na América Latina se ouve mais tomar. O b entre vogais é bem suave, quase sem fechar os lábios.',
     }),
     s('leer', 'verb', {
       definition: 'pasar los ojos por un texto y comprenderlo',
@@ -57,7 +55,6 @@ export const phase05: Phase = {
         x('La poeta ____ frente al mar.', 'escribe', 'A poeta escreve diante do mar.'),
         x('¿Cómo se ____ tu nombre?', 'escribe', 'Como se escreve o seu nome?'),
       ],
-      note: 'O particípio é irregular: escrito, igual ao português.',
     }),
     s('dormir', 'verb', {
       definition: 'descansar con los ojos cerrados, casi siempre de noche',
@@ -68,7 +65,6 @@ export const phase05: Phase = {
         x('El perro ____ en la proa del barco.', 'duerme', 'O cachorro dorme na proa do barco.'),
         x('Los bebés ____ casi todo el día.', 'duermen', 'Os bebês dormem quase o dia todo.'),
       ],
-      note: 'O o vira ue: duermo, duermes, duerme. Com nosotros não muda: dormimos.',
     }),
     s('jugar', 'verb', {
       definition: 'hacer algo para divertirse, con reglas o sin ellas',
@@ -79,7 +75,6 @@ export const phase05: Phase = {
         x('Los niños ____ en el agua.', 'juegan', 'As crianças brincam na água.'),
         x('¿Sabes ____ al dominó?', 'jugar', 'Você sabe jogar dominó?', 'inf'),
       ],
-      note: 'É "jogar" e "brincar". Pede al antes do jogo: jugar al fútbol. O u vira ue: juego, juegas, juega.',
     }),
     s('correr', 'verb', {
       definition: 'ir muy rápido con las piernas',
@@ -91,7 +86,6 @@ export const phase05: Phase = {
         x('Mi perra ____ detrás de las gaviotas.', 'corre', 'Minha cachorra corre atrás das gaivotas.'),
         x('Los cocineros ____ cuando hay mucha gente.', 'corren', 'Os cozinheiros correm quando tem muita gente.'),
       ],
-      note: 'O rr vibra com a ponta da língua, como o r do gaúcho ou do italiano.',
     }),
     s('subir', 'verb', {
       definition: 'ir hacia arriba; también, entrar en un autobús o un barco',
@@ -103,7 +97,6 @@ export const phase05: Phase = {
         x('La marea ____ y cubre las piedras.', 'sube', 'A maré sobe e cobre as pedras.'),
         x('Los pasajeros ____ al barco.', 'suben', 'Os passageiros sobem no barco.'),
       ],
-      note: 'Entrar em transporte: subir a. Sair: bajar de. O verbo é todo regular: sube (e não "sobe").',
     }),
     s('bajar', 'verb', {
       definition: 'ir hacia abajo; también, salir de un autobús o un barco',
@@ -115,7 +108,6 @@ export const phase05: Phase = {
         x('El río ____ de la sierra hasta el mar.', 'baja', 'O rio desce da serra até o mar.'),
         x('Los precios ____ en invierno.', 'bajan', 'Os preços baixam no inverno.'),
       ],
-      note: 'Também é "baixar" da internet: bajar una canción.',
     }),
     s('parar', 'verb', {
       definition: 'no moverse más, o no continuar una acción',
@@ -127,7 +119,6 @@ export const phase05: Phase = {
         x('Yo ____ en cada librería que veo.', 'paro', 'Eu paro em cada livraria que vejo.'),
         x('¿Podemos ____ un minuto? Estoy cansada.', 'parar', 'Podemos parar um minuto? Estou cansada.', 'inf'),
       ],
-      note: 'Na placa de trânsito da Espanha está STOP; na América Latina, PARE ou ALTO.',
     }),
     s('cambiar', 'verb', {
       definition: 'hacer algo diferente, o dar una cosa por otra',
@@ -138,7 +129,6 @@ export const phase05: Phase = {
         x('Yo ____ de ropa después de la lluvia.', 'cambio', 'Eu troco de roupa depois da chuva.'),
         x('¿Dónde puedo ____ reales por pesos?', 'cambiar', 'Onde posso trocar reais por pesos?', 'inf'),
       ],
-      note: 'É "mudar" e "trocar". Mudar de casa tem verbo próprio: mudarse.',
     }),
     s('recordar', 'verb', {
       definition: 'tener en la mente algo del pasado',
@@ -150,7 +140,6 @@ export const phase05: Phase = {
         x('Mi abuela ____ todas las canciones de su infancia.', 'recuerda', 'Minha avó lembra todas as músicas da infância dela.'),
         x('¿Tú ____ nuestro primer viaje?', 'recuerdas', 'Você se lembra da nossa primeira viagem?'),
       ],
-      note: 'Não leva "de": recuerdo tu casa. Com acordarse, sim: me acuerdo de tu casa. (Acordar do sono é despertar.)',
     }),
     s('olvidar', 'verb', {
       definition: 'no tener ya algo en la mente',
@@ -162,7 +151,6 @@ export const phase05: Phase = {
         x('Mi marido ____ las llaves en todas partes.', 'olvida', 'Meu marido esquece as chaves em todo lugar.'),
         x('No quiero ____ esta tarde contigo.', 'olvidar', 'Não quero esquecer esta tarde com você.', 'inf'),
       ],
-      note: 'Também se usa olvidarse de: me olvido de las llaves (eu me esqueço das chaves).',
     }),
     // Pronoun
     s('cuál', 'pronoun', {
@@ -174,7 +162,6 @@ export const phase05: Phase = {
         x('Hay dos barcos. ¿____ prefieres?', 'Cuál', 'Há dois barcos. Qual você prefere?', 'p', { wrong: ['Quién', 'Cuándo', 'Dónde'] }),
         x('No sé ____ de los dos es más barato.', 'cuál', 'Não sei qual dos dois é mais barato.', 'p', { wrong: ['quién', 'dónde', 'cómo'] }),
       ],
-      note: 'Antes de substantivo, prefira qué: ¿qué libro quieres? O plural é cuáles.',
     }),
     // Adverbs
     s('ayer', 'adverb', {
@@ -187,7 +174,6 @@ export const phase05: Phase = {
         x('El pan es de ____, está duro.', 'ayer', 'O pão é de ontem, está duro.'),
         x('____ hizo sol y hoy llueve.', 'Ayer', 'Ontem fez sol e hoje chove.', 'pp'),
       ],
-      note: 'Anteontem é anteayer; ontem à noite, anoche.',
     }),
     s('cerca', 'adverb', {
       definition: 'a poca distancia',
@@ -199,7 +185,6 @@ export const phase05: Phase = {
         x('Vivo ____ de la estación.', 'cerca', 'Moro perto da estação.'),
         x('¿Hay una playa ____ de aquí?', 'cerca', 'Tem uma praia perto daqui?'),
       ],
-      note: 'Falso amigo: cerca é "perto". A cerca de madeira é valla. E "cerca de dez" é unos diez.',
     }),
     s('lejos', 'adverb', {
       definition: 'a mucha distancia',
@@ -222,7 +207,6 @@ export const phase05: Phase = {
         x('____ vamos a llegar a Paraguay.', 'Pronto', 'Em breve vamos chegar ao Paraguai.'),
         x('¡Que te mejores ____!', 'pronto', 'Que você melhore logo!'),
       ],
-      note: 'Falso amigo: pronto não é "preparado". Para isso, diga listo: ¿estás listo?',
     }),
     s('además', 'adverb', {
       definition: 'palabra para añadir otra idea',
@@ -234,7 +218,6 @@ export const phase05: Phase = {
         x('No quiero salir; ____, está lloviendo.', 'además', 'Não quero sair; além disso, está chovendo.'),
         x('____ de español, hablo un poco de italiano.', 'Además', 'Além de espanhol, falo um pouco de italiano.'),
       ],
-      note: 'Além de = además de.',
     }),
     s('quizá', 'adverb', {
       definition: 'indica que algo es posible, pero no seguro',
@@ -246,7 +229,6 @@ export const phase05: Phase = {
         x('No está en casa; ____ está en el puerto.', 'quizá', 'Não está em casa; talvez esteja no porto.', 'p', { accepted: ['quizás'] }),
         x('—¿Vienes a la fiesta? —____, no lo sé.', 'Quizá', '— Você vem à festa? — Talvez, não sei.', 'p', { accepted: ['Quizás'] }),
       ],
-      note: 'Quizá e quizás são a mesma palavra. Na fala, a lo mejor é ainda mais comum.',
     }),
     // Adjectives
     s('viejo', 'adjective', {
@@ -259,7 +241,6 @@ export const phase05: Phase = {
         x('Vivo en una casa ____ con ventanas azules.', 'vieja', 'Moro em uma casa velha com janelas azuis.'),
         x('Guarda sus zapatos ____ en el garaje.', 'viejos', 'Guarda os sapatos velhos dele na garagem.'),
       ],
-      note: 'Para pessoas, mayor é mais gentil: un señor mayor.',
     }),
     s('joven', 'adjective', {
       definition: 'que tiene pocos años, pero ya no es un niño',
@@ -271,7 +252,6 @@ export const phase05: Phase = {
         x('Los músicos de la banda son ____.', 'jóvenes', 'Os músicos da banda são jovens.'),
         x('Tu abuelo parece ____ con esa gorra.', 'joven', 'Seu avô parece jovem com esse boné.'),
       ],
-      note: 'No plural ganha acento: jóvenes. No México, ¡joven! é um jeito de chamar o garçom.',
     }),
     s('fácil', 'adjective', {
       definition: 'que se hace sin mucho esfuerzo',
@@ -305,7 +285,6 @@ export const phase05: Phase = {
         x('Las paredes de la iglesia son ____.', 'blancas', 'As paredes da igreja são brancas.'),
         x('Llevo una camisa ____ y un sombrero.', 'blanca', 'Estou de camisa branca e chapéu.'),
       ],
-      note: 'Troca de letra comum: branco, blanco; praia, playa; prato, plato.',
     }),
     s('negro', 'adjective', {
       definition: 'del color de la noche sin luna',
@@ -317,7 +296,6 @@ export const phase05: Phase = {
         x('Hay nubes ____ sobre la sierra.', 'negras', 'Há nuvens pretas sobre a serra.'),
         x('Tomo el té ____ sin leche.', 'negro', 'Tomo o chá preto sem leite.'),
       ],
-      note: 'Café puro, sem leite, é café negro na América Latina e café solo na Espanha.',
     }),
     s('malo', 'adjective', {
       definition: 'de poca calidad, desagradable o cruel',
@@ -329,7 +307,6 @@ export const phase05: Phase = {
         x('La película es muy ____: todos duermen.', 'mala', 'O filme é muito ruim: todos estão dormindo.'),
         x('Fumar es ____ para la salud.', 'malo', 'Fumar é ruim para a saúde.'),
       ],
-      note: 'Antes de substantivo masculino, encurta: un mal día. Estar malo, na Espanha, é "estar doente".',
     }),
     s('hermoso', 'adjective', {
       definition: 'de mucha belleza',
@@ -341,7 +318,6 @@ export const phase05: Phase = {
         x('¡Qué voz tan ____ tiene esa cantante!', 'hermosa', 'Que voz mais linda tem essa cantora!'),
         x('Los balcones con flores son ____.', 'hermosos', 'As varandas com flores são lindas.'),
       ],
-      note: 'O nosso f muitas vezes virou h mudo: formoso, hermoso; fazer, hacer; filho, hijo; falar, hablar.',
     }),
     s('libre', 'adjective', {
       definition: 'que puede hacer lo que quiere; también, que nadie lo ocupa',
@@ -353,7 +329,6 @@ export const phase05: Phase = {
         x('Los pájaros son ____ para volar.', 'libres', 'Os pássaros são livres para voar.'),
         x('En mi tiempo ____ pinto barcos.', 'libre', 'No meu tempo livre pinto barcos.'),
       ],
-      note: 'De graça é gratis: la entrada es gratis.',
     }),
     // Nouns
     s('comida', 'noun', {
@@ -366,7 +341,6 @@ export const phase05: Phase = {
         x('El médico dice que haga cinco ____ al día.', 'comidas', 'O médico diz para fazer cinco refeições por dia.'),
         x('La ____ de este barco es deliciosa.', 'comida', 'A comida deste barco é deliciosa.'),
       ],
-      note: 'Também é "refeição" e, no México e na Espanha, o almoço.',
     }),
     s('café', 'noun', {
       definition: 'bebida caliente y oscura que nos despierta; también, el local donde se toma',
@@ -377,7 +351,6 @@ export const phase05: Phase = {
         x('Dos ____ con leche, por favor.', 'cafés', 'Dois cafés com leite, por favor.'),
         x('Nos vemos en el ____ de la esquina.', 'café', 'A gente se vê no café da esquina.'),
       ],
-      note: 'Café da manhã é desayuno. Café solo (Espanha) ou negro (América Latina) = puro.',
     }),
     s('pan', 'noun', {
       definition: 'alimento de harina hecho en el horno',
@@ -398,7 +371,6 @@ export const phase05: Phase = {
         x('La plaza está llena de ____ y escritores.', 'libros', 'A praça está cheia de livros e escritores.'),
         x('Te presto mi ____ favorito.', 'libro', 'Eu te empresto o meu livro favorito.'),
       ],
-      note: 'Livraria é librería; biblioteca é biblioteca.',
     }),
     s('palabra', 'noun', {
       definition: 'grupo de letras con un significado',
@@ -409,7 +381,6 @@ export const phase05: Phase = {
         x('Aprendo diez ____ nuevas cada día.', 'palabras', 'Aprendo dez palavras novas por dia.'),
         x('Mi abuelo es un hombre de pocas ____.', 'palabras', 'Meu avô é um homem de poucas palavras.'),
       ],
-      note: 'O v do português muitas vezes é b em espanhol: palavra, palabra; livro, libro; escrever, escribir.',
     }),
     s('barco', 'noun', {
       definition: 'vehículo que va por el agua',
@@ -431,7 +402,6 @@ export const phase05: Phase = {
         x('El crucero visita seis ____ en una semana.', 'puertos', 'O cruzeiro visita seis portos em uma semana.'),
         x('En el ____ venden pescado fresco.', 'puerto', 'No porto vendem peixe fresco.'),
       ],
-      note: 'Não confunda com puerta (porta): una puerta, un puerto.',
     }),
     s('camino', 'noun', {
       definition: 'vía por donde se va de un lugar a otro',
@@ -453,7 +423,6 @@ export const phase05: Phase = {
         x('Mis ____ siempre empiezan con un mapa.', 'viajes', 'Minhas viagens sempre começam com um mapa.'),
         x('¡Buen ____ y hasta pronto!', 'viaje', 'Boa viagem e até logo!'),
       ],
-      note: 'É masculina em espanhol: el viaje, buen viaje. Todas em -aje também: el mensaje, el garaje.',
     }),
     s('mes', 'noun', {
       definition: 'cada una de las doce partes del año',
@@ -464,7 +433,6 @@ export const phase05: Phase = {
         x('Mi sobrina tiene ocho ____.', 'meses', 'Minha sobrinha tem oito meses.'),
         x('Pago el alquiler una vez al ____.', 'mes', 'Pago o aluguel uma vez por mês.'),
       ],
-      note: 'Os meses se escrevem com minúscula: enero, febrero, marzo, abril…',
     }),
     s('ojo', 'noun', {
       definition: 'parte de la cara que sirve para ver',
@@ -475,7 +443,6 @@ export const phase05: Phase = {
         x('Me duele el ____ derecho.', 'ojo', 'Estou com dor no olho direito.'),
         x('El pirata lleva un parche en un ____.', 'ojo', 'O pirata usa um tapa-olho em um olho.'),
       ],
-      note: 'Lh vira j outra vez: olho, ojo; velho, viejo. ¡Ojo! sozinho = cuidado!',
     }),
     s('cuerpo', 'noun', {
       definition: 'todas las partes físicas de una persona o un animal',
@@ -496,7 +463,6 @@ export const phase05: Phase = {
         x('Dibuja ____ en todos sus cuadernos.', 'corazones', 'Desenha corações em todos os cadernos.'),
         x('Caminar es bueno para el ____.', 'corazón', 'Caminhar é bom para o coração.'),
       ],
-      note: 'Cuidado com o gênero e com o acento: el corazón, los corazones (sem acento).',
     }),
     s('amor', 'noun', {
       definition: 'sentimiento muy fuerte de cariño por alguien',
@@ -519,7 +485,6 @@ export const phase05: Phase = {
         x('Los ____ de la plaza no tienen dueño.', 'perros', 'Os cachorros da praça não têm dono.'),
         x('Mi ____ tiene miedo de los truenos.', 'perro', 'Meu cachorro tem medo de trovão.'),
       ],
-      note: 'Falso amigo: cachorro é "filhote". Com um r só, pero é "mas".',
     }),
     s('pueblo', 'noun', {
       definition: 'lugar más pequeño que una ciudad',
@@ -530,7 +495,6 @@ export const phase05: Phase = {
         x('Los ____ de la costa viven del turismo.', 'pueblos', 'Os povoados da costa vivem do turismo.'),
         x('Es un ____ tranquilo entre la sierra y el mar.', 'pueblo', 'É uma cidadezinha tranquila entre a serra e o mar.'),
       ],
-      note: 'Também é "povo": el pueblo brasileño.',
     }),
     s('piedra', 'noun', {
       definition: 'material duro de las montañas y de los muros antiguos',
@@ -552,7 +516,6 @@ export const phase05: Phase = {
         x('Con esta ____ no salen los barcos.', 'lluvia', 'Com esta chuva os barcos não saem.'),
         x('Las ____ de enero llenan los ríos.', 'lluvias', 'As chuvas de janeiro enchem os rios.'),
       ],
-      note: 'Muitos ch do português viram ll: chuva, lluvia; chave, llave; cheio, lleno; chorar, llorar.',
     }),
     s('luz', 'noun', {
       definition: 'lo que nos permite ver; viene del sol o de una lámpara',
@@ -564,7 +527,6 @@ export const phase05: Phase = {
         x('Las ____ de los barcos brillan en el agua.', 'luces', 'As luzes dos barcos brilham na água.'),
         x('Este cuarto tiene mucha ____ por la mañana.', 'luz', 'Este quarto tem muita luz de manhã.'),
       ],
-      note: 'No plural, o z vira c: luces.',
     }),
     s('cuarto', 'noun', {
       definition: 'parte de la casa con cuatro paredes, casi siempre para dormir',
@@ -576,7 +538,6 @@ export const phase05: Phase = {
         x('La posada tiene siete ____.', 'cuartos', 'A pousada tem sete quartos.'),
         x('La niña recoge su ____ los sábados.', 'cuarto', 'A menina arruma o quarto dela aos sábados.'),
       ],
-      note: 'No hotel, peça una habitación. Cuarto de baño é "banheiro".',
     }),
     s('foto', 'noun', {
       definition: 'imagen que hacemos con una cámara o con el teléfono',
@@ -588,7 +549,6 @@ export const phase05: Phase = {
         x('Tengo mil ____ de mi gato.', 'fotos', 'Tenho mil fotos do meu gato.'),
         x('En esta ____ mi abuela tiene quince años.', 'foto', 'Nesta foto a minha avó tem quinze anos.'),
       ],
-      note: 'Tirar foto é sacar ou tomar una foto. Falso amigo: tirar é "jogar fora".',
     }),
   ],
 }

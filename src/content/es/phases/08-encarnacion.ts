@@ -24,7 +24,6 @@ export const phase08: Phase = {
         x('Los pájaros ____ su nido en la torre.', 'construyen', 'Os pássaros constroem o ninho na torre.'),
         x('Quieren ____ otro hotel aquí.', 'construir', 'Querem construir outro hotel aqui.', 'inf'),
       ],
-      note: 'Entre vogais aparece um y: construyo, construyes, construye.',
     }),
     s('nacer', 'verb', {
       definition: 'salir del vientre de la madre; empezar a vivir',
@@ -36,7 +35,6 @@ export const phase08: Phase = {
         x('Yo ____ en un pueblo muy pequeño.', 'nací', 'Eu nasci em uma cidadezinha muito pequena.', 'pp'),
         x('Los pollitos ____ del huevo.', 'nacen', 'Os pintinhos nascem do ovo.'),
       ],
-      note: 'O sol não nasce: el sol sale.',
     }),
     s('morir', 'verb', {
       definition: 'dejar de vivir',
@@ -48,7 +46,6 @@ export const phase08: Phase = {
         x('Sin agua, las plantas ____.', 'mueren', 'Sem água, as plantas morrem.'),
         x('Me ____ de hambre.', 'muero', 'Estou morrendo de fome.'),
       ],
-      note: 'O o vira ue: muero, mueres, muere. No passado, él murió.',
     }),
     s('existir', 'verb', {
       definition: 'ser real',
@@ -70,7 +67,6 @@ export const phase08: Phase = {
         x('Mi hermana ____ un error en la cuenta.', 'descubrió', 'Minha irmã descobriu um erro na conta.', 'pp'),
         x('Quiero ____ quién toca la campana.', 'descubrir', 'Quero descobrir quem toca o sino.', 'inf'),
       ],
-      note: 'O particípio é irregular: descubierto (descoberto).',
     }),
     s('caer', 'verb', {
       definition: 'ir hacia el suelo por su propio peso',
@@ -82,7 +78,6 @@ export const phase08: Phase = {
         x('El niño se ____ de la bicicleta.', 'cayó', 'O menino caiu da bicicleta.', 'pp'),
         x('Cuidado, el vaso se va a ____.', 'caer', 'Cuidado, o copo vai cair.', 'inf'),
       ],
-      note: 'Me cae bien = vou com a cara dele. Eu caio é caigo.',
     }),
     s('romper', 'verb', {
       definition: 'hacer pedazos una cosa',
@@ -94,7 +89,6 @@ export const phase08: Phase = {
         x('Yo ____ la ventana con la pelota.', 'rompí', 'Eu quebrei a janela com a bola.', 'pp'),
         x('Ten cuidado de no ____ nada.', 'romper', 'Tenha cuidado para não quebrar nada.', 'inf'),
       ],
-      note: 'O particípio é roto (quebrado). Na Espanha, quebrar é quase só "falir"; na América Latina, também "quebrar".',
     }),
     s('guardar', 'verb', {
       definition: 'poner algo en un lugar seguro',
@@ -146,7 +140,6 @@ export const phase08: Phase = {
         x('Yo ____ cómo vivían aquí.', 'imagino', 'Eu imagino como viviam aqui.'),
         x('Mis hijos ____ monstruos en el armario.', 'imaginan', 'Meus filhos imaginam monstros no armário.'),
       ],
-      note: '¡Imagínate! = imagina só!',
     }),
     s('aquel', 'adjective', {
       definition: 'indica algo que está lejos de los dos',
@@ -157,7 +150,6 @@ export const phase08: Phase = {
         x('____ torre tenía una campana.', 'Aquella', 'Aquela torre tinha um sino.', 'p', { wrong: ['Aquel', 'Aquellas', 'Aquellos'] }),
         x('En ____ años no había luz eléctrica.', 'aquellos', 'Naqueles anos não havia luz elétrica.', 'p', { wrong: ['aquellas', 'aquel', 'estos'] }),
       ],
-      note: '"Aquilo" é aquello.',
     }),
     s('varios', 'adjective', {
       definition: 'más de dos, pero no muchos',
@@ -178,7 +170,6 @@ export const phase08: Phase = {
         x('Nunca vi ____ estrellas.', 'tantas', 'Nunca vi tantas estrelas.', 'p', { wrong: ['tantos', 'tanta', 'tan'] }),
         x('¿Por qué haces ____ preguntas?', 'tantas', 'Por que você faz tantas perguntas?', 'p', { wrong: ['tantos', 'tanto', 'tan'] }),
       ],
-      note: 'Antes de substantivo é tanto; antes de adjetivo, tan: tanto frío, tan frío.',
     }),
     s('sino', 'conjunction', {
       definition: 'corrige una idea negativa con la correcta',
@@ -189,7 +180,6 @@ export const phase08: Phase = {
         x('No quiero té, ____ café.', 'sino', 'Não quero chá, mas sim café.', 'p', { wrong: ['ni', 'si', 'porque'] }),
         x('El examen no es hoy, ____ mañana.', 'sino', 'A prova não é hoje, mas sim amanhã.', 'p', { wrong: ['porque', 'que', 'si'] }),
       ],
-      note: 'Depois de "não", o nosso "mas sim" é sino: no es rojo, sino verde. Fora disso, pero.',
     }),
     s('pues', 'conjunction', {
       definition: 'palabra para empezar una respuesta o sacar una conclusión',
@@ -200,7 +190,6 @@ export const phase08: Phase = {
         x('—¿Qué hacemos? —____… no sé.', 'Pues', '— O que fazemos? — Bom… não sei.', 'p', { wrong: ['Ni', 'Sino', 'Aunque'] }),
         x('Si no te gusta, ____ no lo compres.', 'pues', 'Se você não gosta, então não compre.', 'p', { wrong: ['ni', 'sino', 'aunque'] }),
       ],
-      note: 'É o "bom…" e o "então" da conversa, para ganhar tempo.',
     }),
     s('mí', 'pronoun', {
       definition: 'la persona que habla, después de para, a, de o sin',
@@ -212,7 +201,6 @@ export const phase08: Phase = {
         x('A ____ me gusta la música antigua.', 'mí', 'Eu gosto de música antiga.', 'p', { wrong: ['yo', 'mi', 'conmigo'] }),
         x('No se van sin ____.', 'mí', 'Eles não vão embora sem mim.', 'p', { wrong: ['yo', 'mi', 'conmigo'] }),
       ],
-      note: 'Com acento é "mim"; sem acento, mi é "meu": mi casa es para mí.',
     }),
     s('detrás', 'adverb', {
       definition: 'en la parte de atrás',
@@ -235,7 +223,6 @@ export const phase08: Phase = {
         x('Los bajos se ponen ____ en la foto.', 'delante', 'Os baixinhos ficam na frente na foto.'),
         x('No puedo hablar ____ de tanta gente.', 'delante', 'Não consigo falar na frente de tanta gente.'),
       ],
-      note: 'Não confunda com adelante, que é "adiante, em frente".',
     }),
     s('jamás', 'adverb', {
       definition: 'en ningún momento, con mucha fuerza',
@@ -257,7 +244,6 @@ export const phase08: Phase = {
         x('Los niños corren ____ del árbol.', 'alrededor', 'As crianças correm em volta da árvore.'),
         x('Mira ____: no hay nadie.', 'alrededor', 'Olhe em volta: não há ninguém.'),
       ],
-      note: 'Alrededor de las ocho = por volta das oito.',
     }),
     s('anoche', 'adverb', {
       definition: 'en la noche de ayer',
@@ -290,7 +276,6 @@ export const phase08: Phase = {
         x('Son problemas ____, no excusas.', 'reales', 'São problemas reais, não desculpas.'),
         x('¿Ese es tu nombre ____?', 'real', 'Esse é o seu nome verdadeiro?'),
       ],
-      note: 'Também é "do rei": el palacio real.',
     }),
     s('cierto', 'adjective', {
       definition: 'que es verdad',
@@ -302,7 +287,6 @@ export const phase08: Phase = {
         x('Lo que dice el guía es ____.', 'cierto', 'O que o guia diz é verdade.'),
         x('Las dos versiones son ____.', 'ciertas', 'As duas versões são verdadeiras.'),
       ],
-      note: 'Por cierto = aliás, a propósito.',
     }),
     s('fuerte', 'adjective', {
       definition: 'que tiene mucha energía o poder',
@@ -443,7 +427,6 @@ export const phase08: Phase = {
         x('Los ____ de mi hijo son jóvenes.', 'maestros', 'Os professores do meu filho são jovens.'),
         x('Mi primer ____ se llamaba Ramón.', 'maestro', 'Meu primeiro professor se chamava Ramón.'),
       ],
-      note: 'Maestro é o do ensino fundamental; do ensino médio em diante, profesor.',
     }),
     s('estudiante', 'noun', {
       definition: 'persona que va a clase',
@@ -465,7 +448,6 @@ export const phase08: Phase = {
         x('El libro tiene doce ____.', 'lecciones', 'O livro tem doze lições.'),
         x('Aprendí una ____ importante.', 'lección', 'Aprendi uma lição importante.'),
       ],
-      note: '"-ção" vira "-ción": lección, canción, estación. O plural perde o acento: lecciones.',
     }),
     s('lápiz', 'noun', {
       definition: 'instrumento de madera para escribir o dibujar',
@@ -476,7 +458,6 @@ export const phase08: Phase = {
         x('La caja trae doce ____ de colores.', 'lápices', 'A caixa vem com doze lápis de cor.'),
         x('Dibujo la torre con un ____ negro.', 'lápiz', 'Desenho a torre com um lápis preto.'),
       ],
-      note: 'O plural troca z por c: lápices.',
     }),
     s('página', 'noun', {
       definition: 'cada lado de una hoja de un libro',
@@ -549,7 +530,6 @@ export const phase08: Phase = {
         x('Los ____ de España visitan Paraguay.', 'reyes', 'Os reis da Espanha visitam o Paraguai.'),
         x('El ____ del cuento es muy tonto.', 'rey', 'O rei do conto é muito bobo.'),
       ],
-      note: 'Los reyes é o casal real. Los Reyes Magos são os três Reis Magos, que trazem presentes em 6 de janeiro.',
     }),
     s('tierra', 'noun', {
       definition: 'material donde crecen las plantas; también, nuestro planeta',

@@ -23,7 +23,6 @@ export const phase07: Phase = {
         x('Yo ____ hasta diez y me calmo.', 'cuento', 'Eu conto até dez e me acalmo.'),
         x('Los guías ____ leyendas en guaraní.', 'cuentan', 'Os guias contam lendas em guarani.'),
       ],
-      note: 'O o vira ue: cuento, cuentas, cuenta. Contar con alguien = contar com alguém.',
     }),
     s('explicar', 'verb', {
       definition: 'decir algo con claridad para que otro lo entienda',
@@ -56,7 +55,6 @@ export const phase07: Phase = {
         x('Mi hijo ____ a leer.', 'aprende', 'Meu filho está aprendendo a ler.'),
         x('Los loros ____ palabras muy rápido.', 'aprenden', 'Os papagaios aprendem palavras muito rápido.'),
       ],
-      note: 'Como em português, pede a antes de verbo: aprendo a nadar.',
     }),
     s('enseñar', 'verb', {
       definition: 'ayudar a alguien a saber algo',
@@ -68,7 +66,6 @@ export const phase07: Phase = {
         x('¿Quién te ____ guaraní?', 'enseña', 'Quem te ensina guarani?'),
         x('Yo ____ a mis hijos a cocinar.', 'enseño', 'Eu ensino meus filhos a cozinhar.'),
       ],
-      note: 'Também é "mostrar": te enseño mi casa (vou te mostrar a minha casa).',
     }),
     s('llamar', 'verb', {
       definition: 'hablar con alguien por teléfono, o decir su nombre para que venga',
@@ -79,7 +76,6 @@ export const phase07: Phase = {
         x('El conductor ____ a los pasajeros.', 'llama', 'O motorista chama os passageiros.'),
         x('¿Puedes ____ un taxi?', 'llamar', 'Você pode chamar um táxi?', 'inf'),
       ],
-      note: 'Ligar para alguém é llamar a alguien. Falso amigo: ligar, em espanhol, é "paquerar".',
     }),
     s('cruzar', 'verb', {
       definition: 'pasar de un lado al otro',
@@ -111,7 +107,6 @@ export const phase07: Phase = {
         x('Yo ____ a mi tío en el hospital.', 'visito', 'Eu visito o meu tio no hospital.'),
         x('Muchos turistas ____ el palacio.', 'visitan', 'Muitos turistas visitam o palácio.'),
       ],
-      note: 'Com pessoa, leva a: visito a mi tío. Com lugar, não: visito el museo.',
     }),
     s('saludar', 'verb', {
       definition: 'decir hola o dar la mano a alguien',
@@ -143,7 +138,6 @@ export const phase07: Phase = {
         x('Estas palabras ____ lo mismo.', 'significan', 'Estas palavras significam a mesma coisa.'),
         x('En guaraní, "y" ____ agua.', 'significa', 'Em guarani, "y" significa água.'),
       ],
-      note: 'A pergunta mais útil da viagem: ¿qué significa…?',
     }),
     s('nuestro', 'adjective', {
       definition: 'que es de nosotros',
@@ -175,7 +169,6 @@ export const phase07: Phase = {
         x('¿____ años tienes?', 'Cuántos', 'Quantos anos você tem?', 'p', { wrong: ['Cuántas', 'Cuánta', 'Cuánto'] }),
         x('¿____ personas viven aquí?', 'Cuántas', 'Quantas pessoas moram aqui?', 'p', { wrong: ['Cuántos', 'Cuánto', 'Cuánta'] }),
       ],
-      note: 'Combina com o substantivo: cuánto dinero, cuánta agua, cuántos días, cuántas horas.',
     }),
     s('aunque', 'conjunction', {
       definition: 'une una idea con otra contraria, que no la impide',
@@ -196,7 +189,6 @@ export const phase07: Phase = {
         x('El avión vuela ____ el norte.', 'hacia', 'O avião voa para o norte.', 'p', { wrong: ['durante', 'entre', 'contra'] }),
         x('Mira ____ la izquierda.', 'hacia', 'Olhe para a esquerda.', 'p', { wrong: ['sin', 'entre', 'durante'] }),
       ],
-      note: 'Não confunda com hacía (fazia), que tem acento.',
     }),
     s('hola', 'interjection', {
       definition: 'palabra para saludar a alguien al llegar',
@@ -208,7 +200,6 @@ export const phase07: Phase = {
         x('—¡____! ¿Hablas español? —Un poco.', 'Hola', '— Oi! Você fala espanhol? — Um pouco.', 'p', { wrong: ['Adiós', 'Perdón', 'Gracias'] }),
         x('Entra y dice "____" a todos.', 'hola', 'Entra e diz "oi" para todo mundo.', 'p', { wrong: ['adiós', 'gracias', 'perdón'] }),
       ],
-      note: 'O h não tem som: "ola". Depois, buenos días, buenas tardes ou buenas noches.',
     }),
     s('adiós', 'interjection', {
       definition: 'palabra para despedirse',
@@ -220,7 +211,6 @@ export const phase07: Phase = {
         x('Nos dice ____ desde la ventana.', 'adiós', 'Ele nos dá tchau da janela.', 'p', { wrong: ['hola', 'gracias', 'perdón'] }),
         x('Bueno, me voy. ¡____ a todos!', 'Adiós', 'Bom, vou indo. Tchau para todos!', 'p', { wrong: ['Hola', 'Perdón', 'Gracias'] }),
       ],
-      note: 'É o tchau de todo dia, sem o peso do nosso "adeus". Também se usa chao.',
     }),
     s('fuera', 'adverb', {
       definition: 'en la parte exterior',
@@ -253,7 +243,6 @@ export const phase07: Phase = {
         x('—No tengo monedas. —Yo ____.', 'tampoco', '— Não tenho moedas. — Eu também não.'),
         x('Hoy no llueve y ayer ____.', 'tampoco', 'Hoje não chove e ontem também não.'),
       ],
-      note: 'Já vale por "também não": yo tampoco (e nunca "yo también no").',
     }),
     s('temprano', 'adverb', {
       definition: 'en las primeras horas del día, o antes de lo normal',
@@ -276,7 +265,6 @@ export const phase07: Phase = {
         x('El abuelo camina ____.', 'despacio', 'O vovô anda devagar.'),
         x('Conduce ____, hay niebla.', 'despacio', 'Dirija devagar, tem neblina.'),
       ],
-      note: 'Parece "espaço", mas é "devagar". Hable más despacio salva qualquer conversa.',
     }),
     s('extranjero', 'adjective', {
       definition: 'que es de otro país',
@@ -287,7 +275,6 @@ export const phase07: Phase = {
         x('Colecciono monedas ____.', 'extranjeras', 'Coleciono moedas estrangeiras.'),
         x('Este vino ____ es muy caro.', 'extranjero', 'Este vinho estrangeiro é muito caro.'),
       ],
-      note: 'Vivir en el extranjero = morar no exterior.',
     }),
     s('antiguo', 'adjective', {
       definition: 'que existe desde hace mucho tiempo',
@@ -310,7 +297,6 @@ export const phase07: Phase = {
         x('¡Qué gente tan ____!', 'amable', 'Que gente gentil!'),
         x('Mis suegros son muy ____.', 'amables', 'Meus sogros são muito gentis.'),
       ],
-      note: 'Muy amable, dito sozinho, é um "muito gentil da sua parte".',
     }),
     s('rápido', 'adjective', {
       definition: 'que va a mucha velocidad',
@@ -343,7 +329,6 @@ export const phase07: Phase = {
         x('Nos vemos el ____ martes.', 'próximo', 'A gente se vê na próxima terça.'),
         x('Los ____ días van a ser calurosos.', 'próximos', 'Os próximos dias vão ser quentes.'),
       ],
-      note: '"Semana que vem" é la próxima semana ou la semana que viene.',
     }),
     s('igual', 'adjective', {
       definition: 'que no tiene ninguna diferencia',
@@ -355,7 +340,6 @@ export const phase07: Phase = {
         x('Los dos hermanos son ____.', 'iguales', 'Os dois irmãos são iguais.'),
         x('Todas las casas de esta calle son ____.', 'iguales', 'Todas as casas desta rua são iguais.'),
       ],
-      note: 'Me da igual = tanto faz.',
     }),
     s('diferente', 'adjective', {
       definition: 'que no es como otro',
@@ -388,7 +372,6 @@ export const phase07: Phase = {
         x('¿Qué ____ hablan tus vecinos?', 'idioma', 'Que idioma os seus vizinhos falam?'),
         x('El español es un ____ muy bonito.', 'idioma', 'O espanhol é um idioma muito bonito.'),
       ],
-      note: 'Termina em a, mas é masculino: el idioma, como el problema e el mapa.',
     }),
     s('pasaporte', 'noun', {
       definition: 'documento para viajar a otros países',
@@ -409,7 +392,6 @@ export const phase07: Phase = {
         x('¿De quién son estas ____?', 'maletas', 'De quem são estas malas?'),
         x('Hago la ____ la noche antes.', 'maleta', 'Faço a mala na noite anterior.'),
       ],
-      note: 'Falso amigo: mala, em espanhol, é "má, ruim". Na Argentina e no Uruguai, a mala é valija.',
     }),
     s('capital', 'noun', {
       definition: 'ciudad donde está el gobierno',
@@ -450,7 +432,6 @@ export const phase07: Phase = {
         x('Mi ciudad tiene siete ____.', 'puentes', 'Minha cidade tem sete pontes.'),
         x('Hay mucho tráfico en el ____.', 'puente', 'Tem muito trânsito na ponte.'),
       ],
-      note: 'É masculino: el puente. Também é o feriado emendado: este viernes hay puente.',
     }),
     s('plaza', 'noun', {
       definition: 'espacio abierto en el centro de un pueblo, con bancos',
@@ -481,7 +462,6 @@ export const phase07: Phase = {
         x('Dos ____ entran en el banco.', 'policías', 'Dois policiais entram no banco.'),
         x('Pregunta al ____ de la esquina.', 'policía', 'Pergunte ao policial da esquina.'),
       ],
-      note: 'El policía é o policial; la policía é a polícia (ou a policial mulher).',
     }),
     s('autobús', 'noun', {
       definition: 'vehículo grande para muchos pasajeros',
@@ -492,7 +472,6 @@ export const phase07: Phase = {
         x('Los ____ de aquí tienen colores alegres.', 'autobuses', 'Os ônibus daqui têm cores alegres.'),
         x('Voy al trabajo en ____.', 'autobús', 'Vou para o trabalho de ônibus.'),
       ],
-      note: 'Muda de nome por país: ómnibus (Uruguai), colectivo (Argentina, Paraguai), guagua (Caribe e Canárias), camión (México).',
     }),
     s('parada', 'noun', {
       definition: 'lugar donde se espera el autobús',
@@ -513,7 +492,6 @@ export const phase07: Phase = {
         x('Gira a la derecha en la próxima ____.', 'esquina', 'Vire à direita na próxima esquina.'),
         x('En las ____ venden chipa caliente.', 'esquinas', 'Nas esquinas vendem chipa quente.'),
       ],
-      note: 'O canto de dentro (de um quarto) é rincón.',
     }),
     s('moneda', 'noun', {
       definition: 'pieza redonda de metal que sirve para pagar',
@@ -544,7 +522,6 @@ export const phase07: Phase = {
         x('Mi primer ____ es Benítez.', 'apellido', 'Meu primeiro sobrenome é Benítez.'),
         x('En español usamos dos ____.', 'apellidos', 'Em espanhol usamos dois sobrenomes.'),
       ],
-      note: 'Falso amigo clássico: apellido é sobrenome; o apelido é apodo.',
     }),
     s('mapa', 'noun', {
       definition: 'dibujo que muestra países, calles o caminos',

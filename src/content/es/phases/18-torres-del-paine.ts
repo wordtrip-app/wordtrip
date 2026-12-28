@@ -44,7 +44,6 @@ export const phase18: Phase = {
         x('Un hombre me ____ en la cola.', 'empujó', 'Um homem me empurrou na fila.', 'pp'),
         x('Para entrar, ____ la puerta.', 'empuja', 'Para entrar, empurre a porta.', 'i'),
       ],
-      note: 'Nas portas: Empuje (empurre) e Tire (puxe).',
     }),
     s('cargar', 'verb', {
       definition: 'llevar algo pesado; también, dar energía a un teléfono',
@@ -97,7 +96,6 @@ export const phase18: Phase = {
         x('Todos nos ____ alguna vez.', 'equivocamos', 'Todos nós erramos alguma vez.'),
         x('Tú nunca te ____, ¿verdad?', 'equivocas', 'Você nunca erra, não é?'),
       ],
-      note: 'É o "errar" de todo dia. Errar o número: me equivoqué de número.',
     }),
     s('relajarse', 'verb', {
       definition: 'estar tranquilo y descansar',
@@ -130,7 +128,6 @@ export const phase18: Phase = {
         x('Las nubes ____ las torres.', 'cubrían', 'As nuvens cobriam as torres.', 'im'),
         x('Yo ____ la leña con un plástico.', 'cubro', 'Eu cubro a lenha com um plástico.'),
       ],
-      note: 'O particípio é cubierto: el cielo está cubierto (céu encoberto).',
     }),
     s('organizar', 'verb', {
       definition: 'preparar algo y poner cada cosa en su lugar',
@@ -213,7 +210,6 @@ export const phase18: Phase = {
         x('El refugio abre siempre, ____ en julio.', 'salvo', 'O refúgio abre sempre, exceto em julho.', 'p', { wrong: ['desde', 'hasta', 'según'] }),
         x('Llevo de todo, ____ paraguas.', 'salvo', 'Levo de tudo, menos guarda-chuva.', 'p', { wrong: ['según', 'contra', 'durante'] }),
       ],
-      note: 'Salvo que = a não ser que. Sano y salvo = são e salvo.',
     }),
     s('capaz', 'adjective', {
       definition: 'que puede hacer algo',
@@ -224,7 +220,6 @@ export const phase18: Phase = {
         x('No fui ____ de decir que no.', 'capaz', 'Não fui capaz de dizer que não.', 'pp'),
         x('Son guías muy ____.', 'capaces', 'São guias muito capazes.'),
       ],
-      note: 'Na Argentina, no Uruguai e no Chile, capaz (que) também é "talvez": capaz llueve.',
     }),
     s('físico', 'adjective', {
       definition: 'que es del cuerpo',
@@ -321,7 +316,6 @@ export const phase18: Phase = {
         x('Por la noche comemos algo ____.', 'ligero', 'À noite comemos algo leve.'),
         x('Llevo zapatos ____ para correr.', 'ligeros', 'Uso sapatos leves para correr.'),
       ],
-      note: 'Falso amigo: ligeiro (rápido) é rápido. Na América do Sul se diz muito liviano.',
     }),
     s('mochila', 'noun', {
       definition: 'bolsa que se lleva en la espalda',
@@ -352,7 +346,6 @@ export const phase18: Phase = {
         x('Los ____ están bien marcados.', 'senderos', 'As trilhas estão bem marcadas.'),
         x('No salgas del ____.', 'sendero', 'Não saia da trilha.'),
       ],
-      note: 'Fazer trilha é hacer senderismo (Espanha) ou hacer trekking (América do Sul).',
     }),
     s('cuerda', 'noun', {
       definition: 'hilo grueso y fuerte para atar o subir',
@@ -393,7 +386,6 @@ export const phase18: Phase = {
         x('Los ____ nos dan aire limpio.', 'bosques', 'As florestas nos dão ar limpo.'),
         x('Nos perdimos en el ____.', 'bosque', 'Nós nos perdemos na floresta.', 'pp'),
       ],
-      note: 'É a palavra para "floresta" em geral, não só um bosquinho.',
     }),
     s('roca', 'noun', {
       definition: 'piedra muy grande',
@@ -414,7 +406,6 @@ export const phase18: Phase = {
         x('Estudio la ____ en el mapa.', 'ruta', 'Estudo a rota no mapa.'),
         x('Hay ____ para todas las edades.', 'rutas', 'Tem rotas para todas as idades.'),
       ],
-      note: 'Na Argentina e no Uruguai, ruta também é a estrada.',
     }),
     s('paso', 'noun', {
       definition: 'movimiento del pie al caminar',

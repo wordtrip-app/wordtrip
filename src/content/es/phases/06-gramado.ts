@@ -23,7 +23,6 @@ export const phase06: Phase = {
         x('Las casas de aquí ____ de cuento.', 'parecen', 'As casas daqui parecem de conto de fadas.'),
         x('Tú ____ cansada, Inés. ¿Estás bien?', 'pareces', 'Você parece cansada, Inés. Está tudo bem?'),
       ],
-      note: '¿Qué te parece? = o que você acha? Me parece bien = acho bom.',
     }),
     s('quedar', 'verb', {
       definition: 'estar en un lugar o seguir en él; también, haber todavía',
@@ -34,7 +33,6 @@ export const phase06: Phase = {
         x('Solo ____ dos entradas para el teatro.', 'quedan', 'Só sobram duas entradas para o teatro.'),
         x('Yo me ____ en casa cuando nieva.', 'quedo', 'Eu fico em casa quando neva.'),
       ],
-      note: 'Combinar um encontro também é quedar, na Espanha: ¿quedamos a las ocho?',
     }),
     s('sacar', 'verb', {
       definition: 'llevar algo de dentro hacia fuera',
@@ -46,7 +44,6 @@ export const phase06: Phase = {
         x('El panadero ____ el pan del horno.', 'saca', 'O padeiro tira o pão do forno.'),
         x('¿____ ustedes al perro todos los días?', 'Sacan', 'Vocês levam o cachorro para passear todos os dias?'),
       ],
-      note: 'Tirar foto é sacar una foto. Já tirar, em espanhol, é "jogar fora".',
     }),
     s('preparar', 'verb', {
       definition: 'dejar algo listo para usar o comer',
@@ -67,7 +64,6 @@ export const phase06: Phase = {
         x('Yo ____ un plato nuevo en cada ciudad.', 'pruebo', 'Eu experimento um prato novo em cada cidade.'),
         x('La cocinera ____ la salsa con una cuchara.', 'prueba', 'A cozinheira prova o molho com uma colher.'),
       ],
-      note: 'O o vira ue: pruebo, pruebas, prueba. Provar roupa é probarse: ¿me lo puedo probar?',
     }),
     s('servir', 'verb', {
       definition: 'poner comida o bebida a alguien; también, ser útil',
@@ -78,7 +74,6 @@ export const phase06: Phase = {
         x('Estas botas ya no me ____.', 'sirven', 'Estas botas já não me servem.'),
         x('Yo ____ el vino y tú cortas el pan.', 'sirvo', 'Eu sirvo o vinho e você corta o pão.'),
       ],
-      note: 'O e vira i: sirvo, sirves, sirve. ¿Para qué sirve? = para que serve?',
     }),
     s('llorar', 'verb', {
       definition: 'echar agua por los ojos por tristeza o dolor',
@@ -90,7 +85,6 @@ export const phase06: Phase = {
         x('Yo siempre ____ con las películas de amor.', 'lloro', 'Eu sempre choro com filmes de amor.'),
         x('Los niños ____ el primer día de clase.', 'lloran', 'As crianças choram no primeiro dia de aula.'),
       ],
-      note: 'Ch do português, ll do espanhol: chorar, llorar; chave, llave; chuva, lluvia.',
     }),
     s('reír', 'verb', {
       definition: 'hacer un sonido de alegría cuando algo es gracioso',
@@ -102,7 +96,6 @@ export const phase06: Phase = {
         x('Nosotras ____ sin parar en el tren.', 'reímos', 'Nós rimos sem parar no trem.'),
         x('Me hacen ____ los monos del zoo.', 'reír', 'Os macacos do zoológico me fazem rir.', 'inf'),
       ],
-      note: 'Na fala, quase sempre com pronome: me río, te ríes, se ríe.',
     }),
     s('sentarse', 'verb', {
       definition: 'poner el cuerpo en una silla o un sofá',
@@ -114,7 +107,6 @@ export const phase06: Phase = {
         x('Yo me ____ cerca de la chimenea.', 'siento', 'Eu me sento perto da lareira.'),
         x('¿Nos ____ junto a la ventana?', 'sentamos', 'Vamos nos sentar junto à janela?'),
       ],
-      note: 'Me siento é "eu me sento" e também "eu me sinto" (de sentir). O contexto resolve.',
     }),
     s('tocar', 'verb', {
       definition: 'poner la mano sobre algo; también, hacer música con un instrumento',
@@ -125,7 +117,6 @@ export const phase06: Phase = {
         x('Mi vecina ____ el piano todas las tardes.', 'toca', 'Minha vizinha toca piano todas as tardes.'),
         x('Yo ____ la guitarra en una banda.', 'toco', 'Eu toco violão em uma banda.'),
       ],
-      note: 'Instrumento é tocar, nunca jugar: toco la guitarra. Te toca a ti = é a sua vez.',
     }),
     s('encender', 'verb', {
       definition: 'hacer que una luz, un fuego o un aparato funcione',
@@ -137,7 +128,6 @@ export const phase06: Phase = {
         x('¿Quién ____ las velas del pastel?', 'enciende', 'Quem acende as velas do bolo?'),
         x('No puedo ____ el ordenador.', 'encender', 'Não consigo ligar o computador.', 'inf'),
       ],
-      note: 'Serve para luz e para aparelho. Na América Latina se ouve muito prender: prende la luz.',
     }),
     s('apagar', 'verb', {
       definition: 'hacer que una luz, un fuego o un aparato deje de funcionar',
@@ -149,7 +139,6 @@ export const phase06: Phase = {
         x('Los bomberos ____ el incendio.', 'apagan', 'Os bombeiros apagam o incêndio.'),
         x('____ la televisión y ven a cenar.', 'Apaga', 'Desligue a televisão e venha jantar.', 'i'),
       ],
-      note: 'Apagar o que está escrito é borrar.',
     }),
     s('ese', 'adjective', {
       definition: 'indica algo que está cerca de la persona que escucha',
@@ -160,7 +149,6 @@ export const phase06: Phase = {
         x('____ taza es de mi madre.', 'Esa', 'Essa xícara é da minha mãe.', 'p', { wrong: ['Ese', 'Esos', 'Esas'] }),
         x('Me gustan ____ botas rojas.', 'esas', 'Gosto dessas botas vermelhas.', 'p', { wrong: ['esos', 'esa', 'ese'] }),
       ],
-      note: 'Este (perto de mim), ese (perto de você), aquel (longe dos dois). "Isso" é eso.',
     }),
     s('mío', 'adjective', {
       definition: 'que es de la persona que habla',
@@ -172,7 +160,6 @@ export const phase06: Phase = {
         x('La bufanda verde es ____.', 'mía', 'O cachecol verde é meu.', 'p', { wrong: ['mío', 'mías', 'mi'] }),
         x('Estos guantes no son ____.', 'míos', 'Estas luvas não são minhas.', 'p', { wrong: ['mío', 'mías', 'mis'] }),
       ],
-      note: 'Antes do substantivo é mi (mi casa); depois ou sozinho, mío (la casa es mía).',
     }),
     s('alguno', 'adjective', {
       definition: 'indica una persona o cosa, sin decir cuál',
@@ -184,7 +171,6 @@ export const phase06: Phase = {
         x('____ casas tienen el techo de madera.', 'Algunas', 'Algumas casas têm o telhado de madeira.', 'p', { wrong: ['Algunos', 'Alguna', 'Ninguna'] }),
         x('Tengo ____ amigos en el sur.', 'algunos', 'Tenho alguns amigos no sul.', 'p', { wrong: ['algunas', 'algún', 'ningunos'] }),
       ],
-      note: 'Antes de substantivo masculino, encurta e ganha acento: algún día, algún café.',
     }),
     s('ninguno', 'adjective', {
       definition: 'ni uno solo',
@@ -196,7 +182,6 @@ export const phase06: Phase = {
         x('No conozco ____ canción de esa banda.', 'ninguna', 'Não conheço nenhuma música dessa banda.', 'p', { wrong: ['ningún', 'alguna', 'ninguno'] }),
         x('De los tres abrigos, ____ me gusta.', 'ninguno', 'Dos três casacos, nenhum me agrada.', 'p', { wrong: ['alguno', 'ninguna', 'nada'] }),
       ],
-      note: 'Antes de substantivo masculino, encurta: ningún día. Pessoa sozinha é nadie (ninguém).',
     }),
     s('mientras', 'conjunction', {
       definition: 'al mismo tiempo que otra acción',
@@ -207,7 +192,6 @@ export const phase06: Phase = {
         x('____ tú duermes, yo leo.', 'Mientras', 'Enquanto você dorme, eu leio.', 'p', { wrong: ['Pero', 'Que', 'Ni'] }),
         x('No hables ____ comes.', 'mientras', 'Não fale enquanto come.', 'p', { wrong: ['pero', 'que', 'ni'] }),
       ],
-      note: 'Mientras tanto = enquanto isso.',
     }),
     s('durante', 'preposition', {
       definition: 'en todo el tiempo de algo',
@@ -229,7 +213,6 @@ export const phase06: Phase = {
         x('Mi hermana viene ____ al mercado.', 'conmigo', 'Minha irmã vem comigo ao mercado.', 'p', { wrong: ['yo', 'mí', 'ella'] }),
         x('El perro duerme ____ en el sofá.', 'conmigo', 'O cachorro dorme comigo no sofá.', 'p', { wrong: ['mío', 'yo', 'mí'] }),
       ],
-      note: 'Con + mí e con + ti viram uma palavra: conmigo, contigo. Com os outros é normal: con él, con nosotros.',
     }),
     s('así', 'adverb', {
       definition: 'de esta manera',
@@ -240,7 +223,6 @@ export const phase06: Phase = {
         x('No me hables ____, por favor.', 'así', 'Não fale assim comigo, por favor.'),
         x('¿Se escribe ____, con hache?', 'así', 'Se escreve assim, com agá?'),
       ],
-      note: 'Así es = é isso mesmo. Así que = então, por isso.',
     }),
     s('ahí', 'adverb', {
       definition: 'en un lugar cerca de la persona que escucha',
@@ -251,7 +233,6 @@ export const phase06: Phase = {
         x('¿Qué tienes ____, en la mano?', 'ahí', 'O que você tem aí, na mão?'),
         x('Quédate ____, ya voy.', 'ahí', 'Fique aí, já vou.'),
       ],
-      note: 'Três distâncias: aquí (aqui), ahí (aí), allí (ali). Não confunda com hay (há) nem com ay (ai!).',
     }),
     s('luego', 'adverb', {
       definition: 'un poco más tarde',
@@ -263,7 +244,6 @@ export const phase06: Phase = {
         x('¡Hasta ____, don Pedro!', 'luego', 'Até logo, seu Pedro!'),
         x('Ahora trabajo; ____ te llamo.', 'luego', 'Agora estou trabalhando; depois eu te ligo.'),
       ],
-      note: 'Falso amigo: luego é "depois", não "já, já". O nosso "logo" (em breve) é pronto.',
     }),
     s('arriba', 'adverb', {
       definition: 'en un lugar más alto',
@@ -297,7 +277,6 @@ export const phase06: Phase = {
         x('Tengo las manos ____.', 'frías', 'Estou com as mãos frias.'),
         x('La mañana es ____, pero hace sol.', 'fría', 'A manhã é fria, mas faz sol.'),
       ],
-      note: 'Tengo frío = estou com frio. Hace frío = está frio (o tempo).',
     }),
     s('caliente', 'adjective', {
       definition: 'con temperatura alta',
@@ -309,7 +288,6 @@ export const phase06: Phase = {
         x('Las papas están muy ____.', 'calientes', 'As batatas estão muito quentes.'),
         x('En la sierra tomamos sopa ____.', 'caliente', 'Na serra tomamos sopa quente.'),
       ],
-      note: 'Para o tempo, diga hace calor. Estoy caliente tem duplo sentido: "estou com calor" é tengo calor.',
     }),
     s('dulce', 'adjective', {
       definition: 'con sabor a azúcar',
@@ -321,7 +299,6 @@ export const phase06: Phase = {
         x('Me gustan las naranjas ____.', 'dulces', 'Gosto de laranjas doces.'),
         x('Tu abuela tiene una voz muy ____.', 'dulce', 'Sua avó tem uma voz muito doce.'),
       ],
-      note: 'Como substantivo, un dulce é "um doce". Dulce de leche se diz igual.',
     }),
     s('lleno', 'adjective', {
       definition: 'sin espacio para nada más',
@@ -343,7 +320,6 @@ export const phase06: Phase = {
         x('Las manzanas ____ son para el pastel.', 'rojas', 'As maçãs vermelhas são para o bolo.'),
         x('El semáforo está en ____.', 'rojo', 'O semáforo está vermelho.'),
       ],
-      note: 'Falso amigo: rojo é vermelho. A cor roxa é morado.',
     }),
     s('verde', 'adjective', {
       definition: 'del color de la hierba',
@@ -375,7 +351,6 @@ export const phase06: Phase = {
         x('Es un hombre ____, pero vive solo.', 'rico', 'É um homem rico, mas mora sozinho.'),
         x('Las empanadas de mi suegra son muy ____.', 'ricas', 'As empanadas da minha sogra são muito gostosas.'),
       ],
-      note: 'Para comida é "gostoso": ¡qué rico! Dizer isso de uma pessoa soa vulgar.',
     }),
     s('invierno', 'noun', {
       definition: 'la estación más fría del año',
@@ -417,7 +392,6 @@ export const phase06: Phase = {
         x('Necesito ____ de invierno.', 'ropa', 'Preciso de roupa de inverno.'),
         x('Toda mi ____ cabe en una maleta.', 'ropa', 'Toda a minha roupa cabe em uma mala.'),
       ],
-      note: 'É sempre singular: la ropa es bonita. Roupa íntima é ropa interior.',
     }),
     s('abrigo', 'noun', {
       definition: 'prenda larga y gruesa contra el frío',
@@ -438,7 +412,6 @@ export const phase06: Phase = {
         x('Reservo una ____ para dos.', 'mesa', 'Reservo uma mesa para dois.'),
         x('Las ____ de la terraza están ocupadas.', 'mesas', 'As mesas da varanda estão ocupadas.'),
       ],
-      note: 'Poner la mesa = pôr a mesa.',
     }),
     s('silla', 'noun', {
       definition: 'mueble para una persona, con patas y respaldo',
@@ -479,7 +452,6 @@ export const phase06: Phase = {
         x('La ____ está en la nevera.', 'leche', 'O leite está na geladeira.'),
         x('El queso se hace con ____.', 'leche', 'O queijo se faz com leite.'),
       ],
-      note: 'É feminina: la leche. Leite quente é leche caliente.',
     }),
     s('azúcar', 'noun', {
       definition: 'polvo blanco que endulza el café',
@@ -500,7 +472,6 @@ export const phase06: Phase = {
         x('Los ____ están debajo del árbol.', 'regalos', 'Os presentes estão embaixo da árvore.'),
         x('Este reloj es un ____ de mi abuelo.', 'regalo', 'Este relógio é um presente do meu avô.'),
       ],
-      note: 'O verbo é regalar (dar de presente): te regalo mi libro.',
     }),
     s('ventana', 'noun', {
       definition: 'hueco con cristal en una pared',
@@ -511,7 +482,6 @@ export const phase06: Phase = {
         x('Las ____ del tren están sucias.', 'ventanas', 'As janelas do trem estão sujas.'),
         x('Quiero un asiento junto a la ____.', 'ventana', 'Quero um assento junto à janela.'),
       ],
-      note: 'No avião e no carro, o mais comum é ventanilla.',
     }),
     s('fuego', 'noun', {
       definition: 'luz y calor de algo que se quema',
@@ -522,7 +492,6 @@ export const phase06: Phase = {
         x('El ____ de la chimenea calienta la sala.', 'fuego', 'O fogo da lareira aquece a sala.'),
         x('No juegues con ____.', 'fuego', 'Não brinque com fogo.'),
       ],
-      note: 'Fogos de artifício são fuegos artificiales.',
     }),
     s('árbol', 'noun', {
       definition: 'planta alta con tronco y ramas',
@@ -533,7 +502,6 @@ export const phase06: Phase = {
         x('En otoño los ____ pierden las hojas.', 'árboles', 'No outono as árvores perdem as folhas.'),
         x('Los niños suben al ____.', 'árbol', 'As crianças sobem na árvore.'),
       ],
-      note: 'É masculino em espanhol: el árbol, los árboles.',
     }),
     s('flor', 'noun', {
       definition: 'parte bonita y de colores de una planta',
@@ -544,7 +512,6 @@ export const phase06: Phase = {
         x('El jardín está lleno de ____.', 'flores', 'O jardim está cheio de flores.'),
         x('Esta ____ huele muy bien.', 'flor', 'Esta flor cheira muito bem.'),
       ],
-      note: 'La flor é feminina, mas el color (a cor) é masculino: el color de la flor.',
     }),
     s('cena', 'noun', {
       definition: 'comida de la noche',
@@ -555,7 +522,6 @@ export const phase06: Phase = {
         x('Después de la ____ jugamos a las cartas.', 'cena', 'Depois do jantar jogamos cartas.'),
         x('Las ____ de Navidad duran horas.', 'cenas', 'Os jantares de Natal duram horas.'),
       ],
-      note: 'Falso amigo: cena é o jantar. A cena de filme é escena. O verbo é cenar.',
     }),
     s('taza', 'noun', {
       definition: 'recipiente con asa para tomar café',
@@ -566,7 +532,6 @@ export const phase06: Phase = {
         x('Mi ____ favorita tiene un gato.', 'taza', 'Minha xícara favorita tem um gato.'),
         x('Lava las ____ del desayuno.', 'tazas', 'Lave as xícaras do café da manhã.', 'i'),
       ],
-      note: 'Falso amigo: taza é xícara; a taça de vinho é copa, e o copo é vaso.',
     }),
   ],
 }

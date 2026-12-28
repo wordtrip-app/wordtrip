@@ -29,7 +29,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
   Final: Madri (79), **Toledo (80)** e o Chefão Final **Dom Quixote e Sancho Pança**.
 - **Variante:** espanhol latino-americano neutro como base. No último trecho (Espanha) entra o
   `vosotros`, só para reconhecer; o `vos` é explicado na Argentina e no Uruguai. Palavra comum num
-  país e ofensiva em outro (coger, concha) leva aviso na nota do card.
+  país e ofensiva em outro (coger, concha) leva aviso na 💬 Explicação ou na nota do card.
 - **Personagens:** 12 por curso, mais 3 cachorros e 3 gatos, com as histórias ajustadas à viagem
   (campo `trip` em `game/traveler.ts`). Estados Unidos: Beto, Davi, Rafa, Lucas, Gabriel, Júnior,
   Lara, Bia, Mei, Jéssica, Luana, Dora; Caramelo, Thor, Luna; Mia, Simba, Tim Maia. Espanha: Kenji,
@@ -78,6 +78,7 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 | `journey.ts` | as 80 cidades; `SHIPPED` diz quantas de cada trecho já têm palavras |
 | `stories.ts` | chefão e curiosidade (pt/es) de cada cidade, fiscais das Aduanas, Chefão Final |
 | `phases/NN-*.ts` | as 50 palavras de cada cidade, com `spanishSense('B1')` (o nível) e `x(...)` de `helpers.ts` |
+| `explanations/a1-NN.ts`, `a2-NN.ts` | 💬 Explicação dos cards, por id do sentido; um arquivo por cidade, ligado em `explanations/index.ts` |
 | `phrases/<nível>-<cidade>.ts` | frases do dia a dia, mini-diálogos e conversas do chefão (a partir da cidade 22) |
 | `packs/<pacote>.ts` | os pacotes da lojinha, com `packWords(...)` e `passage(...)` de `packs/helpers.ts` |
 | `wildcards/<verbo>.ts` | os 8 desafios das Palavras-coringa, com `wild(...)` e `fromRoute(...)` de `wildcards/helpers.ts` |
@@ -91,7 +92,8 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
   Duas palavras que só diferem no acento (dónde e donde, quién e quien) dividem o id: a segunda leva `n: 2`.
 - **Card:** definição simples em espanhol (sem a resposta nem um sinônimo dela), tradução, 3 frases em
   pessoas ou formas diferentes, sinônimos e antônimo com a tradução, `gender` nos substantivos,
-  `english`, e uma nota curta quando há falso amigo, som ou regra que engana o brasileiro.
+  `english`, e a 💬 Explicação (abaixo). Os cards que ainda não têm Explicação levam uma nota curta (`note`) quando há falso amigo,
+  som ou regra que engana o brasileiro.
 - **Tempos das frases** (último valor do `x`): presente, `pp` pretérito, `im` imperfecto, `pf` pretérito
   perfecto, `f` futuro, `i` imperativo, `inf` infinitivo,
   `s` subjuntivo, `c` condicional. O A1 usa presente e pretérito; o A2 mistura os seis primeiros; o B1 começa o
@@ -107,6 +109,20 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Verbo novo** (mesmo só como sinônimo) entra em `VERBS`, em `verbs.ts`; `{}` se for regular. O subjuntivo sai
   do presente; só escreva `subjuntivo` à mão quando ele fugir disso (sea, vaya, reúna).
 - **Substantivo sem plural usado** (gasolina, soledad) entra em `COLLECTIVE`, em `forms.ts`.
+
+### 💬 Explicação
+
+Está em todas as palavras e frases do dia a dia das **cidades 1 a 24** (A1 e A2). Segue o formato do inglês
+([08-conteudo.md](08-conteudo.md)): `why(ideia, block?)`, num arquivo por cidade.
+
+- **Uma ideia** de uma ou duas frases (até 170 letras) em todo card. **No máximo um quadro**, com 2 ou 3 exemplos, só onde a
+  palavra engana ou precisa ser ouvida (cerca de metade dos cards no A1 e 20% no A2).
+- **Ordem do que explicar:** falso amigo; palavra ofensiva em algum país (com ⚠️); gênero trocado; verbo que muda; som; grafia.
+- **Palavra igual ao português** nunca recebe "é igual" e só: ela ganha uma combinação comum, a família da palavra, o som
+  ou o nome em outro país.
+- **Exemplos do quadro** são diferentes das 3 frases do card. O IPA deles sai da grafia (`ipa.ts`), no sotaque escolhido:
+  não há tabela para gerar.
+- **A Explicação ocupa o lugar da `note`:** nenhum card usa as duas (`explanations/explanations.test.ts` confere).
 
 ### Frases, mini-diálogos e conversas do chefão
 
@@ -274,6 +290,6 @@ cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.t
 
 ## O que falta
 
-imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
+💬 Explicação nas cidades 25 a 80, na lojinha e nas Palavras-coringa · imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
 e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
 idioma certo, quando o espanhol for liberado.

@@ -35,7 +35,6 @@ export const phase09: Phase = {
         x('Mi bebé se ____ tres veces por noche.', 'despierta', 'Meu bebê acorda três vezes por noite.'),
         x('¿A qué hora te ____ tú?', 'despiertas', 'A que horas você acorda?'),
       ],
-      note: 'Primeiro despertarse (abrir os olhos), depois levantarse (sair da cama). Recordar é lembrar.',
     }),
     s('levantarse', 'verb', {
       definition: 'salir de la cama o de la silla',
@@ -58,7 +57,6 @@ export const phase09: Phase = {
         x('Yo me ____ tarde los viernes.', 'acuesto', 'Eu me deito tarde às sextas.'),
         x('El perro se ____ a mis pies.', 'acuesta', 'O cachorro se deita aos meus pés.'),
       ],
-      note: 'O o vira ue: me acuesto, te acuestas, se acuesta.',
     }),
     s('lavar', 'verb', {
       definition: 'quitar la suciedad con agua',
@@ -69,7 +67,6 @@ export const phase09: Phase = {
         x('Mi vecino ____ el coche los domingos.', 'lava', 'Meu vizinho lava o carro aos domingos.'),
         x('____ la fruta antes de comerla.', 'Lava', 'Lave a fruta antes de comê-la.', 'i'),
       ],
-      note: 'No próprio corpo, com pronome: me lavo las manos, me lavo los dientes (escovo os dentes).',
     }),
     s('doler', 'verb', {
       definition: 'sentir una molestia fuerte en una parte del cuerpo',
@@ -80,7 +77,6 @@ export const phase09: Phase = {
         x('¿Te ____ los pies de tanto caminar?', 'duelen', 'Seus pés doem de tanto andar?'),
         x('Esta inyección no va a ____.', 'doler', 'Esta injeção não vai doer.', 'inf'),
       ],
-      note: 'Funciona como gustar: me duele la mano, me duelen las manos.',
     }),
     s('respirar', 'verb', {
       definition: 'tomar aire y soltarlo',
@@ -111,7 +107,6 @@ export const phase09: Phase = {
         x('Yo ____ las plantas de mi vecina.', 'cuido', 'Eu cuido das plantas da minha vizinha.'),
         x('Ellos ____ de sus nietos por la tarde.', 'cuidan', 'Eles cuidam dos netos à tarde.'),
       ],
-      note: '¡Cuídate! = se cuida!',
     }),
     s('mejorar', 'verb', {
       definition: 'estar o hacer algo cada vez más bien',
@@ -177,7 +172,6 @@ export const phase09: Phase = {
         x('Comemos ____ de un árbol.', 'debajo', 'Almoçamos embaixo de uma árvore.'),
         x('¿Qué hay ____ de esa piedra?', 'debajo', 'O que tem embaixo dessa pedra?'),
       ],
-      note: 'Debajo de (embaixo de) indica o lugar exato; abajo é "lá embaixo", sem de.',
     }),
     s('enseguida', 'adverb', {
       definition: 'en muy poco tiempo, sin esperar',
@@ -189,7 +183,6 @@ export const phase09: Phase = {
         x('El médico viene ____.', 'enseguida', 'O médico já vem.'),
         x('Se acuesta y ____ se duerme.', 'enseguida', 'Deita-se e dorme na mesma hora.'),
       ],
-      note: 'Falso amigo: não é "em seguida" (depois), é "já, já, na mesma hora".',
     }),
     s('apenas', 'adverb', {
       definition: 'casi no',
@@ -200,7 +193,6 @@ export const phase09: Phase = {
         x('Anoche ____ dormí dos horas.', 'apenas', 'Ontem à noite mal dormi duas horas.', 'pp'),
         x('Con esta niebla ____ se ve el camino.', 'apenas', 'Com esta neblina mal se vê o caminho.'),
       ],
-      note: 'Falso amigo: "apenas" (somente) é solo. Apenas é "mal, quase não".',
     }),
     s('adelante', 'adverb', {
       definition: 'hacia el frente',
@@ -212,7 +204,6 @@ export const phase09: Phase = {
         x('Siga ____ hasta el semáforo.', 'adelante', 'Siga em frente até o semáforo.'),
         x('Más ____ hay una gasolinera.', 'adelante', 'Mais adiante tem um posto de gasolina.'),
       ],
-      note: '¡Adelante! = pode entrar!',
     }),
     s('enfermo', 'adjective', {
       definition: 'que no tiene buena salud',
@@ -256,7 +247,6 @@ export const phase09: Phase = {
         x('Las tardes aquí son muy ____.', 'tranquilas', 'As tardes aqui são muito tranquilas.'),
         x('____, hombre, no pasa nada.', 'Tranquilo', 'Calma, rapaz, não foi nada.'),
       ],
-      note: '¡Tranquilo! ou ¡tranquila!, sozinho, é "calma!".',
     }),
     s('limpio', 'adjective', {
       definition: 'sin manchas ni polvo',
@@ -312,7 +302,6 @@ export const phase09: Phase = {
         x('La señal del teléfono es muy ____.', 'débil', 'O sinal do telefone é muito fraco.'),
         x('Tiene los huesos ____.', 'débiles', 'Tem os ossos fracos.'),
       ],
-      note: 'Falso amigo: flaco parece "fraco", mas é "magro".',
     }),
     s('grave', 'adjective', {
       definition: 'muy serio, con peligro',
@@ -333,7 +322,6 @@ export const phase09: Phase = {
         x('Mi abuela tiene buena ____.', 'salud', 'Minha avó tem boa saúde.'),
         x('Primero la ____, después el trabajo.', 'salud', 'Primeiro a saúde, depois o trabalho.'),
       ],
-      note: '¡Salud! se diz no brinde e também quando alguém espirra.',
     }),
     s('médico', 'noun', {
       definition: 'persona que trata a los enfermos',
@@ -386,7 +374,6 @@ export const phase09: Phase = {
         x('El baño caliente quita los ____.', 'dolores', 'O banho quente tira as dores.'),
         x('¿Dónde siente el ____?', 'dolor', 'Onde o senhor sente a dor?'),
       ],
-      note: 'É masculino em espanhol: el dolor. O mesmo com el color (a cor).',
     }),
     s('sangre', 'noun', {
       definition: 'líquido rojo que corre por el cuerpo',
@@ -397,7 +384,6 @@ export const phase09: Phase = {
         x('Mañana me sacan ____ para un análisis.', 'sangre', 'Amanhã tiram o meu sangue para um exame.'),
         x('La ____ lleva el oxígeno.', 'sangre', 'O sangue leva o oxigênio.'),
       ],
-      note: 'É feminina em espanhol: la sangre.',
     }),
     s('brazo', 'noun', {
       definition: 'parte del cuerpo entre el hombro y la mano',
@@ -418,7 +404,6 @@ export const phase09: Phase = {
         x('Tiene la ____ rota.', 'pierna', 'Está com a perna quebrada.'),
         x('El flamenco duerme sobre una ____.', 'pierna', 'O flamingo dorme sobre uma perna.'),
       ],
-      note: 'Perna de animal ou de mesa é pata.',
     }),
     s('pie', 'noun', {
       definition: 'parte del cuerpo que ponemos en el suelo',
@@ -429,7 +414,6 @@ export const phase09: Phase = {
         x('Me duele el ____ izquierdo.', 'pie', 'Meu pé esquerdo está doendo.'),
         x('Mete los ____ en el agua caliente.', 'pies', 'Coloque os pés na água quente.'),
       ],
-      note: 'A pie = a pé. De pie = em pé.',
     }),
     s('espalda', 'noun', {
       definition: 'parte de atrás del cuerpo, del cuello a la cintura',
@@ -440,7 +424,6 @@ export const phase09: Phase = {
         x('Lleva una mochila en la ____.', 'espalda', 'Leva uma mochila nas costas.'),
         x('El masaje es para las ____ cansadas.', 'espaldas', 'A massagem é para as costas cansadas.'),
       ],
-      note: 'Falso amigo: não é "espada" nem "espádua". E é singular: me duele la espalda.',
     }),
     s('dedo', 'noun', {
       definition: 'cada una de las cinco partes finales de la mano',
@@ -471,7 +454,6 @@ export const phase09: Phase = {
         x('Se rompió la ____ en un partido.', 'nariz', 'Quebrou o nariz em um jogo.', 'pp'),
         x('En la obra llevan ____ de payaso.', 'narices', 'Na peça usam narizes de palhaço.'),
       ],
-      note: 'É feminina em espanhol: la nariz. Plural: narices.',
     }),
     s('oreja', 'noun', {
       definition: 'cada una de las dos partes de la cabeza por donde entra el sonido',
@@ -482,7 +464,6 @@ export const phase09: Phase = {
         x('Lleva un pendiente en la ____.', 'oreja', 'Usa um brinco na orelha.'),
         x('El perro levanta una ____.', 'oreja', 'O cachorro levanta uma orelha.'),
       ],
-      note: 'Orelha é oreja; o ouvido (de dentro) é oído. Olha o lh virando j: olho, ojo; orelha, oreja.',
     }),
     s('cara', 'noun', {
       definition: 'parte de delante de la cabeza',
@@ -494,7 +475,6 @@ export const phase09: Phase = {
         x('Todos tienen ____ de sueño.', 'cara', 'Todos estão com cara de sono.'),
         x('Dibuja ____ en las piedras.', 'caras', 'Desenha rostos nas pedras.'),
       ],
-      note: 'Em espanhol, cara não é informal: é a palavra normal para "rosto".',
     }),
     s('pelo', 'noun', {
       definition: 'lo que crece en la cabeza y peinamos',
@@ -536,7 +516,6 @@ export const phase09: Phase = {
         x('Me doy un ____ en las termas.', 'baño', 'Tomo um banho nas termas.'),
         x('La casa tiene dos ____.', 'baños', 'A casa tem dois banheiros.'),
       ],
-      note: 'Na Espanha, em lugar público, também se diz servicio ou aseo. Banho de chuveiro é ducha.',
     }),
     s('jabón', 'noun', {
       definition: 'lo que usamos con agua para lavarnos',
@@ -557,7 +536,6 @@ export const phase09: Phase = {
         x('Las ____ están en el armario.', 'toallas', 'As toalhas estão no armário.'),
         x('Pongo la ____ en la arena.', 'toalla', 'Coloco a toalha na areia.'),
       ],
-      note: 'A toalha de mesa é mantel.',
     }),
   ],
 }
