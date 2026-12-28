@@ -64,7 +64,6 @@ export const phase42: Phase = {
         x('Las ____ están en el cajón.', 'camisetas', 'As camisetas estão na gaveta.'),
         x('Duerme con una ____ vieja.', 'camiseta', 'Dorme com uma camiseta velha.'),
       ],
-      note: 'Playera no México, polera no Chile, remera na Argentina, franela na Venezuela.',
     }),
     s('chaqueta', 'noun', {
       definition: 'ropa con mangas que se lleva encima',
@@ -75,7 +74,6 @@ export const phase42: Phase = {
         x('Olvidé la ____ en la lancha.', 'chaqueta', 'Esqueci a jaqueta na lancha.', 'pp'),
         x('Las ____ de aquí son de lana.', 'chaquetas', 'As jaquetas daqui são de lã.'),
       ],
-      note: 'Chaqueta é palavra feia no México: lá diga chamarra. Na Argentina, campera.',
     }),
     s('corbata', 'noun', {
       definition: 'tela larga que se lleva al cuello con la camisa',
@@ -96,7 +94,6 @@ export const phase42: Phase = {
         x('Con ____ no subo al volcán.', 'tacones', 'De salto eu não subo o vulcão.'),
         x('Baila con zapatos de ____.', 'tacón', 'Dança com sapatos de salto.'),
       ],
-      note: 'Falso amigo: salto é "pulo".',
     }),
     s('pañuelo', 'noun', {
       definition: 'tela cuadrada para la nariz, la cabeza o el cuello',
@@ -117,7 +114,6 @@ export const phase42: Phase = {
         x('Los ____ son de lana.', 'gorros', 'Os gorros são de lã.'),
         x('Con este ____ parezco mi abuelo.', 'gorro', 'Com este gorro eu pareço o meu avô.'),
       ],
-      note: 'O boné é gorra. E de gorra (Espanha) = de graça.',
     }),
     s('uniforme', 'noun', {
       definition: 'ropa igual para todos en un trabajo o escuela',
@@ -138,7 +134,6 @@ export const phase42: Phase = {
         x('Se subió las ____ y empezó.', 'mangas', 'Arregaçou as mangas e começou.', 'pp'),
         x('Busco una camisa de ____ corta.', 'manga', 'Procuro uma camisa de manga curta.'),
       ],
-      note: 'A fruta manga é mango.',
     }),
     s('cartera', 'noun', {
       definition: 'objeto para llevar el dinero en el bolsillo',
@@ -149,7 +144,6 @@ export const phase42: Phase = {
         x('La ____ es de cuero.', 'cartera', 'A carteira é de couro.'),
         x('Las ____ están en oferta.', 'carteras', 'As carteiras estão em oferta.'),
       ],
-      note: 'Em boa parte da América do Sul, cartera é a bolsa feminina; a carteira é billetera.',
     }),
     s('joya', 'noun', {
       definition: 'adorno de oro, plata o piedras valiosas',
@@ -170,7 +164,6 @@ export const phase42: Phase = {
         x('No hay mi ____.', 'talla', 'Não tem o meu tamanho.'),
         x('Las ____ son pequeñas aquí.', 'tallas', 'Os tamanhos são pequenos aqui.'),
       ],
-      note: 'Para sapatos, número; na Argentina, talle.',
     }),
     s('moda', 'noun', {
       definition: 'lo que se usa mucho en un momento',
@@ -211,7 +204,6 @@ export const phase42: Phase = {
         x('¿Dónde están las ____?', 'tijeras', 'Onde está a tesoura?'),
         x('Estas ____ no cortan nada.', 'tijeras', 'Esta tesoura não corta nada.'),
       ],
-      note: 'Quase sempre no plural: unas tijeras = uma tesoura.',
     }),
     s('diseño', 'noun', {
       definition: 'forma y dibujo que se piensa para algo',
@@ -222,7 +214,6 @@ export const phase42: Phase = {
         x('Estudia ____ en la capital.', 'diseño', 'Estuda design na capital.'),
         x('Los ____ cambian en cada pueblo.', 'diseños', 'Os desenhos mudam em cada povoado.'),
       ],
-      note: 'O desenho a lápis é dibujo; diseño é o projeto, o "design".',
     }),
     s('modelo', 'noun', {
       definition: 'ejemplo para copiar; también, versión de un producto',
@@ -243,7 +234,6 @@ export const phase42: Phase = {
         x('Es ropa de buena ____.', 'calidad', 'É roupa de boa qualidade.'),
         x('Hay dos ____ de lana.', 'calidades', 'Há duas qualidades de lã.'),
       ],
-      note: 'Qualidade de uma pessoa (virtude) é cualidad.',
     }),
     s('marca', 'noun', {
       definition: 'nombre de un producto; también, señal sobre algo',
@@ -306,7 +296,6 @@ export const phase42: Phase = {
         x('Las ____ subieron en Navidad.', 'ventas', 'As vendas subiram no Natal.', 'pp'),
         x('Vive de la ____ de tejidos.', 'venta', 'Vive da venda de tecidos.'),
       ],
-      note: 'Falso amigo: a venda dos olhos é venda; vender algo é venta.',
     }),
     s('factura', 'noun', {
       definition: 'documento con lo que hay que pagar',
@@ -317,7 +306,6 @@ export const phase42: Phase = {
         x('Llegó la ____ de la luz.', 'factura', 'Chegou a conta de luz.', 'pp'),
         x('Guarda todas las ____.', 'facturas', 'Guarda todas as notas fiscais.'),
       ],
-      note: 'Na Argentina, facturas são também os docinhos de padaria.',
     }),
     s('artesano', 'noun', {
       definition: 'persona que hace objetos a mano',
@@ -348,7 +336,6 @@ export const phase42: Phase = {
         x('____ colores muy vivos.', 'Combinan', 'Combinam cores muito vivas.'),
         x('____ la falda con una camisa blanca.', 'Combiné', 'Combinei a saia com uma camisa branca.', 'pp'),
       ],
-      note: 'Combinar um encontro é quedar: quedamos a las ocho.',
     }),
     s('ajustar', 'verb', {
       definition: 'cambiar un poco algo para que quede bien',
@@ -379,7 +366,6 @@ export const phase42: Phase = {
         x('No me hace ____.', 'caso', 'Ele não me dá atenção.'),
         x('Son ____ muy diferentes.', 'casos', 'São casos muito diferentes.'),
       ],
-      note: 'Hacer caso = dar atenção, obedecer: hazme caso (me escute).',
     }),
     s('diseñar', 'verb', {
       definition: 'pensar y dibujar cómo va a ser algo',
@@ -441,7 +427,6 @@ export const phase42: Phase = {
         x('No le ____ a tu hermano.', 'pegues', 'Não bata no seu irmão.', 's'),
         x('Me ____ la gripe.', 'pegó', 'Ele me passou a gripe.', 'pp'),
       ],
-      note: 'Falso amigo: "pegar um copo" é coger (Espanha) ou agarrar/tomar (América).',
     }),
     s('imitar', 'verb', {
       definition: 'hacer lo mismo que otro',

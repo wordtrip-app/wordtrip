@@ -43,7 +43,6 @@ export const phase45: Phase = {
         x('Los ____ se llenan de velas.', 'cementerios', 'Os cemitérios se enchem de velas.'),
         x('El ____ está detrás de la iglesia.', 'cementerio', 'O cemitério fica atrás da igreja.'),
       ],
-      note: 'No México também se diz panteón.',
     }),
     s('altar', 'noun', {
       definition: 'mesa especial en una iglesia o para recordar a alguien',
@@ -389,7 +388,6 @@ export const phase45: Phase = {
         x('Oaxaca es una ciudad ____.', 'mágica', 'Oaxaca é uma cidade mágica.'),
         x('No hay palabras ____.', 'mágicas', 'Não há palavras mágicas.'),
       ],
-      note: 'O mágico do circo é mago.',
     }),
     s('espantoso', 'adjective', {
       definition: 'que da miedo; muy malo o muy feo',

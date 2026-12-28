@@ -31,7 +31,6 @@ export const roatanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Todos com o tanque nas costas, na beira do barco.',
       translationPt: 'Prontos?', english: 'Ready?', topics: ['communication'],
       example: { text: 'Vamos a saltar. ¿____?', answer: 'Listos', wrong: ['Lentos', 'Listones', 'Prontos'], pt: 'Vamos pular. Prontos?' },
-      note: 'Pronto em espanhol é "logo, em breve": hasta pronto. Para "pronto", listo.',
     }),
     p('Es la primera vez que', {
       definition: 'expresión para algo nuevo para ti',
@@ -56,7 +55,6 @@ export const roatanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você procura um lugar raso para treinar.',
       translationPt: 'Raso', english: 'Shallow', topics: ['nature', 'descriptions'],
       example: { text: 'Aquí hacemos pie: es poco ____.', answer: 'profundo', wrong: ['profunda', 'profundidad', 'fundo'], pt: 'Aqui dá pé: é raso.' },
-      note: 'Espanhol não tem uma palavra comum para "raso" em água: diz-se poco profundo.',
     }),
     p('Lo lograste', {
       definition: 'lo que dices a alguien que tuvo éxito',

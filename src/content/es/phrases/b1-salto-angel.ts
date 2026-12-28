@@ -13,14 +13,12 @@ export const saltoAngelTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> 
       definitionPt: 'Seu amigo pisa numa pedra lisa do rio.',
       translationPt: 'Tenha cuidado!', english: 'Be careful', topics: ['health', 'communication'],
       example: { text: 'Esa piedra se mueve. ¡Ten ____!', answer: 'cuidado', wrong: ['cuida', 'cuidar', 'atento'], pt: 'Essa pedra se mexe. Tenha cuidado!' },
-      note: 'O verbo é tener: tener cuidado. Só ¡cuidado! também vale.',
     }),
     p('No te preocupes', {
       definition: 'lo que dices para que alguien esté tranquilo',
       definitionPt: 'Sua amiga está nervosa por causa da chuva.',
       translationPt: 'Não se preocupe', english: 'Don\'t worry', topics: ['communication', 'feelings'],
       example: { text: 'El guía conoce el camino. No te ____.', answer: 'preocupes', wrong: ['preocupas', 'preocupa', 'preocupado'], pt: 'O guia conhece o caminho. Não se preocupe.' },
-      note: 'Ordem negativa em espanhol vai no subjuntivo: no te preocupes, no corras.',
     }),
     p('Estoy muerto de miedo', {
       definition: 'lo que dices cuando algo te da pánico',
@@ -57,14 +55,12 @@ export const saltoAngelTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> 
       definitionPt: 'Você ficou olhando a cascata e perdeu a hora.',
       translationPt: 'Perdi a hora', english: 'I lost track of time', topics: ['time'],
       example: { text: 'Perdón, se me hizo ____.', answer: 'tarde', wrong: ['tardes', 'tarda', 'tardar'], pt: 'Desculpe, perdi a hora.' },
-      note: 'Se me + verbo tira a culpa de quem fala: se me hizo tarde, se me cayó, se me olvidó.',
     }),
     p('¡Qué paisaje!', {
       definition: 'lo que dices delante de una naturaleza muy bella',
       definitionPt: 'A neblina se abre e aparece a montanha.',
       translationPt: 'Que paisagem!', english: 'What a landscape', topics: ['nature', 'feelings'],
       example: { text: 'Selva, río y montañas. ¡Qué ____!', answer: 'paisaje', wrong: ['pasaje', 'país', 'pasajes'], pt: 'Selva, rio e montanhas. Que paisagem!' },
-      note: 'Pasaje é passagem (bilhete); paisaje é paisagem.',
     }),
     p('Tranquilo, yo te ayudo', {
       definition: 'lo que dices para dar apoyo a alguien nervioso',

@@ -13,7 +13,6 @@ export const antiguaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'A professora falou rápido demais.',
       translationPt: 'Pode repetir?', english: 'Can you say that again?', topics: ['communication'],
       example: { text: 'No te oí. ¿Puedes ____?', answer: 'repetirlo', wrong: ['repítelo', 'repetido', 'repite'], pt: 'Não ouvi você. Pode repetir?' },
-      note: 'Com infinitivo, o pronome cola no fim: repetirlo, decirme, ayudarte.',
     }),
     p('Más despacio, por favor', {
       definition: 'lo que dices cuando alguien habla demasiado rápido',
@@ -50,7 +49,6 @@ export const antiguaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Seu espanhol já flui um pouco mais.',
       translationPt: 'Estou melhorando', english: 'I\'m getting better', topics: ['communication', 'feelings'],
       example: { text: 'Todavía cometo errores, pero voy ____.', answer: 'mejorando', wrong: ['mejorado', 'mejorar', 'mejor'], pt: 'Ainda cometo erros, mas estou melhorando.' },
-      note: 'Ir + gerúndio mostra algo aos poucos: voy aprendiendo, va creciendo.',
     }),
     p('Se aprende haciendo', {
       definition: 'expresión sobre la importancia de la práctica',
@@ -63,7 +61,6 @@ export const antiguaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'A prova é amanhã e o seu amigo vê televisão.',
       translationPt: 'Se liga, mexa-se', english: 'Get your act together', topics: ['communication'],
       example: { text: 'El examen es mañana. ¡Ponte las ____!', answer: 'pilas', wrong: ['pila', 'pilotos', 'pelos'], pt: 'A prova é amanhã. Mexa-se!' },
-      note: 'Pilas são as pilhas: "ponha as pilhas" e comece a funcionar.',
     }),
     p('Tiene razón', {
       definition: 'lo que dices cuando otra persona dijo la verdad',

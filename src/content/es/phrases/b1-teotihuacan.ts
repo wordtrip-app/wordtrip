@@ -19,7 +19,6 @@ export const teotihuacanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'A cidade era rica e, mesmo assim, ficou vazia.',
       translationPt: 'No entanto', english: 'However', topics: ['communication'],
       example: { text: 'Era una ciudad rica; sin ____, quedó vacía.', answer: 'embargo', wrong: ['embarque', 'cambio', 'ambargo'], pt: 'Era uma cidade rica; no entanto, ficou vazia.' },
-      note: 'Mais formal que pero. Muito usada em textos e debates.',
     }),
     p('Por lo tanto', {
       definition: 'expresión para llegar a una conclusión',
@@ -44,14 +43,12 @@ export const teotihuacanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'Lá de cima você percebe que a rua não é reta.',
       translationPt: 'Perceber', english: 'To realize', topics: ['communication'],
       example: { text: 'Me di ____ de mi error muy tarde.', answer: 'cuenta', wrong: ['cuento', 'conta', 'cuentas'], pt: 'Percebi o meu erro muito tarde.' },
-      note: 'Realizar em espanhol é fazer ou cumprir (um sonho), nunca perceber.',
     }),
     p('No tiene nada que ver', {
       definition: 'lo que dices cuando dos cosas son completamente diferentes',
       definitionPt: 'Alguém mistura os maias com esta cidade.',
       translationPt: 'Não tem nada a ver', english: 'It has nothing to do with it', topics: ['communication'],
       example: { text: 'Eso no tiene nada que ____ con el agua.', answer: 'ver', wrong: ['vez', 'veo', 'viendo'], pt: 'Isso não tem nada a ver com a água.' },
-      note: 'É que ver, e não "a ver". A ver é "vamos ver".',
     }),
     p('Por si fuera poco', {
       definition: 'expresión para añadir algo más, casi exagerado',

@@ -75,7 +75,6 @@ export const phase26: Phase = {
         x('El viento rompió varias ____.', 'ramas', 'O vento quebrou vários galhos.', 'pp'),
         x('El gato no baja de la ____.', 'rama', 'O gato não desce do galho.'),
       ],
-      note: 'Falso amigo: gallo é o galo, não o galho.',
     }),
     s('tronco', 'noun', {
       definition: 'parte gruesa y dura de un árbol',
@@ -166,7 +165,6 @@ export const phase26: Phase = {
         x('No como carne de ____.', 'cerdo', 'Não como carne de porco.'),
         x('Crían ____ y ovejas.', 'cerdos', 'Criam porcos e ovelhas.'),
       ],
-      note: 'Muda de país para país: chancho, puerco, cochino.',
     }),
     s('gallo', 'noun', {
       definition: 'animal que canta al salir el sol',
@@ -248,7 +246,6 @@ export const phase26: Phase = {
         x('Tengo un ____ en la nariz.', 'grano', 'Estou com uma espinha no nariz.'),
         x('Cada ____ se elige a mano.', 'grano', 'Cada grão é escolhido à mão.'),
       ],
-      note: 'Ir al grano = ir direto ao ponto.',
     }),
     s('saco', 'noun', {
       definition: 'bolsa grande de tela fuerte; en América, también, chaqueta',
@@ -259,7 +256,6 @@ export const phase26: Phase = {
         x('Los burros llevan los ____ de café.', 'sacos', 'Os burros levam os sacos de café.'),
         x('Ponte el ____, que hace frío.', 'saco', 'Ponha o paletó, que está frio.', 'i'),
       ],
-      note: 'Saco plástico de mercado é bolsa.',
     }),
     s('producción', 'noun', {
       definition: 'cantidad de cosas que se hacen o se cultivan',
@@ -320,7 +316,6 @@ export const phase26: Phase = {
         x('El perro trae el ____ otra vez.', 'palo', 'O cachorro traz o pau de novo.'),
         x('Hicieron la casa con ____ y barro.', 'palos', 'Fizeram a casa com paus e barro.', 'pp'),
       ],
-      note: 'De tal palo, tal astilla = tal pai, tal filho.',
     }),
     s('pozo', 'noun', {
       definition: 'agujero hondo en la tierra para sacar agua',
@@ -478,7 +473,6 @@ export const phase26: Phase = {
         x('Respira ____ y mira el valle.', 'hondo', 'Respire fundo e olhe o vale.', 'i'),
         x('Las raíces son muy ____.', 'hondas', 'As raízes são muito fundas.'),
       ],
-      note: 'Respirar hondo é "respirar fundo", sempre assim, sem mudar.',
     }),
     s('cercano', 'adjective', {
       definition: 'que está a poca distancia',

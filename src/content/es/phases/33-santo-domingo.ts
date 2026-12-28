@@ -64,7 +64,6 @@ export const phase33: Phase = {
         x('Las ____ pagaban impuestos.', 'colonias', 'As colônias pagavam impostos.', 'im'),
         x('Mi abuelo se pone mucha ____.', 'colonia', 'Meu avô passa muita colônia.'),
       ],
-      note: 'No México, colonia também é "bairro".',
     }),
     s('imperio', 'noun', {
       definition: 'muchos territorios que obedecen a una sola persona',
@@ -115,7 +114,6 @@ export const phase33: Phase = {
         x('Las niñas hacen ____ de flores.', 'coronas', 'As meninas fazem coroas de flores.'),
         x('Vendió la ____ para comprar barcos.', 'corona', 'Vendeu a coroa para comprar navios.', 'pp'),
       ],
-      note: 'Falso amigo: a mulher mais velha, "coroa", não se diz assim em espanhol.',
     }),
     s('sacerdote', 'noun', {
       definition: 'hombre que da la misa',
@@ -126,7 +124,6 @@ export const phase33: Phase = {
         x('Los ____ mayas miraban las estrellas.', 'sacerdotes', 'Os sacerdotes maias olhavam as estrelas.', 'im'),
         x('Habló con el ____ antes de la boda.', 'sacerdote', 'Conversou com o padre antes do casamento.', 'pp'),
       ],
-      note: 'O padre no dia a dia é el cura ou el padre; o sentido certo de padre vem do contexto (pai).',
     }),
     s('obispo', 'noun', {
       definition: 'religioso que manda en las iglesias de una zona',
@@ -147,7 +144,6 @@ export const phase33: Phase = {
         x('El nuevo ____ saludó desde el balcón.', 'papa', 'O novo papa acenou da sacada.', 'pp'),
         x('Hubo dos ____ al mismo tiempo.', 'papas', 'Houve dois papas ao mesmo tempo.', 'pp'),
       ],
-      note: 'Três palavras: el papa (o papa), la papa (a batata) e papá (papai).',
     }),
     s('santo', 'noun', {
       definition: 'persona muy buena que la Iglesia recuerda',
@@ -249,7 +245,6 @@ export const phase33: Phase = {
         x('La lluvia fue una ____.', 'bendición', 'A chuva foi uma bênção.', 'pp'),
         x('Los novios recibieron muchas ____.', 'bendiciones', 'Os noivos receberam muitas bênçãos.', 'pp'),
       ],
-      note: 'No Caribe se pede a bênção como no Nordeste: ¡Bendición! — Dios te bendiga.',
     }),
     s('diablo', 'noun', {
       definition: 'ser malo que vive en el lugar del fuego',
@@ -261,7 +256,6 @@ export const phase33: Phase = {
         x('Se disfrazan de ____ en febrero.', 'diablos', 'Fantasiam-se de diabos em fevereiro.'),
         x('¿Qué ____ es esto?', 'diablos', 'Que diabos é isto?'),
       ],
-      note: 'O ditado completo: más sabe el diablo por viejo que por diablo.',
     }),
     s('antigüedad', 'noun', {
       definition: 'objeto muy viejo y valioso; también, tiempo muy lejano',
@@ -312,7 +306,6 @@ export const phase33: Phase = {
         x('Damas y ____, bienvenidos.', 'caballeros', 'Senhoras e senhores, bem-vindos.'),
         x('El ____ perdió su caballo.', 'caballero', 'O cavaleiro perdeu o cavalo.', 'pp'),
       ],
-      note: 'Nas portas de banheiro: Damas / Caballeros.',
     }),
     s('fundación', 'noun', {
       definition: 'acto de crear una ciudad o institución; organización sin fines de lucro',
@@ -454,7 +447,6 @@ export const phase33: Phase = {
         x('Es un colegio ____.', 'católico', 'É um colégio católico.'),
         x('Los Reyes ____ pagaron el viaje.', 'Católicos', 'Os Reis Católicos pagaram a viagem.', 'pp'),
       ],
-      note: 'No estar muy católico = não estar se sentindo bem (na Espanha).',
     }),
     s('cristiano', 'adjective', {
       definition: 'que cree en Jesús',
@@ -475,7 +467,6 @@ export const phase33: Phase = {
         x('Hay un barrio ____ en la ciudad.', 'judío', 'Há um bairro judeu na cidade.'),
         x('Celebran las fiestas ____.', 'judías', 'Celebram as festas judaicas.'),
       ],
-      note: 'Na Espanha, judías também são "vagens, feijões".',
     }),
     s('musulmán', 'adjective', {
       definition: 'que sigue la religión de Mahoma',
@@ -517,7 +508,6 @@ export const phase33: Phase = {
         x('El techo de la iglesia es ____.', 'precioso', 'O teto da igreja é lindo.'),
         x('Vende piedras ____.', 'preciosas', 'Vende pedras preciosas.'),
       ],
-      note: 'É elogio do dia a dia: ¡Qué precioso! = que lindo!',
     }),
     s('anteriormente', 'adverb', {
       definition: 'antes',

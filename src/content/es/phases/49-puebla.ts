@@ -127,7 +127,6 @@ export const phase49: Phase = {
         x('Escribe con ____ verde.', 'tinta', 'Escreve com tinta verde.'),
         x('Los libros usan dos ____: negra y roja.', 'tintas', 'Os livros usam duas tintas: preta e vermelha.'),
       ],
-      note: 'Tinta de parede é pintura.',
     }),
     s('edición', 'noun', {
       definition: 'conjunto de libros iguales que salen a la vez',
@@ -209,7 +208,6 @@ export const phase49: Phase = {
         x('Bajaron los ____ en el centro.', 'delitos', 'Diminuíram os crimes no centro.', 'pp'),
         x('No cometió ningún ____.', 'delito', 'Não cometeu nenhum crime.', 'pp'),
       ],
-      note: 'Crimen existe, mas costuma ser algo grave, como um assassinato.',
     }),
     s('sospechoso', 'adjective', {
       definition: 'que parece haber hecho algo malo',

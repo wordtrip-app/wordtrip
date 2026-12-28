@@ -55,7 +55,6 @@ export const sanJuanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você quer visitar o museu do forte no fim da tarde.',
       translationPt: 'A que horas fecham?', english: 'What time do you close?', topics: ['time', 'places'],
       example: { text: 'Quiero ver el museo. ¿A qué hora ____?', answer: 'cierran', wrong: ['cerran', 'cerrado', 'cierro'], pt: 'Quero ver o museu. A que horas fecham?' },
-      note: 'Cerrar muda e para ie: cierro, cierras, cierran, mas cerramos.',
     }),
     p('Me perdí', {
       definition: 'lo que dices cuando no encuentras el camino',

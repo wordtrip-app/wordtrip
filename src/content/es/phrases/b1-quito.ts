@@ -13,35 +13,30 @@ export const quitoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você quer saber se dá para ir a pé até o monumento.',
       translationPt: 'Fica longe daqui?', english: 'Is it far from here?', topics: ['places', 'communication'],
       example: { text: 'Quiero ir al monumento. ¿Queda ____ de aquí?', answer: 'lejos', wrong: ['largo', 'cerco', 'lejo'], pt: 'Quero ir ao monumento. Fica longe daqui?' },
-      note: 'Quedar também quer dizer "ficar" (localização). Longe é lejos; largo quer dizer comprido.',
     }),
     p('Siga todo recto', {
       definition: 'manera de decir que no hay que girar',
       definitionPt: 'Alguém pede informação e a rua não tem nenhuma curva.',
       translationPt: 'Siga sempre em frente', english: 'Go straight ahead', topics: ['places', 'transport'],
       example: { text: 'Siga todo ____ hasta la plaza.', answer: 'recto', wrong: ['reto', 'derecha', 'frente'], pt: 'Siga sempre em frente até a praça.' },
-      note: 'Na América Latina também se diz siga derecho. Cuidado: derecho é reto, derecha é direita.',
     }),
     p('Estoy en medio de la nada', {
       definition: 'lo que dices cuando estás lejos de todo',
       definitionPt: 'O motorhome parou numa estrada sem casa nem gente por perto.',
       translationPt: 'Estou no meio do nada', english: 'I\'m in the middle of nowhere', topics: ['places', 'feelings'],
       example: { text: 'No hay señal: estoy en ____ de la nada.', answer: 'medio', wrong: ['mitad', 'media', 'metro'], pt: 'Não tem sinal: estou no meio do nada.' },
-      note: 'En medio de = no meio de. A mitad é a metade.',
     }),
     p('Más o menos', {
       definition: 'expresión para una cantidad que no es exacta',
       definitionPt: 'Perguntam a distância e você só sabe por alto.',
       translationPt: 'Mais ou menos', english: 'More or less', topics: ['descriptions'],
       example: { text: 'Son dos kilómetros, ____ o menos.', answer: 'más', wrong: ['mas', 'muy', 'mais'], pt: 'São dois quilômetros, mais ou menos.' },
-      note: 'Más, com acento, é mais. Mas, sem acento, é porém.',
     }),
     p('No tiene pérdida', {
       definition: 'lo que dices de un lugar muy fácil de encontrar',
       definitionPt: 'Você explica um caminho tão simples que ninguém erra.',
       translationPt: 'Não tem como errar', english: 'You can\'t miss it', topics: ['places', 'communication'],
       example: { text: 'Es la única torre: no tiene ____.', answer: 'pérdida', wrong: ['perdida', 'perder', 'perdido'], pt: 'É a única torre: não tem como errar.' },
-      note: 'Pérdida é perda: um caminho "sem perda" é um caminho sem erro.',
     }),
     p('Al aire libre', {
       definition: 'expresión que significa fuera de casa, bajo el cielo',
@@ -60,7 +55,6 @@ export const quitoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Perguntam se você prefere norte ou sul, e tanto faz.',
       translationPt: 'Para mim tanto faz', english: 'It\'s all the same to me', topics: ['feelings', 'communication'],
       example: { text: 'Norte o sur, me da ____.', answer: 'igual', wrong: ['mismo', 'iguales', 'iguala'], pt: 'Norte ou sul, para mim tanto faz.' },
-      note: 'Também se diz me da lo mismo. Depende do tom: pode soar como falta de interesse.',
     }),
     p('Te acompaño', {
       definition: 'lo que dices para ir junto con alguien',
@@ -73,7 +67,6 @@ export const quitoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você olha para o monumento e quer saber a altura.',
       translationPt: 'Quanto mede?', english: 'How tall is it?', topics: ['descriptions', 'communication'],
       example: { text: '¡Qué monumento tan alto! ¿Cuánto ____?', answer: 'mide', wrong: ['mida', 'medida', 'pesa'], pt: 'Que monumento tão alto! Quanto mede?' },
-      note: 'Para pessoas: ¿Cuánto mides? Resposta: mido uno setenta.',
     }),
   ],
   dialogues: [

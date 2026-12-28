@@ -13,14 +13,12 @@ export const salentoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'O despertador tocou às quatro da manhã.',
       translationPt: 'Que madrugada!', english: 'What an early start!', topics: ['time', 'feelings'],
       example: { text: 'Me levanté a las cuatro. ¡Qué ____!', answer: 'madrugón', wrong: ['madrugada', 'madrugar', 'mañana'], pt: 'Levantei às quatro. Que madrugada!' },
-      note: 'Madrugar é acordar muito cedo. Um madrugón é acordar cedo demais.',
     }),
     p('¿Te provoca un tinto?', {
       definition: 'manera colombiana de ofrecer un café negro',
       definitionPt: 'Na fazenda, a dona da casa oferece um cafezinho.',
       translationPt: 'Aceita um cafezinho?', english: 'Do you feel like a black coffee?', topics: ['food', 'communication'],
       example: { text: 'Hace frío. ¿Te ____ un tinto?', answer: 'provoca', wrong: ['provocas', 'provoco', 'prueba'], pt: 'Está frio. Aceita um cafezinho?' },
-      note: 'Na Colômbia, tinto é café preto e provocar é dar vontade. Na Espanha, tinto é vinho.',
     }),
     p('Manos a la obra', {
       definition: 'expresión para empezar un trabajo con ganas',
@@ -33,28 +31,24 @@ export const salentoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você acorda e sente um cheirinho vindo da cozinha.',
       translationPt: 'Está com cheiro de café', english: 'It smells like coffee', topics: ['food', 'nature'],
       example: { text: '¡Qué rico! ____ a café.', answer: 'Huele', wrong: ['Olor', 'Hule', 'Oler'], pt: 'Que delícia! Está com cheiro de café.' },
-      note: 'Oler a = ter cheiro de. O verbo muda muito: huelo, hueles, huele.',
     }),
     p('Con mucho gusto', {
       definition: 'respuesta amable cuando alguien te da las gracias',
       definitionPt: 'Alguém agradece e você responde com simpatia.',
       translationPt: 'De nada, foi um prazer', english: 'You\'re very welcome', topics: ['communication', 'greetings'],
       example: { text: '¿Gracias a mí? Con mucho ____.', answer: 'gusto', wrong: ['gusta', 'gustos', 'sabor'], pt: 'Obrigado a mim? Foi um prazer.' },
-      note: 'Na Colômbia, é a resposta mais comum para gracias, no lugar de de nada.',
     }),
     p('Me pica todo', {
       definition: 'lo que dices cuando los mosquitos te atacaron',
       definitionPt: 'Você dormiu com a janela aberta no meio do mato.',
       translationPt: 'Está coçando tudo', english: 'I\'m itching all over', topics: ['health', 'animals'],
       example: { text: '¡Estos mosquitos! Me ____ todo.', answer: 'pica', wrong: ['pico', 'picante', 'rasca'], pt: 'Estes mosquitos! Está coçando tudo.' },
-      note: 'Picar serve para o mosquito que pica, a pele que coça e a comida que arde.',
     }),
     p('No hay prisa', {
       definition: 'lo que dices para que alguien esté tranquilo con el tiempo',
       definitionPt: 'No campo, ninguém corre.',
       translationPt: 'Não tem pressa', english: 'There\'s no rush', topics: ['time', 'communication'],
       example: { text: 'Toma tu café tranquilo. No hay ____.', answer: 'prisa', wrong: ['presa', 'rápido', 'prosa'], pt: 'Tome o seu café tranquilo. Não tem pressa.' },
-      note: 'Prisa é pressa. Presa é presa ou represa. Na América Latina também se diz apuro.',
     }),
     p('¡Qué susto!', {
       definition: 'lo que dices después de un momento de miedo',

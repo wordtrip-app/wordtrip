@@ -144,7 +144,6 @@ export const phase27: Phase = {
         x('Nos vemos en la ____.', 'facultad', 'Nós nos vemos na faculdade.'),
         x('El campus tiene doce ____.', 'facultades', 'O campus tem doze faculdades.'),
       ],
-      note: 'Fazer faculdade = estudiar una carrera, ir a la universidad.',
     }),
     s('alumno', 'noun', {
       definition: 'persona que recibe clases',
@@ -166,7 +165,6 @@ export const phase27: Phase = {
         x('Dio tres ____ sobre el oro.', 'conferencias', 'Deu três palestras sobre o ouro.', 'pp'),
         x('Me dormí en la ____.', 'conferencia', 'Dormi na palestra.', 'pp'),
       ],
-      note: 'Palestra é conferencia ou charla. Em espanhol, palestra quase não se usa.',
     }),
     s('periodista', 'noun', {
       definition: 'persona que escribe o da noticias',
@@ -198,7 +196,6 @@ export const phase27: Phase = {
         x('Mi hermana esconde su ____.', 'diario', 'Minha irmã esconde o diário dela.'),
         x('Los ____ hablan de la huelga.', 'diarios', 'Os jornais falam da greve.'),
       ],
-      note: 'A diario = todos os dias.',
     }),
     s('artículo', 'noun', {
       definition: 'texto de un periódico; también, cosa que se vende',
@@ -249,7 +246,6 @@ export const phase27: Phase = {
         x('Los ____ salen a las cinco.', 'funcionarios', 'Os funcionários públicos saem às cinco.'),
         x('Mi padre es ____ de Correos.', 'funcionario', 'Meu pai é funcionário dos Correios.'),
       ],
-      note: 'Falso amigo: só do governo. Funcionário de empresa é empleado.',
     }),
     s('ministerio', 'noun', {
       definition: 'parte del gobierno, como la de Salud o Educación',
@@ -290,7 +286,6 @@ export const phase27: Phase = {
         x('Hay ____ por el precio del bus.', 'protestas', 'Há protestos por causa do preço do ônibus.'),
         x('Fue una ____ tranquila.', 'protesta', 'Foi um protesto tranquilo.', 'pp'),
       ],
-      note: 'Muda de gênero: la protesta, o protesto.',
     }),
     s('manifestación', 'noun', {
       definition: 'mucha gente que camina por la calle para pedir algo',
@@ -404,7 +399,6 @@ export const phase27: Phase = {
         x('¡____ el examen de conducir!', 'Aprobé', 'Passei no exame de motorista!', 'pp'),
         x('Mis padres no ____ mi plan.', 'aprueban', 'Meus pais não aprovam o meu plano.'),
       ],
-      note: 'Passar na prova é aprobar el examen, nunca "pasar en la prueba".',
     }),
     s('criticar', 'verb', {
       definition: 'decir lo malo de algo o de alguien',

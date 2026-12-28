@@ -114,7 +114,6 @@ export const phase30: Phase = {
         x('Se oye el mar en esta ____.', 'concha', 'Ouve-se o mar nesta concha.'),
         x('Encontré una ____ rosada.', 'concha', 'Encontrei uma concha rosada.', 'pp'),
       ],
-      note: 'Cuidado: na Argentina, no Uruguai e no Chile é palavrão. Lá se diz caracol ou almeja.',
     }),
     s('marinero', 'noun', {
       definition: 'persona que trabaja en un barco',
@@ -135,7 +134,6 @@ export const phase30: Phase = {
         x('Los ____ no entran en la bahía.', 'buques', 'Os navios não entram na baía.'),
         x('El ____ tiene ocho pisos.', 'buque', 'O navio tem oito andares.'),
       ],
-      note: 'Navio é buque ou barco; navío é palavra antiga.',
     }),
     s('tripulación', 'noun', {
       definition: 'grupo de personas que trabajan en un barco o avión',
@@ -176,7 +174,6 @@ export const phase30: Phase = {
         x('Alquilan ____ de surf.', 'tablas', 'Alugam pranchas de surfe.'),
         x('Mira los precios en la ____.', 'tabla', 'Veja os preços na tabela.', 'i'),
       ],
-      note: 'Mesa é mesa; tabla é tábua, prancha ou tabela.',
     }),
     s('gafas', 'noun', {
       definition: 'objeto de cristales para ver mejor o para el sol',
@@ -187,7 +184,6 @@ export const phase30: Phase = {
         x('Sin ____ no veo la orilla.', 'gafas', 'Sem óculos não vejo a beira.', 'p', { wrong: ['sandalias', 'cortinas', 'tazas'] }),
         x('Se le cayeron las ____ al mar.', 'gafas', 'Os óculos dele caíram no mar.', 'pp', { wrong: ['cartas', 'flores', 'cucharas'] }),
       ],
-      note: 'Na América Latina: lentes ou anteojos.',
     }),
     s('submarino', 'noun', {
       definition: 'barco que va por debajo del agua',
@@ -209,7 +205,6 @@ export const phase30: Phase = {
         x('Las ____ duermen en los manglares.', 'aves', 'As aves dormem nos manguezais.'),
         x('Cada ____ tiene su canto.', 'ave', 'Cada ave tem o seu canto.'),
       ],
-      note: 'Feminina, mas no singular: el ave, un ave. Plural: las aves.',
     }),
     s('nudo', 'noun', {
       definition: 'lo que hacemos al atar una cuerda',
@@ -250,7 +245,6 @@ export const phase30: Phase = {
         x('Suelta los ____ y vámonos.', 'cabos', 'Solte os cabos e vamos embora.', 'i'),
         x('Rodeamos el ____ al amanecer.', 'cabo', 'Contornamos o cabo ao amanhecer.', 'pp'),
       ],
-      note: 'Llevar a cabo = realizar; al fin y al cabo = no fim das contas. O cabo da panela é mango.',
     }),
     s('capa', 'noun', {
       definition: 'lo que cubre algo; también, ropa sin mangas que cubre la espalda',
@@ -261,7 +255,6 @@ export const phase30: Phase = {
         x('El pastel tiene tres ____.', 'capas', 'O bolo tem três camadas.'),
         x('El superhéroe perdió la ____.', 'capa', 'O super-herói perdeu a capa.', 'pp'),
       ],
-      note: 'Capa de livro é tapa ou cubierta; capa de chuva é impermeable.',
     }),
     s('actividad', 'noun', {
       definition: 'cosa que se hace, como un deporte o un juego',
@@ -292,7 +285,6 @@ export const phase30: Phase = {
         x('Una ____ de aire frío llega mañana.', 'masa', 'Uma massa de ar frio chega amanhã.'),
         x('Deja descansar la ____ una hora.', 'masa', 'Deixe a massa descansar uma hora.', 'i'),
       ],
-      note: 'Macarrão, lasanha: isso é pasta.',
     }),
     s('acceso', 'noun', {
       definition: 'entrada o camino para llegar a un lugar',

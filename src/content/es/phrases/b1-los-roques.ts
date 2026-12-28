@@ -19,14 +19,12 @@ export const losRoquesTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'O barco balança e o seu estômago reclama.',
       translationPt: 'Estou enjoado', english: 'I feel seasick', topics: ['health', 'transport'],
       example: { text: 'El barco se mueve mucho. Estoy ____.', answer: 'mareado', wrong: ['marea', 'marinero', 'enojado'], pt: 'O barco balança muito. Estou enjoado.' },
-      note: 'Enojado é bravo, não enjoado! Mareado também é tonto.',
     }),
     p('¡Qué calor hace!', {
       definition: 'lo que dices cuando la temperatura es muy alta',
       definitionPt: 'Meio-dia na praia, sem uma sombra.',
       translationPt: 'Que calor está fazendo!', english: 'It\'s so hot', topics: ['nature'],
       example: { text: 'Busquemos sombra. ¡Qué calor ____!', answer: 'hace', wrong: ['está', 'es', 'tiene'], pt: 'Vamos procurar sombra. Que calor está fazendo!' },
-      note: 'O tempo usa hacer: hace calor, hace frío, hace viento. A pessoa usa tener: tengo calor.',
     }),
     p('Me quemé con el sol', {
       definition: 'lo que dices cuando tu piel está roja',
@@ -39,21 +37,18 @@ export const losRoquesTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'Não há ninguém na água e você fica na dúvida.',
       translationPt: 'Pode nadar aqui?', english: 'Can you swim here?', topics: ['hobbies', 'communication'],
       example: { text: 'No hay nadie en el agua. ¿Se ____ nadar aquí?', answer: 'puede', wrong: ['pueden', 'puedo', 'poder'], pt: 'Não tem ninguém na água. Pode nadar aqui?' },
-      note: 'Se puede = "pode-se". Com o se, vale para todo mundo.',
     }),
     p('Hace buen tiempo', {
       definition: 'lo que dices cuando el cielo está azul',
       definitionPt: 'Céu limpo, vento fraco: dia de sair de barco.',
       translationPt: 'O tempo está bom', english: 'The weather is nice', topics: ['nature'],
       example: { text: 'Vamos a la playa: hace ____ tiempo.', answer: 'buen', wrong: ['bueno', 'bien', 'buena'], pt: 'Vamos à praia: o tempo está bom.' },
-      note: 'Antes de substantivo masculino, bueno vira buen: buen tiempo, buen día.',
     }),
     p('Me quedo un rato más', {
       definition: 'lo que dices cuando no quieres irte todavía',
       definitionPt: 'Os amigos vão embora, mas a praia está ótima.',
       translationPt: 'Vou ficar mais um pouco', english: 'I\'ll stay a bit longer', topics: ['time'],
       example: { text: 'Váyanse ustedes, yo me quedo un ____ más.', answer: 'rato', wrong: ['rata', 'ratón', 'ratos'], pt: 'Podem ir, eu vou ficar mais um pouco.' },
-      note: 'Un rato é um tempinho. Ratón é o animal.',
     }),
     p('¡Qué paz!', {
       definition: 'lo que dices en un lugar tranquilo y sin ruido',
@@ -66,14 +61,12 @@ export const losRoquesTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'Seu amigo chegou ontem e já conhece todo mundo.',
       translationPt: 'Totalmente à vontade', english: 'Like a fish in water', topics: ['feelings', 'descriptions'],
       example: { text: 'En la isla estoy como ____ en el agua.', answer: 'pez', wrong: ['pescado', 'peces', 'pesca'], pt: 'Na ilha estou totalmente à vontade.' },
-      note: 'Pez é o peixe vivo; pescado é o peixe para comer.',
     }),
     p('Volvemos antes de que oscurezca', {
       definition: 'lo que dices para regresar con la luz del día',
       definitionPt: 'Vocês combinam a hora de voltar do passeio.',
       translationPt: 'Voltamos antes de escurecer', english: 'We\'ll be back before dark', topics: ['time'],
       example: { text: 'Volvemos antes de que ____.', answer: 'oscurezca', wrong: ['oscurece', 'oscuro', 'oscurecer'], pt: 'Voltamos antes de escurecer.' },
-      note: 'Antes de que pede subjuntivo: antes de que llegue, antes de que llueva.',
     }),
   ],
   dialogues: [

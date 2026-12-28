@@ -25,7 +25,6 @@ export const guanajuatoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> 
       definitionPt: 'Um espanhol conta que perdeu o emprego.',
       translationPt: 'Estou desempregado', english: 'I\'m unemployed', topics: ['work'],
       example: { text: 'Cerró la fábrica y estoy en ____.', answer: 'paro', wrong: ['pare', 'pararon', 'barro'], pt: 'A fábrica fechou e estou desempregado.' },
-      note: 'Na América Latina: estoy desempleado ou estoy sin trabajo. Lá, paro é greve!',
     }),
     p('Ganarse la vida', {
       definition: 'expresión para tener dinero con el trabajo',
@@ -44,7 +43,6 @@ export const guanajuatoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> 
       definitionPt: 'Seu amigo perdeu o emprego ontem.',
       translationPt: 'Fui demitido', english: 'I got fired', topics: ['work'],
       example: { text: 'La empresa cerró y me ____.', answer: 'despidieron', wrong: ['despedí', 'despiden', 'despidió'], pt: 'A empresa fechou e fui demitido.' },
-      note: 'Despedir é demitir; despedirse é dar tchau.',
     }),
     p('Pedir un aumento', {
       definition: 'expresión para hablar con el jefe de tu salario',

@@ -93,7 +93,6 @@ export const phase47: Phase = {
         x('La ____ duró un mes.', 'huelga', 'A greve durou um mês.', 'pp'),
         x('Hubo tres ____ este año.', 'huelgas', 'Houve três greves este ano.', 'pp'),
       ],
-      note: 'Paro na América do Sul (na Espanha, paro é desemprego).',
     }),
     s('contrato', 'noun', {
       definition: 'documento con un acuerdo entre dos partes',
@@ -134,7 +133,6 @@ export const phase47: Phase = {
         x('Tiene un ____ de tacos.', 'puesto', 'Tem uma barraca de tacos.'),
         x('Los ____ abren temprano.', 'puestos', 'As barracas abrem cedo.'),
       ],
-      note: 'Posto de gasolina é gasolinera.',
     }),
     s('oficio', 'noun', {
       definition: 'trabajo que se aprende con las manos',
@@ -165,7 +163,6 @@ export const phase47: Phase = {
         x('Tengo un ____ horrible.', 'horario', 'Tenho um horário horrível.'),
         x('Cambiaron los ____ del autobús.', 'horarios', 'Mudaram os horários do ônibus.', 'pp'),
       ],
-      note: 'Para "que horas são", use hora: ¿qué hora es?',
     }),
     s('producto', 'noun', {
       definition: 'lo que se fabrica o se vende',
@@ -216,7 +213,6 @@ export const phase47: Phase = {
         x('Las lentejas tienen ____.', 'hierro', 'As lentilhas têm ferro.'),
         x('Dobla los ____ con fuego.', 'hierros', 'Dobra os ferros com fogo.'),
       ],
-      note: 'O ferro de passar é plancha.',
     }),
     s('plástico', 'noun', {
       definition: 'material ligero que se hace con petróleo',
@@ -340,7 +336,6 @@ export const phase47: Phase = {
         x('La tienda tiene cinco ____.', 'empleados', 'A loja tem cinco funcionários.'),
         x('Trata bien a sus ____.', 'empleados', 'Trata bem os funcionários.'),
       ],
-      note: 'Funcionario existe, mas é só o servidor público.',
     }),
     s('socio', 'noun', {
       definition: 'persona que comparte un negocio o es parte de un club',
@@ -474,7 +469,6 @@ export const phase47: Phase = {
         x('La película es muy ____.', 'comercial', 'O filme é muito comercial.'),
         x('Tienen acuerdos ____.', 'comerciales', 'Têm acordos comerciais.'),
       ],
-      note: 'Shopping = centro comercial.',
     }),
     s('financiero', 'adjective', {
       definition: 'del dinero y los bancos',
@@ -525,7 +519,6 @@ export const phase47: Phase = {
         x('Como con mis ____ los jueves.', 'colegas', 'Almoço com os meus colegas às quintas.'),
         x('Un ____ me prestó el coche.', 'colega', 'Um colega me emprestou o carro.', 'pp'),
       ],
-      note: 'Na Espanha, colega também é "amigo, parceiro" (informal).',
     }),
   ],
   ...guanajuatoTalk,

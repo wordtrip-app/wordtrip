@@ -23,7 +23,6 @@ export const phase44: Phase = {
         x('Hay ____ azul, rojo y negro.', 'maíz', 'Há milho azul, vermelho e preto.'),
         x('Siembran ____ y calabaza juntos.', 'maíz', 'Plantam milho e abóbora juntos.'),
       ],
-      note: 'Na Argentina, no Chile e no Peru, choclo é o milho verde; no México, elote é a espiga.',
     }),
     s('frijol', 'noun', {
       definition: 'grano pequeño que se come cocido, a menudo negro',
@@ -34,7 +33,6 @@ export const phase44: Phase = {
         x('Prefiero el ____ negro.', 'frijol', 'Prefiro o feijão preto.'),
         x('Los ____ hierven toda la mañana.', 'frijoles', 'O feijão ferve a manhã toda.'),
       ],
-      note: 'Judías ou alubias (Espanha), porotos (Argentina, Chile), caraotas (Venezuela), habichuelas (Caribe).',
     }),
     s('harina', 'noun', {
       definition: 'polvo de trigo u otro grano para hacer pan',
@@ -85,7 +83,6 @@ export const phase44: Phase = {
         x('Compra ____ maduros.', 'tomates', 'Compre tomates maduros.', 'i'),
         x('Se puso rojo como un ____.', 'tomate', 'Ficou vermelho como um tomate.', 'pp'),
       ],
-      note: 'No centro do México: jitomate é o vermelho, e tomate é o verde.',
     }),
     s('limón', 'noun', {
       definition: 'fruta ácida, amarilla o verde',
@@ -116,7 +113,6 @@ export const phase44: Phase = {
         x('Hay cinco ____ en la mesa.', 'salsas', 'Tem cinco molhos na mesa.'),
         x('Bailan ____ los viernes.', 'salsa', 'Dançam salsa às sextas.'),
       ],
-      note: 'Falso amigo: a salsinha é perejil.',
     }),
     s('sopa', 'noun', {
       definition: 'comida líquida y caliente',
@@ -147,7 +143,6 @@ export const phase44: Phase = {
         x('Siempre guardo espacio para el ____.', 'postre', 'Sempre guardo espaço para a sobremesa.'),
         x('Los ____ son de la suegra.', 'postres', 'As sobremesas são da sogra.'),
       ],
-      note: 'Falso amigo: sobremesa, em espanhol, é o bate-papo à mesa depois de comer.',
     }),
     s('galleta', 'noun', {
       definition: 'dulce pequeño, seco y plano',
@@ -178,7 +173,6 @@ export const phase44: Phase = {
         x('Se derrite la ____.', 'mantequilla', 'A manteiga está derretendo.'),
         x('Usa poca ____.', 'mantequilla', 'Use pouca manteiga.', 'i'),
       ],
-      note: 'Manteca na Argentina; no México, manteca é banha de porco.',
     }),
     s('crema', 'noun', {
       definition: 'parte grasa de la leche; también, producto para la piel',
@@ -199,7 +193,6 @@ export const phase44: Phase = {
         x('El ____ del limón arde en la herida.', 'jugo', 'O suco do limão arde na ferida.'),
         x('Venden ____ naturales.', 'jugos', 'Vendem sucos naturais.'),
       ],
-      note: 'Na Espanha, zumo.',
     }),
     s('salchicha', 'noun', {
       definition: 'carne picada en forma de tubo',
@@ -260,7 +253,6 @@ export const phase44: Phase = {
         x('Se pegó el huevo en la ____.', 'sartén', 'O ovo grudou na frigideira.', 'pp'),
         x('Compró dos ____ nuevas.', 'sartenes', 'Comprou duas frigideiras novas.', 'pp'),
       ],
-      note: 'É feminino na Espanha e masculino em boa parte da América: la sartén / el sartén.',
     }),
     s('cuchara', 'noun', {
       definition: 'cubierto para la comida líquida',
@@ -291,7 +283,6 @@ export const phase44: Phase = {
         x('Recoge ____ en la playa.', 'latas', 'Recolhe latas na praia.'),
         x('La ____ de chiles es de la abuela.', 'lata', 'A lata de pimentas é da vovó.'),
       ],
-      note: '¡Qué lata! = que chatice!',
     }),
     s('kilo', 'noun', {
       definition: 'mil gramos',
@@ -322,7 +313,6 @@ export const phase44: Phase = {
         x('El ____ cambia cada día.', 'menú', 'O cardápio muda a cada dia.'),
         x('Hay dos ____: con carne y sin carne.', 'menús', 'Há dois menus: com carne e sem carne.'),
       ],
-      note: 'Na Espanha, a lista é la carta; menú del día é o prato feito com entrada e sobremesa.',
     }),
     s('pastel', 'noun', {
       definition: 'dulce grande que se come en los cumpleaños',
@@ -333,7 +323,6 @@ export const phase44: Phase = {
         x('Sopla las velas del ____.', 'pastel', 'Assopre as velas do bolo.', 'i'),
         x('Hace ____ para bodas.', 'pasteles', 'Faz bolos para casamentos.'),
       ],
-      note: 'Falso amigo: pastel não é o da feira. Bolo é tarta na Espanha e torta em boa parte da América do Sul.',
     }),
     s('pimienta', 'noun', {
       definition: 'polvo negro que da sabor a la comida',
@@ -344,7 +333,6 @@ export const phase44: Phase = {
         x('Demasiada ____ me hace estornudar.', 'pimienta', 'Pimenta-do-reino demais me faz espirrar.'),
         x('Muele la ____ sobre la carne.', 'pimienta', 'Moa a pimenta-do-reino sobre a carne.', 'i'),
       ],
-      note: 'A pimenta ardida é chile (México), ají (América do Sul) ou guindilla (Espanha).',
     }),
     s('alimento', 'noun', {
       definition: 'lo que comemos para vivir',
@@ -365,7 +353,6 @@ export const phase44: Phase = {
         x('El gato parece ____.', 'hambriento', 'O gato parece faminto.'),
         x('Es una niña siempre ____.', 'hambrienta', 'É uma menina sempre faminta.'),
       ],
-      note: 'No dia a dia se diz tengo hambre.',
     }),
     s('frito', 'adjective', {
       definition: 'cocinado en aceite muy caliente',
@@ -407,7 +394,6 @@ export const phase44: Phase = {
         x('No como nada ____.', 'picante', 'Não como nada apimentado.'),
         x('Las salsas ____ están aparte.', 'picantes', 'Os molhos picantes ficam à parte.'),
       ],
-      note: 'Falso amigo: caliente é quente de temperatura; picante arde.',
     }),
     s('tierno', 'adjective', {
       definition: 'blando, fácil de cortar; también, cariñoso',
@@ -479,7 +465,6 @@ export const phase44: Phase = {
         x('____ todos los cajones.', 'Revolvió', 'Revirou todas as gavetas.', 'pp'),
         x('La cocinera ____ el chocolate con un palo.', 'revuelve', 'A cozinheira mexe o chocolate com um pau.'),
       ],
-      note: 'Ovos mexidos = huevos revueltos.',
     }),
     s('tragar', 'verb', {
       definition: 'hacer pasar la comida por la garganta',
@@ -510,7 +495,6 @@ export const phase44: Phase = {
         x('____ un caramelo de miel.', 'Chupa', 'Chupe uma bala de mel.', 'i'),
         x('Los mosquitos ____ sangre.', 'chupan', 'Os mosquitos chupam sangue.'),
       ],
-      note: 'No México, chupar também é "beber álcool" (informal).',
     }),
     s('mezcla', 'noun', {
       definition: 'resultado de juntar varias cosas',
@@ -531,7 +515,6 @@ export const phase44: Phase = {
         x('En México hay más de sesenta ____.', 'chiles', 'No México há mais de sessenta pimentas.'),
         x('¿Con ____ o sin nada?', 'chile', 'Com pimenta ou sem nada?'),
       ],
-      note: 'Mesma palavra do país (Chile, com maiúscula). Ají na América do Sul, guindilla na Espanha.',
     }),
   ],
   ...sanCristobalDeLasCasasTalk,

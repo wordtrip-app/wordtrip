@@ -13,7 +13,6 @@ export const ometepeTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Não dá para enxergar a rua de tanta chuva.',
       translationPt: 'Está chovendo canivetes', english: 'It\'s raining cats and dogs', topics: ['nature'],
       example: { text: 'No salgas: está lloviendo a ____.', answer: 'cántaros', wrong: ['cántaro', 'cantos', 'canteros'], pt: 'Não saia: está chovendo canivetes.' },
-      note: 'Cántaro é um jarro grande de barro: chove como se virassem jarros.',
     }),
     p('Se acabó', {
       definition: 'lo que dices cuando ya no queda nada de algo',
@@ -38,14 +37,12 @@ export const ometepeTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'A trilha fechou por causa das cinzas.',
       translationPt: 'Que pena!', english: 'What a shame', topics: ['feelings'],
       example: { text: 'Cerraron el sendero. ¡Qué ____!', answer: 'lástima', wrong: ['lastima', 'lágrima', 'última'], pt: 'Fecharam a trilha. Que pena!' },
-      note: 'Lástima é pena, tristeza. Lastimar é machucar.',
     }),
     p('Más vale prevenir', {
       definition: 'principio de un refrán sobre evitar los problemas',
       definitionPt: 'Você guarda água e lanterna antes da tempestade.',
       translationPt: 'Melhor prevenir', english: 'Better safe than sorry', topics: ['time', 'communication'],
       example: { text: 'Compra agua y velas: más vale ____.', answer: 'prevenir', wrong: ['previene', 'prevenido', 'preferir'], pt: 'Compre água e velas: melhor prevenir.' },
-      note: 'O refrão completo: más vale prevenir que curar (ou que lamentar).',
     }),
     p('Hace mucho viento', {
       definition: 'lo que dices cuando el aire mueve los árboles',

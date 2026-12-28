@@ -13,7 +13,6 @@ export const lagoAtitlanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'Você gostou de uma camisa e quer ver se serve.',
       translationPt: 'Posso experimentar?', english: 'Can I try it on?', topics: ['money', 'home'],
       example: { text: 'Me gusta esta camisa. ¿Me la puedo ____?', answer: 'probar', wrong: ['pruebo', 'probado', 'experimentar'], pt: 'Gostei desta camisa. Posso experimentar?' },
-      note: 'Roupa e comida se prueban. O pronome combina com a peça: la camisa, me la; el gorro, me lo.',
     }),
     p('Te queda muy bien', {
       definition: 'lo que dices cuando a alguien le va perfecto un vestido',
@@ -38,7 +37,6 @@ export const lagoAtitlanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'O preço está bom e você adorou o cachecol.',
       translationPt: 'Vou levar', english: 'I\'ll take it', topics: ['money'],
       example: { text: 'Es precioso. ¡Me lo ____!', answer: 'llevo', wrong: ['lleva', 'llevar', 'lleno'], pt: 'É lindo. Vou levar!' },
-      note: 'Llevar = levar; comprar com llevarse: me lo llevo, me la llevo.',
     }),
     p('¡Está carísimo!', {
       definition: 'lo que dices cuando el precio es demasiado alto',
@@ -69,7 +67,6 @@ export const lagoAtitlanTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'>
       definitionPt: 'Você ficou sem dinheiro vivo na feira.',
       translationPt: 'Aceitam cartão?', english: 'Do you take cards?', topics: ['money'],
       example: { text: 'No tengo efectivo. ¿Aceptan ____?', answer: 'tarjeta', wrong: ['tarjetas', 'tarea', 'cartón'], pt: 'Não tenho dinheiro vivo. Aceitam cartão?' },
-      note: 'Efectivo é o dinheiro vivo.',
     }),
   ],
   dialogues: [

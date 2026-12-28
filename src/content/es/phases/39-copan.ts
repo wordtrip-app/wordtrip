@@ -84,7 +84,6 @@ export const phase39: Phase = {
         x('¿De qué ____ eres?', 'signo', 'De que signo você é?'),
         x('Los ____ van al principio y al final: ¿?', 'signos', 'Os sinais vão no começo e no fim: ¿?'),
       ],
-      note: 'Sinal de mais = signo más; sinal de trânsito = señal.',
     }),
     s('significado', 'noun', {
       definition: 'lo que quiere decir algo',
@@ -105,7 +104,6 @@ export const phase39: Phase = {
         x('La policía abrió una ____.', 'investigación', 'A polícia abriu uma investigação.', 'pp'),
         x('Publicó sus ____ en un libro.', 'investigaciones', 'Publicou as suas pesquisas em um livro.', 'pp'),
       ],
-      note: 'Falso amigo: pesquisa existe, mas é raro; o normal é investigación.',
     }),
     s('investigador', 'noun', {
       definition: 'persona que trabaja para descubrir algo',
@@ -157,7 +155,6 @@ export const phase39: Phase = {
         x('Me hice unos ____ de sangre.', 'análisis', 'Fiz uns exames de sangue.', 'pp'),
         x('Su ____ es muy claro.', 'análisis', 'A análise dele é muito clara.'),
       ],
-      note: 'Em espanhol é masculino: el análisis.',
     }),
     s('conclusión', 'noun', {
       definition: 'idea a la que llegamos al final',
@@ -318,7 +315,6 @@ export const phase39: Phase = {
         x('Los ____ cruzan las ruinas gritando.', 'loros', 'Os papagaios cruzam as ruínas gritando.'),
         x('Repite todo como un ____.', 'loro', 'Repete tudo como um papagaio.'),
       ],
-      note: 'A arara vermelha de Copán é guacamaya, ave nacional de Honduras. Falso amigo: loiro é rubio.',
     }),
     s('tribu', 'noun', {
       definition: 'grupo de familias con la misma cultura y un jefe',
@@ -442,7 +438,6 @@ export const phase39: Phase = {
         x('No ____ mis llaves.', 'hallo', 'Não acho as minhas chaves.'),
         x('La respuesta se ____ en el libro.', 'halla', 'A resposta se encontra no livro.'),
       ],
-      note: 'É mais formal que encontrar. Achar no sentido de opinião é creer ou pensar: creo que sí.',
     }),
     s('complejo', 'adjective', {
       definition: 'con muchas partes, difícil de entender',

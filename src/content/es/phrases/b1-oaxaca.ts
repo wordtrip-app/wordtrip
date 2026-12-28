@@ -13,7 +13,6 @@ export const oaxacaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Uma vizinha conta que perdeu o irmão.',
       translationPt: 'Sinto muito', english: 'I\'m very sorry', topics: ['feelings', 'communication'],
       example: { text: 'Me contaron lo de tu tío. Lo ____ mucho.', answer: 'siento', wrong: ['sienta', 'sentí', 'sento'], pt: 'Me contaram do seu tio. Sinto muito.' },
-      note: 'Lo siento = sinto muito. Perdón e disculpa pedem desculpa por um erro.',
     }),
     p('Me da escalofríos', {
       definition: 'lo que dices cuando algo te da miedo y frío a la vez',
@@ -38,7 +37,6 @@ export const oaxacaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'A avó fala do lugar onde estão os mortos.',
       translationPt: 'O além', english: 'The great beyond', topics: ['feelings'],
       example: { text: 'Mi abuelo me cuida desde el más ____.', answer: 'allá', wrong: ['allí', 'ayer', 'ella'], pt: 'O meu avô cuida de mim lá do além.' },
-      note: 'Más allá de também é "além de": más allá del río.',
     }),
     p('En memoria de', {
       definition: 'expresión para recordar a alguien que murió',
@@ -57,7 +55,6 @@ export const oaxacaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Você cumprimenta a filha no velório.',
       translationPt: 'Meus pêsames', english: 'My condolences', topics: ['feelings', 'people'],
       example: { text: 'Era un gran hombre. Te ____ en el sentimiento.', answer: 'acompaño', wrong: ['acompaña', 'acompañar', 'compañero'], pt: 'Era um grande homem. Meus pêsames.' },
-      note: 'Mais formal: mi más sentido pésame.',
     }),
     p('Que yo recuerde', {
       definition: 'expresión para decir lo que tu memoria sabe',

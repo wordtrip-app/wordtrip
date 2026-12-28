@@ -63,7 +63,6 @@ export const phase43: Phase = {
         x('Pon la ____ arriba.', 'fecha', 'Ponha a data em cima.', 'i'),
         x('No recuerdo las ____ de historia.', 'fechas', 'Não lembro das datas de história.'),
       ],
-      note: 'Falso amigo: fecha é "data"; "fecha a porta" é cierra la puerta.',
     }),
     s('duración', 'noun', {
       definition: 'tiempo que pasa entre el principio y el final',
@@ -106,7 +105,6 @@ export const phase43: Phase = {
         x('El ____ es lo único seguro.', 'presente', 'O presente é a única coisa certa.'),
         x('Conjuga el verbo en ____.', 'presente', 'Conjugue o verbo no presente.', 'i'),
       ],
-      note: 'O presente que se dá é regalo (presente só em linguagem formal).',
     }),
     s('pasado', 'noun', {
       definition: 'tiempo que ya terminó',
@@ -169,7 +167,6 @@ export const phase43: Phase = {
         x('Todo ____ en un segundo.', 'ocurrió', 'Tudo aconteceu em um segundo.', 'pp'),
         x('Estas cosas ____.', 'ocurren', 'Estas coisas acontecem.'),
       ],
-      note: 'Se me ocurrió una idea = tive uma ideia.',
     }),
     s('pirámide', 'noun', {
       definition: 'construcción con base cuadrada y lados que se juntan arriba',
@@ -231,7 +228,6 @@ export const phase43: Phase = {
         x('En ____ llegan ocho mil personas al día.', 'promedio', 'Em média chegam oito mil pessoas por dia.'),
         x('Comparan los ____ de cada grupo.', 'promedios', 'Comparam as médias de cada grupo.'),
       ],
-      note: 'Na Espanha se diz mais la media.',
     }),
     s('cálculo', 'noun', {
       definition: 'operación con números',
@@ -262,7 +258,6 @@ export const phase43: Phase = {
         x('Dos ____ de personas la visitan cada año.', 'millones', 'Dois milhões de pessoas a visitam por ano.'),
         x('Te lo dije un ____ de veces.', 'millón', 'Eu te disse um milhão de vezes.', 'pp'),
       ],
-      note: 'Mil millones = um bilhão. Billón, em espanhol, é o nosso trilhão.',
     }),
     s('ángulo', 'noun', {
       definition: 'espacio entre dos líneas que se juntan',
@@ -324,7 +319,6 @@ export const phase43: Phase = {
         x('Hace ____ que te espero.', 'rato', 'Faz tempo que eu te espero.'),
         x('Leo en los ____ libres.', 'ratos', 'Leio nas horas vagas.'),
       ],
-      note: 'Falso amigo: rato não é o bicho (ratón, rata). ¡Hasta al rato! = até mais tarde (México).',
     }),
     s('turno', 'noun', {
       definition: 'momento en que a uno le toca hacer algo',
@@ -357,7 +351,6 @@ export const phase43: Phase = {
         x('Me ____ un punto.', 'restaron', 'Tiraram um ponto de mim.', 'pp'),
         x('Aprende a ____ con piedras.', 'restar', 'Aprende a subtrair com pedras.', 'inf'),
       ],
-      note: 'Falso amigo: "resta um dia" é queda un día.',
     }),
     s('multiplicar', 'verb', {
       definition: 'repetir un número varias veces para saber el total',

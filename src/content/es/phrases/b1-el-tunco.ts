@@ -37,14 +37,12 @@ export const elTuncoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'Perguntam se você sabe nadar.',
       translationPt: 'Eu levo jeito para isso', english: 'I\'m good at it', topics: ['sports', 'communication'],
       example: { text: 'Nado desde niño: se me da ____.', answer: 'bien', wrong: ['buen', 'bueno', 'bienes'], pt: 'Nado desde criança: levo jeito para isso.' },
-      note: 'O contrário: se me da mal (sou ruim nisso), se me da fatal.',
     }),
     p('Estoy hecho polvo', {
       definition: 'lo que dices cuando estás cansadísimo',
       definitionPt: 'Depois de três horas de surfe, você cai na areia.',
       translationPt: 'Estou acabado', english: 'I\'m wiped out', topics: ['health', 'sports'],
       example: { text: 'Nadé tres horas y estoy hecho ____.', answer: 'polvo', wrong: ['pulpo', 'polvos', 'pobre'], pt: 'Nadei três horas e estou acabado.' },
-      note: 'Mais comum na Espanha; na América também se diz estoy muerto ou estoy molido.',
     }),
     p('Estar en forma', {
       definition: 'expresión para tener un cuerpo fuerte y sano',
@@ -57,7 +55,6 @@ export const elTuncoTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = {
       definitionPt: 'O time entra em campo.',
       translationPt: 'Para cima deles!', english: 'Let\'s get them', topics: ['sports'],
       example: { text: 'Son buenos, pero nosotros más. ¡A por ____!', answer: 'ellos', wrong: ['ellas', 'les', 'suyos'], pt: 'Eles são bons, mas nós somos melhores. Para cima deles!' },
-      note: 'A por é da Espanha; na América Latina se diz ¡vamos por ellos!',
     }),
     p('No hay mal que por bien no venga', {
       definition: 'refrán para ver el lado positivo de un problema',
