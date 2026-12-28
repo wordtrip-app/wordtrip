@@ -53,7 +53,6 @@ export const phase59: Phase = {
         x('Las paredes son de ____, no de mármol.', 'yeso', 'As paredes são de gesso, não de mármore.'),
         x('Me firmaron el ____ del brazo.', 'yeso', 'Assinaram o gesso do meu braço.', 'pp'),
       ],
-      note: 'Na Espanha, o gesso do braço quebrado é la escayola; na América, el yeso.',
     }),
     s('cerámica', 'noun', {
       definition: 'arte de hacer objetos de barro cocido',
@@ -209,7 +208,6 @@ export const phase59: Phase = {
         x('Tiene un gusto ____ para la ropa.', 'exquisito', 'Tem um gosto refinado para roupa.'),
         x('Sirvieron unos dulces ____.', 'exquisitos', 'Serviram uns doces deliciosos.', 'pp'),
       ],
-      note: 'Falso amigo: exquisito é elogio. Esquisito em espanhol é raro.',
     }),
     s('sereno', 'adjective', {
       definition: 'tranquilo, sin nervios',
@@ -391,7 +389,6 @@ export const phase59: Phase = {
         x('Quiero ____ mi cuarto con azulejos.', 'decorar', 'Quero decorar meu quarto com azulejos.', 'inf'),
         x('____ tartas para bodas.', 'Decora', 'Decora bolos de casamento.'),
       ],
-      note: 'Decorar um texto (memorizar) é aprender de memoria.',
     }),
     s('aislado', 'adjective', {
       definition: 'que está lejos de los demás o separado',
@@ -476,7 +473,6 @@ export const phase59: Phase = {
         x('Me gusta tu ____ de pelo.', 'corte', 'Gosto do seu corte de cabelo.'),
         x('Hubo varios ____ de luz.', 'cortes', 'Houve vários cortes de luz.', 'pp'),
       ],
-      note: 'El corte é a ferida; la corte é a do rei.',
     }),
     s('minucioso', 'adjective', {
       definition: 'que cuida cada detalle',

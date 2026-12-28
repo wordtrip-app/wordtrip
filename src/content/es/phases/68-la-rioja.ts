@@ -53,7 +53,6 @@ export const phase68: Phase = {
         x('Pidió dos copas de vino ____.', 'tinto', 'Pediu duas taças de vinho tinto.', 'pp'),
         x('Los vinos ____ manchan los dientes.', 'tintos', 'Os vinhos tintos mancham os dentes.'),
       ],
-      note: 'Na Colômbia, "un tinto" é um cafezinho preto!',
     }),
     s('envejecer', 'verb', {
       definition: 'hacerse viejo; en el vino, mejorar con los años',
@@ -188,7 +187,6 @@ export const phase68: Phase = {
         x('Mi hermana es ____.', 'contable', 'Minha irmã é contadora.'),
         x('Los ____ no duermen en abril.', 'contables', 'Os contadores não dormem em abril.'),
       ],
-      note: 'Na América Latina se diz contador.',
     }),
     s('contabilidad', 'noun', {
       definition: 'control del dinero que entra y sale',

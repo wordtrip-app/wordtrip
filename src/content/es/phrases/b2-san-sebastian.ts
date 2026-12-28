@@ -91,7 +91,6 @@ export const sanSebastianTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'
       definitionPt: 'Um bar, um petisco, uma taça, e o próximo.',
       translationPt: 'Fazer a rota dos petiscos', english: 'To go bar hopping for snacks', topics: ['food'],
       example: { text: 'Esta noche vamos de ____.', answer: 'pinchos', wrong: ['pinchazos', 'pincho', 'pinceles'], pt: 'Esta noite vamos fazer a rota dos petiscos.' },
-      note: 'No resto da Espanha se diz ir de tapas.',
     }),
     p('Poner la guinda', {
       definition: 'expresión para terminar algo con el mejor detalle',

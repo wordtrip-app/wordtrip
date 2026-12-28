@@ -46,6 +46,36 @@ import { b1_23 } from './b1-23.ts'
 import { b1_24 } from './b1-24.ts'
 import { b1_25 } from './b1-25.ts'
 import { b1_26 } from './b1-26.ts'
+import { b2_01 } from './b2-01.ts'
+import { b2_02 } from './b2-02.ts'
+import { b2_03 } from './b2-03.ts'
+import { b2_04 } from './b2-04.ts'
+import { b2_05 } from './b2-05.ts'
+import { b2_06 } from './b2-06.ts'
+import { b2_07 } from './b2-07.ts'
+import { b2_08 } from './b2-08.ts'
+import { b2_09 } from './b2-09.ts'
+import { b2_10 } from './b2-10.ts'
+import { b2_11 } from './b2-11.ts'
+import { b2_12 } from './b2-12.ts'
+import { b2_13 } from './b2-13.ts'
+import { b2_14 } from './b2-14.ts'
+import { b2_15 } from './b2-15.ts'
+import { b2_16 } from './b2-16.ts'
+import { b2_17 } from './b2-17.ts'
+import { b2_18 } from './b2-18.ts'
+import { b2_19 } from './b2-19.ts'
+import { b2_20 } from './b2-20.ts'
+import { b2_21 } from './b2-21.ts'
+import { b2_22 } from './b2-22.ts'
+import { b2_23 } from './b2-23.ts'
+import { b2_24 } from './b2-24.ts'
+import { b2_25 } from './b2-25.ts'
+import { b2_26 } from './b2-26.ts'
+import { b2_27 } from './b2-27.ts'
+import { b2_28 } from './b2-28.ts'
+import { b2_29 } from './b2-29.ts'
+import { b2_30 } from './b2-30.ts'
 import type { Explanations } from './helpers.ts'
 
 /** The "💬 Explicação" of every Spanish card that has one, by sense id. The IPA of the examples comes from the spelling (es/ipa.ts). */
@@ -98,4 +128,34 @@ export const EXPLANATIONS: Explanations = {
   ...b1_24,
   ...b1_25,
   ...b1_26,
+  ...b2_01,
+  ...b2_02,
+  ...b2_03,
+  ...b2_04,
+  ...b2_05,
+  ...b2_06,
+  ...b2_07,
+  ...b2_08,
+  ...b2_09,
+  ...b2_10,
+  ...b2_11,
+  ...b2_12,
+  ...b2_13,
+  ...b2_14,
+  ...b2_15,
+  ...b2_16,
+  ...b2_17,
+  ...b2_18,
+  ...b2_19,
+  ...b2_20,
+  ...b2_21,
+  ...b2_22,
+  ...b2_23,
+  ...b2_24,
+  ...b2_25,
+  ...b2_26,
+  ...b2_27,
+  ...b2_28,
+  ...b2_29,
+  ...b2_30,
 }

@@ -75,7 +75,6 @@ export const phase53: Phase = {
         x('En este barrio todos tienen ____.', 'apodo', 'Neste bairro todos têm apelido.'),
         x('Le pusieron un ____ horrible.', 'apodo', 'Deram a ele um apelido horrível.', 'pp'),
       ],
-      note: 'Falso amigo: apellido é o sobrenome; o apelido é apodo.',
     }),
     s('malentendido', 'noun', {
       definition: 'situación en que alguien comprende mal algo',
@@ -415,7 +414,6 @@ export const phase53: Phase = {
         x('Salió ____ de la reunión.', 'enfadada', 'Saiu irritada da reunião.', 'pp'),
         x('Los vecinos están ____ por el ruido.', 'enfadados', 'Os vizinhos estão irritados com o barulho.'),
       ],
-      note: 'Na América Latina se diz enojado.',
     }),
     s('comentar', 'verb', {
       definition: 'decir una opinión sobre algo',
@@ -456,7 +454,6 @@ export const phase53: Phase = {
         x('La ____ rodó hasta el mar.', 'bola', 'A bola rolou até o mar.', 'pp'),
         x('Esa historia es una ____.', 'bola', 'Essa história é uma lorota.'),
       ],
-      note: 'Para jogar futebol, a bola é la pelota ou, na Espanha, el balón.',
     }),
     s('menudo', 'adjective', {
       definition: 'pequeño; también, palabra para exagerar antes de un nombre',
@@ -467,7 +464,6 @@ export const phase53: Phase = {
         x('¡____ lío has armado!', 'Menudo', 'Que baita confusão você armou!'),
         x('Es un hombre ____ y rápido.', 'menudo', 'É um homem miúdo e rápido.'),
       ],
-      note: 'A menudo (junto) quer dizer com frequência.',
     }),
     s('enfado', 'noun', {
       definition: 'sentimiento de rabia (España)',

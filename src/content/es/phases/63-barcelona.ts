@@ -74,7 +74,6 @@ export const phase63: Phase = {
         x('Dibujó los ____ en una noche.', 'planos', 'Desenhou as plantas em uma noite.', 'pp'),
         x('En el ____, el baño parece enorme.', 'plano', 'Na planta, o banheiro parece enorme.'),
       ],
-      note: 'Un plan é uma intenção; un plano é o desenho.',
     }),
     s('curva', 'noun', {
       definition: 'línea o camino que no es recto',
@@ -96,7 +95,6 @@ export const phase63: Phase = {
         x('Camina por la ____, por favor.', 'acera', 'Ande pela calçada, por favor.', 'i'),
         x('Ensancharon las ____ del centro.', 'aceras', 'Alargaram as calçadas do centro.', 'pp'),
       ],
-      note: 'Na Argentina, la vereda; no México, la banqueta.',
     }),
     s('carril', 'noun', {
       definition: 'parte de una vía para una fila de vehículos',
@@ -223,7 +221,6 @@ export const phase63: Phase = {
         x('Doy un ____ de mosaico.', 'taller', 'Dou uma oficina de mosaico.'),
         x('El artista dormía en su ____.', 'taller', 'O artista dormia no seu ateliê.', 'im'),
       ],
-      note: 'Falso amigo: talher é cubierto.',
     }),
     s('inaugurar', 'verb', {
       definition: 'abrir por primera vez con una ceremonia',
@@ -255,7 +252,6 @@ export const phase63: Phase = {
         x('Contratamos un camión de ____.', 'mudanzas', 'Contratamos um caminhão de mudanças.', 'pp'),
         x('Mañana es la ____.', 'mudanza', 'Amanhã é a mudança.'),
       ],
-      note: 'Só para casa ou escritório; mudança em geral é cambio.',
     }),
     s('catalán', 'noun', {
       definition: 'lengua que se habla en Barcelona; también, persona de esa región',
@@ -338,7 +334,6 @@ export const phase63: Phase = {
         x('Caminé seis ____ bajo la lluvia.', 'cuadras', 'Andei seis quarteirões debaixo de chuva.', 'pp'),
         x('Hay una farmacia en cada ____.', 'cuadra', 'Há uma farmácia em cada quarteirão.'),
       ],
-      note: 'Em Barcelona se diz manzana (quarteirão): a famosa Manzana de la Discordia.',
     }),
     s('semáforo', 'noun', {
       definition: 'luces roja, amarilla y verde que ordenan el tráfico',
@@ -380,7 +375,6 @@ export const phase63: Phase = {
         x('No fijaron una fecha ____.', 'concreta', 'Não marcaram uma data específica.', 'pp'),
         x('Busco datos ____.', 'concretos', 'Procuro dados concretos.'),
       ],
-      note: 'Na América Latina, el concreto também é o material: concreto = hormigón.',
     }),
     s('planificación', 'noun', {
       definition: 'preparación ordenada de algo',
@@ -422,7 +416,6 @@ export const phase63: Phase = {
         x('No hay ____ en el centro.', 'estacionamiento', 'Não há estacionamento no centro.'),
         x('Durmió en un ____.', 'estacionamiento', 'Dormiu num estacionamento.', 'pp'),
       ],
-      note: 'Na Espanha se diz aparcamiento ou parking.',
     }),
     s('cerradura', 'noun', {
       definition: 'mecanismo de una puerta donde entra la llave',

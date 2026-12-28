@@ -83,7 +83,6 @@ export const phase76: Phase = {
         x('Hay muchos ____ sin trabajo.', 'licenciados', 'Há muitos formados sem trabalho.'),
         x('La ____ abrió un bar.', 'licenciada', 'A formada abriu um bar.', 'pp', { wrong: ['dentista', 'cocinera', 'abogada'] }),
       ],
-      note: 'No México, licenciado é tratamento de respeito, como "doutor" no Brasil.',
     }),
     s('matrícula', 'noun', {
       definition: 'inscripción en un curso; también, número de un coche',
@@ -104,7 +103,6 @@ export const phase76: Phase = {
         x('Las ____ antiguas no tienen ventanas.', 'aulas', 'As salas de aula antigas não têm janelas.'),
         x('Se durmió en el ____.', 'aula', 'Dormiu na sala de aula.', 'pp'),
       ],
-      note: 'Em espanhol aula é a sala; a aula em si é clase.',
     }),
     s('campus', 'noun', {
       definition: 'terreno con los edificios de una universidad',

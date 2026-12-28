@@ -373,7 +373,6 @@ export const phase77: Phase = {
         x('Su ____ tiene motivo.', 'enojo', 'A irritação dela tem motivo.'),
         x('Habló con ____, pero sin gritar.', 'enojo', 'Falou com raiva, mas sem gritar.', 'pp'),
       ],
-      note: 'Na Espanha é mais comum enfado.',
     }),
     s('lamento', 'noun', {
       definition: 'sonido o palabra de pena o dolor',

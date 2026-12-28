@@ -198,7 +198,6 @@ export const phase66: Phase = {
         x('Cambió su residencia ____.', 'fiscal', 'Mudou a sua residência fiscal.', 'pp'),
         x('El año ____ termina en diciembre.', 'fiscal', 'O ano fiscal termina em dezembro.'),
       ],
-      note: 'Como substantivo, el fiscal é o promotor de justiça, não o fiscal da alfândega (inspector, aduanero).',
     }),
     s('evadir', 'verb', {
       definition: 'no pagar algo obligatorio de forma ilegal; también, escapar de algo',
@@ -282,7 +281,6 @@ export const phase66: Phase = {
         x('Le robaron el ____ en el tren.', 'bolso', 'Roubaram a bolsa dela no trem.', 'pp'),
         x('Venden ____ de marca a mitad de precio.', 'bolsos', 'Vendem bolsas de marca pela metade do preço.'),
       ],
-      note: 'Falso amigo: o bolso da calça é el bolsillo. No México, bolsa.',
     }),
     s('billetera', 'noun', {
       definition: 'objeto para guardar los billetes y las tarjetas',
@@ -304,7 +302,6 @@ export const phase66: Phase = {
         x('Cuesta noventa ____.', 'centavos', 'Custa noventa centavos.'),
         x('Contó cada ____ dos veces.', 'centavo', 'Contou cada centavo duas vezes.', 'pp'),
       ],
-      note: 'No euro, a fração é el céntimo.',
     }),
     s('prenda', 'noun', {
       definition: 'cada pieza de ropa',
@@ -335,7 +332,6 @@ export const phase66: Phase = {
         x('Un ____ tiene doce ceros.', 'billón', 'Um trilhão tem doze zeros.'),
         x('Hablan de ____ como si nada.', 'billones', 'Falam de trilhões como se não fosse nada.'),
       ],
-      note: 'Falso amigo: o nosso bilhão é mil millones; un billón é um trilhão.',
     }),
     s('rebajar', 'verb', {
       definition: 'bajar el precio de algo',

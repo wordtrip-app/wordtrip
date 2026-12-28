@@ -372,7 +372,6 @@ export const phase60: Phase = {
         x('Apagó la ____ sin guardar nada.', 'computadora', 'Desligou o computador sem salvar nada.', 'pp'),
         x('Hay veinte ____ en el aula.', 'computadoras', 'Há vinte computadores na sala.'),
       ],
-      note: 'Na Espanha se diz el ordenador.',
     }),
     s('fórmula', 'noun', {
       definition: 'conjunto de símbolos o pasos para obtener un resultado',
@@ -454,7 +453,6 @@ export const phase60: Phase = {
         x('No ____ cuántos robots tienen.', 'precisó', 'Não especificou quantos robôs eles têm.', 'pp'),
         x('____ más tiempo para la prueba.', 'Precisamos', 'Precisamos de mais tempo para o teste.'),
       ],
-      note: 'Precisar com o sentido de necessitar é mais comum na América do Sul; o normal é necesitar.',
     }),
     s('transmitir', 'verb', {
       definition: 'enviar una señal, un mensaje o una enfermedad',

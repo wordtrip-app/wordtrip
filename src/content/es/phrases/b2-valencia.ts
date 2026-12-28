@@ -91,7 +91,6 @@ export const valenciaTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> = 
       definitionPt: 'São tantos cabos que você não sabe qual é qual.',
       translationPt: 'Embananar-se', english: 'To get mixed up', topics: ['communication'],
       example: { text: 'Con tantos cables me hice ____.', answer: 'bolas', wrong: ['bola', 'balas', 'bolsas'], pt: 'Com tantos cabos eu me embananei.' },
-      note: 'Na Espanha se diz hacerse un lío.',
     }),
     p('Tocar madera', {
       definition: 'expresión para pedir que no llegue la mala suerte',

@@ -43,7 +43,6 @@ export const lanzaroteTalk: Pick<Phase, 'phrases' | 'dialogues' | 'bossTalks'> =
       definitionPt: 'O estacionamento fica do outro lado da ilha.',
       translationPt: 'Onde Judas perdeu as botas', english: 'In the middle of nowhere', topics: ['places'],
       example: { text: 'Aparcó en el quinto ____.', answer: 'pino', wrong: ['piso', 'vino', 'pinos'], pt: 'Estacionou onde Judas perdeu as botas.' },
-      note: 'Só na Espanha. No México: en el quinto infierno; na Argentina: en la loma del orto (vulgar).',
     }),
     p('Matar dos pájaros de un tiro', {
       definition: 'expresión para lograr dos cosas con una sola acción',

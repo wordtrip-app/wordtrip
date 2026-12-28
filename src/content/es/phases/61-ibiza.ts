@@ -237,7 +237,6 @@ export const phase61: Phase = {
         x('Va a la discoteca a ____.', 'ligar', 'Vai à balada para paquerar.', 'inf'),
         x('Mis abuelos ____ en la iglesia.', 'ligaban', 'Meus avós paqueravam na igreja.', 'im'),
       ],
-      note: 'Falso amigo: telefonar é llamar; ligar a TV é encender.',
     }),
     s('atracción', 'noun', {
       definition: 'fuerza que acerca; también, juego de un parque de diversiones',

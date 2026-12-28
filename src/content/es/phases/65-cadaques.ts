@@ -87,7 +87,6 @@ export const phase65: Phase = {
         x('Los niños mezclan ____ y verdad.', 'fantasía', 'As crianças misturam fantasia e verdade.'),
         x('Contó sus ____ al médico.', 'fantasías', 'Contou as suas fantasias ao médico.', 'pp'),
       ],
-      note: 'Fantasia de carnaval é disfraz.',
     }),
     s('simbolizar', 'verb', {
       definition: 'representar una idea con un objeto o imagen',
