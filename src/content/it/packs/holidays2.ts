@@ -1,7 +1,7 @@
 import type { PackSource } from '../../types.ts'
 import { packWords, why } from './helpers.ts'
 
-// Shop pack: Feriados 2, Festas do mundo francófono (shelf Especiais). Regional festivals of Italy.
+// Shop pack: Feriados 2, Festas da Itália (shelf Especiais). Regional festivals of Italy.
 
 const { masc, fem } = packWords('time', 'places')
 
@@ -11,7 +11,7 @@ export const holidays2Pack: PackSource = {
   devOnly: true,
   icon: '🦃',
   theme: 'Feriados 2',
-  title: 'Festas do mundo francófono',
+  title: 'Festas da Itália',
   subtitle: 'Palio, Carnaval de Veneza, sagras e padroeiros',
   about: 'A Itália em festa, cidade por cidade: máscaras, cavalos, laranjas voando, santos na rua e muita comida de barraca.',
   souvenir: { icon: '🎭', name: 'Ímã da máscara veneziana' },
