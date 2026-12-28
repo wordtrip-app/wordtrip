@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.259 | 28/12 | #346 | Correção | Modo desenvolvedor: o pacote Feriados 2 do italiano passa a se chamar "Festas da Itália" (estava com o título do francês) |
 | 1.258 | 28/12 | #345 | Conteúdo | Modo desenvolvedor: 💬 Explicação no resto do espanhol: cidades 25 a 80 (B1 e B2, 2.800 palavras e 710 frases), os 73 pacotes da lojinha (2.190 cards) e as Palavras-coringa. Todos os cards do espanhol têm Explicação |
 | 1.257 | 28/12 | #344 | Conteúdo | Modo desenvolvedor: 💬 Explicação nas cidades 1 a 24 do espanhol (todo o A1 e o A2: 1.200 palavras e as 15 frases do dia a dia), no lugar da nota curta |
 | 1.256 | 27/12 | #343 | Conteúdo | Modo desenvolvedor: Painel do motorhome e jogo Chi sono? do italiano: 13 baralhos (390 cartas), Oficina com 600 âncoras, Diário, Porta-luvas, Passeio, Caravana, duelo, Rádio com 14 estações, 3 ditados temáticos, VIP, Sobre e dicionário offline (28 mil palavras) |
