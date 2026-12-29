@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bestSuggestions, gapOf, parseSong, routeWords, splitInterleaved, stationsOf, suggestions, tokenize, translationMismatch, verseKey } from './radio.ts'
+import { bestSuggestions, gapOf, parseSong, routeWords, songCount, songProblem, splitInterleaved, stationsOf, suggestions, tokenize, translationMismatch, verseKey } from './radio.ts'
 
 // An invented song, written for these tests.
 const LYRICS = `[Verse 1]
@@ -94,5 +94,23 @@ describe('stationsOf', () => {
     ])
     expect(st.map((s) => s.genre.id)).toEqual(['pop', 'rock', 'other'])
     expect(st[1].artists[0].songs.map((s) => s.title)).toEqual(['Apple', 'Zebra'])
+  })
+})
+
+describe('songCount', () => {
+  const picks = (ready: number, word: number) => [...Array(ready).fill('ready'), ...Array(word).fill('word')]
+
+  it('counts what is lacking for the minimum, or for the verses marked', () => {
+    expect(songCount(picks(6, 0))).toMatchObject({ marked: 6, ready: 6, goal: 10, lacking: 4 })
+    expect(songCount(picks(6, 10))).toMatchObject({ marked: 16, ready: 6, goal: 16, lacking: 10 })
+  })
+
+  it('says what stops Confirmar', () => {
+    expect(songProblem(songCount(picks(6, 0)))).toMatch(/^Faltam 4 cards para o mínimo de 10/)
+    expect(songProblem(songCount(picks(6, 10)))).toBe('Você marcou 16 cards e falta configurar 10.')
+    expect(songProblem(songCount(picks(8, 1)))).toMatch(/falta configurar 1\. Depois, falta 1 card para/)
+    expect(songProblem(songCount(picks(33, 0)))).toBe('Você marcou 33 cards e o máximo é 30. Desmarque 3.')
+    expect(songProblem(songCount(picks(10, 0)))).toBeNull()
+    expect(songProblem(songCount(picks(30, 0)))).toBeNull()
   })
 })

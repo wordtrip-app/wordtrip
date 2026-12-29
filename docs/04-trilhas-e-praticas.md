@@ -540,7 +540,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   no backup do aluno.
   - **Versos:** cada linha cantada vira um verso numerado; rótulos como "[Chorus]" e linhas vazias
     saem; repetidos (ignorando maiúsculas e pontuação) viram um só, com "×N".
-  - **Escolha:** barra fina fixa no topo ("N cards · faltam M · ❓ Ajuda", que abre o retrátil
+  - **Escolha:** barra fina fixa no topo ("16 cards · 6 prontos · faltam 10 · ❓ Ajuda", que abre o retrátil
     "Como usar"), link "‹ Voltar à letra" (as escolhas ficam; separar de novo
     uma letra mudada pergunta antes), ⓘ no título e botões fixos embaixo **💾 Salvar rascunho**
     e **✔ Confirmar**. O aluno marca versos e toca nas palavras; tocar na vizinha junta uma
@@ -549,7 +549,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
     lojinha), **nunca a mesma palavra duas vezes**, sem palavras muito comuns (too, very, just…) e
     nomes; primeiro as que o app sabe traduzir. Atalhos no topo: Todos / nenhum, **10 · 15 · 20**
     sugestões e **Só 📍 da rota** (`routeWords`, revisão sem digitar). Palavra escolhida de novo em
-    outro verso mostra "já escolhida no verso N" e não vira outro card. Palavra 📍 (já na rota) vira
+    outro verso mostra "já foi escolhida no verso N" e fica pendente até trocar a palavra ou desmarcar. Palavra 📍 (já na rota) vira
     o **card da rota adiantado**, como no Passeio; se o sentido for outro, o aluno desmarca e cria o
     card dele. Card próprio: sentido do WordNet (↻ troca) e tradução da palavra (sugerida quando o
     app conhece a palavra). Sem sentido no dicionário, abrem os mesmos campos do Diário:
@@ -560,10 +560,13 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
     Diário, `CardSkeleton` com `lockFirst`): o verso fica como 1ª frase, com a lacuna e a tradução
     dele, e dá para pôr mais 2 frases, IPA, formas do verbo, sinônimo e antônimo (`SongPick.extra`);
     embaixo ficam **💾 Salvar** (guarda o rascunho da música), **▴ Recolher / ▾ Abrir** (fecha o esqueleto
-    sem perder nada) e **↻ Resetar original** (volta ao começo, com confirmação em 2 passos). O aviso
-    de significado faltando **só aparece ao tocar em Confirmar**: a tela rola até o primeiro, o verso
-    e o campo ficam com contorno vermelho e o alerta "N palavras sem significado · Próxima ›" tem ✕
-    para fechar; tentar de novo sem corrigir repete. **Rascunho** (`saveSongDraft`): também na
+    sem perder nada) e **↻ Resetar original** (volta ao começo, com confirmação em 2 passos). **Contagem**
+    (`songCount`): todo verso marcado conta, mesmo sem palavra; fica **pronto** com a palavra e o
+    significado. A barra e o botão dizem o mesmo: "faltam" = prontos até o total marcado (ou até o mínimo de
+    10), botão "✔ Confirmar (6/16)", sempre ativo; acima de 30, "(tire N)". Tocar antes da hora mostra o
+    que falta (`songProblem`), com "Próximo ›" e ✕, rola até o primeiro pendente e põe contorno vermelho
+    nos versos pendentes, que sai quando o aluno mexe no verso. O botão "N sugeridas" mostra quantas a
+    música tem de fato; 15 e 20 só aparecem se marcarem mais. **Rascunho** (`saveSongDraft`): também na
     primeira tela (bastam artista e título) e **sem sair da página**; guarda a tela
     inteira em `detours.song.draft` (sem cards, fora das estações), listado em "📝 Rascunhos" na
     página do Rádio (`/radio/nova?rascunho=<id>`); ao confirmar, o rascunho vira a música e é

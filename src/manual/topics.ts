@@ -597,7 +597,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
               'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
               'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
-              '💾 Salvar rascunho guarda tudo sem sair da página, desde a primeira tela (bastam o artista e o título). Para continuar outro dia, abra em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
+              '💾 Salvar rascunho guarda tudo sem sair da página, desde a primeira tela (bastam o artista e o título). Para continuar outro dia, abra em 📝 Rascunhos. Todo verso marcado conta como card; ele fica pronto quando tem a palavra e o significado. ✔ Confirmar mostra os prontos (6/16) e cria o baralho; se faltar algo, o app diz o que é e leva até o verso.',
               'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
             ],
           },

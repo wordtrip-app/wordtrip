@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.265 | 29/12 | #352 | Melhoria | 📻 Rádio: o painel e o botão Confirmar contam a mesma coisa (cards marcados, prontos e quantos faltam), o botão fica sempre ativo e leva ao verso pendente, e "sugeridas" mostra o número real |
 | 1.264 | 29/12 | #351 | Melhoria | O card personalizado na 🖌️ Funilaria vale também nas provas (menos no nivelamento e no Duelo); o app não salva um significado com a resposta dentro. Significado novo em "depend" |
 | 1.263 | 29/12 | #350 | Melhoria | 🧭 Direções: o Siga o caminho cabe inteiro na tela, com a instrução numa janela ajustável, 🔊 🐢 antes da frase e Traduzir (aberto no modo iniciante, ausente no mini chefão) |
 | 1.262 | 29/12 | #349 | Melhoria | 🧭 Como estudar melhor com quase metade do texto, nos 4 idiomas; a dica da nota virou "Não chute: use as ajudas" |
