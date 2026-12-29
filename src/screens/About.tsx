@@ -47,6 +47,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
       <h2>🍒 A cereja do bolo</h2>
       <p>No 🧤 Porta-luvas você monta baralhos com as palavras que encontra pela vida, e no 📻 Rádio estuda as letras das suas músicas favoritas. Aqui o vocabulário não tem fim: quem decide é você.</p>
       <p className="muted">Funciona sem internet, de graça e sem anúncios.</p>
+      <p className="muted"><a href="./privacidade.html" target="_blank" rel="noreferrer">Privacidade</a> · <a href="./termos.html" target="_blank" rel="noreferrer">Termos</a></p>
       {onStart && <button className="button primary" onClick={onStart}><MotorhomeIcon /> Começar a viagem</button>}
     </section>
   )

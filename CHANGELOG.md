@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.272 | 29/12 | #359 | Novidade | Páginas de Política de Privacidade e Termos de Serviço, com links em ℹ️ Sobre (o Google pede as duas para liberar o login a todos) |
 | 1.271 | 29/12 | #358 | Novidade | ☁️ O Google Drive junta os progressos de dois aparelhos em vez de pedir para escolher um lado, com o resumo do que veio de cada um e Desfazer; abre desde o cadastro, com convite no 📢 Quadro de avisos; viagens de cadastros diferentes não se misturam; a primeira tela mostra a viagem achada no Drive antes de abrir; abrir um arquivo ou uma cópia antiga não troca mais a viagem do Drive |
 | 1.270 | 29/12 | #357 | Novidade | 🛡️ Seguro da viagem: um bloco só para o Drive, o arquivo e as cópias; o app guarda sozinho as 5 últimas cópias e toda troca de viagem tem volta; ficha com cidade, palavras e último estudo antes de guardar ou abrir; primeira tela com "Já tenho uma viagem"; avisos de que no iPhone o ícone e o navegador têm viagens separadas |
 | 1.269 | 29/12 | #356 | Novidade | Modo desenvolvedor: personagens divididos em cinco turmas (EUA, Reino Unido, Espanha, França e Itália), com 6 viajantes, 1 cachorro e 1 gato cada e histórias novas; imagens no estilo novo (personagens, capas, baralhos, álbum, cenários, faixa e foto de família) com o veículo de cada idioma |
