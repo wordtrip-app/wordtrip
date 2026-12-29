@@ -1,9 +1,8 @@
-import motorhomeIcon from '../assets/motorhome-3d.webp'
-import cover from '../assets/cover.webp'
 import { APP_URL, type ShareArt, type ShareCard, type ShareTraveler } from './cards.ts'
 import { wrap } from './draw.ts'
 import { COURSE } from '../language.ts'
-import { faceTint } from '../components/pictures.ts'
+import { faceTint, homeCover as cover } from '../components/pictures.ts'
+import { VEHICLE_ICON } from '../components/vehicleIcon.ts'
 
 // The illustrated share pictures (developer mode until the illustrated map is released): the same
 // 1080×1350 size as the plain cards, built from the app's own pictures (postcards, bosses, maps,
@@ -139,7 +138,7 @@ function polaroid(ctx: Ctx, p: Pictures, scene: string, t: ShareTraveler, x: num
   if (t.pet) {
     const pet = p[t.pet.body]
     const h = ph * 0.1
-    ctx.drawImage(pet, pad + pw * 0.27, pad + ph * 0.92 - h, h * pet.width / pet.height, h)
+    ctx.drawImage(pet, pad + pw * 0.31, pad + ph * 0.92 - h, h * pet.width / pet.height, h)
   }
   if ('filter' in ctx) ctx.filter = 'none'
   const vignette = ctx.createRadialGradient(pad + pw / 2, pad + ph * 0.45, pw * 0.4, pad + pw / 2, pad + ph * 0.45, pw * 0.95)
@@ -399,13 +398,13 @@ export async function drawArt(card: ShareCard & { art: ShareArt }): Promise<HTML
   canvas.height = H
   const ctx = canvas.getContext('2d')
   if (!ctx) return canvas
-  const sources = [...new Set([motorhomeIcon, ...picturesOf(card.art)])]
+  const sources = [...new Set([VEHICLE_ICON, ...picturesOf(card.art)])]
   const loaded = await Promise.all(sources.map(load))
   const p: Pictures = Object.fromEntries(sources.map((s, i) => [s, loaded[i]]))
   ctx.fillStyle = CREAM
   ctx.fillRect(0, 0, W, H)
   draw(ctx, card, card.art, p)
-  header(ctx, p[motorhomeIcon])
+  header(ctx, p[VEHICLE_ICON])
   footer(ctx)
   return canvas
 }

@@ -117,7 +117,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   para o fim da rodada com as pistas e os erros que já tinha; na última carta, encerra a rodada.
 - **Página do baralho** (modo desenvolvedor, sai com o mapa): cada baralho aberto, do mapa ou da
   lojinha, ganha uma página como a do pacote da lojinha (`DeckPage`): a imagem quadrada do
-  baralho (`public/mapa/baralhos/`) com o nome, presa no topo no lugar da capa do jogo, o texto do baralho (`about`), 🕵️ Seu placar
+  baralho (`public/mapa/v2/baralhos/`) com o nome, presa no topo no lugar da capa do jogo, o texto do baralho (`about`), 🕵️ Seu placar
   (medalha, pontos, cartas jogadas, quanto falta para a próxima medalha), 🕵️ Jogar o baralho
   (`?jogar=1`) e o retrátil das cartas já jogadas com a melhor marca de cada uma (as não jogadas
   ficam escondidas, para não entregar respostas). Na lista do Who am I? e no 🧳 Bagageiro, tocar no
@@ -441,7 +441,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   verdes e 30% verdes; 🥇 70%, 🥈 50%, 🥉 30%; tentativas em `deck.bossTries`, fora de ⛽, Provas, 💎
   e 💯), "Ver as N palavras" e ✏️ Editar o baralho no Diário.
 - **Capa e mini chefão dos baralhos** (modo desenvolvedor até o mapa sair; `src/deck/deckArt.ts`,
-  `components/DeckArt.tsx`, imagens em `public/mapa/porta-luvas/`): Achados, Passeios e Rádio têm 3
+  `components/DeckArt.tsx`, imagens em `public/mapa/v2/porta-luvas/`): Achados, Passeios e Rádio têm 3
   capas e 3 mini chefões cada, pelo tamanho do baralho: até 12 cards, 13 a 24, 25 ou mais. O app
   **não explica** essa regra. O nome do baralho é escrito na placa vazia da capa (encolhe, e só depois
   usa 2 linhas); tocar amplia. Nas listas, a capa aparece pequena. O retrato fica cinza até vencer.

@@ -25,7 +25,7 @@ import {
   LAST_CITY, citiesOf, cityOnMap, customsVanPx, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
   roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
 } from '../game/illustratedMap.ts'
-import { bossPicture, cityPicture, customsPicture, finalBossPicture, MAP_PICTURES, TRIP_PICTURES } from '../components/pictures.ts'
+import { bossPicture, cityPicture, customsPicture, finalBossPicture, mapBanner, TRIP_PICTURES, vehiclePin } from '../components/pictures.ts'
 import { COURSE, isEnglish } from '../language.ts'
 import './IllustratedMap.css'
 
@@ -310,12 +310,12 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
           ))}
         </g>
       </svg>
-      <img className="imap-banner" src={MAP_PICTURES + 'faixa.webp'} alt="WordTrip" draggable={false} />
+      <img className="imap-banner" src={mapBanner} alt="WordTrip" draggable={false} />
       {PANORAMA_LEGS.map((leg) => {
         const state = legOnMap(leg, trip)
         return (
           <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(leg.map)}>
-            {state === 'done' ? '✅ ' : state === 'now' ? <><TripIcon /> </> : ''}{leg.label}
+            {state === 'done' ? '✅ ' : state === 'now' ? <><MotorhomeIcon /> </> : ''}{leg.label}
           </button>
         )
       })}
@@ -404,16 +404,11 @@ function PinFace({ src, icon }: { src: string | null; icon: string }) {
   return src ? <img src={src} alt="" loading="lazy" /> : <>{icon}</>
 }
 
-/** The trip's vehicle in a line of text: the motorhome, or the jeep of the Spanish trip. */
-function TripIcon() {
-  return isEnglish ? <MotorhomeIcon /> : <img className="imap-trip-icon" src={TRIP_PICTURES + 'van.webp'} alt="" />
-}
-
 function Van({ at: p, onClick }: { at: Point; onClick?: () => void }) {
   return (
     <button className="imap-pin van" style={at(p)} onClick={onClick} title="Você está aqui">
       <Drop fill="#0f766e" line="#0b4f4a" />
-      <span className="imap-face"><img src={TRIP_PICTURES + 'van.webp'} alt="" /></span>
+      <span className="imap-face"><img src={vehiclePin} alt="" /></span>
     </button>
   )
 }
@@ -475,7 +470,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
             <StepButtons before="Cidade anterior" after="Próxima cidade" n={n} go={(to) => open({ kind: 'city', n: to })} />
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : trip.pending?.has(n) ? '⏳ Falta o 🏆 do chefão' : trip.released?.has(n) ? '🔓 Liberada pelo nivelamento' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><MotorhomeIcon /> Você está aqui</> : trip.pending?.has(n) ? '⏳ Falta o 🏆 do chefão' : trip.released?.has(n) ? '🔓 Liberada pelo nivelamento' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>

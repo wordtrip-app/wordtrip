@@ -206,4 +206,4 @@ próprio: 13 baralhos de 30 cartas com 10 pistas, da mais difícil à mais fáci
 
 ## O que falta
 
-imagens, mapa, personagens e veículo · revisão por um falante nativo.
+imagens das cidades, dos chefões e do álbum, cenário de dia e de noite, mapa · revisão por um falante nativo.

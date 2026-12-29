@@ -1,7 +1,7 @@
 // 📸 Álbum da viagem (developer mode until the illustrated map is released): nine photos of the
 // travel team (driver, co-pilot, Pet 1 and Pet 2) in landmark places of the trip. Each photo is
 // taken when the boss of its city is beaten; the last one, in Times Square, after the Final Boss.
-// The scenes (public/mapa/cenarios/<id>.webp, 3:4, no people) leave an empty ground on one side,
+// The scenes (public/mapa/v2/album/<id>.webp, 3:4, no people) leave an empty ground on one side,
 // and the app stands the team there. Ids are stable.
 
 import { legOfCity } from './illustratedMap.ts'

@@ -5,7 +5,7 @@ const team: Team = { driver: { src: 'd', kind: 'person' }, copilot: { src: 'c', 
 
 describe('travel album', () => {
   it('has nine photos with unique ids and a picture each', () => {
-    const files = Object.keys(import.meta.glob('../../public/mapa/cenarios/*.webp')).map((p) => p.split('/').pop()!.replace('.webp', ''))
+    const files = Object.keys(import.meta.glob('../../public/mapa/v2/album/*.webp')).map((p) => p.split('/').pop()!.replace('.webp', ''))
     expect(ALBUM).toHaveLength(9)
     expect(new Set(ALBUM.map((p) => p.id)).size).toBe(9)
     expect([...ALBUM.map((p) => p.id)].sort()).toEqual(files.sort())

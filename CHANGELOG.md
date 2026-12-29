@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.269 | 29/12 | #356 | Novidade | Modo desenvolvedor: personagens divididos em cinco turmas (EUA, Reino Unido, Espanha, França e Itália), com 6 viajantes, 1 cachorro e 1 gato cada e histórias novas; imagens no estilo novo (personagens, capas, baralhos, álbum, cenários, faixa e foto de família) com o veículo de cada idioma |
 | 1.268 | 29/12 | #355 | Novidade | ⚔️ Chefões das cidades com 🥈 e 🥉: a viagem segue abaixo de 70% (prata até a Aduana, bronze no máximo 2 cidades), o próximo trecho pede 🏆 em todas e a Aduana 🥈 abre metade dele; cidades pendentes no roteiro e no 📢 Quadro; medalhas em 70, 50 e 30% em todas as provas |
 | 1.267 | 29/12 | #354 | Melhoria | 🔁 Revisões e treino livre do Ditado: na Origem, a 🏪 Lojinha ganha Todos e as 4 prateleiras, com os pacotes recolhidos dentro delas; o filtro passa a ser por pacote |
 | 1.266 | 29/12 | #353 | Novidade | 🕵️ Who am I?: 📷 uma imagem sua em cada carta, que só aparece com a carta virada e na lista de cartas jogadas; entra no .zip de Suas imagens |

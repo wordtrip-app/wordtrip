@@ -1377,12 +1377,12 @@ a.deck-row { display: flex; flex-direction: column; gap: 6px; color: inherit; te
 a.deck-row strong { color: var(--text); }
 a.deck-row.with-art { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
 a.deck-row.with-art .deck-art-thumb { grid-row: 1 / span 3; width: 56px; height: 56px; }
-/* The pictures of the learner's own decks: the name goes on the cover's blank sign, always in the same place. */
+/* The pictures of the learner's own decks: the name goes on the cover's blank sign (its sides change with the drawing, deck/deckArt.ts). */
 .deck-art { position: relative; display: block; container-type: inline-size; }
 .deck-art img { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; }
-.deck-art-sign { position: absolute; left: 9%; right: 9%; top: 79%; height: 12.8%; display: flex; align-items: center; font-size: 7.5cqw; line-height: 1.1; }
+.deck-art-sign { position: absolute; top: 84%; height: 10%; display: flex; align-items: center; font-size: 6.6cqw; line-height: 1.1; }
 .deck-art-name { width: 100%; text-align: center; white-space: nowrap; font-weight: 800; color: #4a2f17; }
-.deck-art-name.wrapped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; }
+.deck-art-name.wrapped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; line-height: 1; }
 .deck-art-title { margin: 6px 0 0; }
 .deck-art-title button { display: block; width: min(100%, 270px); min-height: 0; margin: 0 auto; padding: 0; border: 0; border-radius: 14px; background: none; font: inherit; cursor: zoom-in; }
 .deck-art-title + .muted { text-align: center; }
@@ -1547,15 +1547,9 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 
 /* The illustrated traveler (developer mode until the map is released): pickers, Home profile
    picture over the cover, the scene by the motorhome and the Home photos. */
-.avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-.avatar-grid.three { grid-template-columns: repeat(3, 1fr); }
-.avatar-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; }
-.avatar-choice[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary) inset; }
-.avatar-choice img, .avatar-none { width: 58px; height: 58px; border-radius: 50%; background: #ffe3c2; object-fit: cover; }
-.avatar-none { display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; background: var(--surface); border: 1px dashed var(--border); box-sizing: border-box; }
-.home-cover.mirror img { transform: scaleX(-1); object-position: 50% 80%; }
-.home-cover.mirror .home-cover-links a { border-radius: 50%; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-.home-cover.mirror .home-cover-links { top: 10px; bottom: auto; }
+.home-cover.drawn img { object-position: 50% 90%; }
+.home-cover.drawn .home-cover-links a { border-radius: 50%; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.home-cover.drawn .home-cover-links { top: 10px; bottom: auto; }
 .home-profile { display: flex; align-items: flex-end; gap: 10px; margin-top: -38px; position: relative; padding-left: 4px; }
 .home-profile-text { flex: 1; min-width: 0; margin: 0 0 8px; white-space: nowrap; overflow: hidden; }
 .home-avatars { position: relative; flex: none; display: flex; }
@@ -1573,13 +1567,13 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .traveler-scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* The drawings are lit like the scene: a touch warmer by day, dimmer and bluish at night. */
 .traveler-scene-person, .traveler-scene-pet { position: absolute; bottom: 8%; filter: brightness(0.96) saturate(0.88) sepia(0.12); }
-.traveler-scene.night .traveler-scene-person, .traveler-scene.night .traveler-scene-pet { filter: brightness(0.62) saturate(0.7) contrast(0.95) drop-shadow(0 0 0 transparent); }
+.traveler-scene.night .traveler-scene-person, .traveler-scene.night .traveler-scene-pet { filter: brightness(0.78) saturate(0.78) contrast(0.95) drop-shadow(0 0 0 transparent); }
 .traveler-scene-person { left: 7%; height: 33%; }
-.traveler-scene-pet { left: 27%; height: 10%; }
+.traveler-scene-pet { left: 31%; height: 10%; }
 .traveler-scene-pet.cat { height: 8.5%; }
 .traveler-scene-shadow { position: absolute; bottom: 7%; height: 2.6%; border-radius: 50%; background: radial-gradient(ellipse, rgb(40 30 20 / 0.45), transparent 70%); }
 .traveler-scene-shadow.person { left: 6%; width: 17%; }
-.traveler-scene-shadow.dog, .traveler-scene-shadow.cat { left: 26%; width: 11%; }
+.traveler-scene-shadow.dog, .traveler-scene-shadow.cat { left: 30%; width: 11%; }
 .home-photos { width: min(92vw, 420px); max-height: 90vh; overflow: auto; }
 .home-photos h3 { margin: 10px 0 0; }
 .photo-row { display: flex; gap: 12px; align-items: center; margin: 8px 0; }

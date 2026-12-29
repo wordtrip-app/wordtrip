@@ -4,6 +4,7 @@ import { contentStats, fmtCount, roughly } from '../content/stats.ts'
 import { useDevMode } from '../dev.ts'
 import { COURSE, GUESS_GAME, isEnglish } from '../language.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
+import { homeCover } from '../components/pictures.ts'
 
 // ℹ️ Sobre: what the app has to offer, told like an ad. Every number comes from the content
 // (contentStats), so the text grows with each new city or pack. It is the first screen of the
@@ -15,14 +16,15 @@ const N = ({ children }: { children: number }) => <strong className="about-numbe
 const placeOf = (leg: string) => (/^D[ao]s? /.test(leg) ? leg.charAt(0).toLowerCase() + leg.slice(1) : `em ${leg}`)
 
 export default function About({ onStart }: { onStart?: () => void }) {
-  const s = contentStats(useDevMode())
+  const dev = useDevMode()
+  const s = contentStats(dev)
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
   const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isEnglish ? (leg.cefr === 'A2' ? 'da ' : 'pela ') : ''}{isEnglish ? leg.name : placeOf(leg.name)}</span>)
   return (
     <section className="screen about">
-      <img className="about-cover" src={cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={655} />
+      <img className="about-cover" src={dev ? homeCover : cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={dev ? 675 : 655} />
       <div>
         <p className="eyebrow">Bem-vindo ao WordTrip</p>
         <h1>Do Brasil a {COURSE.destination}, palavra por palavra <MotorhomeIcon /></h1>

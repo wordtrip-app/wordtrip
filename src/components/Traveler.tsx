@@ -1,41 +1,12 @@
 import { useState } from 'react'
-import { db, type PetChoice, type Profile } from '../db/db.ts'
-import { mainPetOf, petBreed, TRAVELERS, travelerOf } from '../game/traveler.ts'
+import { db, type Profile } from '../db/db.ts'
+import { mainPetOf, travelerOf } from '../game/traveler.ts'
 import { faceTint, petPicture, scenePicture, travelerPicture } from './pictures.ts'
 import ImagePopup from './ImagePopup.tsx'
 import { photoToDataUrl } from './photo.ts'
 
 // The illustrated traveler and pet (developer mode until the illustrated map is released): the
-// pickers of the setup and Ajustes, the Home profile picture, the scene it opens and the sheet
-// where the traveler puts their own photos (shown only on the Home).
-
-/** The travelers in round pictures; one is always chosen. */
-export function TravelerPicker({ value, onChange }: { value: number; onChange: (id: number) => void }) {
-  return (
-    <div className="avatar-grid">
-      {TRAVELERS.map((t) => (
-        <button key={t.id} type="button" className="choice avatar-choice" aria-pressed={value === t.id} aria-label={t.name} onClick={() => onChange(t.id)}>
-          <img src={travelerPicture(t.id, true)} style={{ background: faceTint(travelerPicture(t.id)) }} alt="" />
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/** Dog, cat or no pet, in round pictures. */
-export function PetPicker({ value, onChange }: { value: PetChoice; onChange: (pet: PetChoice) => void }) {
-  const options: { value: PetChoice; label: string }[] = [{ value: 'dog', label: 'Cachorro' }, { value: 'cat', label: 'Gato' }, { value: 'none', label: 'Sem pet' }]
-  return (
-    <div className="avatar-grid three">
-      {options.map((o) => (
-        <button key={o.value} type="button" className="choice avatar-choice" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
-          {o.value === 'none' ? <span className="avatar-none">🚫</span> : <img src={petPicture(petBreed(o.value)!.file, true)} style={{ background: faceTint(petPicture(petBreed(o.value)!.file)) }} alt="" />}
-          <small>{o.label}</small>
-        </button>
-      ))}
-    </div>
-  )
-}
+// Home profile picture, the scene it opens and the sheet where the traveler puts their own photos (shown only on the Home).
 
 /** The traveler and the pet in two tiny circles, for a line of text (the roteiro's "está aqui"). */
 export function TravelerBadge({ profile }: { profile: Profile }) {

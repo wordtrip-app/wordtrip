@@ -30,12 +30,8 @@ Final): as fotos são dos lugares da viagem do inglês; o do espanhol chega com 
 - **Variante:** espanhol latino-americano neutro como base. No último trecho (Espanha) entra o
   `vosotros`, só para reconhecer; o `vos` é explicado na Argentina e no Uruguai. Palavra comum num
   país e ofensiva em outro (coger, concha) leva aviso (⚠️) na 💬 Explicação do card.
-- **Personagens:** 12 por curso, mais 3 cachorros e 3 gatos, com as histórias ajustadas à viagem
-  (campo `trip` em `game/traveler.ts`). Estados Unidos: Beto, Davi, Rafa, Lucas, Gabriel, Júnior,
-  Lara, Bia, Mei, Jéssica, Luana, Dora; Caramelo, Thor, Luna; Mia, Simba, Tim Maia. Espanha: Kenji,
-  Paulo, Antônio, Seu Tião, Zélia, Cida, Samira, Dona Rosa, Dona Tereza, Otávio, Caíque, Maitê;
-  Margot, Pingo, Rex; Mel, Pipoca, Fifi. Começar o segundo idioma libera as duas turmas nos dois
-  cursos (docs/05).
+- **Personagens:** 6 viajantes, 1 cachorro e 1 gato por viagem, com as histórias ajustadas a ela (campo `trip` em
+  `game/traveler.ts`; lista das cinco turmas em docs/05). Começar um idioma libera a turma dele em todos os cursos.
 - **Mapas:** 1 panorama e 12 recortes mais próximos. A1: Brasil; Paraguai e Uruguai. A2: Argentina e
   Chile; Bolívia e Peru. B1: norte da América do Sul; Caribe; América Central; México. B2: Canárias e
   Andaluzia; Mediterrâneo e Andorra; norte da Espanha; centro. Ainda não feito.
@@ -291,5 +287,5 @@ cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.t
 ## O que falta
 
 Imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
-e álbum · turma nova · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
+e álbum · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
 idioma certo, quando o espanhol for liberado.

@@ -10,8 +10,8 @@ describe('deck pictures', () => {
     expect(new Set(FAMILIES.flatMap((f) => [10, 20, 30].map((n) => deckBoss(f, n).name))).size).toBe(9)
   })
 
-  it('has every picture in public/mapa/porta-luvas', () => {
-    const drawn = Object.keys(import.meta.glob('../../public/mapa/porta-luvas/*.webp')).map((path) => path.split('/').pop()!).sort()
+  it('has every picture in public/mapa/v2/porta-luvas', () => {
+    const drawn = Object.keys(import.meta.glob('../../public/mapa/v2/porta-luvas/*.webp')).map((path) => path.split('/').pop()!).sort()
     const used = FAMILIES.flatMap((f) => [10, 20, 30].flatMap((n) => [deckArtFile(f, n), deckArtFile(f, n, true)])).sort()
     expect(used).toEqual(drawn)
   })

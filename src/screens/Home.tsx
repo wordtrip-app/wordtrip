@@ -40,6 +40,7 @@ import { pickWeakWords, workshopReason, type WorkshopReason } from '../workshop/
 import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 import cover from '../assets/cover.webp'
+import { homeCover } from '../components/pictures.ts'
 
 /** Why the plan brings fewer new words than the goal allows: the current city is running out of them. */
 function newWordsLeft(left: number, city = 'a cidade atual'): string {
@@ -103,8 +104,8 @@ export default function Home() {
   return (
     <section className="screen home">
       <header className="hero">
-        <div className={`home-cover${dev ? ' mirror' : ''}`}>
-          <img src={cover} alt="" width={1200} height={655} />
+        <div className={`home-cover${dev ? ' drawn' : ''}`}>
+          <img src={dev ? homeCover : cover} alt="" width={1200} height={dev ? 675 : 655} />
           <div className="home-cover-title">
             <p className="eyebrow">
               {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : trip?.half ? `🚧 Metade do trecho ${trip.cefr}` : 'Fronteira à vista'}
