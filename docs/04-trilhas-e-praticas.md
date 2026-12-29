@@ -87,7 +87,12 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   chefão só aparece depois de **16 respostas de treino** no desafio (uma rodada de cada, contadas no
   `practiceLog`, `bossReady`); vencido, fica sempre disponível.
 - Depois da resposta, a palavra mostra a **IPA** do sotaque (`directions/ipa.ts`, nos 4 idiomas) e 🔊 🐢;
-  no Siga o caminho, 🔊 🐢 ficam ao lado da tradução do trajeto.
+  no Siga o caminho, 🔊 🐢 ficam sempre antes da frase.
+- **Tela do Siga o caminho:** explicação em 2 linhas + "mais" fora do painel; a instrução numa janela com
+  alça de altura (`PassageWindow`); o mapa ocupa o espaço que sobra até o rodapé (`useMapHeight`), para
+  caber inteiro; veredito acima do mapa e Continuar preso no rodapé. **Traduzir** abre a tradução antes
+  da resposta: já vem aberta no modo iniciante, não existe no mini chefão e, quando o treino é só
+  ouvir (GPS, `listenFirst`), só aparece depois de "Mostrar o texto".
 - Aberta desde o início (útil para quem vai viajar logo).
 
 ## 🕵️ Who am I? (`src/whoami/`, conteúdo em `content/en/whoami/`, tela `WhoAmI`, `/who-am-i`)

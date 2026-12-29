@@ -921,8 +921,13 @@ a.button.feature-locked { cursor: pointer; }
 .recommend { font-size: 0.92em; color: var(--muted); border-left: 3px solid var(--yellow); padding: 0.25rem 0 0.25rem 0.6rem; margin: 0.4rem 0; }
 
 /* 🧭 Direções: the little town map of "Siga o caminho". */
-.route-text { font-size: 1.15rem; }
-.town-map { display: block; width: 100%; max-width: 320px; margin: 0.5rem auto; }
+.run-head { line-height: 1.25; }
+.run-head h1 { margin: 0; font-size: 1.25rem; }
+.run-head p { margin: 2px 0 0; }
+.route-intro { font-size: 0.85rem; line-height: 1.4; margin: -8px 0; }
+.study .route-text { font-size: 1.1rem; line-height: 1.4; }
+.study .route-tools { text-align: right; margin-top: 4px; }
+.town-map { display: block; width: 100%; margin: 0 auto; }
 .town-street { stroke: var(--border); stroke-width: 16; stroke-linecap: round; }
 .town-start { font-size: 20px; }
 .town-place { cursor: pointer; }
@@ -942,8 +947,6 @@ a.button.feature-locked { cursor: pointer; }
 .road-sign rect { fill: #15803d; }
 .road-sign text { fill: #fff; font-size: 8px; font-weight: 700; }
 /* GPS (Direções 5): the route is only heard until the answer. */
-.listen-only { border: 1px dashed var(--border); border-radius: 12px; padding: 12px; text-align: center; color: var(--muted); margin: 10px 0; }
-.listen-only p { margin: 0 0 6px; }
 .pill-button { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--surface); color: var(--text); font-size: 0.85rem; }
 .town-place.station.wrong circle:not(.station-hit) { fill: var(--bad-bg); stroke: var(--red); stroke-width: 4; }
 /* A start button waiting for a choice: washed out, not just transparent. */

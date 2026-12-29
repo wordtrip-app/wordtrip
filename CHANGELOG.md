@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.263 | 29/12 | #350 | Melhoria | 🧭 Direções: o Siga o caminho cabe inteiro na tela, com a instrução numa janela ajustável, 🔊 🐢 antes da frase e Traduzir (aberto no modo iniciante, ausente no mini chefão) |
 | 1.262 | 29/12 | #349 | Melhoria | 🧭 Como estudar melhor com quase metade do texto, nos 4 idiomas; a dica da nota virou "Não chute: use as ajudas" |
 | 1.261 | 29/12 | #348 | Melhoria | A ordem da Sessão do dia é sorteada a cada entrada (as datas das revisões não mudam), e sair do card depois de ver a resposta grava a nota já obtida |
 | 1.260 | 29/12 | #347 | Melhoria | 6ª rodada do checklist: rascunho na Funilaria e no Rádio sem sair da página, Salvar/Recolher/Resetar no esqueleto da Rádio, carrossel que gira com o dedo, foto do Início abre grande, ‹ › no simulador e na janela do chefão, IPA na Habilitação e nas Direções, 🔊 🐢 em Direções e Favoritos, Funilaria na Origem das Revisões, bandeiras certas nos Números e referência da Bíblia em áudio |

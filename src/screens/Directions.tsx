@@ -2,12 +2,13 @@ import { COURSE } from '../language.ts'
 import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, getSettings, type Accent } from '../db/db.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
+import PassageWindow from '../components/PassageWindow.tsx'
 import AudioPair from '../components/AudioPair.tsx'
 import Flag from '../components/Flag.tsx'
 import { directionsIpa } from '../directions/ipa.ts'
@@ -100,7 +101,8 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
   const [end, setEnd] = useState<{ won?: boolean } | null>(null)
   const [accent, setAccent] = useState<Accent>('US')
   const [soundEffects, setSoundEffects] = useState(true)
-  useEffect(() => { void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects) }) }, [])
+  const [beginnerMode, setBeginnerMode] = useState(false)
+  useEffect(() => { void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects); setBeginnerMode(s.beginnerMode) }) }, [])
   useExamGuard(boss && end === null, true)
   const title = boss ? `⚔️ Mini chefão · ${challenge.name}` : mode === 'caminho' ? '🗺️ Siga o caminho' : `✍️ ${challenge.name}`
 
@@ -140,11 +142,13 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
   const q = questions[index]
   return (
     <section className="screen">
-      <p className="eyebrow">{title}</p>
-      <p className="muted">Pergunta {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
+      <div className="run-head">
+        <h1>{title}</h1>
+        <p className="muted">Pergunta {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
+      </div>
       {q.type === 'word'
         ? <WordCard key={index} q={q} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />
-        : <RouteCard key={index} route={q.route} map={challenge.map} listenFirst={challenge.listenFirst} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />}
+        : <RouteCard key={index} route={q.route} map={challenge.map} listenFirst={challenge.listenFirst} translation={boss ? 'none' : beginnerMode ? 'open' : 'button'} accent={accent} onAnswer={answered} onNext={next} last={index + 1 === questions.length} />}
     </section>
   )
 }
@@ -201,7 +205,45 @@ function WordCard({ q, accent, onAnswer, onNext, last }: { q: WordQ; accent: Acc
 const X = (x: number) => 10 + x * 100
 const Y = (y: number) => 300 - y * 100
 
-function RouteCard({ route, map, listenFirst, accent, onAnswer, onNext, last }: { route: Route; map: DirectionsMap; listenFirst?: boolean; accent: Accent; onAnswer: (ok: boolean) => Promise<number>; onNext: (total: number) => void; last: boolean }) {
+/** The map takes the room left between the directions and the bottom bar, so it is seen whole. */
+const MAP_MIN = 250
+const MAP_MAX = 460
+/** The tab bar, the card's padding and, once answered, the Continuar button. */
+const BELOW_MAP = 100
+const CONTINUE_ROOM = 60
+
+function useMapHeight(answered: boolean) {
+  const card = useRef<HTMLDivElement>(null)
+  const map = useRef<SVGSVGElement>(null)
+  const [height, setHeight] = useState(MAP_MAX)
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (!map.current) return
+      const top = map.current.getBoundingClientRect().top + window.scrollY
+      const room = window.innerHeight - top - BELOW_MAP - (answered ? CONTINUE_ROOM : 0)
+      setHeight(Math.round(Math.min(MAP_MAX, Math.max(MAP_MIN, room))))
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    // The directions above the map grow with the translation and with the handle.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    if (card.current) observer?.observe(card.current)
+    return () => { window.removeEventListener('resize', measure); observer?.disconnect() }
+  }, [answered])
+  return { card, map, height }
+}
+
+function RouteCard({ route, map, listenFirst, translation, accent, onAnswer, onNext, last }: {
+  route: Route
+  map: DirectionsMap
+  listenFirst?: boolean
+  /** Traduzir before answering: a button, open from the start (modo iniciante) or absent (mini boss). */
+  translation: 'button' | 'open' | 'none'
+  accent: Accent
+  onAnswer: (ok: boolean) => Promise<number>
+  onNext: (total: number) => void
+  last: boolean
+}) {
   const [picked, setPicked] = useState<string | null>(null)
   const [total, setTotal] = useState(0)
   useEffect(() => { if (canSpeak()) speak(route.text, accent) }, [route, accent])
@@ -210,68 +252,64 @@ function RouteCard({ route, map, listenFirst, accent, onAnswer, onNext, last }: 
   const target = map.places.find((p) => p.id === route.to)!
   const start = map.start ?? [1, 0]
   const [showText, setShowText] = useState(!listenFirst)
+  const [translated, setTranslated] = useState(false)
+  const textShown = showText || answered
+  // A route that is only heard would be given away by its translation.
+  const ptShown = answered || (textShown && (translation === 'open' || (translation === 'button' && translated)))
+  const size = useMapHeight(answered)
   const tap = async (id: string) => {
     if (answered) return
     setPicked(id)
     setTotal(await onAnswer(id === route.to))
   }
   return (
-    <div className="card study">
-      <p className="definition">{map.intro}</p>
-      {showText || answered
-        ? <p className="big-prompt route-text">{route.text}</p>
-        : (
-          <div className="listen-only">
-            <p>🙈 Só ouvindo: o texto aparece depois da resposta</p>
-            <button className="pill-button" onClick={() => setShowText(true)}>👁️ Mostrar o texto</button>
-          </div>
-        )}
-      <div className="audio-row">
-        <button onClick={() => speak(route.text, accent)}>🔊 Ouvir</button>
-        <button onClick={() => speak(route.text, accent, true)}>{secondIcon()} {secondLabel()}</button>
-      </div>
-      <svg className="town-map" viewBox="0 0 220 320" role="group" aria-label={map.label}>
-        {map.lines.map(([x1, y1, x2, y2], i) => (
-          <line key={i} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} className={map.lineClasses?.[i] ?? 'town-street'} />
-        ))}
-        {map.places.map((p) => {
-          const state = answered && p.id === route.to ? 'right' : answered && p.id === picked ? 'wrong' : ''
-          const label = p.label === 'above' ? { x: X(p.x), y: Y(p.y) - 15, anchor: 'middle' }
-            : p.label === 'left' ? { x: X(p.x) - 14, y: Y(p.y) + 22, anchor: 'end' }
-              : { x: X(p.x) + 14, y: Y(p.y) + 4, anchor: 'start' }
-          return (
-            <g key={p.id} className={`town-place ${map.stations ? 'station' : ''} ${state}`} role="button" aria-label={p.pt} tabIndex={0}
-              onClick={() => void tap(p.id)} onKeyDown={(e) => { if (e.key === 'Enter') void tap(p.id) }}>
-              {map.stations ? (
-                <>
-                  <circle cx={X(p.x)} cy={Y(p.y)} r={18} className="station-hit" />
-                  <circle cx={X(p.x)} cy={Y(p.y)} r={p.id === 'central' ? 11 : 8} />
-                  <text x={label.x} y={label.y} textAnchor={label.anchor as 'middle' | 'start' | 'end'}>{p.en}</text>
-                </>
-              ) : (
-                <>
-                  <circle cx={X(p.x)} cy={Y(p.y)} r={15} />
-                  <text x={X(p.x)} y={Y(p.y) + 6} textAnchor="middle">{p.emoji}</text>
-                </>
-              )}
+    <>
+      <MoreText className="muted route-intro">{map.intro}</MoreText>
+      <div className="card study route-card" ref={size.card}>
+        <PassageWindow label="Instruções do caminho" heightKey="wordtrip.routeHeight">
+          <p className="route-text"><AudioPair text={route.text} accent={accent} label="Ouvir o caminho" /> {textShown ? route.text : <span className="muted">🙈 Só ouvindo</span>}</p>
+          {ptShown && <p className="pt-line">{route.pt}</p>}
+          {!textShown && <p className="route-tools"><button className="pill-button" onClick={() => setShowText(true)}>👁️ Mostrar o texto</button></p>}
+          {textShown && !ptShown && translation === 'button' && <p className="route-tools"><button className="pill-button" onClick={() => setTranslated(true)}>Traduzir</button></p>}
+        </PassageWindow>
+        {answered && <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Você chegou!' : `✘ O caminho levava até ${map.stations ? `a estação ${target.en}` : `${target.pt} ${target.emoji}`}`}</p>}
+        <svg className="town-map" ref={size.map} style={{ height: size.height }} viewBox="0 0 220 320" role="group" aria-label={map.label}>
+          {map.lines.map(([x1, y1, x2, y2], i) => (
+            <line key={i} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} className={map.lineClasses?.[i] ?? 'town-street'} />
+          ))}
+          {map.places.map((p) => {
+            const state = answered && p.id === route.to ? 'right' : answered && p.id === picked ? 'wrong' : ''
+            const label = p.label === 'above' ? { x: X(p.x), y: Y(p.y) - 15, anchor: 'middle' }
+              : p.label === 'left' ? { x: X(p.x) - 14, y: Y(p.y) + 22, anchor: 'end' }
+                : { x: X(p.x) + 14, y: Y(p.y) + 4, anchor: 'start' }
+            return (
+              <g key={p.id} className={`town-place ${map.stations ? 'station' : ''} ${state}`} role="button" aria-label={p.pt} tabIndex={0}
+                onClick={() => void tap(p.id)} onKeyDown={(e) => { if (e.key === 'Enter') void tap(p.id) }}>
+                {map.stations ? (
+                  <>
+                    <circle cx={X(p.x)} cy={Y(p.y)} r={18} className="station-hit" />
+                    <circle cx={X(p.x)} cy={Y(p.y)} r={p.id === 'central' ? 11 : 8} />
+                    <text x={label.x} y={label.y} textAnchor={label.anchor as 'middle' | 'start' | 'end'}>{p.en}</text>
+                  </>
+                ) : (
+                  <>
+                    <circle cx={X(p.x)} cy={Y(p.y)} r={15} />
+                    <text x={X(p.x)} y={Y(p.y) + 6} textAnchor="middle">{p.emoji}</text>
+                  </>
+                )}
+              </g>
+            )
+          })}
+          {map.signs?.map((g) => (
+            <g key={g.text} className="road-sign">
+              <rect x={X(g.x) - 17} y={Y(g.y) - 7} width={34} height={13} rx={2} />
+              <text x={X(g.x)} y={Y(g.y) + 2} textAnchor="middle">{g.text}</text>
             </g>
-          )
-        })}
-        {map.signs?.map((g) => (
-          <g key={g.text} className="road-sign">
-            <rect x={X(g.x) - 17} y={Y(g.y) - 7} width={34} height={13} rx={2} />
-            <text x={X(g.x)} y={Y(g.y) + 2} textAnchor="middle">{g.text}</text>
-          </g>
-        ))}
-        <text x={X(start[0])} y={Y(start[1]) + (map.start ? 24 : 6)} className="town-start" textAnchor="middle">{map.startIcon ?? '📍'}</text>
-      </svg>
-      {answered && (
-        <div className="reveal" ref={scrollToReveal}>
-          <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Você chegou!' : `✘ O caminho levava até ${map.stations ? `a estação ${target.en}` : `${target.pt} ${target.emoji}`}`}</p>
-          <p className="muted"><AudioPair text={route.text} accent={accent} label="Ouvir o caminho" /> {route.pt}</p>
-          <div className="sticky-action"><button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button></div>
-        </div>
-      )}
-    </div>
+          ))}
+          <text x={X(start[0])} y={Y(start[1]) + (map.start ? 24 : 6)} className="town-start" textAnchor="middle">{map.startIcon ?? '📍'}</text>
+        </svg>
+        {answered && <div className="sticky-action"><button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button></div>}
+      </div>
+    </>
   )
 }
