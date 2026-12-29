@@ -125,9 +125,14 @@ export function bestPct(testId: string, attempts: BossAttempt[]): number | undef
   return tries.length ? Math.max(...tries.map(pctOf)) : undefined
 }
 
-/** The medal of a best score: 🥉 below 40%, 🥈 below the 70% that passes, 🥇 from 70% on. */
+/** Best score (%) from which a test gives each medal below the 70% that passes. */
+export const PASS_FROM = 70
+export const SILVER_FROM = 50
+export const BRONZE_FROM = 30
+
+/** The medal of a best score: 🥇 from the 70% that passes, 🥈 from 50%, 🥉 from 30%; below that, none (empty). */
 export function medalFor(pct: number): string {
-  return pct >= 70 ? '🥇' : pct >= 40 ? '🥈' : '🥉'
+  return pct >= PASS_FROM ? '🥇' : pct >= SILVER_FROM ? '🥈' : pct >= BRONZE_FROM ? '🥉' : ''
 }
 
 /**
@@ -158,7 +163,7 @@ export interface LegTests {
 
 /**
  * The city bosses (and each leg's customs) grouped by level, so the list stays short. A level shows up only after its
- * first boss is beaten (or its customs, by a placement test). `next` is the boss being tried now (first city not beaten, with tries):
+ * first boss is beaten (or its customs, by a placement test). `next` is the boss being tried now (first city still without a medal, with tries):
  * it stays on top, even when it is the first boss of a level that has not shown up yet.
  */
 export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' | 'cefr'>[]): { next?: TestStats; legs: LegTests[] } {
@@ -169,13 +174,14 @@ export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' |
   const steps = route.flatMap((c, i) => (route[i + 1]?.cefr !== c.cefr ? [c.phaseId, customsId(c.cefr)] : [c.phaseId]))
   // A leg whose customs was passed is behind, even with bosses a placement test left waiting.
   const behind = new Set(LEGS.filter((leg) => passed.has(customsId(leg.cefr))).map((leg) => leg.cefr as string))
-  const current = steps.find((id) => !passed.has(id) && !behind.has(cefrOf.get(id) ?? ''))
+  const medals = new Set(tests.filter((t) => t.passed || t.best >= (isCustomsId(t.id) ? SILVER_FROM : BRONZE_FROM)).map((t) => t.id))
+  const current = steps.find((id) => !medals.has(id) && !behind.has(cefrOf.get(id) ?? ''))
   const next = current && tests.find((t) => t.id === current)
   const legs = LEGS.map((leg) => {
     const list = tests.filter((t) => cefrOf.get(t.id) === leg.cefr)
     // The customs is listed with its leg but is not a city: it stays out of "🏆 12 de 12".
     const cityTests = list.filter((t) => !isCustomsId(t.id))
     return { cefr: leg.cefr, name: leg.name, beaten: cityTests.filter((t) => t.passed).length, total: route.filter((c) => c.cefr === leg.cefr).length, tests: list }
-  }).filter((leg) => leg.beaten > 0 || behind.has(leg.cefr))
+  }).filter((leg) => leg.beaten > 0 || behind.has(leg.cefr) || leg.tests.some((t) => t.id !== current && medalFor(t.best) !== ''))
   return { ...(next ? { next } : {}), legs }
 }

@@ -329,6 +329,15 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden would break the sti
 .trail-stop.ahead .trail-body { opacity: 0.75; }
 .trail-body { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
 .trail-stop.current .trail-body { border-color: var(--primary); }
+/* 🥈 or 🥉: the trip went on, but the 🏆 still waits. */
+.trail-stop.pending:not(:last-child)::before { border-left-style: solid; border-color: var(--yellow); }
+.trail-stop.pending .trail-icon, .trail-stop.pending .trail-photo, .trail-stop.pending .trail-body, .trail-stop.pend .trail-body { border-color: var(--yellow); }
+.trail-next-medal { font-size: 0.9rem; font-weight: 600; margin: 4px 0 0; }
+.trail-medal { position: absolute; right: -7px; bottom: -7px; font-size: 17px; line-height: 1; }
+.trail-icon:has(.trail-medal) { position: relative; }
+.trail-stop.half .trail-body { border-style: dashed; }
+.trail-body > button.button { width: 100%; margin-top: 8px; }
+.trail-stop.pending .trail-visit { margin-top: 8px; }
 .trail-here { font-weight: 600; color: var(--primary); }
 .trail-bar { display: flex; height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; margin: 6px 0 4px; }
 .trail-bar .learned { background: var(--green); }
@@ -1490,6 +1499,7 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 /* The city's postcard in the roteiro dot, and round portraits (profile style). */
 .trail-photo { flex: 0 0 48px; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 3px solid var(--border); background: var(--surface) center / cover; position: relative; cursor: pointer; }
 .trail-stop.done .trail-photo { border-color: var(--green); }
+.trail-stop.pending .trail-photo { border-color: var(--yellow); }
 .trail-stop.current .trail-photo { border-color: var(--primary); animation: pulse 1.6s ease-in-out infinite; }
 .trail-photo.grey { filter: grayscale(1); }
 .trail-photo .trail-lock { position: absolute; right: -5px; bottom: -5px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); font-size: 12px; display: flex; align-items: center; justify-content: center; }

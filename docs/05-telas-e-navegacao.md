@@ -167,7 +167,7 @@ dois circulinhos no lugar dos emojis.
   "📖 Aberta para estudo…" e o semáforo (sem botão de chefão); a 1ª trancada depois delas diz o que
   a abre ("🔒 Abre para estudo quando…").
 - Depois da última cidade de cada trecho, a caixa **🛂 Aduana · fim do trecho A1** (`CustomsStop`):
-  🔒 e "Abre quando você vencer o chefão de …" antes; aberta, "🚐 … está na fila da aduana", 50
+  🔒 e "Abre quando você passar pelo chefão de …" antes; aberta, "🚐 … está na fila da aduana", 50
   perguntas, prêmio e botão 🛂 Enfrentar a aduana; vencida, "🛂 Passaporte carimbado" com a
   melhor nota e 🔁 Refazer a prova. Não entra na contagem de cidades do trecho.
 - Abaixo dos 4 trechos, fora dos retráteis, a caixa **Chefão Final · Estados Unidos** (`FinalStop`),

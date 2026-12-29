@@ -39,7 +39,7 @@ export default function Revisit() {
   const story = STORIES[city.phaseId]
   const best = done ? bestPct(city.phaseId, data.bosses) : undefined
   const studied = p.discovering + p.learning + p.learned
-  const reached = status === 'current' || status === 'open' || status === 'released'
+  const reached = (status === 'current' && !p.blockedBy) || status === 'pending' || status === 'open' || status === 'released'
   const tryAt = reached && p.bossReady ? nextTryAt(city.phaseId, data.bosses, data.now) : null
   const photo = dev ? cityPicture(city.number) : null
   const face = dev ? bossPicture(city.number) : null
@@ -73,6 +73,8 @@ export default function Revisit() {
             {best !== undefined && <p>Seu melhor aproveitamento nesta prova: <strong>{best}%</strong></p>}
             <Link className="button" to={`/chefao/${city.phaseId}`}>🔁 Refazer a prova do chefão</Link>
           </>
+        ) : p.blockedBy ? (
+          <p className="muted">🚧 O chefão daqui espera a prata em <Link to={`/chefao/${p.blockedBy.phaseId}`}>{p.blockedBy.name}</Link>.</p>
         ) : !reached ? (
           <p className="muted">⏳ Os chefões seguem em ordem: este abre depois que o motorhome chegar aqui.</p>
         ) : !p.bossReady ? (
@@ -80,7 +82,7 @@ export default function Revisit() {
         ) : tryAt && tryAt > data.now ? (
           <p className="trail-boss">⏳ Revanche contra o chefão {timeUntil(tryAt, data.now)}.</p>
         ) : (
-          <Link className="button primary" to={`/chefao/${city.phaseId}`}>⚔️ Enfrentar o chefão</Link>
+          <Link className="button primary" to={`/chefao/${city.phaseId}`}>{status === 'pending' ? '⚔️ Refazer o chefão' : '⚔️ Enfrentar o chefão'}</Link>
         )}
       </div>
       <Link className="button" to="/mapa" state={{ city: city.phaseId }}>Voltar ao roteiro</Link>

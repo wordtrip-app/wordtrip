@@ -29,7 +29,7 @@ export const FINAL_ROUND2_FROM = 50
 /** Tries a round allows per day while its best score is below silver. */
 export const FINAL_TRIES_PER_DAY = 2
 /** Best score (%) from which tries are free (🥈 silver). */
-export const FINAL_FREE_FROM = 40
+export const FINAL_FREE_FROM = 50
 /** Hours a paused try can be resumed, and hours a word asked in a try stays out of new tries. */
 export const FINAL_LOCK_HOURS = 24
 /** ⛽ for the 🏆, on the first time both rounds are won. */

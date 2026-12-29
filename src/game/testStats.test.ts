@@ -38,6 +38,8 @@ describe('trailBossSummary', () => {
     expect(trailBossSummary({ best: 11, total: 20 })).toMatchObject({ medal: '🥈', detail: 'melhor nota 55% · ainda não vencido' })
     expect(trailBossSummary({ best: 3, total: 10 })).toMatchObject({ medal: '🥉', detail: 'melhor nota 30% · ainda não vencido' })
     expect(trailBossSummary({ best: 8, total: 10 })?.medal).toBe('🥈')
+    expect(trailBossSummary({ best: 9, total: 20 })?.medal).toBe('🥉')
+    expect(trailBossSummary({ best: 5, total: 20 })?.medal).toBe('')
   })
 })
 
@@ -52,7 +54,7 @@ describe('city bosses by level', () => {
       { phaseId: 'a1', at: at(1), correct: 15, total: 20, passed: true },
       { phaseId: 'a2', at: at(2), correct: 15, total: 20, passed: true },
       { phaseId: 'customs:A1', at: at(2), correct: 40, total: 50, passed: true },
-      { phaseId: 'b1', at: at(3), correct: 10, total: 20, passed: false },
+      { phaseId: 'b1', at: at(3), correct: 5, total: 20, passed: false },
     ])
     const { next, legs } = cityTestsByLeg(tests, route)
     expect(next?.id).toBe('b1')
@@ -62,6 +64,10 @@ describe('city bosses by level', () => {
     expect(atCustoms.next?.id).toBe('customs:A1')
     const later = cityTestsByLeg(testStats([...[1, 2].map((n) => ({ phaseId: `a${n}`, at: at(n), correct: 15, total: 20, passed: true })), { phaseId: 'customs:A1', at: at(3), correct: 40, total: 50, passed: true }, { phaseId: 'b1', at: at(4), correct: 15, total: 20, passed: true }]), route)
     expect(later.next).toBeUndefined()
+    // A 🥈 opened the road: that boss is listed in its level, and the next one is on top.
+    const silver = cityTestsByLeg(testStats([{ phaseId: 'a1', at: at(1), correct: 10, total: 20, passed: false }, { phaseId: 'a2', at: at(2), correct: 5, total: 20, passed: false }]), route)
+    expect(silver.next?.id).toBe('a2')
+    expect(silver.legs[0].tests.map((t) => t.id)).toContain('a1')
     expect(later.legs.map((l) => l.cefr)).toEqual(['A1', 'A2'])
   })
 })

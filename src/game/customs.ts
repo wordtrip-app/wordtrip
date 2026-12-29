@@ -26,23 +26,6 @@ export const isLegEnd = (city: City, route: City[]) => {
 export const customsPassed = (attempts: BossAttempt[]): Set<Cefr> =>
   new Set(attempts.filter((a) => a.passed && isCustomsId(a.phaseId)).map((a) => cefrOfCustoms(a.phaseId)))
 
-export type CustomsStatus = 'ahead' | 'current' | 'done'
-
-/** Locked until the boss of the leg's last city is beaten; done once the customs test is passed. */
-export function customsStatus(leg: City[], attempts: BossAttempt[]): CustomsStatus {
-  const beaten = new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId))
-  const last = leg[leg.length - 1]
-  if (!last) return 'ahead'
-  if (beaten.has(customsId(last.cefr))) return 'done'
-  return beaten.has(last.phaseId) ? 'current' : 'ahead'
-}
-
-/** The leg whose customs is open and not passed yet (the motorhome waits in its line), if any. */
-export function pendingCustoms(route: City[], attempts: BossAttempt[]): Cefr | null {
-  const levels = [...new Set(route.map((c) => c.cefr))]
-  return levels.find((cefr) => customsStatus(route.filter((c) => c.cefr === cefr), attempts) === 'current') ?? null
-}
-
 /** Words the customs asks about: the words of every city of the leg already studied. */
 export function customsPool(leg: City[], phases: Phase[], cards: Pick<StudyCard, 'senseId'>[]): Sense[] {
   const studied = new Set(cards.map((c) => c.senseId))

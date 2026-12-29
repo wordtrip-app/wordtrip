@@ -20,6 +20,7 @@ import { cityTestsByLeg, medalFor, testDates, testStats, type TestStats, type Te
 import { grammarMisses } from '../game/errorCompare.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 import { BOSS_PASS_SHARE } from '../game/boss.ts'
+import { roadOf } from '../game/road.ts'
 import { cefrOfCustoms, isCustomsId } from '../game/customs.ts'
 import { isFinalId } from '../game/finalBoss.ts'
 import type { City } from '../content/types.ts'
@@ -60,9 +61,8 @@ export default function Dashboard() {
     const [cards, reviews, days, ipaCards, bosses, profile, purchases, lessons] = await Promise.all([
       db.cards.toArray(), db.reviews.toArray(), db.days.toArray(), db.ipaCards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.purchases.toArray(), db.schoolLessons.toArray(),
     ])
-    const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
     const route = routeCities(profile?.homeCity)
-    const city = route.find((c) => !beaten.has(c.phaseId)) ?? route[route.length - 1]
+    const city = route[roadOf(route, bosses).last]
     return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), spareDays: spareDates(purchases), hotelDays: hotelDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, skippedLeft: plan.skippedLeft, now }
   }, [day])
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
@@ -285,7 +285,7 @@ const scorePct = (right: number, total: number) => (total > 0 ? Math.floor((righ
 
 function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: ReturnType<typeof trailBossRecords>; route: City[] }) {
   return (
-    <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais · só a melhor nota de cada prova fica colorida: verde se passou, vermelha se ainda não · 🚪 saiu no meio (fica fora da média).">
+    <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥇 70% ou mais, 🥈 de 50% a 69%, 🥉 de 30% a 49%, sem medalha abaixo disso · só a melhor nota de cada prova fica colorida: verde se passou, vermelha se ainda não · 🚪 saiu no meio (fica fora da média).">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
       <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
       <TestGroup title="🏆 Chefão Final" tests={tests.filter((t) => isFinalId(t.id))} route={route} />

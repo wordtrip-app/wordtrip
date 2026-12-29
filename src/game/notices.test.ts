@@ -53,7 +53,7 @@ describe('board order and OK', () => {
 
 describe('trail notices', () => {
   const trip = { license: true, beaten: new Set(['en:a1:02']) }
-  const dates = milestoneDates([{ phaseId: 'en:a1:02', at: new Date('2026-12-10'), passed: true }], 'school:cnh')
+  const dates = milestoneDates([{ phaseId: 'en:a1:02', at: new Date('2026-12-10'), correct: 15, total: 20, passed: true }], 'school:cnh')
   const step = (over: Partial<TrailStep>): TrailStep => ({ id: 's4', icon: '🛶', name: 'Canoagem', number: 4, milestone: 'en:a1:02', open: true, won: false, started: false, openedAt: new Date('2026-12-01'), ...over })
   const trail = { key: 'ipa', icon: '🏕️', name: 'IPA', to: '/ipa', milestoneLabel: () => 'vencer o chefão de São Paulo' }
 

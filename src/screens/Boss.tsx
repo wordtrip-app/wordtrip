@@ -38,7 +38,9 @@ import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { allRight, blankOrder, checkBlank, nextEmptyBlank } from '../study/passage.ts'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
-import { bestPct, tryPct } from '../game/testStats.ts'
+import { blockedBy, BRONZE_RULE, marksFor, nextMedalText, roadOf, tryMedal, type BossMedal, type Road } from '../game/road.ts'
+import RoadAhead from '../components/RoadAhead.tsx'
+import { bestPct, BRONZE_FROM, SILVER_FROM, tryPct } from '../game/testStats.ts'
 import RecordNote from '../components/RecordNote.tsx'
 import BossGoals from '../components/BossGoals.tsx'
 import { checkAnswer, checkBest, type AnswerCheck } from '../study/answer.ts'
@@ -113,12 +115,17 @@ export default function Boss() {
   // Skipped by a placement test, which already paid its ⛽ and opened the road ahead.
   const paid = paidByPlacement(city.phaseId, data.attempts)
 
+  const road = roadOf(cities, data.attempts)
+  const medal = road.medals.get(city.phaseId)
+  const waitsFor = blockedBy(city.phaseId, cities, data.attempts)
+
   if (result) {
     const retryAt = nextTryAt(city.phaseId, data.attempts, data.now)
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
     const tryAgain = () => { setQuestions(null); setAnswers([]); setTalk(null); setChosenTalk(null); setResult(null); setAttemptId(null); setRetake(false) }
     const firstTry = data.attempts.filter((a) => a.phaseId === city.phaseId).length === 1
-    return <BossResult cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} paid={paid} />
+    const before = roadOf(cities, data.attempts.filter((a) => a.id !== attemptId)).medals.get(city.phaseId)
+    return <BossResult road={road} before={before} cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} paid={paid} />
   }
 
   /** Saves the attempt; the words the boss caught count as wrong answers (🔴, review right away). */
@@ -229,16 +236,18 @@ export default function Boss() {
             <li>Sem tradução e sem dica. Parte das falas é de escolher a mais natural e parte é de digitar a palavra que falta. Só se digita palavra que você já estudou e que tem uma resposta clara; as outras são de escolher.</li>
           ) : <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>}
           <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
-          <li>Se perder, {bossTalk ? 'as palavras das falas' : 'as palavras'} que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, o chefão espera 24 horas pela revanche.</li>
+          {!paid && <li>Com 🥈 ({SILVER_FROM}%) a viagem segue até a Aduana do trecho. {BRONZE_RULE.replace('Com bronze', `Com 🥉 (${BRONZE_FROM}%)`)} Cartão-postal, ⛽ e recompensa, só com o 🏆.</li>}
+          <li>Se perder, {bossTalk ? 'as palavras das falas' : 'as palavras'} que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 tentativas seguidas sem o 🏆, o chefão espera 24 horas pela revanche.</li>
           {legEnd && !paid && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
         </ul>
         {leftLastTry(city.phaseId, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
         {data.reward && !data.reward.claimedAt && <p>🎁 Sua recompensa ao vencer: <strong>{data.reward.text}</strong></p>}
         {releasedCities(data.attempts).has(city.phaseId) && <p>🔓 Cidade liberada pelo nivelamento, que já pagou o ⛽ dela. Vencendo, você ganha o 🏆 e o cartão-postal.</p>}
         {tryAt !== null && !paid && <p>⛽ Vencendo: <strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
-        {!paid && featuresOpenedBy(city.phaseId).length > 0 && (
-          <p>🎛️ Peças novas para o motorhome ao vencer: <strong>{featuresOpenedBy(city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}</strong>.</p>
+        {!paid && !medal && featuresOpenedBy(city.phaseId).length > 0 && (
+          <p>🎛️ Peças novas para o motorhome ao seguir viagem: <strong>{featuresOpenedBy(city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}</strong>.</p>
         )}
+        {medal && medal !== '🏆' && <p><strong>{nextMedalText(medal, bestPct(city.phaseId, data.attempts) ?? 0)}</strong></p>}
         {dev ? (
           <ExamGate label="🛠️ Enfrentar (modo desenvolvedor)" minutes={minutesFor(count)} onStart={start} />
         ) : tryAt === null ? (
@@ -247,7 +256,12 @@ export default function Boss() {
             <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
           </>
         ) : progress?.status === 'early' ? (
-          <p className="muted">🔒 Os chefões seguem em ordem: este abre depois que você vencer o de {cities[cities.indexOf(city) - 1]?.name}.</p>
+          <p className="muted">🔒 Os chefões seguem em ordem: este abre depois que você passar pelo de {cities[cities.indexOf(city) - 1]?.name}.</p>
+        ) : waitsFor ? (
+          <>
+            <p>🚧 O chefão daqui espera a prata em <strong>{waitsFor.name}</strong>. {BRONZE_RULE}</p>
+            <Link className="button primary" to={`/chefao/${waitsFor.phaseId}`}>⚔️ Ir para o chefão de {waitsFor.name}</Link>
+          </>
         ) : !progress?.bossReady ? (
           progress && <BossGoals progress={progress} showNow />
         ) : tryAt > now ? (
@@ -409,7 +423,15 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
   )
 }
 
-function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes, paid }: {
+/** A boss of the B2 also gives a deck of the guessing game. */
+function NewDeck() {
+  return <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">{GUESS_GAME}</Link>: abra e jogue.</p>
+}
+
+function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes, paid }: {
+  road: Road
+  /** The best medal before this try: a 🥈 or 🥉 already opened the road and the parts. */
+  before?: BossMedal
   /** Already paid and passed by a placement test: only the 🏆 and the postcard are new. */
   paid: boolean
   retryNow: boolean; onRetry: () => void; retake: boolean; previousBest?: number; perfectFirst: boolean; mistakes: ExamMistake[]
@@ -448,16 +470,31 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
       </section>
     )
   }
+  // Below the 🏆, the medal of this try, when it is better than the ones before (never in the middle of a released leg).
+  const medal = passed || paid ? null : tryMedal({ correct, total, passed })
+  const won = medal && before !== '🥈' && medal !== before ? medal : null
+  // The road needs more words than "próxima parada": a 🥉 holds it, or the trophies of the leg are missing.
+  const special = !!before || road.stop.kind === 'half' || (road.stop.kind !== 'end' && (!!road.stop.blockedBy || (road.stop.kind === 'customs' && road.stop.missing.length > 0)))
+  const title = passed ? '🏆 Chefão vencido!' : won === '🥈' ? (road.stop.kind === 'half' || (road.stop.kind !== 'end' && road.stop.blockedBy) ? '🥈 Chegou à prata!' : '🥈 A estrada abriu!') : won === '🥉' ? '🥉 Dá para avançar um pouco' : '💥 Não foi dessa vez'
   return (
     <section className="screen">
-      <ResultTitle picture={portrait} name={boss?.name} beaten={passed}>{passed ? '🏆 Chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
+      <ResultTitle picture={portrait} name={boss?.name} beaten={passed}>{title}</ResultTitle>
       <div className="card">
         {boss && (
           <p className="muted">
-            {!portrait && `${boss.icon} `}{passed ? `Você venceu ${boss.name}!` : `${boss.name} venceu desta vez. Revise e volte para a revanche.`}
+            {!portrait && `${boss.icon} `}{passed ? `Você venceu ${boss.name}!` : won ? `${boss.name} deixou você seguir, mas ainda espera a revanche.` : `${boss.name} venceu desta vez. Revise e volte para a revanche.`}
           </p>
         )}
-        <p><strong>{correct}</strong> de {total} acertos ({Math.round((correct / total) * 100)}%). Precisava de {passMark(total)} (70%).</p>
+        <p><strong>{correct}</strong> de {total} acertos ({Math.round((correct / total) * 100)}%). {won ? <>{won === '🥉' && <>O 🥈 pede {marksFor(SILVER_FROM, total)} ({SILVER_FROM}%). </>}O 🏆 pede {passMark(total)} (70%).</> : <>Precisava de {passMark(total)} (70%).</>}</p>
+        {won && (
+          <>
+            {won === '🥉' && <p>{BRONZE_RULE}</p>}
+            <RoadAhead road={road} route={cities} />
+            <p className="muted">O cartão-postal, o ⛽{reward ? ' e a sua recompensa' : ''} {reward ? 'esperam' : 'e a recompensa esperam'} pelo 🏆.</p>
+            {!before && <NewParts milestone={city.phaseId} />}
+            {!before && CHOICE_MILESTONES.includes(city.phaseId) && <NewDeck />}
+          </>
+        )}
         <TestPatterns mistakes={mistakes} />
         <SaveNudge />
         {passed ? (
@@ -465,14 +502,14 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
             <Postcard icon={city.icon} picture={dev ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} share={share} />
             {!paid && <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>}
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
-            {!paid && <NewParts milestone={city.phaseId} />}
-            {CHOICE_MILESTONES.includes(city.phaseId) && <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">{GUESS_GAME}</Link>: abra e jogue.</p>}
+            {!paid && !before && <NewParts milestone={city.phaseId} />}
+            {!before && CHOICE_MILESTONES.includes(city.phaseId) && <NewDeck />}
             <div className="row share-row">
               <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>
             <Link className="button" to="/mapa" state={{ postcard: city.phaseId } satisfies RoteiroTarget}>📮 Ver nos meus cartões-postais</Link>
             {dev && isEnglish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
-            {paid ? null : legEnd ? (
+            {paid ? null : special ? <RoadAhead road={road} route={cities} /> : legEnd ? (
               <>
                 <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>
                 <Link className="button" to={`/aduana/${city.cefr}`}>🛂 Ir para a Aduana</Link>
@@ -487,13 +524,13 @@ function BossResult({ cities, cityIndex, legEnd, total, missed, passed, correct,
           </>
         ) : (
           <>
-            <p>{retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : 'Foram 2 derrotas seguidas: o chefão espera 24 horas pela revanche.'} O que escapou já voltou para a sua revisão:</p>
+            <p>{retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : `Foram 2 tentativas seguidas sem o 🏆: o chefão espera 24 horas pela revanche${won || before ? ', e a viagem continua' : ''}.`} O que escapou já voltou para a sua revisão:</p>
             <ul className="missed">
               {missed.map((m) => <li key={m.key}><strong>{m.text}</strong>{m.note && <span className="muted"> · {m.note}</span>}</li>)}
             </ul>
           </>
         )}
-        {retryNow && <button className="button primary" onClick={onRetry}>⚔️ Tentar de novo</button>}
+        {retryNow && <button className="button primary" onClick={onRetry}>{won === '🥈' || before === '🥈' ? '⚔️ Tentar o 🏆 de novo' : '⚔️ Tentar de novo'}</button>}
         <Link className={`button ${retryNow ? '' : 'primary'}`} to="/mapa">Voltar ao mapa</Link>
       </div>
     </section>

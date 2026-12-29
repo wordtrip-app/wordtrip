@@ -68,7 +68,8 @@ significados confunde. Antes de usar um emoji novo, confira se ele já represent
 app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *behind* nas Direções).
 
 - 🔴🟡🟢 semáforo, sempre com o emoji, em todo o app.
-- 🏆 só chefões do mapa; 🥇 mini chefões; 🥉🥈🥇 medalhas pela melhor nota (< 40%, 40–69%, ≥ 70%).
+- 🏆 só chefões do mapa; 🥇 mini chefões; 🥇🥈🥉 medalhas pela melhor nota (≥ 70%, 50–69%, 30–49%; abaixo
+  de 30%, sem medalha). Cidade com 🥈 ou 🥉 é **pendente** (nunca "perdida").
 - 🏁 só no calendário (dia estudado); 🛞 estepe; 🏨 hotel; 🚩 dia sem estudo.
 - ⛽ combustível; 🛣️ km; 📈 nível do viajante; ⭐/☆ favoritos; 🎓 trecho atual; 🔒 peça fechada.
 - 🧳 Bagageiro (pacotes comprados); ⏲️ lembretes na agenda; ⛺ Barraca no teto (upgrade do motorhome).

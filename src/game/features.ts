@@ -2,6 +2,7 @@ import type { BossAttempt, EnglishLevel } from '../db/db.ts'
 import { byLanguage, GUESS_GAME, isCityId, isEnglish, routeId } from '../language.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
+import { roadOf } from './road.ts'
 import { DEFAULT_HOME, routeCities } from './route.ts'
 
 // The motorhome's panel grows with the trip, like a shop window: a feature first shows up locked
@@ -71,7 +72,7 @@ const COURSE_ABOUT = byLanguage<Partial<Record<FeatureId, string>>>({ en: {}, es
 /** The parts, with their milestones on the route of the language being studied. */
 export const FEATURES: Feature[] = PARTS.map((f) => ({ ...f, about: COURSE_ABOUT[f.id] ?? f.about, visible: routeId(f.visible), opens: routeId(f.opens) }))
 
-/** What the trip has reached: the driving licence and the beaten bosses. */
+/** What the trip has reached: the driving licence and the bosses it went past (a 🥈 or 🥉 opens the parts too, see road.ts). */
 export interface TripState {
   license: boolean
   beaten: Set<string>
@@ -80,7 +81,7 @@ export interface TripState {
 }
 
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
-  const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))
+  const beaten = roadOf(routeCities(), bosses).crossed
   // Only travelers who start from zero take the CNH exam; the others start with it. In the
   // other courses the CNH is optional : everyone starts with the map open.
   const license = !isEnglish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))

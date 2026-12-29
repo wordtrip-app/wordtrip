@@ -2,7 +2,8 @@ import { createEmptyCard } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import { cities, phases } from '../content/index.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
-import { customsId, customsPool, customsStatus, isLegEnd, pendingCustoms } from './customs.ts'
+import { customsId, customsPool, isLegEnd } from './customs.ts'
+import { customsStatus, waitingCustoms } from './road.ts'
 import { routeProgress, unlockedPhaseIds } from './progress.ts'
 
 const now = new Date('2026-12-11T12:00:00Z')
@@ -19,9 +20,9 @@ describe('customs (🛂 Aduana)', () => {
   it('opens after the boss of the last city and closes the leg when passed', () => {
     expect(customsStatus(a1, a1Wins.slice(0, 11))).toBe('ahead')
     expect(customsStatus(a1, a1Wins)).toBe('current')
-    expect(pendingCustoms(cities, a1Wins)).toBe('A1')
+    expect(waitingCustoms(cities, a1Wins)).toBe('A1')
     expect(customsStatus(a1, [...a1Wins, win(customsId('A1'))])).toBe('done')
-    expect(pendingCustoms(cities, [...a1Wins, win(customsId('A1'))])).toBeNull()
+    expect(waitingCustoms(cities, [...a1Wins, win(customsId('A1'))])).toBeNull()
   })
   it('keeps the next leg closed until the customs is passed', () => {
     const buenosAires = cities[a1.length].phaseId
