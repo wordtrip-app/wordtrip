@@ -1,7 +1,7 @@
 import { State } from 'ts-fsrs'
 import { allSenses, cities, getPhaseOfSense, packs, phaseCards, phases, wildcards } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
-import { db, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
+import { db, DB_NAME, getSettings, type ReviewEntry, type StudyCard } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION } from '../detour/detour.ts'
 import { explorerSenses } from '../explorer/explorer.ts'
 import { elides, startAfter } from '../content/fr/elision.ts'
@@ -282,7 +282,7 @@ async function buildDetourQueue(detourId: number, now: Date): Promise<QueueItem[
     .filter((i) => !seen.has(i.sense.id))
     .slice(0, Math.min(room, DETOUR_NEW_PER_SESSION))
     .map(({ sense }) => ({ card: newStudyCard(sense.id, 'explorer', now), sense, isNew: true }))
-  return [...reviews, ...fresh]
+  return [...shuffled(reviews), ...fresh]
 }
 
 /**
@@ -381,8 +381,39 @@ function shuffled<T>(items: T[]): T[] {
   return copy
 }
 
+/** How many of the most urgent reviews are drawn together in "Só revisão", which can have hundreds. */
+export const REVIEW_BLOCK = 20
+
+/** Shuffles inside blocks, so the most urgent blocks still come first. */
+export function shuffledInBlocks<T>(items: T[], size = REVIEW_BLOCK): T[] {
+  const queue: T[] = []
+  for (let i = 0; i < items.length; i += size) queue.push(...shuffled(items.slice(i, i + size)))
+  return queue
+}
+
+/** The last card seen doesn't open the next session, unless it is the only one. */
+export function notFirst(queue: QueueItem[], lastSeen: string | null): QueueItem[] {
+  if (queue.length < 2 || queue[0].card.id !== lastSeen) return queue
+  const [first, second, ...rest] = queue
+  return [second, first, ...rest]
+}
+
+const LAST_SEEN_KEY = `${DB_NAME}:last-card`
+
+export function rememberLastSeen(cardId: string): void {
+  try { localStorage.setItem(LAST_SEEN_KEY, cardId) } catch { /* private mode */ }
+}
+
+function lastSeenCard(): string | null {
+  try { return localStorage.getItem(LAST_SEEN_KEY) } catch { return null }
+}
+
 /** Builds the queue for a session. Cards for new senses are created only when answered. */
-export async function buildQueue(kind: SessionKind, now: Date, detourId?: number, phaseId?: string, packId?: string, round?: RoundRequest): Promise<QueueItem[]> {
+export async function buildQueue(...args: Parameters<typeof drawQueue>): Promise<QueueItem[]> {
+  return notFirst(await drawQueue(...args), lastSeenCard())
+}
+
+async function drawQueue(kind: SessionKind, now: Date, detourId?: number, phaseId?: string, packId?: string, round?: RoundRequest): Promise<QueueItem[]> {
   if (kind === 'custom') return buildCustomQueue(round, now)
   if (kind === 'detour') return detourId === undefined ? [] : buildDetourQueue(detourId, now)
   if (kind === 'city') return buildCityQueue(phaseId, now)
@@ -414,17 +445,22 @@ export async function buildQueue(kind: SessionKind, now: Date, detourId?: number
     isNew: true,
   }))
 
-  const reviewsAndSkipped = interleave(reviewItems, skippedItems)
+  // Which reviews come today follows the risk of forgetting; the order they show up in is drawn, so
+  // leaving and coming back doesn't bring the same first card every time.
+  const drawn = kind === 'reviews' ? shuffledInBlocks(reviewItems) : shuffled(reviewItems)
+  const reviewsAndSkipped = interleave(drawn, skippedItems)
   if (kind !== 'mixed') return [...reviewsAndSkipped, ...newItems]
 
   return interleave(reviewsAndSkipped, newItems)
 }
 
-/** Saves an answered card, its review entry and the day's totals in one transaction; returns the km gained. */
+/** Saves an answered card, its review entry and the day's totals in one transaction; returns the km gained (0 if it was already saved). */
 export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'>, isNew: boolean, skipped?: QueueItem['skipped']): Promise<number> {
   const xp = await kmNow(cardKmKind(card.source, isNew))
   const date = localDate(review.at)
-  await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
+  const saved = await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
+    // The same answer can arrive twice (Continuar while leaving the screen): it counts once.
+    if (await db.reviews.where('at').equals(review.at).filter((r) => r.cardId === review.cardId).count()) return false
     const usedSlot = skipped === 'plan' || (!isNew && usesReviewSlot(await db.cards.get(card.id), review.at))
     await db.cards.put(card)
     await db.reviews.add(review)
@@ -438,8 +474,9 @@ export async function saveAnswer(card: StudyCard, review: Omit<ReviewEntry, 'id'
       ...(skipped === 'plan' ? { skippedDone: (day.skippedDone ?? 0) + 1 } : {}),
       xp: day.xp + xp,
     })
+    return true
   })
-  return xp
+  return saved ? xp : 0
 }
 
 /** Three wrong options for multiple choice, preferring the same part of speech. */

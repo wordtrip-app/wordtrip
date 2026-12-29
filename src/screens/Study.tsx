@@ -31,7 +31,8 @@ import { formSlot, nextSeen, pickExample } from '../study/examples.ts'
 import { formIpa, ipaOf } from '../content/pronounce.ts'
 import { isEnglish, LANGUAGE } from '../language.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
-import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
+import { buildQueue, detourSenses, distractors, packPlan, packWords, rememberLastSeen, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
+import { commitAnswer, savePendingAnswer, usePendingAnswer, type PendingAnswer } from '../study/pendingAnswer.ts'
 import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
 import { POS_PT } from '../study/partsOfSpeech.ts'
 import { canSpeak, speak, speakAll } from '../study/speech.ts'
@@ -99,7 +100,9 @@ export default function Study() {
   useEffect(() => {
     // From the last cities of A2 on, the daily session also brings a few dictations.
     const round = roundKey ? parseRoundQuery(new URLSearchParams(roundKey)) : undefined
-    void buildQueue(kind, new Date(), detourId, phaseId, packId, round)
+    // The answer of a card left a moment ago is saved first, so the card isn't drawn as unanswered.
+    void savePendingAnswer()
+      .then(() => buildQueue(kind, new Date(), detourId, phaseId, packId, round))
       .then((q) => (kind === 'mixed' ? insertDictations(q) : q))
       .then(setQueue)
     const senses = packWords(packId)
@@ -112,6 +115,9 @@ export default function Study() {
       setAuto(s.autoGrade !== false)
     })
   }, [kind, detourId, phaseId, packId, roundKey])
+
+  const shownId = queue?.[index]?.card.id
+  useEffect(() => { if (shownId) rememberLastSeen(shownId) }, [shownId])
 
   const done = queue !== null && index >= queue.length
   // Finishing the daily session (or finding nothing left for today) makes the day count for the streak.
@@ -346,33 +352,34 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
     if (canSpeak()) window.setTimeout(() => speak(example.answer, accent, false, answerIpa(sense, example.answer, accent)), soundEffects ? 450 : 0)
   }
 
+  // What "Continuar" saves; leaving the card before that saves the same.
+  const answer: PendingAnswer | null = updated && answeredAt ? {
+    card: updated,
+    review: {
+      cardId: card.id,
+      senseId: sense.id,
+      at: answeredAt,
+      mode: answerMode,
+      selfScore: grade ? score : shortcutConfirmed ? 10 : selfScore,
+      finalScore: shortcutConfirmed ? 10 : score,
+      correct,
+      typo: check === 'typo',
+      usedTranslation,
+      usedHint,
+      knownShortcut: grade ? grade === 'superEasy' : shortcutConfirmed,
+      durationMs: answeredAt.getTime() - startedAt,
+      ...(kind ? { errorKind: kind, expected: example.answer, typed: typed.trim() } : {}),
+      ...(grade ? { autoGraded: true, openedOptions } : {}),
+    },
+    isNew: item.isNew,
+    skipped: item.skipped,
+  } : null
+  usePendingAnswer(answer)
+
   async function next() {
-    if (!updated || !answeredAt) return
-    const now = answeredAt
-    const finalValue = shortcutConfirmed ? 10 : score
+    if (!answer) return
     if (correct && !shortcutConfirmed && !grade) lastSelfScore = selfScore
-    const gained = await saveAnswer(
-      updated,
-      {
-        cardId: card.id,
-        senseId: sense.id,
-        at: now,
-        mode: answerMode,
-        selfScore: grade ? score : shortcutConfirmed ? 10 : selfScore,
-        finalScore: finalValue,
-        correct,
-        typo: check === 'typo',
-        usedTranslation,
-        usedHint,
-        knownShortcut: grade ? grade === 'superEasy' : shortcutConfirmed,
-        durationMs: Date.now() - startedAt,
-        ...(kind ? { errorKind: kind, expected: example.answer, typed: typed.trim() } : {}),
-        ...(grade ? { autoGraded: true, openedOptions } : {}),
-      },
-      item.isNew,
-      item.skipped,
-    )
-    onDone(gained, updated)
+    onDone(await commitAnswer(answer), answer.card)
   }
 
   const [before, after] = example.text.split('____')
@@ -659,15 +666,21 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
     [answeredAt, card, grade, score, correct],
   )
 
-  async function next() {
-    if (!updated || !answeredAt) return
-    if (correct && !grade) lastSelfScore = selfScore
-    const gained = await saveAnswer(updated, {
+  const answer: PendingAnswer | null = updated && answeredAt ? {
+    card: updated,
+    review: {
       cardId: card.id, senseId: sense.id, at: answeredAt, mode: card.mode, selfScore: grade ? score : selfScore, finalScore: score, correct, typo,
-      usedTranslation, usedHint, knownShortcut: false, durationMs: Date.now() - startedAt,
+      usedTranslation, usedHint, knownShortcut: false, durationMs: answeredAt.getTime() - startedAt,
       ...(grade ? { autoGraded: true } : {}),
-    }, isNew)
-    onDone(gained, updated)
+    },
+    isNew,
+  } : null
+  usePendingAnswer(answer)
+
+  async function next() {
+    if (!answer) return
+    if (correct && !grade) lastSelfScore = selfScore
+    onDone(await commitAnswer(answer), answer.card)
   }
 
   return (
@@ -787,17 +800,23 @@ function PassageCard({ item, accent, beginnerMode, auto, soundEffects, onDone }:
     if (soundEffects) (allRight(all) ? playCorrect : playWrong)()
   }
 
-  async function next() {
-    if (!updated || !answeredAt) return
-    if (correct && !grade) lastSelfScore = selfScore
-    const newBlank = passage.blanks.findIndex((b) => b.isNew)
-    const gained = await saveAnswer(updated, {
+  const newBlank = passage.blanks.findIndex((b) => b.isNew)
+  const answer: PendingAnswer | null = updated && answeredAt ? {
+    card: updated,
+    review: {
       cardId: card.id, senseId: sense.id, at: answeredAt, mode: updated.mode, selfScore: grade ? score : selfScore, finalScore: score, correct, typo,
-      usedTranslation, usedHint, knownShortcut: false, durationMs: Date.now() - startedAt,
+      usedTranslation, usedHint, knownShortcut: false, durationMs: answeredAt.getTime() - startedAt,
       ...(checks?.[newBlank] === 'wrong' ? { expected: passage.blanks[newBlank].answer, typed: values[newBlank].trim() } : {}),
       ...(grade ? { autoGraded: true, openedOptions: usedOptions } : {}),
-    }, isNew)
-    onDone(gained, updated)
+    },
+    isNew,
+  } : null
+  usePendingAnswer(answer)
+
+  async function next() {
+    if (!answer) return
+    if (correct && !grade) lastSelfScore = selfScore
+    onDone(await commitAnswer(answer), answer.card)
   }
 
   const missed = order.filter((b) => results && !results[b]).map((b) => numbers[b])

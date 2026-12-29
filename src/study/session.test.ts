@@ -7,7 +7,7 @@ import { db, DEFAULT_SETTINGS } from '../db/db.ts'
 import { applyReview, applyKnownShortcut, applySuperEasy, lightOf, newStudyCard } from './scheduler.ts'
 import { isSkipped } from './skipped.ts'
 import { NO_FILTERS } from './customRound.ts'
-import { buildQueue, dailySplit, dayPlan, distractors, endOfDay, saveAnswer, usesReviewSlot, interleave, localDate, nextRecovery, packDailyLimit, packNewRoom, planToday } from './session.ts'
+import { buildQueue, dailySplit, dayPlan, distractors, endOfDay, saveAnswer, usesReviewSlot, interleave, notFirst, shuffledInBlocks, localDate, nextRecovery, packDailyLimit, packNewRoom, planToday } from './session.ts'
 
 const now = new Date('2026-11-27T10:00:00')
 
@@ -185,6 +185,22 @@ describe('session queue', () => {
     const queue = await buildQueue('revisit', now, undefined, phases[0].id)
     expect(queue).toHaveLength(20)
     expect(queue.every((q) => !q.isNew && q.sense.id.length > 0 && studied.some((c) => c.senseId === q.card.senseId))).toBe(true)
+  })
+
+  it('draws reviews in blocks, the most urgent block first', () => {
+    const items = Array.from({ length: 45 }, (_, i) => i)
+    const drawn = shuffledInBlocks(items, 20)
+    const sorted = (list: number[]) => [...list].sort((a, b) => a - b)
+    expect(sorted(drawn.slice(0, 20))).toEqual(items.slice(0, 20))
+    expect(sorted(drawn.slice(20, 40))).toEqual(items.slice(20, 40))
+    expect(sorted(drawn.slice(40))).toEqual(items.slice(40))
+  })
+
+  it('never opens with the last card seen, unless it is the only one', () => {
+    const [a, b] = phases[0].senses.slice(0, 2).map((sense) => ({ card: newStudyCard(sense.id, 'route', now), sense, isNew: true }))
+    expect(notFirst([a, b], a.card.id)).toEqual([b, a])
+    expect(notFirst([a, b], b.card.id)).toEqual([a, b])
+    expect(notFirst([a], a.card.id)).toEqual([a])
   })
 
   it('interleaves evenly', () => {

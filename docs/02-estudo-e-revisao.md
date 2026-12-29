@@ -197,7 +197,14 @@ que a tela mostra.
   depois (o usuário saiu da sessão antes de ela voltar), venha de onde vier (sessão do dia,
   pacote, Revisitar, 🔁 Revisões).
 - Revisões entram por **maior risco de esquecer** (menor retrievability). As que não cabem ficam
-  para o dia seguinte.
+  para o dia seguinte. O risco decide **quais** entram; a **ordem** é sorteada a cada entrada
+  (`shuffled`; na Só revisão, em grupos de 20 para as mais urgentes ficarem na frente,
+  `shuffledInBlocks`). A data das revisões não muda. O último card visto não abre a sessão
+  seguinte, a não ser que só reste ele (`notFirst`; vale para todas as sessões).
+- **Sair sem Continuar** (`pendingAnswer.ts`): depois de ver a resposta, sair da tela grava a nota
+  já obtida, como se fosse Continuar. Se o celular fechar o app, a nota fica no aparelho e é gravada
+  na próxima abertura. A mesma resposta nunca conta duas vezes. Vale nos cards, mini-diálogos e
+  passagens; nos ditados não.
 - **Só a revisão de um card vencido hoje gasta vaga** (`usesReviewSlot`, contada em
   `days.dueReviewsDone`): card já estudado, vencido até o fim do dia e ainda não respondido hoje.
   Treinar cards não vencidos (Revisitar, 🔁 Revisões) e repetir um erro na mesma sessão não tiram
@@ -229,7 +236,7 @@ que a tela mostra.
 | Sessão (`/estudar?tipo=`) | O que traz |
 |---|---|
 | `mixed` · Sessão do dia | revisões do dia + novas, espalhadas (`interleave`); a partir de Medellín, 1 ditado a cada 6 cards (até 3) |
-| `reviews` · Só revisão | todas as revisões vencidas, sem limite |
+| `reviews` · Só revisão | todas as revisões vencidas, sem limite, sorteadas em grupos de 20 |
 | `new` · Só novas | novas dentro da meta (desligado no modo recuperação) |
 | `pack` · pacote da lojinha (`pacote=`) ou desafio das 🃏 Palavras-coringa (`coringa=<verbo>`) | revisões do pacote + até 10 novas da **cota dos pacotes** (abaixo); os **10 primeiros cards** do pacote são uma **degustação**, a qualquer hora (se a sessão parar no meio, o resto da degustação continua liberado). Revisões e novas vêm embaralhadas; na Bíblia, as passagens novas são sorteadas entre todas as que faltam |
 | `revisit` · Revisitar a cidade / Treinar o pacote | até 20 palavras já estudadas da cidade (ou do pacote, com `pacote=`, ou do desafio coringa, com `coringa=`), as de maior risco primeiro (vencidas ou não), valendo como revisão |
