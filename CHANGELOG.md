@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.261 | 29/12 | #348 | Melhoria | A ordem da Sessão do dia é sorteada a cada entrada (as datas das revisões não mudam), e sair do card depois de ver a resposta grava a nota já obtida |
 | 1.260 | 29/12 | #347 | Melhoria | 6ª rodada do checklist: rascunho na Funilaria e no Rádio sem sair da página, Salvar/Recolher/Resetar no esqueleto da Rádio, carrossel que gira com o dedo, foto do Início abre grande, ‹ › no simulador e na janela do chefão, IPA na Habilitação e nas Direções, 🔊 🐢 em Direções e Favoritos, Funilaria na Origem das Revisões, bandeiras certas nos Números e referência da Bíblia em áudio |
 | 1.259 | 28/12 | #346 | Correção | Modo desenvolvedor: o pacote Feriados 2 do italiano passa a se chamar "Festas da Itália" (estava com o título do francês) |
 | 1.258 | 28/12 | #345 | Conteúdo | Modo desenvolvedor: 💬 Explicação no resto do espanhol: cidades 25 a 80 (B1 e B2, 2.800 palavras e 710 frases), os 73 pacotes da lojinha (2.190 cards) e as Palavras-coringa. Todos os cards do espanhol têm Explicação |

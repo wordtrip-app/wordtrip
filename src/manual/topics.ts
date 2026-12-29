@@ -272,7 +272,9 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           `A meta de cards por dia (em Ajustes) se divide em até ${pct(REVIEW_SHARE)} de revisões e o resto de palavras novas. Com 15, são ${dailySplit(15).reviews} revisões e ${dailySplit(15).fresh} novas.`,
           'A revisão vence num **dia**, não numa hora: tudo que vence hoje (e o que atrasou) já está no plano desde a manhã. Ele só cresce durante o dia se você errar uma palavra e sair antes de ela voltar.',
-          'As revisões vêm na ordem de maior risco de esquecer. As que não cabem ficam para o dia seguinte.',
+          'Quando há mais revisões do que cabe no dia, entram as de maior risco de esquecer. As outras ficam para o dia seguinte.',
+          'As palavras do dia são sempre as mesmas, mas a ordem é sorteada cada vez que você entra. Isso não muda a data de nenhuma revisão.',
+          'Viu a resposta e saiu sem tocar em Continuar? A nota que você tirou fica gravada do mesmo jeito.',
           'Só as revisões que venciam hoje gastam a meta. Treinar palavras que não venciam (Revisitar a cidade, 🔁 Revisões) não tira vaga do plano, e a repetição de um erro na mesma sessão também não conta.',
           'Sobrou vaga de revisão? Ela vira palavra nova, até metade da meta.',
           'As novas vêm das cidades já abertas, inclusive as que abrem para estudo à frente do motorhome. Quando elas acabam, o ⓘ do plano avisa o que abre a próxima.',

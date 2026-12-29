@@ -5,9 +5,12 @@ import App from './App.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
 import { startUpdates } from './pwa/update.ts'
 import { startCustomizations } from './bodyshop/store.ts'
+import { savePendingAnswer } from './study/pendingAnswer.ts'
 
 startUpdates()
 startCustomizations()
+// A card answered when the phone closed the app: its grade is saved now.
+void savePendingAnswer().catch(() => undefined)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
