@@ -16,7 +16,7 @@
 | `favorites/`, `explorer/`, `detour/`, `deck/`, `trip/`, `dictionary/` | favoritos, Diário (esqueleto do card), análise de texto, baralhos do Porta-luvas, Passeios, WordNet |
 | `duel/`, `share/`, `recordings/`, `pictures/`, `voice/`, `audio/` | duelo e caravana, imagens para compartilhar, export de gravações (.zip), imagens do aluno nos cards, microfone, efeitos sonoros |
 | `shop/store.ts` | escritas da lojinha no banco (comprar, estepes, hotel) |
-| `sync/` | Google Drive: API (`drive.ts`), decisão (`plan.ts`), fluxo (`sync.ts`) |
+| `sync/` | Google Drive: API (`drive.ts`), decisão (`plan.ts`), juntar dois aparelhos (`merge.ts`, `renumber.ts`), fluxo (`sync.ts`) |
 | `screens/` | uma tela por rota |
 | `components/` | peças reutilizáveis (Fold, Info, FeatureGate, Recommend, LightBadge, TrafficLight, DialoguePlayer, DictationCard, StreakCalendar…) |
 | `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, versão |

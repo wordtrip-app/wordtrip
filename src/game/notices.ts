@@ -105,7 +105,7 @@ export function afterShowing(memory: NoticeMemory, candidates: Notice[], shown: 
 }
 
 /** Ids of repeating notices (forgotten when their reason ends). */
-export const REPEATING_PREFIXES = ['update', 'idle:', 'stalled:', 'insurance', 'sync', 'iphone-browser', 'workshop', 'rival', 'deck:inbox:', 'silver:', 'half:', 'trophies']
+export const REPEATING_PREFIXES = ['update', 'idle:', 'stalled:', 'insurance', 'sync', 'drive-off', 'iphone-browser', 'workshop', 'rival', 'deck:inbox:', 'silver:', 'half:', 'trophies']
 
 /** The memory after OK (or after the action button). */
 export function markRead(memory: NoticeMemory, id: string, now: Date): NoticeMemory {

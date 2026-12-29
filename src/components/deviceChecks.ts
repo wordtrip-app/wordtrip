@@ -26,9 +26,9 @@ export function installTipClosedBefore(): boolean {
 
 const STALE_MS = 30 * 60_000
 
-/** The Drive sync needs a tap: Google's login expired after a while, or both sides changed. */
+/** The Drive sync needs a tap: Google's login expired after a while, or the Drive has another trip. */
 export function syncNeedsTap(sync: SyncState, now: number): boolean {
   if (!syncAvailable() || !sync.connected) return false
   const stale = !sync.lastSyncAt || now - new Date(sync.lastSyncAt).getTime() > STALE_MS
-  return !!sync.conflict || (stale && !savedToken())
+  return !!sync.other || (stale && !savedToken())
 }

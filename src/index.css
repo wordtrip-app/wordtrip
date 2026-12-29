@@ -1742,5 +1742,5 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .insurance-fold > summary::-webkit-details-marker { display: none; }
 .insurance-fold > summary::after { content: '▾'; color: var(--muted); }
 .insurance-fold[open] > summary::after { transform: rotate(180deg); }
-.insurance-fold .button, .trip-start .button, [role="alertdialog"] > .button { width: 100%; box-sizing: border-box; margin-top: 8px; }
+.insurance-fold .button, .joined-card .button, .sync-card .button, .trip-start .button, [role="alertdialog"] > .button { width: 100%; box-sizing: border-box; margin-top: 8px; }
 .insurance-fold .trip-copies .button { width: auto; margin: 0; }

@@ -231,9 +231,8 @@ ela); senão, o chefão da cidade indicada.
 
 | Peça | Aparece | Abre |
 |---|---|---|
-| 🔢 Números, horas e cores · 🧭 Direções · 🃏 Palavras-coringa · 🏕️ IPA · 🎧 Ditado · 📝 Gramática · 🏪 Lojinha | início | início |
+| 🔢 Números, horas e cores · 🧭 Direções · 🃏 Palavras-coringa · 🏕️ IPA · 🎧 Ditado · 📝 Gramática · 🏪 Lojinha · ☁️ Sincronizar pelo Google Drive | início | início |
 | 🚌 Caravana | CNH | chefão da cidade 1 (o 📲 convite do app funciona desde o começo) |
-| ☁️ Sincronizar pelo Google Drive | CNH | chefão do Rio (cidade 3) |
 | 🔧 Oficina | chefão da cidade 1 | chefão de São Paulo (cidade 2) |
 | 🏨 Hotel | CNH | chefão dos Lençóis (cidade 6) |
 | 📤 Exportar para Excel e SQL | chefão da cidade 1 | chefão de Noronha (cidade 7) |
@@ -259,7 +258,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 
 | Grupo | Avisos |
 |---|---|
-| ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou conflito; leva a Ajustes) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
+| ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou outra viagem no Drive; leva a Ajustes) · convite para guardar no Google Drive (desligado e já com algum dia de estudo) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
 | 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? · 10 ou mais palavras esperando em 📥 Para completar (volta a cada dezena, `inboxNoticeStep`) |
 | ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem mini chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
 | 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |

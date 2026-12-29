@@ -1,7 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import type { BackupFile } from '../db/backup.ts'
-import { openTrip, readBackupText } from '../db/loadBackup.ts'
+import { readBackupText } from '../db/loadBackup.ts'
 import { tripSummary, type TripSummary } from '../db/tripSummary.ts'
+import { openFileHere } from '../sync/sync.ts'
+import { useSyncState } from '../sync/useSync.ts'
+import { DRIVE_GOES_OFF, DRIVE_WENT_OFF } from './driveTexts.ts'
 import TripCard from './TripCard.tsx'
 
 /**
@@ -10,11 +13,12 @@ import TripCard from './TripCard.tsx'
  */
 export default function OpenTripFile({ current, onOpened, onFound, children }: {
   current?: TripSummary | null
-  onOpened?: () => void
+  onOpened?: (message: string) => void
   /** Told when a file is waiting for the answer, so the caller can hide its other buttons. */
   onFound?: (found: boolean) => void
   children?: ReactNode
 }) {
+  const { connected } = useSyncState()
   const [found, setFound] = useState<{ backup: BackupFile; trip: TripSummary } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -34,9 +38,9 @@ export default function OpenTripFile({ current, onOpened, onFound, children }: {
     if (!found) return
     setBusy(true)
     try {
-      await openTrip(found.backup, 'load')
+      const driveOff = await openFileHere(found.backup, 'load')
       show(null)
-      onOpened?.()
+      onOpened?.(`✅ Viagem aberta. A anterior está em Cópias da viagem.${driveOff ? ` ${DRIVE_WENT_OFF}` : ''}`)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Não deu para abrir o arquivo.')
     } finally {
@@ -66,7 +70,7 @@ export default function OpenTripFile({ current, onOpened, onFound, children }: {
           <p className="muted">Neste aparelho agora:</p>
           <TripCard trip={current} />
           {older && <p className="warning"><strong>❗ O arquivo é mais antigo</strong> que a viagem deste aparelho.</p>}
-          <p className="muted">A viagem de agora vira uma cópia: dá para voltar a ela em Cópias da viagem.</p>
+          <p className="muted">A viagem de agora vira uma cópia: dá para voltar a ela em Cópias da viagem.{connected && ` ${DRIVE_GOES_OFF}`}</p>
         </>
       )}
       {error && <p className="warning" role="alert">{error}</p>}

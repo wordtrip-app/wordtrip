@@ -45,8 +45,8 @@ Telas de peça usam `FeatureGate`: enquanto a peça está fechada, mostram o que
 
 ## Cadastro (`Onboarding`)
 
-Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem"). Depois, passos: apresentação ("Começar uma viagem nova" ou "Já tenho uma viagem", que procura no Google Drive ou abre um
-arquivo de seguro, mostra a ficha do que achou e pula o cadastro; se há Cópias da viagem no aparelho, elas aparecem antes de tudo, docs/06) → nome e cidade
+Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem"). Depois, passos: apresentação ("Começar uma viagem nova" ou "Já tenho uma viagem", que procura no Google Drive (sem viagem na conta: tentar outra) ou abre um
+arquivo de seguro, mostra a ficha do que achou antes de abrir e pula o cadastro; se há Cópias da viagem no aparelho, elas aparecem antes de tudo, docs/06) → nome e cidade
 de partida (não pode ser um destino da rota: aviso e botão bloqueado, ver docs/01) → nível de inglês (5 opções, cada uma explica onde a viagem começa) e sotaque → quem
 dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome → cards por dia (10–100) e
 minutos por dia (com explicação do pomodoro acima de 30 min). Níveis do zero, pré e iniciante ligam
@@ -121,7 +121,7 @@ dois circulinhos no lugar dos emojis.
 2. **📢 Quadro de avisos** (só quando há aviso; regras em docs/03): o aviso mais urgente, com o
    botão da ação e **OK**; "▾ Mais N avisos" (com os ícones dos outros) abre a lista e "▴ Mostrar
    menos" fecha. Cada aviso: ícone, grupo (❗ Atenção, 🎉 Abriu, ⏰ Lembrete, 📰 Novidade · vN),
-   título, uma linha de texto. O convite do chefão, a Aduana, o seguro, o Google Drive, a dica de
+   título, uma linha de texto. Acima dele, o cartão **☁️ Progressos juntados** (`JoinedCard`) até tocar em Continuar ou Desfazer. O convite do chefão, a Aduana, o seguro, o Google Drive, a dica de
    instalar, a Oficina e o Zé Ferrugem vivem aqui (não têm mais card próprio).
 3. Duelo esperando (se veio de um link antes do cadastro).
 4. Calendário da sequência (semana; toca para abrir o mês). Embaixo, em letra pequena, a reserva:
@@ -319,7 +319,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (no italiano, sem a escolha de sotaque: "Aparência, voz e sons"; tema claro/escuro/automático, sotaque principal, vozes, velocidade da
-fala, efeitos sonoros) · 🛡️ Seguro da viagem (ficha da viagem; Google Drive; Cópias da viagem; arquivo de seguro; lembretes;
+fala, efeitos sonoros) · 🛡️ Seguro da viagem (ficha da viagem; Google Drive, com "Progressos juntados" ou "Achei outra viagem no seu Drive" quando for o caso; Cópias da viagem; arquivo de seguro; lembretes;
 lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações · 📷 Suas imagens (nas duas, .zip para levar a outro aparelho) ·
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste

@@ -9,7 +9,9 @@ import { copyTime, useCopies } from '../components/copyTime.ts'
 import { inIphoneBrowser } from '../components/deviceChecks.ts'
 import { openCopy } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
-import { syncNow, syncResultText } from '../sync/sync.ts'
+import { findDriveTrip, syncNow } from '../sync/sync.ts'
+import { forgetToken } from '../sync/drive.ts'
+import type { TripSummary } from '../db/tripSummary.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
 import { byLanguage, COURSE, LANGUAGE, ONE_ACCENT } from '../language.ts'
@@ -58,16 +60,25 @@ export default function Onboarding() {
   const [fileFound, setFileFound] = useState(false)
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
 
-  // Already traveling on another device: bring the trip from Google Drive (the app then opens it).
-  async function bringFromDrive() {
-    setSyncMessage('Buscando a sua viagem no Drive…')
+  // Already traveling on another device: look in Google Drive, and show the trip before opening it.
+  const [inDrive, setInDrive] = useState<TripSummary | 'none' | null>(null)
+  const [busy, setBusy] = useState(false)
+  async function withDrive(doing: string, work: () => Promise<unknown>) {
+    setSyncMessage(doing)
+    setBusy(true)
     try {
-      const result = await syncNow({ interactive: true })
-      setSyncMessage(result === 'up-to-date' ? 'Não achei uma viagem nesta conta do Google. Você pode ter usado outra conta.' : syncResultText(result))
+      await work()
+      setSyncMessage(null)
     } catch (e) {
       setSyncMessage(e instanceof Error ? e.message : 'Não deu para buscar a viagem.')
+    } finally {
+      setBusy(false)
     }
   }
+  const lookInDrive = (otherAccount = false) => withDrive('Buscando a sua viagem no Drive…', async () => setInDrive((await findDriveTrip(otherAccount)) ?? 'none'))
+  // Once the trip is here, the app leaves this screen by itself.
+  const bringFromDrive = () => withDrive('Trazendo a sua viagem…', () => syncNow({ interactive: true, keep: 'drive' }))
+  const notThisOne = () => { forgetToken(); setInDrive(null) }
   const [goalMinutes, setGoalMinutes] = useState(DEFAULT_SETTINGS.dailyGoalMinutes)
   // Offered (and on by default) only for goals above half an hour.
   const [pomodoro, setPomodoro] = useState<Settings['pomodoro']>({ ...DEFAULT_SETTINGS.pomodoro, enabled: true })
@@ -128,17 +139,29 @@ export default function Onboarding() {
       )}
       {step === 0 && looking && (
         <div className="card trip-start">
-          <h1>{fileFound ? 'Achei a sua viagem' : 'Onde está a sua viagem?'}</h1>
-          <OpenTripFile onFound={setFileFound}>
-            {syncAvailable() && <button className="button primary" onClick={() => void bringFromDrive()}>☁️ Procurar no meu Google Drive</button>}
-          </OpenTripFile>
-          {!fileFound && (
+          <h1>{fileFound || (inDrive && inDrive !== 'none') ? 'Achei a sua viagem' : inDrive === 'none' ? 'Não achei viagem nesta conta' : 'Onde está a sua viagem?'}</h1>
+          {inDrive && inDrive !== 'none' ? (
+            <>
+              <TripCard trip={inDrive}>
+                <button className="button primary" disabled={busy} onClick={() => void bringFromDrive()}>Continuar esta viagem</button>
+              </TripCard>
+              <button className="button" disabled={busy} onClick={notThisOne}>Não é esta</button>
+            </>
+          ) : (
+            <OpenTripFile onFound={setFileFound}>
+              {inDrive === 'none' && <p>Você pode ter usado outra conta do Google.</p>}
+              {syncAvailable() && <button className="button primary" disabled={busy} onClick={() => void lookInDrive(inDrive === 'none')}>{inDrive === 'none' ? 'Tentar outra conta' : '☁️ Procurar no meu Google Drive'}</button>}
+            </OpenTripFile>
+          )}
+          {inDrive && inDrive !== 'none' && syncMessage && <p role="status">{syncMessage}</p>}
+          {!fileFound && (!inDrive || inDrive === 'none') && (
             <>
               {syncMessage && <p role="status">{syncMessage}</p>}
               <p className="muted">{inIphoneBrowser()
                 ? 'Estudava pelo ícone da tela inicial? No iPhone a viagem do ícone não aparece aqui no navegador: abra o WordTrip pelo ícone.'
                 : 'Estudava em outro navegador? Abra o WordTrip por lá: cada navegador guarda a sua viagem.'}</p>
-              <button className="button" onClick={() => setLooking(false)}>‹ Voltar</button>
+              {inDrive === 'none' && <button className="button" onClick={() => { setInDrive(null); setLooking(false); setStep(1) }}>Começar uma viagem nova</button>}
+              <button className="button" onClick={() => { setInDrive(null); setLooking(false) }}>‹ Voltar</button>
             </>
           )}
         </div>

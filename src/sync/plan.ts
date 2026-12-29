@@ -1,33 +1,27 @@
 // Sync with the learner's own Google Drive: what to do, decided from what changed since the last
-// sync on this device. Pure functions here; the Drive calls are in drive.ts and the flow in sync.ts.
+// sync on this device. Pure functions here; joining is in merge.ts, the Drive calls in drive.ts and
+// the flow in sync.ts.
 
-export type SyncAction = 'none' | 'upload' | 'download' | 'conflict'
+/** 'ask' = the Drive has a trip of another setup: two different trips are never joined. */
+export type SyncAction = 'none' | 'upload' | 'download' | 'merge' | 'ask'
 
 export interface SyncFacts {
-  /** modifiedTime of the file in Drive, or null when there is none yet. */
-  remoteTime: string | null
-  /** modifiedTime seen at the last sync on this device. */
-  lastRemoteTime: string | null
-  /** Fingerprint of the data now. */
-  localHash: string
-  /** Fingerprint at the last sync on this device. */
-  lastHash: string | null
-  /** No cards and no study days yet (a fresh install). */
+  /** The Drive's trip since the last sync on this device ('changed' also when it was never synced here). */
+  remote: 'none' | 'same' | 'changed'
+  localChanged: boolean
+  /** Nothing studied or written yet (a fresh install). */
   localEmpty: boolean
+  /** Both trips come from the same setup (first screen). */
+  sameTrip: boolean
 }
 
 export function decideSync(f: SyncFacts): SyncAction {
-  if (!f.remoteTime) return f.localEmpty ? 'none' : 'upload'
-  // First sync on this device: a fresh install takes the trip from Drive; otherwise ask.
-  if (f.lastRemoteTime === null) return f.localEmpty ? 'download' : 'conflict'
-  // An app with nothing in it never replaces the trip in Drive.
+  if (f.remote === 'none') return f.localEmpty ? 'none' : 'upload'
+  // An app with nothing in it takes the trip from Drive, and never replaces it.
   if (f.localEmpty) return 'download'
-  const remoteChanged = f.remoteTime !== f.lastRemoteTime
-  const localChanged = f.localHash !== f.lastHash
-  if (remoteChanged && localChanged) return 'conflict'
-  if (remoteChanged) return 'download'
-  if (localChanged) return 'upload'
-  return 'none'
+  if (!f.sameTrip) return 'ask'
+  if (f.remote === 'changed') return f.localChanged ? 'merge' : 'download'
+  return f.localChanged ? 'upload' : 'none'
 }
 
 /** FNV-1a 32-bit: a cheap fingerprint to tell whether the data changed. */

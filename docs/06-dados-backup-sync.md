@@ -67,7 +67,7 @@ baixar do Drive.
 ## Seguro da viagem (backup) — `src/db/backup.ts`, `copies.ts`, `loadBackup.ts`
 
 - "Seguro" é o **backup**. Tudo fica num bloco só em Ajustes (`TripInsurance`): ficha da viagem, Drive,
-  Cópias da viagem, arquivo e lembretes. O botão principal é o Drive, quando aberto; senão, o arquivo.
+  Cópias da viagem, arquivo e lembretes. O botão principal é o Drive (no modo desenvolvedor, o arquivo).
 - **Ficha** (`tripSummary.ts`, `TripCard`): nome, cidade, palavras e último estudo, tirados das tabelas
   do backup. Aparece antes de guardar, de abrir um arquivo e em cada cópia. Só diz ✅ se foi guardada
   fora do aparelho no dia do último estudo ou depois.
@@ -78,12 +78,14 @@ baixar do Drive.
   `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo de versão mais nova é recusado com aviso.
 - **Cópias da viagem** (`copies.ts`): banco à parte, `<banco>-copies`, com as 5 últimas (`MAX_COPIES`):
   uma por dia ao abrir o app (antes das migrações) e uma antes de abrir arquivo, voltar a uma cópia,
-  zerar ou baixar do Drive. Viagem igual (impressão digital sem `settings`) não repete. Somem se o app
+  zerar, baixar do Drive ou juntar (das cópias da sincronização ficam só 2, `MAX_SYNC_COPIES`). Viagem igual (impressão digital sem `settings`) não repete. Somem se o app
   ou os dados do navegador forem apagados; voltar a uma cópia não conta como backup.
 - **Toda troca passa por `openTrip`:** guarda a cópia (se falhar, nada é trocado), substitui tudo e roda
   as migrações. Tabelas desconhecidas são ignoradas. Gravações e imagens das palavras do aluno seguem a
   palavra (chave: `createdAt` + palavra), mesmo que o número dela mude; as de palavras que saíram ficam
   guardadas no banco das cópias e voltam com elas.
+- **Abrir arquivo ou voltar a uma cópia desliga o Drive** neste aparelho (`openFileHere`, `openCopyHere`): a
+  viagem antiga nunca vai por cima da que está lá. Ao ligar de novo, as duas se juntam.
 - **Primeira tela:** "Já tenho uma viagem" procura no Drive ou abre um arquivo; se há cópias no
   aparelho, elas aparecem antes de tudo.
 - **🧨 Zerar tudo** guarda uma cópia (há a opção de apagar as cópias também) e desconecta do Drive, para
@@ -101,18 +103,39 @@ baixar do Drive.
 - Login com Google Identity Services (token, sem backend), escopo
   `https://www.googleapis.com/auth/drive.appdata`: o app só enxerga a **pasta escondida do app**
   (appDataFolder) no Drive do próprio usuário, nunca os outros arquivos.
-- A viagem inteira é **um arquivo** `wordtrip-viagem.json` (mesmo formato do backup).
+- A viagem inteira é **um arquivo** `wordtrip-viagem.json` (mesmo formato do backup); cada outro idioma
+  tem o seu (`wordtrip-viagem-es.json`).
 - Decisão (`plan.ts`, puro e testado), comparando com o que este aparelho sincronizou por último
   (impressão digital FNV-1a dos dados, ignorando a data do backup, e `modifiedTime` do arquivo):
-  sem arquivo → envia (se há dados); primeira vez no aparelho → instalação vazia baixa, senão
-  conflito; só o Drive mudou → baixa; só o aparelho mudou → envia; os dois → **conflito** (o aluno
-  escolhe qual viagem fica; a outra é substituída). Cada opção pede confirmação ("Sim, substituir" /
-  "Voltar") dizendo o que será substituído; a que sai fica nas cópias.
-- Automática ao abrir o app e quando ele vai para o segundo plano, só com token válido e sem
-  conflito pendente. Token expirado: cartão no Início pede um toque. Cada envio conta como backup.
-- No cadastro, "Já tenho uma viagem" → "Procurar no meu Google Drive" traz a viagem.
-- App vazio nunca envia por cima do Drive: baixa. A viagem que sai numa troca (daqui ou do Drive) fica nas cópias.
-- Peça do painel: aparece com a CNH, abre no chefão do Rio.
+  sem arquivo → envia (se há dados); app vazio → baixa, nunca envia; só o Drive mudou → baixa; só o
+  aparelho mudou → envia; os dois → **junta**; viagem de outro cadastro (`profile.createdAt`
+  diferente) → **pergunta** qual abrir. Antes de enviar, confere se outro aparelho gravou no meio.
+- **Juntar** (`merge.ts`, `renumber.ts`, `same.ts`, puros e testados): três lados, com a **base** = a
+  viagem da última sincronização, guardada no banco das cópias (tabela `base`). O que só um lado mudou
+  vale; apagado de um lado e intocado no outro, sai; na dúvida, fica. Sem base (primeira vez no
+  aparelho), nada conta como apagado, e o dia estudado nos dois fica com o maior valor.
+
+  | O que mudou nos dois | Regra |
+  |---|---|
+  | respostas, provas, prática, ditados, duelos | somam (iguais = mesma hora e conteúdo) |
+  | dias (km, minutos, cards) | base + o que cada lado fez |
+  | mesmo card (semáforo e próxima revisão) | resposta mais recente |
+  | trilhas (`schoolLessons`) | melhor nota, primeira vitória |
+  | mesmo pacote comprado | pago uma vez; estepe volta se o outro lado estudou naquele dia |
+  | palavra, baralho, música, card da Funilaria, âncora | campo a campo; no mesmo campo, a edição mais recente (`updatedAt`), e a outra fica nas cópias |
+  | ajustes e perfil | cada campo mudado vale; no mesmo campo, o deste aparelho |
+
+  Os números de `explorer` e `detours` são de cada aparelho: antes de juntar, o outro lado recebe os
+  números deste, em todo lugar onde aparecem (`ex:12#meaning`, baralhos, rascunhos). Tabela nova no banco
+  precisa de uma regra em `merge.ts`.
+- **Progressos juntados** (`JoinedCard`, no Início e no seguro): o que veio de cada lado, só quando os
+  dois trouxeram algo. Desfazer volta à cópia de antes e desliga o Drive neste aparelho.
+- **Outra viagem no Drive:** abrir a do Drive (a daqui vira cópia), continuar nesta com o Drive
+  desligado, ou trocar a do Drive por esta (a de lá vira cópia).
+- Automática ao abrir o app e quando ele vai para o segundo plano, só com token válido, sem pergunta
+  pendente e fora de prova. Token expirado: aviso no Início pede um toque. Cada envio conta como backup.
+- No cadastro, "Procurar no meu Google Drive" mostra a ficha da viagem antes de trazer.
+- Aberta desde o cadastro, com convite no 📢 Quadro de avisos depois do primeiro dia de estudo.
 
 ### Configuração do Google Cloud (sem segredos)
 
@@ -125,9 +148,10 @@ client secret no fluxo de token do navegador). Para recriar:
    autorizadas**: a origem do GitHub Pages (`https://wordtrip-app.github.io`) e
    `http://localhost:5173` para desenvolvimento. Se o domínio mudar, acrescente a nova origem.
 4. Colocar o client id em `GOOGLE_CLIENT_ID` (string vazia desliga a sincronização no app).
-5. O app está em **modo de teste**: só contas cadastradas em *Público → Usuários de teste* (até
-   100) conseguem entrar; as outras recebem erro 403. Para abrir a todos, é preciso publicar o app
-   (verificação do Google). Nunca coloque e-mails de testadores no repositório.
+5. Em **modo de teste**, só contas cadastradas em *Público-alvo → Usuários de teste* (até 100) conseguem
+   entrar, e a autorização vence em 7 dias. Para abrir a todos: *Público-alvo → Publicar app*. O escopo
+   `drive.appdata` não é sensível, então não há revisão do Google nem limite de usuários; sem a verificação
+   da marca, a tela de login só não mostra o nome e o logo. Nunca coloque e-mails no repositório.
 
 ## Arquivo de baralho — `src/deck/share.ts`
 

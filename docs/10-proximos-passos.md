@@ -110,8 +110,8 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
   lista do que falta em [13-italiano.md](13-italiano.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
-- 💭 Publicar o app no Google (sair do modo de teste) se mais pessoas forem sincronizar; hoje cada
-  pessoa precisa estar em *Usuários de teste* (até 100).
+- ⏸️ Ronaldo: tirar o login do Google do modo de teste (docs/06, item 5), para qualquer pessoa usar o
+  Drive, que agora abre desde o cadastro. Depois, se quiser, verificar a marca (pede página de privacidade).
 
 ## Limitações conhecidas
 

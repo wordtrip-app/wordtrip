@@ -3,6 +3,7 @@
 // and the app never sees the learner's other files.
 
 import { isDevMode } from '../dev.ts'
+import { LANGUAGE } from '../language.ts'
 
 /** OAuth client id from the Google Cloud project (public by design, not a secret). */
 export const GOOGLE_CLIENT_ID: string = '562298356498-jtsob1b0nambfpebuunphmbbn3nh2lp1.apps.googleusercontent.com'
@@ -11,7 +12,8 @@ export const GOOGLE_CLIENT_ID: string = '562298356498-jtsob1b0nambfpebuunphmbbn3
 export const syncAvailable = () => GOOGLE_CLIENT_ID !== '' && !isDevMode()
 
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata'
-const FILE_NAME = 'wordtrip-viagem.json'
+/** Each language is a trip of its own, with its own file. */
+const FILE_NAME = LANGUAGE === 'en' ? 'wordtrip-viagem.json' : `wordtrip-viagem-${LANGUAGE}.json`
 const TOKEN_KEY = 'wordtrip:drive-token'
 
 interface TokenResponse { access_token?: string; expires_in?: number; error?: string }
@@ -50,9 +52,9 @@ export function forgetToken() {
 
 /**
  * Asks Google for an access token. It opens Google's window, so call it from a tap; after the
- * first consent the window closes by itself.
+ * first consent the window closes by itself. 'other-account' lets the learner pick another account.
  */
-export async function signIn(firstTime = false): Promise<string> {
+export async function signIn(how: 'again' | 'first' | 'other-account' = 'again'): Promise<string> {
   await loadGoogleScript()
   const oauth = window.google?.accounts.oauth2
   if (!oauth) throw new Error('Não deu para abrir o login do Google.')
@@ -67,7 +69,7 @@ export async function signIn(firstTime = false): Promise<string> {
       },
       error_callback: (e) => reject(new Error(e.type === 'popup_closed' ? 'A janela do Google foi fechada antes de terminar.' : 'O navegador bloqueou a janela do Google. Tente de novo.')),
     })
-    client.requestAccessToken({ prompt: firstTime ? 'consent' : '' })
+    client.requestAccessToken({ prompt: { again: '', first: 'consent', 'other-account': 'select_account' }[how] })
   })
 }
 

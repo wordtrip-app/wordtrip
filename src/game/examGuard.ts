@@ -64,5 +64,8 @@ export function useExamGuard(active: boolean, trail = false, message?: string) {
   }, [active, trail, message])
 }
 
+/** A test is on the screen: the trip must not be replaced under it. */
+export const examRunning = () => running !== null
+
 /** For links that leave the screen: true when no test is running or the traveler confirms. */
 export const mayLeave = () => !running || window.confirm(running)

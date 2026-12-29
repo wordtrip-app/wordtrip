@@ -15,7 +15,7 @@ export default function SaveNudge() {
       const settings = await getSettings()
       if (settings.saveNudge === false) return
       const result = getSyncState().connected ? await autoSync() : null
-      if (alive) setView(result === 'sent' || result === 'up-to-date' || result === 'received' ? 'synced' : 'remind')
+      if (alive) setView(result === 'sent' || result === 'up-to-date' || result === 'received' || result === 'joined' ? 'synced' : 'remind')
     })()
     return () => { alive = false }
   }, [])
