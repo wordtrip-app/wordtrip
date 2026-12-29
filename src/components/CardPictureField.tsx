@@ -1,28 +1,12 @@
-import { useState } from 'react'
-import { deletePicture, MAX_PICTURES, PictureLimitError, savePicture } from '../pictures/store.ts'
+import { deletePicture } from '../pictures/store.ts'
 import { useCardPicture } from '../pictures/useCardPicture.ts'
+import { usePicturePick } from '../pictures/usePicturePick.ts'
 import CardPictureThumb from './CardPictureThumb.tsx'
-import { toCardPicture } from './photo.ts'
 
 /** 📷 Sua imagem: choose, replace or remove the card's picture. It is saved right away, apart from the rest of the form. */
 export default function CardPictureField({ senseId }: { senseId: string }) {
   const has = useCardPicture(senseId) !== null
-  const [error, setError] = useState('')
-
-  async function pick(input: HTMLInputElement) {
-    const file = input.files?.[0]
-    // Cleared so that choosing the same file again also counts.
-    input.value = ''
-    if (!file) return
-    setError('')
-    try {
-      await savePicture(senseId, await toCardPicture(file))
-    } catch (e) {
-      setError(e instanceof PictureLimitError
-        ? `Você chegou ao limite de ${MAX_PICTURES} imagens. Tire a de outro card para usar uma nova aqui.`
-        : 'Não deu para usar essa imagem. Tente outra.')
-    }
-  }
+  const { pick, error } = usePicturePick(senseId)
 
   return (
     <div className="study-block">

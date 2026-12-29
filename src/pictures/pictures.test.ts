@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { allSenses } from '../content/index.ts'
 import { createBackup, restoreBackup } from '../db/backup.ts'
 import { db } from '../db/db.ts'
+import { bodyshopLists } from '../bodyshop/bodyshop.ts'
+import { DECKS } from '../content/en/whoami/index.ts'
+import { SHOP_DECKS } from '../content/en/whoami/shop.ts'
+import { whoAmIPictureId } from '../whoami/picture.ts'
 import { deleteEntry } from '../explorer/explorer.ts'
 import { parsePictureName, pictureFileName, picturesZipName } from './names.ts'
 import { importPictures, MAX_PICTURES, PictureLimitError, picturesZip, savePicture } from './store.ts'
@@ -47,6 +51,21 @@ describe('card pictures', () => {
     await db.cardPictures.clear()
     expect(await importPictures(zip, now, keep)).toEqual({ saved: 2, noCard: 0, unreadable: 0, overLimit: 0 })
     expect((await db.cardPictures.toCollection().primaryKeys()).sort()).toEqual([APP, `ex:${id}`].sort())
+  })
+
+  it('of a Who am I? card go and come back too, and stay out of the Funilaria', async () => {
+    const cards = [...DECKS, ...SHOP_DECKS].flatMap((d) => d.cards)
+    for (const c of cards) {
+      const id = whoAmIPictureId(c.id)
+      expect(parsePictureName(pictureFileName(id, c.answer, 'image/webp'))?.senseId).toBe(id)
+    }
+    const id = whoAmIPictureId(cards[0].id)
+    await savePicture(id, image())
+    const zip = await picturesZip(await db.cardPictures.toArray())
+    await db.cardPictures.clear()
+    expect((await importPictures(zip, now, keep)).saved).toBe(1)
+    expect(await db.cardPictures.toCollection().primaryKeys()).toEqual([id])
+    expect(bodyshopLists([], [id]).done).toEqual([])
   })
 
   it('never land on another own word with the same number', async () => {

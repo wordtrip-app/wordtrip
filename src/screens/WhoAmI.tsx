@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import PageCover from '../components/PageCover.tsx'
 import { openAtTop } from '../components/scrollToReveal.ts'
+import { PlayedCardPicture, TurnedCardPicture } from '../components/GameCardPicture.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { deckPicture } from '../components/pictures.ts'
 import { PackCircle, type PackLook } from '../components/PackPicture.tsx'
@@ -317,6 +318,7 @@ function CardResult({ card, play, record, training, showPt, translate, onNext }:
       {!won && <p className="whoami-big">Era: {card.flag && `${card.flag} `}{card.answer}</p>}
       <p className="whoami-center whoami-say"><AudioPair text={card.answer} accent={accent} label={`Ouvir ${card.answer}`} />{ipa && <span className="ipa">/{ipa}/</span>}</p>
       {card.answerPt && <p className="pt-line whoami-center">{card.answerPt}</p>}
+      <TurnedCardPicture cardId={card.id} />
       {training
         ? <p className="muted whoami-center">Treino, sem km.{again && ` Esta carta volta a valer pontos em ${again.toLocaleDateString('pt-BR')}.`}</p>
         : <p className="whoami-big">{play.km > 0 ? `+${play.km} km · +${play.km} ⛽` : '0 km nesta carta'}</p>}
@@ -391,7 +393,7 @@ function DeckPage({ deck, records, eyebrow, play, back, backLabel }: {
         {played.length > 0 ? (
           <ul className="whoami-played">
             {played.map((c) => (
-              <li key={c.id}><span>{c.flag ? `${c.flag} ` : ''}{c.answer}</span><span className="muted">{records.get(c.id)?.best ?? 0} de {CARD_POINTS}</span></li>
+              <li key={c.id}><PlayedCardPicture cardId={c.id} name={c.answer} /><span className="grow">{c.flag ? `${c.flag} ` : ''}{c.answer}</span><span className="muted">{records.get(c.id)?.best ?? 0} de {CARD_POINTS}</span></li>
             ))}
           </ul>
         ) : <p className="muted">As cartas aparecem aqui depois de jogadas, para não entregar as respostas.</p>}

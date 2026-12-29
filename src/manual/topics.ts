@@ -420,6 +420,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'São 10 botões numerados, com as 10 pistas embaralhadas a cada vez: o nº 1 pode ser a pista mais difícil ou a mais fácil. Toque num número, leia a pista e responda ou abra outro.',
           '**Pontos (viram km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada palpite errado tira 2. Acertando, você ganha o que sobrou. Com 3 erros ou 0 pontos, a carta é perdida e o app mostra a resposta. A cada erro, um aviso diz quantas tentativas restam.',
           'O 🔊 de cada pista lê a frase, e a carta virada mostra como se pronuncia a resposta (🔊 🐢 e IPA). Travou? **Pular esta carta**, no fim da página, deixa a carta para o fim da rodada.',
+          '**📷 Sua imagem:** com a carta virada, dá para colocar uma foto ou figura que ajude a memorizar. Ela nunca aparece durante as pistas. Conta no limite de 500 imagens, junto com as dos cards.',
           'Vale escrever com ou sem *the*, e um errinho de digitação passa em nomes longos.',
           '**Placar do baralho:** a soma da melhor marca de cada carta, até 300. Só o que passa da marca anterior vira km. Uma carta já jogada só pode melhorar 7 dias depois; antes disso, é treino, sem km.',
           '**Medalhas:** 🥇 210 · 🥈 150 · 🥉 90. Cada baralho com 🥇 conta para a 💎 Platina, e o placar entra no 💯.',
@@ -924,7 +925,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'imagens',
         title: '📷 Suas imagens',
         bullets: [
-          'Mostra quantas imagens você pôs nos cards e o espaço que ocupam, e deixa apagar todas.',
+          'Mostra quantas imagens você pôs nos cards e nas cartas do 🕵️ jogo de adivinhar, e o espaço que ocupam, e deixa apagar todas.',
           'Elas ficam só neste aparelho: não vão para o seguro nem para o Drive.',
           '**Baixar tudo em .zip** guarda uma cópia, e **Carregar um .zip** traz de volta. O passo a passo está em 📱 Levar tudo para outro celular.',
           'O nome de cada imagem leva o código do card, e assim ela volta sozinha para o lugar certo. Não mude os nomes dos arquivos.',

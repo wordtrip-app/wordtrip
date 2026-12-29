@@ -4,6 +4,7 @@ import { makeGap, POS_FROM_DICT } from '../explorer/explorer.ts'
 import { meaningGiveaway } from './giveaway.ts'
 import { gapOf, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { withNumberAccepted } from '../study/number.ts'
+import { whoAmICardOf } from '../whoami/picture.ts'
 
 // 🖌 Funilaria: the learner personalizes an app card (sentences, meaning, translation, more
 // about the word). The app's content never changes: the learner's version is a layer on top of
@@ -222,11 +223,13 @@ export function draftProblems(original: Sense, draft: Draft): string[] {
  * with the learner's picture counts as personalized, even with nothing else changed.
  */
 export function bodyshopLists(rows: Customization[], pictures: string[] = []): { toDo: Customization[]; done: Customization[] } {
-  const pictured = new Set(pictures)
+  // Pictures of the Who am I? cards have nothing to do with the Funilaria.
+  const onCards = pictures.filter((id) => whoAmICardOf(id) === undefined)
+  const pictured = new Set(onCards)
   const known = new Set(rows.map((r) => r.senseId))
   const toDo = rows.filter((r) => !r.editedAt && !pictured.has(r.senseId)).sort((a, b) => +a.markedAt - +b.markedAt)
   const done = rows.filter((r) => r.editedAt || pictured.has(r.senseId))
-  const onlyPicture = pictures.filter((id) => !known.has(id)).map((senseId) => ({ senseId, markedAt: new Date(0) }))
+  const onlyPicture = onCards.filter((id) => !known.has(id)).map((senseId) => ({ senseId, markedAt: new Date(0) }))
   return { toDo, done: [...done, ...onlyPicture] }
 }
 

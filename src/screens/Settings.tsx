@@ -1,4 +1,4 @@
-import { COURSE, isEnglish, LANGUAGE, ONE_ACCENT, switchLanguage } from '../language.ts'
+import { COURSE, GUESS_GAME, isEnglish, LANGUAGE, ONE_ACCENT, switchLanguage } from '../language.ts'
 import { HAS_MAP } from '../content/illustratedMap.ts'
 import type { Country } from '../content/countries.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
@@ -529,7 +529,7 @@ function PicturesCard() {
   return (
     <details className="card settings-block">
       <summary><h2>📷 Suas imagens</h2></summary>
-      <MoreText className="">{pictures.length} de {MAX_PICTURES} imagens nos seus cards, ocupando {megabytes(pictures.map((p) => p.image))} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para trocar de aparelho, baixe o .zip aqui e carregue-o no aparelho novo, depois do seguro. Cada imagem leva o código do card no nome e volta sozinha para o lugar: não mude os nomes.</MoreText>
+      <MoreText className="">{pictures.length} de {MAX_PICTURES} imagens nos seus cards e nas cartas do {GUESS_GAME}, ocupando {megabytes(pictures.map((p) => p.image))} MB. Elas ficam só neste aparelho: não vão para o seguro nem para o Google Drive. Para trocar de aparelho, baixe o .zip aqui e carregue-o no aparelho novo, depois do seguro. Cada imagem leva o código do card no nome e volta sozinha para o lugar: não mude os nomes.</MoreText>
       <div className="row">
         <button className="button" disabled={!pictures.length} onClick={async () => {
           const file = download(await picturesZip(pictures), picturesZipName(new Date()), 'application/zip')

@@ -52,7 +52,7 @@
 | `struggles` | senseId | palavras marcadas com 🚨 (vão para a Oficina; a marca sai no conserto) |
 | `customizations` | senseId | 🖌️ Funilaria: card marcado (`markedAt`) e o que o aluno mudou (`editedAt` e só os campos diferentes do app: tradução, significado, frases por posição, `extra`, sinônimos, antônimo, formas); `draft` = edição salva como rascunho, ainda fora do card |
 | `recordings` | `senseId#first/#latest` | áudios do aluno (**só no aparelho**) |
-| `cardPictures` | senseId | 📷 imagem do aluno no card, 512×512 (**só no aparelho**) |
+| `cardPictures` | senseId | 📷 imagem do aluno no card ou na carta do Who am I? (`en:whoami:…`), 512×512 (**só no aparelho**) |
 
 Mudança de esquema: sempre uma nova `this.version(n).stores({...})` com só as tabelas/índices novos.
 Nunca altere versões antigas. `getSettings()` espalha os padrões por cima do salvo, então campos

@@ -1,6 +1,9 @@
+import { DECKS } from './content/en/whoami/index.ts'
+import { SHOP_DECKS } from './content/en/whoami/shop.ts'
 import { getSense } from './content/index.ts'
 import { db } from './db/db.ts'
 import { EXPLORER_PREFIX, explorerSenseId } from './explorer/explorer.ts'
+import { whoAmIPictureId } from './whoami/picture.ts'
 
 // What the .zip files of recordings and pictures share: file names that carry the word, for people,
 // and the card's id, so the app finds the card again when the file is loaded. Ids only use lowercase
@@ -29,11 +32,12 @@ const pad = (n: number) => String(n).padStart(2, '0')
 /** The day in a file name: `2026-12-02`. */
 export const dayName = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
-/** The words of the cards on this device, the app's and the learner's own, by sense id. */
+/** The words of the cards on this device, the app's (study and Who am I? cards) and the learner's own, by id. */
 export async function cardWords() {
   const own = new Map((await db.explorer.toArray()).map((e) => [explorerSenseId(e.id!), e.custom?.lemma ?? e.word]))
+  const game = new Map([...DECKS, ...SHOP_DECKS].flatMap((d) => d.cards.map((c) => [whoAmIPictureId(c.id), c.answer] as const)))
   const isOwn = (id: string) => id.startsWith(EXPLORER_PREFIX)
-  const wordOf = (id: string) => (isOwn(id) ? own.get(id) : getSense(id)?.lemma)
+  const wordOf = (id: string) => (isOwn(id) ? own.get(id) : getSense(id)?.lemma ?? game.get(id))
   return {
     wordOf,
     /** Whether a file belongs to a card here. Own words are numbered on each device, so theirs must also match the word. */
