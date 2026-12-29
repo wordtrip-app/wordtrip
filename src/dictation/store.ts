@@ -1,3 +1,4 @@
+import { reaches } from '../game/score.ts'
 import { State } from 'ts-fsrs'
 import { cities, phaseCards, phases } from '../content/index.ts'
 import { db } from '../db/db.ts'
@@ -111,7 +112,7 @@ export async function stageTrained(): Promise<Map<string, number>> {
 export async function saveStageBoss(stageId: string, accuracy: number, total: number, now = new Date()): Promise<boolean> {
   const id = stageLessonId(stageId)
   const previous = await db.schoolLessons.get(id)
-  const won = accuracy >= BOSS_PASS
+  const won = reaches(accuracy, BOSS_PASS)
   const best = Math.round(accuracy * total)
   await db.schoolLessons.put({ id, best: Math.max(best, previous?.best ?? 0), total, passedAt: previous?.passedAt ?? (won ? now : undefined) })
   return won

@@ -1,3 +1,4 @@
+import { fmtPct, passMark, roundScore, scorePct } from '../game/score.ts'
 import { DeckArtBoss, DeckArtCover } from '../components/DeckArt.tsx'
 import { deckArtPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
@@ -16,7 +17,7 @@ import { DETOUR_NEW_PER_SESSION, deleteDetour } from '../detour/detour.ts'
 import { useDevMode } from '../dev.ts'
 import { explorerSenseId, senseOfEntry } from '../explorer/explorer.ts'
 import { minutesFor } from '../game/attempts.ts'
-import { makeBossQuestions, passMark, type BossQuestion } from '../game/boss.ts'
+import { makeBossQuestions, type BossQuestion } from '../game/boss.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { bossGoals, meetsBossGoals } from '../game/progress.ts'
 import { firmCounts } from '../game/stats.ts'
@@ -83,7 +84,7 @@ export default function RadioSong() {
       <section className="screen">
         <ResultTitle picture={dev ? deckArtPicture('radio', words.length, true) : null} name={deckBoss('radio', words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
-          <p><strong>{result.correct}</strong> de {answers.length} acertos ({Math.round((result.correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
+          <p><strong>{result.correct}</strong> de {answers.length} acertos ({fmtPct(scorePct(result.correct, answers.length))}). Precisava de {passMark(answers.length)} (70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />
           {!result.passed && (
             <p>{result.retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : 'Foram 2 derrotas seguidas: a revanche abre em 24 horas.'}</p>
@@ -149,7 +150,7 @@ export default function RadioSong() {
       </div>
 
       <div className="card">
-        <h2>🎤 Mini chefão{medal && ` · ${medal}`}{best !== undefined && ` ${Math.round(best * 100)}%`}</h2>
+        <h2>🎤 Mini chefão{medal && ` · ${medal}`}{best !== undefined && ` ${fmtPct(roundScore(best * 100))}`}</h2>
         {dev && <DeckArtBoss family="radio" cards={words.length} beaten={beaten} />}
         {beaten ? (
           <p>🥇 Você venceu o mini chefão desta música.</p>

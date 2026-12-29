@@ -1,3 +1,4 @@
+import { reaches } from '../game/score.ts'
 import { COURSE } from '../language.ts'
 import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
@@ -117,7 +118,7 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
     if (index + 1 < questions.length) return setIndex(index + 1)
     await markExerciseDone()
     if (!boss) return setEnd({})
-    const won = total / questions.length >= BOSS_PASS
+    const won = reaches(total / questions.length, BOSS_PASS)
     const id = directionsLessonId(challenge.id)
     const previous = await db.schoolLessons.get(id)
     await db.schoolLessons.put({ id, best: Math.max(total, previous?.best ?? 0), total: questions.length, passedAt: previous?.passedAt ?? (won ? new Date() : undefined) })

@@ -19,11 +19,12 @@ import { packDailyLimit, REVISIT_SESSION } from '../study/session.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import { markExamMisses } from '../study/examMiss.ts'
 import { useDevMode } from '../dev.ts'
-import { hasPassed, makeBossQuestions, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
+import { fmtPct, hasPassed, passMark, scorePct } from '../game/score.ts'
+import { makeBossQuestions, nextTryAt, type BossQuestion } from '../game/boss.ts'
 import { fmt, fuelBonus, fuelLeft, isMasterPack, ownsPack, PACK_BOSS_QUESTIONS, packBossId, packBossWords, packPrice, packProgress, packSlug, shelfInfo } from '../game/shop.ts'
 import { buyPack } from '../shop/store.ts'
 import { LIGHTS } from '../study/lights.ts'
-import { bestPct, tryPct } from '../game/testStats.ts'
+import { bestPct } from '../game/testStats.ts'
 import RecordNote from '../components/RecordNote.tsx'
 import { lightOf, type Light } from '../study/scheduler.ts'
 import { timeUntil } from '../study/when.ts'
@@ -239,8 +240,8 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
       <section className="screen">
         <h1 ref={openAtTop}>🔁 Prova refeita</h1>
         <div className="card">
-          <p><strong>{correct}</strong> de {answers.length} acertos ({tryPct(correct, answers.length)}%).</p>
-          <RecordNote previousBest={previousBest} pct={tryPct(correct, answers.length)} />
+          <p><strong>{correct}</strong> de {answers.length} acertos ({fmtPct(scorePct(correct, answers.length))}).</p>
+          <RecordNote previousBest={previousBest} pct={scorePct(correct, answers.length)} />
           <TestPatterns mistakes={missed.map(mistakeOf)} />
           <SaveNudge />
           {missed.length > 0 && (
@@ -258,7 +259,7 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
       <ResultTitle picture={portrait} name={pack.boss.name} beaten={passed}>{passed ? words.won : '💥 Não foi dessa vez'}</ResultTitle>
       <div className="card">
         <p className="muted">{!portrait && `${pack.boss.icon} `}{(passed ? words.wonBy : words.lostTo)(pack.boss.name)}</p>
-        <p><strong>{correct}</strong> de {answers.length} acertos ({Math.round((correct / answers.length) * 100)}%). Precisava de {passMark(answers.length)} (70%).</p>
+        <p><strong>{correct}</strong> de {answers.length} acertos ({fmtPct(scorePct(correct, answers.length))}). Precisava de {passMark(answers.length)} (70%).</p>
         <TestPatterns mistakes={missed.map(mistakeOf)} />
         <SaveNudge />
         {passed ? (

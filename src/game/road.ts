@@ -1,7 +1,8 @@
 import type { Cefr, City } from '../content/types.ts'
 import type { BossAttempt } from '../db/db.ts'
 import { customsId } from './customs.ts'
-import { BRONZE_FROM, PASS_FROM, SILVER_FROM, tryPct } from './testStats.ts'
+import { attemptPct, fmtPct, PASS_FROM } from './score.ts'
+import { BRONZE_FROM, SILVER_FROM } from './testStats.ts'
 
 // How far the motorhome can go with the medals won. 🏆 (70%) beats a boss. Below it the trip still
 // moves inside the leg: 🥈 (50%) opens the next boss; 🥉 (30%) opens the next one too, but the trip
@@ -17,14 +18,11 @@ export const BRONZE_REACH = 2
 /** What a 🥉 allows, in the words the traveler reads everywhere. */
 export const BRONZE_RULE = `Com bronze você avança no máximo ${BRONZE_REACH} cidades. Depois, volte e chegue à prata.`
 
-/** Right answers a medal asks for, in a test of `total` questions. */
-export const marksFor = (from: number, total: number) => Math.ceil((total * from) / 100)
-
 /** The medal of one finished try; null below 🥉 or when it was left in the middle. */
-export function tryMedal(a: Pick<BossAttempt, 'correct' | 'total' | 'passed' | 'unfinished'>): BossMedal | null {
+export function tryMedal(a: Pick<BossAttempt, 'correct' | 'total' | 'passed' | 'unfinished' | 'rounds'>): BossMedal | null {
   if (a.passed) return '🏆'
   if (a.unfinished) return null
-  const pct = tryPct(a.correct, a.total)
+  const pct = attemptPct(a)
   return pct >= SILVER_FROM ? '🥈' : pct >= BRONZE_FROM ? '🥉' : null
 }
 
@@ -133,7 +131,7 @@ export const customsCrossed = (route: City[], attempts: BossAttempt[]): Set<Cefr
 
 /** "🥈 60% · o 🏆 pede 70%": the best score of a boss still without the 🏆 and the next medal's. */
 export const nextMedalText = (medal: BossMedal, pct: number): string =>
-  medal === '🥉' ? `🥉 ${pct}% · o 🥈 pede ${SILVER_FROM}%` : `🥈 ${pct}% · o 🏆 pede ${PASS_FROM}%`
+  medal === '🥉' ? `🥉 ${fmtPct(pct)} · o 🥈 pede ${SILVER_FROM}%` : `🥈 ${fmtPct(pct)} · o 🏆 pede ${PASS_FROM}%`
 
 /** "Tikal, Tulum e Vancouver", or the first ones "e mais N" when the list is long. */
 export function cityNames(cities: City[], max = 4): string {

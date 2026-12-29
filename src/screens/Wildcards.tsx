@@ -15,7 +15,8 @@ import type { WildcardChallenge } from '../content/types.ts'
 import { db, getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { useAccent } from '../favorites/useAccent.ts'
-import { makeBossQuestions, passMark, type BossQuestion } from '../game/boss.ts'
+import { passMark, reaches } from '../game/score.ts'
+import { makeBossQuestions, type BossQuestion } from '../game/boss.ts'
 import { minutesFor } from '../game/attempts.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { trailBossSummary } from '../game/testStats.ts'
@@ -109,7 +110,7 @@ function BossRun({ challenge }: { challenge: WildcardChallenge }) {
 
   const finish = async (all: Answer[]) => {
     const correct = all.filter((a) => a.check !== 'wrong').length
-    const passed = correct / all.length >= BOSS_PASS
+    const passed = reaches(correct / all.length, BOSS_PASS)
     const id = wildcardLessonId(challenge.id)
     const previous = await db.schoolLessons.get(id)
     await db.schoolLessons.put({ id, best: Math.max(correct, previous?.best ?? 0), total: all.length, passedAt: previous?.passedAt ?? (passed ? new Date() : undefined) })

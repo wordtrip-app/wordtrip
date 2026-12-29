@@ -46,6 +46,7 @@ export const NEWS: NewsItem[] = [
   { id: 'drive-joins', version: '1.271', icon: '☁️', title: 'O Google Drive junta os seus progressos',
     text: 'Estudou no celular e no computador? O app soma os dois, sem você escolher um lado, e dá para desfazer. O Drive agora abre desde o começo da viagem.',
     action: { label: 'Ir para o seguro', to: '/ajustes' } },
+  { id: 'boss-rounds', version: '1.273', icon: '⚔️', title: 'Chefões do B1 e B2 em 2 rounds', text: 'Agora são 14 palavras escritas e depois a conversa, cada parte valendo metade da nota. As suas medalhas e notas antigas continuam iguais.', action: { label: 'Ver no roteiro ›', to: '/mapa' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

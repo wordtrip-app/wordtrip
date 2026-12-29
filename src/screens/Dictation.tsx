@@ -1,3 +1,4 @@
+import { fmtPct, roundScore } from '../game/score.ts'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -129,7 +130,7 @@ function StageRun({ stage, boss }: { stage: DictationStage; boss: boolean }) {
         <p className="eyebrow">{stage.icon} {name}</p>
         <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 🎧'}</h1>
         <div className="card">
-          <p><strong>{Math.round(accuracy * 100)}%</strong> das palavras certas em {end.checks.length} frases{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
+          <p><strong>{fmtPct(roundScore(accuracy * 100))}</strong> das palavras certas em {end.checks.length} frases{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           <p><strong>+{end.xp} km</strong> rodados <MotorhomeIcon /></p>
           {boss && end.won && next && <p>O próximo desafio, <strong>{next.icon} {next.name}</strong>, abre assim que a viagem chegar lá.</p>}
           {boss && end.won && freeOpened(stage).map((what) => <p key={what}>🆕 {what}.</p>)}

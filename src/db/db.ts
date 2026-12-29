@@ -1,3 +1,4 @@
+import type { RoundResult } from '../game/score.ts'
 import type { ErrorKind, ExamMistake } from '../study/errorKind.ts'
 import { isDevMode } from '../dev.ts'
 import { LANGUAGE } from '../language.ts'
@@ -357,7 +358,14 @@ export interface BossAttempt {
   simulated?: boolean
   /** The wrong answers, with their kind (city bosses and pack mini-bosses, from v1.27 on). */
   mistakes?: ExamMistake[]
-  /** Final Boss: the words of this try, in order (kept out of new tries for 24 h, and used to resume). */
+  /** Tests in rounds (city bosses from B1 on): each round's result; the score is their average. Older tries had one part. */
+  rounds?: RoundResult[]
+  /** City bosses from B1 on: which of the city's conversations this try had (its index), so the next one is another. */
+  talk?: number
+  /**
+   * Final Boss: the words of this try, in order (kept out of new tries for 24 h, and used to resume).
+   * City bosses from B1 on: the words asked in both rounds, so the next try brings others.
+   */
   senseIds?: string[]
   /** Final Boss: questions answered so far (a paused try resumes from here). */
   answered?: number

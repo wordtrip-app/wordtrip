@@ -9,7 +9,8 @@ import { db, type BossAttempt, type ReviewEntry } from '../db/db.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import { originalOf } from '../bodyshop/overlay.ts'
-import { makeBossQuestions, passMark, hasPassed, type BossQuestion } from '../game/boss.ts'
+import { fmtPct, hasPassed, passMark, scorePct } from '../game/score.ts'
+import { makeBossQuestions, type BossQuestion } from '../game/boss.ts'
 import { fmt } from '../game/shop.ts'
 import { mistakeOf } from '../study/errorKind.ts'
 import { currentPlacementLeg, PLACEMENT_BONUS, placementPerfectFuelFor, placementId, PLACEMENT_QUESTIONS, PLACEMENT_TRIES, PLACEMENT_WAITS_HOURS, placementNextTry, placementRows, placementState, askedCards, skippedCards, waitLabel, type PlacementLeg } from '../game/placement.ts'
@@ -65,12 +66,12 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
   const tries = attempts.filter((a) => a.phaseId === id).length
 
   if (result) {
-    const share = Math.round((result.correct / answers.length) * 100)
+    const share = scorePct(result.correct, answers.length)
     return (
       <section className="screen">
         <h1>{result.passed ? '✅ Aprovado no nivelamento!' : '📘 Resultado do nivelamento'}</h1>
         <div className="card">
-          <p><strong>{result.correct}</strong> de {answers.length} acertos ({share}%). Precisava de {passMark(answers.length)} (70%).</p>
+          <p><strong>{result.correct}</strong> de {answers.length} acertos ({fmtPct(share)}). Precisava de {passMark(answers.length)} (70%).</p>
           {result.passed && (
             <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">⛽</span><span>Bônus de <strong>+{fmt(PLACEMENT_BONUS[leg])} km e ⛽</strong>{result.correct === answers.length ? <>, mais <strong>{fmt(placementPerfectFuelFor(leg))} ⛽</strong> por gabaritar!</> : '!'} Já dá para gastar na lojinha do posto.</span></p>
           )}

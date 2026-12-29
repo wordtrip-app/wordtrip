@@ -1,4 +1,5 @@
 import Dexie from 'dexie'
+import type { RoundResult } from './score.ts'
 import { db, type BossAttempt } from '../db/db.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import type { ExamMistake } from '../study/errorKind.ts'
@@ -7,14 +8,14 @@ import type { ExamMistake } from '../study/errorKind.ts'
 // leaving the app or giving up in the middle counts as a lost try, so nobody can restart a test
 // until easier questions come up.
 
-/** Saves a new try as unfinished (a loss) and returns its id, to complete with `finishAttempt`. */
-export async function startAttempt(phaseId: string, total: number): Promise<number> {
-  return (await db.bossAttempts.add({ phaseId, at: new Date(), correct: 0, total, passed: false, unfinished: true })) as number
+/** Saves a new try as unfinished (a loss) and returns its id, to complete with `finishAttempt`. `asked`: what a boss in rounds drew, saved even if the try is left. */
+export async function startAttempt(phaseId: string, total: number, asked: Pick<BossAttempt, 'talk' | 'senseIds'> = {}): Promise<number> {
+  return (await db.bossAttempts.add({ phaseId, at: new Date(), correct: 0, total, passed: false, unfinished: true, ...asked })) as number
 }
 
 /** Completes a try started with `startAttempt`. */
-export async function finishAttempt(id: number, correct: number, total: number, passed: boolean, mistakes?: ExamMistake[]): Promise<void> {
-  await db.bossAttempts.update(id, { correct, total, passed, unfinished: false, ...(mistakes ? { mistakes } : {}) })
+export async function finishAttempt(id: number, correct: number, total: number, passed: boolean, mistakes?: ExamMistake[], rounds?: RoundResult[]): Promise<void> {
+  await db.bossAttempts.update(id, { correct, total, passed, unfinished: false, ...(mistakes ? { mistakes } : {}), ...(rounds ? { rounds } : {}) })
   // Callers save the try inside their own transaction, which doesn't include the days table:
   // marking the day must run outside it, or the whole save fails (and the test hangs).
   void Dexie.ignoreTransaction(() => markExerciseDone())

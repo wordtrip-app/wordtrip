@@ -1,3 +1,4 @@
+import { fmtPct, PASS_FROM } from '../game/score.ts'
 import type { LanguageCode } from '../content/types.ts'
 import { withoutReleases } from '../game/released.ts'
 import { byLanguage, COURSE, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
@@ -25,7 +26,7 @@ import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
-import { bestPct, medalFor, PASS_FROM, SILVER_FROM } from '../game/testStats.ts'
+import { bestPct, medalFor, SILVER_FROM } from '../game/testStats.ts'
 import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, roundBest } from '../game/finalBoss.ts'
 import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
@@ -368,7 +369,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
         {pending && city.available && <Link className="button trail-visit" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>}
         {status === 'done' && (
           <>
-            <p className="muted">🏆 Cidade concluída · cartão-postal conquistado{best !== undefined && <> · melhor nota no chefão: <strong>{best}%</strong></>}</p>
+            <p className="muted">🏆 Cidade concluída · cartão-postal conquistado{best !== undefined && <> · melhor nota no chefão: <strong>{fmtPct(best)}</strong></>}</p>
             {reward && <p className="reward">🎁 Recompensa conquistada: <strong>{reward.text}</strong></p>}
             {city.available && <Link className="button" to={`/revisitar/${city.phaseId}`}>🗺️ Revisitar a cidade</Link>}
           </>
@@ -442,7 +443,7 @@ function CustomsStop({ road, half, cefr, cities, next, bosses, now, locked, trav
         )}
         {status === 'done' && (
           <>
-            <p className="muted">🛂 Passaporte carimbado{best !== undefined && <> · melhor nota: <strong>{best}%</strong></>}</p>
+            <p className="muted">🛂 Passaporte carimbado{best !== undefined && <> · melhor nota: <strong>{fmtPct(best)}</strong></>}</p>
             <Link className="button" to={`/aduana/${cefr}`}>🔁 Refazer a prova</Link>
           </>
         )}
@@ -461,7 +462,7 @@ function HalfStop({ here, cefr, best, bosses, now, traveler, motorhome }: { here
         <strong>Metade do trecho</strong>
         <p className="muted trail-landmark">A estrada para aqui por enquanto</p>
         {here && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está aqui {traveler}</p>}
-        <p>Daqui em diante, só com 🏆 na 🛂 Aduana do {cefr}. Sua melhor nota é 🥈 {best}%.</p>
+        <p>Daqui em diante, só com 🏆 na 🛂 Aduana do {cefr}. Sua melhor nota é 🥈 {fmtPct(best)}.</p>
         {tryAt && tryAt > now
           ? <p className="trail-boss">⏳ Revanche na aduana {timeUntil(tryAt, now)}.</p>
           : <Link className={`button ${here ? 'primary' : ''}`} to={`/aduana/${cefr}`}>🛂 Refazer a aduana do {cefr}</Link>}
@@ -493,7 +494,7 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)
-              return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best === undefined ? 'ainda não feito' : bothDone ? `${medalFor(best)} ${best}%` : 'feito ✓ (a nota aparece depois dos 2 rounds)'}</p>
+              return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best === undefined ? 'ainda não feito' : bothDone ? `${medalFor(best)} ${fmtPct(best)}` : 'feito ✓ (a nota aparece depois dos 2 rounds)'}</p>
             })}
             {status === 'done' && <p className="muted">🗝️ {TROPHY} no Mural</p>}
             <Link className={`button ${status === 'current' ? 'primary trail-boss-button' : ''}`} to="/chefao-final">{status === 'current' ? '🏆 Enfrentar o Chefão Final' : '🔁 Refazer os rounds'}</Link>

@@ -1,3 +1,4 @@
+import { fmtPct, reaches, scorePct } from '../game/score.ts'
 import { isEnglish } from '../language.ts'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
@@ -152,7 +153,7 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
       if (total / questions.length >= BOOST_CLEAR) await db.schoolLessons.put({ id: boostLessonId(topic), best: total, total: questions.length, passedAt: new Date() })
       return setEnd({})
     }
-    const won = total / questions.length >= BOSS_PASS
+    const won = reaches(total / questions.length, BOSS_PASS)
     const id = grammarLessonId(topic)
     const previous = await db.schoolLessons.get(id)
     await db.schoolLessons.put({ id, best: Math.max(total, previous?.best ?? 0), total: questions.length, passedAt: previous?.passedAt ?? (won ? new Date() : undefined) })
@@ -165,7 +166,7 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
         <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : `📝 Gramática · ${info.label}`}</p>
         <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 📝'}</h1>
         <div className="card">
-          <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (${Math.floor((right / questions.length) * 100)}%; para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
+          <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (${fmtPct(scorePct(right, questions.length))}; para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           {boss && end.won && <p>O próximo desafio do grupo abriu, e este assunto entrou no treino livre.</p>}
           {boss && !end.won && <p>Treine mais um pouco e tente de novo quando quiser.</p>}
           {!boss && <button className="button primary" onClick={() => { setEnd(null); setIndex(0); setRight(0); setOwnQuestions(null); setRound((n) => n + 1) }}>🔁 Mais uma rodada</button>}

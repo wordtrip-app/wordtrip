@@ -1,3 +1,4 @@
+import { fmtPct, scorePct } from '../game/score.ts'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -214,7 +215,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
       <section className="screen">
         <h1>{ok ? '🎉 Aprovado!' : '💪 Continue treinando'}</h1>
         <div className="card">
-          <p><strong>{correct}</strong> de {questions.length} certas ({Math.round((correct / questions.length) * 100)}%).</p>
+          <p><strong>{correct}</strong> de {questions.length} certas ({fmtPct(scorePct(correct, questions.length))}).</p>
           <p>{ok ? passText : failText}</p>
           {ok && passExtra}
           {ok && passLink && <Link className="button primary" to={passLink.to}>{passLink.label}</Link>}

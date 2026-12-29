@@ -1,3 +1,4 @@
+import { fmtPct } from '../game/score.ts'
 import MoreText from '../components/MoreText.tsx'
 import { PackCircle } from '../components/PackPicture.tsx'
 import { useDevMode } from '../dev.ts'
@@ -52,7 +53,7 @@ export default function Luggage() {
               return (
                 <li key={pack.id} className="pack">
                   <p className="pack-title">{dev && <PackCircle packId={pack.id} name={pack.name} look={best !== undefined ? 'beaten' : 'owned'} />}<span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong></p>
-                  {best !== undefined && <p className="pack-medal muted">🥇 melhor nota {best}%</p>}
+                  {best !== undefined && <p className="pack-medal muted">🥇 melhor nota {fmtPct(best)}</p>}
                   <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
                   <Link className="button primary owned" to={`/loja/${packSlug(pack)}`}>🏪 Abrir o pacote <span className="on-primary-muted">· {progress.studied} de {progress.total}</span></Link>
                 </li>

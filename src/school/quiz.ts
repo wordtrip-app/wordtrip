@@ -1,3 +1,4 @@
+import { reaches } from '../game/score.ts'
 import type { BossAttempt } from '../db/db.ts'
 import { LESSONS, type Lesson, type SchoolItem } from './lessons.ts'
 
@@ -66,7 +67,7 @@ export function makeExam(rng: Rng = Math.random, count = EXAM_QUESTIONS, canList
   return shuffle(picked, rng).slice(0, count)
 }
 
-export const passed = (correct: number, total: number, share: number) => total > 0 && correct >= Math.ceil(Math.round(total * share * 1000) / 1000)
+export const passed = (correct: number, total: number, share: number) => total > 0 && reaches(correct / total, share)
 
 /** True once the driving test was passed. */
 export const hasLicense = (attempts: BossAttempt[]) => attempts.some((a) => a.phaseId === EXAM_ID && a.passed)
