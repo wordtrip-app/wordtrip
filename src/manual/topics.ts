@@ -913,7 +913,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '☁️ Google Drive',
         bullets: [
           'Em Ajustes → 🛡️ Seguro da viagem, toque em **Guardar no meu Google Drive** e entre com a sua conta Google.',
-          'A viagem fica numa pasta escondida do seu Drive. O app não vê os seus outros arquivos.',
+          'A viagem fica numa pasta escondida do seu Drive. O app não vê os seus outros arquivos. A Política de Privacidade está no fim de ℹ️ Sobre.',
           'Sincroniza sozinho ao abrir e ao sair. Quando o login expira (cerca de 1 hora), basta um toque no cartão do Início.',
           'Aparelho novo: toque em **Já tenho uma viagem** e depois em **Procurar no meu Google Drive**.',
           '**Estudou em dois aparelhos? O app junta os dois,** sem você escolher um lado: chefões, respostas, músicas, baralhos, compras e km se somam. Um cartão conta o que veio de cada um.',

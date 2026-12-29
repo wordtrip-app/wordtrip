@@ -45,7 +45,7 @@ Telas de peça usam `FeatureGate`: enquanto a peça está fechada, mostram o que
 
 ## Cadastro (`Onboarding`)
 
-Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem"). Depois, passos: apresentação ("Começar uma viagem nova" ou "Já tenho uma viagem", que procura no Google Drive (sem viagem na conta: tentar outra) ou abre um
+Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem" e os links de Privacidade e Termos). Depois, passos: apresentação ("Começar uma viagem nova" ou "Já tenho uma viagem", que procura no Google Drive (sem viagem na conta: tentar outra) ou abre um
 arquivo de seguro, mostra a ficha do que achou antes de abrir e pula o cadastro; se há Cópias da viagem no aparelho, elas aparecem antes de tudo, docs/06) → nome e cidade
 de partida (não pode ser um destino da rota: aviso e botão bloqueado, ver docs/01) → nível de inglês (5 opções, cada uma explica onde a viagem começa) e sotaque → quem
 dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome → cards por dia (10–100) e

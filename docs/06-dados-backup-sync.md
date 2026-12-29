@@ -152,6 +152,10 @@ client secret no fluxo de token do navegador). Para recriar:
    entrar, e a autorização vence em 7 dias. Para abrir a todos: *Público-alvo → Publicar app*. O escopo
    `drive.appdata` não é sensível, então não há revisão do Google nem limite de usuários; sem a verificação
    da marca, a tela de login só não mostra o nome e o logo. Nunca coloque e-mails no repositório.
+6. **Branding:** página inicial `https://wordtrip-app.github.io/wordtrip/`, privacidade `…/wordtrip/privacidade.html`,
+   termos `…/wordtrip/termos.html` (arquivos em `public/`; contato pelo formulário). Mudou o que o app faz com
+   dados ou com serviços de fora? Atualize as duas páginas e a data no mesmo PR. Domínio autorizado:
+   `wordtrip-app.github.io`. Pôr um logo exige a verificação da marca (posse do domínio no Search Console).
 
 ## Arquivo de baralho — `src/deck/share.ts`
 
