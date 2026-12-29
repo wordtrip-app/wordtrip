@@ -1,8 +1,9 @@
 import { Rating } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import { getWildcardOfSense, packs, phases, wildcards } from '../content/index.ts'
+import { originSummary, shopShelves } from './originLabels.ts'
 import { applyReview, newStudyCard } from './scheduler.ts'
-import { matchesFilters, NO_FILTERS, packTheme, packThemeName, parseRoundQuery, pickRound, roundQuery, roundCandidates, splitQuota, type RoundCandidate } from './customRound.ts'
+import { matchesFilters, NO_FILTERS, packTag, parseRoundQuery, pickRound, roundQuery, roundCandidates, splitQuota, type RoundCandidate } from './customRound.ts'
 
 const now = new Date('2026-12-06T10:00:00')
 
@@ -10,6 +11,22 @@ const now = new Date('2026-12-06T10:00:00')
 function answered(senseId: string, right: boolean, at = now) {
   return applyReview(newStudyCard(senseId, 'route', at), right ? Rating.Good : Rating.Again, right ? 8 : 0, right, at)
 }
+
+describe('the shop in the origin filter', () => {
+  const tags = (shelf: string) => packs.filter((p) => p.shelf === shelf).slice(0, 3).map(packTag)
+  const origins = ['map', ...tags('basic'), ...tags('daily')]
+
+  it('groups the packs by shelf, only the shelves with cards seen', () => {
+    expect(shopShelves(origins).map((s) => [s.shelf, s.tags])).toEqual([['basic', tags('basic')], ['daily', tags('daily')]])
+    expect(new Set(packs.map(packTag)).size).toBe(packs.length)
+  })
+
+  it('sums up what is chosen', () => {
+    expect(originSummary(origins, origins)).toEqual(['🗺️ Mapa', 'toda a 🏪 Lojinha'])
+    expect(originSummary([...tags('basic'), tags('daily')[0]], origins)).toEqual(['🧃 Básicos', '🥨 Do dia a dia 1/3'])
+    expect(originSummary([], origins)).toEqual([])
+  })
+})
 
 describe('Revisões: custom review rounds', () => {
   // Words that live only on the map (not also in a Palavras-coringa challenge).
@@ -68,14 +85,14 @@ describe('Revisões: custom review rounds', () => {
 
   it('tags each card with its origins: map, shop theme, Coringas, Porta-luvas, Rádio', () => {
     const health3 = packs.find((p) => p.id === 'en:pack:health-3')!
-    expect([packTheme(health3), packThemeName(health3)]).toEqual(['saude', 'Saúde'])
+    expect(packTag(health3)).toBe('pack:health-3')
     const own = { id: 'ex:7', lemma: 'groovy' } as RoundCandidate['sense']
     const out = roundCandidates(
       [answered(a1[0].id, true), answered(health3.senses[0].id, true), answered(wildcards[0].senses.at(-1)!.id, true), answered('ex:7', true), answered('ex:8', true)],
       new Set(),
       [{ senseId: a1[0].id, song: { genre: 'rock' } }, { senseId: 'ex:7', sense: own, deck: { shelf: 'finds' } }],
     )
-    expect(out.map((c) => c.origins)).toEqual([['map', 'radio:rock'], ['pack:saude'], ['wild'], ['finds']])
+    expect(out.map((c) => c.origins)).toEqual([['map', 'radio:rock'], ['pack:health-3'], ['wild'], ['finds']])
   })
 
   it('the Funilaria is one more origin of a personalized card, and never takes a share of its own', () => {
@@ -97,9 +114,9 @@ describe('Revisões: custom review rounds', () => {
     const health = packs.find((p) => p.id === 'en:pack:health-1')!
     const [mapA1, pack] = roundCandidates([answered(a1[0].id, true), answered(health.senses[0].id, true)])
     expect(matchesFilters(pack, { ...NO_FILTERS, levels: ['A1'] })).toBe(false)
-    expect(matchesFilters(pack, { ...NO_FILTERS, levels: ['A1'], origins: ['map', 'pack:saude'] })).toBe(true)
-    expect(matchesFilters(mapA1, { ...NO_FILTERS, origins: ['pack:saude'] })).toBe(false)
-    expect(matchesFilters(mapA1, { ...NO_FILTERS, levels: ['A2'], origins: ['map', 'pack:saude'] })).toBe(false)
+    expect(matchesFilters(pack, { ...NO_FILTERS, levels: ['A1'], origins: ['map', 'pack:health-1'] })).toBe(true)
+    expect(matchesFilters(mapA1, { ...NO_FILTERS, origins: ['pack:health-1'] })).toBe(false)
+    expect(matchesFilters(mapA1, { ...NO_FILTERS, levels: ['A2'], origins: ['map', 'pack:health-1'] })).toBe(false)
   })
 
   it('splits the round evenly among origins; what a small one lacks goes to the others', () => {

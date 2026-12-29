@@ -270,6 +270,7 @@ button.primary.inline { margin-top: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
 .chip[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-text); }
+.chip[aria-pressed='true'] .muted { color: inherit; opacity: 0.8; }
 .big-prompt { font-size: 2.6rem; font-weight: 700; text-align: center; margin: 12px 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .big-prompt-long { font-size: 1.9rem; }
 .big-prompt-xlong { font-size: 1.45rem; }
@@ -995,6 +996,14 @@ details.shelf > summary h2 { display: inline; }
 .filter-switch input:checked { background: var(--primary); }
 .filter-switch input:checked::after { transform: translateX(18px); }
 .filter-off .chips { opacity: 0.6; }
+.chip-part { border: 2px solid var(--primary); color: var(--primary); font-weight: 600; }
+.chip-out { opacity: 0.6; text-decoration: line-through; }
+.shop-filter { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; }
+.shop-filter .row-between { align-items: center; }
+.shelf-fold { border-top: 1px solid var(--border); margin-top: 10px; }
+.shelf-fold + .shelf-fold { margin-top: 0; }
+.shelf-fold .chips { margin: 4px 0 10px; }
+.shelf-fold-title { width: 100%; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 
 /* Ajustes → Lembretes na agenda */
 .reminder-times { display: flex; flex-wrap: wrap; gap: 8px 16px; }

@@ -24,8 +24,8 @@ export interface RoundFilters {
 export const NO_FILTERS: RoundFilters = { levels: [], lights: [], topics: [] }
 
 /**
- * Where a card comes from, as a filter value: `map`, `wild` (Palavras-coringa), `pack:<theme>` (a
- * shop theme, all its levels together), `finds` / `trips` (Porta-luvas shelves),
+ * Where a card comes from, as a filter value: `map`, `wild` (Palavras-coringa), `pack:<pack>` (a
+ * shop pack, by the end of its id), `finds` / `trips` (Porta-luvas shelves),
  * `radio:<genre>` or `bodyshop` (a card personalized in the 🖌️ Funilaria, on top of where it came from).
  */
 export type OriginTag = string
@@ -40,10 +40,8 @@ export function groupOf(tag: OriginTag): OriginGroup {
   return tag.startsWith('radio:') ? 'radio' : 'shop'
 }
 
-/** A shop theme's name, without the level: "Saúde 3" → "Saúde". */
-export const packThemeName = (pack: Pack) => pack.theme.replace(/ \d+$/, '')
-/** A shop theme as a tag, levels together: "Saúde 3" → "saude", Animais 1 and 2 → "animais". */
-export const packTheme = (pack: Pack) => packThemeName(pack).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+/** A shop pack as a tag: `en:pack:health-3` → `pack:health-3`. */
+export const packTag = (pack: Pack): OriginTag => `pack:${pack.id.split(':').at(-1)}`
 
 /** Where a learner's own word (or a route word they added) is studied: a Porta-luvas deck or a Rádio song. */
 export interface OwnWordHome {
@@ -88,7 +86,7 @@ export function roundCandidates(cards: StudyCard[], repaired: Set<string> = new 
     const phase = getPhaseOfSense(card.senseId)
     if (phase) origins.push('map')
     const pack = getPackOfSense(card.senseId)
-    if (pack) origins.push(`pack:${packTheme(pack)}`)
+    if (pack) origins.push(packTag(pack))
     if (getWildcardOfSense(card.senseId)) origins.push('wild')
     for (const h of mine) {
       if (h.deck) origins.push(h.deck.shelf)

@@ -6,6 +6,7 @@ import DictationRound, { NotEnough } from '../components/DictationRound.tsx'
 import FilterFold from '../components/FilterFold.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
+import OriginFilter from '../components/OriginFilter.tsx'
 import RoundSize from '../components/RoundSize.tsx'
 import { clampSize, FREE_CAP, FREE_MIN } from '../components/roundSize.ts'
 import { LEGS } from '../content/legs.ts'
@@ -18,8 +19,8 @@ import { loadFreeDictation } from '../dictation/store.ts'
 import { bossAccuracy, STAGES } from '../dictation/trail.ts'
 import { TOPIC_PT } from '../game/preview.ts'
 import { useActiveTime } from '../study/activeTime.ts'
-import { groupOf, ORIGIN_GROUPS, type OriginTag } from '../study/customRound.ts'
-import { byOrigin, GROUP_NAMES, originLabel, toggled } from '../study/originLabels.ts'
+import { type OriginTag } from '../study/customRound.ts'
+import { originSummary, toggled } from '../study/originLabels.ts'
 import { LIGHTS } from '../study/lights.ts'
 import type { Light } from '../study/scheduler.ts'
 
@@ -84,7 +85,7 @@ export default function DictationFree() {
 
   const candidates = sentences.map((s) => s.candidate)
   const levels = LEGS.filter((l) => candidates.some((c) => c.cefr === l.cefr))
-  const origins = [...new Set(candidates.flatMap((c) => c.origins))].sort(byOrigin)
+  const origins = [...new Set(candidates.flatMap((c) => c.origins))]
   const topics = TOPICS.filter((t) => candidates.some((c) => c.sense.topics.includes(t))).sort((a, b) => TOPIC_PT[a].localeCompare(TOPIC_PT[b]))
   const summary = (key: ListFilter, labels: string[]) => (!on[key] ? 'todos' : labels.length ? labels.join(', ') : 'escolha abaixo')
 
@@ -111,13 +112,9 @@ export default function DictationFree() {
       {opened.topics
         ? fold('topics', 'Tema', picked.topics.map((t) => TOPIC_PT[t]), <div className="chips">{topics.map((t) => chip('topics', t, TOPIC_PT[t]))}</div>)
         : <div className="card"><h2>🔒 Tema</h2><p className="muted">Abre ao vencer o mini chefão do Desafio 2 ({STAGES[1].name}).</p></div>}
-      {fold('origins', 'Origem', picked.origins.map(originLabel),
-        ORIGIN_GROUPS.filter((g) => origins.some((o) => groupOf(o) === g)).map((g) => (
-          <div key={g}>
-            {g !== 'map' && g !== 'wild' && <h3>{GROUP_NAMES[g]}</h3>}
-            <div className="chips">{origins.filter((o) => groupOf(o) === g).map((o) => chip('origins', o, g === 'shop' || g === 'radio' || g === 'glovebox' ? originLabel(o) : GROUP_NAMES[g]))}</div>
-          </div>
-        )))}
+      {fold('origins', 'Origem', originSummary(picked.origins, origins),
+        <OriginFilter origins={origins} picked={picked.origins} disabled={!on.origins} count={(o) => count({ ...filters, origins: [o] })}
+          onChange={(next) => setPicked((p) => ({ ...p, origins: next }))} />)}
       {fold('types', 'Tipo de frase', SENTENCE_TYPES.filter((t) => picked.types.includes(t.id)).map((t) => `${t.icon} ${t.name}`), <>
         <div className="chips">{SENTENCE_TYPES.map((t) => opened.types.has(t.id)
           ? chip('types', t.id, `${t.icon} ${t.name}`)

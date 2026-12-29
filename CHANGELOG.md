@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.267 | 29/12 | #354 | Melhoria | 🔁 Revisões e treino livre do Ditado: na Origem, a 🏪 Lojinha ganha Todos e as 4 prateleiras, com os pacotes recolhidos dentro delas; o filtro passa a ser por pacote |
 | 1.266 | 29/12 | #353 | Novidade | 🕵️ Who am I?: 📷 uma imagem sua em cada carta, que só aparece com a carta virada e na lista de cartas jogadas; entra no .zip de Suas imagens |
 | 1.265 | 29/12 | #352 | Melhoria | 📻 Rádio: o painel e o botão Confirmar contam a mesma coisa (cards marcados, prontos e quantos faltam), o botão fica sempre ativo e leva ao verso pendente, e "sugeridas" mostra o número real |
 | 1.264 | 29/12 | #351 | Melhoria | O card personalizado na 🖌️ Funilaria vale também nas provas (menos no nivelamento e no Duelo); o app não salva um significado com a resposta dentro. Significado novo em "depend" |

@@ -3,13 +3,14 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import FilterFold from '../components/FilterFold.tsx'
 import { InfoIcon } from '../components/Info.tsx'
+import OriginFilter from '../components/OriginFilter.tsx'
 import RoundSize from '../components/RoundSize.tsx'
 import { clampSize } from '../components/roundSize.ts'
 import { LEGS } from '../content/legs.ts'
 import { TOPICS, type Cefr, type Topic } from '../content/types.ts'
 import { TOPIC_PT } from '../game/preview.ts'
-import { groupOf, matchesFilters, ORIGIN_GROUPS, ROUND_DEFAULT, ROUND_MAX, roundQuery, type OriginTag, type RoundCandidate, type RoundFilters } from '../study/customRound.ts'
-import { byOrigin, GROUP_NAMES, originLabel, toggled } from '../study/originLabels.ts'
+import { matchesFilters, ROUND_DEFAULT, ROUND_MAX, roundQuery, type RoundCandidate, type RoundFilters } from '../study/customRound.ts'
+import { originSummary, toggled } from '../study/originLabels.ts'
 import { loadRoundCandidates } from '../study/customRoundStore.ts'
 import { LIGHTS } from '../study/lights.ts'
 import type { Light } from '../study/scheduler.ts'
@@ -51,11 +52,11 @@ export default function Reviews() {
   if (!loaded) return <section className="screen"><p className="muted">Carregando…</p></section>
 
   const levels = LEGS.filter((l) => candidates.some((c) => c.cefr === l.cefr))
-  const origins = [...new Set(candidates.flatMap((c) => c.origins))].sort(byOrigin)
+  const origins = [...new Set(candidates.flatMap((c) => c.origins))]
   const topics = TOPICS.filter((t) => candidates.some((c) => c.sense.topics.includes(t))).sort((a, b) => TOPIC_PT[a].localeCompare(TOPIC_PT[b]))
   const summary = (key: ListFilter, labels: string[]) => (!on[key] ? 'todos' : labels.length ? labels.join(', ') : 'escolha abaixo')
 
-  const chip = (key: ListFilter, value: Cefr | Light | Topic | OriginTag, label: string) => (
+  const chip = (key: Exclude<ListFilter, 'origins'>, value: Cefr | Light | Topic, label: string) => (
     <button key={value} className="chip" disabled={!on[key]} aria-pressed={on[key] && ((picked[key] ?? []) as string[]).includes(value)}
       onClick={() => setPicked((p) => ({ ...p, [key]: toggled((p[key] ?? []) as string[], value) }))}>
       {label} <small className="muted">{count({ ...filters, [key]: [value] })}</small>
@@ -84,13 +85,9 @@ export default function Reviews() {
       </FilterFold>
 
       <FilterFold title="Origem" on={on.origins} onToggle={(v) => setOn({ ...on, origins: v })}
-        summary={summary('origins', (picked.origins ?? []).map(originLabel))}>
-        {ORIGIN_GROUPS.filter((g) => origins.some((o) => groupOf(o) === g)).map((g) => (
-          <div key={g}>
-            {g !== 'map' && g !== 'wild' && <h3>{GROUP_NAMES[g]}</h3>}
-            <div className="chips">{origins.filter((o) => groupOf(o) === g).map((o) => chip('origins', o, g === 'shop' || g === 'radio' || g === 'glovebox' ? originLabel(o) : GROUP_NAMES[g]))}</div>
-          </div>
-        ))}
+        summary={summary('origins', originSummary(picked.origins ?? [], origins))}>
+        <OriginFilter origins={origins} picked={picked.origins ?? []} disabled={!on.origins} count={(o) => count({ ...filters, origins: [o] })}
+          onChange={(next) => setPicked((p) => ({ ...p, origins: next }))} />
       </FilterFold>
 
       {candidates.some((c) => c.repaired) && (

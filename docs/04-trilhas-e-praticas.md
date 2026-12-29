@@ -365,10 +365,12 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 - 4 filtros retráteis, cada um com chave liga/desliga (desligado ou sem escolha = vale tudo;
   fechado, mostra o resumo ao lado do título): **nível** (trechos com cards vistos), **semáforo**
   (🔴🟡🟢), **tema** (`TOPIC_PT`; palavras próprias não têm tema e saem com ele ligado) e
-  **🧭 Origem**: 🗺️ Mapa, 🏪 Lojinha por tema comprado (níveis juntos: Saúde 1–4 = "Saúde",
-  `packTheme`), 🃏 Coringas, 🧤 Porta-luvas (🔖 Achados, 🛣️ Passeios), 📻 Rádio por gênero e
+  **🧭 Origem**: 🗺️ Mapa, 🏪 Lojinha por pacote (`packTag`, abaixo), 🃏 Coringas, 🧤 Porta-luvas (🔖 Achados, 🛣️ Passeios), 📻 Rádio por gênero e
   🖌️ Funilaria (cards que o aluno editou ou em que pôs imagem). Só
   aparece o que tem card visto. Cada opção mostra quantos cards passam com os outros filtros.
+- **🏪 Lojinha na Origem** (`OriginFilter`, também no treino livre do Ditado): só o botão **Todos** (1º
+  toque marca tudo, 2º tira tudo) e as 4 prateleiras, que marcam todos os seus pacotes. Os pacotes ficam
+  recolhidos dentro das prateleiras escolhidas; tirando um, a prateleira fica contornada, com "19/20".
 - O **nível** é o trecho do mapa: com ele ligado, cards de outras origens só entram se a origem
   deles estiver escolhida. Uma palavra 📍 do mapa que está numa música ou nas Coringas tem as duas
   origens (um card só na rodada).
