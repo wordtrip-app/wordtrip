@@ -1,6 +1,7 @@
 import type { GapSentence, Sense, VerbForms } from '../content/types.ts'
 import type { DictPos, DictSense } from '../dictionary/dictionary.ts'
 import { makeGap, POS_FROM_DICT } from '../explorer/explorer.ts'
+import { meaningGiveaway } from './giveaway.ts'
 import { gapOf, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { withNumberAccepted } from '../study/number.ts'
 
@@ -196,7 +197,7 @@ export function customizationFrom(original: Sense, draft: Draft, base: Pick<Cust
   return c
 }
 
-/** What stops the save: a sentence whose blank the app couldn't find, an empty meaning. */
+/** What stops the save: a sentence whose blank the app couldn't find, a meaning that is empty or gives the answer away. */
 export function draftProblems(original: Sense, draft: Draft): string[] {
   const problems: string[] = []
   const blank = (s: SkeletonSentence) => !!s.text.trim() && !gapOf(s, original.lemma)
@@ -208,6 +209,9 @@ export function draftProblems(original: Sense, draft: Draft): string[] {
     if (blank(s)) problems.push(`Frase ${original.examples.length + i + 1}: toque na palavra que vira a lacuna.`)
   })
   if (!draft.definition.trim()) problems.push('O significado não pode ficar vazio.')
+  const answers = [...draft.sentences, ...draft.extra].flatMap((s) => gapOf(s, original.lemma)?.answer ?? [])
+  const found = meaningGiveaway(original, { definition: draft.definition.trim(), definitionPt: draft.definitionPt.trim() }, answers)
+  if (found) problems.push(`O significado tem a resposta: "${found}". Escreva de outro jeito, porque ele aparece antes da resposta, também nas provas.`)
   return problems
 }
 

@@ -1,5 +1,5 @@
 import { withoutReleases } from './released.ts'
-import { originalOf } from '../bodyshop/overlay.ts'
+import { examVersionOf, originalOf } from '../bodyshop/overlay.ts'
 import type { City, Dialogue, DialogueTurn, Passage, Phase, Sense } from '../content/types.ts'
 import { byLanguage } from '../language.ts'
 import { referenceOptions } from '../study/passage.ts'
@@ -92,13 +92,13 @@ function shuffle<T>(items: T[], rng: () => number): T[] {
 }
 
 /**
- * Picks `count` different words and, for each, one of its example sentences at random. Every test
- * asks the app's own card, never the learner's 🖌 Funilaria version (which could give the answer away).
+ * Picks `count` different words and, for each, one of its example sentences at random. A card
+ * personalized in the 🖌 Funilaria is asked with the learner's version, when it doesn't show the answer.
  */
 export function makeBossQuestions(pool: Sense[], count: number, rng: () => number = Math.random): BossQuestion[] {
   // Bible packs: the wrong references come from the other passages asked about.
   const references = pool.flatMap((s) => (s.passage ? [s.passage.reference] : []))
-  return shuffle(pool.map(originalOf).filter((s) => s.examples.length > 0), rng)
+  return shuffle(pool.map(examVersionOf).filter((s) => s.examples.length > 0), rng)
     .slice(0, count)
     .map((sense) => {
       const example = sense.examples[Math.floor(rng() * sense.examples.length)]

@@ -84,8 +84,8 @@ export const phase12: Phase = {
       topics: ["actions", "work"],
     }),
     sense("depend", 'verb', "dɪˈpend", "dɪˈpend", {
-      definition: "to change because of something else",
-      definitionPt: "mudar de acordo com outra coisa",
+      definition: "to be decided by something else; to be possible only if something else happens",
+      definitionPt: "ser decidido por outra coisa; só ser possível se outra coisa acontecer",
       translationPt: "depender",
       examples: [{ tense: 'present simple', text: "The boat tours ____ on the level of the river.", answer: "depend", pt: "Os passeios de barco dependem do nível do rio." }],
       synonyms: [],

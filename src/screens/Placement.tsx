@@ -8,6 +8,7 @@ import { LEGS } from '../content/legs.ts'
 import { db, type BossAttempt, type ReviewEntry } from '../db/db.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
+import { originalOf } from '../bodyshop/overlay.ts'
 import { makeBossQuestions, passMark, hasPassed, type BossQuestion } from '../game/boss.ts'
 import { fmt } from '../game/shop.ts'
 import { mistakeOf } from '../study/errorKind.ts'
@@ -126,7 +127,7 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
   const nextTry = placementNextTry(attempts, now, id)
   const start = async () => {
     setAttemptId(await startAttempt(id, PLACEMENT_QUESTIONS))
-    setQuestions(makeBossQuestions(pool, PLACEMENT_QUESTIONS))
+    setQuestions(makeBossQuestions(pool.map(originalOf), PLACEMENT_QUESTIONS))
   }
   return (
     <section className="screen">

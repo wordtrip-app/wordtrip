@@ -62,6 +62,23 @@ describe('draft', () => {
   })
 })
 
+describe('a meaning with the answer', () => {
+  const depend = () => getSense('en:depend:v:1')!
+  const problems = (patch: { definition?: string; definitionPt?: string }) => draftProblems(depend(), { ...draftOf(depend(), undefined), ...patch })
+
+  it('is refused with the word or one of its forms, and says which', () => {
+    expect(problems({ definition: 'when one thing depends on another' })[0]).toContain('"depends"')
+    expect(problems({ definition: 'Depend: rely on' })[0]).toContain('"Depend"')
+    expect(problems({ definitionPt: 'o mesmo que depend' })).toHaveLength(1)
+  })
+
+  it('accepts other words, even related ones', () => {
+    expect(problems({ definition: 'to need something else to happen; not independent' })).toEqual([])
+    expect(problems({ definitionPt: 'depender de algo' })).toEqual([])
+    expect(problems({})).toEqual([])
+  })
+})
+
 describe('suggestSentences', () => {
   it('brings real sentences of other cards with the word (any form), never the card own ones', () => {
     const s = getSense(allSenses().find((x) => x.lemma === 'leave' && !x.kind)!.id)!
@@ -92,18 +109,19 @@ describe('overlay', () => {
     expect(getSense(s.id)!.examples.some((e) => e.own)).toBe(false)
   })
 
-  it('every test asks the app cards, never the learner version', () => {
-    const route = phases[0].senses
-    applyCustomizations(route.map((s) => ({ senseId: s.id, markedAt: new Date(0), definition: `${s.lemma}!`, sentences: { 0: { text: `${s.lemma}: ____`, answer: s.lemma } }, extra: [{ text: 'Mine ____.', answer: s.lemma }] })))
-    const questions = [0, 0.5, 0.99].flatMap((r) => makeBossQuestions(route, route.length, () => r))
-    expect(questions.length).toBeGreaterThan(0)
-    for (const q of questions) {
-      const original = originalOf(getSense(q.sense.id)!)
-      expect(q.sense.definition).toBe(original.definition)
-      expect(original.examples.map((e) => e.text)).toContain(q.sentence)
-    }
-    // Studying still shows the learner's version.
-    expect(route[0].definition).toBe(`${route[0].lemma}!`)
+  it('tests ask the learner version, without what would show the answer', () => {
+    const [mine, leaking] = phases[0].senses
+    applyCustomizations([
+      { senseId: mine.id, markedAt: new Date(0), definition: 'my own words', sentences: { 0: { text: 'Mine ____.', answer: mine.lemma } }, extra: [{ text: `${mine.lemma}: ____`, answer: mine.lemma }] },
+      { senseId: leaking.id, markedAt: new Date(0), definition: `it is ${leaking.lemma}!` },
+    ])
+    const asked = [0, 0.5, 0.99].flatMap((r) => makeBossQuestions([mine], 1, () => r))
+    expect(asked.every((q) => q.sense.definition === 'my own words')).toBe(true)
+    expect(asked.map((q) => q.sentence)).toContain('Mine ____.')
+    expect(asked.map((q) => q.sentence)).not.toContain(`${mine.lemma}: ____`)
+    expect(makeBossQuestions([leaking], 1)[0].sense.definition).toBe(originalOf(leaking).definition)
+    // The placement test hands over the app's cards, and they stay so.
+    expect(makeBossQuestions([originalOf(mine)], 1)[0].sense.definition).toBe(originalOf(mine).definition)
     applyCustomizations([])
   })
 
