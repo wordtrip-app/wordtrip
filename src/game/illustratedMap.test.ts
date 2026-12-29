@@ -214,8 +214,8 @@ describe('shop pack pictures', () => {
     expect([packPicture('en:pack:school-2'), packPicture('es:pack:school-1')]).not.toContain(null)
   })
 
-  it('lists exactly the shop decks drawn in public/mapa/baralhos', () => {
-    const drawn = Object.keys(import.meta.glob('../../public/mapa/baralhos/*.webp')).map((path) => path.split('/').pop()!.replace('.webp', '')).sort()
+  it('lists exactly the shop decks drawn in public/mapa/v2/baralhos', () => {
+    const drawn = Object.keys(import.meta.glob('../../public/mapa/v2/baralhos/*.webp')).map((path) => path.split('/').pop()!.replace('.webp', '')).sort()
     expect([...DECK_PICTURES].sort()).toEqual(drawn)
     for (const d of DECK_PICTURES) expect([...DECKS, ...SHOP_DECKS].map((s) => s.id)).toContain(d)
   })

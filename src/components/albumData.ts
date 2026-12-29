@@ -8,11 +8,11 @@ import { finalTrophyAt } from '../game/finalBoss.ts'
 import { routeCities } from '../game/route.ts'
 import { copilotNameOf, copilotOf, mainPetOf, secondPetNameOf, secondPetOf, travelerOf } from '../game/traveler.ts'
 import type { ShareCard } from '../share/cards.ts'
-import { MAP_PICTURES, petPicture, travelerPicture } from './pictures.ts'
+import { albumPicture, petPicture, travelerPicture } from './pictures.ts'
 
 // The data behind 📸 Álbum da viagem (components in Album.tsx): the team, the photos and the share card.
 
-export const scenePictureOf = (photo: AlbumPhoto) => `${MAP_PICTURES}cenarios/${photo.id}.webp`
+export const scenePictureOf = (photo: AlbumPhoto) => albumPicture(photo.id)
 
 /** The team as the photos show it, and the names for the caption. */
 export function teamOf(profile: Profile): { team: Team; names: string } {

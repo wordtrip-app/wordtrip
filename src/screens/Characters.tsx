@@ -9,7 +9,7 @@ import { familyPhoto, faceTint, petPicture, travelerPicture } from '../component
 import { db } from '../db/db.ts'
 import { useStartedLanguages } from '../db/useStartedLanguages.ts'
 import { useOneTeamOnly } from '../devTeam.ts'
-import { openTeams, PET_BREEDS, pickPatch, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type TeamTrip, type Traveler } from '../game/traveler.ts'
+import { openTeams, PET_BREEDS, pickPatch, TEAM_TRIPS, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type TeamTrip, type Traveler } from '../game/traveler.ts'
 import './IllustratedMap.css'
 
 // 👥 Personagens (developer mode until the illustrated map is released), opened from Ajustes →
@@ -17,20 +17,21 @@ import './IllustratedMap.css'
 // cats); a tap opens a window with the picture and a short story. /personagens/escolher: the bar
 // Motorista | Copiloto | Pet 1 | Pet 2 on top and a carousel below, like choosing a player in a game.
 
+/** Each team by where its trip ends, and the language that opens it. */
+const TEAM_NAME: Record<TeamTrip, string> = { en: 'Turma dos EUA', uk: 'Turma do Reino Unido', es: 'Turma da Espanha', fr: 'Turma da França', it: 'Turma da Itália' }
+const OPENED_BY: Record<TeamTrip, string> = { en: 'inglês', uk: 'inglês', es: 'espanhol', fr: 'francês', it: 'italiano' }
+
 /** A traveler or a pet, as the pages show them. */
-type Character = { key: string; name: string; sub?: string; about: string; body: string; face: string }
+type Character = { key: string; name: string; sub?: string; team: string; about: string; body: string; face: string }
 
-const asTraveler = (t: Traveler): Character => ({ key: `t${t.id}`, name: t.name, about: t.about, body: travelerPicture(t.id), face: travelerPicture(t.id, true) })
-const asPet = (p: PetBreed): Character => ({ key: p.id, name: p.name, sub: p.breed, about: p.about, body: petPicture(p.file), face: petPicture(p.file, true) })
+const asTraveler = (t: Traveler): Character => ({ key: `t${t.id}`, name: t.name, team: TEAM_NAME[t.trip], about: t.about, body: travelerPicture(t.id), face: travelerPicture(t.id, true) })
+const asPet = (p: PetBreed): Character => ({ key: p.id, name: p.name, sub: p.breed, team: TEAM_NAME[p.trip], about: p.about, body: petPicture(p.file), face: petPicture(p.file, true) })
 
-// Grouped, without subtitles: men then women, dogs then cats.
-const TRAVELERS_GROUPED = [...TRAVELERS.filter((t) => t.character === 'male'), ...TRAVELERS.filter((t) => t.character === 'female')]
+// Team by team, men before women. The pets of a kind stay together: dogs, then cats.
+const TRAVELERS_GROUPED = TEAM_TRIPS.flatMap((trip) => (['male', 'female'] as const).flatMap((c) => TRAVELERS.filter((t) => t.trip === trip && t.character === c)))
 const PETS_GROUPED = [...PET_BREEDS.filter((p) => p.kind === 'dog'), ...PET_BREEDS.filter((p) => p.kind === 'cat')]
 
 const ONE_TEAM_NOTE = '🧪 Mostrando só a turma deste idioma (Ajustes → modo desenvolvedor).'
-
-/** The team that waits for its trip, by the country where the trip ends. */
-const TRIP_TO: Record<TeamTrip, string> = { en: 'para os EUA', es: 'para a Espanha' }
 
 export default function Characters() {
   const started = useStartedLanguages()
@@ -38,7 +39,7 @@ export default function Characters() {
   const trips = openTeams(started ?? [])
   const travelers = TRAVELERS_GROUPED.filter((t) => trips.includes(t.trip))
   const pets = PETS_GROUPED.filter((p) => trips.includes(p.trip))
-  const locked = (['en', 'es'] as const).filter((trip) => started && !trips.includes(trip))
+  const locked = TEAM_TRIPS.filter((trip) => started && !trips.includes(trip))
   const all = [...travelers.map(asTraveler), ...pets.map(asPet)]
   const [open, setOpen] = useState<number | null>(null)
   const [photo, setPhoto] = useState(false)
@@ -70,8 +71,8 @@ export default function Characters() {
       <div className="character-grid pets">{pets.map((p) => tile(asPet(p)))}</div>
       {locked.map((trip) => (
         <div key={trip}>
-          <h2>🔒 Turma da viagem {TRIP_TO[trip]}</h2>
-          <MoreText>{`Comece a viagem ${TRIP_TO[trip]} e estes personagens ficam livres em todos os idiomas que você estuda.`}</MoreText>
+          <h2>🔒 {TEAM_NAME[trip]}</h2>
+          <MoreText>{`Comece a viagem de ${OPENED_BY[trip]} e estes personagens ficam livres em todos os idiomas que você estuda.`}</MoreText>
           <div className="locked-team">
             {[...TRAVELERS_GROUPED.filter((t) => t.trip === trip).map(asTraveler), ...PETS_GROUPED.filter((p) => p.trip === trip).map(asPet)]
               .map((c) => <img key={c.key} src={c.face} alt={c.name} loading="lazy" />)}
@@ -96,7 +97,7 @@ function CharacterWindow({ list, index, onMove, onClose }: { list: Character[]; 
         <div className="imap-sheet-body">
           <div className="character-photo"><img src={c.body} alt="" /></div>
           <h2>{c.name}</h2>
-          {c.sub && <p className="imap-meta">{c.sub}</p>}
+          <p className="imap-meta">{c.sub ? `${c.sub} · ` : ''}{c.team}</p>
           <div className="imap-note"><b>💡 Curiosidade</b>{c.about}</div>
         </div>
         <div className="imap-sheet-foot">
@@ -110,7 +111,7 @@ function CharacterWindow({ list, index, onMove, onClose }: { list: Character[]; 
 }
 
 /** The last card of every seat but the driver's: nobody there. */
-const NOBODY: Character = { key: '', name: 'Nenhum', about: '', body: '', face: '' }
+const NOBODY: Character = { key: '', name: 'Nenhum', team: '', about: '', body: '', face: '' }
 const NOBODY_TEXT: Record<Exclude<TeamSlot, 'driver'>, { choose: string; chosen: string; about: string }> = {
   copilot: { choose: '✓ Viajar sem copiloto', chosen: '✓ Você viaja sem copiloto', about: 'O banco ao lado do motorista fica livre.' },
   pet1: { choose: '✓ Viajar sem pet nesta vaga', chosen: '✓ Sem pet nesta vaga', about: 'Se houver um Pet 2, ele passa a ser o Pet 1.' },
@@ -230,7 +231,7 @@ function Carousel({ options, current, nobody, onChoose }: { options: Character[]
       <div className="pick-dots" aria-hidden="true">{options.map((o, i) => <i key={o.key} className={i === focus ? 'on' : ''} />)}</div>
       {c && (
         <div className="pick-info">
-          <strong>{c.name}</strong>{c.sub && <small> · {c.sub}</small>}
+          <strong>{c.name}</strong>{c.key && <small> · {c.sub ? `${c.sub} · ` : ''}{c.team}</small>}
           <MoreText key={c.key}>{c.key ? c.about : nobody?.about}</MoreText>
         </div>
       )}

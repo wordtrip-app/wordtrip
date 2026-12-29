@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest'
+import { BOSS_PICTURES, CITY_PICTURES } from '../content/illustratedMap.ts'
+import { ALBUM } from '../game/album.ts'
+import { albumPicture, bossPicture, cityPicture, COVER_IDS, coverCircle, coverPicture, familyPhoto, homeCover, mapBanner, scenePicture, vehiclePin } from './pictures.ts'
+
+const files = new Set(Object.keys(import.meta.glob('../../public/mapa/**/*.webp')).map((path) => path.replace('../../public/', '')))
+const missing = (urls: (string | null)[]) => urls.map((url) => (url ?? 'none').replace(/^.*?mapa\//, 'mapa/')).filter((file) => !files.has(file))
+
+describe('pictures of the app', () => {
+  it('has the file of every picture the US route shows', () => {
+    expect(missing([...CITY_PICTURES.map(cityPicture), ...BOSS_PICTURES.map(bossPicture)])).toEqual([])
+    expect(missing(ALBUM.map((photo) => albumPicture(photo.id)))).toEqual([])
+    expect(missing([vehiclePin])).toEqual([])
+  })
+
+  it('has the covers and scenes of every course, each with its own vehicle', () => {
+    const own = [homeCover, mapBanner, familyPhoto(), familyPhoto(true), scenePicture(12).src, scenePicture(22).src, ...COVER_IDS.flatMap((id) => [coverPicture(id), coverCircle(id)])]
+    for (const language of ['en', 'es', 'fr', 'it']) {
+      expect(missing(own.map((url) => url!.replace('/en/', `/${language}/`).replace('/en-', `/${language}-`)))).toEqual([])
+    }
+  })
+})

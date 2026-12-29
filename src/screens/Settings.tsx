@@ -721,7 +721,7 @@ function OneTeamSwitch() {
       <label className="check-line">
         <input type="checkbox" checked={on} onChange={(e) => setOneTeamOnly(e.target.checked)} /> 👥 Ver só os personagens deste idioma
       </label>
-      <MoreText>Ligado, o app finge que só este idioma foi iniciado, no cadastro e nas páginas de personagens. Desligado, volta ao normal: aparecem as turmas de todos os idiomas que você já começou. Francês e italiano ainda não têm turma própria e mostram as duas.</MoreText>
+      <MoreText>Ligado, o app finge que só este idioma foi iniciado, no cadastro e nas páginas de personagens. Desligado, volta ao normal: aparecem as turmas de todos os idiomas que você já começou. O inglês mostra duas turmas: a dos EUA e a do Reino Unido.</MoreText>
     </>
   )
 }

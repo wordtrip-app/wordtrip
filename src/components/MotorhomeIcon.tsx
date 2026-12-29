@@ -1,18 +1,18 @@
 import { Fragment } from 'react'
-import motorhome from '../assets/motorhome-3d.webp'
 import schoolSign from '../assets/school-sign-3d.webp'
 import { useDevMode } from '../dev.ts'
+import { VEHICLE_ICON } from './vehicleIcon.ts'
 
-/** The traveler's motorhome, a 3D drawing the size of the emoji it stands for (🚐 in plain-text places). */
+/** The vehicle of the course (each language has its own), a 3D drawing the size of the emoji it stands for (🚐 in plain-text places). */
 export default function MotorhomeIcon({ className = '' }: { className?: string }) {
   // Developer mode only, until the illustrated map is released: the traveler still sees the emoji.
   const dev = useDevMode()
   if (!dev) return <>🚐</>
-  return <img className={`motorhome-icon ${className}`} src={motorhome} alt="" aria-hidden="true" />
+  return <img className={`motorhome-icon ${className}`} src={VEHICLE_ICON} alt="" aria-hidden="true" />
 }
 
 /**
- * A text with the 🚐 emoji drawn as the 3D motorhome. Texts that leave the app (shared messages,
+ * A text with the 🚐 emoji drawn as the course's 3D vehicle. Texts that leave the app (shared messages,
  * calendar events) keep the emoji, since they can only hold plain text.
  */
 export function MotorhomeText({ text }: { text: string }) {

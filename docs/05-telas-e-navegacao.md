@@ -52,7 +52,7 @@ dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome �
 minutos por dia (com explicação do pomodoro acima de 30 min). Níveis do zero, pré e iniciante ligam
 o modo iniciante. Depois do cadastro aparece "Como estudar melhor" (`/dicas`).
 O nome do viajante e o do pet são opcionais: em branco, valem os nomes padrão (cada viajante
-desenhado tem o seu, 🧔 = Beto, 👩 = Lara; cachorro Caramelo, gato Mia; `game/traveler.ts`), e
+desenhado tem o seu; no cadastro só com emojis, o cachorro é Caramelo e o gato, Mia; `game/traveler.ts`), e
 Ajustes também volta ao padrão se o campo ficar vazio.
 
 **Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro, o passo "Quem vai na
@@ -61,23 +61,28 @@ Motorista | Copiloto | Pet 1 | Pet 2 e carrossel; cabe na tela do celular sem ro
 salva no fim do cadastro), seguido dos nomes opcionais do copiloto, do Pet 1 e do Pet 2 (só os
 escolhidos) e de uma nota com o caminho para conhecer os
 personagens depois (Ajustes → Viajante e motorhome → 👥 Conhecer, que não aparece no cadastro). Em
-Ajustes, os emojis viram 24 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
+Ajustes, os emojis viram 30 viajantes ilustrados em círculos (um sempre escolhido; cada um carrega o 🧔/👩 que o
 resto do app ainda usa) e o pet ganha o desenho (`components/Traveler.tsx`, imagens em
-`public/mapa/personagens/`, com o corpo inteiro e o círculo `-c` de fundo transparente; cada
+`public/mapa/v2/personagens/`, com o corpo inteiro e o círculo `-c` de fundo transparente; cada
 personagem tem o seu tom pastel atrás do rosto, `faceTint` em `components/pictures.ts`, o mesmo em
 todo lugar, inclusive nas imagens de compartilhar). Em Ajustes → Viajante e motorhome, **Personagens**
 mostra a equipe lado a lado (motorista, copiloto, Pet 1 e Pet 2, só os escolhidos) e dois botões:
 **👥 Conhecer** abre `/personagens`: no topo, a capa "foto de família" (todos os viajantes e pets em
-volta do motorhome, `capas/personagens-v2.webp`; tocar abre a foto inteira, `personagens/familia-v2.webp`,
-montada com os recortes pelo script `montar-capa-familia.py`), depois a grade em blocos (viajantes: homens e depois mulheres; pets:
+volta do veículo do idioma, `v2/<idioma>/familia-capa.webp`; tocar abre a foto inteira, `familia.webp`,
+montada com os recortes), depois a grade em blocos (viajantes: turma por turma, homens e depois mulheres; pets:
 cachorros e depois gatos, sem subtítulos), e o toque num personagem abre uma janela como a da cidade
-no mapa (corpo inteiro, nome, raça do pet e 💡 Curiosidade, com ‹ › para o próximo). **Turmas por viagem** (`trip`: 12 viajantes, 3 cachorros e 3 gatos para os
-EUA e outros tantos para a Espanha, lista em docs/11): cada um vê e escolhe só a turma dos idiomas que
+no mapa (corpo inteiro, nome, raça do pet, turma e 💡 Curiosidade, com ‹ › para o próximo). **Turmas por viagem** (`trip`: 3 homens, 3 mulheres,
+1 cachorro e 1 gato em cada). **EUA:** Davi, Lucas, Gabriel, Lara, Mei, Jéssica; Margot e Noir. **Reino Unido:** Beto,
+Rafa, Júnior, Luana, Bia, Dona Rosa; Luna e Tim Maia. **Espanha:** Antônio, Seu Tião, Paulo, Zélia, Cida, Maitê; Thor e
+Chantilly. **França:** Otávio, Kenji, Ícaro, Samira, Dona Tereza, Naomi; Croissant e Colombina. **Itália:** Seu Aldo,
+Tobias, Enzo, Dona Filomena, Ayla, Soraia; Grissina e Conte. Cada um vê e escolhe só a turma dos idiomas que
 já começou neste aparelho (`startedLanguages` em `db/db.ts` procura um perfil no banco de cada idioma),
 e ela vale em qualquer idioma. A turma ainda fechada aparece no fim de 👥 Conhecer, com 🔒 e em cinza.
-O francês e o italiano ainda não têm turma própria e abrem as duas. Quem já estava escolhido continua valendo. No
+O inglês abre as duas turmas dele (EUA e Reino Unido), enquanto a rota britânica não existe no app. Quem já estava escolhido
+continua valendo; se o personagem saiu do app, entra o primeiro parecido da turma da viagem (e a vaga do copiloto ou do
+Pet 2 fica livre). No
 cadastro ninguém vem escolhido: sem tocar em ✓ Escolher para o motorista, as outras vagas e o Continuar
-ficam travados (o pet inicial é da turma da viagem, `STARTER_PET`). No modo desenvolvedor, Ajustes tem
+ficam travados (o pet inicial é o cachorro da turma da viagem). No modo desenvolvedor, Ajustes tem
 **👥 Ver só os personagens deste idioma** (`devTeam.ts`), que finge que só o idioma atual foi começado. **🎮 Escolher**
 abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
 o rosto de quem está na vaga) e embaixo um carrossel (`useFlick`: segue o dedo e gira conforme a força, como roleta; um toque para; ou ‹ ›, o da vaga atual no meio, com a
@@ -86,16 +91,17 @@ tipo não aparece no carrossel. Motorista é obrigatório; copiloto e pets são 
 card do carrossel é **Nenhum**, a um toque no ‹ a partir do primeiro; sem o Pet 1, o Pet 2 sobe). Copiloto e pets podem ter nome próprio,
 no cadastro e em Ajustes; em branco, vale o do personagem. Trocar o motorista ou o Pet 1 troca também o
 nome salvo, se ele ainda era o nome padrão do anterior. O Pet 1 é o da foto de perfil; copiloto e
-Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (24) e `PET_BREEDS` (12 raças, ids estáveis)
+Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (30) e `PET_BREEDS` (10, ids estáveis)
 em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copilot`, `pet` +
-`petBreed`, `pet2`, `copilotName` e `pet2Name`. Perfil antigo: 🧔 = viajante 2,
-👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
+`petBreed`, `pet2`, `copilotName` e `pet2Name`. Perfil antigo, só com 🧔 ou 👩:
+o primeiro viajante ou a primeira viajante da turma. No Início, a capa é a do idioma (`v2/<idioma>/capa.webp`: a mesma
+paisagem, com o veículo e o destino de cada um), o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
 com a frase do motorhome ao lado numa linha só, com o destino do idioma em estudo e a bandeira ("O
 Motorhome segue rumo aos EUA 🇺🇸", `COURSE.finalCountry.toIt`). Tocar na foto (do viajante ou do pet, cada um no seu círculo) abre a foto própria
 em tamanho grande, se houver; senão mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
 fundo), o viajante e o pet ao lado do
-motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `personagens/cenario-v3.webp` e `cenario-noite-v3.webp`) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
+motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `v2/cenarios/<idioma>-dia.webp` e `-noite.webp`; os do francês e do italiano são uma montagem provisória) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
 foto sua e uma do pet (cortadas em quadrado de 512 px, guardadas no perfil e no seguro). Essas fotos
 aparecem só no Início. No Roteiro, "Braddock está aqui" mostra o viajante e o pet em
 dois circulinhos no lugar dos emojis.
@@ -183,7 +189,7 @@ dois circulinhos no lugar dos emojis.
   o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
 
 **📸 Álbum da viagem** (modo desenvolvedor até o mapa sair; `game/album.ts`, `components/Album.tsx`,
-cenários em `public/mapa/cenarios/<id>.webp`, 3:4, sem pessoas): 9 fotos da equipe (motorista,
+cenários em `public/mapa/v2/album/<id>.webp`, 3:4, sem pessoas): 9 fotos da equipe (motorista,
 copiloto, Pet 1 e Pet 2, os que estiverem escolhidos) em lugares marcantes. Cada foto é tirada ao
 vencer o chefão da cidade dela: Rio de Janeiro (3), Foz do Iguaçu (12), Santiago (16), Machu Picchu
 (19), Santa Fe · Rota 66 (39), Las Vegas (42), Banff (55) e Brooklyn (74); a última, em Times Square,
@@ -372,7 +378,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md).
   principal): o 🎧 Treino livre do Ditado (mesma capa do Ditado; as ‹ › são as do Ditado) e o 📋 Roteiro (capa `roteiro`,
   linha "🗺️ Mapa · 📋 Roteiro"; as abas do mapa ficam presas logo abaixo, e a cidade aberta ao
   entrar para logo abaixo delas). Arquivos: `components/PageCover.tsx`, imagens em
-  `public/mapa/capas/<nome>.webp` e o recorte redondo `<nome>-c.webp`, lista em
+  `public/mapa/v2/capas/<idioma>/<nome>.webp` (com o veículo do idioma; as 5 sem veículo ficam direto em `v2/capas/`) e o recorte redondo `<nome>-c.webp`, lista em
   `components/pictures.ts` (capa recortada de novo ganha nome novo, `-v2`, e mantém o recorte
   redondo original). No modo desenvolvedor, o 🚗 da Autoescola vira uma placa amarela 3D de
   bifurcação (`SchoolIcon`, `src/assets/school-sign-3d.webp`), no Início, no mapa e nas capas.

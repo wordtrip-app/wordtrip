@@ -103,7 +103,7 @@ Minúsculas, sem acento, palavras separadas por hífen. A sigla é a do país do
 | Capa de baralho | `sigla-baralho-capa-baralho` | `es-baralho-capa-lugares-mundo-hispanico` |
 
 A numeração de viajantes e pets começa em 1 em cada idioma. Estes são os nomes dos arquivos gerados; dentro do app valem
-os caminhos e ids atuais (docs/08), que não mudam.
+os caminhos e ids atuais (docs/08), que não mudam. As imagens no estilo novo ficam em `public/mapa/v2/` (docs/07).
 
 ## Veículo do espanhol
 

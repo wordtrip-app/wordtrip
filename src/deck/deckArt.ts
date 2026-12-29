@@ -28,5 +28,13 @@ const BOSSES: Record<DeckFamily, Record<DeckSize, DeckBoss>> = {
 }
 
 export const deckBoss = (family: DeckFamily, cards: number): DeckBoss => BOSSES[family][deckSize(cards)]
-/** The file name of a deck's pictures in public/mapa/porta-luvas/. */
+/** The file name of a deck's pictures in public/mapa/v2/porta-luvas/. */
 export const deckArtFile = (family: DeckFamily, cards: number, boss = false): string => `${family}-${deckSize(cards)}${boss ? '-chefao' : ''}.webp`
+
+/** How far from each side the blank sign of a cover starts, in % of its width (the drawings differ; the height is the same). */
+const SIGN_SIDE: Record<DeckFamily, Record<DeckSize, number>> = {
+  finds: { 1: 13, 2: 13, 3: 18 },
+  trips: { 1: 22, 2: 15, 3: 20 },
+  radio: { 1: 12, 2: 11, 3: 18 },
+}
+export const deckSignSide = (family: DeckFamily, cards: number): number => SIGN_SIDE[family][deckSize(cards)]

@@ -88,7 +88,7 @@ describe('the Italian course', () => {
     expect(tripState([], 'zero').license).toBe(true)
     expect(featuresOpenedBy('it:a1:02').map((f) => f.id)).toEqual(['workshop'])
     expect(featuresOpenedBy('it:a1:03').map((f) => f.id)).toEqual(['sync'])
-    expect(openTeams(['it'])).toEqual(['en', 'es'])
+    expect(openTeams(['it'])).toEqual(['it'])
   })
   it('asks 20 questions in the boss of the first city', () => {
     expect(makeBossQuestions(phases[0].senses, 20)).toHaveLength(20)

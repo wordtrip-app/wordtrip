@@ -1,5 +1,5 @@
 import type { Cefr } from '../content/types.ts'
-import { isEnglish } from '../language.ts'
+import { isEnglish, LANGUAGE } from '../language.ts'
 import { deckArtFile, type DeckFamily } from '../deck/deckArt.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
 import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
@@ -10,31 +10,48 @@ import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BO
 export const MAP_PICTURES = `${import.meta.env.BASE_URL}mapa/`
 /** The pictures of the trip being studied: its maps, cities and bosses. */
 export const TRIP_PICTURES = `${MAP_PICTURES}${MAP_FOLDER}`
+/** The pictures in the new drawing style (docs/14), shared by the courses. */
+const NEW_PICTURES = `${MAP_PICTURES}v2/`
+/** The new pictures that show the course's own vehicle: Home cover, map banner, round map pin, scenes. */
+const OWN_PICTURES = `${NEW_PICTURES}${LANGUAGE}/`
+/** Stops of the US route already redrawn in the new style (city and boss). */
+const REDRAWN = isEnglish ? [21, 37, 67] : []
+const stopFolder = (n: number) => (REDRAWN.includes(n) ? NEW_PICTURES : TRIP_PICTURES)
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
 /** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
-export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${TRIP_PICTURES}cidades/${pad2(n)}.webp` : null)
+export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${stopFolder(n)}cidades/${pad2(n)}.webp` : null)
 /** The boss's portrait of city n, or null while it isn't drawn. */
-export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${TRIP_PICTURES}chefoes/${pad2(n)}.webp` : null)
+export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${stopFolder(n)}chefoes/${pad2(n)}.webp` : null)
 
 /** The portrait of a leg's customs officer, or null while it isn't drawn. */
 export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.includes(cefr) ? `${TRIP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
 /** The portrait of the Final Boss, or null while it isn't drawn. */
 export const finalBossPicture = (): string | null => (FINAL_BOSS_PICTURE ? `${TRIP_PICTURES}chefoes/${FINAL_BOSS_PICTURE}` : null)
 
-/** A re-cut cover gets a new name (-v2): the phone caches the pictures by name (docs/07). */
-/** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/capas/. */
+/** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/v2/capas/. */
 const COVERS: Record<string, string> = {
   school: 'autoescola', panel: 'painel-do-motorhome',
-  license: 'habilitacao', grammar: 'gramatica-v2', wildcards: 'coringas-v2', numbers: 'numeros', directions: 'direcoes',
-  dictation: 'ditado-v2', ipa: 'ipa', whoami: 'who-am-i',
-  reviews: 'revisoes-v2', workshop: 'oficina-v3', favorites: 'favoritos', bodyshop: 'funilaria', shop: 'lojinha',
-  glovebox: 'porta-luvas', hotel: 'hotel-v2', caravan: 'caravana', radio: 'radio', roteiro: 'roteiro',
+  license: 'habilitacao', grammar: 'gramatica', wildcards: 'coringas', numbers: 'numeros', directions: 'direcoes',
+  dictation: 'ditado', ipa: 'ipa', whoami: 'who-am-i',
+  reviews: 'revisoes', workshop: 'oficina', favorites: 'favoritos', bodyshop: 'funilaria', shop: 'lojinha',
+  glovebox: 'porta-luvas', hotel: 'hotel', caravan: 'caravana', radio: 'radio', roteiro: 'roteiro',
 }
+export const COVER_IDS = Object.keys(COVERS)
+/** The covers without the vehicle, the same in every course; the others have one per course (capas/en/…). */
+const SHARED_COVERS = ['painel-do-motorhome', 'habilitacao', 'who-am-i', 'porta-luvas', 'roteiro']
+const coverFile = (id: string) => `${NEW_PICTURES}capas/${SHARED_COVERS.includes(COVERS[id]) ? '' : `${LANGUAGE}/`}${COVERS[id]}`
 /** The wide cover (3:1) of a page or block, or null if it has none. */
-export const coverPicture = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id]}.webp` : null)
-/** The round cut of the same cover, for its button (re-cut covers keep their first circle). */
-export const coverCircle = (id: string): string | null => (COVERS[id] ? `${MAP_PICTURES}capas/${COVERS[id].replace(/-v\d+$/, '')}-c.webp` : null)
+export const coverPicture = (id: string): string | null => (COVERS[id] ? `${coverFile(id)}.webp` : null)
+/** The round cut of the same cover, for its button. */
+export const coverCircle = (id: string): string | null => (COVERS[id] ? `${coverFile(id)}-c.webp` : null)
+
+/** The cover of the Home and of ℹ️ Sobre: from Brazil to the course's last city, with its vehicle. */
+export const homeCover = `${OWN_PICTURES}capa.webp`
+/** The WordTrip banner on top of the whole map, with the course's vehicle. */
+export const mapBanner = `${OWN_PICTURES}faixa.webp`
+/** The vehicle in a round picture, for its pin on the map (only the courses with a map have it). */
+export const vehiclePin = `${OWN_PICTURES}van.webp`
 
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
 /** Packs about another subject in Spanish: the drawing shows the US (flags, turkey), so they stay without one. */
@@ -46,22 +63,25 @@ export const packPicture = (packId: string): string | null => (hasPackPicture(pa
 export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
 
 /** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares shows the USA. */
-export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && (isEnglish || deckId !== 'places') ? `${MAP_PICTURES}baralhos/${deckId}.webp` : null)
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && (isEnglish || deckId !== 'places') ? `${NEW_PICTURES}baralhos/${deckId}.webp` : null)
 
 /** The cover of a deck of the learner's own (its sign is blank: the app writes the name), or its mini-boss. */
-export const deckArtPicture = (family: DeckFamily, cards: number, boss = false): string => `${MAP_PICTURES}porta-luvas/${deckArtFile(family, cards, boss)}`
+export const deckArtPicture = (family: DeckFamily, cards: number, boss = false): string => `${NEW_PICTURES}porta-luvas/${deckArtFile(family, cards, boss)}`
 
 /** The illustrated traveler (TRAVELERS id), whole body with a see-through background, or its round face. */
-export const travelerPicture = (id: number, round = false): string => `${MAP_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
+export const travelerPicture = (id: number, round = false): string => `${NEW_PICTURES}personagens/viajante-${id}${round ? '-c' : ''}.webp`
 /** A pet's picture by its file (PET_BREEDS in game/traveler.ts): whole body, or the round face. */
-export const petPicture = (file: string, round = false): string => `${MAP_PICTURES}personagens/${file}${round ? '-c' : ''}.webp`
-/** The family photo of every traveler and pet around the motorhome: whole (16:9) or the page's 3:1 cover. */
-export const familyPhoto = (cover = false): string => (cover ? `${MAP_PICTURES}capas/personagens-v2.webp` : `${MAP_PICTURES}personagens/familia-v2.webp`)
-/** The scene where the traveler stands by the motorhome: sunset by day, moonlight from 18h to 6h. */
+export const petPicture = (file: string, round = false): string => `${NEW_PICTURES}personagens/${file}${round ? '-c' : ''}.webp`
+/** The family photo of every traveler and pet around the course's vehicle: whole (16:9) or the page's 3:1 cover. */
+export const familyPhoto = (cover = false): string => `${OWN_PICTURES}familia${cover ? '-capa' : ''}.webp`
+/** The scene where the traveler stands by the course's vehicle: sunset by day, moonlight from 18h to 6h. */
 export function scenePicture(hour: number): { src: string; night: boolean } {
   const night = hour >= 18 || hour < 6
-  return { src: `${MAP_PICTURES}personagens/cenario${night ? '-noite' : ''}-v3.webp`, night }
+  return { src: `${NEW_PICTURES}cenarios/${LANGUAGE}-${night ? 'noite' : 'dia'}.webp`, night }
 }
+
+/** The scene of a photo of 📸 Álbum da viagem (ALBUM id). */
+export const albumPicture = (id: string): string => `${NEW_PICTURES}album/${id}.webp`
 
 /** Light tones behind the round faces of the characters: each traveler and pet keeps its own. */
 const FACE_TINTS = ['#ffe3c2', '#d5f2e3', '#d6ebfa', '#e8ddf7', '#fbf0c0', '#fbdde4', '#cdeff0', '#efe3d0']

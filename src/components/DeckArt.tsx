@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { deckBoss, type DeckFamily } from '../deck/deckArt.ts'
+import { deckBoss, deckSignSide, type DeckFamily } from '../deck/deckArt.ts'
 import ImagePopup from './ImagePopup.tsx'
 import { OneLine } from './OneLine.tsx'
 import { deckArtPicture } from './pictures.ts'
@@ -8,10 +8,11 @@ import { deckArtPicture } from './pictures.ts'
 // the cover with the deck's name written on its sign, a small one for the lists and the mini-boss.
 
 function Sign({ family, cards, name }: { family: DeckFamily; cards: number; name: string }) {
+  const side = deckSignSide(family, cards)
   return (
     <span className="deck-art">
       <img src={deckArtPicture(family, cards)} alt="" />
-      <span className="deck-art-sign"><OneLine className="deck-art-name" wrap>{name}</OneLine></span>
+      <span className="deck-art-sign" style={{ left: `${side}%`, right: `${side}%` }}><OneLine className="deck-art-name" wrap>{name}</OneLine></span>
     </span>
   )
 }

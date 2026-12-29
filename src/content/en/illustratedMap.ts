@@ -32,7 +32,7 @@ export const PANORAMA_PAD = 0.0577
 /** 🏆 The Final Boss (Tio Sam) on the panorama, at the Canada–USA border. */
 export const FINAL_BOSS_PIN: { at: Point; small?: boolean } = { at: [82.4, 30.7] }
 
-/** Cities and bosses that already have a picture (public/mapa/cidades/NN.webp, chefoes/NN.webp). */
+/** Cities and bosses that already have a picture (public/mapa/cidades/NN.webp, chefoes/NN.webp; the ones redrawn in the new style are in public/mapa/v2/, see components/pictures.ts). */
 export const CITY_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i) => i + 1)
 export const BOSS_PICTURES: readonly number[] = Array.from({ length: 80 }, (_, i) => i + 1)
 /** Customs officers that already have a portrait (chefoes/aduana-a1.webp…). */
