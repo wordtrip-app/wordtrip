@@ -36,7 +36,7 @@ const PARTS: Feature[] = [
   { id: 'caravan', icon: '🚌', name: 'Caravana', about: 'Desafio da semana, duelo por link e convite para os amigos no WhatsApp.', to: '/caravana', visible: 'license', opens: 'en:a1:01' },
   { id: 'dictation', icon: '🎧', name: 'Ditado', about: 'O app lê uma frase e você escreve. Uma trilha de 8 desafios com mini chefões, com as palavras que você já estudou, e treino livre por assunto.', to: '/ditado', visible: 'start', opens: 'start' },
   { id: 'grammar', icon: '📝', name: 'Gramática', about: 'Uma trilha em quatro grupos (tempos verbais, regrinhas, conectivos e armadilhas), com mini chefões e treino livre dos assuntos vencidos.', to: '/gramatica', visible: 'start', opens: 'start' },
-  { id: 'sync', icon: '☁️', name: 'Sincronizar pelo Google Drive', about: 'Estude no celular e no computador com o mesmo progresso.', to: '/ajustes', visible: 'license', opens: 'en:a1:03' },
+  { id: 'sync', icon: '☁️', name: 'Sincronizar pelo Google Drive', about: 'Guarda a viagem e junta o que você estudou no celular e no computador.', to: '/ajustes', visible: 'start', opens: 'start' },
   { id: 'workshop', icon: '🔧', name: 'Oficina', about: 'Conserta as palavras que você mais erra, com âncoras, ditado e frases suas. Depois, o Zé Ferrugem desafia.', to: '/oficina', visible: 'en:a1:01', opens: 'en:a1:02' },
   { id: 'shop', icon: '🏪', name: 'Parada no posto', about: 'A lojinha: gaste o combustível em pacotes de palavras, ditados temáticos e estepes.', to: '/loja', visible: 'start', opens: 'start' },
   { id: 'hotel', icon: '🏨', name: 'Hotel', about: 'Dias de descanso ganhos com a constância: reserve e a sequência continua sem estudar.', to: '/hotel', visible: 'license', opens: 'en:a1:06' },

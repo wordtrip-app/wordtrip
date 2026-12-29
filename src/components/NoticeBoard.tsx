@@ -8,6 +8,7 @@ import { NEWS_BEFORE_BOARD } from '../game/news.ts'
 import { trailAndExtraNotices, type NoticeContext } from '../game/noticeStore.ts'
 import { isStale, lastStudyText } from '../db/tripSummary.ts'
 import { localDate, saveOutsideLiveQuery } from '../study/session.ts'
+import { syncAvailable } from '../sync/drive.ts'
 import { useSyncState } from '../sync/useSync.ts'
 import { appInstalled, inIphoneBrowser, installTipClosedBefore, syncNeedsTap } from './deviceChecks.ts'
 import { APP_VERSION } from '../version.ts'
@@ -47,8 +48,12 @@ export default function NoticeBoard({ base, context }: { base: Notice[]; context
   }
   if (syncNeedsTap(sync, now.getTime())) {
     device.push({ id: 'sync', group: 'attention', icon: '☁️', repeat: true, title: 'O Google Drive pede um toque',
-      text: sync.conflict ? 'Este aparelho e o Drive mudaram ao mesmo tempo: escolha qual viagem fica.' : 'O login do Google expirou. Entre de novo para continuar sincronizando.',
+      text: sync.other ? 'Achei outra viagem no seu Drive. Escolha qual abrir.' : 'O login do Google expirou. Entre de novo para continuar sincronizando.',
       action: { label: 'Ir para Ajustes ›', to: '/ajustes' } })
+  }
+  if (syncAvailable() && !sync.connected && lastStudy) {
+    device.push({ id: 'drive-off', group: 'attention', icon: '☁️', repeat: true, title: 'Guarde a sua viagem no Google Drive',
+      text: 'Assim ela volta mesmo se o app for apagado ou o celular quebrar. E dá para estudar também no computador.', action: { label: 'Guardar ›', to: '/ajustes' } })
   }
   if (inIphoneBrowser() && lastStudy && isStale({ lastStudy }, localDate(now))) {
     device.push({ id: 'iphone-browser', group: 'attention', icon: '🍎', repeat: true, title: 'Você estuda pelo ícone do WordTrip?',

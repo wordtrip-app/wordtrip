@@ -77,7 +77,7 @@ describe('the French course', () => {
   it('opens the map without the CNH, and each part with its boss', () => {
     expect(tripState([], 'zero').license).toBe(true)
     expect(featuresOpenedBy('fr:a1:02').map((f) => f.id)).toEqual(['workshop'])
-    expect(featuresOpenedBy('fr:a1:03').map((f) => f.id)).toEqual(['sync'])
+    expect(featuresOpenedBy('fr:a1:03').map((f) => f.id)).toEqual([])
   })
   it.each([['A1', 12], ['A2', 12], ['B1', 26], ['B2', 30]] as const)('has the whole %s leg, and its Aduana asks 50 words from its %i cities', (leg, size) => {
     expect(phases.filter((p) => p.cefr === leg)).toHaveLength(size)

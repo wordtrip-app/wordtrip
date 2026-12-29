@@ -8,6 +8,7 @@ import Flag from '../components/Flag.tsx'
 import Info, { InfoIcon } from '../components/Info.tsx'
 import TrafficLight from '../components/TrafficLight.tsx'
 import StreakCalendar from '../components/StreakCalendar.tsx'
+import JoinedCard from '../components/JoinedCard.tsx'
 import NoticeBoard from '../components/NoticeBoard.tsx'
 import type { Notice } from '../game/notices.ts'
 import MoreText from '../components/MoreText.tsx'
@@ -145,6 +146,7 @@ export default function Home() {
         )}
       </header>
 
+      <JoinedCard />
       {trip && <NoticeBoard base={homeNotices(trip, workshop, allOpen)} context={{ trip: trip.panel, homeCity: trip.profile?.homeCity, km: trip.km, leg: trip.cefr }} />}
 
       {pendingDuel() && (

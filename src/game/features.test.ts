@@ -25,7 +25,7 @@ describe('panel that grows with the trip', () => {
     expect(featureStatus('caravan', start)).toBe('hidden')
     const licensed = tripState([won('school:cnh')], 'zero')
     expect(featureStatus('caravan', licensed)).toBe('locked')
-    expect(featureStatus('sync', licensed)).toBe('locked')
+    expect(featureStatus('sync', start)).toBe('open')
     expect(featureStatus('export', licensed)).toBe('hidden')
     const saoPaulo = tripState([won('school:cnh'), won('en:a1:01')], 'zero')
     expect(featureStatus('caravan', saoPaulo)).toBe('open')

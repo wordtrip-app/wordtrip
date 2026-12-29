@@ -912,11 +912,15 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'drive',
         title: '☁️ Google Drive',
         bullets: [
-          'Abre depois do chefão do Rio de Janeiro. Em Ajustes → 🛡️ Seguro da viagem, toque em **Guardar no meu Google Drive** e entre com a sua conta Google.',
+          'Em Ajustes → 🛡️ Seguro da viagem, toque em **Guardar no meu Google Drive** e entre com a sua conta Google.',
           'A viagem fica numa pasta escondida do seu Drive. O app não vê os seus outros arquivos.',
           'Sincroniza sozinho ao abrir e ao sair. Quando o login expira (cerca de 1 hora), basta um toque no cartão do Início.',
           'Aparelho novo: toque em **Já tenho uma viagem** e depois em **Procurar no meu Google Drive**.',
-          'Estudou nos dois sem sincronizar? O app pergunta qual viagem fica, e a outra é substituída. Ele pede confirmação, e a que sair fica em Cópias da viagem.',
+          '**Estudou em dois aparelhos? O app junta os dois,** sem você escolher um lado: chefões, respostas, músicas, baralhos, compras e km se somam. Um cartão conta o que veio de cada um.',
+          'Respondeu a mesma palavra nos dois? Vale a resposta mais recente. Editou o mesmo card ou baralho nos dois? Fica a edição mais recente, e a outra está em Cópias da viagem.',
+          '**Desfazer:** este aparelho volta a ter só o que era dele, e o Drive fica desligado nele. O que está no Drive e no outro aparelho não muda.',
+          'Se a viagem do Drive for de outro cadastro, o app não mistura: mostra as duas e pergunta qual abrir.',
+          'Abrir um arquivo ou voltar a uma cópia também desliga o Drive neste aparelho, para a viagem antiga não ir por cima da nova. Ao ligar de novo, os progressos se juntam.',
         ],
       },
       {

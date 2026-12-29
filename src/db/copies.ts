@@ -8,8 +8,11 @@ import { tripSummary, type TripSummary } from './tripSummary.ts'
 // alone. Deleting the app or the browser's data still deletes them: that is what the Drive is for.
 
 export const MAX_COPIES = 5
+/** Of the copies the sync makes, only these many stay, so a day of many syncs doesn't push the older days out. */
+export const MAX_SYNC_COPIES = 2
+const SYNC_REASONS: CopyReason[] = ['sync', 'merge', 'drive']
 
-export type CopyReason = 'open' | 'load' | 'back' | 'reset' | 'sync' | 'drive'
+export type CopyReason = 'open' | 'load' | 'back' | 'reset' | 'sync' | 'merge' | 'drive'
 
 export interface TripCopy {
   id?: number
@@ -27,29 +30,42 @@ interface ParkedMedia extends OwnWordMedia {
   id?: number
 }
 
+/** The trip as this device and the Drive had it at the last sync: what each side changed since is measured against it. */
+export interface SyncBase {
+  id: 'drive'
+  /** modifiedTime of the Drive's file it matches. */
+  remoteTime: string
+  text: string
+}
+
 export class CopiesDB extends Dexie {
   copies!: EntityTable<TripCopy, 'id'>
   media!: EntityTable<ParkedMedia, 'id'>
+  base!: EntityTable<SyncBase, 'id'>
   constructor(name: string) {
     super(name)
     this.version(1).stores({ copies: '++id, at', media: '++id, word' })
+    this.version(2).stores({ base: 'id' })
   }
 }
 
 export const copiesDb = new CopiesDB(`${DB_NAME}-copies`)
 
-/** Keeps a copy of a trip (this device's or one just downloaded). An empty trip, or one already kept, is skipped. */
-export async function keepCopy(backup: BackupFile, reason: CopyReason, now = new Date(), store = copiesDb): Promise<void> {
+/** Keeps a copy of a trip (this device's or one just downloaded). An empty trip, or one already kept, is skipped. Returns the copy's id. */
+export async function keepCopy(backup: BackupFile, reason: CopyReason, now = new Date(), store = copiesDb): Promise<number | undefined> {
   const summary = tripSummary(backup)
-  if (!summary) return
+  if (!summary) return undefined
   const hash = backupHash(backup)
-  await store.transaction('rw', store.copies, async () => {
+  return store.transaction('rw', store.copies, async () => {
     const same = (await store.copies.toArray()).find((c) => c.hash === hash)
     // Seen again, it is the newest one: it must not be the next to leave.
     if (same) await store.copies.update(same.id!, { at: now })
-    else await store.copies.add({ at: now, reason, hash, summary, text: encodeBackup(backup) })
-    const old = await store.copies.orderBy('at').reverse().offset(MAX_COPIES).primaryKeys()
-    await store.copies.bulkDelete(old)
+    const id = same?.id ?? ((await store.copies.add({ at: now, reason, hash, summary, text: encodeBackup(backup) })) as number)
+    const all = await store.copies.orderBy('at').reverse().toArray()
+    const extra = all.filter((c) => SYNC_REASONS.includes(c.reason)).slice(MAX_SYNC_COPIES)
+    const kept = all.filter((c) => !extra.includes(c))
+    await store.copies.bulkDelete([...extra, ...kept.slice(MAX_COPIES)].map((c) => c.id!))
+    return id
   })
 }
 

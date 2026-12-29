@@ -109,7 +109,6 @@ export const ITALIAN_EDITS: Record<string, [from: string, to: string][]> = {
   ],
   revisoes: [['vencer o chefão de Manaus', 'vencer o chefão de Nova Trento']],
   hotel: [['abre no chefão dos Lençóis Maranhenses', 'abre no chefão de Campos do Jordão']],
-  drive: [['do chefão do Rio de Janeiro', 'do chefão de Venda Nova do Imigrante']],
   exportar: [['do chefão de Fernando de Noronha', 'do chefão de Santos']],
   dicionario: [['Palavra que o dicionário não conhece pede o significado em inglês', 'Palavra que o dicionário não conhece pede o significado em italiano']],
   oficina: [

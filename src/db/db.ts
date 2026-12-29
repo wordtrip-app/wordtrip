@@ -218,6 +218,8 @@ export interface ExplorerEntry {
   /** Set for words of a 🛣️ Passeio (imported text): they stay with that text, in its decks or its 📋 Sobras. */
   tripId?: number
   createdAt: Date
+  /** Last change, written by the database itself: when two devices changed the same word, the newest wins. */
+  updatedAt?: Date
 }
 
 /** "Desvio": a text the learner imported, named like a place they visited off the route. */
@@ -233,6 +235,8 @@ export interface Detour {
   /** Set for a 🛣️ Passeio: a text the learner imported (then `name` is its title; its decks point here by `deck.tripId`). */
   trip?: Trip
   createdAt: Date
+  /** Last change, written by the database itself (see ExplorerEntry). */
+  updatedAt?: Date
 }
 
 /** A word of a Passeio's text not chosen yet (📋 Sobras), as the text analysis found it. */
@@ -585,6 +589,10 @@ export class WordTripDB extends Dexie {
     this.version(15).stores({
       cardPictures: 'senseId, at',
     })
+    // The Drive sync joins what two devices changed, so words, decks and songs remember when they changed.
+    for (const table of [this.explorer, this.detours]) {
+      table.hook('updating', (changes: object) => (Object.keys(changes).length && !('updatedAt' in changes) ? { updatedAt: new Date() } : undefined))
+    }
   }
 }
 
