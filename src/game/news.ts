@@ -42,6 +42,7 @@ export const NEWS: NewsItem[] = [
   { id: 'whoami-picture', version: '1.266', icon: '📷', title: 'Sua imagem nas cartas do jogo',
     text: 'No 🕵️ jogo de adivinhar, vire a carta e coloque uma foto que ajude a memorizar. Ela nunca aparece durante as pistas.' },
   { id: 'boss-medals', version: '1.268', icon: '🥈', title: 'A viagem anda com prata e bronze', text: 'Com 50% no chefão a viagem segue até a Aduana; com 30%, no máximo 2 cidades. O 🏆 continua em 70%, e o próximo trecho pede 🏆 em todas as cidades.', action: { label: 'Ver no roteiro ›', to: '/mapa' } },
+  { id: 'trip-insurance', version: '1.270', icon: '🛡️', title: 'Sua viagem mais protegida', text: 'O app agora guarda sozinho as últimas cópias da viagem, e trocar de viagem tem volta. Em Ajustes → 🛡️ Seguro da viagem, confira a cidade e o último estudo do que está guardado.', action: { label: 'Ver em Ajustes ›', to: '/ajustes' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

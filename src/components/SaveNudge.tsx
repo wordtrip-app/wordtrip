@@ -23,7 +23,7 @@ export default function SaveNudge() {
   if (view === 'remind') {
     return (
       <div className="warning save-nudge">
-        <p>🛡️ Boa parada para salvar o progresso: renove o seguro do motorhome{getSyncState().connected ? ' ou sincronize com o Google Drive' : ''}.</p>
+        <p>🛡️ Boa parada para guardar a viagem{getSyncState().connected ? ' no Google Drive' : ' num arquivo'}.</p>
         <Link className="button" to="/ajustes">Ir para o seguro</Link>
         <p className="muted">Dá para desligar este lembrete em Ajustes.</p>
       </div>

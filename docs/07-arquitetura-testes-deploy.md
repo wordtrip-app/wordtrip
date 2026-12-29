@@ -7,7 +7,7 @@
 | `main.tsx`, `start.tsx`, `App.tsx` | entrada em dois passos (carrega o conteúdo do idioma, depois as telas), `HashRouter`, rotas, barra de baixo, migrações ao abrir |
 | `testSetup.ts` | nos testes, carrega o conteúdo do idioma na primeira vez que alguém pede |
 | `content/` | modelo (`types.ts`), helpers de construção (`helpers.ts`), índice (`index.ts`), trechos (`legs.ts`), países (`countries.ts`), IPA de palavras (`pronounce.ts`), tradução de sinônimos (`wordPt.ts`); `course.ts` (carrega o curso em uso); `en/`, `es/`, `fr/` e `it/` com o conteúdo de cada idioma (docs/08, 11 e 12) |
-| `db/` | Dexie (`db.ts`), backup (`backup.ts`), exportação CSV/SQL (`dataExport.ts`) |
+| `db/` | Dexie (`db.ts`), backup (`backup.ts`), cópias da viagem (`copies.ts`), troca de viagem (`loadBackup.ts`), ficha (`tripSummary.ts`), exportação CSV/SQL (`dataExport.ts`) |
 | `study/` | FSRS e semáforo, nota, checagem de respostas, montagem das sessões, frases que mudam, dica gramatical, tipos de erro, diálogos, voz, pomodoro, tempo ativo, registro de prática |
 | `game/` | km, progresso das cidades, chefões, bônus, tentativas, guarda de prova, painel (`features.ts`), nivelamento, lojinha, hotel, estatísticas, relatórios, provas, recados, 📢 quadro de avisos (`notices.ts`, `news.ts`), mini chefões das trilhas |
 | `school/` | Autoescola: aulas, IPA das aulas, quiz e CNH, níveis do cadastro |

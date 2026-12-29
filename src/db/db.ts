@@ -70,7 +70,7 @@ export interface Settings {
   recoveryActive: boolean
   /** Short sounds for right and wrong answers. */
   soundEffects: boolean
-  /** "Seguro do motorhome": remind to save a backup every N days (0 = never). */
+  /** "Seguro da viagem": remind to save a backup every N days (0 = never). */
   backupReminderDays: number
   /** After a lesson or a boss: sync with Google Drive when connected, or remind to save the backup. Undefined = on. */
   saveNudge?: boolean

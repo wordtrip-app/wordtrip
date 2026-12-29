@@ -3,7 +3,11 @@ import { db, DEFAULT_SETTINGS, type Accent, getSettings, POMODORO_GOAL_MINUTES, 
 import MoreText from '../components/MoreText.tsx'
 import HowItWorks from '../components/HowItWorks.tsx'
 import About from './About.tsx'
-import { loadBackupText } from '../db/loadBackup.ts'
+import OpenTripFile from '../components/OpenTripFile.tsx'
+import TripCard from '../components/TripCard.tsx'
+import { copyTime, useCopies } from '../components/copyTime.ts'
+import { inIphoneBrowser } from '../components/deviceChecks.ts'
+import { openCopy } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
@@ -46,6 +50,12 @@ export default function Onboarding() {
   const [cardsPerDay, setCardsPerDay] = useState(15)
   // No default: the learner picks the accent they want to hear first.
   const [accent, setAccent] = useState<Accent | null>(ONE_ACCENT ? 'US' : null)
+  const copies = useCopies()
+  const [newTrip, setNewTrip] = useState(false)
+  const [moreCopies, setMoreCopies] = useState(false)
+  // "Já tenho uma viagem": where to look for it, instead of the welcome text.
+  const [looking, setLooking] = useState(false)
+  const [fileFound, setFileFound] = useState(false)
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
 
   // Already traveling on another device: bring the trip from Google Drive (the app then opens it).
@@ -53,20 +63,9 @@ export default function Onboarding() {
     setSyncMessage('Buscando a sua viagem no Drive…')
     try {
       const result = await syncNow({ interactive: true })
-      setSyncMessage(result === 'up-to-date' ? 'Não achei uma viagem salva no seu Drive. Configure uma nova abaixo.' : syncResultText(result))
+      setSyncMessage(result === 'up-to-date' ? 'Não achei uma viagem nesta conta do Google. Você pode ter usado outra conta.' : syncResultText(result))
     } catch (e) {
       setSyncMessage(e instanceof Error ? e.message : 'Não deu para buscar a viagem.')
-    }
-  }
-  // Already has a backup file ("seguro"): load it and skip the setup (the app then opens the trip).
-  async function loadBackup(file: File | undefined) {
-    if (!file) return
-    setSyncMessage('Carregando o seguro…')
-    try {
-      await loadBackupText(await file.text())
-      if (!(await db.profile.get('me'))) setSyncMessage('Esse arquivo não tem uma viagem. Configure uma nova abaixo.')
-    } catch (e) {
-      setSyncMessage(e instanceof Error ? e.message : 'Não deu para carregar o arquivo.')
     }
   }
   const [goalMinutes, setGoalMinutes] = useState(DEFAULT_SETTINGS.dailyGoalMinutes)
@@ -90,26 +89,58 @@ export default function Onboarding() {
     })
   }
 
+  if (!copies) return null
+  // The trip is gone but its copies are still on the device (after "Zerar tudo", for one): offer them first.
+  if (copies.length > 0 && !newTrip) {
+    return (
+      <section className="screen onboarding">
+        <p className="eyebrow">WordTrip</p>
+        <div className="card trip-start">
+          <h1>Achei cópias neste aparelho</h1>
+          <p>Quer continuar de onde parou?</p>
+          {copies.slice(0, moreCopies ? copies.length : 1).map((c) => (
+            <TripCard key={c.id} trip={c.summary} title={copyTime(c.at)}>
+              <button className="button primary" onClick={() => void openCopy(c).catch((e) => setSyncMessage(e instanceof Error ? e.message : 'Não deu para abrir esta cópia.'))}>Continuar esta</button>
+            </TripCard>
+          ))}
+          {copies.length > 1 && !moreCopies && <button className="button" onClick={() => setMoreCopies(true)}>Ver mais {copies.length - 1} {copies.length === 2 ? 'cópia' : 'cópias'}</button>}
+          <button className="button" onClick={() => setNewTrip(true)}>Começar ou abrir outra viagem</button>
+          <p className="muted">As cópias continuam guardadas.</p>
+          {syncMessage && <p role="status">{syncMessage}</p>}
+        </div>
+      </section>
+    )
+  }
   if (showAbout) return <About onStart={() => { setShowAbout(false); window.scrollTo(0, 0) }} />
 
   return (
     <section className="screen onboarding">
       <p className="eyebrow">WordTrip · Configuração da viagem</p>
-      {step === 0 && (
-        <div className="card">
+      {step === 0 && !looking && (
+        <div className="card trip-start">
           <h1>Bem-vindo a bordo! <MotorhomeIcon /></h1>
+          <button className="button primary" onClick={() => setStep(1)}>Começar uma viagem nova</button>
+          <button className="button" onClick={() => { setSyncMessage(null); setLooking(true) }}>Já tenho uma viagem</button>
           <p>O WordTrip ensina vocabulário de {COURSE.name} com cards e uma viagem de motorhome. Funciona assim:</p>
           <HowItWorks />
           <p className="muted">Dá para rever tudo isso depois em Ajustes → Abrir o manual.</p>
-          <button className="button primary" onClick={() => setStep(1)}>Vamos lá!</button>
-          {syncAvailable() && (
-            <button className="button" onClick={() => void bringFromDrive()}>☁️ Já viajo em outro aparelho: trazer do Google Drive</button>
+        </div>
+      )}
+      {step === 0 && looking && (
+        <div className="card trip-start">
+          <h1>{fileFound ? 'Achei a sua viagem' : 'Onde está a sua viagem?'}</h1>
+          <OpenTripFile onFound={setFileFound}>
+            {syncAvailable() && <button className="button primary" onClick={() => void bringFromDrive()}>☁️ Procurar no meu Google Drive</button>}
+          </OpenTripFile>
+          {!fileFound && (
+            <>
+              {syncMessage && <p role="status">{syncMessage}</p>}
+              <p className="muted">{inIphoneBrowser()
+                ? 'Estudava pelo ícone da tela inicial? No iPhone a viagem do ícone não aparece aqui no navegador: abra o WordTrip pelo ícone.'
+                : 'Estudava em outro navegador? Abra o WordTrip por lá: cada navegador guarda a sua viagem.'}</p>
+              <button className="button" onClick={() => setLooking(false)}>‹ Voltar</button>
+            </>
           )}
-          <label className="button">
-            🛡️ Tenho um seguro salvo: carregar o arquivo
-            <input type="file" accept="application/json,.json" hidden onChange={(e) => void loadBackup(e.target.files?.[0])} />
-          </label>
-          {syncMessage && <p role="status">{syncMessage}</p>}
         </div>
       )}
       {step === 1 && (

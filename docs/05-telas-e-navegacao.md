@@ -39,14 +39,14 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/autoescola`, `/nivelamento` | School, Placement | |
 | `/manual`, `/dicas` | Manual, Tips | manual do app e "Como estudar melhor" |
 | `/sobre` | About | ℹ️ Sobre: texto de propaganda com os números do conteúdo em negrito (ver abaixo) |
-| `/instalar` | Install | 📲 Instalar o app: passos por aparelho em retráteis (iPhone Safari, iPhone Chrome, Android, computador); o do aparelho atual abre sozinho com "seu aparelho" |
+| `/instalar` | Install | 📲 Instalar o app: passos por aparelho em retráteis (iPhone Safari, iPhone Chrome, Android, computador); o do aparelho atual abre sozinho com "seu aparelho"; no iPhone, como levar a viagem do navegador para o ícone; e o que fazer antes de apagar o ícone |
 
 Telas de peça usam `FeatureGate`: enquanto a peça está fechada, mostram o que ela é e o que a abre.
 
 ## Cadastro (`Onboarding`)
 
-Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem"). Depois, passos: apresentação (com "☁️ Já viajo em outro aparelho: trazer do Google Drive" e "🛡️ Tenho um
-seguro salvo: carregar o arquivo", que pulam o cadastro) → nome e cidade
+Abre na página **ℹ️ Sobre** (`About`, com o botão "🚐 Começar a viagem"). Depois, passos: apresentação ("Começar uma viagem nova" ou "Já tenho uma viagem", que procura no Google Drive ou abre um
+arquivo de seguro, mostra a ficha do que achou e pula o cadastro; se há Cópias da viagem no aparelho, elas aparecem antes de tudo, docs/06) → nome e cidade
 de partida (não pode ser um destino da rota: aviso e botão bloqueado, ver docs/01) → nível de inglês (5 opções, cada uma explica onde a viagem começa) e sotaque → quem
 dirige (🧔/👩) → pet (🐶/🐱/sem pet, com nome) → nome do motorhome → cards por dia (10–100) e
 minutos por dia (com explicação do pomodoro acima de 30 min). Níveis do zero, pré e iniciante ligam
@@ -319,7 +319,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (no italiano, sem a escolha de sotaque: "Aparência, voz e sons"; tema claro/escuro/automático, sotaque principal, vozes, velocidade da
-fala, efeitos sonoros) · 🛡️ Seguro e sincronização (Google Drive; salvar/carregar o seguro;
+fala, efeitos sonoros) · 🛡️ Seguro da viagem (ficha da viagem; Google Drive; Cópias da viagem; arquivo de seguro; lembretes;
 lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até abrir) · 🎙️ Suas gravações · 📷 Suas imagens (nas duas, .zip para levar a outro aparelho) ·
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste

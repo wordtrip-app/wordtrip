@@ -11,11 +11,13 @@ import { db, getSettings, POMODORO_GOAL_MINUTES, type Accent, type Profile, type
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, copilotNameOf, copilotOf, defaultTravelerName, mainPetOf, secondPetNameOf, secondPetOf, travelerOf } from '../game/traveler.ts'
 import { faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
-import { backedUpTables, backupFileName, createBackup, encodeBackup } from '../db/backup.ts'
-import { loadBackupText } from '../db/loadBackup.ts'
+import { backedUpTables } from '../db/backup.ts'
 import { buildSqlExport, csvFileName, sqlFileName, toCsv, wordRows } from '../db/dataExport.ts'
 import { getSense } from '../content/index.ts'
-import SyncCard from '../components/SyncCard.tsx'
+import Segmented from '../components/Segmented.tsx'
+import TripInsurance from '../components/TripInsurance.tsx'
+import { copyThisTrip, deleteCopies } from '../db/copies.ts'
+import { download } from '../download.ts'
 import CalendarReminders from '../components/CalendarReminders.tsx'
 import { useDevMode } from '../dev.ts'
 import { setOneTeamOnly, useOneTeamOnly } from '../devTeam.ts'
@@ -24,7 +26,7 @@ import { enterDevMode, leaveDevMode, resetDevProfile } from '../db/devProfile.ts
 import { getTheme, setTheme, type ThemeChoice } from '../theme.ts'
 import { FEATURES, featureStatus, milestoneText } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
-import { getSyncState } from '../sync/sync.ts'
+import { disconnect } from '../sync/sync.ts'
 import { dailySplit } from '../study/session.ts'
 import { cardWords, type ImportResult } from '../cardFiles.ts'
 import LoadZipButton from '../components/LoadZipButton.tsx'
@@ -38,23 +40,6 @@ import { MotorhomeText } from '../components/MotorhomeIcon.tsx'
 
 const MIN_CARDS_PER_DAY = 10
 const MAX_CARDS_PER_DAY = 100
-
-function Segmented<T extends string>({ value, options, onChange, label, twoRows = false }: {
-  value: T
-  options: { value: T; label: string }[]
-  onChange: (v: T) => void
-  label: string
-  /** Two buttons per line, for more options than a phone fits side by side. */
-  twoRows?: boolean
-}) {
-  return (
-    <div className={twoRows ? 'segmented two-rows' : 'segmented'} role="group" aria-label={label}>
-      {options.map((o) => (
-        <button key={o.value} aria-pressed={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>
-      ))}
-    </div>
-  )
-}
 
 /** The flag of each accent's voice; an emoji, because the segments take only text (Quebec has none: Canada's). */
 const VOICE_FLAG: Partial<Record<Country, string>> = { US: '🇺🇸', UK: '🇬🇧', MX: '🇲🇽', ES: '🇪🇸', FR: '🇫🇷', QC: '🇨🇦', IT: '🇮🇹' }
@@ -215,9 +200,8 @@ export default function Settings() {
         )}
       </Block>
 
-      <Block title="🛡️ Seguro e sincronização">
-        <InsuranceCard />
-        <SyncBlock />
+      <Block title="🛡️ Seguro da viagem">
+        <TripInsurance />
       </Block>
 
       <ExportBlock />
@@ -263,24 +247,6 @@ function Block({ title, children, danger = false }: { title: string; children: R
       {children}
     </details>
   )
-}
-
-/** Google Drive sync: hidden before the CNH, locked until the boss of Rio (unless already in use). */
-function SyncBlock() {
-  const state = useTripState()
-  const allOpen = useAllPartsOpen()
-  const inUse = getSyncState().connected
-  if (!state) return null
-  const feature = FEATURES.find((f) => f.id === 'sync')!
-  const status = inUse ? 'open' : featureStatus(feature, state.trip, allOpen)
-  if (status === 'hidden') return null
-  if (status === 'locked') return (
-    <div className="settings-group feature-locked-block">
-      <h3>🔒 ☁️ Sincronizar pelo Google Drive</h3>
-      <p className="muted">{feature.about} Abre ao {milestoneText(feature.opens, state.homeCity)}.</p>
-    </div>
-  )
-  return <SyncCard />
 }
 
 /** Excel and SQL export: shows up locked after the first boss and opens after Noronha. */
@@ -405,7 +371,21 @@ function TravelTeam({ profile }: { profile: Profile }) {
 function ResetCard() {
   const [confirming, setConfirming] = useState(false)
   const [typed, setTyped] = useState('')
+  const [copiesToo, setCopiesToo] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const reset = async () => {
+    // Without the copy it is only erased if the learner insists (after reading the message).
+    if (!copiesToo && !error) {
+      try {
+        await copyThisTrip('reset')
+      } catch {
+        setError('Não deu para guardar uma cópia (o aparelho pode estar sem espaço). Guarde a viagem num arquivo antes, ou toque de novo para apagar sem cópia.')
+        return
+      }
+    }
+    if (copiesToo) await deleteCopies()
+    // The trip in the Drive stays there: a new trip must not replace it.
+    disconnect()
     await db.transaction('rw', db.tables, async () => {
       await Promise.all(db.tables.map((t) => t.clear()))
     })
@@ -415,15 +395,20 @@ function ResetCard() {
   return (
     <div className="settings-group">
       <p className="muted">Apaga o perfil, todas as palavras estudadas, o histórico, o Diário, os chefões e as recompensas deste aparelho, e a viagem recomeça do zero. O dicionário baixado continua.</p>
-      <p className="muted">💡 Antes, salve um seguro do motorhome (em 🛡️ Seguro e sincronização): se se arrepender, é só carregar o arquivo.</p>
+      <p className="muted">💡 Uma cópia da viagem fica neste aparelho: se se arrepender, ela aparece na primeira tela. A que está no Google Drive não é apagada.</p>
       {!confirming ? (
         <button className="button" onClick={() => setConfirming(true)}>Zerar e começar de novo</button>
       ) : (
         <form className="typing" onSubmit={(e) => { e.preventDefault(); if (typed.trim().toUpperCase() === 'ZERAR') void reset() }}>
           <label className="field">
-            Não dá para desfazer. Para confirmar, digite ZERAR:
+            Para confirmar, digite ZERAR:
             <input value={typed} onChange={(e) => setTyped(e.target.value)} autoCapitalize="characters" aria-label="Digite ZERAR para confirmar" />
           </label>
+          <label className="toggle">
+            <input type="checkbox" checked={copiesToo} onChange={(e) => setCopiesToo(e.target.checked)} />
+            Apagar também as cópias da viagem (aí não dá para desfazer)
+          </label>
+          {error && <p className="warning" role="alert">{error}</p>}
           <div className="row">
             <button type="button" className="button" onClick={() => { setConfirming(false); setTyped('') }}>Cancelar</button>
             <button type="submit" className="button danger" disabled={typed.trim().toUpperCase() !== 'ZERAR'}>Apagar tudo</button>
@@ -432,25 +417,6 @@ function ResetCard() {
       )}
     </div>
   )
-}
-
-const REMINDER_OPTIONS = [
-  { value: '0', label: 'Nunca' },
-  { value: '7', label: 'Semanal' },
-  { value: '14', label: '15 dias' },
-  { value: '30', label: 'Mensal' },
-]
-
-/** Hands a file to the browser's download. */
-function download(content: string | Blob, name: string, type: string) {
-  const file = new File([content], name, { type })
-  const url = URL.createObjectURL(file)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = file.name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
-  return file
 }
 
 /** Whether the share sheet takes the recordings as audio files (phones do; most computers don't). */
@@ -471,7 +437,7 @@ const importMessage = (one: string, many: string) => ({ saved, noCard, unreadabl
   if (!saved && !noCard && !unreadable && !overLimit) return `Este arquivo não tem ${many} com o código do card.`
   return [
     saved ? `✅ ${count(saved)} de volta nos cards.` : `Nenhuma ${one} foi carregada.`,
-    noCard ? `${count(noCard)} sem o card neste aparelho. Se for de palavra sua, carregue antes o seu seguro e tente de novo.` : '',
+    noCard ? `${count(noCard)} sem o card neste aparelho. Se for de palavra sua, abra antes o seu arquivo de seguro e tente de novo.` : '',
     overLimit ? `${count(overLimit)} de fora, por causa do limite de ${MAX_PICTURES}.` : '',
     unreadable ? `${count(unreadable)} com defeito.` : '',
   ].filter(Boolean).join(' ')
@@ -567,75 +533,8 @@ function ExportCard() {
       <MoreText>Leve seus dados para fora do app. A planilha tem uma linha por palavra (semáforo, revisões, esquecimentos e próxima revisão) e abre no Excel ou no Google Planilhas. O arquivo SQL traz todas as tabelas do app, para praticar consultas no DB Browser for SQLite.</MoreText>
       <button className="button" onClick={() => void csv()}>📄 Palavras em planilha (CSV)</button>
       <button className="button" onClick={() => void sql()}>🗄️ Todos os dados em SQL</button>
-      <p className="muted">Isto não é o seguro: para guardar o progresso use o 🛡️ Seguro do motorhome, em Seguro e sincronização.</p>
+      <p className="muted">Isto não é o seguro: para guardar o progresso use o 🛡️ Seguro da viagem.</p>
       {message && <p role="status">{message}</p>}
-    </div>
-  )
-}
-
-/**
- * "Seguro do motorhome": save all progress to a file and load it back. Browsers cannot save files
- * on their own, so instead of an automatic backup the app reminds the learner periodically.
- */
-function InsuranceCard() {
-  const settings = useLiveQuery(getSettings)
-  const [message, setMessage] = useState<string | null>(null)
-  const [pending, setPending] = useState<File | null>(null)
-
-  const save = async () => {
-    const now = new Date()
-    const text = encodeBackup(await createBackup(db, now))
-    const file = download(text, backupFileName(now), 'application/json')
-    await db.settings.put({ ...(await getSettings()), lastBackupAt: now })
-    setMessage(`Seguro salvo: ${file.name}. Guarde o arquivo num lugar seguro (Google Drive, e-mail, computador).`)
-  }
-
-  const restore = async () => {
-    if (!pending) return
-    try {
-      await loadBackupText(await pending.text())
-      setPending(null)
-      setMessage('Seguro carregado! Sua viagem voltou ao ponto em que o arquivo foi salvo.')
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : 'Não deu para carregar o arquivo.')
-    }
-  }
-
-  return (
-    <div className="settings-group">
-      <h3>🛡️ Seguro do motorhome</h3>
-      <MoreText>Salva toda a sua viagem (palavras, histórico, Diário, chefões e recompensas) num arquivo. Se trocar de celular, zerar o app ou algo der errado, é só carregar o arquivo.</MoreText>
-      {settings && (
-        <p className="muted">Último seguro: {settings.lastBackupAt ? settings.lastBackupAt.toLocaleDateString('pt-BR') : 'nenhum ainda'}</p>
-      )}
-      <button className="button primary" onClick={() => void save()}>Salvar seguro agora</button>
-      <label className="field">
-        Carregar um seguro salvo
-        <input type="file" accept="application/json,.json" onChange={(e) => { setPending(e.target.files?.[0] ?? null); setMessage(null) }} />
-      </label>
-      {pending && (
-        <div className="warning">
-          <p>Carregar <strong>{pending.name}</strong> substitui tudo o que está no app agora pelo conteúdo do arquivo.</p>
-          <button className="button danger" onClick={() => void restore()}>Substituir e carregar</button>
-        </div>
-      )}
-      {message && <p role="status">{message}</p>}
-      {settings && (
-        <>
-          <h4>Lembrete para renovar o seguro</h4>
-          <Segmented
-            label="Lembrete do seguro"
-            value={String(settings.backupReminderDays)}
-            options={REMINDER_OPTIONS}
-            onChange={(v) => void db.settings.put({ ...settings, backupReminderDays: Number(v) })}
-          />
-          <p className="muted">O navegador não deixa o app salvar arquivos sozinho, então ele avisa na tela inicial quando estiver na hora.</p>
-          <label className="toggle">
-            <input type="checkbox" checked={settings.saveNudge !== false} onChange={(e) => void db.settings.put({ ...settings, saveNudge: e.target.checked })} />
-            Ao terminar uma lição ou um chefão, sincronizar com o Google Drive (se estiver conectado) ou lembrar de salvar o seguro
-          </label>
-        </>
-      )}
     </div>
   )
 }

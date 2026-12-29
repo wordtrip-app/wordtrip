@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { appInstalled } from '../components/deviceChecks.ts'
+import { appInstalled, isIphone } from '../components/deviceChecks.ts'
 
 // 📲 Instalar o app: step by step for each phone and browser. Installed, the phone keeps the
 // progress safer (on iPhone, Safari may erase a website's data after 7 days without a visit, but
@@ -10,7 +10,7 @@ type System = 'iphone-safari' | 'iphone-chrome' | 'android' | 'computer'
 
 function currentSystem(): System {
   const ua = navigator.userAgent
-  if (/iPhone|iPad|iPod/.test(ua)) return /CriOS/.test(ua) ? 'iphone-chrome' : 'iphone-safari'
+  if (isIphone()) return /CriOS/.test(ua) ? 'iphone-chrome' : 'iphone-safari'
   if (/Android/.test(ua)) return 'android'
   return 'computer'
 }
@@ -50,7 +50,7 @@ const SYSTEMS: { id: System; title: string; steps: ReactNode[]; note?: ReactNode
       <>No <strong>Chrome</strong> ou no <strong>Edge</strong>, procure o ícone de instalar <span className="install-key">⊕</span> no fim da barra de endereço.</>,
       <>Clique em <strong>Instalar</strong>.</>,
     ],
-    note: <>Para usar o mesmo progresso no celular e no computador, ligue a sincronização pelo Google Drive em Ajustes.</>,
+    note: <>Para usar o mesmo progresso no celular e no computador, ligue o Google Drive em Ajustes → 🛡️ Seguro da viagem.</>,
   },
 ]
 
@@ -72,9 +72,31 @@ export default function Install() {
           {s.note && <p className="muted">{s.note}</p>}
         </details>
       ))}
+      {mine.startsWith('iphone') && !installed && (
+        <div className="card">
+          <h2>🍎 Já começou a viagem aqui no navegador?</h2>
+          <p>No iPhone, o ícone e o navegador guardam viagens <strong>separadas</strong>: o ícone começa vazio. Leve a sua com você:</p>
+          <ol>
+            <li>Aqui no navegador, abra <Link to="/ajustes">Ajustes</Link> → 🛡️ Seguro da viagem e toque em <strong>Guardar num arquivo</strong>.</li>
+            <li>Instale o WordTrip na tela inicial, com os passos acima.</li>
+            <li>Abra pelo ícone, toque em <strong>Já tenho uma viagem</strong> e escolha o arquivo.</li>
+            <li>Daí em diante, estude só pelo ícone.</li>
+          </ol>
+        </div>
+      )}
       <div className="card">
         <h2>✅ Deu certo?</h2>
-        <p>Abra pelo ícone <img className="motorhome-icon" src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" /> do WordTrip na tela inicial. Seu progresso continua o mesmo: nada se perde ao instalar.</p>
+        <p>Abra pelo ícone <img className="motorhome-icon" src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" /> do WordTrip na tela inicial.{!mine.startsWith('iphone') && ' No mesmo navegador, o seu progresso continua o mesmo.'}</p>
+      </div>
+      <div className="card">
+        <h2>🗑️ Vai apagar o ícone ou limpar o navegador?</h2>
+        <p>Para atualizar o app <strong>não precisa</strong> apagar nada. {mine === 'android' || mine === 'computer' ? 'Limpar os dados do navegador apaga a viagem.' : 'No iPhone, apagar o ícone apaga a viagem que está nele.'} Se precisar mesmo:</p>
+        <ol>
+          <li>Abra o WordTrip <strong>por onde você estuda</strong> (o ícone, se for ele).</li>
+          <li>Em <Link to="/ajustes">Ajustes</Link> → 🛡️ Seguro da viagem, guarde a viagem.</li>
+          <li>Confira ali a cidade e o último estudo.</li>
+          <li>Só então apague.</li>
+        </ol>
       </div>
     </section>
   )

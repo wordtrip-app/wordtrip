@@ -64,20 +64,37 @@ de provas travadas por um bug passado (`forgiveHungTests`), aplicar estepes/hote
 (`applySpareTires`), sincronização automática. Elas também rodam depois de restaurar um backup ou
 baixar do Drive.
 
-## Seguro do motorhome (backup) — `src/db/backup.ts`
+## Seguro da viagem (backup) — `src/db/backup.ts`, `copies.ts`, `loadBackup.ts`
 
-- "Seguro" é o **backup**: um arquivo JSON `wordtrip-seguro-AAAA-MM-DD.json` com todas as tabelas
-  exceto `recordings` e `cardPictures` (`LOCAL_ONLY_TABLES`; valem também para o Drive e a exportação). Datas gravadas como `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo
-  de versão mais nova é recusado com aviso.
-- **Carregar** substitui tudo (tabelas desconhecidas são ignoradas; gravações e imagens ficam, menos as de uma palavra do aluno cujo número virou outra palavra) e conta como
-  backup em dia. Dá para carregar em Ajustes ou na primeira tela do cadastro (pula a configuração);
-  os dois usam `loadBackupText` (`db/loadBackup.ts`), que também atualiza dados antigos (km, trilha
-  de números).
+- "Seguro" é o **backup**. Tudo fica num bloco só em Ajustes (`TripInsurance`): ficha da viagem, Drive,
+  Cópias da viagem, arquivo e lembretes. O botão principal é o Drive, quando aberto; senão, o arquivo.
+- **Ficha** (`tripSummary.ts`, `TripCard`): nome, cidade, palavras e último estudo, tirados das tabelas
+  do backup. Aparece antes de guardar, de abrir um arquivo e em cada cópia. Só diz ✅ se foi guardada
+  fora do aparelho no dia do último estudo ou depois.
+- **Aviso de lugar errado:** no navegador do iPhone, ou com 3+ dias sem estudo (`STALE_DAYS`), avisa que
+  a viagem de agora pode estar no ícone, em outro navegador ou aparelho. No iPhone também vai ao 📢 Quadro.
+- **Arquivo:** `wordtrip-seguro-AAAA-MM-DD.json` com todas as tabelas exceto `recordings` e
+  `cardPictures` (`LOCAL_ONLY_TABLES`; valem também para o Drive e a exportação). Datas gravadas como
+  `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo de versão mais nova é recusado com aviso.
+- **Cópias da viagem** (`copies.ts`): banco à parte, `<banco>-copies`, com as 5 últimas (`MAX_COPIES`):
+  uma por dia ao abrir o app (antes das migrações) e uma antes de abrir arquivo, voltar a uma cópia,
+  zerar ou baixar do Drive. Viagem igual (impressão digital sem `settings`) não repete. Somem se o app
+  ou os dados do navegador forem apagados; voltar a uma cópia não conta como backup.
+- **Toda troca passa por `openTrip`:** guarda a cópia (se falhar, nada é trocado), substitui tudo e roda
+  as migrações. Tabelas desconhecidas são ignoradas. Gravações e imagens das palavras do aluno seguem a
+  palavra (chave: `createdAt` + palavra), mesmo que o número dela mude; as de palavras que saíram ficam
+  guardadas no banco das cópias e voltam com elas.
+- **Primeira tela:** "Já tenho uma viagem" procura no Drive ou abre um arquivo; se há cópias no
+  aparelho, elas aparecem antes de tudo.
+- **🧨 Zerar tudo** guarda uma cópia (há a opção de apagar as cópias também) e desconecta do Drive, para
+  a viagem nova não substituir a que está lá.
 - Lembrete no Início a cada N dias (padrão 7; 0 desliga) desde o último backup ou o início da
   viagem. Ao fim de uma lição, chefão ou mini chefão (`saveNudge`, ligado por padrão): sincroniza
   se o Drive estiver conectado; senão (ou se falhar) mostra lembrete com atalho para o seguro.
 - Atualizar o app não apaga dados. Apagam: limpar dados do navegador, desinstalar, mudar o domínio
-  do site, ou (iPhone) 7 dias sem abrir o site sem estar instalado na tela inicial.
+  do site, ou (iPhone) 7 dias sem abrir o site sem estar instalado na tela inicial. **No iPhone o ícone
+  e o navegador têm armazenamentos separados**, e apagar o ícone apaga o dele; no Android, o ícone usa o
+  armazenamento do navegador que o instalou.
 
 ## Sincronização com o Google Drive — `src/sync/`
 
@@ -90,10 +107,11 @@ baixar do Drive.
   sem arquivo → envia (se há dados); primeira vez no aparelho → instalação vazia baixa, senão
   conflito; só o Drive mudou → baixa; só o aparelho mudou → envia; os dois → **conflito** (o aluno
   escolhe qual viagem fica; a outra é substituída). Cada opção pede confirmação ("Sim, substituir" /
-  "Voltar") dizendo o que será apagado e que só um seguro salvo desfaz.
+  "Voltar") dizendo o que será substituído; a que sai fica nas cópias.
 - Automática ao abrir o app e quando ele vai para o segundo plano, só com token válido e sem
   conflito pendente. Token expirado: cartão no Início pede um toque. Cada envio conta como backup.
-- No cadastro, "Já viajo em outro aparelho" traz a viagem do Drive.
+- No cadastro, "Já tenho uma viagem" → "Procurar no meu Google Drive" traz a viagem.
+- App vazio nunca envia por cima do Drive: baixa. A viagem que sai numa troca (daqui ou do Drive) fica nas cópias.
 - Peça do painel: aparece com a CNH, abre no chefão do Rio.
 
 ### Configuração do Google Cloud (sem segredos)

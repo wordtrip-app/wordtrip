@@ -20,6 +20,8 @@ export function decideSync(f: SyncFacts): SyncAction {
   if (!f.remoteTime) return f.localEmpty ? 'none' : 'upload'
   // First sync on this device: a fresh install takes the trip from Drive; otherwise ask.
   if (f.lastRemoteTime === null) return f.localEmpty ? 'download' : 'conflict'
+  // An app with nothing in it never replaces the trip in Drive.
+  if (f.localEmpty) return 'download'
   const remoteChanged = f.remoteTime !== f.lastRemoteTime
   const localChanged = f.localHash !== f.lastHash
   if (remoteChanged && localChanged) return 'conflict'

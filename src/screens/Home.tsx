@@ -271,8 +271,8 @@ function homeNotices(trip: {
   }
   out.push(...trip.roadNotices)
   if (trip.insuranceDue) {
-    out.push({ id: 'insurance', group: 'attention', icon: '🛡️', repeat: true, title: 'Hora de renovar o seguro do motorhome',
-      text: 'Salve um arquivo com o seu progresso para não perder nada se algo acontecer com o celular.', action: { label: 'Ir para o seguro ›', to: '/ajustes' } })
+    out.push({ id: 'insurance', group: 'attention', icon: '🛡️', repeat: true, title: 'Hora de guardar a sua viagem',
+      text: 'Faz tempo que ela não é guardada fora do aparelho. Leva um toque.', action: { label: 'Ir para o seguro ›', to: '/ajustes' } })
   }
   // A city ahead of the motorhome opened for study (its new words join the plan).
   if (trip.frontier && trip.frontier.status === 'early') {

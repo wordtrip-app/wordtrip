@@ -6,7 +6,7 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 
 | Use | Para | Nunca use |
 |---|---|---|
-| **Seguro do motorhome** / seguro | o **backup** em arquivo (e a sincronização em Ajustes → 🛡️ Seguro e sincronização) | "seguro" para qualquer outra coisa |
+| **Seguro da viagem** 🛡️ / seguro; **guardar** a viagem | o **backup**: arquivo, Google Drive e **Cópias da viagem** (Ajustes → 🛡️ Seguro da viagem) | "seguro" para qualquer outra coisa |
 | **🛞 Estepe** | proteção da sequência comprada com ⛽ | "seguro", "proteção", "streak freeze" |
 | **🏨 Descanso no hotel** / dia de hotel | dias de folga ganhos com a constância | "férias" (só como explicação), "seguro" |
 | **Sequência** / ofensiva / dias seguidos | streak | "streak" na interface |

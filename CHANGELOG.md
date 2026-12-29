@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.270 | 29/12 | #357 | Novidade | 🛡️ Seguro da viagem: um bloco só para o Drive, o arquivo e as cópias; o app guarda sozinho as 5 últimas cópias e toda troca de viagem tem volta; ficha com cidade, palavras e último estudo antes de guardar ou abrir; primeira tela com "Já tenho uma viagem"; avisos de que no iPhone o ícone e o navegador têm viagens separadas |
 | 1.269 | 29/12 | #356 | Novidade | Modo desenvolvedor: personagens divididos em cinco turmas (EUA, Reino Unido, Espanha, França e Itália), com 6 viajantes, 1 cachorro e 1 gato cada e histórias novas; imagens no estilo novo (personagens, capas, baralhos, álbum, cenários, faixa e foto de família) com o veículo de cada idioma |
 | 1.268 | 29/12 | #355 | Novidade | ⚔️ Chefões das cidades com 🥈 e 🥉: a viagem segue abaixo de 70% (prata até a Aduana, bronze no máximo 2 cidades), o próximo trecho pede 🏆 em todas e a Aduana 🥈 abre metade dele; cidades pendentes no roteiro e no 📢 Quadro; medalhas em 70, 50 e 30% em todas as provas |
 | 1.267 | 29/12 | #354 | Melhoria | 🔁 Revisões e treino livre do Ditado: na Origem, a 🏪 Lojinha ganha Todos e as 4 prateleiras, com os pacotes recolhidos dentro delas; o filtro passa a ser por pacote |

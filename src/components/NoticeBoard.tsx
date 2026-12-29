@@ -6,9 +6,10 @@ import { db, getSettings } from '../db/db.ts'
 import { afterShowing, boardNotices, firstMemory, GROUP_LABEL, markRead, type Notice, type NoticeMemory } from '../game/notices.ts'
 import { NEWS_BEFORE_BOARD } from '../game/news.ts'
 import { trailAndExtraNotices, type NoticeContext } from '../game/noticeStore.ts'
+import { isStale, lastStudyText } from '../db/tripSummary.ts'
 import { localDate, saveOutsideLiveQuery } from '../study/session.ts'
 import { useSyncState } from '../sync/useSync.ts'
-import { appInstalled, installTipClosedBefore, syncNeedsTap } from './deviceChecks.ts'
+import { appInstalled, inIphoneBrowser, installTipClosedBefore, syncNeedsTap } from './deviceChecks.ts'
 import { APP_VERSION } from '../version.ts'
 import { applyUpdate, subscribeUpdate, updateReady } from '../pwa/update.ts'
 import { MotorhomeText } from './MotorhomeIcon.tsx'
@@ -31,6 +32,7 @@ export default function NoticeBoard({ base, context }: { base: Notice[]; context
   const newVersion = useSyncExternalStore(subscribeUpdate, updateReady)
   const [now] = useState(() => new Date())
   const settings = useLiveQuery(() => getSettings())
+  const lastStudy = useLiveQuery(async () => (await db.days.orderBy('date').last())?.date ?? null)
   const { trip, homeCity, km, leg } = context
   const extra = useLiveQuery(
     () => trailAndExtraNotices({ trip, homeCity, km, leg, now, newsFrom: settings?.newsFrom ?? APP_VERSION }),
@@ -48,11 +50,16 @@ export default function NoticeBoard({ base, context }: { base: Notice[]; context
       text: sync.conflict ? 'Este aparelho e o Drive mudaram ao mesmo tempo: escolha qual viagem fica.' : 'O login do Google expirou. Entre de novo para continuar sincronizando.',
       action: { label: 'Ir para Ajustes ›', to: '/ajustes' } })
   }
+  if (inIphoneBrowser() && lastStudy && isStale({ lastStudy }, localDate(now))) {
+    device.push({ id: 'iphone-browser', group: 'attention', icon: '🍎', repeat: true, title: 'Você estuda pelo ícone do WordTrip?',
+      text: `No iPhone, a viagem do ícone não aparece aqui no navegador. O último estudo desta foi ${lastStudyText(lastStudy, localDate(now))}. Para estudar ou guardar a sua, abra pelo ícone.`,
+      action: { label: 'Entender ›', to: '/instalar' } })
+  }
   if (!appInstalled() && !installTipClosedBefore()) {
     device.push({ id: 'install', group: 'attention', icon: '📲', title: 'Instale o WordTrip na tela inicial',
       text: 'Abre como um app, funciona sem internet e o celular protege melhor o seu progresso.', action: { label: 'Como instalar ›', to: '/instalar' } })
   }
-  const candidates = extra ? [...base, ...device, ...extra] : null
+  const candidates = extra && lastStudy !== undefined ? [...base, ...device, ...extra] : null
   const memory = settings?.notices
   const today = localDate(now)
   const shown = candidates && memory ? boardNotices(candidates, memory, now, today) : []

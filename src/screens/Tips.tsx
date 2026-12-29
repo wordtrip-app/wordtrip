@@ -58,8 +58,8 @@ const TIPS = [
   },
   {
     icon: '🛡️',
-    title: 'Renove o seguro do motorhome',
-    text: `Salve o seguro (backup) em Ajustes ao terminar algo importante: se o celular quebrar, nada se perde. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba', it: 'de Venda Nova do Imigrante' })}, dá para ligar o Google Drive.`,
+    title: 'Guarde a sua viagem',
+    text: `Ao terminar algo importante, guarde a viagem em Ajustes → 🛡️ Seguro da viagem: se o celular quebrar, nada se perde. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba', it: 'de Venda Nova do Imigrante' })}, dá para ligar o Google Drive.`,
   },
 ]
 

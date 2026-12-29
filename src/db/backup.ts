@@ -1,7 +1,8 @@
 import { explorerSenseId } from '../explorer/explorer.ts'
-import type { WordTripDB } from './db.ts'
+import { fingerprint } from '../sync/plan.ts'
+import type { CardPicture, ExplorerEntry, Recording, WordTripDB } from './db.ts'
 
-// "Seguro do motorhome": the whole progress saved to a JSON file and loaded back later.
+// "Seguro da viagem": the whole progress saved to a JSON file and loaded back later.
 // Dates are written as {"$date": "<ISO>"} so they come back as real dates.
 
 export const BACKUP_APP = 'wordtrip'
@@ -53,23 +54,73 @@ export async function createBackup(db: WordTripDB, now = new Date()): Promise<Ba
   return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now, tables }
 }
 
-/** Replaces everything in the database with the backup's contents. Unknown tables are ignored; recordings and pictures stay. */
-export async function restoreBackup(db: WordTripDB, backup: BackupFile): Promise<void> {
-  await db.transaction('rw', db.tables, async () => {
-    const ownWordsBefore = await db.explorer.toArray()
+/** Fingerprint of a trip: the same for two backups with the same progress. Settings (which change just by looking at Home) stay out. */
+export const backupHash = (backup: BackupFile) => fingerprint(encodeBackup({ ...backup, exportedAt: new Date(0), tables: { ...backup.tables, settings: [] } }))
+
+/** The recordings and pictures of one of the learner's own words. */
+export interface OwnWordMedia {
+  /** The word's key (ownWordKeys). */
+  word: string
+  recordings: Omit<Recording, 'senseId' | 'id'>[]
+  picture?: Omit<CardPicture, 'senseId'>
+}
+
+/** Own words are numbered on each device, so what identifies one everywhere is when it was written down, and the word. */
+export function ownWordKeys(entries: ExplorerEntry[]): Map<string, number> {
+  const keys = new Map<string, number>()
+  for (const e of [...entries].sort((a, b) => a.id! - b.id!)) {
+    const base = `${+e.createdAt}|${e.word.toLowerCase()}`
+    let key = base
+    for (let n = 2; keys.has(key); n++) key = `${base}#${n}`
+    keys.set(key, e.id!)
+  }
+  return keys
+}
+
+/** Puts an own word's recordings and picture on its card. What the card already has stays. */
+export async function putOwnWordMedia(db: WordTripDB, entryId: number, media: OwnWordMedia): Promise<void> {
+  const senseId = explorerSenseId(entryId)
+  for (const r of media.recordings) {
+    const id = `${senseId}#${r.slot}`
+    if (!(await db.recordings.get(id))) await db.recordings.put({ ...r, id, senseId })
+  }
+  if (media.picture && !(await db.cardPictures.get(senseId))) await db.cardPictures.put({ ...media.picture, senseId })
+}
+
+/**
+ * Replaces everything in the database with the backup's contents. Unknown tables are ignored.
+ * Recordings and pictures stay on the device and follow their words, even if a word's number changed;
+ * those of words the backup doesn't have are returned, for whoever wants to keep them. `keptOutside`:
+ * the backup also exists off this device (a file, the Drive), unlike a copy kept here.
+ */
+export async function restoreBackup(db: WordTripDB, backup: BackupFile, keptOutside = true): Promise<OwnWordMedia[]> {
+  return db.transaction('rw', db.tables, async () => {
+    const before = ownWordKeys(await db.explorer.toArray())
+    const media: OwnWordMedia[] = []
+    for (const [word, id] of before) {
+      const senseId = explorerSenseId(id)
+      const [recordings, picture] = await Promise.all([db.recordings.where('senseId').equals(senseId).toArray(), db.cardPictures.get(senseId)])
+      if (!recordings.length && !picture) continue
+      media.push({ word, recordings: recordings.map(({ slot, audio, at }) => ({ slot, audio, at })), picture: picture && { image: picture.image, at: picture.at } })
+      await db.recordings.where('senseId').equals(senseId).delete()
+      await db.cardPictures.delete(senseId)
+    }
     for (const table of backedUpTables(db)) {
       await table.clear()
       const rows = backup.tables[table.name]
       if (Array.isArray(rows) && rows.length) await table.bulkPut(rows)
     }
-    // Own words are numbered on each device: a picture or a recording stays only if its number is still the same word.
-    const kept = new Map((await db.explorer.toArray()).map((e) => [e.id, +e.createdAt]))
-    const gone = ownWordsBefore.filter((e) => kept.get(e.id) !== +e.createdAt).map((e) => explorerSenseId(e.id!))
-    await db.cardPictures.bulkDelete(gone)
-    await db.recordings.where('senseId').anyOf(gone).delete()
+    const after = ownWordKeys(await db.explorer.toArray())
+    const left: OwnWordMedia[] = []
+    for (const m of media) {
+      const id = after.get(m.word)
+      if (id === undefined) left.push(m)
+      else await putOwnWordMedia(db, id, m)
+    }
     // The restored file counts as the latest backup, so the reminder does not fire right away.
     const settings = await db.settings.get('app')
-    if (settings) await db.settings.put({ ...settings, lastBackupAt: backup.exportedAt })
+    if (settings && keptOutside) await db.settings.put({ ...settings, lastBackupAt: backup.exportedAt })
+    return left
   })
 }
 
