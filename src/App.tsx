@@ -70,6 +70,7 @@ import DuelScreen from './screens/Duel.tsx'
 import { rememberPendingDuel } from './duel/pending.ts'
 import PackScreen from './screens/PackScreen.tsx'
 import { applySpareTires } from './shop/store.ts'
+import { dailyCopy } from './db/copies.ts'
 import { autoSync } from './sync/sync.ts'
 import { resetOldNumbersTrail } from './numbers/store.ts'
 import OnlyIn from './components/OnlyIn.tsx'
@@ -101,8 +102,9 @@ export default function App() {
   useEffect(() => { void getSettings().then((s) => { setVoiceGenders(s.voices); setSecondRate(s.secondRate) }) }, [])
   // Wrapped in an object so "still loading" (undefined) differs from "no profile yet".
   const loaded = useLiveQuery(async () => ({ profile: await db.profile.get('me') }))
+  // The copy of the day comes first, with the trip as it was left.
   // A day missed since the last study? A spare tire ("estepe"), if there is one, covers it.
-  useEffect(() => { void migrateKm().then(() => resetOldNumbersTrail()).then(() => forgiveHungTests()).then(() => applySpareTires()).then(autoSync) }, [])
+  useEffect(() => { void dailyCopy().catch(() => {}).then(migrateKm).then(() => resetOldNumbersTrail()).then(() => forgiveHungTests()).then(() => applySpareTires()).then(autoSync) }, [])
   // Google Drive sync, when connected: also when the app goes to the background.
   useEffect(() => {
     const onHide = () => { if (document.visibilityState === 'hidden') void autoSync() }

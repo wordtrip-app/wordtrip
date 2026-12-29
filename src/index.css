@@ -1727,3 +1727,20 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 /* 🧪 Developer mode: the trip on screen is simulated (map slider). */
 .sim-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px 0 20px; padding: 6px 10px; border: 1px dashed var(--primary); border-radius: 10px; background: var(--surface); font-size: 0.8rem; }
 .sim-bar button { flex: none; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 700; padding: 4px; cursor: pointer; }
+
+/* 🛡️ Seguro da viagem: the card that identifies a trip, the copies and the folds. */
+.trip-card { border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.trip-card.saved { border-color: var(--green); }
+.trip-card p { margin: 2px 0; }
+.trip-copies { list-style: none; margin: 0; padding: 0; }
+.trip-copies li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+.trip-copies p { margin: 0; }
+.trip-copies .button { flex: none; margin: 0; }
+.insurance-fold { border-top: 1px solid var(--border); padding-top: 8px; }
+.typing .toggle input { width: auto; flex: none; }
+.insurance-fold > summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; justify-content: space-between; }
+.insurance-fold > summary::-webkit-details-marker { display: none; }
+.insurance-fold > summary::after { content: '▾'; color: var(--muted); }
+.insurance-fold[open] > summary::after { transform: rotate(180deg); }
+.insurance-fold .button, .trip-start .button, [role="alertdialog"] > .button { width: 100%; box-sizing: border-box; margin-top: 8px; }
+.insurance-fold .trip-copies .button { width: auto; margin: 0; }

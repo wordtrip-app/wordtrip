@@ -27,6 +27,10 @@ describe('sync plan', () => {
     expect(decideSync({ ...base, lastRemoteTime: null, lastHash: null })).toBe('conflict')
   })
 
+  it('an empty app never replaces the trip in Drive', () => {
+    expect(decideSync({ ...base, localHash: 'b', localEmpty: true })).toBe('download')
+  })
+
   it('fingerprints text', () => {
     expect(fingerprint('abc')).toBe(fingerprint('abc'))
     expect(fingerprint('abc')).not.toBe(fingerprint('abd'))

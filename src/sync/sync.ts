@@ -1,6 +1,6 @@
-import { resetOldNumbersTrail } from '../numbers/store.ts'
-import { createBackup, decodeBackup, encodeBackup, restoreBackup } from '../db/backup.ts'
-import { migrateKm } from '../game/kmMigration.ts'
+import { createBackup, decodeBackup, encodeBackup } from '../db/backup.ts'
+import { keepCopy } from '../db/copies.ts'
+import { openTrip } from '../db/loadBackup.ts'
 import { db, getSettings } from '../db/db.ts'
 import { downloadRemote, findRemote, forgetToken, savedToken, signIn, syncAvailable, uploadRemote } from './drive.ts'
 import { decideSync, fingerprint } from './plan.ts'
@@ -82,15 +82,15 @@ export async function syncNow({ interactive = false, keep }: { interactive?: boo
     return 'conflict'
   }
   if (action === 'upload') {
+    // The trip in Drive is about to be replaced by choice: it stays here as a copy.
+    if (keep === 'device' && remote) await keepCopy(decodeBackup(await downloadRemote(token, remote)), 'drive')
     const file = await uploadRemote(token, local.text, remote)
     await db.settings.put({ ...(await getSettings()), lastBackupAt: now })
     setState({ lastHash: local.hash, lastRemoteTime: file.modifiedTime, lastSyncAt: now.toISOString(), conflict: false })
     return 'sent'
   }
   if (action === 'download' && remote) {
-    await restoreBackup(db, decodeBackup(await downloadRemote(token, remote)))
-    await migrateKm()
-    await resetOldNumbersTrail()
+    await openTrip(decodeBackup(await downloadRemote(token, remote)), 'sync')
     setState({ lastHash: (await snapshot()).hash, lastRemoteTime: remote.modifiedTime, lastSyncAt: now.toISOString(), conflict: false })
     return 'received'
   }

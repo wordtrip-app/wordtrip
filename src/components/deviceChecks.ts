@@ -9,6 +9,12 @@ export function appInstalled(): boolean {
   return iosStandalone || window.matchMedia?.('(display-mode: standalone)').matches === true
 }
 
+/** iPhone or iPad (an iPad says it is a Mac, but has a touch screen). */
+export const isIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
+/** On iPhone the browser and the home screen icon keep separate trips: this is the browser's. */
+export const inIphoneBrowser = () => isIphone() && !appInstalled()
+
 /** The old 📲 install card was closed with "Já instalei / agora não" (before the board). */
 export function installTipClosedBefore(): boolean {
   try {

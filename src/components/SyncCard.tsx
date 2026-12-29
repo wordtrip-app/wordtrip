@@ -37,15 +37,15 @@ export default function SyncCard() {
   }
 
   return (
-    <div className="card settings-group sync-card">
-      <h2>☁️ Sincronizar com o Google Drive</h2>
+    <div className="settings-group sync-card">
+      <h3>☁️ Google Drive</h3>
       <MoreText>Guarda a sua viagem no seu próprio Google Drive, numa pasta escondida que só o WordTrip enxerga, e deixa o celular e o computador iguais. O app sincroniza sozinho ao abrir e ao sair; de vez em quando o Google pede para você tocar em sincronizar de novo.</MoreText>
       {sync.conflict ? (
         <div className="warning">
           <p>Este aparelho e o Drive mudaram desde a última sincronização. Qual viagem fica? A outra é substituída.</p>
           {confirming ? (
             <>
-              <p><strong>{CONFIRM_TEXT[confirming]}</strong> Isso não dá para desfazer, a menos que você tenha um seguro salvo.</p>
+              <p><strong>{CONFIRM_TEXT[confirming]}</strong> A viagem que sair fica em Cópias da viagem, neste aparelho.</p>
               <div className="row">
                 <button className="button danger" disabled={busy} onClick={() => void run(confirming)}>Sim, substituir</button>
                 <button className="button" disabled={busy} onClick={() => setConfirming(null)}>Voltar</button>
@@ -60,7 +60,7 @@ export default function SyncCard() {
         </div>
       ) : (
         <button className="button primary" disabled={busy} onClick={() => void run()}>
-          {busy ? 'Sincronizando…' : sync.connected ? '🔄 Sincronizar agora' : 'Conectar ao Google Drive'}
+          {busy ? 'Guardando…' : sync.connected ? 'Guardar agora' : '☁️ Guardar no meu Google Drive'}
         </button>
       )}
       {sync.lastSyncAt && <p className="muted">Última sincronização: {when(sync.lastSyncAt)}</p>}
