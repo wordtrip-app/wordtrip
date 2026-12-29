@@ -14,7 +14,7 @@ import { db } from '../db/db.ts'
 export default function BodyshopBrush({ senseId, inStudy }: { senseId: string; inStudy?: boolean }) {
   const navigate = useNavigate()
   const row = useLiveQuery(() => db.customizations.get(senseId), [senseId])
-  const [note, setNote] = useState<'marked' | 'edited' | null>(null)
+  const [note, setNote] = useState<'marked' | 'edited' | 'draft' | null>(null)
   useEffect(() => {
     if (!note) return
     const timer = setTimeout(() => setNote(null), 6000)
@@ -23,10 +23,11 @@ export default function BodyshopBrush({ senseId, inStudy }: { senseId: string; i
   const sense = getSense(senseId)
   if (!sense || !canCustomize(sense)) return null
   const edit = `/funilaria/${encodeURIComponent(senseId)}`
-  const label = row?.editedAt ? 'Card personalizado na Funilaria' : row ? 'Tirar da Funilaria' : 'Levar para a Funilaria (personalizar o card)'
+  const label = row?.editedAt ? 'Card personalizado na Funilaria' : row?.draft ? 'Rascunho salvo na Funilaria' : row ? 'Tirar da Funilaria' : 'Levar para a Funilaria (personalizar o card)'
 
   async function onClick() {
-    if (row?.editedAt) return inStudy ? setNote('edited') : navigate(edit)
+    // A draft is work already done: the tap never takes its card off the Funilaria.
+    if (row?.editedAt || row?.draft) return inStudy ? setNote(row.editedAt ? 'edited' : 'draft') : navigate(edit)
     setNote((await toggleMark(senseId)) ? 'marked' : null)
   }
 
@@ -38,7 +39,7 @@ export default function BodyshopBrush({ senseId, inStudy }: { senseId: string; i
       </button>
       {note && (
         <span className="bodyshop-toast" role="status">
-          {note === 'edited' ? '🖌️ Card personalizado por você. Edite quando quiser na Funilaria.' : '🖌️ Foi para a Funilaria.'}
+          {note === 'edited' ? '🖌️ Card personalizado por você. Edite quando quiser na Funilaria.' : note === 'draft' ? '🖌️ Este card tem um rascunho na Funilaria.' : '🖌️ Foi para a Funilaria.'}
           {!inStudy && note === 'marked' && <> <Link to={edit}>Personalizar agora</Link></>}
           {inStudy && note === 'marked' && ' Personalize quando quiser no 🎛️ Painel.'}
         </span>

@@ -6,9 +6,10 @@ import {
   type Customization, type Draft,
 } from '../bodyshop/bodyshop.ts'
 import { originalOf } from '../bodyshop/overlay.ts'
-import { saveCustomization } from '../bodyshop/store.ts'
+import { saveCustomization, saveCustomizationDraft } from '../bodyshop/store.ts'
 import CardPictureField from '../components/CardPictureField.tsx'
 import MoreText from '../components/MoreText.tsx'
+import TwoStepButton from '../components/TwoStepButton.tsx'
 import { allSenses, getSense } from '../content/index.ts'
 import type { GapSentence, Sense, VerbForms } from '../content/types.ts'
 import { db } from '../db/db.ts'
@@ -50,13 +51,15 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
   const { dict } = useDictionary()
   // The app's card, fixed for the whole edit (the screen's own saves change the card in memory).
   const [original] = useState(() => originalOf(sense))
-  const [draft, setDraft] = useState<Draft>(() => draftOf(original, saved.row ?? undefined))
-  const [anchor, setAnchor] = useState(saved.anchor)
-  const [editing, setEditing] = useState<Set<number>>(() => new Set(Object.keys(saved.row?.sentences ?? {}).map(Number)))
+  const [draft, setDraft] = useState<Draft>(() => saved.row?.draft?.fields ?? draftOf(original, saved.row ?? undefined))
+  const [anchor, setAnchor] = useState(saved.row?.draft?.anchor ?? saved.anchor)
+  const [editing, setEditing] = useState<Set<number>>(() => new Set(draft.sentences.flatMap((s, i) => (isTouched(original.examples[i], s) ? [i] : []))))
   const [problems, setProblems] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
+  const [restored, setRestored] = useState(false)
   // Leaving with changes not saved asks first (tab bar and the phone's Back).
-  const [start] = useState(() => JSON.stringify([draft, anchor]))
+  const [start, setStart] = useState(() => JSON.stringify([draft, anchor]))
+  const [draftAt, setDraftAt] = useState(saved.row?.draft?.at)
   useExamGuard(!saving && JSON.stringify([draft, anchor]) !== start, false, LEAVE_UNSAVED_WARNING)
   const suggestions = useMemo(() => suggestSentences(original, allSenses(), dict?.lookup(sense.lemma.toLowerCase()) ?? []), [original, dict, sense.lemma])
   const [nextSuggestion, setNextSuggestion] = useState(0)
@@ -97,6 +100,14 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
     if (text && text !== saved.anchor) await db.mnemonics.put({ senseId: sense.id, text, updatedAt: new Date() })
     if (!text && saved.anchor) await db.mnemonics.delete(sense.id)
     navigate(-1)
+  }
+
+  /** 💾 Salvar rascunho: stays on the page, and nothing is checked (it can be half done). */
+  async function saveDraft() {
+    const now = new Date()
+    await saveCustomizationDraft(sense.id, draft, anchor, now)
+    setStart(JSON.stringify([draft, anchor]))
+    setDraftAt(now)
   }
 
   const restoreLink = (changed: boolean, restore: () => void) =>
@@ -217,15 +228,22 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
         </details>
 
         {problems.length > 0 && <ul className="warning">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
-        <button className="primary" disabled={saving} onClick={() => void save()}>💾 Salvar</button>
-        <button type="button" className="link-button small-note" onClick={() => { setDraft(draftOf(original, undefined)); setEditing(new Set()) }}>
-          ↺ Voltar o card inteiro ao original do app (falta salvar)
-        </button>
+        <button type="button" className="button" disabled={saving} onClick={() => void saveDraft()}>📝 Salvar rascunho</button>
+        <p className="muted small-note" role="status">
+          {draftAt ? `📝 Rascunho salvo ${draftAt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}. O card só muda com 💾 Salvar no card.` : 'O rascunho guarda a edição para continuar depois, sem mudar o card.'}
+        </p>
+        <button className="primary" disabled={saving} onClick={() => void save()}>💾 Salvar no card</button>
+        <TwoStepButton label="↺ Voltar o card inteiro ao original do app" question="Voltar o card inteiro ao original? Tudo o que você mudou nesta página sai. A âncora e a imagem ficam."
+          yes="↺ Sim, voltar" onConfirm={() => { setDraft(draftOf(original, undefined)); setEditing(new Set()); setRestored(true) }} />
+        {restored && <p className="muted small-note" role="status">↺ Original de volta na página. Toque em 💾 Salvar no card para valer.</p>}
         {saved.row?.editedAt && <SendCorrection text={correctionText(original, saved.row)} />}
       </div>
     </section>
   )
 }
+
+/** Whether a sentence of the draft was changed, even halfway (with no blank yet). */
+const isTouched = (e: GapSentence | undefined, s: SkeletonSentence) => !!e && (s.text !== asSentence(e).text || s.pt !== asSentence(e).pt)
 
 const asSentence = (e: GapSentence): SkeletonSentence => ({ text: e.text.replace('____', e.answer), pt: e.pt ?? '', fixed: e })
 

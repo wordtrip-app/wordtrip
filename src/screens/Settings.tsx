@@ -18,6 +18,7 @@ import { getSense } from '../content/index.ts'
 import SyncCard from '../components/SyncCard.tsx'
 import CalendarReminders from '../components/CalendarReminders.tsx'
 import { useDevMode } from '../dev.ts'
+import { setOneTeamOnly, useOneTeamOnly } from '../devTeam.ts'
 import { forgetSimulation, useAllPartsOpen } from '../devSim.ts'
 import { enterDevMode, leaveDevMode, resetDevProfile } from '../db/devProfile.ts'
 import { getTheme, setTheme, type ThemeChoice } from '../theme.ts'
@@ -702,11 +703,25 @@ function VersionLine() {
           <MoreText>Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</MoreText>
           <MoreText>🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</MoreText>
           <LanguageSwitch />
+          <OneTeamSwitch />
           <DevProfileReset />
           <button className="button" onClick={leaveDevMode}>Desligar</button>
         </div>
       )}
       <p className="version muted" onClick={tap}>WordTrip · versão piloto {APP_VERSION}</p>
+    </>
+  )
+}
+
+/** Developer mode: the characters as someone who only started this language sees them. */
+function OneTeamSwitch() {
+  const on = useOneTeamOnly()
+  return (
+    <>
+      <label className="check-line">
+        <input type="checkbox" checked={on} onChange={(e) => setOneTeamOnly(e.target.checked)} /> 👥 Ver só os personagens deste idioma
+      </label>
+      <MoreText>Ligado, o app finge que só este idioma foi iniciado, no cadastro e nas páginas de personagens. Desligado, volta ao normal: aparecem as turmas de todos os idiomas que você já começou. Francês e italiano ainda não têm turma própria e mostram as duas.</MoreText>
     </>
   )
 }

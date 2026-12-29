@@ -76,9 +76,11 @@ EUA e outros tantos para a Espanha, lista em docs/11): cada um vê e escolhe só
 já começou neste aparelho (`startedLanguages` em `db/db.ts` procura um perfil no banco de cada idioma),
 e ela vale em qualquer idioma. A turma ainda fechada aparece no fim de 👥 Conhecer, com 🔒 e em cinza.
 O francês e o italiano ainda não têm turma própria e abrem as duas. Quem já estava escolhido continua valendo. No
-cadastro, o motorista inicial é da turma da viagem (`STARTER_TEAM`). **🎮 Escolher**
+cadastro ninguém vem escolhido: sem tocar em ✓ Escolher para o motorista, as outras vagas e o Continuar
+ficam travados (o pet inicial é da turma da viagem, `STARTER_PET`). No modo desenvolvedor, Ajustes tem
+**👥 Ver só os personagens deste idioma** (`devTeam.ts`), que finge que só o idioma atual foi começado. **🎮 Escolher**
 abre `/personagens/escolher`: barra fixa no topo (Motorista | Copiloto | Pet 1 | Pet 2, cada botão com
-o rosto de quem está na vaga) e embaixo um carrossel (deslizar ou ‹ ›, o da vaga atual no meio, com a
+o rosto de quem está na vaga) e embaixo um carrossel (`useFlick`: segue o dedo e gira conforme a força, como roleta; um toque para; ou ‹ ›, o da vaga atual no meio, com a
 curiosidade embaixo em 2 linhas + mais/menos) e ✓ Escolher, preso no rodapé, que passa para a vaga seguinte. Quem está na outra vaga do mesmo
 tipo não aparece no carrossel. Motorista é obrigatório; copiloto e pets são opcionais (o último
 card do carrossel é **Nenhum**, a um toque no ‹ a partir do primeiro; sem o Pet 1, o Pet 2 sobe). Copiloto e pets podem ter nome próprio,
@@ -90,10 +92,11 @@ em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copil
 👩 = viajante 5. No Início, a capa fica espelhada (motorhome inteiro), o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
 com a frase do motorhome ao lado numa linha só, com o destino do idioma em estudo e a bandeira ("O
-Motorhome segue rumo aos EUA 🇺🇸", `COURSE.finalCountry.toIt`). Tocar na foto mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
+Motorhome segue rumo aos EUA 🇺🇸", `COURSE.finalCountry.toIt`). Tocar na foto (do viajante ou do pet, cada um no seu círculo) abre a foto própria
+em tamanho grande, se houver; senão mostra, numa polaroide (filtro vintage em toda a foto, para o desenho combinar com o
 fundo), o viajante e o pet ao lado do
 motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `personagens/cenario-v3.webp` e `cenario-noite-v3.webp`) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
-foto sua e uma do pet (cortadas em quadrado de 256 px, guardadas no perfil e no seguro). Essas fotos
+foto sua e uma do pet (cortadas em quadrado de 512 px, guardadas no perfil e no seguro). Essas fotos
 aparecem só no Início. No Roteiro, "Braddock está aqui" mostra o viajante e o pet em
 dois circulinhos no lugar dos emojis.
 
@@ -134,7 +137,8 @@ dois circulinhos no lugar dos emojis.
    aberto (0,45 s) abre o bloco inteiro e deixa arrastar; "solte aqui" marca o lugar e uma linha
    mostra os 4 que aparecem sempre. Cada soltura já salva; **✔ Pronto** sai e **↺ Ordem do app**
    volta ao padrão. Os 🔒 ficam no fim e não se movem; quando um abre, entra depois dos botões do
-   aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança. A janela
+   aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança; o ⓘ do bloco continua
+   explicando. A janela
    dos blocos no mapa ilustrado segue a mesma ordem.
    No modo desenvolvedor, o Painel (aqui e na janela do mapa) tem também 📋 Roteiro (`ROTEIRO`), um
    atalho depois dos botões abertos; as setas ‹ › não passam por ele.
@@ -392,6 +396,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md).
   ao lado do nome para a cidade anterior e a seguinte, e o link 📋 Ver esta cidade no roteiro (abre o
   roteiro com o trecho e a cidade abertos). Botões lado a lado presos no rodapé: ⚔️ Chefão
   (retrato, nome, "🏆 Vencido · dd/mm/aa" com a data da primeira vitória, descrição e, depois de chegar ou abrir para estudo, o link para a página do chefão) e Fechar. A
+  janela do chefão tem ‹ › no mesmo lugar, para o chefão anterior e o seguinte. A
   aduana e o Tio Sam abrem a mesma janela com o retrato e, quando já dá para avistar, o link para a página da prova.
 - **Zoom** só com dois dedos, Ctrl + roda do mouse ou o gesto de pinça do touchpad (o mouse também
   arrasta). A roda sozinha rola como em qualquer página (o mapa e depois a página). Os alfinetes mantêm o

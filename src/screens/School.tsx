@@ -118,6 +118,7 @@ function LessonRun({ lesson, accent, soundEffects, onExit }: { lesson: Lesson; a
                 <span className="meet-emoji" aria-hidden="true">{item.emoji}</span>
                 <span className="meet-text">
                   <strong>{item.en}</strong>
+                  <span className="ipa muted">{schoolIpa(item.en, accent)}</span>
                   {item.pt !== item.en && <span className="muted">{item.pt}</span>}
                   {schoolSpeech(item.en, accent) !== item.en && <span className="muted">{schoolSpeech(item.en, accent)}</span>}
                 </span>

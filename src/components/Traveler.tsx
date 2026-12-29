@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { db, type PetChoice, type Profile } from '../db/db.ts'
 import { mainPetOf, petBreed, TRAVELERS, travelerOf } from '../game/traveler.ts'
 import { faceTint, petPicture, scenePicture, travelerPicture } from './pictures.ts'
+import ImagePopup from './ImagePopup.tsx'
 import { photoToDataUrl } from './photo.ts'
 
 // The illustrated traveler and pet (developer mode until the illustrated map is released): the
@@ -47,17 +48,24 @@ export function TravelerBadge({ profile }: { profile: Profile }) {
   )
 }
 
-/** The round profile picture of the Home, overlapping the cover, with the pet in a small circle. Tapping it opens the scene. */
+/** The round profile picture of the Home, overlapping the cover, with the pet in a small circle. A tap
+ * opens the learner's own photo big (the traveler's or the pet's), or the scene where there is none. */
 export function HomeAvatar({ profile }: { profile: Profile }) {
-  const [open, setOpen] = useState<'scene' | 'photos' | null>(null)
+  const [open, setOpen] = useState<'photo' | 'petPhoto' | 'scene' | 'photos' | null>(null)
   const traveler = travelerOf(profile)
   const pet = mainPetOf(profile)
   return (
     <>
-      <button type="button" className="home-avatar" aria-label="Ver o seu viajante" onClick={() => setOpen('scene')}
-        style={{ backgroundImage: `url(${profile.photo ?? travelerPicture(traveler, true)})`, backgroundColor: faceTint(travelerPicture(traveler)) }}>
-        {pet && <span className="home-avatar-pet" style={{ backgroundImage: `url(${profile.petPhoto ?? petPicture(pet.file, true)})`, backgroundColor: faceTint(pet.file) }} />}
-      </button>
+      <span className="home-avatars">
+        <button type="button" className="home-avatar" aria-label={profile.photo ? 'Ver a sua foto' : 'Ver o seu viajante'} onClick={() => setOpen(profile.photo ? 'photo' : 'scene')}
+          style={{ backgroundImage: `url(${profile.photo ?? travelerPicture(traveler, true)})`, backgroundColor: faceTint(travelerPicture(traveler)) }} />
+        {pet && <button type="button" className="home-avatar-pet" aria-label={profile.petPhoto ? 'Ver a foto do pet' : 'Ver o seu viajante e o pet'} onClick={() => setOpen(profile.petPhoto ? 'petPhoto' : 'scene')}
+          style={{ backgroundImage: `url(${profile.petPhoto ?? petPicture(pet.file, true)})`, backgroundColor: faceTint(pet.file) }} />}
+      </span>
+      {(open === 'photo' || open === 'petPhoto') && (
+        <ImagePopup src={profile[open]} onClose={() => setOpen(null)}
+          actions={<button type="button" className="button" onClick={() => setOpen('photos')}>📷 Fotos do Início</button>} />
+      )}
       {open === 'scene' && <TravelerScene profile={profile} onPhotos={() => setOpen('photos')} onClose={() => setOpen(null)} />}
       {open === 'photos' && <HomePhotos profile={profile} onClose={() => setOpen(null)} />}
     </>

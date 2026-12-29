@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEven
 import { canSpeak } from '../study/speech.ts'
 import type { Passage } from '../content/types.ts'
 import type { Accent } from '../db/db.ts'
+import { spokenReference } from '../study/spokenReference.ts'
 import AudioPair from './AudioPair.tsx'
 import { OneLine } from './OneLine.tsx'
 
@@ -54,11 +55,11 @@ export default function PassageWindow({ children }: { children: ReactNode }) {
   )
 }
 
-/** "🔊 🐆 📖 Psalm 23:1-4 · Salmos 23:1-4": the voices first, the English in the text's colour, the Portuguese in grey. A long reference shrinks to stay on one line. */
+/** "🔊 🐆 📖 Psalm 23:1-4 · Salmos 23:1-4": the voices first, the English in the text's colour, the Portuguese in grey. The voice reads the text and then the reference. A long reference shrinks to stay on one line. */
 export function PassageReference({ passage, text, accent }: { passage: Passage; text: string; accent: Accent }) {
   return (
     <OneLine className="passage-ref">
-      {canSpeak() && <AudioPair text={text} accent={accent} label="Ouvir a passagem" />}
+      {canSpeak() && <AudioPair text={`${text} ${spokenReference(passage.reference)}`} accent={accent} label="Ouvir a passagem e a referência" />}
       <span><strong>📖 {passage.reference}</strong> <span className="muted">· {passage.referencePt}</span></span>
     </OneLine>
   )

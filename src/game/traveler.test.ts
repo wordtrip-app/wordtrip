@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { faceTint } from '../components/pictures.ts'
-import { copilotNameOf, openTeams, STARTER_TEAM, secondPetNameOf, PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
+import { copilotNameOf, openTeams, STARTER_PET, secondPetNameOf, PET_BREEDS, TRAVELERS, copilotOf, defaultPetName, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, pickPatch, teamKeys } from './traveler.ts'
 
 describe('illustrated traveler', () => {
   it('maps profiles from before the drawings by their emoji', () => {
@@ -68,10 +68,9 @@ describe('teams by trip', () => {
     // French has no team of its own yet.
     expect(openTeams(['fr'])).toEqual(['en', 'es'])
   })
-  it('starts each trip with someone of its own team', () => {
+  it('starts each trip with a pet of its own team', () => {
     for (const trip of ['en', 'es'] as const) {
-      expect(TRAVELERS.find((t) => t.id === STARTER_TEAM[trip].traveler)?.trip).toBe(trip)
-      expect(mainPetOf({ pet: 'dog', petBreed: STARTER_TEAM[trip].petBreed })?.trip).toBe(trip)
+      expect(mainPetOf({ pet: 'dog', petBreed: STARTER_PET[trip] })?.trip).toBe(trip)
     }
   })
 })

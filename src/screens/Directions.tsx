@@ -8,6 +8,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db, getSettings, type Accent } from '../db/db.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
+import AudioPair from '../components/AudioPair.tsx'
+import Flag from '../components/Flag.tsx'
+import { directionsIpa } from '../directions/ipa.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -182,6 +185,11 @@ function WordCard({ q, accent, onAnswer, onNext, last }: { q: WordQ; accent: Acc
         <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Correto!' : `✘ A resposta era "${q.answer}"`}</p>
           <p className="big-prompt school-prompt"><span aria-hidden="true">{q.word.emoji}</span> <strong>{q.word.en}</strong> = {q.word.pt}</p>
+          <div className="ipa-row muted">
+            <AudioPair text={q.word.en} accent={accent} label="Ouvir de novo" />
+            <Flag country={COURSE.accents[accent].flag} />
+            <span className="ipa">{directionsIpa(q.word.en, accent)}</span>
+          </div>
           <div className="sticky-action"><button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button></div>
         </div>
       )}
@@ -260,7 +268,7 @@ function RouteCard({ route, map, listenFirst, accent, onAnswer, onNext, last }: 
       {answered && (
         <div className="reveal" ref={scrollToReveal}>
           <p className={`verdict ${ok ? 'ok' : 'wrong'}`}>{ok ? '✔ Você chegou!' : `✘ O caminho levava até ${map.stations ? `a estação ${target.en}` : `${target.pt} ${target.emoji}`}`}</p>
-          <p className="muted">{route.pt}</p>
+          <p className="muted"><AudioPair text={route.text} accent={accent} label="Ouvir o caminho" /> {route.pt}</p>
           <div className="sticky-action"><button className="button primary" onClick={() => onNext(total)}>{last ? 'Ver resultado' : 'Continuar'}</button></div>
         </div>
       )}

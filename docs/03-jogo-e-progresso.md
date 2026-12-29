@@ -126,7 +126,9 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **2 rounds** de 100 perguntas escritas, sem tradução e sem dica: Round 1 = 50 palavras do A1 +
   50 do A2; Round 2 = 50 do B1 + 50 do B2, misturadas na ordem. Ids `final:1` e `final:2`.
 - **Medalha por round** pela melhor nota (🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%). O **🏆** vem com 70% nos
-  dois rounds (em qualquer ordem): +1.000 ⛽ uma vez e 🗝️ **Chave das Américas** no Mural.
+  dois rounds (em qualquer ordem): +1.000 ⛽ uma vez e 🗝️ **Chave das Américas** no Mural. No
+  cartão do Roteiro, a nota só aparece depois dos **2 rounds terminados**; antes, o round feito mostra
+  só "feito ✓". Round pausado não conta como nota (`roundBest`).
 - **Abertura:** cada round abre com as metas do chefão (todas as palavras dos dois níveis vistas,
   80% 🟡/🟢 e 30% 🟢); aberto uma vez (`settings.openedBosses`) ou já tentado, não fecha. O Round 2
   pede também **50%** no Round 1.

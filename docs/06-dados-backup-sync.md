@@ -29,7 +29,7 @@
 
 | Tabela | Chave | Conteúdo |
 |---|---|---|
-| `profile` | `'me'` | nome, personagem (e viajante desenhado), copiloto, pet (com a raça) e Pet 2, motorhome, cidade de partida, nível declarado, fotos do Início (data URL de 256 px, opcionais) |
+| `profile` | `'me'` | nome, personagem (e viajante desenhado), copiloto, pet (com a raça) e Pet 2, motorhome, cidade de partida, nível declarado, fotos do Início (data URL de 512 px; as antigas, 256, opcionais) |
 | `settings` | `'app'` | meta em cards e minutos, sotaque, vozes, velocidade, pomodoro, modo iniciante, 🧪 avaliação automática (`autoGrade`), recuperação, sons, lembrete do seguro, último backup, recados já mostrados, 📢 avisos lidos (`notices`) e versão das novidades (`newsFrom`), chefões já abertos (`openedBosses`), baralhos do 🕵️ Who am I? escolhidos no mapa (`whoAmIDecks`), ordem dos botões da Autoescola e do Painel escolhida pelo aluno (`blockOrders`; vai no seguro e no Drive), versões de migração (`kmScale`, `numbersTrail`) |
 | `cards` | `senseId#meaning` | card de estudo: FSRS (+ `missed`), modo, sequências, origem, frases vistas |
 | `reviews` | auto | cada resposta de card (inclui erros de prova com `exam: true`); resposta errada leva o tipo em `errorKind` (desde 1.53) e, com ele, `expected` e `typed` (desde 1.66, para os Padrões de erros); com a avaliação automática, `autoGraded` e `openedOptions` (desde 1.59) |
@@ -50,7 +50,7 @@
 | `dictations` | auto | ditados feitos (precisão, trilha) |
 | `favorites` | senseId | sentidos marcados com ⭐ |
 | `struggles` | senseId | palavras marcadas com 🚨 (vão para a Oficina; a marca sai no conserto) |
-| `customizations` | senseId | 🖌️ Funilaria: card marcado (`markedAt`) e o que o aluno mudou (`editedAt` e só os campos diferentes do app: tradução, significado, frases por posição, `extra`, sinônimos, antônimo, formas) |
+| `customizations` | senseId | 🖌️ Funilaria: card marcado (`markedAt`) e o que o aluno mudou (`editedAt` e só os campos diferentes do app: tradução, significado, frases por posição, `extra`, sinônimos, antônimo, formas); `draft` = edição salva como rascunho, ainda fora do card |
 | `recordings` | `senseId#first/#latest` | áudios do aluno (**só no aparelho**) |
 | `cardPictures` | senseId | 📷 imagem do aluno no card, 512×512 (**só no aparelho**) |
 

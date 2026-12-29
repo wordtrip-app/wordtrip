@@ -18,10 +18,14 @@ import { useSeenSenses, type SeenSense } from '../favorites/useSeenSenses.ts'
 import { TOPIC_PT } from '../game/preview.ts'
 import { COURSE } from '../language.ts'
 import { checkBest } from '../study/answer.ts'
+import { POS_PT } from '../study/partsOfSpeech.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { lightOf } from '../study/scheduler.ts'
 import { distractors } from '../study/session.ts'
+import AudioPair from '../components/AudioPair.tsx'
+import BodyshopBrush from '../components/BodyshopBrush.tsx'
+import { OneLine } from '../components/OneLine.tsx'
 import { canSpeak, speak } from '../study/speech.ts'
 
 // ⭐ Favoritos (Painel do motorhome on the home screen): the senses the traveler starred on the card or in the
@@ -204,7 +208,12 @@ function Question({ sense, accent, onAnswer, onNext }: { sense: Sense; accent: A
   const [before, after] = example.text.split('____')
   return (
     <div className="card study">
-      <p className="big-prompt big-prompt-xlong">{before}<span className={`gap${result === null ? '' : result ? ' gap-ok' : ' gap-wrong'}`}>{result === null ? '____' : example.answer}</span>{after}</p>
+      <OneLine className="study-meta">
+        <span className="badge">{sense.kind === 'phrase' ? '💬 frase do dia a dia' : POS_PT[sense.pos]}</span>
+        {example.tense && <span className="badge">{example.tense}</span>}
+        <span className="study-meta-light"><BodyshopBrush senseId={sense.id} inStudy /></span>
+      </OneLine>
+      <p className="big-prompt big-prompt-xlong"><AudioPair text={result === null ? `${before}…${after}` : full} accent={accent} label="Ouvir a frase" />{before}<span className={`gap${result === null ? '' : result ? ' gap-ok' : ' gap-wrong'}`}>{result === null ? '____' : example.answer}</span>{after}</p>
       {example.pt && <p className="pt-line">{example.pt}</p>}
       {result === null ? (
         options ? (

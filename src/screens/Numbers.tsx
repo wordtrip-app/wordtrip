@@ -35,7 +35,7 @@ import { canSpeak, speak, speakWays, secondIcon, secondLabel } from '../study/sp
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { timeUntil } from '../study/when.ts'
 import { waysOf, WAY_WORD } from '../numbers/ways.ts'
-import { COURSE } from '../language.ts'
+import { COURSE, ONE_ACCENT } from '../language.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
@@ -491,14 +491,16 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
           </div>
           <div className="ipa-row muted">
             <AudioPair label="Ouvir a resposta" say={(slow) => speakWays(exercise.words, accent, slow)} />
-            <Flag country={accent} />
+            <Flag country={COURSE.accents[accent].flag} />
             {ipa && <span className="ipa">/{ipa}/</span>}
           </div>
-          <div className="ipa-row muted">
-            <AudioPair label="Ouvir a outra pronúncia" say={(slow) => speakWays(exercise.words, other, slow)} />
-            <Flag country={other} />
-            {otherIpa && <span className="ipa">/{otherIpa}/</span>}
-          </div>
+          {!ONE_ACCENT && (
+            <div className="ipa-row muted">
+              <AudioPair label="Ouvir a outra pronúncia" say={(slow) => speakWays(exercise.words, other, slow)} />
+              <Flag country={COURSE.accents[other].flag} />
+              {otherIpa && <span className="ipa">/{otherIpa}/</span>}
+            </div>
+          )}
           {exercise.tip && <p className="muted">💡 {exercise.tip}</p>}
           {exercise.guide && <ConversionGuide id={exercise.guide} />}
           {autoRated && (

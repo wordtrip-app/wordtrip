@@ -24,10 +24,8 @@ export type TeamTrip = 'en' | 'es'
 export const openTeams = (started: LanguageCode[]): TeamTrip[] =>
   (['en', 'es'] as const).filter((trip) => started.includes(trip) || started.includes('fr') || started.includes('it'))
 
-/** Who travels before the learner picks: someone of the trip's own team. */
-export const STARTER_TEAM: Record<LanguageCode, Pick<Profile, 'traveler' | 'petBreed'>> = {
-  en: { traveler: 1 }, es: { traveler: 3, petBreed: 'yorkshire' }, fr: { traveler: 1 }, it: { traveler: 1 },
-}
+/** The pet already on board in the first setup, from the trip's own team (undefined = the plain dog). */
+export const STARTER_PET: Record<LanguageCode, Profile['petBreed']> = { en: undefined, es: 'yorkshire', fr: undefined, it: undefined }
 
 /**
  * The illustrated travelers (developer mode until the map is released). Each has a default name,

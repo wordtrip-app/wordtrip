@@ -21,6 +21,7 @@
 /* 16px: a smaller field makes the iPhone zoom the page. */
 .imap-sim .imap-sim-number { flex: none; width: 44px; box-sizing: border-box; margin-right: -4px; padding: 3px 4px; border: 1px solid #d8ccb4; border-radius: 8px; background: #fff; color: var(--imap-ink); font-size: 16px; text-align: center; appearance: textfield; }
 .imap-sim-number::-webkit-inner-spin-button { display: none; }
+.imap-sim .imap-step { margin: 0; flex: none; }
 .imap-sim-customs { flex: none; white-space: nowrap; }
 .imap-sim-customs[aria-pressed="true"] { border-color: var(--imap-teal); }
 .imap-reset { border: 1px solid #d8ccb4; background: #fff; border-radius: 999px; padding: 0 8px; cursor: pointer; }
@@ -97,7 +98,7 @@
 .imap-title-row { display: flex; align-items: center; gap: 8px; }
 .imap-title-row h2 { flex: 1; }
 .imap-step { display: flex; gap: 4px; margin-top: 10px; }
-.imap-step button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e6dcc8; background: #fff; color: var(--imap-teal); font-size: 20px; line-height: 1; cursor: pointer; }
+.imap-step button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e6dcc8; background: #fff; color: var(--imap-teal); display: grid; place-items: center; padding: 0; cursor: pointer; }
 .imap-step button:disabled { opacity: .3; cursor: default; }
 
 /* Grey until the map's first city opens for study; the note sits under the map, not over it. */

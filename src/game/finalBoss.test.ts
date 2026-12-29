@@ -5,7 +5,7 @@ import type { BossAttempt } from '../db/db.ts'
 import { testFuel } from './bossBonus.ts'
 import { customsId } from './customs.ts'
 import {
-  FINAL_FUEL, FINAL_ROUNDS, finalFuel, finalRoundId, finalTrophy, finalTrophyAt, lockedSenses, makeFinalQuestions, pauseAt, resumableTry, resumeQuestions, roundSenses, roundState,
+  FINAL_FUEL, FINAL_ROUNDS, finalFuel, finalRoundId, finalTrophy, finalTrophyAt, lockedSenses, makeFinalQuestions, pauseAt, resumableTry, resumeQuestions, roundBest, roundSenses, roundState,
 } from './finalBoss.ts'
 
 const now = new Date(2026, 11, 11, 15, 0)
@@ -55,6 +55,8 @@ describe('Final Boss (🏆 Chefão Final)', () => {
   it('resumes a paused try within 24 h of its start', () => {
     const paused = tryOf(1, hours(-5), 30, { unfinished: true, paused: true, answered: 50, senseIds: ['a', 'b'] })
     expect(resumableTry(1, [paused], now)).toBe(paused)
+    // Its first half is not a score yet: showing it would spoil the result.
+    expect(roundBest(1, [paused])).toBeUndefined()
     expect(roundState(round1, [customsB2, paused], true, now).kind).toBe('resume')
     expect(resumableTry(1, [{ ...paused, at: hours(-25) }], now)).toBeUndefined()
     expect(resumableTry(1, [{ ...paused, paused: false }], now)).toBeUndefined()

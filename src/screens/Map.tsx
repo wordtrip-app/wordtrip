@@ -403,6 +403,8 @@ function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorh
 /** 🏆 The Final Boss, after the B2 customs: two rounds, a medal for each, the 🏆 with gold in both. */
 function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locked: boolean; motorhome?: string }) {
   const status = locked || !finalReached(bosses) ? 'ahead' : finalTrophy(bosses) ? 'done' : 'current'
+  // The grades wait for both rounds, so the first one doesn't spoil the end.
+  const bothDone = FINAL_ROUNDS.every((r) => roundBest(r.n, bosses) !== undefined)
   // Folds to its name and character, like the cities; it starts open only while it is the next stop.
   const [open, setOpen] = useState(status === 'current')
   return (
@@ -421,7 +423,7 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)
-              return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best !== undefined ? `${medalFor(best)} ${best}%` : 'ainda não feito'}</p>
+              return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best === undefined ? 'ainda não feito' : bothDone ? `${medalFor(best)} ${best}%` : 'feito ✓ (a nota aparece depois dos 2 rounds)'}</p>
             })}
             {status === 'done' && <p className="muted">🗝️ {TROPHY} no Mural</p>}
             <Link className={`button ${status === 'current' ? 'primary trail-boss-button' : ''}`} to="/chefao-final">{status === 'current' ? '🏆 Enfrentar o Chefão Final' : '🔁 Refazer os rounds'}</Link>

@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom'
 import MoreText from '../components/MoreText.tsx'
 import { useFitTitle } from '../components/fitTitle.ts'
 import ImagePopup from '../components/ImagePopup.tsx'
+import { useFlick } from '../components/useFlick.ts'
 import { familyPhoto, faceTint, petPicture, travelerPicture } from '../components/pictures.ts'
 import { db } from '../db/db.ts'
 import { useStartedLanguages } from '../db/useStartedLanguages.ts'
+import { useOneTeamOnly } from '../devTeam.ts'
 import { openTeams, PET_BREEDS, pickPatch, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type TeamTrip, type Traveler } from '../game/traveler.ts'
 import './IllustratedMap.css'
 
@@ -25,11 +27,14 @@ const asPet = (p: PetBreed): Character => ({ key: p.id, name: p.name, sub: p.bre
 const TRAVELERS_GROUPED = [...TRAVELERS.filter((t) => t.character === 'male'), ...TRAVELERS.filter((t) => t.character === 'female')]
 const PETS_GROUPED = [...PET_BREEDS.filter((p) => p.kind === 'dog'), ...PET_BREEDS.filter((p) => p.kind === 'cat')]
 
+const ONE_TEAM_NOTE = '🧪 Mostrando só a turma deste idioma (Ajustes → modo desenvolvedor).'
+
 /** The team that waits for its trip, by the country where the trip ends. */
 const TRIP_TO: Record<TeamTrip, string> = { en: 'para os EUA', es: 'para a Espanha' }
 
 export default function Characters() {
   const started = useStartedLanguages()
+  const oneTeam = useOneTeamOnly()
   const trips = openTeams(started ?? [])
   const travelers = TRAVELERS_GROUPED.filter((t) => trips.includes(t.trip))
   const pets = PETS_GROUPED.filter((p) => trips.includes(p.trip))
@@ -58,6 +63,7 @@ export default function Characters() {
         <p className="page-cover-title" ref={titleLine}><small>⚙️ Ajustes ·</small><strong>👥 Conhecer os personagens</strong></p>
       </div>
       <p className="muted">Toque num personagem para conhecer a história dele. Para escolher os seus, use 🎮 Escolher.</p>
+      {oneTeam && <p className="muted small-note">{ONE_TEAM_NOTE}</p>}
       <h2>Viajantes</h2>
       <div className="character-grid">{travelers.map((t) => tile(asTraveler(t)))}</div>
       <h2>Pets</h2>
@@ -130,12 +136,14 @@ export function CharactersPick() {
  * The 🎮 Escolher picker: the bar Motorista | Copiloto | Pet 1 | Pet 2 and, under it, a carousel of
  * the characters for the seat open (the last card is "Nenhum"), with the button and the story of the
  * one in the middle. It fits a phone screen without scrolling. Used by the page and by
- * the first setup (which keeps a draft until the end).
+ * the first setup (which keeps a draft until the end, and starts with nobody at the wheel: the
+ * learner has to pick the driver before the other seats).
  */
-export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (patch: Partial<TeamDraft>) => unknown }) {
+export function TeamPicker({ team, noDriver = false, onChange }: { team: TeamDraft; noDriver?: boolean; onChange: (patch: Partial<TeamDraft>) => unknown }) {
   const [slot, setSlot] = useState<TeamSlot>('driver')
+  const oneTeam = useOneTeamOnly()
   const started = useStartedLanguages()
-  const now = teamKeys(team)
+  const now = { ...teamKeys(team), ...(noDriver ? { driver: undefined } : {}) }
   const isPet = slot === 'pet1' || slot === 'pet2'
   // The other slot of the same kind is taken: its character leaves this carousel.
   const other = { driver: now.copilot, copilot: now.driver, pet1: now.pet2, pet2: now.pet1 }[slot]
@@ -154,11 +162,12 @@ export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (pat
 
   return (
     <>
+      {oneTeam && <p className="muted small-note">{ONE_TEAM_NOTE}</p>}
       <div className="pick-slots" role="tablist">
         {SLOTS.map(({ slot: s, label }) => {
           const who = now[s]
           const c = who ? (s === 'pet1' || s === 'pet2' ? asPet(PET_BREEDS.find((p) => p.id === who)!) : asTraveler(TRAVELERS.find((t) => `t${t.id}` === who)!)) : null
-          const off = s === 'pet2' && !now.pet1
+          const off = (s === 'pet2' && !now.pet1) || (s !== 'driver' && noDriver)
           return (
             <button key={s} type="button" role="tab" aria-selected={s === slot} disabled={off} className={`pick-slot${s === slot ? ' on' : ''}`} onClick={() => setSlot(s)}>
               {c ? <img src={c.face} style={{ background: faceTint(c.face) }} alt="" /> : <span className="pick-empty">＋</span>}
@@ -168,7 +177,7 @@ export function TeamPicker({ team, onChange }: { team: TeamDraft; onChange: (pat
         })}
       </div>
       <p className="muted pick-hint">
-        {slot === 'driver' ? 'Deslize e escolha quem dirige: é a sua foto no app.'
+        {noDriver ? 'Deslize e toque em ✓ Escolher: a viagem precisa de um motorista.' : slot === 'driver' ? 'Deslize e escolha quem dirige: é a sua foto no app.'
           : slot === 'copilot' ? 'Quem vai do seu lado? O copiloto aparece nas fotos da viagem.'
           : slot === 'pet1' ? 'O Pet 1 aparece com você na foto de perfil.'
           : 'O Pet 2 vai junto nas fotos da viagem.'}
@@ -184,7 +193,13 @@ function Carousel({ options, current, nobody, onChoose }: { options: Character[]
   // An empty seat opens on the first character, not on "Nenhum" at the end.
   const start = current ? Math.max(0, options.findIndex((c) => c.key === current)) : 0
   const [focus, setFocus] = useState(start)
-  const itemWidth = () => (track.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1
+  // The exact width (offsetWidth rounds it, and the error would add up along the row).
+  const itemWidth = () => {
+    const cards = track.current?.children
+    if (!cards?.length) return 1
+    const [first, last] = [cards[0] as HTMLElement, cards[cards.length - 1] as HTMLElement]
+    return cards.length > 1 ? (last.offsetLeft - first.offsetLeft) / (cards.length - 1) : first.offsetWidth
+  }
   const go = (i: number) => {
     const target = (i + options.length) % options.length
     // A step glides; the jump from the last back to the first (or the other way) is instant.
@@ -194,18 +209,19 @@ function Carousel({ options, current, nobody, onChoose }: { options: Character[]
   // Open on whoever sits in the slot now (focus already starts there).
   useEffect(() => {
     const el = track.current
-    if (el) el.scrollLeft = start * ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0)
+    if (el) el.scrollLeft = start * itemWidth()
   }, [start])
+  const flick = useFlick(track, options.length, itemWidth)
   const c = options[focus]
   const chosen = c?.key === current
   return (
     <>
       <div className="pick-stage">
         <button type="button" className="pick-arrow left" aria-label="Anterior" onClick={() => go(focus - 1)}>‹</button>
-        <div className="pick-track" ref={track} onScroll={(e) => setFocus(Math.min(options.length - 1, Math.round(e.currentTarget.scrollLeft / itemWidth())))}>
+        <div className="pick-track" ref={track} {...flick} onScroll={(e) => setFocus(Math.min(options.length - 1, Math.round(e.currentTarget.scrollLeft / itemWidth())))}>
           {options.map((o, i) => (
             <div key={o.key} className={`pick-card${i === focus ? ' focus' : ''}${o.key === current ? ' chosen' : ''}`} onClick={() => go(i)}>
-              {o.body ? <img src={o.body} alt="" /> : <span className="pick-nobody">{o.name}</span>}
+              {o.body ? <img src={o.body} alt="" draggable={false} /> : <span className="pick-nobody">{o.name}</span>}
             </div>
           ))}
         </div>

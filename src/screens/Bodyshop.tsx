@@ -53,7 +53,7 @@ export default function Bodyshop() {
           : (
             <ul className="favorite-list">
               {marked.map(({ sense, row }) => (
-                <WordRow key={sense.id} sense={sense} light={lights.get(sense.id)} side={row.markedAt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} />
+                <WordRow key={sense.id} sense={sense} light={lights.get(sense.id)} side={<>{row.draft && <span className="bodyshop-tag">📝 rascunho</span>} {row.markedAt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</>} />
               ))}
             </ul>
           )}
@@ -69,7 +69,7 @@ export default function Bodyshop() {
             </summary>
             <ul className="favorite-list">
               {[...group.items].sort((a, b) => a.sense.lemma.localeCompare(b.sense.lemma, 'en')).map(({ sense, row }) => (
-                <WordRow key={sense.id} sense={sense} light={lights.get(sense.id)} side={<span className="bodyshop-tag">{changeTags(row, pictures.includes(row.senseId))}</span>} />
+                <WordRow key={sense.id} sense={sense} light={lights.get(sense.id)} side={<span className="bodyshop-tag">{[row.draft ? '📝 rascunho' : '', changeTags(row, pictures.includes(row.senseId))].filter(Boolean).join(' · ')}</span>} />
               ))}
             </ul>
           </details>

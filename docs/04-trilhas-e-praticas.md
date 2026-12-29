@@ -26,7 +26,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   até a **prova da CNH**. Os outros níveis já começam com a CNH.
 - **10 aulas iniciais:** alfabeto, cumprimentos, números, pronomes e verbo *to be*, cores, família,
   casa e objetos, comida, tempo (dias e meses), perguntas. Cada item = inglês + português + emoji,
-  com IPA dos dois sotaques (`school/ipa.ts`). Aula = "conheça as palavras" (ouvir e repetir) +
+  com IPA dos dois sotaques (`school/ipa.ts`), que aparece também na lista "conheça as palavras". Aula = "conheça as palavras" (ouvir e repetir) +
   quiz de múltipla escolha (ver em português → escolher o inglês; ver o inglês → escolher o
   português; ouvir → escolher). Aula passa com **80%**, repetível à vontade.
 - **CNH:** 30 perguntas de todas as aulas, 70%, regras de tentativa iguais às do chefão. Com a CNH
@@ -86,6 +86,8 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   aonde elas levam, saindo do 📍) e **⚔️ mini chefão** (14 palavras + 6 caminhos, 70%). O mini
   chefão só aparece depois de **16 respostas de treino** no desafio (uma rodada de cada, contadas no
   `practiceLog`, `bossReady`); vencido, fica sempre disponível.
+- Depois da resposta, a palavra mostra a **IPA** do sotaque (`directions/ipa.ts`, nos 4 idiomas) e 🔊 🐢;
+  no Siga o caminho, 🔊 🐢 ficam ao lado da tradução do trajeto.
 - Aberta desde o início (útil para quem vai viajar logo).
 
 ## 🕵️ Who am I? (`src/whoami/`, conteúdo em `content/en/whoami/`, tela `WhoAmI`, `/who-am-i`)
@@ -301,7 +303,11 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   classe (`suggestSentences`; pula a frase em que a forma é outra palavra, como left = esquerda);
   significado e tradução dele, com 🔎 Wiktionary e 🌐 Google Tradutor; **⚓ âncora** (a mesma da
   Oficina e da ⚓ Minhas âncoras, mostrada no card nas revisões); Mais sobre a palavra (formas do
-  verbo, sinônimos, antônimo). "↺ Voltar o card inteiro ao original" refaz o rascunho (falta salvar).
+  verbo, sinônimos, antônimo). "↺ Voltar o card inteiro ao original" pede confirmação em 2 passos
+  (`TwoStepButton`) e falta salvar.
+- **📝 Salvar rascunho** guarda a edição pela metade (`customizations.draft`) sem mudar o card, que
+  só muda com **💾 Salvar no card**. Ao reabrir, a edição volta como estava; a lista mostra "📝
+  rascunho". Salvar no card apaga o rascunho.
 - **Como guarda** (`customizations`, docs/06): só os campos que diferem do app (`customizationFrom`).
   O conteúdo nunca muda: a versão do aluno é uma camada por cima (`overlay.ts`, aplicada na memória
   ao abrir o app e a cada mudança da tabela, inclusive seguro e sync). Correção futura do app num
@@ -346,7 +352,8 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   fechado, mostra o resumo ao lado do título): **nível** (trechos com cards vistos), **semáforo**
   (🔴🟡🟢), **tema** (`TOPIC_PT`; palavras próprias não têm tema e saem com ele ligado) e
   **🧭 Origem**: 🗺️ Mapa, 🏪 Lojinha por tema comprado (níveis juntos: Saúde 1–4 = "Saúde",
-  `packTheme`), 🃏 Coringas, 🧤 Porta-luvas (🔖 Achados, 🛣️ Passeios) e 📻 Rádio por gênero. Só
+  `packTheme`), 🃏 Coringas, 🧤 Porta-luvas (🔖 Achados, 🛣️ Passeios), 📻 Rádio por gênero e
+  🖌️ Funilaria (cards que o aluno editou ou em que pôs imagem). Só
   aparece o que tem card visto. Cada opção mostra quantos cards passam com os outros filtros.
 - O **nível** é o trecho do mapa: com ele ligado, cards de outras origens só entram se a origem
   deles estiver escolhida. Uma palavra 📍 do mapa que está numa música ou nas Coringas tem as duas
@@ -354,7 +361,8 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 - **Cota por origem** (`splitQuota`): a quantidade é dividida por igual entre os grupos de origem
   presentes (mapa, lojinha, Coringas, Porta-luvas, Rádio); grupo com menos cards que a sua parte
   entra inteiro e a sobra vai para os outros (20 com 300 / 50 / 4 → 8 / 8 / 4). Card com várias
-  origens é sorteado no grupo menos comum (Rádio antes do mapa).
+  origens é sorteado no grupo menos comum (Rádio antes do mapa). A Funilaria só tem cota própria
+  quando é a única origem do card no filtro.
 - Chave **🔧 Só palavras consertadas na Oficina** (aparece quando há alguma; `?oficina=1` na URL,
   que a Oficina usa no botão de treino).
 - Quantidade de 10 a 50 (padrão 20, `RoundSize`). Os cards são **sorteados ao começar** e vêm
@@ -370,7 +378,8 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   trilhas (aulas, cores, Direções, num grupo próprio); lista por tema em ordem alfabética com
   pronúncia e tradução; tocar abre o card só para consulta (`/card/:id`).
 - **🎯 Treinar favoritos:** frases para completar (quantidade escolhida, filtro "só 🔴"); "💡 Ver
-  opções" troca a digitação por 4 alternativas sem penalidade. Não mexe no FSRS. Palavras das
+  opções" troca a digitação por 4 alternativas sem penalidade. 🔊 🐢 no começo da frase (pausa na
+  lacuna antes de responder), pílula do tempo verbal e 🖌️ num canto fixo. Não mexe no FSRS. Palavras das
   trilhas não entram no treino (não têm frases).
 
 ## 📓 Diário de bordo, Passeios e Dicionário
@@ -522,7 +531,8 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   - **Versos:** cada linha cantada vira um verso numerado; rótulos como "[Chorus]" e linhas vazias
     saem; repetidos (ignorando maiúsculas e pontuação) viram um só, com "×N".
   - **Escolha:** barra fina fixa no topo ("N cards · faltam M · ❓ Ajuda", que abre o retrátil
-    "Como usar"), link "‹ Voltar à letra", ⓘ no título e botões fixos embaixo **💾 Salvar rascunho**
+    "Como usar"), link "‹ Voltar à letra" (as escolhas ficam; separar de novo
+    uma letra mudada pergunta antes), ⓘ no título e botões fixos embaixo **💾 Salvar rascunho**
     e **✔ Confirmar**. O aluno marca versos e toca nas palavras; tocar na vizinha junta uma
     expressão. O app marca de início **10 sugestões** (`suggestions`, `bestSuggestions`): no máximo
     uma por verso, a primeira palavra que o dicionário conhece e que o app não ensina (nem rota nem
@@ -539,10 +549,12 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
     **✏️ Montar o card completo** troca os campos rápidos pelo **esqueleto do card** (o mesmo do
     Diário, `CardSkeleton` com `lockFirst`): o verso fica como 1ª frase, com a lacuna e a tradução
     dele, e dá para pôr mais 2 frases, IPA, formas do verbo, sinônimo e antônimo (`SongPick.extra`);
-    "Fechar o esqueleto" volta aos campos rápidos. O aviso
+    embaixo ficam **💾 Salvar** (guarda o rascunho da música), **▴ Recolher / ▾ Abrir** (fecha o esqueleto
+    sem perder nada) e **↻ Resetar original** (volta ao começo, com confirmação em 2 passos). O aviso
     de significado faltando **só aparece ao tocar em Confirmar**: a tela rola até o primeiro, o verso
     e o campo ficam com contorno vermelho e o alerta "N palavras sem significado · Próxima ›" tem ✕
-    para fechar; tentar de novo sem corrigir repete. **Rascunho** (`saveSongDraft`): guarda a tela
+    para fechar; tentar de novo sem corrigir repete. **Rascunho** (`saveSongDraft`): também na
+    primeira tela (bastam artista e título) e **sem sair da página**; guarda a tela
     inteira em `detours.song.draft` (sem cards, fora das estações), listado em "📝 Rascunhos" na
     página do Rádio (`/radio/nova?rascunho=<id>`); ao confirmar, o rascunho vira a música e é
     apagado. Sair sem salvar nem confirmar pede confirmação. Lacuna = o próprio verso, com a
