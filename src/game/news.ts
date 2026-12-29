@@ -41,6 +41,7 @@ export const NEWS: NewsItem[] = [
     action: { label: 'Abrir a Funilaria', to: '/funilaria' } },
   { id: 'whoami-picture', version: '1.266', icon: '📷', title: 'Sua imagem nas cartas do jogo',
     text: 'No 🕵️ jogo de adivinhar, vire a carta e coloque uma foto que ajude a memorizar. Ela nunca aparece durante as pistas.' },
+  { id: 'boss-medals', version: '1.268', icon: '🥈', title: 'A viagem anda com prata e bronze', text: 'Com 50% no chefão a viagem segue até a Aduana; com 30%, no máximo 2 cidades. O 🏆 continua em 70%, e o próximo trecho pede 🏆 em todas as cidades.', action: { label: 'Ver no roteiro ›', to: '/mapa' } },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

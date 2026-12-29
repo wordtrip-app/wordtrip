@@ -38,7 +38,7 @@ describe('Final Boss (🏆 Chefão Final)', () => {
     expect(wait.kind).toBe('wait')
     if (wait.kind === 'wait') expect(wait.until).toEqual(new Date(2026, 11, 12))
     expect(roundState(round1, [customsB2, tryOf(1, hours(-2), 20)], true, now)).toEqual({ kind: 'open', triesLeft: 1 })
-    expect(roundState(round1, [customsB2, tryOf(1, hours(-2), 20), tryOf(1, hours(-1), 40)], true, now)).toEqual({ kind: 'open', triesLeft: null })
+    expect(roundState(round1, [customsB2, tryOf(1, hours(-2), 20), tryOf(1, hours(-1), 50)], true, now)).toEqual({ kind: 'open', triesLeft: null })
   })
 
   it('gives the 🏆 and its ⛽ only with 70% in both rounds', () => {

@@ -52,9 +52,11 @@ describe('boss rules', () => {
 })
 
 describe('unlockedPhaseIds', () => {
-  it('opens cities up to the first boss not beaten', () => {
+  it('opens cities up to the first boss without a medal', () => {
     expect([...unlockedPhaseIds(cities, [])]).toEqual(['en:a1:01'])
-    expect([...unlockedPhaseIds(cities, [attempt('en:a1:01', true), attempt('en:a1:02', false)])]).toEqual(['en:a1:01', 'en:a1:02'])
+    expect([...unlockedPhaseIds(cities, [attempt('en:a1:01', true), { ...attempt('en:a1:02', false), correct: 5 }])]).toEqual(['en:a1:01', 'en:a1:02'])
+    // 10 of 20 is a 🥈: the trip goes on.
+    expect([...unlockedPhaseIds(cities, [attempt('en:a1:01', true), attempt('en:a1:02', false)])]).toEqual(['en:a1:01', 'en:a1:02', 'en:a1:03'])
   })
 })
 

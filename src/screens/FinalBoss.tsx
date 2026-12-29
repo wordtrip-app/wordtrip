@@ -191,7 +191,7 @@ export default function FinalBoss() {
           ))}
         </div>
         <ul>
-          <li>Cada round tem {FINAL_PER_LEVEL} palavras de cada nível. Medalha por round: 🥉 abaixo de 40%, 🥈 de 40% a 69%, 🥇 70% ou mais.</li>
+          <li>Cada round tem {FINAL_PER_LEVEL} palavras de cada nível. Medalha por round: 🥇 70% ou mais, 🥈 de 50% a 69%, 🥉 de 30% a 49%.</li>
           <li>O Round 2 abre com {FINAL_ROUND2_FROM}% ou mais no Round 1. O 🏆 vem com 70% nos dois.</li>
           <li>{FINAL_TRIES_PER_DAY} tentativas por round por dia. Depois da 🥈 no round, fica livre para buscar o ouro.</li>
           <li>Na metade, dá para pausar e continuar depois (até {FINAL_LOCK_HOURS} horas do começo do round).</li>

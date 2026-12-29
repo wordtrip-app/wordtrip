@@ -3,6 +3,7 @@
 
 import type { Cefr } from '../content/types.ts'
 import type { CityStatus } from './progress.ts'
+import type { RoadStop } from './road.ts'
 import type { Notice } from './notices.ts'
 import { HAND_ROUTE, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView, type PanoramaLeg, type Point } from '../content/illustratedMap.ts'
 
@@ -11,7 +12,7 @@ export const LAST_CITY = 80
 /** Where the trip stands, in city numbers (1 = home city … 80 = the last one). */
 export interface TripOnMap {
   beaten: ReadonlySet<number>
-  /** The city where the motorhome is; null while it waits at a customs or after the last city. */
+  /** The city where the motorhome is (at the half of a leg, the city it stopped after); null while it waits at a customs or after the last city. */
   current: number | null
   /** The leg whose customs the motorhome is waiting at. */
   atCustoms: Cefr | null
@@ -21,30 +22,35 @@ export interface TripOnMap {
   studyOpen: ReadonlySet<number>
   /** Cities skipped by a placement test: behind the motorhome, with the boss still waiting. */
   released?: ReadonlySet<number>
+  /** Cities behind the motorhome with only a 🥈 or 🥉: the boss still waits for the 🏆. */
+  pending?: ReadonlySet<number>
 }
 
-/** Reads the map's view of the trip from the city statuses of routeProgress (in route order). */
-export function tripOnMap(statuses: readonly CityStatus[], customsDone: ReadonlySet<Cefr>, finalDone: boolean): TripOnMap {
+/** Reads the map's view of the trip from the city statuses of routeProgress (in route order) and where the road stops. */
+export function tripOnMap(statuses: readonly CityStatus[], customsDone: ReadonlySet<Cefr>, finalDone: boolean, stop?: RoadStop): TripOnMap {
   const beaten = new Set<number>()
   const studyOpen = new Set<number>()
   const released = new Set<number>()
+  const pending = new Set<number>()
   let current: number | null = null
   statuses.forEach((s, i) => {
     if (s === 'done') beaten.add(i + 1)
+    else if (s === 'pending') pending.add(i + 1)
     else if (s === 'released') released.add(i + 1)
     else if (s === 'open' || s === 'early') studyOpen.add(i + 1)
     else if (s === 'current' && current === null) current = i + 1
   })
-  let atCustoms: Cefr | null = null
-  if (current === null) {
+  let atCustoms: Cefr | null = stop?.kind === 'customs' ? stop.cefr : null
+  if (stop?.kind === 'half') current = stop.after.number
+  if (current === null && !stop) {
     const waiting = PANORAMA_LEGS.find((leg) => (beaten.has(leg.last) || released.has(leg.last)) && !customsDone.has(leg.cefr))
     atCustoms = waiting?.cefr ?? null
   }
-  return { beaten, current, atCustoms, customsDone, finalDone, studyOpen, released }
+  return { beaten, current, atCustoms, customsDone, finalDone, studyOpen, released, pending }
 }
 
-/** Whether the motorhome already went past this city: its boss was beaten or a placement test skipped it. */
-export const isBehind = (n: number, trip: TripOnMap): boolean => trip.beaten.has(n) || !!trip.released?.has(n)
+/** Whether the motorhome already went past this city: its boss gave a medal or a placement test skipped it. */
+export const isBehind = (n: number, trip: TripOnMap): boolean => trip.beaten.has(n) || !!trip.released?.has(n) || !!trip.pending?.has(n)
 
 /** The first city not behind yet: where the reveal window starts. */
 export function frontier(trip: TripOnMap): number {

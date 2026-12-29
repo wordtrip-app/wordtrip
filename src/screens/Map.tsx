@@ -11,7 +11,7 @@ import { achievementCard } from '../share/cards.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { trailBadges } from '../game/trailBosses.ts'
 import { rivalBadges } from '../workshop/rival.ts'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { TravelerBadge } from '../components/Traveler.tsx'
 import { Link, useLocation } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
@@ -25,7 +25,7 @@ import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
-import { bestPct, medalFor } from '../game/testStats.ts'
+import { bestPct, medalFor, PASS_FROM, SILVER_FROM } from '../game/testStats.ts'
 import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, roundBest } from '../game/finalBoss.ts'
 import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
@@ -45,7 +45,8 @@ import ImagePopup from '../components/ImagePopup.tsx'
 import { cityPicture } from '../components/pictures.ts'
 import { pictureLook, tripOnMap, type Look } from '../game/illustratedMap.ts'
 import { CUSTOMS_OFFICERS, FINAL_BOSS, STORIES, type CityStory } from '../content/stories.ts'
-import { CUSTOMS_QUESTIONS, customsId, customsPassed, customsStatus, pendingCustoms } from '../game/customs.ts'
+import { CUSTOMS_QUESTIONS, customsId } from '../game/customs.ts'
+import { BRONZE_RULE, cityNames, customsCrossed, customsStatus, nextMedalText, pendingCities, roadOf, type BossMedal, type Road } from '../game/road.ts'
 import { bossFuelFor } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
 import type { Cefr, City, Pack } from '../content/types.ts'
@@ -92,6 +93,14 @@ function useScrollToCurrent(target?: string, prize?: string) {
 const useRoteiroTarget = () => (useLocation().state as RoteiroTarget | null) ?? {}
 const useTargetCity = () => useRoteiroTarget().city
 
+/** Scrolls the trail to a city (its leg may be folded). */
+function showCity(city: City) {
+  const stop = document.querySelector(`[data-city="${city.phaseId}"]`)
+  const leg = stop?.closest('details')
+  if (leg) leg.open = true
+  stop?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
 function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> }) {
   const { city: target, postcard, stamp } = useRoteiroTarget()
   useScrollToCurrent(target, postcard ?? stamp)
@@ -104,13 +113,16 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
   const dev = useDevMode()
   const traveler = useShareTraveler()
-  const mapTrip = tripOnMap(progress.map((p) => p.status), customsPassed(bosses), finalTrophy(bosses))
+  const road = roadOf(route, bosses)
+  const mapTrip = tripOnMap(progress.map((p) => p.status), customsCrossed(route, bosses), finalTrophy(bosses), road.stop)
+  const blocker = road.stop.kind === 'city' || road.stop.kind === 'customs' ? road.stop.blockedBy : undefined
+  // The next leg opened only to its half (🥈 at the customs): the gate stands after this city.
+  const half = !locked && road.closedFrom < route.length && route[road.closedFrom].cefr === route[road.closedFrom - 1].cefr ? route[road.closedFrom - 1] : undefined
   const magnets = packs.filter((p) => beatenAt.has(packBossId(p.id)))
   const wonAt = (p: Pack) => beatenAt.get(packBossId(p.id))!
   const legs = LEGS.map((leg) => ({ leg, stops: progress.filter((p) => p.city.cefr === leg.cefr) }))
   const upgrades = upgradesEarned(legs.map((l) => l.stops.map((p) => p.city)), bosses)
-  const currentCity = progress.find((p) => p.status === 'current')?.city
-  const currentLeg = LEGS.find((l) => l.cefr === (currentCity?.cefr ?? pendingCustoms(route, bosses) ?? 'B2')) ?? LEGS[0]
+  const currentLeg = LEGS.find((l) => l.cefr === route[roadOf(route, bosses).last].cefr) ?? LEGS[0]
   const showAsLocked = (p: CityProgress) => (locked ? { ...p, status: 'ahead' as const, bossReady: false } : p)
   const claimed = rewards.filter((r) => r.claimedAt)
   const trophyAt = finalTrophyAt(bosses)
@@ -127,7 +139,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       {muralCount > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
-      <MoreText>De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até {COURSE.destination}: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. A próxima cidade já abre para estudo antes disso: basta ver todas as palavras e deixar {Math.round(BOSS_READY_SHARE * 100)}% amarelas ou verdes. Dá para estudar até {STUDY_AHEAD_LIMIT} cidades à frente do motorhome, e os chefões seguem em ordem.</MoreText>
+      <MoreText>De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até {COURSE.destination}: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. A próxima cidade já abre para estudo antes disso: basta ver todas as palavras e deixar {Math.round(BOSS_READY_SHARE * 100)}% amarelas ou verdes. Dá para estudar até {STUDY_AHEAD_LIMIT} cidades à frente do motorhome, e os chefões seguem em ordem. Com 🏆 (70%) a cidade está vencida; com 🥈 (50%) a viagem segue até a Aduana e, com 🥉 (30%), no máximo 2 cidades. O próximo trecho só abre com 🏆 em todas.</MoreText>
       {locked && (
         <div className="card school-gate">
           <h2>🚧 Estrada fechada para quem ainda não tem CNH</h2>
@@ -147,20 +159,24 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       )}
       {legs.map(({ leg, stops }, i) => {
         const done = stops.filter((p) => p.status === 'done').length
+        const waiting = pendingCities(stops.map((p) => p.city), road).length
         const trail = (
           <ol className="trail">
             {stops.map((p) => (
-              <CityStop key={p.city.phaseId} p={showAsLocked(p)} look={locked ? 'locked' : pictureLook(route.indexOf(p.city) + 1, 'city', mapTrip)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
+              <Fragment key={p.city.phaseId}>
+              <CityStop p={showAsLocked(p)} look={locked ? 'locked' : pictureLook(route.indexOf(p.city) + 1, 'city', mapTrip)} bosses={bosses} now={now} reward={rewards.find((r) => r.phaseId === p.city.phaseId)}
                 before={route[route.indexOf(p.city) - 1]} opening={locked ? null : studyOpening(progress, progress.indexOf(p))}
-                traveler={travelerMark} motorhome={profile?.motorhomeName} />
+                traveler={travelerMark} motorhome={profile?.motorhomeName} medal={road.medals.get(p.city.phaseId)} isBlocker={blocker?.phaseId === p.city.phaseId} />
+              {half?.phaseId === p.city.phaseId && <HalfStop here={road.stop.kind === 'half'} cefr={LEGS[i - 1].cefr} best={bestPct(customsId(LEGS[i - 1].cefr), bosses) ?? 0} now={now} bosses={bosses} motorhome={profile?.motorhomeName} traveler={travelerMark} />}
+              </Fragment>
             ))}
             {stops.length > 0 && (
-              <CustomsStop cefr={leg.cefr} cities={stops.map((p) => p.city)} next={route[route.indexOf(stops[stops.length - 1].city) + 1]} bosses={bosses} now={now} locked={locked}
+              <CustomsStop road={road} half={half} cefr={leg.cefr} cities={stops.map((p) => p.city)} next={route[route.indexOf(stops[stops.length - 1].city) + 1]} bosses={bosses} now={now} locked={locked}
                 traveler={travelerMark} motorhome={profile?.motorhomeName} />
             )}
           </ol>
         )
-        const heading = <>Trecho {i + 1} · {leg.name} <span className="muted">· {leg.cefr} · {done} de {stops.length} cidades</span></>
+        const heading = <>Trecho {i + 1} · {leg.name} <span className="muted">· {leg.cefr} · {done} de {stops.length} cidades{waiting > 0 && ` · ${waiting} ${waiting === 1 ? 'pendente' : 'pendentes'}`}</span></>
         return (
           <details key={leg.cefr} className="leg" open={leg === currentLeg || stops.some((p) => p.city.phaseId === target)}>
             <summary className="leg-title"><span className="leg-arrow" aria-hidden="true">▾</span><span>{heading}</span></summary>
@@ -233,44 +249,49 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
  * The city's dot on the trail: its postcard picture (a tap shows it alone), in grey with a 🔒 while
  * the motorhome hasn't got there, and only a 🔒 when it's still far (the rule of the illustrated map).
  */
-function CityDot({ city, look, ahead }: { city: City; look: Look; ahead: boolean }) {
+function CityDot({ city, look, ahead, medal }: { city: City; look: Look; ahead: boolean; medal?: BossMedal }) {
   const [big, setBig] = useState(false)
   const dev = useDevMode()
   // The pictures stay in developer mode until the illustrated map is released.
   const picture = dev ? cityPicture(city.number) : null
   if (look === 'locked' || (!picture && ahead)) return <span className="trail-icon" aria-hidden="true">🔒</span>
-  if (!picture) return <span className="trail-icon" aria-hidden="true">{city.icon}</span>
+  const mark = medal && <span className="trail-medal" aria-hidden="true">{medal}</span>
+  if (!picture) return <span className="trail-icon" aria-hidden="true">{city.icon}{mark}</span>
   const grey = look === 'grey' || ahead
   return (
     <>
       <button type="button" className={`trail-photo ${grey ? 'grey' : ''}`} style={{ backgroundImage: `url(${picture})` }} aria-label={`Cartão-postal de ${city.name}`} onClick={() => setBig(true)}>
         {grey && <span className="trail-lock" aria-hidden="true">🔒</span>}
+        {mark}
       </button>
       {big && <ImagePopup src={picture} grey={grey} onClose={() => setBig(false)} />}
     </>
   )
 }
 
-function CityStop({ p, look, bosses, now, reward, before, opening, traveler, motorhome }: {
+function CityStop({ p, look, bosses, now, reward, before, opening, traveler, motorhome, medal, isBlocker }: {
+  /** The best medal of the boss; `isBlocker`: its 🥉 is what stops the motorhome. */
+  medal?: BossMedal; isBlocker: boolean
   p: CityProgress; look: Look; bosses: BossAttempt[]; now: Date; reward?: Reward; before?: City; opening: StudyOpening | null; traveler: ReactNode; motorhome?: string
 }) {
   const { city, status } = p
   const pct = Math.round(p.share * 100)
-  const reached = status === 'current' || status === 'open' || status === 'released'
+  const pending = status === 'pending' && medal !== undefined && medal !== '🏆'
+  const reached = (status === 'current' && !p.blockedBy) || pending || status === 'open' || status === 'released'
   const tryAt = reached ? nextTryAt(city.phaseId, bosses, now) : null
   const phase = phases.find((ph) => ph.id === city.phaseId)
   const arrival = phase?.arrival
-  const best = status === 'done' ? bestPct(city.phaseId, bosses) : undefined
+  const best = status === 'done' || pending ? bestPct(city.phaseId, bosses) : undefined
   const preview = phase && cityPreview(phase)
   const dev = useDevMode()
   const story = STORIES[city.phaseId]
   const [showStory, setShowStory] = useState(false)
   // Each city folds to its name and landmark; only the current one starts open.
   const target = useTargetCity()
-  const [open, setOpen] = useState(status === 'current' || status === 'early' || city.phaseId === target)
+  const [open, setOpen] = useState(status === 'current' || status === 'early' || isBlocker || city.phaseId === target)
   return (
     <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined} data-city={city.phaseId}>
-      <CityDot city={city} look={look} ahead={status === 'ahead'} />
+      <CityDot city={city} look={look} ahead={status === 'ahead'} medal={pending || status === 'done' ? medal : undefined} />
       <div className="trail-body">
         <div className="trail-head">
           <button className="trail-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -282,6 +303,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
           <button className="trail-toggle trail-chevron" aria-hidden="true" tabIndex={-1} onClick={() => setOpen((v) => !v)}>{open ? '▾' : '▸'}</button>
         </div>
         <button className="trail-toggle" tabIndex={-1} onClick={() => setOpen((v) => !v)}><p className="muted trail-landmark">{city.landmark}</p></button>
+        {pending && <p className="trail-next-medal">{nextMedalText(medal, best ?? 0)}</p>}
         {showStory && story && <Curiosity text={story.curiosity} />}
         {open && <>
         {city.number > 1 && <p className="muted trail-km">🛣️ ≈ {kmToReach(city, cities).toLocaleString('pt-BR')} km para chegar aqui</p>}
@@ -299,11 +321,19 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
             {arrival && <MoreText className="arrival">{arrival}</MoreText>}
           </>
         )}
+        {p.blockedBy && (
+          <>
+            <p>🚧 O chefão daqui espera a prata em <strong>{p.blockedBy.name}</strong>.</p>
+            <p className="muted">Você pode continuar estudando as palavras.</p>
+            <button className="button primary" onClick={() => showCity(p.blockedBy!)}>Ir para {p.blockedBy.name}</button>
+          </>
+        )}
+        {pending && <p className="muted">{medal === '🥉' ? BRONZE_RULE : 'O cartão-postal, o ⛽ e a recompensa esperam pelo 🏆.'}</p>}
         {status === 'early' && city.available && (
-          <p className="muted">📖 Aberta para estudo: as palavras novas daqui já entram na Sessão do dia. O chefão abre depois que você vencer o de {before?.name}.</p>
+          <p className="muted">📖 Aberta para estudo: as palavras novas daqui já entram na Sessão do dia. O chefão abre depois que você passar pelo de {before?.name}.</p>
         )}
         {opening && city.available && (
-          <p className="muted">🔒 Abre para estudo quando {opening.bossOf ? <>você vencer o chefão de {opening.bossOf.name} e </> : null}{opening.goalsOf.name} tiver todas as palavras vistas e 80% delas amarelas ou verdes{opening.bossOf ? ` (no máximo ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome)` : ''}.</p>
+          <p className="muted">🔒 Abre para estudo quando {opening.bossOf ? <>você passar pelo chefão de {opening.bossOf.name} e </> : null}{opening.goalsOf.name} tiver todas as palavras vistas e 80% delas amarelas ou verdes{opening.bossOf ? ` (no máximo ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome)` : ''}.</p>
         )}
         {status === 'released' && city.available && (
           <>
@@ -329,12 +359,13 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
             {reached && !p.bossReady && <BossGoals progress={p} />}
           </>
         )}
-        {status === 'current' && city.available && <RewardField phaseId={city.phaseId} reward={reward} />}
+        {(status === 'current' || pending) && city.available && <RewardField phaseId={city.phaseId} reward={reward} />}
         {reached && p.bossReady && tryAt && (
           tryAt > now
             ? <p className="trail-boss">⏳ Revanche contra o chefão {timeUntil(tryAt, now)}.</p>
-            : <Link className="button primary trail-boss-button" to={`/chefao/${city.phaseId}`}>⚔️ Enfrentar o chefão</Link>
+            : <Link className={`button trail-boss-button ${pending && !isBlocker ? '' : 'primary'}`} to={`/chefao/${city.phaseId}`}>{pending ? '⚔️ Refazer o chefão' : '⚔️ Enfrentar o chefão'}</Link>
         )}
+        {pending && city.available && <Link className="button trail-visit" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>}
         {status === 'done' && (
           <>
             <p className="muted">🏆 Cidade concluída · cartão-postal conquistado{best !== undefined && <> · melhor nota no chefão: <strong>{best}%</strong></>}</p>
@@ -363,30 +394,50 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
  * The 🛂 Aduana after the leg's last city: the test of the whole leg. Not a city, so it stays out
  * of the city counts; it shows a padlock until the last city's boss is beaten.
  */
-function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorhome }: {
-  cefr: Cefr; cities: City[]; next?: City; bosses: BossAttempt[]; now: Date; locked: boolean; traveler: ReactNode; motorhome?: string
+function CustomsStop({ road, half, cefr, cities, next, bosses, now, locked, traveler, motorhome }: {
+  road: Road; half?: City; cefr: Cefr; cities: City[]; next?: City; bosses: BossAttempt[]; now: Date; locked: boolean; traveler: ReactNode; motorhome?: string
 }) {
   const id = customsId(cefr)
   const status = locked ? 'ahead' : customsStatus(cities, bosses)
+  // The motorhome is in the line here; or it went on with a 🥈 to half of the next leg.
+  const here = !locked && road.stop.kind === 'customs' && road.stop.cefr === cefr
+  const missing = road.stop.kind === 'customs' && here ? road.stop.missing : []
+  const blockedBy = road.stop.kind === 'customs' && here ? road.stop.blockedBy : undefined
+  const silver = !locked && road.medals.get(id) === '🥈'
+  const look = silver ? 'pend' : ''
   const last = cities[cities.length - 1]
   const tryAt = status === 'current' ? nextTryAt(id, bosses, now) : null
-  const best = status === 'done' ? bestPct(id, bosses) : undefined
+  const best = status === 'done' || silver ? bestPct(id, bosses) : undefined
   const upgrade = MOTORHOME_UPGRADES[LEGS.findIndex((l) => l.cefr === cefr)]
   return (
-    <li className={`trail-stop ${status}`} id={status === 'current' ? 'current-city' : undefined}>
+    <li className={`trail-stop ${status} ${look}`} id={here ? 'current-city' : undefined}>
       <span className="trail-icon" aria-hidden="true">{status === 'ahead' ? '🔒' : '🛂'}</span>
       <div className="trail-body">
         <strong>Aduana · fim do trecho {cefr}</strong>
         <p className="muted trail-landmark">{CUSTOMS_OFFICERS[cefr].name} confere todo o {COURSE.name} do trecho</p>
-        {status === 'ahead' && <p className="muted">🔒 Abre quando você vencer o chefão de {last.name}.</p>}
+        {status === 'ahead' && <p className="muted">🔒 Abre quando você passar pelo chefão de {last.name}.</p>}
+        {here && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está na fila da aduana {traveler}</p>}
         {status === 'current' && (
           <>
-            <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está na fila da aduana {traveler}</p>
-            <p>📝 {CUSTOMS_QUESTIONS} perguntas com as palavras das {cities.length} cidades do trecho. Passa com 70%.</p>
-            <p className="muted">Passando: +{fmt(bossFuelFor(id))} ⛽{upgrade && `, ${upgrade.icon} ${upgrade.name}`}{next ? ` e a estrada para ${next.name}` : ''}.</p>
-            {tryAt && tryAt > now
-              ? <p className="trail-boss">⏳ Revanche na aduana {timeUntil(tryAt, now)}.</p>
-              : <Link className="button primary trail-boss-button" to={`/aduana/${cefr}`}>🛂 Enfrentar a aduana</Link>}
+            {silver
+              ? <p className="trail-next-medal">{nextMedalText('🥈', best ?? 0)}</p>
+              : <p>📝 {CUSTOMS_QUESTIONS} perguntas com as palavras das {cities.length} cidades do trecho. 🏆 com {PASS_FROM}%, 🥈 com {SILVER_FROM}%.</p>}
+            {silver && half && next && <p>Metade do trecho {next.cefr} abriu, até {half.name} (cidade {half.number}).</p>}
+            <p className="muted">Com o 🏆: +{fmt(bossFuelFor(id))} ⛽{upgrade && `, ${upgrade.icon} ${upgrade.name}`}{next && missing.length === 0 ? ` e o trecho ${next.cefr} inteiro` : ''}.</p>
+            {blockedBy
+              ? <>
+                  <p>🚧 A Aduana espera a prata em <strong>{blockedBy.name}</strong>.</p>
+                  <button className="button primary" onClick={() => showCity(blockedBy)}>Ir para {blockedBy.name}</button>
+                </>
+              : tryAt && tryAt > now
+                ? <p className="trail-boss">⏳ Revanche na aduana {timeUntil(tryAt, now)}.</p>
+                : <Link className="button primary trail-boss-button" to={`/aduana/${cefr}`}>{silver ? '🛂 Refazer a aduana' : '🛂 Enfrentar a aduana'}</Link>}
+          </>
+        )}
+        {missing.length > 0 && !blockedBy && (
+          <>
+            <p className="muted">{next ? `Para entrar no ${next.cefr}` : 'Para completar a viagem'} {missing.length === 1 ? 'ainda falta 1' : `ainda faltam ${missing.length}`} 🏆: {cityNames(missing)}.</p>
+            <button className="button" onClick={() => showCity(missing[0])}>Ver as pendentes</button>
           </>
         )}
         {status === 'done' && (
@@ -395,6 +446,25 @@ function CustomsStop({ cefr, cities, next, bosses, now, locked, traveler, motorh
             <Link className="button" to={`/aduana/${cefr}`}>🔁 Refazer a prova</Link>
           </>
         )}
+      </div>
+    </li>
+  )
+}
+
+/** 🚧 After the middle city of a leg opened by a 🥈 at the customs before it: what still opens the other half. */
+function HalfStop({ here, cefr, best, bosses, now, traveler, motorhome }: { here: boolean; cefr: Cefr; best: number; bosses: BossAttempt[]; now: Date; traveler: ReactNode; motorhome?: string }) {
+  const tryAt = nextTryAt(customsId(cefr), bosses, now)
+  return (
+    <li className={`trail-stop half ${here ? 'current' : 'ahead'}`} id={here ? 'current-city' : undefined}>
+      <span className="trail-icon" aria-hidden="true">🚧</span>
+      <div className="trail-body">
+        <strong>Metade do trecho</strong>
+        <p className="muted trail-landmark">A estrada para aqui por enquanto</p>
+        {here && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está aqui {traveler}</p>}
+        <p>Daqui em diante, só com 🏆 na 🛂 Aduana do {cefr}. Sua melhor nota é 🥈 {best}%.</p>
+        {tryAt && tryAt > now
+          ? <p className="trail-boss">⏳ Revanche na aduana {timeUntil(tryAt, now)}.</p>
+          : <Link className={`button ${here ? 'primary' : ''}`} to={`/aduana/${cefr}`}>🛂 Refazer a aduana do {cefr}</Link>}
       </div>
     </li>
   )

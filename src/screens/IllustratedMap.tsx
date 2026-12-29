@@ -10,7 +10,7 @@ import { db, getSettings } from '../db/db.ts'
 import { phases } from '../content/index.ts'
 import { routeCities } from '../game/route.ts'
 import { routeProgress } from '../game/progress.ts'
-import { customsPassed } from '../game/customs.ts'
+import { customsCrossed, roadOf as tripRoad } from '../game/road.ts'
 import { citiesAt, simStops, stopAfterCity, stopsBeaten, type SimStop } from '../game/mapSim.ts'
 import { endSimulation, simulateTrip } from '../db/devSimulation.ts'
 import { useSimulatedStop } from '../devSim.ts'
@@ -52,7 +52,7 @@ export default function IllustratedMap() {
       const first = withoutReleases(bosses).filter((b) => b.passed && b.phaseId === c.phaseId).map((b) => b.at).sort((a, b) => a.getTime() - b.getTime())[0]
       if (first) beatenOn.set(i + 1, first)
     })
-    return { route, beatenOn, stops: simStops(route), beatenStops: stopsBeaten(simStops(route), bosses), trip: tripOnMap(statuses, customsPassed(bosses), finalTrophy(bosses)) }
+    return { route, beatenOn, stops: simStops(route), beatenStops: stopsBeaten(simStops(route), bosses), trip: tripOnMap(statuses, customsCrossed(route, bosses), finalTrophy(bosses), tripRoad(route, bosses).stop) }
   })
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   return <MapBody {...data} />
@@ -363,7 +363,7 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
         const state = cityOnMap(n, trip)
         const city = route[n - 1]
         return (
-          <CityPins key={n} n={n} state={state} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)}
+          <CityPins key={n} n={n} state={state} van={n === trip.current} city={city} look={pictureLook(n, 'city', trip)} road={roadPx(view, n, size)} side={sidePx(view, n, size)}
             showCity={showCities} showTack={showTacks} onOpen={() => open({ kind: 'city', n })} />
         )
       })}
@@ -371,13 +371,13 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
   )
 }
 
-function CityPins({ n, state, city, look, road, side, showCity, showTack, onOpen }: {
-  n: number; state: ReturnType<typeof cityOnMap>; city: City; look: Look; road: Point; side: Point; showCity: boolean; showTack: boolean; onOpen: () => void
+function CityPins({ n, state, van, city, look, road, side, showCity, showTack, onOpen }: {
+  n: number; state: ReturnType<typeof cityOnMap>; van: boolean; city: City; look: Look; road: Point; side: Point; showCity: boolean; showTack: boolean; onOpen: () => void
 }) {
   return (
     <>
       {state === 'beaten' && showTack && <Tack at={road} />}
-      {state === 'current' && <Van at={side} onClick={onOpen} />}
+      {van && <Van at={state === 'beaten' ? [side[0] + 34, side[1]] : side} onClick={onOpen} />}
       {showCity && (
         <button className={`imap-pin ${look}`} style={at(state === 'beaten' ? side : road)} onClick={onOpen} title={`${n} · ${city.name}`}>
           <Drop fill="#fdf3e1" line="#b8875a" number={n} />
@@ -475,7 +475,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
             <StepButtons before="Cidade anterior" after="Próxima cidade" n={n} go={(to) => open({ kind: 'city', n: to })} />
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
-          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : trip.released?.has(n) ? '🔓 Liberada pelo nivelamento' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
+          <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : trip.pending?.has(n) ? '⏳ Falta o 🏆 do chefão' : trip.released?.has(n) ? '🔓 Liberada pelo nivelamento' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
           <div className="imap-note"><b>💡 Curiosidade</b>{reached ? story?.curiosity.pt : '🔒 Aparece quando o motorhome chegar aqui.'}</div>
           <Link className="imap-go" to="/mapa" state={{ city: city.phaseId }}>📋 Ver esta cidade no roteiro ›</Link>
         </>
@@ -491,7 +491,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
             <StepButtons before="Chefão anterior" after="Próximo chefão" n={n} go={(to) => open({ kind: 'boss', n: to })} />
           </div>
           <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
-          <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' || trip.released?.has(n) ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
+          <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' || trip.pending?.has(n) || trip.released?.has(n) ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
           {reached && <div className="imap-note">{boss?.about}</div>}
           {reached && <Link className="imap-go" to={`/chefao/${city.phaseId}`}>⚔️ Ir para a página do chefão ›</Link>}
         </>

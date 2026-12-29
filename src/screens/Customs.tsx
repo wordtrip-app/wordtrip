@@ -17,11 +17,13 @@ import { useDevMode } from '../dev.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, hasPassed, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
-import { CUSTOMS_QUESTIONS, customsId, customsPool, customsStatus } from '../game/customs.ts'
+import { CUSTOMS_QUESTIONS, customsId, customsPool } from '../game/customs.ts'
+import { customsStatus, halfOf, nextMedalText, roadOf } from '../game/road.ts'
+import RoadAhead from '../components/RoadAhead.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { routeCities } from '../game/route.ts'
 import { fmt } from '../game/shop.ts'
-import { bestPct, tryPct } from '../game/testStats.ts'
+import { bestPct, SILVER_FROM, tryPct } from '../game/testStats.ts'
 import RecordNote from '../components/RecordNote.tsx'
 import { achievementCard } from '../share/cards.ts'
 import { legMapPicture, useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -65,19 +67,35 @@ export default function Customs() {
   const officer = CUSTOMS_OFFICERS[level]
   const legMap = legMapPicture(level)
   const upgrade = MOTORHOME_UPGRADES[LEGS.indexOf(leg)]
+  const halfCity = next && halfOf(route.filter((c) => c.cefr === next.cefr))
+  const road = roadOf(route, data.attempts)
+  const medal = road.medals.get(id)
+  const missing = road.stop.kind === 'customs' && road.stop.cefr === level ? road.stop.missing : []
+  const waitsFor = road.stop.kind === 'customs' && road.stop.cefr === level ? road.stop.blockedBy : undefined
   const title = `Aduana · fim do trecho ${level}`
 
   if (result) {
     const retryAt = nextTryAt(id, data.attempts, data.now)
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
     const firstTry = data.attempts.filter((a) => a.phaseId === id).length === 1
+    // A 🥈 crosses into half of the next leg, once every city of this one has its 🏆.
+    const before = roadOf(route, data.attempts.filter((a) => a.id !== attemptId))
+    const won = !result.passed && !before.medals.has(id) && medal === '🥈'
+    const newRoad = road.crossed.has(id) && !before.crossed.has(id)
     const tryAgain = () => { setQuestions(null); setAnswers([]); setResult(null); setAttemptId(null); setRetake(false) }
     return (
       <section className="screen">
-        <ResultTitle picture={dev ? customsPicture(level) : null} name={officer.name} beaten={result.passed || retake}>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : '💥 Não foi dessa vez'}</ResultTitle>
+        <ResultTitle picture={dev ? customsPicture(level) : null} name={officer.name} beaten={result.passed || retake}>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : won ? (newRoad ? '🥈 Metade da estrada abriu!' : '🥈 Chegou à prata!') : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
-          {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} pediu para você revisar e voltar.`}</p>}
-          <p><strong>{result.correct}</strong> de {result.total} acertos ({tryPct(result.correct, result.total)}%). Precisava de {passMark(result.total)} (70%).</p>
+          {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} ${won && newRoad ? 'deixou você seguir até a metade do próximo trecho' : 'pediu para você revisar e voltar'}.`}</p>}
+          <p><strong>{result.correct}</strong> de {result.total} acertos ({tryPct(result.correct, result.total)}%). {won ? 'O 🏆 pede' : 'Precisava de'} {passMark(result.total)} (70%).</p>
+          {won && (
+            <>
+              {newRoad && next && halfCity ? <p>A estrada abriu até <strong>{halfCity.name}</strong> (cidade {halfCity.number}). Com o 🏆 aqui, o trecho {next.cefr} abre inteiro.</p> : <RoadAhead road={road} route={route} />}
+              <p className="muted">O ⛽{upgrade ? ' e o upgrade do motorhome esperam' : ' espera'} pelo 🏆.</p>
+              {newRoad && <NewParts milestone={id} />}
+            </>
+          )}
           {retake && <RecordNote previousBest={result.previousBest} pct={tryPct(result.correct, result.total)} />}
           <TestPatterns mistakes={result.mistakes} />
           <SaveNudge />
@@ -85,17 +103,17 @@ export default function Customs() {
             <>
               <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(id))} ⛽</strong>{firstTry && result.correct === result.total && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>
               {upgrade && <p>{upgrade.icon} Upgrade no motorhome: <strong>{upgrade.name}</strong>. {upgrade.text}</p>}
-              <NewParts milestone={id} />
+              {!before.crossed.has(id) && <NewParts milestone={id} />}
               <div className="row share-row">
                 <ShareButton card={withArt(achievementCard('leg', leg.name), traveler && legMap ? { kind: 'leg', map: legMap, cefr: leg.cefr } : null)} label="🛣️ Compartilhar o trecho" />
               </div>
-              {next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {next.available ? phases.find((p) => p.id === next.phaseId)?.arrival : '🚧 As palavras desta cidade chegam numa próxima versão do app.'}</p>
+              {missing.length > 0 ? <RoadAhead road={road} route={route} /> : next && before.crossed.has(id) ? <p>🛣️ O trecho {next.cefr} está aberto inteiro.</p> : next ? <p><MotorhomeIcon /> Próxima parada: <strong>{next.icon} {next.name}</strong>. {next.available ? phases.find((p) => p.id === next.phaseId)?.arrival : '🚧 As palavras desta cidade chegam numa próxima versão do app.'}</p>
                 : <p>{COURSE.destinationIcon} Você chegou a {COURSE.destination}! Falta só o <Link to="/chefao-final">🏆 Chefão Final</Link>, que confere o {COURSE.name} da viagem inteira.</p>}
             </>
           )}
           {result.missed.length > 0 && (
             <>
-              <p>{retake || result.passed ? 'O que escapou voltou para a sua revisão:' : `${retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : `Foram 2 derrotas seguidas: a aduana espera ${BOSS_RETRY_HOURS} horas pela revanche.`} O que escapou já voltou para a sua revisão:`}</p>
+              <p>{retake || result.passed ? 'O que escapou voltou para a sua revisão:' : `${retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : `Foram 2 tentativas seguidas sem o 🏆: a aduana espera ${BOSS_RETRY_HOURS} horas pela revanche.`} O que escapou já voltou para a sua revisão:`}</p>
               <ul className="missed">
                 {result.missed.map((m) => <li key={m.key}><strong>{m.text}</strong>{m.note && <span className="muted"> · {m.note}</span>}</li>)}
               </ul>
@@ -155,11 +173,14 @@ export default function Customs() {
         <ul>
           <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>
           <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para passar.</li>
-          <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 derrotas seguidas, a aduana espera {BOSS_RETRY_HOURS} horas pela revanche.</li>
-          {upgrade && <li>Passando, o motorhome ganha um upgrade: {upgrade.icon} {upgrade.name}{next ? `, e a estrada para ${next.name} abre` : ''}.</li>}
+          {next && halfCity && <li>O trecho {next.cefr} abre com 🏆 em todas as cidades: inteiro com 🏆 aqui, ou até a metade ({halfCity.name}) com 🥈, a partir de {SILVER_FROM}%.</li>}
+          <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 tentativas seguidas sem o 🏆, a aduana espera {BOSS_RETRY_HOURS} horas pela revanche.</li>
+          {upgrade && <li>Passando, o motorhome ganha um upgrade: {upgrade.icon} {upgrade.name}.</li>}
         </ul>
         {leftLastTry(id, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
         {tryAt !== null && <p>⛽ Passando: <strong>+{fmt(bossFuelFor(id))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
+        {medal === '🥈' && <p><strong>{nextMedalText(medal, bestPct(id, data.attempts) ?? 0)}</strong></p>}
+        {missing.length > 0 && medal && <RoadAhead road={road} route={route} />}
         {dev ? (
           <ExamGate label="🛠️ Enfrentar (modo desenvolvedor)" minutes={minutesFor(count)} onStart={start} />
         ) : status === 'done' ? (
@@ -168,7 +189,12 @@ export default function Customs() {
             <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
           </>
         ) : status === 'ahead' ? (
-          <p className="muted">🔒 Abre quando você vencer o chefão de {last.name}.</p>
+          <p className="muted">🔒 Abre quando você passar pelo chefão de {last.name}.</p>
+        ) : waitsFor ? (
+          <>
+            <p>🚧 A Aduana espera a prata em <strong>{waitsFor.name}</strong>.</p>
+            <Link className="button primary" to={`/chefao/${waitsFor.phaseId}`}>⚔️ Ir para o chefão de {waitsFor.name}</Link>
+          </>
         ) : tryAt && tryAt > now ? (
           <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}. Enquanto isso, revise as palavras que escaparam.</p>
         ) : (

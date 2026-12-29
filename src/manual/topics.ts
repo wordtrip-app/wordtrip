@@ -1,9 +1,11 @@
 import { skippedPerDay } from '../study/skipped.ts'
 import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { DECK_VOUCHER_PRICE, FEATURE_VOUCHERS } from '../game/vouchers.ts'
+import { BRONZE_REACH } from '../game/road.ts'
+import { BRONZE_FROM, PASS_FROM, SILVER_FROM } from '../game/testStats.ts'
 import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
 import { CUSTOMS_QUESTIONS } from '../game/customs.ts'
-import { FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_TRIES_PER_DAY } from '../game/finalBoss.ts'
+import { FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_TRIES_PER_DAY } from '../game/finalBoss.ts'
 import { CITY_KM, KM_SCALE } from '../game/km.ts'
 import { PERFECT_BONUS_SHARE, PLACEMENT_BONUS } from '../game/placement.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, STUDY_AHEAD_LIMIT } from '../game/progress.ts'
@@ -93,8 +95,10 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
           'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e o motorhome segue para a próxima cidade. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
-          `**Estudar à frente:** você não precisa esperar o chefão para ter palavras novas. Quando a cidade tem todas as palavras vistas e ${ready} delas 🟡 ou 🟢, a próxima já abre para estudo (📖 no mapa). Dá para estudar até ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome, sempre dentro do trecho atual: as cidades do próximo trecho só abrem depois da 🛂 Aduana. Os chefões seguem em ordem: o de uma cidade só abre depois que você vence o da anterior.`,
-          `**Perdendo:** tente de novo na hora, com perguntas novas. Depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, espere ${BOSS_RETRY_HOURS} horas.`,
+          `**Estudar à frente:** você não precisa esperar o chefão para ter palavras novas. Quando a cidade tem todas as palavras vistas e ${ready} delas 🟡 ou 🟢, a próxima já abre para estudo (📖 no mapa). Dá para estudar até ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome, sempre dentro do trecho atual: as cidades do próximo trecho só abrem depois da 🛂 Aduana. Os chefões seguem em ordem: o de uma cidade só abre depois que você passa pelo da anterior.`,
+          `**Sem o 🏆 a viagem também anda:** com 🥈 (${SILVER_FROM}% a ${PASS_FROM - 1}%) o próximo chefão abre, e assim até a Aduana do trecho. Com 🥉 (${BRONZE_FROM}% a ${SILVER_FROM - 1}%) você avança no máximo ${BRONZE_REACH} cidades, e dois bronzes seguidos param a viagem até o primeiro virar prata. Abaixo de ${BRONZE_FROM}% o motorhome espera.`,
+          '**Cidade pendente:** fica com contorno amarelo no Roteiro, com a sua melhor nota e o botão para refazer o chefão. O cartão-postal, o ⛽ e a recompensa só vêm com o 🏆; as peças do painel abrem ao passar.',
+          `**Sem o 🏆:** tente de novo na hora, com perguntas novas. Depois de ${BOSS_TRIES_IN_A_ROW} tentativas seguidas abaixo de ${pass}, espere ${BOSS_RETRY_HOURS} horas. Com 🥈 ou 🥉, a viagem continua durante a espera.`,
           'A última cidade de cada trecho tem um chefão igual ao das outras. Vencendo, abre a 🛂 Aduana do trecho.',
           'Toque no ⓘ ao lado de uma cidade aberta para ler uma curiosidade sobre o lugar.',
         ],
@@ -103,10 +107,11 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'aduana',
         title: '🛂 Aduana: a prova do trecho',
         bullets: [
-          'Depois da última cidade de cada trecho vem a **Aduana**: uma caixa própria no mapa, com 🔒 até você vencer o chefão dessa cidade.',
+          'Depois da última cidade de cada trecho vem a **Aduana**: uma caixa própria no mapa, com 🔒 até você passar pelo chefão dessa cidade.',
           `São ${CUSTOMS_QUESTIONS} perguntas escritas, sorteadas entre as palavras de todas as cidades do trecho que você já estudou. Sem tradução e sem dica; passa com ${Math.round(BOSS_PASS_SHARE * 100)}%.`,
-          `As tentativas e a espera são as mesmas do chefão: revanche na hora e, depois de ${BOSS_TRIES_IN_A_ROW} derrotas seguidas, ${BOSS_RETRY_HOURS} horas.`,
+          `As tentativas e a espera são as mesmas do chefão: revanche na hora e, depois de ${BOSS_TRIES_IN_A_ROW} tentativas seguidas sem o 🏆, ${BOSS_RETRY_HOURS} horas.`,
           `**Passando:** +${BOSS_FUEL.customs} ⛽, um upgrade no motorhome e a estrada para o próximo trecho.`,
+          `**O próximo trecho pede 🏆 em todas as cidades.** Com 🏆 também na Aduana, ele abre inteiro. Com 🥈 na Aduana (${SILVER_FROM}% ou mais), abre só até a metade, e uma parada 🚧 no Roteiro mostra o que falta.`,
           'A Aduana não é uma cidade: a contagem de cidades do trecho continua, por exemplo, 🏆 12 de 12.',
         ],
       },
@@ -118,7 +123,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           `São **2 rounds** de ${FINAL_PER_LEVEL * 2} perguntas escritas, sem tradução e sem dica: o Round 1 tem ${FINAL_PER_LEVEL} palavras do A1 e ${FINAL_PER_LEVEL} do A2, misturadas; o Round 2, ${FINAL_PER_LEVEL} do B1 e ${FINAL_PER_LEVEL} do B2.`,
           'Cada round abre com as mesmas metas do chefão, contando todas as palavras dos dois níveis: todas vistas, 80% amarelas ou verdes e 30% verdes. Depois de aberto, não fecha mais.',
           `O Round 2 abre quando você faz ${FINAL_ROUND2_FROM}% ou mais no Round 1.`,
-          `Cada round ganha a sua medalha: 🥉 abaixo de ${FINAL_FREE_FROM}%, 🥈 de ${FINAL_FREE_FROM}% a 69%, 🥇 de 70% para cima. O **🏆** vem com 70% nos dois rounds: +${fmt(FINAL_FUEL)} ⛽ e a 🗝️ Chave das Américas no Mural.`,
+          `Cada round ganha a sua medalha: 🥉 de ${BRONZE_FROM}% a ${SILVER_FROM - 1}%, 🥈 de ${SILVER_FROM}% a 69%, 🥇 de 70% para cima. O **🏆** vem com 70% nos dois rounds: +${fmt(FINAL_FUEL)} ⛽ e a 🗝️ Chave das Américas no Mural.`,
           'No Roteiro, a nota só aparece quando os dois rounds estiverem terminados.',
           `São ${FINAL_TRIES_PER_DAY} tentativas por round por dia. Com a 🥈 no round, as tentativas ficam livres para buscar o ouro.`,
           `Na metade (50 respostas), o app pergunta se você quer pausar. A tentativa pausada pode ser continuada em até ${FINAL_LOCK_HOURS} horas do começo; depois disso conta como deixada no meio.`,
@@ -138,7 +143,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Nos mini chefões das trilhas não há limite de tentativas: sair no meio só faz recomeçar do zero.',
           'Toda palavra errada num chefão volta para o 🔴, mesmo se você vencer, e conta nas palavras mais difíceis e nas regras da Oficina. Erro de forma (-s, -ed…) não manda a palavra para a Oficina.',
           'No fim aparece **🔍 Onde você mais errou**, com os erros separados por tipo e atalhos para treinar na 📝 Gramática ou na 🔧 Oficina.',
-          'Medalhas: 🏆 nos chefões do mapa. Nas outras provas, 🥇 de 70% para cima, 🥈 de 40% a 69% e 🥉 abaixo de 40%.',
+          'Medalhas: 🏆 nos chefões do mapa. Nas outras provas, 🥇 de 70% para cima, 🥈 de 50% a 69%, 🥉 de 30% a 49% e, abaixo disso, só a nota. As cidades usam a mesma escala enquanto o 🏆 não vem.',
         ],
       },
       {
@@ -318,7 +323,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Cada trilha tem desafios em ordem. Vencer o mini chefão de um desafio abre o próximo, sem esperar o mapa.',
           'O que está adiante da sua viagem mostra 💡 Recomendado, mas dá para treinar mesmo assim.',
           'Mini chefão: vence com 70% e não tem limite de tentativas.',
-          'Cada desafio mostra o ícone e o número; embaixo, a medalha do mini chefão ao lado do assunto (🥇 vencido com 70% ou mais, 🥈 de 40% a 69%, 🥉 abaixo de 40%) e, em cinza, a melhor nota ou o progresso.',
+          'Cada desafio mostra o ícone e o número; embaixo, a medalha do mini chefão ao lado do assunto (🥇 vencido com 70% ou mais, 🥈 de 50% a 69%, 🥉 de 30% a 49%) e, em cinza, a melhor nota ou o progresso.',
           '**Treino livre:** você escolhe a quantidade, de 10 a 50 (ou o que houver disponível).',
           'Os treinos das trilhas não mexem nas revisões da viagem, mas dão km e contam para a sequência.',
         ],

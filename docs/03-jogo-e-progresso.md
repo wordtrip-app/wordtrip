@@ -38,13 +38,14 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 
 ## Cidades, desbloqueio e chefões (`progress.ts`, `boss.ts`)
 
-- Status de cada cidade: `done` (chefão vencido), `current` (a primeira não vencida), `open`
+- Status de cada cidade: `done` (chefão vencido), `pending` (só 🥈 ou 🥉: a viagem seguiu e o 🏆
+  espera, abaixo), `current` (a primeira sem medalha), `open`
   (aberta desde o início para intermediário/avançado: todo o A1), `early` (aberta para estudo à
   frente do motorhome, abaixo), `ahead`.
 - Palavras novas só vêm de cidades desbloqueadas (`unlockedPhaseIds`): todas até a atual (mais o
   A1 inteiro para intermediário/avançado). Pelo chefão, a próxima abre quando o chefão da anterior
-  é vencido; a 1ª cidade de um trecho novo só vira `current` quando a Aduana do trecho anterior é
-  vencida (até lá, nenhuma cidade é `current`: o motorhome espera na fila da aduana).
+  dá uma medalha; a 1ª cidade de um trecho novo só vira `current` quando a Aduana do trecho anterior
+  abre a estrada (até lá, nenhuma cidade é `current`: o motorhome espera na fila da aduana).
 - **Cidades à frente do motorhome** (`early`, `STUDY_AHEAD_LIMIT = 2`, `meetsStudyGoals`): para
   quem aprende rápido não ficar sem palavras novas enquanto os 🟢 levam tempo, até **2 cidades
   depois da atual** abrem para estudo, cada uma quando a cidade anterior tem **todas as palavras
@@ -52,9 +53,30 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   seguinte esperam a Aduana. Cidade já começada fica aberta. As palavras entram na
   Sessão do dia normalmente (meta diária e modo recuperação controlam o acúmulo). Km, ⛽, 🏆 e
   recompensas continuam só com o chefão, e os **chefões seguem em ordem**: o de uma cidade `early`
-  só abre depois que o da anterior é vencido (tela do chefão mostra 🔒). No mapa, a cidade `early`
+  só abre depois que o da anterior dá uma medalha (tela do chefão mostra 🔒). No mapa, a cidade `early`
   mostra "📖 Aberta para estudo" e o semáforo; a 1ª trancada depois dela diz o que falta
   (`studyOpening`). Funções de recurso (ditados etc.) usam só o desbloqueio pelo chefão.
+- **A viagem com 🏆, 🥈 e 🥉** (`road.ts`, `roadOf`; medalhas pela melhor nota, tentativa deixada no
+  meio não conta):
+
+  | Medalha | Nota | O que libera |
+  |---|---|---|
+  | 🏆 | ≥ 70% | a cidade está vencida |
+  | 🥈 | 50–69% | o próximo chefão, até a Aduana do trecho |
+  | 🥉 | 30–49% | no máximo 2 cidades à frente (`BRONZE_REACH`); dois 🥉 seguidos param logo depois. Volta a andar quando o primeiro 🥉 vira 🥈 |
+  | nenhuma | < 30% | nada |
+
+  O chefão parado por um 🥉 tem `blockedBy`; a cidade dele continua aberta para estudo.
+- **Próximo trecho:** pede 🏆 em **todas** as cidades. Com 🏆 na Aduana abre inteiro; com 🥈, até a
+  metade (`halfOf`: cidades 18, 37 e 65), inclusive para estudo; com alguma cidade abaixo do 🏆, fica
+  fechado, qualquer que seja a nota da Aduana (que pode ser feita antes). O 🥉 na Aduana não abre nada.
+- **Só com o 🏆:** cartão-postal, ⛽, recompensa pessoal, foto do álbum, upgrade do motorhome, 💎 e
+  💯. **Ao passar** (com qualquer medalha): peças do painel e baralhos do Who am I? (`TripState.beaten`
+  = `road.crossed`).
+- **Pendentes:** contorno amarelo e melhor nota no Roteiro, "N pendentes" no título do trecho e botão
+  de refazer; a parada 🚧 Metade do trecho aparece depois da cidade do meio. No 📢 Quadro
+  (`roadNotices.ts`): ❗ para o que para a viagem (o 🥉 ou a metade) e um só ⏰ para as outras.
+- A espera de 24 h vale para refazer, mas não para a viagem de quem já tem medalha.
 - O **chefão abre** com três metas (`bossGoals`/`meetsBossGoals` em `src/game/progress.ts`):
   **todas** as palavras da cidade já respondidas pelo menos uma vez (com cor), **80%** em 🟡/🟢
   (40 de 50) **e** pelo menos **30%** em 🟢 (15), arredondando para cima. As mesmas metas valem
@@ -77,8 +99,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   lado do título (`ResultTitle`): colorido na vitória, cinza na derrota. Vencendo, o botão 📮 Ver nos meus
   cartões-postais abre o Roteiro no postal novo.
 - **Vence com 70%** (`passMark` = arredondado para cima). Placar escondido durante a prova.
-- **Tentativas:** depois da 1ª derrota de uma rodada, revanche na hora; depois de **2 derrotas
-  seguidas**, espera **24 h**.
+- **Tentativas:** depois da 1ª derrota de uma rodada, revanche na hora; depois de **2 tentativas
+  seguidas sem o 🏆**, espera **24 h**.
 - **Começou, valeu:** a tentativa é gravada como perdida ao começar (`startAttempt`) e completada
   no fim. Sair da tela pela barra de baixo pede confirmação; recarregar/fechar pede confirmação do
   navegador. Trocar de app e voltar não cancela.
@@ -104,7 +126,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 ## 🛂 Aduana: a prova do trecho (`customs.ts`, tela `Customs`)
 
 - Depois da última cidade de cada trecho (A1, A2, B1 e B2) há uma **caixa própria no mapa**, a
-  Aduana, com 🔒 no lugar do ícone até o chefão dessa cidade ser vencido; aberta, mostra 🛂.
+  Aduana, com 🔒 no lugar do ícone até o chefão dessa cidade dar uma medalha; aberta, mostra 🛂.
 - Id da tentativa: `customs:A1`, `customs:A2`, `customs:B1`, `customs:B2` (`customsId`).
 - **50 perguntas escritas** (`CUSTOMS_QUESTIONS`), sorteadas entre as palavras já estudadas de
   todas as cidades do trecho, sem tradução e sem dica, nos quatro níveis (no B1 e no B2 o chefão
@@ -112,7 +134,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (`CUSTOMS_OFFICERS` em `stories.ts`), com 🛂 ou, no modo desenvolvedor, o retrato (cinza até passar).
 - Mesmas regras do chefão: 70%, revanche na hora e espera de 24 h depois de 2 derrotas seguidas,
   começou valeu, erros voltam para revisão, refazer depois de vencer sem prêmio.
-- **Passando:** +200 ⛽, o upgrade do motorhome do trecho e a 1ª cidade do próximo trecho abre.
+- **Passando:** +200 ⛽, o upgrade do motorhome do trecho e a 1ª cidade do próximo trecho abre (com 🏆 em todas as
+  cidades; com 🥈 abre só até a metade, ver acima).
 - Não é cidade: fica fora de "N de M cidades" no mapa e de "🏆 12 de 12" no Dashboard (aparece no
   retrátil do nível com 🛂 quando vencida). O nivelamento que pula um trecho grava também a
   Aduana dele como vencida, com a nota da prova.
@@ -125,7 +148,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   `/chefao-final`.
 - **2 rounds** de 100 perguntas escritas, sem tradução e sem dica: Round 1 = 50 palavras do A1 +
   50 do A2; Round 2 = 50 do B1 + 50 do B2, misturadas na ordem. Ids `final:1` e `final:2`.
-- **Medalha por round** pela melhor nota (🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%). O **🏆** vem com 70% nos
+- **Medalha por round** pela melhor nota (🥉 30–49%, 🥈 50–69%, 🥇 ≥ 70%). O **🏆** vem com 70% nos
   dois rounds (em qualquer ordem): +1.000 ⛽ uma vez e 🗝️ **Chave das Américas** no Mural. No
   cartão do Roteiro, a nota só aparece depois dos **2 rounds terminados**; antes, o round feito mostra
   só "feito ✓". Round pausado não conta como nota (`roundBest`).
@@ -133,7 +156,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   80% 🟡/🟢 e 30% 🟢); aberto uma vez (`settings.openedBosses`) ou já tentado, não fecha. O Round 2
   pede também **50%** no Round 1.
 - **Tentativas:** 2 por round por dia (dia local) enquanto a melhor nota do round está abaixo de
-  40%; da 🥈 em diante, livres. Começou, valeu.
+  50%; da 🥈 em diante, livres. Começou, valeu.
 - **Pausa na metade:** ao chegar a 50 respostas, o app pergunta se quer pausar ou seguir. Pausado,
   o round guarda as respostas (`answered`, `correct`, `mistakes`, `paused`) e pode ser retomado em
   até **24 h do começo da tentativa**; depois disso conta como deixado no meio. Retomado, não pausa
@@ -193,7 +216,7 @@ avisos; a 💎 já conquistada não se perde.
   vencido e, embaixo, a nota ou "aberto"/"fechado".
 - Ao entrar numa página de trilha, a tela rola até o primeiro desafio ainda não vencido
   (`useScrollToNextChallenge`, que procura `data-next-challenge`).
-- Dashboard → Provas: medalha da **melhor nota** — 🥉 < 40%, 🥈 40–69%, 🥇 ≥ 70%; chefões do mapa
+- Dashboard → Provas: medalha da **melhor nota** — 🥉 30–49%, 🥈 50–69%, 🥇 ≥ 70%, sem medalha abaixo de 30%; chefões do mapa
   vencidos mostram 🏆. A métrica é sempre **percentual**, nunca nota escolar.
 - Mural de conquistas (fim do mapa): 🗝️ Chave das Américas (🏆 do Chefão Final), recompensas pessoais, 🔢 Selo dos números (chefão final dos
   números) e 🧰 vitórias sobre o Zé Ferrugem. O selo 👂 Ouvido afiado (Guarda-florestal) fica na

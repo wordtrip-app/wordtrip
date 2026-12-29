@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { customsPassed, pendingCustoms } from './customs.ts'
+import { customsPassed } from './customs.ts'
+import { waitingCustoms } from './road.ts'
 import { finalTrophy } from './finalBoss.ts'
 import { citiesAt, isMapAttempt, simStops, stopAfterCity, simulatedAttempts, simulatedNotices, stopsBeaten } from './mapSim.ts'
 import { routeCities } from './route.ts'
@@ -18,9 +19,9 @@ describe('trip simulator', () => {
   })
 
   it('beating the last city of a leg leaves the trip at the customs', () => {
-    expect(pendingCustoms(route, simulatedAttempts(stops, 12, now))).toBe('A1')
+    expect(waitingCustoms(route, simulatedAttempts(stops, 12, now))).toBe('A1')
     const after = simulatedAttempts(stops, 13, now)
-    expect(pendingCustoms(route, after)).toBeNull()
+    expect(waitingCustoms(route, after)).toBeNull()
     expect([...customsPassed(after)]).toEqual(['A1'])
   })
 

@@ -2,8 +2,8 @@ import { withoutReleases } from '../game/released.ts'
 import { COURSE } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Profile } from '../db/db.ts'
-import { ALBUM, albumDates, albumLayout, firstUnbeaten, photoLook, shadowOf, type AlbumPhoto, type PhotoLook, type Team } from '../game/album.ts'
-import { pendingCustoms } from '../game/customs.ts'
+import { ALBUM, albumDates, albumLayout, photoLook, shadowOf, type AlbumPhoto, type PhotoLook, type Team } from '../game/album.ts'
+import { roadOf } from '../game/road.ts'
 import { finalTrophyAt } from '../game/finalBoss.ts'
 import { routeCities } from '../game/route.ts'
 import { copilotNameOf, copilotOf, mainPetOf, secondPetNameOf, secondPetOf, travelerOf } from '../game/traveler.ts'
@@ -41,9 +41,9 @@ export function useAlbum() {
     for (const b of withoutReleases(bosses)) if (b.passed && !beatenAt.has(b.phaseId)) beatenAt.set(b.phaseId, b.at)
     const route = routeCities(profile.homeCity)
     const dates = albumDates(route, beatenAt, finalTrophyAt(bosses) ?? undefined)
-    // Waiting at a customs, the next leg is still closed.
-    const waiting = pendingCustoms(route, bosses)
-    const frontier = waiting ? route.findLast((c) => c.cefr === waiting)!.number : firstUnbeaten(route, new Map(bosses.filter((b) => b.passed).map((b) => [b.phaseId, b.at])))
+    // Waiting at a customs (or at the half of a leg), what comes next is still closed.
+    const road = roadOf(route, bosses)
+    const frontier = road.stop.kind === 'end' ? 81 : route[road.last].number
     const items: AlbumItem[] = ALBUM.map((photo) => ({ photo, at: dates.get(photo.id), look: photoLook(photo, dates.has(photo.id), frontier) }))
     return { items, profile, ...teamOf(profile) }
   })

@@ -6,6 +6,9 @@
 
 import type { Milestone } from './features.ts'
 import { reached, type TripState } from './features.ts'
+import type { BossAttempt } from '../db/db.ts'
+import { isCityId } from '../language.ts'
+import { tryMedal } from './road.ts'
 
 /** From the most urgent to the least: ❗ Atenção, 🎉 Abriu, ⏰ Lembrete, 📰 Novidade. */
 export type NoticeGroup = 'attention' | 'opened' | 'reminder' | 'news'
@@ -102,7 +105,7 @@ export function afterShowing(memory: NoticeMemory, candidates: Notice[], shown: 
 }
 
 /** Ids of repeating notices (forgotten when their reason ends). */
-export const REPEATING_PREFIXES = ['update', 'idle:', 'stalled:', 'insurance', 'sync', 'workshop', 'rival', 'deck:inbox:']
+export const REPEATING_PREFIXES = ['update', 'idle:', 'stalled:', 'insurance', 'sync', 'workshop', 'rival', 'deck:inbox:', 'silver:', 'half:', 'trophies']
 
 /** The memory after OK (or after the action button). */
 export function markRead(memory: NoticeMemory, id: string, now: Date): NoticeMemory {
@@ -123,11 +126,11 @@ export function firstMemory(candidates: Notice[], now: Date): NoticeMemory {
 
 // ——— Builders shared by the trails ———
 
-/** The day each milestone was reached (the first boss won, the CNH), for "already on time". */
-export function milestoneDates(attempts: { phaseId: string; at: Date; passed: boolean }[], licenseId: string): Map<string, number> {
+/** The day each milestone was reached (the first medal of a boss, the CNH), for "already on time". */
+export function milestoneDates(attempts: Pick<BossAttempt, 'phaseId' | 'at' | 'passed' | 'correct' | 'total' | 'unfinished'>[], licenseId: string): Map<string, number> {
   const out = new Map<string, number>()
   for (const a of attempts) {
-    if (!a.passed) continue
+    if (!a.passed && !(isCityId(a.phaseId) && tryMedal(a))) continue
     const key = a.phaseId === licenseId ? 'license' : a.phaseId
     const t = new Date(a.at).getTime()
     if (!out.has(key) || t < out.get(key)!) out.set(key, t)
