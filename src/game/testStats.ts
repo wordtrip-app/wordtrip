@@ -3,6 +3,7 @@ import type { City } from '../content/types.ts'
 import { LEGS } from '../content/legs.ts'
 import { customsId, isCustomsId } from './customs.ts'
 import { withoutReleases } from './released.ts'
+import { attemptPct, fmtPct, fmtPoints, PASS_FROM, roundScore, scorePct } from './score.ts'
 
 // Numbers for the "Provas" card of the Dashboard: every test taken (city bosses, customs, pack
 // mini-bosses, the CNH test and the placement tests), with tries, best and average score and the
@@ -32,8 +33,6 @@ export interface TestStats {
   last: Date
 }
 
-const pctOf = (a: BossAttempt) => tryPct(a.correct, a.total)
-
 /** Everything with a real score: the customs a placement test passed keeps the test's score; the cities it released have none. */
 const scored = (attempts: BossAttempt[]) => withoutReleases(attempts).filter((a) => !a.simulated)
 
@@ -50,7 +49,7 @@ export function testStats(attempts: BossAttempt[]): TestStats[] {
   return [...byTest.entries()]
     .map(([id, list]) => {
       const sorted = [...list].sort((a, b) => a.at.getTime() - b.at.getTime())
-      const all = sorted.map((a) => ({ at: a.at, pct: pctOf(a), passed: a.passed, unfinished: !!a.unfinished }))
+      const all = sorted.map((a) => ({ at: a.at, pct: attemptPct(a), passed: a.passed, unfinished: !!a.unfinished }))
       const firstPass = all.findIndex((t) => t.passed)
       const tries = firstPass < 0 ? all : all.slice(0, firstPass + 1)
       const retakes = firstPass < 0 ? [] : all.slice(firstPass + 1)
@@ -71,7 +70,7 @@ export function testStats(attempts: BossAttempt[]): TestStats[] {
 
 /** Average of the scores, rounded; undefined when there is none. */
 function averageOf(scores: number[]): number | undefined {
-  return scores.length ? Math.round(scores.reduce((sum, p) => sum + p, 0) / scores.length) : undefined
+  return scores.length ? roundScore(scores.reduce((sum, p) => sum + p, 0) / scores.length) : undefined
 }
 
 /**
@@ -96,9 +95,6 @@ export interface RecordNote {
   text: string
 }
 
-/** Score (%) of a try, as the Dashboard shows it. */
-export const tryPct = (correct: number, total: number) => (total ? Math.round((correct / total) * 100) : 0)
-
 /**
  * The message at the end of a test taken again after passing it: a new record (and how far from
  * 100%), the same score, or below the record (which stays). Undefined without an earlier score.
@@ -106,27 +102,26 @@ export const tryPct = (correct: number, total: number) => (total ? Math.round((c
 export function recordNote(previousBest: number | undefined, pct: number): RecordNote | undefined {
   if (previousBest === undefined) return undefined
   if (pct > previousBest) {
-    if (pct === 100) return { tone: 'up', icon: '💯', title: 'Nota máxima!', text: `Você foi de ${previousBest}% para 100% nesta prova. Daqui não dá para subir mais.` }
+    if (pct === 100) return { tone: 'up', icon: '💯', title: 'Nota máxima!', text: `Você foi de ${fmtPct(previousBest)} para 100% nesta prova. Daqui não dá para subir mais.` }
     const gap = 100 - pct
-    const left = gap === 1 ? 'Falta só 1 ponto' : gap <= 10 ? `Faltam só ${gap} pontos` : `Faltam ${gap} pontos`
-    return { tone: 'up', icon: '🎊', title: 'Novo recorde!', text: `Sua melhor nota nesta prova subiu de ${previousBest}% para ${pct}%. ${left} para os 100%.` }
+    const left = gap === 1 ? 'Falta só 1 ponto' : gap <= 10 ? `Faltam só ${fmtPoints(gap)} pontos` : `Faltam ${fmtPoints(gap)} pontos`
+    return { tone: 'up', icon: '🎊', title: 'Novo recorde!', text: `Sua melhor nota nesta prova subiu de ${fmtPct(previousBest)} para ${fmtPct(pct)}. ${left} para os 100%.` }
   }
   if (pct === previousBest) {
     return pct === 100
       ? { tone: 'same', icon: '💯', title: 'Nota máxima de novo!', text: 'Você repetiu os 100% nesta prova.' }
-      : { tone: 'same', icon: '🎯', title: 'Empatou com o seu recorde', text: `(${pct}%). Falta pouco para passar dele!` }
+      : { tone: 'same', icon: '🎯', title: 'Empatou com o seu recorde', text: `(${fmtPct(pct)}). Falta pouco para passar dele!` }
   }
-  return { tone: 'down', icon: '💪', title: 'Não foi dessa vez.', text: `Você fez ${pct}%, e o seu recorde continua ${previousBest}%. As palavras que escaparam já voltaram para a revisão: estude mais um pouco e tente de novo.` }
+  return { tone: 'down', icon: '💪', title: 'Não foi dessa vez.', text: `Você fez ${fmtPct(pct)}, e o seu recorde continua ${fmtPct(previousBest)}. As palavras que escaparam já voltaram para a revisão: estude mais um pouco e tente de novo.` }
 }
 
 /** Best score (%) in one test, finished or not; undefined if never taken. */
 export function bestPct(testId: string, attempts: BossAttempt[]): number | undefined {
   const tries = scored(attempts).filter((a) => a.phaseId === testId && a.total > 0)
-  return tries.length ? Math.max(...tries.map(pctOf)) : undefined
+  return tries.length ? Math.max(...tries.map(attemptPct)) : undefined
 }
 
 /** Best score (%) from which a test gives each medal below the 70% that passes. */
-export const PASS_FROM = 70
 export const SILVER_FROM = 50
 export const BRONZE_FROM = 30
 
@@ -143,10 +138,10 @@ export function medalFor(pct: number): string {
  */
 export function trailBossSummary(row: { best: number; total: number; passedAt?: Date } | undefined): { medal: string; detail: string; pct: number } | undefined {
   if (!row?.total) return undefined
-  const pct = Math.floor((row.best / row.total) * 100)
+  const pct = scorePct(row.best, row.total)
   return row.passedAt
-    ? { medal: '🥇', detail: `vencido · melhor nota ${pct}%`, pct }
-    : { medal: medalFor(Math.min(pct, 69)), detail: `melhor nota ${pct}% · ainda não vencido`, pct }
+    ? { medal: '🥇', detail: `vencido · melhor nota ${fmtPct(pct)}`, pct }
+    : { medal: medalFor(Math.min(pct, PASS_FROM - 1)), detail: `melhor nota ${fmtPct(pct)} · ainda não vencido`, pct }
 }
 
 /** One level of the route in "Chefões das cidades": its city bosses, newest first. */

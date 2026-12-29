@@ -91,14 +91,27 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   chefão: pelo menos 15 palavras 🟢 e 40 em 🟡 ou 🟢.` A tela do chefão acrescenta a contagem atual
   (no mapa o semáforo já mostra). A linha some quando o chefão abre.
 - **Prova do chefão (A1 e A2):** 20 perguntas escritas (a última cidade do trecho também), só com palavras já estudadas, cada uma com uma frase sorteada, sem tradução e sem dica.
-- **Chefão do B1 em diante:** uma **conversa** com o personagem, sorteada entre 2 ou mais
+- **Chefão do B1 em diante: 2 rounds seguidos, numa tentativa só, cada um valendo metade da nota.**
+  - **Round 1 · Palavras:** 14 perguntas escritas (`ROUND_ONE_QUESTIONS`), iguais às do A1/A2. `roundOneWords`
+    prefere as palavras que a conversa sorteada não pede e, entre elas, as que menos caíram nas tentativas
+    anteriores (`senseIds` da tentativa, com as palavras dos dois rounds): em 3 tentativas quase toda a cidade cai.
+  - **Round 2 · Conversa:** a conversa descrita abaixo. Não repete até passar por todas as da cidade
+    (`talk` da tentativa, `pickBossTalk`), nem começa a volta seguinte pela última feita.
+  - **Nota final:** a média das notas dos dois rounds (`rounds` da tentativa, `roundsPct`), sem mínimo por round.
+    Entre os rounds há uma parada sem placar; sair dali também conta como derrota. O resultado mostra cada round
+    com uma casa decimal e a nota final com a medalha. Tentativas antigas (só a conversa) mantêm a nota.
+- **A conversa:** com o personagem, sorteada entre 2 ou mais
   (`bossTalks`), com 8+ falas do viajante (no B2, 10+ e com opinião e argumento). Falas de escolher e lacunas para digitar; lacuna cuja
   palavra ainda não tem card vira de escolher (`choiceForUnstudied`). No modo desenvolvedor, os balões
   mostram o rosto do viajante e o retrato do chefão no lugar dos emojis, sempre coloridos na conversa
   (fora dela, o retrato fica cinza até ser vencido). O resultado de toda prova de chefão traz o retrato ao
   lado do título (`ResultTitle`): colorido na vitória, cinza na derrota. Vencendo, o botão 📮 Ver nos meus
   cartões-postais abre o Roteiro no postal novo.
-- **Vence com 70%** (`passMark` = arredondado para cima). Placar escondido durante a prova.
+- **Vence com 70%.** Placar escondido durante a prova.
+- **Arredondamento de todas as provas do app** (`src/game/score.ts`): arredonda-se a **nota**, não o número de
+  acertos. Decimal acima de ,5 sobe, abaixo desce, e ,5 exato fica com a casa decimal (69,5% é 🥈; 69,6% vira 70% e
+  passa). A medalha olha sempre a nota arredondada, a mesma que aparece na tela. `passMark` = o menor número de acertos
+  cuja nota chega a 70%. Vitórias já gravadas não são recalculadas.
 - **Tentativas:** depois da 1ª derrota de uma rodada, revanche na hora; depois de **2 tentativas
   seguidas sem o 🏆**, espera **24 h**.
 - **Começou, valeu:** a tentativa é gravada como perdida ao começar (`startAttempt`) e completada

@@ -29,7 +29,7 @@ import { markExamMisses } from '../study/examMiss.ts'
 import { errorKind, mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
-import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, hasPassed, makeBossQuestions, nextTryAt, passMark, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, type BossQuestion } from '../game/boss.ts'
+import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, makeBossQuestions, nextTryAt, ROUND_ONE_QUESTIONS, roundOneWords, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, talkSenseIds, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankFields } from '../components/PassageText.tsx'
@@ -38,9 +38,10 @@ import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { allRight, blankOrder, checkBlank, nextEmptyBlank } from '../study/passage.ts'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
-import { blockedBy, BRONZE_RULE, marksFor, nextMedalText, roadOf, tryMedal, type BossMedal, type Road } from '../game/road.ts'
+import { blockedBy, BRONZE_RULE, nextMedalText, roadOf, tryMedal, type BossMedal, type Road } from '../game/road.ts'
 import RoadAhead from '../components/RoadAhead.tsx'
-import { bestPct, BRONZE_FROM, SILVER_FROM, tryPct } from '../game/testStats.ts'
+import { bestPct, BRONZE_FROM, medalFor, SILVER_FROM } from '../game/testStats.ts'
+import { attemptPct, fmtPct, fmtPoints, fmtRoundPct, marksFor, PASS_FROM, passMark, type RoundResult } from '../game/score.ts'
 import RecordNote from '../components/RecordNote.tsx'
 import BossGoals from '../components/BossGoals.tsx'
 import { checkAnswer, checkBest, type AnswerCheck } from '../study/answer.ts'
@@ -55,8 +56,8 @@ import { paidByPlacement, releasedCities, withoutReleases } from '../game/releas
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
-// City boss: written questions (B1 on, a conversation) with no translation and no hint. Win with
-// 70% to unlock the next city and earn its postcard. At the leg's last city, winning opens the
+// City boss: written questions with no translation and no hint; B1 on, a second round follows, a
+// conversation, and each round is worth half of the score. Win with 70% to unlock the next city and earn its postcard. At the leg's last city, winning opens the
 // customs (Customs.tsx), the test of the whole leg.
 
 export interface Answer { question: BossQuestion; typed: string; check: AnswerCheck }
@@ -84,8 +85,8 @@ export default function Boss() {
   const city = cities.find((c) => c.phaseId === phaseId)
   const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
-  const [result, setResult] = useState<{ passed: boolean; correct: number; total: number; missed: Missed[]; mistakes: ExamMistake[]; previousBest?: number } | null>(null)
-  // B1 on: the boss is a conversation (null until it starts, then its answered lines).
+  const [result, setResult] = useState<{ passed: boolean; correct: number; total: number; rounds?: RoundResult[]; missed: Missed[]; mistakes: ExamMistake[]; previousBest?: number } | null>(null)
+  // B1 on: Round 2 is a conversation (null until it starts, then its answered lines).
   const [talk, setTalk] = useState<TurnResult[] | 'playing' | null>(null)
   const [chosenTalk, setChosenTalk] = useState<Dialogue | null>(null)
   const [accent, setAccent] = useState<'US' | 'UK'>('US')
@@ -125,22 +126,22 @@ export default function Boss() {
     const tryAgain = () => { setQuestions(null); setAnswers([]); setTalk(null); setChosenTalk(null); setResult(null); setAttemptId(null); setRetake(false) }
     const firstTry = data.attempts.filter((a) => a.phaseId === city.phaseId).length === 1
     const before = roadOf(cities, data.attempts.filter((a) => a.id !== attemptId)).medals.get(city.phaseId)
-    return <BossResult road={road} before={before} cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} paid={paid} />
+    return <BossResult road={road} before={before} cities={cities} cityIndex={cities.indexOf(city)} legEnd={legEnd} total={result.total} rounds={result.rounds} missed={result.missed} passed={result.passed} correct={result.correct} reward={data.reward?.text} retryNow={retryNow} onRetry={tryAgain} retake={retake} previousBest={result.previousBest} perfectFirst={firstTry && result.correct === result.total} mistakes={result.mistakes} paid={paid} />
   }
 
   /** Saves the attempt; the words the boss caught count as wrong answers (🔴, review right away). */
-  const record = async (correct: number, total: number, missedIds: string[], missed: Missed[], mistakes: ExamMistake[]) => {
-    const passed = hasPassed(correct, total)
+  const record = async (correct: number, total: number, missedIds: string[], missed: Missed[], mistakes: ExamMistake[], rounds?: RoundResult[]) => {
+    const passed = attemptPct({ correct, total, rounds }) >= PASS_FROM
     const now = new Date()
     // The record before this try (the try itself is already saved, unfinished, since it started).
     const previousBest = retake ? bestPct(city.phaseId, data.attempts.filter((a) => a.id !== attemptId)) : undefined
     await db.transaction('rw', [db.bossAttempts, db.rewards, db.cards, db.reviews], async () => {
-      if (attemptId !== null) await finishAttempt(attemptId, correct, total, passed, mistakes)
-      else await db.bossAttempts.add({ phaseId: city.phaseId, at: now, correct, total, passed, mistakes })
+      if (attemptId !== null) await finishAttempt(attemptId, correct, total, passed, mistakes, rounds)
+      else await db.bossAttempts.add({ phaseId: city.phaseId, at: now, correct, total, passed, mistakes, ...(rounds ? { rounds } : {}) })
       if (passed && !retake) await db.rewards.update(city.phaseId, { claimedAt: now })
       await markExamMisses(missedIds, now, mistakes)
     })
-    setResult({ passed, correct, total, missed, mistakes, previousBest })
+    setResult({ passed, correct, total, rounds, missed, mistakes, previousBest })
   }
 
   // The boss's portrait (developer mode, with the illustrated map): grey on the page until the boss
@@ -149,11 +150,17 @@ export default function Boss() {
   const portrait = dev ? bossPicture(city.number) : null
   const bossFace = portrait ? { src: portrait } : undefined
 
+  /** What the written questions caught. */
+  const missedWords = (all: Answer[]) => all.filter((a) => a.check === 'wrong')
+  const wordRows = (wrong: Answer[]): Missed[] => wrong.map((a) => ({ key: a.question.sense.id, text: a.question.answer, note: a.question.sense.translationPt }))
+
   if (bossTalk && talk) {
     const lines = yourTurns(bossTalk).length
     const finishTalk = async (all: TurnResult[]) => {
       const wrong = all.filter((r) => r.check === 'wrong').map((r) => bossTalk.turns[r.turn])
-      const ids = [...sensesForMissedLines(phase!, wrong).map((s) => s.id), ...(phase?.dialogues ?? []).map((d) => d.id)]
+      const words = missedWords(answers)
+      const lineIds = wrong.length ? [...sensesForMissedLines(phase!, wrong).map((s) => s.id), ...(phase?.dialogues ?? []).map((d) => d.id)] : []
+      const rounds = [{ correct: answers.length - words.length, total: answers.length }, { correct: rightCount(all), total: lines }]
       const mistakes = all.filter((r) => r.check === 'wrong').map((r): ExamMistake => {
         const turn = bossTalk.turns[r.turn]
         const sense = senseOfLine(phase!, turn)
@@ -161,17 +168,18 @@ export default function Boss() {
           ? { senseId: sense?.id ?? '', expected: turn.answer, typed: r.given, kind: errorKind(sense?.lemma ?? turn.answer, r.given, turn.answer) }
           : { senseId: sense?.id ?? '', expected: filled(turn), typed: r.given, kind: 'choice' }
       })
-      await record(rightCount(all), lines, wrong.some(Boolean) ? ids : [], wrong.map((t, i) => ({ key: String(i), text: filled(t), note: t.pt })), mistakes)
+      await record(rounds[0].correct + rounds[1].correct, answers.length + lines, [...new Set([...words.map((a) => a.question.sense.id), ...lineIds])],
+        [...wordRows(words), ...wrong.map((t, i) => ({ key: String(i), text: filled(t), note: t.pt }))], [...words.map(mistakeOf), ...mistakes], rounds)
     }
     return (
       <section className="screen">
         <p className="eyebrow">⚔️ {title}</p>
-        <p className="muted">{lines} falas suas · sem tradução e sem dica · vence com {passMark(lines)} certas</p>
+        <p className="muted">Round 2 de 2 · Conversa · {lines} falas suas, sem tradução e sem dica</p>
         <div className="card study">
           <DialoguePlayer dialogue={bossTalk} typing helpers={false} partnerFace={bossFace} accent={accent} soundEffects={soundEffects} dev={dev} onFinish={setTalk} />
           {talk !== 'playing' && (
             <div className="reveal">
-              <p className={`verdict ${hasPassed(rightCount(talk), lines) ? 'ok' : 'wrong'}`}>{rightCount(talk)} de {lines} falas certas</p>
+              <p className="verdict ok">✔ Fim da conversa</p>
               <div className="sticky-action">
                 <button className="primary" onClick={() => void finishTalk(talk)}>Ver resultado</button>
               </div>
@@ -184,10 +192,10 @@ export default function Boss() {
 
   if (questions) {
     const finish = async (all: Answer[]) => {
-      const missed = all.filter((a) => a.check === 'wrong')
-      await record(all.length - missed.length, all.length, missed.map((a) => a.question.sense.id),
-        missed.map((a) => ({ key: a.question.sense.id, text: a.question.answer, note: a.question.sense.translationPt })), missed.map(mistakeOf))
+      const missed = missedWords(all)
+      await record(all.length - missed.length, all.length, missed.map((a) => a.question.sense.id), wordRows(missed), missed.map(mistakeOf))
     }
+    if (answers.length >= questions.length && bossTalk) return <RoundBreak title={title} talk={bossTalk} words={answers.length} onNext={() => setTalk('playing')} />
     if (answers.length >= questions.length) return <section className="screen"><p className="muted">Contando os acertos…</p></section>
     return (
       <BossQuestionCard
@@ -196,11 +204,13 @@ export default function Boss() {
         question={questions[answers.length]}
         number={answers.length + 1}
         total={questions.length}
+        round={bossTalk && 'Round 1 de 2 · Palavras'}
+        last={bossTalk && 'Terminar o Round 1'}
         dev={dev}
         onAnswer={(a) => {
           const all = [...answers, a]
           setAnswers(all)
-          if (all.length === questions.length) void finish(all)
+          if (all.length === questions.length && !bossTalk) void finish(all)
         }}
       />
     )
@@ -211,15 +221,28 @@ export default function Boss() {
   const tryAt = nextTryAt(city.phaseId, data.attempts, now)
   // Developer mode asks every word of the city (or leg), studied or not.
   const pool = bossPool(city, phases, dev ? allCityCards(city) : data.cards)
-  const count = bossTalk ? yourTurns(bossTalk).length : Math.min(CITY_BOSS_QUESTIONS, pool.length)
+  const wordCount = Math.min(bossTalk ? ROUND_ONE_QUESTIONS : CITY_BOSS_QUESTIONS, pool.length)
+  // The conversations of a city may have different lengths ("8 a 10 falas").
+  const lines = (phase?.bossTalks ?? []).map((t) => yourTurns(t).length)
+  const [fewest, most] = [Math.min(...lines), Math.max(...lines)]
+  const count = wordCount + (bossTalk ? most : 0)
   const start = async () => {
     setRetake(tryAt === null)
-    setAttemptId(await startAttempt(city.phaseId, count))
-    if (!bossTalk || !phase) return setQuestions(makeBossQuestions(pool, count))
+    if (!bossTalk || !phase) {
+      setAttemptId(await startAttempt(city.phaseId, count))
+      return setQuestions(makeBossQuestions(pool, count))
+    }
+    const talkIndex = pickBossTalk(phase, data.attempts)
+    const drawn = phase.bossTalks?.[talkIndex] ?? bossTalk
+    const inTalk = talkSenseIds(phase, drawn)
+    const words = roundOneWords(pool, inTalk, city.phaseId, data.attempts)
+    setAttemptId(await startAttempt(city.phaseId, words.length + yourTurns(drawn).length, { talk: talkIndex, senseIds: [...new Set([...words.map((s) => s.id), ...inTalk])] }))
     void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects) })
     const studied = new Set(data.cards.map((c) => c.senseId))
-    setChosenTalk(choiceForUnstudied(phase, pickBossTalk(phase) ?? bossTalk, studied))
-    setTalk('playing')
+    setChosenTalk(choiceForUnstudied(phase, drawn, studied))
+    // No word studied yet (developer tools aside, it doesn't happen): straight to the conversation.
+    if (words.length) setQuestions(makeBossQuestions(words, words.length))
+    else setTalk('playing')
   }
 
   return (
@@ -228,16 +251,29 @@ export default function Boss() {
       <h1>⚔️ {title}</h1>
       {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={portrait} beaten={beaten} />}
       <div className="card boss-intro">
-        <p>{bossTalk
-          ? `Uma conversa com ${bossTalk.partner.name}, numa das ${phase?.bossTalks?.length ?? 1} situações da cidade (cada tentativa sorteia uma). Você responde cerca de ${count} falas.`
-          : `${count} perguntas escritas com as palavras de ${city.name}.`}</p>
+        {bossTalk ? (
+          <>
+            <p>A prova tem <strong>2 rounds seguidos</strong>, e cada um vale metade da nota.</p>
+            <div className="rounds">
+              <RoundRow n={1} side={`${ROUND_ONE_QUESTIONS} perguntas`}>Escritas, só com a definição e a frase.</RoundRow>
+              <RoundRow n={2} side={`${fewest === most ? most : `${fewest} a ${most}`} falas`}>Um papo com {bossTalk.partner.name}, para escolher ou digitar.</RoundRow>
+            </div>
+          </>
+        ) : <p>{count} perguntas escritas com as palavras de {city.name}.</p>}
         <ul>
           {bossTalk ? (
-            <li>Sem tradução e sem dica. Parte das falas é de escolher a mais natural e parte é de digitar a palavra que falta. Só se digita palavra que você já estudou e que tem uma resposta clara; as outras são de escolher.</li>
-          ) : <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>}
-          <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
+            <>
+              <li>Sem tradução e sem dica.</li>
+              <li>🏆 com nota final a partir de {PASS_FROM}%. Não há mínimo por round: um compensa o outro.</li>
+            </>
+          ) : (
+            <>
+              <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>
+              <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
+            </>
+          )}
           {!paid && <li>Com 🥈 ({SILVER_FROM}%) a viagem segue até a Aduana do trecho. {BRONZE_RULE.replace('Com bronze', `Com 🥉 (${BRONZE_FROM}%)`)} Cartão-postal, ⛽ e recompensa, só com o 🏆.</li>}
-          <li>Se perder, {bossTalk ? 'as palavras das falas' : 'as palavras'} que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 tentativas seguidas sem o 🏆, o chefão espera 24 horas pela revanche.</li>
+          <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 tentativas seguidas sem o 🏆, o chefão espera 24 horas pela revanche.</li>
           {legEnd && !paid && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
         </ul>
         {leftLastTry(city.phaseId, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
@@ -267,7 +303,7 @@ export default function Boss() {
         ) : tryAt > now ? (
           <p className="muted">⏳ Revanche liberada {timeUntil(tryAt, now)}. Enquanto isso, revise as palavras que escaparam.</p>
         ) : (
-          <ExamGate label={bossTalk ? 'Começar a conversa' : 'Enfrentar o chefão'} minutes={minutesFor(count)} onStart={start} />
+          <ExamGate label="Enfrentar o chefão" minutes={minutesFor(count)} onStart={start} />
         )}
         <Link className="button" to="/mapa">Voltar ao mapa</Link>
       </div>
@@ -280,15 +316,17 @@ function allCityCards(city: City) {
   return phases.filter((p) => p.id === city.phaseId).flatMap((p) => p.senses).map((s) => ({ senseId: s.id }))
 }
 
-export function BossQuestionCard({ title, icon = '⚔️', question, number, total, dev, onAnswer }: {
+export function BossQuestionCard({ title, icon = '⚔️', question, number, total, round, last, dev, onAnswer }: {
   title: string; icon?: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
+  /** A boss in rounds: the round's name, before the question number, and the button of its last question. */
+  round?: string; last?: string
 }) {
   if (question.passage) return <PassageBossCard title={title} icon={icon} question={question} number={number} total={total} dev={dev} onAnswer={onAnswer} />
-  return <WordBossCard title={title} icon={icon} question={question} number={number} total={total} dev={dev} onAnswer={onAnswer} />
+  return <WordBossCard title={title} icon={icon} question={question} number={number} total={total} round={round} last={last} dev={dev} onAnswer={onAnswer} />
 }
 
-function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
-  title: string; icon: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
+function WordBossCard({ title, icon, question, number, total, round, last, dev, onAnswer }: {
+  title: string; icon: string; round?: string; last?: string; question: BossQuestion; number: number; total: number; dev: boolean; onAnswer: (a: Answer) => void
 }) {
   const [typed, setTyped] = useState('')
   const [check, setCheck] = useState<AnswerCheck | null>(null)
@@ -307,7 +345,7 @@ function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
     <section className="screen">
       <p className="eyebrow">{icon} {title}</p>
       {/* The score stays hidden until the end, so the traveler keeps going without doing the math. */}
-      <p className="muted">Pergunta {number} de {total}</p>
+      <p className="muted">{round && `${round} · `}Pergunta {number} de {total}</p>
       <div className="card study">
         {/* The voices come first in each line; the second speed and the sentence only after answering. */}
         <p className="definition">
@@ -342,7 +380,7 @@ function WordBossCard({ title, icon, question, number, total, dev, onAnswer }: {
             {question.sense.definitionPt && <p className="translation"><Flag country="BR" /> {question.sense.definitionPt}</p>}
             {question.pt && <p className="muted">{fullSentence} · {question.pt}</p>}
             <div className="sticky-action">
-              <button className="primary" onClick={() => onAnswer({ question, typed, check })}>{number === total ? 'Ver resultado' : 'Continuar'}</button>
+              <button className="primary" onClick={() => onAnswer({ question, typed, check })}>{number === total ? (last ?? 'Ver resultado') : 'Continuar'}</button>
             </div>
           </div>
         )}
@@ -423,12 +461,58 @@ function PassageBossCard({ title, icon, question, number, total, dev, onAnswer }
   )
 }
 
+const ROUND_NAMES = ['Palavras', 'Conversa']
+
+/** One round of a boss from B1 on: its name, a short text on the right and a line below. */
+function RoundRow({ n, side, children }: { n: number; side: string; children: ReactNode }) {
+  return (
+    <div className="round-row">
+      <p className="round-row-head"><span>Round {n} · {ROUND_NAMES[n - 1]}</span><span>{side}</span></p>
+      <p className="muted">{children}</p>
+    </div>
+  )
+}
+
+/** Between the rounds: a short stop, with no score. */
+function RoundBreak({ title, talk, words, onNext }: { title: string; talk: Dialogue; words: number; onNext: () => void }) {
+  return (
+    <section className="screen">
+      <p className="eyebrow">⚔️ {title}</p>
+      <h1 ref={openAtTop}>Round 1 concluído</h1>
+      <div className="card">
+        <p>Metade da prova já foi. O placar dos dois rounds aparece no fim.</p>
+        <div className="rounds">
+          <RoundRow n={1} side="✔ Feito">{words} perguntas respondidas.</RoundRow>
+          <RoundRow n={2} side="Agora">{yourTurns(talk).length} falas suas. {talk.scenePt}</RoundRow>
+        </div>
+        <p className="muted">Respire e siga quando quiser. Sair daqui ainda conta como tentativa perdida.</p>
+        <button className="button primary" onClick={onNext}>Começar o Round 2</button>
+      </div>
+    </section>
+  )
+}
+
+/** The score of each round and the final one, with its medal. */
+function RoundScores({ rounds, pct, passed }: { rounds: RoundResult[]; pct: number; passed: boolean }) {
+  return (
+    <>
+      <div className="rounds">
+        {rounds.map((r, i) => r.total > 0 && <RoundRow key={i} n={i + 1} side={fmtRoundPct(r)}>{r.correct} de {r.total} certas</RoundRow>)}
+      </div>
+      <p className="round-total"><span>Nota final</span><strong>{passed ? '🏆' : medalFor(pct)} {fmtPct(pct)}</strong></p>
+    </>
+  )
+}
+
+/** "Faltaram 3 pontos", from a score to the one a medal asks for. */
+const pointsTo = (from: number, pct: number) => (from - pct <= 1 ? `Faltou ${fmtPoints(from - pct)} ponto` : `Faltaram ${fmtPoints(from - pct)} pontos`)
+
 /** A boss of the B2 also gives a deck of the guessing game. */
 function NewDeck() {
   return <p>🕵️ Você ganhou mais um baralho no <Link to="/who-am-i">{GUESS_GAME}</Link>: abra e jogue.</p>
 }
 
-function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes, paid }: {
+function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, missed, passed, correct, reward, retryNow, onRetry, retake, previousBest, perfectFirst, mistakes, paid }: {
   road: Road
   /** The best medal before this try: a 🥈 or 🥉 already opened the road and the parts. */
   before?: BossMedal
@@ -436,7 +520,10 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, pa
   paid: boolean
   retryNow: boolean; onRetry: () => void; retake: boolean; previousBest?: number; perfectFirst: boolean; mistakes: ExamMistake[]
   cities: City[]; cityIndex: number; legEnd: boolean; total: number; missed: Missed[]; passed: boolean; correct: number; reward?: string
+  /** B1 on: the result of each round. */
+  rounds?: RoundResult[]
 }) {
+  const pct = attemptPct({ correct, total, rounds })
   // The day on the postcard's postmark: the moment the result first shows.
   const [today] = useState(() => new Date())
   const dev = useDevMode()
@@ -452,8 +539,8 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, pa
       <section className="screen">
         <h1 ref={openAtTop}>🔁 Prova refeita</h1>
         <div className="card">
-          <p><strong>{correct}</strong> de {total} acertos ({tryPct(correct, total)}%).</p>
-          <RecordNote previousBest={previousBest} pct={tryPct(correct, total)} />
+          {rounds ? <RoundScores rounds={rounds} pct={pct} passed={passed} /> : <p><strong>{correct}</strong> de {total} acertos ({fmtPct(pct)}).</p>}
+          <RecordNote previousBest={previousBest} pct={pct} />
           {missed.length > 0 && (
             <>
               <p>O que escapou voltou para a sua revisão:</p>
@@ -471,7 +558,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, pa
     )
   }
   // Below the 🏆, the medal of this try, when it is better than the ones before (never in the middle of a released leg).
-  const medal = passed || paid ? null : tryMedal({ correct, total, passed })
+  const medal = passed || paid ? null : tryMedal({ correct, total, rounds, passed })
   const won = medal && before !== '🥈' && medal !== before ? medal : null
   // The road needs more words than "próxima parada": a 🥉 holds it, or the trophies of the leg are missing.
   const special = !!before || road.stop.kind === 'half' || (road.stop.kind !== 'end' && (!!road.stop.blockedBy || (road.stop.kind === 'customs' && road.stop.missing.length > 0)))
@@ -485,7 +572,12 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, pa
             {!portrait && `${boss.icon} `}{passed ? `Você venceu ${boss.name}!` : won ? `${boss.name} deixou você seguir, mas ainda espera a revanche.` : `${boss.name} venceu desta vez. Revise e volte para a revanche.`}
           </p>
         )}
-        <p><strong>{correct}</strong> de {total} acertos ({Math.round((correct / total) * 100)}%). {won ? <>{won === '🥉' && <>O 🥈 pede {marksFor(SILVER_FROM, total)} ({SILVER_FROM}%). </>}O 🏆 pede {passMark(total)} (70%).</> : <>Precisava de {passMark(total)} (70%).</>}</p>
+        {rounds ? (
+          <>
+            <RoundScores rounds={rounds} pct={pct} passed={passed} />
+            {passed ? <p className="muted">O 🏆 pede {PASS_FROM}%.</p> : <p>{won === '🥉' && <>{pointsTo(SILVER_FROM, pct)} para o 🥈 ({SILVER_FROM}%). </>}<strong>{pointsTo(PASS_FROM, pct)}</strong> para o 🏆, que pede {PASS_FROM}%.</p>}
+          </>
+        ) : <p><strong>{correct}</strong> de {total} acertos ({fmtPct(pct)}). {won ? <>{won === '🥉' && <>O 🥈 pede {marksFor(SILVER_FROM, total)} ({SILVER_FROM}%). </>}O 🏆 pede {passMark(total)} (70%).</> : <>Precisava de {passMark(total)} (70%).</>}</p>}
         {won && (
           <>
             {won === '🥉' && <p>{BRONZE_RULE}</p>}
@@ -524,7 +616,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, missed, pa
           </>
         ) : (
           <>
-            <p>{retryNow ? 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : `Foram 2 tentativas seguidas sem o 🏆: o chefão espera 24 horas pela revanche${won || before ? ', e a viagem continua' : ''}.`} O que escapou já voltou para a sua revisão:</p>
+            <p>{retryNow ? rounds ? 'Você ainda tem mais uma tentativa agora, com palavras que ainda não caíram e outra conversa.' : 'Você ainda tem mais uma tentativa agora, com perguntas novas.' : `Foram 2 tentativas seguidas sem o 🏆: o chefão espera 24 horas pela revanche${won || before ? ', e a viagem continua' : ''}.`} O que escapou já voltou para a sua revisão:</p>
             <ul className="missed">
               {missed.map((m) => <li key={m.key}><strong>{m.text}</strong>{m.note && <span className="muted"> · {m.note}</span>}</li>)}
             </ul>

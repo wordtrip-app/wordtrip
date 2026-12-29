@@ -1,3 +1,4 @@
+import { reaches } from '../game/score.ts'
 import { createEmptyCard, Rating, type Card as FsrsCard, type Grade } from 'ts-fsrs'
 import { db, getSettings } from '../db/db.ts'
 import { recomputeDays } from '../game/km.ts'
@@ -28,7 +29,7 @@ export async function answerNumberCard(stageId: string, itemId: string, rating: 
 /** Saves a boss try; a boss stays beaten once beaten. Returns whether this try won. */
 export async function saveNumberBoss(stageId: string, right: number, total: number, now = new Date()): Promise<boolean> {
   const id = numberLessonId(stageId)
-  const won = total > 0 && right / total >= BOSS_PASS
+  const won = total > 0 && reaches(right / total, BOSS_PASS)
   await db.transaction('rw', db.schoolLessons, async () => {
     const previous = await db.schoolLessons.get(id)
     await db.schoolLessons.put({

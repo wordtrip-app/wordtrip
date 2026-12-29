@@ -127,7 +127,7 @@ export function firstMemory(candidates: Notice[], now: Date): NoticeMemory {
 // ——— Builders shared by the trails ———
 
 /** The day each milestone was reached (the first medal of a boss, the CNH), for "already on time". */
-export function milestoneDates(attempts: Pick<BossAttempt, 'phaseId' | 'at' | 'passed' | 'correct' | 'total' | 'unfinished'>[], licenseId: string): Map<string, number> {
+export function milestoneDates(attempts: Pick<BossAttempt, 'phaseId' | 'at' | 'passed' | 'correct' | 'total' | 'unfinished' | 'rounds'>[], licenseId: string): Map<string, number> {
   const out = new Map<string, number>()
   for (const a of attempts) {
     if (!a.passed && !(isCityId(a.phaseId) && tryMedal(a))) continue

@@ -1,3 +1,4 @@
+import { reaches } from '../game/score.ts'
 import { getSense } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { RIVAL_PASS, rivalChallenge, rivalLessonId, type RivalChallenge } from './rival.ts'
@@ -13,7 +14,7 @@ export async function startRival(round: number, senseIds: string[]) {
 /** Saves a try; the challenge stays won once won. Returns whether this try won. */
 export async function saveRival(round: number, right: number, total: number, now = new Date()): Promise<boolean> {
   const id = rivalLessonId(round)
-  const won = total > 0 && right / total >= RIVAL_PASS
+  const won = total > 0 && reaches(right / total, RIVAL_PASS)
   await db.transaction('rw', db.schoolLessons, async () => {
     const previous = await db.schoolLessons.get(id)
     await db.schoolLessons.put({ ...previous, id, best: Math.max(right, previous?.best ?? 0), total, passedAt: previous?.passedAt ?? (won ? now : undefined) })

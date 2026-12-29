@@ -1,9 +1,10 @@
+import { hasPassed, passMark } from './score.ts'
 import { createEmptyCard, State } from 'ts-fsrs'
 import { describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { citiesA1 as cities } from '../content/en/journey.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
-import { bossPool, hasPassed, makeBossQuestions, nextTryAt, passMark, upgradesEarned } from './boss.ts'
+import { bossPool, makeBossQuestions, nextTryAt, pickBossTalk, ROUND_ONE_QUESTIONS, roundOneWords, talkSenseIds, upgradesEarned } from './boss.ts'
 import { customsId } from './customs.ts'
 import { unlockedPhaseIds } from './progress.ts'
 
@@ -71,15 +72,38 @@ describe('conversation boss', () => {
 })
 
 describe('conversation boss variants', () => {
+  const costaRica = phases.find((p) => p.id === 'en:b1:01')!
+  const attempt = (n: number, more: object) => ({ phaseId: costaRica.id, at: new Date(2026, 11, n), correct: 0, total: 22, passed: false, ...more })
+
+  it('plays every conversation before repeating one, and never the same twice in a row', () => {
+    expect(new Set([0, 0.4, 0.99].map((r) => pickBossTalk(costaRica, [], () => r))).size).toBe(3)
+    for (const r of [0, 0.5, 0.99]) {
+      expect(pickBossTalk(costaRica, [attempt(1, { talk: 0 })], () => r)).not.toBe(0)
+      expect(pickBossTalk(costaRica, [attempt(2, { talk: 2 }), attempt(1, { talk: 0 })], () => r)).toBe(1)
+      expect(pickBossTalk(costaRica, [attempt(1, { talk: 0 }), attempt(2, { talk: 2 }), attempt(3, { talk: 1 })], () => r)).not.toBe(1)
+    }
+  })
+
+  it('asks in round 1 words out of the conversation, the ones not asked yet first', () => {
+    const inTalk = talkSenseIds(costaRica, costaRica.bossTalks![0])
+    expect(inTalk.length).toBeGreaterThan(3)
+    const first = roundOneWords(costaRica.senses, inTalk, costaRica.id, []).map((s) => s.id)
+    expect(first).toHaveLength(ROUND_ONE_QUESTIONS)
+    expect(first.filter((id) => inTalk.includes(id))).toEqual([])
+    const second = roundOneWords(costaRica.senses, inTalk, costaRica.id, [attempt(1, { senseIds: first })]).map((s) => s.id)
+    expect(second.filter((id) => first.includes(id) || inTalk.includes(id))).toEqual([])
+    // Few words studied: the ones in the conversation fill the round.
+    const few = costaRica.senses.filter((s) => inTalk.includes(s.id)).slice(0, 3)
+    expect(roundOneWords(few, inTalk, costaRica.id, [])).toHaveLength(3)
+  })
+
   it('turns blanks of words not studied yet into choices', async () => {
-    const { choiceForUnstudied, pickBossTalk } = await import('./boss.ts')
-    const costaRica = phases.find((p) => p.id === 'en:b1:01')!
-    const talk = pickBossTalk(costaRica, () => 0)!
+    const { choiceForUnstudied } = await import('./boss.ts')
+    const talk = costaRica.bossTalks![0]
     const lava = costaRica.senses.find((s) => s.lemma === 'lava')!
     const none = choiceForUnstudied(costaRica, talk, new Set())
     const known = choiceForUnstudied(costaRica, talk, new Set([lava.id]))
     expect(none.turns.find((t) => t.answer === 'lava')?.choiceOnly).toBe(true)
     expect(known.turns.find((t) => t.answer === 'lava')?.choiceOnly).toBeFalsy()
-    expect(pickBossTalk(costaRica, () => 0.99)).toBe(costaRica.bossTalks!.at(-1))
   })
 })

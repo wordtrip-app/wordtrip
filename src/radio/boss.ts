@@ -1,4 +1,5 @@
-import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, hasPassed } from '../game/boss.ts'
+import { hasPassed, reaches } from '../game/score.ts'
+import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW } from '../game/boss.ts'
 import { LETTERS } from '../dictionary/lemmatize.ts'
 import { checkAnswer, type AnswerCheck } from '../study/answer.ts'
 
@@ -35,7 +36,7 @@ export function songMedal(tries: SongTry[] = []): string | undefined {
   if (tries.some(passedTry)) return '🥇'
   const best = bestShare(tries)
   if (best === undefined) return undefined
-  return SONG_MEDALS.find((m) => m.medal !== '🥇' && best >= m.share)?.medal
+  return SONG_MEDALS.find((m) => m.medal !== '🥇' && reaches(best, m.share))?.medal
 }
 
 /**

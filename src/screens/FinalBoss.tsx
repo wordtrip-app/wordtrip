@@ -14,7 +14,8 @@ import { finalBossPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
 import { useDevMode } from '../dev.ts'
 import { finishAttempt, minutesFor } from '../game/attempts.ts'
-import { hasPassed, type BossQuestion } from '../game/boss.ts'
+import type { BossQuestion } from '../game/boss.ts'
+import { fmtPct, hasPassed, scorePct } from '../game/score.ts'
 import {
   FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_ROUNDS, FINAL_TRIES_PER_DAY, finalRoundId, finalTrophy, lockedSenses,
   makeFinalQuestions, pauseAt, resumeQuestions, roundBest, roundGoals, roundSenses, roundState, type FinalRound, type RoundState,
@@ -185,7 +186,7 @@ export default function FinalBoss() {
         <div className="final-rounds">
           {rounds.map((r) => (
             <div key={r.id} className="final-round">
-              <p className="final-round-head"><strong>{roundName(r.round)}</strong><span>{r.best !== undefined ? `${medalFor(r.best)} ${r.best}%` : r.state.kind === 'open' ? 'aberto' : ''}</span></p>
+              <p className="final-round-head"><strong>{roundName(r.round)}</strong><span>{r.best !== undefined ? `${medalFor(r.best)} ${fmtPct(r.best)}` : r.state.kind === 'open' ? 'aberto' : ''}</span></p>
               <RoundAction r={r} now={now} onStart={() => start(r)} onResume={(a) => resume(r, a)} />
             </div>
           ))}
@@ -242,20 +243,20 @@ function RoundAction({ r, now, onStart, onResume }: {
 
 function FinalResult({ result, attempts, senseById, onAgain }: { result: Result; attempts: BossAttempt[]; senseById: Map<string, Sense>; onAgain: () => void }) {
   const dev = useDevMode()
-  const pct = Math.round((result.correct / result.total) * 100)
+  const pct = scorePct(result.correct, result.total)
   const medal = medalFor(pct)
   const other = FINAL_ROUNDS.find((r) => r.n !== result.round.n) as FinalRound
   const otherBest = roundBest(other.n, attempts)
   const thisBest = Math.max(pct, roundBest(result.round.n, attempts) ?? 0)
-  const title = result.trophyNow ? '🏆 Chefão Final vencido!' : `${medal} ${result.passed ? `Round ${result.round.n} vencido!` : `Round ${result.round.n}: ${pct}%`}`
+  const title = result.trophyNow ? '🏆 Chefão Final vencido!' : `${medal} ${result.passed ? `Round ${result.round.n} vencido!` : `Round ${result.round.n}: ${fmtPct(pct)}`}`
   const goldBoth = thisBest >= 70 && (otherBest ?? 0) >= 70
   return (
     <section className="screen">
       <ResultTitle picture={dev ? finalBossPicture() : null} name={FINAL_BOSS.name} beaten={result.trophyNow || goldBoth}>{title}</ResultTitle>
       <div className="card">
-        <p><strong>{result.correct}</strong> de {result.total} acertos ({pct}%).</p>
+        <p><strong>{result.correct}</strong> de {result.total} acertos ({fmtPct(pct)}).</p>
         <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">{medal}</span><span>{roundName(result.round)}{pct >= 70 ? ' no ouro' : pct >= FINAL_FREE_FROM ? ' na prata' : ' no bronze'}</span></p>
-        <p>{roundName(other)}: {otherBest !== undefined ? `${medalFor(otherBest)} ${otherBest}%` : 'ainda não feito'}</p>
+        <p>{roundName(other)}: {otherBest !== undefined ? `${medalFor(otherBest)} ${fmtPct(otherBest)}` : 'ainda não feito'}</p>
         {result.trophyNow ? (
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>

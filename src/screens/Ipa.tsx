@@ -1,3 +1,4 @@
+import { fmtPct, marksFor, scorePct } from '../game/score.ts'
 import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
@@ -139,7 +140,7 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
   const byId = new Map(cards.map((c) => [c.id, c]))
   const bestOf = (stage: Stage) => {
     const record = lessons.find((l) => l.id === lessonId(stage.id))
-    return record?.total ? `${Math.floor((record.best / record.total) * 100)}%` : '—'
+    return record?.total ? `${fmtPct(scorePct(record.best, record.total))}` : '—'
   }
   return (
     <>
@@ -163,7 +164,7 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
                 const boss = trailBossSummary(lessons.find((l) => l.id === lessonId(stage.id)))
                 const sounds = `${ready} de ${total} sons prontos`
                 return <ChallengeHead icon={stage.icon} label={`Desafio ${i + 1}`} medal={isOpen ? boss?.medal : '🔒'} title={stage.name}
-                  detail={beaten ? boss?.detail : [boss && `melhor nota ${boss.pct}%`, sounds].filter(Boolean).join(' · ')} />
+                  detail={beaten ? boss?.detail : [boss && `melhor nota ${fmtPct(boss.pct)}`, sounds].filter(Boolean).join(' · ')} />
               })()}
             </summary>
             <p>{stage.about}</p>
@@ -322,7 +323,7 @@ function EarTraining({ accent, soundEffects, lessons, trailAllows, focus, onAll 
 
 function BossRun({ boss, accent, soundEffects, onExit }: { boss: Boss; accent: Accent; soundEffects: boolean; onExit: () => void }) {
   const total = boss.questions.length
-  const needed = Math.ceil(Math.round(total * BOSS_PASS * 1000) / 1000)
+  const needed = marksFor(BOSS_PASS * 100, total)
   const [saved, setSaved] = useState(false)
   useExamGuard(!saved, true)
 

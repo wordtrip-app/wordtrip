@@ -1,3 +1,4 @@
+import { fmtPct, hasPassed, passMark, scorePct } from '../game/score.ts'
 import { COURSE } from '../language.ts'
 import NewParts from '../components/NewParts.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -15,7 +16,7 @@ import { customsPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
 import { useDevMode } from '../dev.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
-import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, hasPassed, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, passMark, type BossQuestion } from '../game/boss.ts'
+import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, type BossQuestion } from '../game/boss.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { CUSTOMS_QUESTIONS, customsId, customsPool } from '../game/customs.ts'
 import { customsStatus, halfOf, nextMedalText, roadOf } from '../game/road.ts'
@@ -23,7 +24,7 @@ import RoadAhead from '../components/RoadAhead.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { routeCities } from '../game/route.ts'
 import { fmt } from '../game/shop.ts'
-import { bestPct, SILVER_FROM, tryPct } from '../game/testStats.ts'
+import { bestPct, SILVER_FROM } from '../game/testStats.ts'
 import RecordNote from '../components/RecordNote.tsx'
 import { achievementCard } from '../share/cards.ts'
 import { legMapPicture, useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -88,7 +89,7 @@ export default function Customs() {
         <ResultTitle picture={dev ? customsPicture(level) : null} name={officer.name} beaten={result.passed || retake}>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : won ? (newRoad ? '🥈 Metade da estrada abriu!' : '🥈 Chegou à prata!') : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
           {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} ${won && newRoad ? 'deixou você seguir até a metade do próximo trecho' : 'pediu para você revisar e voltar'}.`}</p>}
-          <p><strong>{result.correct}</strong> de {result.total} acertos ({tryPct(result.correct, result.total)}%). {won ? 'O 🏆 pede' : 'Precisava de'} {passMark(result.total)} (70%).</p>
+          <p><strong>{result.correct}</strong> de {result.total} acertos ({fmtPct(scorePct(result.correct, result.total))}). {won ? 'O 🏆 pede' : 'Precisava de'} {passMark(result.total)} (70%).</p>
           {won && (
             <>
               {newRoad && next && halfCity ? <p>A estrada abriu até <strong>{halfCity.name}</strong> (cidade {halfCity.number}). Com o 🏆 aqui, o trecho {next.cefr} abre inteiro.</p> : <RoadAhead road={road} route={route} />}
@@ -96,7 +97,7 @@ export default function Customs() {
               {newRoad && <NewParts milestone={id} />}
             </>
           )}
-          {retake && <RecordNote previousBest={result.previousBest} pct={tryPct(result.correct, result.total)} />}
+          {retake && <RecordNote previousBest={result.previousBest} pct={scorePct(result.correct, result.total)} />}
           <TestPatterns mistakes={result.mistakes} />
           <SaveNudge />
           {result.passed && !retake && (

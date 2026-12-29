@@ -55,7 +55,7 @@ O aluno é um viajante que dirige um motorhome da sua cidade até Nova York.
 - O painel do motorhome **cresce com a viagem**: recursos aparecem trancados (🔒, como numa
   vitrine) e abrem em marcos (CNH ou chefões). A lista fica na **Garagem**.
 - Do B1 em diante cada cidade traz também frases do dia a dia e mini-diálogos, e o chefão vira
-  uma conversa com o personagem.
+  uma prova em 2 rounds: palavras escritas e uma conversa com o personagem.
 
 ## Para quem
 

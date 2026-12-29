@@ -1,3 +1,4 @@
+import { fmtPct } from '../game/score.ts'
 import MoreText from '../components/MoreText.tsx'
 import BossGoals from '../components/BossGoals.tsx'
 import ImagePopup from '../components/ImagePopup.tsx'
@@ -70,7 +71,7 @@ export default function Revisit() {
         {done ? (
           <>
             <MoreText className="">A prova do chefão com perguntas novas, para ver como você está. As refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</MoreText>
-            {best !== undefined && <p>Seu melhor aproveitamento nesta prova: <strong>{best}%</strong></p>}
+            {best !== undefined && <p>Seu melhor aproveitamento nesta prova: <strong>{fmtPct(best)}</strong></p>}
             <Link className="button" to={`/chefao/${city.phaseId}`}>🔁 Refazer a prova do chefão</Link>
           </>
         ) : p.blockedBy ? (

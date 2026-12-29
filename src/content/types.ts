@@ -258,7 +258,7 @@ export interface Phase {
   phrases?: Sense[]
   /** The city's mini-dialogues (B1 on), cards studied after the city's phrases. */
   dialogues?: Sense[]
-  /** B1 on: the boss is a conversation instead of written questions; each try picks one of these. */
+  /** B1 on: the boss's second round is a conversation; each try picks one of these. */
   bossTalks?: Dialogue[]
 }
 

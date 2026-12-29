@@ -2,8 +2,9 @@ import { skippedPerDay } from '../study/skipped.ts'
 import { BOSS_FUEL, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { DECK_VOUCHER_PRICE, FEATURE_VOUCHERS } from '../game/vouchers.ts'
 import { BRONZE_REACH } from '../game/road.ts'
-import { BRONZE_FROM, PASS_FROM, SILVER_FROM } from '../game/testStats.ts'
-import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS } from '../game/boss.ts'
+import { PASS_FROM } from '../game/score.ts'
+import { BRONZE_FROM, SILVER_FROM } from '../game/testStats.ts'
+import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, CITY_BOSS_QUESTIONS, ROUND_ONE_QUESTIONS } from '../game/boss.ts'
 import { CUSTOMS_QUESTIONS } from '../game/customs.ts'
 import { FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_TRIES_PER_DAY } from '../game/finalBoss.ts'
 import { CITY_KM, KM_SCALE } from '../game/km.ts'
@@ -93,7 +94,9 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           `Ele abre quando você já viu **todas** as palavras da cidade pelo menos uma vez, ${ready} delas estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
           'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 amarelas ou verdes e 15 verdes. Na tela do chefão aparece também o que ainda falta. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
-          'Do B1 em diante, o chefão é uma **conversa** com o personagem: parte das falas é de escolher e parte é de digitar a palavra que falta. Cada tentativa sorteia uma conversa. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
+          `Do B1 em diante, a prova tem **2 rounds** seguidos, e cada um vale metade da nota. No Round 1, ${ROUND_ONE_QUESTIONS} perguntas escritas; no Round 2, uma **conversa** com o personagem. Não há mínimo por round: um compensa o outro.`,
+          'O Round 1 prefere palavras que não estão na conversa e que ainda não caíram para você. A conversa também muda a cada tentativa, até passar por todas.',
+          'Na conversa, parte das falas é de escolher e parte é de digitar a palavra que falta. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e o motorhome segue para a próxima cidade. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
           `**Estudar à frente:** você não precisa esperar o chefão para ter palavras novas. Quando a cidade tem todas as palavras vistas e ${ready} delas 🟡 ou 🟢, a próxima já abre para estudo (📖 no mapa). Dá para estudar até ${STUDY_AHEAD_LIMIT} cidades à frente do motorhome, sempre dentro do trecho atual: as cidades do próximo trecho só abrem depois da 🛂 Aduana. Os chefões seguem em ordem: o de uma cidade só abre depois que você passa pelo da anterior.`,
           `**Sem o 🏆 a viagem também anda:** com 🥈 (${SILVER_FROM}% a ${PASS_FROM - 1}%) o próximo chefão abre, e assim até a Aduana do trecho. Com 🥉 (${BRONZE_FROM}% a ${SILVER_FROM - 1}%) você avança no máximo ${BRONZE_REACH} cidades, e dois bronzes seguidos param a viagem até o primeiro virar prata. Abaixo de ${BRONZE_FROM}% o motorhome espera.`,
@@ -143,6 +146,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Nos mini chefões das trilhas não há limite de tentativas: sair no meio só faz recomeçar do zero.',
           'Toda palavra errada num chefão volta para o 🔴, mesmo se você vencer, e conta nas palavras mais difíceis e nas regras da Oficina. Erro de forma (-s, -ed…) não manda a palavra para a Oficina.',
           'No fim aparece **🔍 Onde você mais errou**, com os erros separados por tipo e atalhos para treinar na 📝 Gramática ou na 🔧 Oficina.',
+          'A nota de toda prova é arredondada: 69,6% vira 70% e passa; 69,4% vira 69%. Se der meio ponto exato, ele aparece (69,5%) e ainda não passa.',
           'Medalhas: 🏆 nos chefões do mapa. Nas outras provas, 🥇 de 70% para cima, 🥈 de 50% a 69%, 🥉 de 30% a 49% e, abaixo disso, só a nota. As cidades usam a mesma escala enquanto o 🏆 não vem.',
         ],
       },

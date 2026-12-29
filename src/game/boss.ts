@@ -6,11 +6,14 @@ import { referenceOptions } from '../study/passage.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { customsId } from './customs.ts'
 
-// Boss battles. Each city has a boss: written questions with no translation and no hint.
+// Boss battles. Each city has a boss: written questions with no translation and no hint, and from B1
+// on a second round, a conversation.
 // The leg's last city has a boss like any other; the test of the whole leg is the customs (customs.ts).
 // Kept free of the database so it is easy to test.
 
 export const CITY_BOSS_QUESTIONS = 20
+/** B1 on, the boss has two rounds worth half of the score each: written questions, then a conversation. */
+export const ROUND_ONE_QUESTIONS = 14
 /** Share of right answers needed to win. */
 export const BOSS_PASS_SHARE = 0.7
 /** Tries in a row before the boss asks for a break. */
@@ -70,11 +73,6 @@ export interface BossQuestion {
   references?: string[]
 }
 
-
-// Rounded to a whole share first: 20 × 0.7 is 14.000000000000002 in floating point, not 14.
-export const passMark = (total: number) => Math.ceil(Math.round(total * BOSS_PASS_SHARE * 1000) / 1000)
-
-export const hasPassed = (correct: number, total: number) => total > 0 && correct >= passMark(total)
 
 /** Words the boss asks about: the city's words already studied. */
 export function bossPool(city: City, phases: Phase[], cards: Pick<StudyCard, 'senseId'>[]): Sense[] {
@@ -150,10 +148,42 @@ export function senseOfLine(phase: Phase, t: DialogueTurn): Sense | undefined {
   return words.find((s) => s.lemma.toLowerCase() === answer || s.examples.some((e) => e.answer.toLowerCase() === answer))
 }
 
-/** One of the city's boss conversations, at random, so a rematch is not the same chat. */
-export function pickBossTalk(phase: Phase, rng: () => number = Math.random): Dialogue | undefined {
-  const talks = phase.bossTalks ?? []
-  return talks[Math.floor(rng() * talks.length)]
+/**
+ * The index of the next boss conversation: at random among the ones not played yet. After all of
+ * them, a new turn starts, never with the one just played.
+ */
+export function pickBossTalk(phase: Phase, attempts: BossAttempt[] = [], rng: () => number = Math.random): number {
+  const count = phase.bossTalks?.length ?? 0
+  let played = new Set<number>()
+  for (const { talk } of triesOf(phase.id, attempts)) {
+    if (talk === undefined || talk >= count) continue
+    played.add(talk)
+    if (played.size === count) played = new Set([talk])
+  }
+  const all = Array.from({ length: count }, (_, i) => i)
+  const left = all.filter((i) => !played.has(i))
+  const from = left.length ? left : all
+  return from[Math.floor(rng() * from.length)] ?? 0
+}
+
+/** The tries of a test, oldest first. */
+const triesOf = (id: string, attempts: BossAttempt[]) => attempts.filter((a) => a.phaseId === id).sort((a, b) => a.at.getTime() - b.at.getTime())
+
+/** The city words a conversation asks for. */
+export const talkSenseIds = (phase: Phase, talk: Dialogue): string[] => [
+  ...new Set(talk.turns.filter((t) => t.speaker === 'you').flatMap((t) => senseOfLine(phase, t)?.id ?? [])),
+]
+
+/**
+ * The words of Round 1 (B1 on): the ones the drawn conversation doesn't ask come first and, among
+ * them, the ones that came up the fewest times in earlier tries. So a few tries go through the city.
+ */
+export function roundOneWords(pool: Sense[], inTalk: string[], phaseId: string, attempts: BossAttempt[], rng: () => number = Math.random): Sense[] {
+  const talked = new Set(inTalk)
+  const asked = new Map<string, number>()
+  for (const a of triesOf(phaseId, attempts)) for (const id of a.senseIds ?? []) asked.set(id, (asked.get(id) ?? 0) + 1)
+  const order = (s: Sense) => (talked.has(s.id) ? 1000 : 0) + (asked.get(s.id) ?? 0)
+  return shuffle(pool, rng).sort((a, b) => order(a) - order(b)).slice(0, ROUND_ONE_QUESTIONS)
 }
 
 /**

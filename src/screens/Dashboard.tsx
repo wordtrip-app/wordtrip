@@ -1,3 +1,4 @@
+import { fmtPct, scorePct } from '../game/score.ts'
 import { isCityId } from '../language.ts'
 import { scenePicture } from '../components/pictures.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -262,7 +263,7 @@ function TestLine({ label, children }: { label: string; children: ReactNode }) {
 
 /** The best score of a test, the only one in color: green when it passes, red when it does not. */
 function BestScore({ pct, passed }: { pct: number; passed: boolean }) {
-  return <span className={`test-best ${passed ? 'ok' : 'wrong'}`}>{pct}%</span>
+  return <span className={`test-best ${passed ? 'ok' : 'wrong'}`}>{fmtPct(pct)}</span>
 }
 
 /** One line of tries, oldest first ("50% · 60% · 75%"); 🚪 was left in the middle. */
@@ -272,7 +273,7 @@ function TryLine({ label, tries, best }: { label: string; tries: TestTry[]; best
       {tries.map((x, i) => (
         <Fragment key={i}>
           {i > 0 && ' · '}
-          {x.unfinished ? <span role="img" aria-label="saiu no meio">🚪</span> : x === best ? <BestScore pct={x.pct} passed={x.passed} /> : `${x.pct}%`}
+          {x.unfinished ? <span role="img" aria-label="saiu no meio">🚪</span> : x === best ? <BestScore pct={x.pct} passed={x.passed} /> : fmtPct(x.pct)}
         </Fragment>
       ))}
     </TestLine>
@@ -280,9 +281,6 @@ function TryLine({ label, tries, best }: { label: string; tries: TestTry[]; best
 }
 
 /** Every test taken: tries, best and average score and the evolution, try by try. */
-/** Share of right answers, rounded down so a 69.5% never shows as the 70% that passes. */
-const scorePct = (right: number, total: number) => (total > 0 ? Math.floor((right / total) * 100) : 0)
-
 function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: ReturnType<typeof trailBossRecords>; route: City[] }) {
   return (
     <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥇 70% ou mais, 🥈 de 50% a 69%, 🥉 de 30% a 49%, sem medalha abaixo disso · só a melhor nota de cada prova fica colorida: verde se passou, vermelha se ainda não · 🚪 saiu no meio (fica fora da média).">
@@ -326,7 +324,7 @@ function TestRows({ tests, route }: { tests: TestStats[]; route: City[] }) {
           <TryLine label="Até passar" tries={t.tries} best={t.bestTry} />
           {t.retakes.length > 0 && <TryLine label="Refeitas" tries={t.retakes} best={t.bestTry} />}
           {testDates(t, isMasterPack(t.id) ? 'Aprovado em' : undefined).map((d) => <TestLine key={d.label} label={d.label}>{d.date}</TestLine>)}
-          {t.average !== undefined && <TestLine label="Média geral">{t.average}%</TestLine>}
+          {t.average !== undefined && <TestLine label="Média geral">{fmtPct(t.average)}</TestLine>}
         </TestRow>
       ))}
     </ul>
@@ -356,7 +354,7 @@ function CityTests({ tests, route }: { tests: TestStats[]; route: City[] }) {
       <summary>⚔️ Chefões das cidades <span className="muted">({tests.length})</span></summary>
       {next && (
         <p className="next-boss">⏳ <strong>Próximo: {isCustomsId(next.id) ? `🛂 Aduana do ${cefrOfCustoms(next.id)}` : route.find((c) => c.phaseId === next.id)?.name}</strong><br />
-          <span className="muted">{next.tries.length} {next.tries.length === 1 ? 'tentativa' : 'tentativas'} · melhor {next.best}% (passa com {Math.round(BOSS_PASS_SHARE * 100)}%)</span></p>
+          <span className="muted">{next.tries.length} {next.tries.length === 1 ? 'tentativa' : 'tentativas'} · melhor {fmtPct(next.best)} (passa com {Math.round(BOSS_PASS_SHARE * 100)}%)</span></p>
       )}
       {legs.map((leg) => (
         <details key={leg.cefr} className="month-group">
