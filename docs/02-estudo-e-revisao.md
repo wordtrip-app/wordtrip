@@ -263,11 +263,12 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   nas falas do viajante 🧳 ou se escolhe a palavra da lacuna, ou a fala mais natural entre 3 com
   erros típicos de brasileiro. Começa de escolher; depois de alguns acertos, as lacunas passam a
   ser digitadas (aceitando todas as respostas cadastradas), exceto as marcadas `choiceOnly`.
-  Conta como certa só com todas as falas certas (typo vale). No fim, 🔊 ouve a conversa inteira.
+  Conta como certa só com todas as falas certas (typo vale). No fim, a tela desce até o resultado, com o botão opcional **Ler
+  conversa inteira 🔊** (nunca começa sozinho).
   No B1, 2 a 3 por cidade, estudados depois das frases; no B2, um diálogo mais longo por cidade.
 - **Passagem da Bíblia** (`kind: 'passage'`, só nos pacotes Bíblia 1 a 5 da lojinha): o card é uma
   passagem de 1 a 3 versículos. No lugar do significado vem a referência (🔊 🐢 📖 John 3:16 · João 3:16, `PassageReference`; 🔊 lê o
-  texto com pausa nas lacunas) e o texto tem até **2 lacunas numeradas** na ordem em que aparecem.
+  texto com pausa nas lacunas e, no fim, a referência por extenso, `spokenReference`: "John, chapter 3, verse 16") e o texto tem até **2 lacunas numeradas** na ordem em que aparecem.
   A lacuna ✨ é a palavra nova do card (o sentido em si, com IPA, tradução e significado); a outra
   só completa o versículo. Cada versículo fica numa linha própria, com o número de verdade e texto
   justificado (`passageVerses`; onde cada um começa está em `packs/bibleVerses.ts`). Os campos vêm

@@ -37,6 +37,8 @@ export interface Customization {
   /** An empty string removes the app's antonym. */
   antonym?: string
   forms?: VerbForms
+  /** 💾 Salvar rascunho: the edit as it was left, not on the card yet. A save of the card drops it. */
+  draft?: { fields: Draft; anchor: string; at: Date }
 }
 
 /** The fields a customization can replace. */

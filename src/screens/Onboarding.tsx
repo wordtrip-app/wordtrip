@@ -7,7 +7,7 @@ import { loadBackupText } from '../db/loadBackup.ts'
 import { syncAvailable } from '../sync/drive.ts'
 import { syncNow, syncResultText } from '../sync/sync.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
-import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, STARTER_TEAM, travelerOf, type TeamDraft } from '../game/traveler.ts'
+import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, STARTER_PET, travelerOf, type TeamDraft } from '../game/traveler.ts'
 import { byLanguage, COURSE, LANGUAGE, ONE_ACCENT } from '../language.ts'
 import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
@@ -33,8 +33,8 @@ export default function Onboarding() {
   const [level, setLevel] = useState<EnglishLevel>('zero')
   const [character, setCharacter] = useState<CharacterChoice>('male')
   // The illustrated travel team (developer mode), picked like in 🎮 Escolher and saved at the end; the
-  // driver's emoji character goes along for the rest of the app.
-  const [team, setTeam] = useState<Omit<TeamDraft, 'name' | 'character' | 'pet' | 'petName'>>(STARTER_TEAM[LANGUAGE])
+  // driver's emoji character goes along for the rest of the app. Nobody drives until the learner picks.
+  const [team, setTeam] = useState<Omit<TeamDraft, 'name' | 'character' | 'pet' | 'petName'>>({ petBreed: STARTER_PET[LANGUAGE] })
   const dev = useDevMode()
   const [pet, setPet] = useState<PetChoice>('dog')
   const [petName, setPetName] = useState('')
@@ -164,8 +164,8 @@ export default function Onboarding() {
           <h2>{dev ? 'Quem vai na viagem?' : 'Quem vai dirigir?'}</h2>
           {dev ? (
             <>
-              <MoreText>Escolha quem dirige (é a sua foto no app), o copiloto e até dois pets. Tudo opcional, menos o motorista.</MoreText>
-              <TeamPicker team={{ ...team, name, character, pet, petName }} onChange={(patch) => {
+              <MoreText>Escolha quem dirige (é a sua foto no app), o copiloto e até dois pets. O motorista é obrigatório; o resto é opcional.</MoreText>
+              <TeamPicker team={{ ...team, name, character, pet, petName }} noDriver={!team.traveler} onChange={(patch) => {
                 const { name: _name, character: c, pet: p, petName: pn, ...rest } = patch
                 setTeam((t) => ({ ...t, ...rest }))
                 if (c) setCharacter(c)
@@ -215,10 +215,11 @@ export default function Onboarding() {
               <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={PET_NAMES[pet]} />
             </label>
           )}
+          {dev && !team.traveler && <p className="muted">🔒 Escolha quem dirige para continuar.</p>}
           {dev && <p className="muted">📷 Quer usar uma foto sua ou do seu pet? Depois, toque na sua foto no Início.</p>}
           <div className="row">
             <button className="button" onClick={() => setStep(2)}>Voltar</button>
-            <button className="button primary" onClick={() => setStep(4)}>Continuar</button>
+            <button className="button primary" disabled={dev && !team.traveler} onClick={() => setStep(4)}>Continuar</button>
           </div>
         </div>
       )}

@@ -67,7 +67,7 @@ const FRENCH_TOPICS: Record<string, { title?: string; bullets: string[] }> = {
   direcoes: {
     bullets: [
       'Para pedir informação e entender a resposta: na rua, dentro de shoppings, hotéis e aeroportos, no táxi e no GPS. Aberta desde o começo.',
-      'Cada desafio tem: **✍️ as palavras**, **🗺️ Siga o caminho** (ouça e toque no mapinha onde as instruções levam) e o **⚔️ mini chefão** (14 palavras e 6 caminhos), que aparece depois de uma rodada de palavras e uma do Siga o caminho.',
+      'Cada desafio tem: **✍️ as palavras**, **🗺️ Siga o caminho** (ouça e toque no mapinha onde as instruções levam) e o **⚔️ mini chefão** (14 palavras e 6 caminhos), que aparece depois de uma rodada de palavras e uma do Siga o caminho. Depois da resposta, veja a IPA e ouça com 🔊 🐢.',
       'Desafios: As palavras do caminho, Em lugares fechados, Na rua, No transporte e GPS. No transporte, o mapa é de metrô: toque a estação onde você desce. No GPS, você só ouve a instrução; o texto aparece depois da resposta (ou com 👁️ Mostrar o texto).',
       'Quando a palavra muda no Quebec, a tradução avisa: estacionamento é le parking na França e le stationnement lá.',
     ],

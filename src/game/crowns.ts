@@ -5,7 +5,7 @@ import { CHALLENGES as DIRECTIONS, directionsLessonId } from '../directions/trai
 import { EXAM_ID, EXAM_QUESTIONS } from '../school/quiz.ts'
 import { CITY_BOSS_QUESTIONS } from './boss.ts'
 import { CUSTOMS_QUESTIONS, customsId } from './customs.ts'
-import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalRoundId, finalTrophy } from './finalBoss.ts'
+import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalRoundId, finalTrophy, roundBest } from './finalBoss.ts'
 import { PACK_BOSS_QUESTIONS, packBossId, SHELVES, shelfInfo } from './shop.ts'
 import type { Shelf } from '../content/types.ts'
 import { bestPct } from './testStats.ts'
@@ -73,7 +73,7 @@ export function crownTests({ route, attempts, lessons, packs, shopDecks = releas
     }),
     ...FINAL_ROUNDS.map((r) => {
       const id = finalRoundId(r.n)
-      return { id, name: `Chefão Final · Round ${r.n}`, block: 'trip' as const, size: FINAL_PER_LEVEL * 2, best: best(id, attempts), gold: passed(id, attempts) }
+      return { id, name: `Chefão Final · Round ${r.n}`, block: 'trip' as const, size: FINAL_PER_LEVEL * 2, best: (roundBest(r.n, attempts) ?? 0) / 100, gold: passed(id, attempts) }
     }),
     { id: EXAM_ID, name: 'Prova da CNH', block: 'school' as const, size: EXAM_QUESTIONS, best: best(EXAM_ID, attempts), gold: passed(EXAM_ID, attempts), part: '🪪 CNH' },
     ...TRAIL_BOSSES.filter((b) => !soon.has(b.id)).map((b) => {

@@ -196,10 +196,15 @@ function Simulator({ stops, beaten }: { stops: SimStop[]; beaten: number }) {
     const n = Number(text)
     if (text !== '' && Number.isInteger(n) && n >= 0 && n <= LAST_CITY) setWanted({ stop: stopAfterCity(stops, n), wait: 500 })
   }
+  const step = (to: number) => { setTyped(null); setWanted({ stop: to, wait: 0 }) }
   return (
     <div className="imap-sim">
+      <span className="imap-step">
+        <button aria-label="Voltar um chefão" disabled={at <= 0} onClick={() => step(at - 1)}><Chevron left /></button>
+        <button aria-label="Avançar um chefão" disabled={at >= stops.length} onClick={() => step(at + 1)}><Chevron /></button>
+      </span>
       <label>
-        🧪 Simular:
+        🧪
         <input type="range" min={0} max={stops.length} value={at} onChange={(e) => { setTyped(null); setWanted({ stop: Number(e.target.value), wait: 250 }) }} aria-label="Chefões vencidos" />
       </label>
       <input className="imap-sim-number" type="number" inputMode="numeric" min={0} max={LAST_CITY} value={typed ?? cities}
@@ -434,6 +439,21 @@ function Photo({ look, src, fallback, lockedText }: { look: Look; src: string | 
   )
 }
 
+/** ‹ › beside the title of a city's or a boss's window: the previous and the next one. */
+function StepButtons({ before, after, n, go }: { before: string; after: string; n: number; go: (n: number) => void }) {
+  return (
+    <span className="imap-step">
+      <button aria-label={before} disabled={n <= 1} onClick={() => go(n - 1)}><Chevron left /></button>
+      <button aria-label={after} disabled={n >= LAST_CITY} onClick={() => go(n + 1)}><Chevron /></button>
+    </span>
+  )
+}
+
+/** Drawn, not the ‹ › letters: those sit off the center of a circle, each font in its own way. */
+const Chevron = ({ left = false }: { left?: boolean }) => (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={left ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+)
+
 function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet; trip: TripOnMap; route: City[]; beatenOn: ReadonlyMap<number, Date>; open: (s: Sheet) => void; close: () => void }) {
   const body = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => { if (body.current) body.current.scrollTop = 0 }, [sheet])
@@ -452,10 +472,7 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
           <Photo look={pictureLook(n, 'city', trip)} src={cityPicture(n)} fallback={city.icon} lockedText="Vença mais chefões para avistar esta cidade" />
           <div className="imap-title-row">
             <h2>{n} · {city.name}</h2>
-            <span className="imap-step">
-              <button aria-label="Cidade anterior" disabled={n <= 1} onClick={() => open({ kind: 'city', n: n - 1 })}>‹</button>
-              <button aria-label="Próxima cidade" disabled={n >= LAST_CITY} onClick={() => open({ kind: 'city', n: n + 1 })}>›</button>
-            </span>
+            <StepButtons before="Cidade anterior" after="Próxima cidade" n={n} go={(to) => open({ kind: 'city', n: to })} />
           </div>
           <p className="imap-meta">{[city.region, city.landmark].filter(Boolean).join(' · ')}</p>
           <span className="imap-status">{state === 'beaten' ? '📌 Chefão vencido' : state === 'current' ? <><TripIcon /> Você está aqui</> : trip.released?.has(n) ? '🔓 Liberada pelo nivelamento' : reached ? '📖 Aberta para estudo' : '🔒 Ainda não chegou'}</span>
@@ -469,7 +486,10 @@ function MapSheet({ sheet, trip, route, beatenOn, open, close }: { sheet: Sheet;
       content = (
         <>
           <Photo look={pictureLook(n, 'boss', trip)} src={bossPicture(n)} fallback={boss?.icon ?? '🎭'} lockedText="Vença mais chefões para avistar este chefão" />
-          <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
+          <div className="imap-title-row">
+            <h2>{reached ? boss?.name : `🔒 Chefão de ${city.name}`}</h2>
+            <StepButtons before="Chefão anterior" after="Próximo chefão" n={n} go={(to) => open({ kind: 'boss', n: to })} />
+          </div>
           <p className="imap-meta">Chefão da cidade {n} · {city.name}</p>
           <span className="imap-status">{state === 'beaten' ? `🏆 Vencido${beatenOn.has(n) ? ` · ${shortDate(beatenOn.get(n)!)}` : ''}` : state === 'current' || trip.released?.has(n) ? '⏳ Esperando você' : reached ? '⏳ Espera o motorhome chegar' : '🔒 Aparece quando o motorhome chegar'}</span>
           {reached && <div className="imap-note">{boss?.about}</div>}

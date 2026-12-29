@@ -78,6 +78,21 @@ describe('Revisões: custom review rounds', () => {
     expect(out.map((c) => c.origins)).toEqual([['map', 'radio:rock'], ['pack:saude'], ['wild'], ['finds']])
   })
 
+  it('the Funilaria is one more origin of a personalized card, and never takes a share of its own', () => {
+    const cards = a1.slice(0, 10).map((s) => answered(s.id, true))
+    const pool = roundCandidates(cards, new Set(), [], new Set([a1[0].id]))
+    expect(pool[0].origins).toEqual(['map', 'bodyshop'])
+    const only = { ...NO_FILTERS, origins: ['bodyshop'] }
+    expect(pool.filter((c) => matchesFilters(c, only)).map((c) => c.sense.id)).toEqual([a1[0].id])
+    expect(pickRound(pool.slice(0, 1), 20, false, now, Math.random, only)).toHaveLength(1)
+    expect(matchesFilters(pool[0], { ...only, levels: ['A1'] })).toBe(true)
+    expect(matchesFilters(pool[0], { ...only, levels: ['B1'] })).toBe(false)
+    // Without the filter, the edited card is drawn with the map's cards, like any other.
+    let drawn = 0
+    for (let i = 0; i < 300; i++) if (pickRound(pool, 2, false, now).some((c) => c.sense.id === a1[0].id)) drawn++
+    expect(drawn).toBeLessThan(120)
+  })
+
   it('the level is the map leg: other origins come in only when chosen', () => {
     const health = packs.find((p) => p.id === 'en:pack:health-1')!
     const [mapA1, pack] = roundCandidates([answered(a1[0].id, true), answered(health.senses[0].id, true)])

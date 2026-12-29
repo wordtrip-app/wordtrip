@@ -8,10 +8,11 @@ import { pickLemma } from '../detour/analyze.ts'
 import { translateUrl, wiktionaryUrl, type Dictionary } from '../dictionary/dictionary.ts'
 import { useDictionary } from '../dictionary/useDictionary.ts'
 import CardSkeleton from '../components/CardSkeleton.tsx'
+import TwoStepButton from '../components/TwoStepButton.tsx'
 import { POS_FROM_DICT } from '../explorer/explorer.ts'
 import { newSkeleton, skeletonProblems, withMeaning, wordOfSkeleton, type Skeleton } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
-import { mayLeave, useExamGuard } from '../game/examGuard.ts'
+import { useExamGuard } from '../game/examGuard.ts'
 import {
   bestSuggestions, GENRES, gapOf, isCommonWord, parseSong, routeWords, SONG_MAX_CARDS, SONG_MIN_CARDS, splitInterleaved,
   SUGGESTED_DEFAULT, SUGGESTED_PRESETS, suggestions, tokenize, translationMismatch, type Suggestion, type Token, type Verse,
@@ -23,7 +24,7 @@ import { byLanguage, COURSE } from '../language.ts'
 /** Suggested site to find lyrics with their translation (opens outside the app). */
 const LYRICS_SITE = 'https://www.letras.mus.br/'
 
-const LEAVE_WARNING = 'Se você sair agora, as escolhas desta música se perdem (elas só ficam salvas quando você cria o baralho). Deseja sair mesmo assim?'
+const LEAVE_WARNING = 'Há mudanças nesta música que você ainda não salvou. Se sair agora, elas se perdem (use 💾 Salvar rascunho para guardar). Deseja sair mesmo assim?'
 
 /** A chosen word or expression: tokens from..to of a verse, inclusive. */
 interface Span {
@@ -39,6 +40,8 @@ interface Span {
   meaningPt: string
   /** The card's full skeleton, when the learner opened ✏️ to fill more than the quick fields. */
   skeleton?: Skeleton
+  /** The skeleton is folded: its fields are kept, and a line shows what it holds. */
+  folded?: boolean
 }
 
 interface VerseState {
@@ -84,8 +87,18 @@ interface DraftState {
   lyrics: string
   translation: string
   suggested: Suggestion[]
-  verses: VerseState[]
+  /** Null while the song is still on the first screen, never separated. */
+  verses: VerseState[] | null
+  /** The lyrics the verses came from (see `sourceOf`); drafts from before this field came from their own lyrics. */
+  source?: string
+  /** Saved on the first screen. */
+  onLyrics?: boolean
 }
+
+/** What the verses are made from: separating again only makes sense when this changes. */
+const sourceOf = (lyrics: string, translation: string, interleaved: boolean) => JSON.stringify([lyrics, interleaved ? '' : translation, interleaved])
+
+const timeNow = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
 /** The verses with only the given words marked (a shortcut or the first suggestions). */
 function marked(list: VerseState[], picks: Suggestion[], dict: Dictionary): VerseState[] {
@@ -108,6 +121,11 @@ export default function RadioNew() {
   const [lyrics, setLyrics] = useState('')
   const [translation, setTranslation] = useState('')
   const [verses, setVerses] = useState<VerseState[] | null>(null)
+  const [source, setSource] = useState('')
+  // The first screen (the lyrics) or the second one (the choice); going back to the lyrics keeps the choices.
+  const [onLyrics, setOnLyrics] = useState(true)
+  // The last draft saved, to know what is still unsaved, and when.
+  const [lastSaved, setLastSaved] = useState<{ text: string; verses: VerseState[] | null; at: string } | null>(null)
   const [suggested, setSuggested] = useState<Suggestion[]>([])
   const [preset, setPreset] = useState<number | 'route' | null>(SUGGESTED_DEFAULT)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -119,7 +137,13 @@ export default function RadioNew() {
   // The draft being continued ("?rascunho=<id>"), if any.
   const draftParam = useSearchParams()[0].get('rascunho')
   const [draftId, setDraftId] = useState<number | undefined>(draftParam ? Number(draftParam) : undefined)
-  useExamGuard(verses !== null && !busy, false, LEAVE_WARNING)
+  const draft: DraftState = { artist, genre, title, titlePt, interleaved, lyrics, translation, suggested, verses, source, onLyrics }
+  const draftText = useMemo(
+    () => JSON.stringify([artist, genre, title, titlePt, interleaved, lyrics, translation, verses]),
+    [artist, genre, title, titlePt, interleaved, lyrics, translation, verses],
+  )
+  const unsaved = lastSaved ? lastSaved.text !== draftText : verses !== null || !!lyrics.trim()
+  useExamGuard(unsaved && !busy, false, LEAVE_WARNING)
 
   useEffect(() => {
     if (!draftParam) return
@@ -129,6 +153,11 @@ export default function RadioNew() {
       setArtist(saved.artist); setGenre(saved.genre); setTitle(saved.title); setTitlePt(saved.titlePt)
       setInterleaved(saved.interleaved); setLyrics(saved.lyrics); setTranslation(saved.translation)
       setSuggested(saved.suggested); setPreset(null); setVerses(saved.verses)
+      setSource(saved.source ?? sourceOf(saved.lyrics, saved.translation, saved.interleaved)); setOnLyrics(!saved.verses || !!saved.onLyrics)
+      setLastSaved({
+        text: JSON.stringify([saved.artist, saved.genre, saved.title, saved.titlePt, saved.interleaved, saved.lyrics, saved.translation, saved.verses]),
+        verses: saved.verses, at: '',
+      })
     })
   }, [draftParam])
 
@@ -153,8 +182,21 @@ export default function RadioNew() {
   const missing = cards.filter((c) => c.missing)
   const total = cards.length
 
+  const nowSource = sourceOf(lyrics, translation, interleaved)
+
   function separate() {
     if (!dict) return
+    if (verses) {
+      // Back from the lyrics with nothing changed there: the choices are still the same.
+      if (nowSource === source) {
+        setOnLyrics(false)
+        window.scrollTo(0, 0)
+        return
+      }
+      if (verses.some((v) => v.checked) && !window.confirm('A letra mudou. Separar os versos de novo apaga as palavras que você já escolheu. Deseja continuar?')) return
+    }
+    setSource(nowSource)
+    setOnLyrics(false)
     const facts = (word: string) => {
       const lemma = pickLemma(word.toLowerCase(), dict.resolve(word.toLowerCase()))
       const inApp = !!lemma && getSensesByLemma(lemma).length > 0
@@ -239,12 +281,16 @@ export default function RadioNew() {
     void save()
   }
 
+  /** Keeps everything as it is, and the learner on the page. */
   async function saveDraft() {
-    if (!verses) return
-    setBusy(true)
-    const draft: DraftState = { artist, genre, title, titlePt, interleaved, lyrics, translation, suggested, verses }
     setDraftId(await saveSongDraft(draftId, title, { artist: artist.trim(), genre: genre || 'other', titlePt: titlePt.trim() || undefined, verses: [], draft }))
-    navigate('/radio', { replace: true })
+    setLastSaved({ text: draftText, verses, at: timeNow() })
+  }
+  const savedNote = lastSaved?.at && !unsaved ? `📝 Rascunho salvo às ${lastSaved.at}.` : ''
+  /** Whether this word's skeleton is in the saved draft as it is now. */
+  const skeletonSaved = (n: number, s: Span) => {
+    const kept = lastSaved?.verses?.find((v) => v.verse.n === n)?.spans.find((x) => x.from === s.from && x.to === s.to)
+    return JSON.stringify(kept?.skeleton) === JSON.stringify(s.skeleton)
   }
 
   function picks(): SongPick[] {
@@ -310,7 +356,7 @@ export default function RadioNew() {
       </section>
     )
 
-  if (verses) {
+  if (verses && !onLyrics) {
     const repeated = verses.reduce((n, v) => n + v.verse.times - 1, 0)
     const short = SONG_MIN_CARDS - total
     const label = short > 0 ? `✔ Confirmar (faltam ${short} cards)`
@@ -329,7 +375,7 @@ export default function RadioNew() {
             <button className="radio-warning-close" aria-label="Fechar o aviso" onClick={() => setAlertOpen(false)}>✕</button>
           </p>
         )}
-        <button className="link radio-back" onClick={() => { if (mayLeave()) setVerses(null) }}>‹ Voltar à letra</button>
+        <button className="link radio-back" onClick={() => { setOnLyrics(true); window.scrollTo(0, 0) }}>‹ Voltar à letra</button>
         <p className="eyebrow">📻 {title || 'Música'}{artist && ` · ${artist}`}</p>
         <h1>
           Escolha o que estudar{' '}
@@ -347,7 +393,9 @@ export default function RadioNew() {
             <li>As outras pedem o sentido e a tradução. ↻ outro sentido mostra os sentidos do dicionário: escolha o que combina com a música.</li>
             <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em {COURSE.name} (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>
             <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em {COURSE.name}) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
-            <li>💾 Salvar rascunho guarda tudo como está para continuar depois (em 📝 Rascunhos, na página do Rádio). ✔ Confirmar cria o baralho; se faltar algum significado, o app leva até ele.</li>
+            <li>💾 Salvar rascunho guarda tudo como está e você continua aqui; para retomar outro dia, abra em 📝 Rascunhos, na página do Rádio.</li>
+            <li>✏️ Montar o card completo abre todos os campos de uma palavra. 💾 Salvar guarda, ▴ Recolher fecha sem perder nada e ↻ Resetar volta ao começo só aquele card.</li>
+            <li> ✔ Confirmar cria o baralho; se faltar algum significado, o app leva até ele.</li>
             <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
           </ul>
         </details>
@@ -364,7 +412,7 @@ export default function RadioNew() {
             ))}
             <button type="button" className="chip" aria-pressed={preset === 'route'} onClick={() => applyPreset('route')}>Só 📍 da rota</button>
           </div>
-          <p className="muted">⚠️ Sair sem 💾 Salvar rascunho ou ✔ Confirmar perde as escolhas.</p>
+          <p className="muted">⚠️ Antes de sair, toque em 💾 Salvar rascunho: o que não foi salvo se perde.</p>
         </div>
         <div className="card">
           {verses.map((v) => (
@@ -400,6 +448,7 @@ export default function RadioNew() {
                     if (c?.repeatOf !== undefined) return <p key={spanKey(v.verse.n, s)} className="radio-repeat">⚠️ "{c.f.text}" já foi escolhida no verso {c.repeatOf}: não vira outro card.</p>
                     return (
                       <SpanPanel key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} v={v} span={s} dict={dict} missing={attempted && !!c?.missing}
+                        saved={skeletonSaved(v.verse.n, s)} onSave={() => void saveDraft()}
                         onChange={(next) => update(v.verse.n, (cur) => ({ ...cur, spans: cur.spans.map((x) => (x === s ? next : x)) }))} />
                     )
                   })}
@@ -408,6 +457,7 @@ export default function RadioNew() {
             </div>
           ))}
         </div>
+        {savedNote && <p className="muted small-note" role="status">{savedNote}</p>}
         <div className="radio-actions">
           <button className="button" disabled={busy} onClick={() => void saveDraft()}>💾 Salvar rascunho</button>
           <button className="primary" disabled={busy || total < SONG_MIN_CARDS || total > SONG_MAX_CARDS} onClick={confirm}>{label}</button>
@@ -416,6 +466,7 @@ export default function RadioNew() {
     )
   }
 
+  const canDraft = !!title.trim() && !!artist.trim()
   const mismatch = !interleaved && translationMismatch(lyrics, translation)
   return (
     <section className="screen">
@@ -462,28 +513,40 @@ export default function RadioNew() {
         {mismatch && <p className="muted">⚠️ A tradução não tem o mesmo número de linhas da letra. Confira os pares na próxima tela.</p>}
         <p className="muted">A letra fica só no seu aparelho (e no seu backup).</p>
       </div>
-      <button className="primary" disabled={!title.trim() || !genre || lyrics.trim().length < 20} onClick={separate}>
-        Separar os versos
-      </button>
+      <p className="muted small-note" role="status">{savedNote || (canDraft ? '💾 O rascunho guarda a música para configurar depois.' : 'Para salvar um rascunho, basta o artista e o nome da música.')}</p>
+      <div className="radio-actions">
+        <button className="button" disabled={!canDraft} onClick={() => void saveDraft()}>💾 Salvar rascunho</button>
+        <button className="primary" disabled={!title.trim() || !genre || lyrics.trim().length < 20} onClick={separate}>
+          {verses && nowSource === source ? 'Voltar aos versos' : 'Separar os versos'}
+        </button>
+      </div>
     </section>
   )
 }
 
 /** The chosen word's card: the route's card (📍) or the learner's own, with meaning and translation. */
-function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: VerseState; span: Span; dict: Dictionary; missing: boolean; onChange: (s: Span) => void }) {
+function SpanPanel({ id, v, span, dict, missing, saved, onSave, onChange }: {
+  id: string; v: VerseState; span: Span; dict: Dictionary; missing: boolean
+  /** The skeleton is in the saved draft as it is now. */
+  saved: boolean
+  onSave: () => void
+  onChange: (s: Span) => void
+}) {
   const accent = useAccent()
+  // A reset starts the skeleton again, its own memory included (which meaning it shows).
+  const [resets, setResets] = useState(0)
   const f = spanFacts(v, span, dict)
-  /** Opens the card's skeleton with what the quick fields hold; the verse stays the first sentence. */
-  function openSkeleton() {
+  /** The card's skeleton with what the quick fields hold (its "point zero"); the verse stays the first sentence. */
+  function freshSkeleton(): Skeleton {
     const meaning = f.meanings[span.meaning]
     const base = withMeaning(newSkeleton(f.lemma, v.verse.en, f.meanings, accent, span.translation), meaning)
-    const skeleton: Skeleton = {
+    return {
       ...base,
       sentences: [{ text: v.verse.en, pt: v.verse.pt ?? '', fixed: gapOf(v.verse.en, v.tokens, span.from, span.to) }],
       ...(meaning ? {} : { definition: span.definition, meaningPt: span.meaningPt, pos: span.to > span.from ? 'expression' as const : base.pos }),
     }
-    onChange({ ...span, skeleton })
   }
+  const touched = !!span.skeleton && JSON.stringify(span.skeleton) !== JSON.stringify(freshSkeleton())
   const city = f.route && getPhaseOfSense(f.route.id)?.city
   const pack = f.route || !f.known ? undefined : getPackOfSense(f.known.id)
   const meaning = f.meanings[span.meaning]
@@ -499,9 +562,23 @@ function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: Ve
       {pack && <p className="muted">🏪 Também está no pacote {pack.name}.</p>}
       {(!f.route || span.own) && span.skeleton && (
         <>
-          <CardSkeleton value={span.skeleton} onChange={(skeleton) => onChange({ ...span, skeleton })} meanings={f.meanings} lockFirst />
+          {span.folded ? (
+            <p>✏️ Card completo: {[span.skeleton.translationPt, span.skeleton.definition].filter((t) => t.trim()).join(' · ') || 'ainda em branco'}</p>
+          ) : (
+            <CardSkeleton key={resets} value={span.skeleton} onChange={(skeleton) => onChange({ ...span, skeleton })} meanings={f.meanings} lockFirst />
+          )}
           {skeletonProblems(span.skeleton).length > 0 && <p className={missing ? 'warning' : 'muted small-note'}>Falta: {skeletonProblems(span.skeleton).join(' ')}</p>}
-          <button type="button" className="link-button small-note" onClick={() => onChange({ ...span, skeleton: undefined })}>Fechar o esqueleto (volta aos campos rápidos)</button>
+          <div className="skeleton-actions">
+            <button type="button" className="button" disabled={saved} onClick={onSave}>{saved ? '✓ Salvo' : '💾 Salvar'}</button>
+            {/* Untouched, folding goes back to the quick fields: there is nothing to keep. */}
+            <button type="button" className="button" onClick={() => onChange(span.folded ? { ...span, folded: false } : touched ? { ...span, folded: true } : { ...span, skeleton: undefined })}>
+              {span.folded ? '▾ Abrir' : '▴ Recolher'}
+            </button>
+          </div>
+          {touched && (
+            <TwoStepButton label="↻ Resetar original" question={`Voltar o card de "${f.lemma}" ao começo? O que você preencheu nele se perde.`} yes="↻ Sim, resetar"
+              onConfirm={() => { onChange({ ...span, skeleton: freshSkeleton(), folded: false }); setResets((n) => n + 1) }} />
+          )}
         </>
       )}
       {(!f.route || span.own) && !span.skeleton && (
@@ -539,7 +616,7 @@ function SpanPanel({ id, v, span, dict, missing, onChange }: { id: string; v: Ve
             <a href={wiktionaryUrl(f.lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
             <a href={translateUrl(f.text)} target="_blank" rel="noreferrer">🌐 Google Tradutor ↗</a>
           </p>
-          <button type="button" className="link-button small-note" onClick={openSkeleton}>✏️ Montar o card completo (mais frases, IPA, verbo, sinônimo…)</button>
+          <button type="button" className="link-button small-note" onClick={() => onChange({ ...span, skeleton: freshSkeleton(), folded: false })}>✏️ Montar o card completo (mais frases, IPA, verbo, sinônimo…)</button>
         </>
       )}
     </div>

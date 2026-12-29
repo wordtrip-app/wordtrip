@@ -1,7 +1,7 @@
 // Turns a photo the learner picks into a small square picture (center cut): the traveler's photo
-// (256 px data URL, small enough for the profile and the backup) and the pictures of the cards.
+// (512 px data URL, sharp when enlarged and still small in the backup) and the pictures of the cards.
 
-export const PHOTO_SIZE = 256
+export const PHOTO_SIZE = 512
 /** Card pictures: a 512 px square is around 30–50 KB and still sharp when enlarged on the phone. */
 export const CARD_PICTURE_SIZE = 512
 const CARD_PICTURE_QUALITY = 0.75

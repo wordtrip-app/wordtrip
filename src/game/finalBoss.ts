@@ -60,8 +60,8 @@ export function finalTrophyAt(attempts: BossAttempt[]): Date | undefined {
 /** ⛽ of the Final Boss: paid once, when the 🏆 is won. */
 export const finalFuel = (attempts: BossAttempt[]) => (finalTrophy(attempts) ? FINAL_FUEL : 0)
 
-/** Best score (%) of a round, or undefined if never tried. */
-export const roundBest = (n: FinalRound['n'], attempts: BossAttempt[]) => bestPct(finalRoundId(n), attempts)
+/** Best score (%) of a round, or undefined if never tried. A paused try has no score yet: showing its first half would spoil the result. */
+export const roundBest = (n: FinalRound['n'], attempts: BossAttempt[]) => bestPct(finalRoundId(n), attempts.filter((a) => !(a.unfinished && a.paused)))
 
 /** The words of a round's levels, studied or not. */
 export function roundSenses(round: FinalRound, phases: Phase[], cefrOf: Map<string, Cefr>): Sense[] {

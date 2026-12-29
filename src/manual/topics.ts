@@ -119,6 +119,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Cada round abre com as mesmas metas do chefão, contando todas as palavras dos dois níveis: todas vistas, 80% amarelas ou verdes e 30% verdes. Depois de aberto, não fecha mais.',
           `O Round 2 abre quando você faz ${FINAL_ROUND2_FROM}% ou mais no Round 1.`,
           `Cada round ganha a sua medalha: 🥉 abaixo de ${FINAL_FREE_FROM}%, 🥈 de ${FINAL_FREE_FROM}% a 69%, 🥇 de 70% para cima. O **🏆** vem com 70% nos dois rounds: +${fmt(FINAL_FUEL)} ⛽ e a 🗝️ Chave das Américas no Mural.`,
+          'No Roteiro, a nota só aparece quando os dois rounds estiverem terminados.',
           `São ${FINAL_TRIES_PER_DAY} tentativas por round por dia. Com a 🥈 no round, as tentativas ficam livres para buscar o ouro.`,
           `Na metade (50 respostas), o app pergunta se você quer pausar. A tentativa pausada pode ser continuada em até ${FINAL_LOCK_HOURS} horas do começo; depois disso conta como deixada no meio.`,
           `Nas ${FINAL_LOCK_HOURS} horas depois da primeira tentativa de um round, as novas só trazem palavras que ainda não caíram. Assim cada palavra errada volta para a revisão uma vez só.`,
@@ -286,7 +287,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           '**🎧 Ditado:** a partir de Medellín, a sessão traz um ditado a cada 6 cards (até 3). Ouça a frase e escreva inteira.',
           '**💬 Frases do dia a dia:** do fim do A2 em diante, expressões prontas como I’m running late ou No worries. No B1, cerca de 10 por cidade; no B2, cerca de 15 expressões idiomáticas, como Drive a hard bargain.',
-          '**🎭 Mini-diálogos:** do B1 em diante, três cenas curtas por cidade (no B2, uma cena mais longa). Você é o viajante e completa as suas falas. Cada cena é um card só.',
+          '**🎭 Mini-diálogos:** do B1 em diante, três cenas curtas por cidade (no B2, uma cena mais longa). Você é o viajante e completa as suas falas. Cada cena é um card só. No fim, **Ler conversa inteira 🔊** toca a cena toda, se você quiser.',
           '**🏪 Pacotes:** as revisões das palavras dos pacotes da lojinha entram na mesma sessão, com a etiqueta 🏪. As palavras novas dos pacotes ficam no botão Estudar o pacote.',
         ],
       },
@@ -376,7 +377,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '🧭 Direções',
         bullets: [
           'Para pedir informação e entender a resposta: na rua, dentro de shoppings, hotéis e aeroportos, no táxi e no GPS. Aberta desde o começo.',
-          'Cada desafio tem: **✍️ as palavras**, **🗺️ Siga o caminho** (ouça e toque no mapinha onde as instruções levam) e o **⚔️ mini chefão** (14 palavras e 6 caminhos), que aparece depois de uma rodada de palavras e uma do Siga o caminho.',
+          'Cada desafio tem: **✍️ as palavras**, **🗺️ Siga o caminho** (ouça e toque no mapinha onde as instruções levam) e o **⚔️ mini chefão** (14 palavras e 6 caminhos), que aparece depois de uma rodada de palavras e uma do Siga o caminho. Depois da resposta, veja a IPA e ouça com 🔊 🐢.',
           'Desafios: As palavras do caminho, Em lugares fechados, Na rua, No transporte e GPS. No transporte, o mapa é de metrô: toque a estação onde você desce. No GPS, você só ouve a instrução, como num GPS de verdade; o texto aparece depois da resposta (ou com 👁️ Mostrar o texto).',
           'Atenção ao andar: nos EUA, **first floor** é o térreo e **second floor** é o nosso primeiro andar.',
         ],
@@ -447,7 +448,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           'Abre ao vencer o chefão de Manaus.',
           'Monte um treino com os cards que você já respondeu: do mapa, da lojinha, das 🃏 Coringas, do 🧤 Porta-luvas e do 📻 Rádio.',
-          'Filtros: nível (trecho do mapa), semáforo (🔴🟡🟢), tema e 🧭 Origem (mapa, temas da lojinha, Coringas, 🔖 Achados, 🛣️ Passeios e gêneros do Rádio). Cada filtro tem uma chave: desligado, vale tudo.',
+          'Filtros: nível (trecho do mapa), semáforo (🔴🟡🟢), tema e 🧭 Origem (mapa, temas da lojinha, Coringas, 🔖 Achados, 🛣️ Passeios, gêneros do Rádio e 🖌️ Funilaria, os cards que você personalizou). Cada filtro tem uma chave: desligado, vale tudo.',
           'Com o nível ligado, cards de fora do mapa só entram se você escolher a origem deles. Suas palavras não têm tema: com o tema ligado, ficam de fora.',
           'A quantidade é dividida por igual entre as origens do treino, para o mapa não engolir o resto. Se uma origem tem poucos cards, entram todos e a sobra vai para as outras.',
           'Escolha a quantidade, de 10 a 50. A ordem é sorteada a cada vez. Com **🎯 Priorizar os mais fracos**, vêm primeiro os de maior risco.',
@@ -478,7 +479,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           'Toque na ☆ do card para guardar a palavra.',
           'A página fica em 🎛️ Painel do motorhome → ⭐ Favoritos, com busca por qualquer palavra que você já viu.',
-          '**🎯 Treinar favoritos:** frases para completar (dá para escolher só as 🔴). Não muda as revisões.',
+          '**🎯 Treinar favoritos:** frases para completar (dá para escolher só as 🔴), com 🔊 🐢 para ouvir. Não muda as revisões.',
           'Tocar numa favorita abre o card dela, para consultar.',
         ],
       },
@@ -498,7 +499,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               'Os pacotes são um estudo extra, com a **cota extra** de palavras novas: do mesmo tamanho das novas da sua meta diária (no mínimo 5), liberada depois que você termina a Sessão do dia e dividida com as 🃏 Palavras-coringa, o 📻 Rádio e o 🧤 Porta-luvas. Você gasta onde quiser. Não tira vagas da trilha e acompanha a meta dos Ajustes.',
               '**🔎 Busca:** no topo da lojinha, digite uma palavra (em inglês ou português) ou um tema e veja qual pacote ensina.',
               'As 10 primeiras palavras de um pacote são uma degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
-              '**📖 Pacotes da Bíblia:** o card é uma passagem com 1 ou 2 lacunas, respondidas uma por vez. Puxe a alça embaixo do texto para mudar a altura da janela. A prova é com um mestre: complete as lacunas e escolha a referência.',
+              '**📖 Pacotes da Bíblia:** o card é uma passagem com 1 ou 2 lacunas, respondidas uma por vez. O 🔊 lê o texto e a referência. Puxe a alça embaixo do texto para mudar a altura da janela. A prova é com um mestre: complete as lacunas e escolha a referência.',
               `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
             ],
           },
@@ -536,6 +537,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Toque no 🖌️ no quadro da palavra do card e ele vai para **📌 Para personalizar**, na página da Funilaria (botão no 🎛️ Painel). Lá também dá para buscar qualquer palavra que você já viu. Os cards que você mudou ficam em **✅ Personalizadas**, por tema.',
           'Cada frase do app tem ✏️ Editar e ↺ Restaurar original. Você pode pôr até 2 frases suas, escritas por você ou trazidas pelo ↻, que sorteia frases de outros cards do app e do dicionário.',
           '**📷 Sua imagem:** escolha uma foto ou figura que ajude a lembrar da palavra. O app corta um quadrado do centro, reduz e salva na hora. É 1 por card, até 500 no total. Dá para pôr também nas palavras suas (ao editar a palavra) e na estação ⚓ da 🔧 Oficina.',
+          '**📝 Salvar rascunho** guarda a edição pela metade, sem mudar o card; **💾 Salvar no card** é o que vale. **↺ Voltar o card inteiro ao original** pergunta antes.',
           'A palavra em si não muda: outra palavra é outro card, e para isso existe o 📓 Diário.',
           'O original do app fica guardado e o seu progresso não muda. O card personalizado vale no estudo e nos treinos.',
           '**Nas provas vale sempre o card original do app:** chefões, mini chefões, Aduana, Chefão Final, nivelamento e Zé Ferrugem não usam as suas frases nem as suas mudanças. O 🎧 Ditado e o ⚔️ Duelo também usam só o original.',
@@ -591,7 +593,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
               'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
               'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
-              '💾 Salvar rascunho guarda tudo para continuar depois, em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
+              '💾 Salvar rascunho guarda tudo sem sair da página, desde a primeira tela (bastam o artista e o título). Para continuar outro dia, abra em 📝 Rascunhos. ✔ Confirmar cria o baralho; se faltar significado, o app leva até a palavra.',
               'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
             ],
           },
@@ -617,7 +619,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           'Achou uma palavra em inglês por aí? Anote no Diário.',
           'Se ela já está na rota, é estudada antes. Se não está, você cria o card.',
-          'Para letras de música, use o 📻 Rádio. Lá, **✏️ Montar o card completo** abre o mesmo esqueleto do card, com o verso como primeira frase.',
+          'Para letras de música, use o 📻 Rádio. Lá, **✏️ Montar o card completo** abre o mesmo esqueleto do card, com o verso como primeira frase. Embaixo dele: 💾 Salvar, ▴ Recolher (nada se perde) e ↻ Resetar original (volta ao começo).',
         ],
       },
       {

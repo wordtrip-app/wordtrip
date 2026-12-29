@@ -33,6 +33,7 @@ import { isEnglish, LANGUAGE } from '../language.ts'
 import { parseRoundQuery } from '../study/customRound.ts'
 import { buildQueue, detourSenses, distractors, packPlan, packWords, saveAnswer, type PackBlock, type QueueItem, type SessionKind } from '../study/session.ts'
 import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
+import { POS_PT } from '../study/partsOfSpeech.ts'
 import { canSpeak, speak, speakAll } from '../study/speech.ts'
 import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
@@ -55,18 +56,6 @@ import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 /** A card scheduled again within this window is repeated at the end of the session. */
 const AGAIN_IN_SESSION_MS = 15 * 60 * 1000
-
-const POS_PT: Record<Sense['pos'], string> = {
-  noun: 'substantivo',
-  verb: 'verbo',
-  adjective: 'adjetivo',
-  adverb: 'advérbio',
-  pronoun: 'pronome',
-  preposition: 'preposição',
-  conjunction: 'conjunção',
-  interjection: 'interjeição',
-  expression: 'expressão',
-}
 
 /** Why a pack, deck or song has no new words right now (the extra quota opens after the daily session). */
 function packEmptyText(block: PackBlock | undefined, limit = 0, what = 'Este pacote'): string {
@@ -652,6 +641,12 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
   const [startedAt] = useState(() => Date.now())
   const [answeredAt, setAnsweredAt] = useState<Date | null>(null)
 
+  const reveal = useRef<HTMLDivElement>(null)
+  // The result comes below a long conversation: bring it (and "Ler conversa inteira") into view.
+  useEffect(() => {
+    if (results) reveal.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [results])
+
   const total = yourTurns(dialogue).length
   const right = results ? rightCount(results) : 0
   const correct = results !== null && right === total
@@ -692,13 +687,13 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
           if (rightCount(all) < total) setSelfScore(2)
         }} />
       {results && (
-        <div className="reveal">
+        <div className="reveal" ref={reveal}>
           <p className={`verdict ${correct ? 'ok' : 'wrong'}`}>
             {correct ? `✔ Cena completa! ${right} de ${total} falas certas` : `✘ ${right} de ${total} falas certas`}
           </p>
           {canSpeak() && (
             <div className="audio-row">
-              <button onClick={() => speakAll(dialogue.turns.map(filled), accent)}>🔊 Ouvir a conversa inteira</button>
+              <button onClick={() => speakAll(dialogue.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>
             </div>
           )}
           <p className="muted">{correct ? 'A cena volta de tempos em tempos para você refazer.' : 'Revise as falas marcadas: a cena volta logo para você tentar de novo.'}{card.mode === 'choice' ? ' Depois de alguns acertos, as lacunas passam a ser digitadas.' : ''}</p>

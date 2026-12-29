@@ -25,16 +25,17 @@ export const NO_FILTERS: RoundFilters = { levels: [], lights: [], topics: [] }
 
 /**
  * Where a card comes from, as a filter value: `map`, `wild` (Palavras-coringa), `pack:<theme>` (a
- * shop theme, all its levels together), `finds` / `trips` (Porta-luvas shelves) or `radio:<genre>`.
+ * shop theme, all its levels together), `finds` / `trips` (Porta-luvas shelves),
+ * `radio:<genre>` or `bodyshop` (a card personalized in the 🖌️ Funilaria, on top of where it came from).
  */
 export type OriginTag = string
 
 /** The origin groups, in the order the screen shows them; the round is split evenly among them. */
-export type OriginGroup = 'map' | 'shop' | 'wild' | 'glovebox' | 'radio'
-export const ORIGIN_GROUPS: OriginGroup[] = ['map', 'shop', 'wild', 'glovebox', 'radio']
+export type OriginGroup = 'map' | 'shop' | 'wild' | 'glovebox' | 'radio' | 'bodyshop'
+export const ORIGIN_GROUPS: OriginGroup[] = ['map', 'shop', 'wild', 'glovebox', 'radio', 'bodyshop']
 
 export function groupOf(tag: OriginTag): OriginGroup {
-  if (tag === 'map' || tag === 'wild') return tag
+  if (tag === 'map' || tag === 'wild' || tag === 'bodyshop') return tag
   if (tag === 'finds' || tag === 'trips') return 'glovebox'
   return tag.startsWith('radio:') ? 'radio' : 'shop'
 }
@@ -73,7 +74,7 @@ export const ROUND_MAX = 50
  * Cards already answered (they have a traffic-light color) with their origins. Cards with no
  * origin left (a loose Diário word, a word of a deleted song) stay out.
  */
-export function roundCandidates(cards: StudyCard[], repaired: Set<string> = new Set(), homes: OwnWordHome[] = []): RoundCandidate[] {
+export function roundCandidates(cards: StudyCard[], repaired: Set<string> = new Set(), homes: OwnWordHome[] = [], personalized: Set<string> = new Set()): RoundCandidate[] {
   const own = new Map<string, OwnWordHome[]>()
   for (const h of homes) own.set(h.senseId, [...(own.get(h.senseId) ?? []), h])
   const out: RoundCandidate[] = []
@@ -94,6 +95,7 @@ export function roundCandidates(cards: StudyCard[], repaired: Set<string> = new 
       if (h.song) origins.push(`radio:${h.song.genre}`)
     }
     if (!origins.length) continue
+    if (personalized.has(card.senseId)) origins.push('bodyshop')
     out.push({ card, sense, cefr: phase?.cefr, light, origins: [...new Set(origins)], repaired: repaired.has(card.senseId) })
   }
   return out
@@ -110,8 +112,8 @@ export function matchesFilters(c: RoundCandidate, f: RoundFilters): boolean {
   // The level is the map's leg. Words from elsewhere have none: with a level chosen, they come in
   // only when their origin was chosen too.
   if (f.levels.length) {
-    const byMap = kept.includes('map') && c.cefr !== undefined && f.levels.includes(c.cefr)
-    const byOrigin = !!f.origins?.length && kept.some((o) => o !== 'map')
+    const byMap = kept.some((o) => o === 'map' || o === 'bodyshop') && c.cefr !== undefined && f.levels.includes(c.cefr)
+    const byOrigin = !!f.origins?.length && kept.some((o) => o !== 'map' && (o !== 'bodyshop' || c.cefr === undefined))
     if (!byMap && !byOrigin) return false
   }
   if (f.lights.length && !f.lights.includes(c.light)) return false
@@ -147,10 +149,10 @@ export function splitQuota(available: number[], size: number): number[] {
   return quota
 }
 
-/** The group a card is drawn in: its least common kept origin (own words before the map). */
+/** The group a card is drawn in: its least common kept origin (own words before the map); the Funilaria only when it is the reason the card is in. */
 function drawGroup(c: RoundCandidate, f: RoundFilters): OriginGroup {
   const groups = keptOrigins(c, f).map(groupOf)
-  return [...ORIGIN_GROUPS].reverse().find((g) => groups.includes(g)) ?? 'map'
+  return [...ORIGIN_GROUPS].reverse().find((g) => g !== 'bodyshop' && groups.includes(g)) ?? groups[0]
 }
 
 /**
