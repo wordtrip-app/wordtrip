@@ -6,15 +6,15 @@ import { spokenReference } from '../study/spokenReference.ts'
 import AudioPair from './AudioPair.tsx'
 import { OneLine } from './OneLine.tsx'
 
-// The height the learner chose, kept on this device for the next passages.
+// The height the learner chose, kept on this device for the next texts of the same kind.
 const HEIGHT_KEY = 'wordtrip.passageHeight'
 /** The window never closes: about three lines of text always show. */
 const MIN_HEIGHT = 96
 const maxHeight = () => Math.max(MIN_HEIGHT, Math.round(window.innerHeight * 0.7))
 const fit = (height: number) => Math.min(maxHeight(), Math.max(MIN_HEIGHT, Math.round(height)))
 
-function savedHeight(): number | null {
-  const saved = Number(localStorage.getItem(HEIGHT_KEY))
+function savedHeight(key: string): number | null {
+  const saved = Number(localStorage.getItem(key))
   return saved > 0 ? fit(saved) : null
 }
 
@@ -22,15 +22,16 @@ function savedHeight(): number | null {
  * The text of a Bible passage in a window that scrolls inside, so a long text never stretches the
  * page. A short text takes only the room it needs; when the text is longer than the smallest window,
  * the handle at the bottom changes the height (dragging, or ↑ ↓ on a keyboard).
+ * "Siga o caminho" uses the same window for the directions, with a height of its own.
  */
-export default function PassageWindow({ children }: { children: ReactNode }) {
+export default function PassageWindow({ children, label = 'Texto da passagem', heightKey = HEIGHT_KEY }: { children: ReactNode; label?: string; heightKey?: string }) {
   const box = useRef<HTMLDivElement>(null)
   const drag = useRef<{ y: number; height: number } | null>(null)
-  const [height, setHeight] = useState(savedHeight)
+  const [height, setHeight] = useState(() => savedHeight(heightKey))
   const [resizable, setResizable] = useState(false)
   useLayoutEffect(() => { setResizable((box.current?.scrollHeight ?? 0) > MIN_HEIGHT) }, [children])
 
-  const change = (next: number) => { setHeight(fit(next)); localStorage.setItem(HEIGHT_KEY, String(fit(next))) }
+  const change = (next: number) => { setHeight(fit(next)); localStorage.setItem(heightKey, String(fit(next))) }
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId)
     drag.current = { y: e.clientY, height: box.current?.clientHeight ?? MIN_HEIGHT }
@@ -44,7 +45,7 @@ export default function PassageWindow({ children }: { children: ReactNode }) {
   }
   return (
     <div className="passage-window">
-      <div className="passage-scroll" ref={box} tabIndex={0} role="group" aria-label="Texto da passagem" style={height ? { maxHeight: height } : undefined}>
+      <div className="passage-scroll" ref={box} tabIndex={0} role="group" aria-label={label} style={height ? { maxHeight: height } : undefined}>
         {children}
       </div>
       {resizable && (
