@@ -9,57 +9,57 @@ const TIPS = [
   {
     icon: '⏰',
     title: 'Tenha um horário fixo',
-    text: 'Escolha um momento do dia para estudar (depois do café, no ônibus, antes de dormir) e transforme em hábito. Fica muito mais fácil quando não depende de lembrar.',
+    text: 'Estude sempre no mesmo momento: depois do café, no ônibus, antes de dormir. Vira hábito e não depende de lembrar.',
   },
   {
     icon: '🐢',
     title: 'Constância vale mais que velocidade',
-    text: '15 minutos todo dia rendem muito mais que 2 horas uma vez por semana. A memória se fortalece com as revisões espaçadas, e o app só consegue agendá-las se você aparecer.',
+    text: '15 minutos por dia rendem mais que 2 horas uma vez por semana: é a revisão no dia certo que fixa a palavra.',
   },
   {
     icon: '🌱',
     title: 'Comece com poucas palavras novas',
-    text: 'O cérebro trava quando recebe muita novidade de uma vez, e as revisões se acumulam nos dias seguintes. Comece com uma meta pequena de cards por dia (o padrão é 15, com 5 palavras novas; se pesar, baixe para 10 nos Ajustes), faça bastante repetição e só aumente quando as revisões estiverem tranquilas. Exagerar no começo é o caminho mais rápido para a frustração e para desistir.',
+    text: 'Novidade demais trava o cérebro e acumula revisões. Comece com 15 cards por dia (ou 10, se pesar) e só aumente quando estiver tranquilo.',
   },
   {
     icon: '🗣️',
     title: 'Fale em voz alta',
-    text: 'Leia as palavras e frases em voz alta e imite o ritmo e a entonação do áudio. Isso fixa melhor, treina a fala e acostuma os músculos do rosto a sons que não existem no português. A voz é de computador, mas ajuda bastante.',
+    text: 'Repita palavras e frases imitando o ritmo do áudio. Fixa melhor e treina sons que não existem no português.',
   },
   {
     icon: '👂',
     title: `Aprenda a ouvir os sons do ${COURSE.name}`,
     text: byLanguage({
-      en: 'O inglês tem sons que não existem no português, e quem não os ouve também não consegue falá-los. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ʃɪp/) e perceber a diferença entre "ship" e "sheep".',
-      es: 'O espanhol parece fácil porque lembra o português, e é aí que mora o sotaque: o rr que treme, o j raspado, as vogais que nunca são nasais. Faça a Trilha de IPA (Alfabeto Fonético Internacional) no camping, na Autoescola: são poucos minutos por dia, e depois disso você vai entender o IPA de cada card (as letras entre barras, como /ˈpero/) e perceber a diferença entre "pero" e "perro".',
-      fr: 'O francês escreve muitas letras que não fala, e tem sons que não existem no português: o u de "tu", o eu de "deux" e o r raspado na garganta. Ouça o 🔊 de cada card antes de ler e repita em voz alta. O IPA (as letras entre barras, como /ty/) mostra o que se fala de verdade: petit termina em /i/, sem o t.',
-      it: 'O italiano se lê quase como se escreve, mas três coisas entregam o brasileiro: a letra dupla, que se segura por mais tempo (nono × nonno); o final das palavras, sempre inteiro (latte termina em "te", não em "tchi"); e o gli e o gn, que são o nosso lh e nh. Ouça o 🔊 de cada card antes de ler e repita em voz alta. O IPA (as letras entre barras, como /ˈnɔnno/) mostra a sílaba forte e as letras dobradas.',
+      en: 'Quem não ouve um som não consegue falá-lo. Com a Trilha de IPA, na Autoescola, você entende o /ʃɪp/ dos cards e separa "ship" de "sheep".',
+      es: 'O espanhol lembra o português, e é aí que mora o sotaque: o rr que treme, o j raspado. Com a Trilha de IPA, na Autoescola, você entende o /ˈpero/ dos cards e separa "pero" de "perro".',
+      fr: 'O francês escreve letras que não fala e tem sons que não temos, como o u de "tu". Ouça o 🔊 antes de ler e repita. O IPA mostra o que se fala: petit termina em /i/, sem o t.',
+      it: 'O italiano se lê quase como se escreve, mas segure a letra dupla (nono × nonno) e fale o final inteiro (latte termina em "te", não em "tchi"). Ouça o 🔊 antes de ler e repita.',
     }),
   },
   {
     icon: '🤝',
-    title: 'Seja honesto na nota',
-    text: 'Se não entendeu a palavra, não dê nota alta. A nota não é uma prova: ela serve para o app decidir quando mostrar a palavra de novo. Use o botão Traduzir quantas vezes precisar, sem culpa. Quando menos esperar, seu vocabulário terá crescido muito.',
+    title: 'Não chute: use as ajudas',
+    text: 'Traduzir, Dica e alternativas estão aí para isso, sem culpa. A nota não é prova: ela só diz ao app quando trazer a palavra de volta.',
   },
   {
     icon: '✍️',
     title: 'Tenha um caderno de papel',
-    text: 'Anote à mão as palavras, frases e expressões que mais custam a entrar, com significado e exemplos. Escrever à mão envolve outros sentidos e fixa melhor que digitar.',
+    text: 'Anote à mão, com um exemplo, as palavras que mais custam a entrar. Escrever à mão fixa melhor que digitar.',
   },
   {
     icon: '🎧',
     title: 'Mergulhe no idioma fora do app',
-    text: `Só o app não basta. Ouça podcasts, assista vídeos e séries com legenda em ${COURSE.name}, leia textos curtos e use as palavras novas: invente frases, repita durante o dia e anote no Diário de bordo as palavras que encontrar por aí.`,
+    text: `Só o app não basta. Ouça podcasts, veja séries com legenda em ${COURSE.name}, invente frases e anote no Diário as palavras que encontrar por aí.`,
   },
   {
     icon: '🎁',
     title: 'Defina uma recompensa em cada cidade',
-    text: 'Ao chegar numa cidade nova, escolha no mapa um prêmio de verdade para quando vencer o chefão: um açaí, um filme, um passeio. Ter algo concreto à frente dá um empurrão extra nos dias de preguiça, e cada conquista fica guardada no Mural.',
+    text: 'Escolha no mapa um prêmio de verdade para quando vencer o chefão: um açaí, um filme, um passeio. A conquista fica no Mural.',
   },
   {
     icon: '🛡️',
     title: 'Renove o seguro do motorhome',
-    text: `Salve o seguro (backup) em Ajustes sempre que terminar algo importante: uma sessão, uma aula, um chefão. É o mesmo cuidado de salvar um texto no Word: o navegador já guarda tudo, mas um seguro recente garante que nada se perde se o celular travar, quebrar ou for trocado. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba', it: 'de Venda Nova do Imigrante' })} dá para ligar também a sincronização com o Google Drive, que leva a viagem para a sua conta e para o computador; toque em sincronizar nesses mesmos momentos.`,
+    text: `Salve o seguro (backup) em Ajustes ao terminar algo importante: se o celular quebrar, nada se perde. Depois do chefão ${byLanguage({ en: 'do Rio de Janeiro', es: 'do Rio de Janeiro', fr: 'de Curitiba', it: 'de Venda Nova do Imigrante' })}, dá para ligar o Google Drive.`,
   },
 ]
 
