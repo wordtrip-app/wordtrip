@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| — | 29/12 | #361 | Melhoria | Manual do italiano (`docs/13`): chefão do B1 e do B2 em 2 rounds e a regra das conversas sem palavras repetidas |
 | 1.273 | 29/12 | #360 | Novidade | ⚔️ Chefões do B1 e B2 em 2 rounds, metade da nota cada: 14 palavras escritas e a conversa, com palavras e conversas que ainda não caíram primeiro; a nota de todas as provas passa a ser arredondada do jeito comum (69,6% vira 70%; 69,5% exato aparece assim) |
 | 1.272 | 29/12 | #359 | Novidade | Páginas de Política de Privacidade e Termos de Serviço, com links em ℹ️ Sobre (o Google pede as duas para liberar o login a todos) |
 | 1.271 | 29/12 | #358 | Novidade | ☁️ O Google Drive junta os progressos de dois aparelhos em vez de pedir para escolher um lado, com o resumo do que veio de cada um e Desfazer; abre desde o cadastro, com convite no 📢 Quadro de avisos; viagens de cadastros diferentes não se misturam; a primeira tela mostra a viagem achada no Drive antes de abrir; abrir um arquivo ou uma cópia antiga não troca mais a viagem do Drive |
