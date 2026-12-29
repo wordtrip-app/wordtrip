@@ -129,6 +129,10 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   digita o palpite ou abre outra. A pista mais nova fica no topo da lista, e o campo do palpite com o
   botão Responder fica preso no rodapé. Palpite errado mostra, em cima do campo, um aviso com as
   tentativas que restam; as frases mudam a cada erro e são sorteadas (`whoami/messages.ts`).
+- **📷 Sua imagem** (`GameCardPicture`, id `en:whoami:<id da carta>`, `whoami/picture.ts`): opcional, em
+  todos os baralhos (lojinha também). O convite aparece só com a carta virada e na lista de cartas
+  jogadas da página do baralho, nunca durante as pistas. Fica com as imagens dos cards: mesmo corte,
+  mesmo limite de 500 e mesmo .zip; não conta como personalizada na Funilaria.
 - **Pontos (= km e ⛽):** a carta vale 10. A 1ª pista é grátis, cada pista a mais tira 1 e cada
   palpite errado tira 2. Acertou: ganha o que sobrou (mínimo 1). Com 3 erros ou 0 pontos, a carta é
   perdida: o app mostra a resposta e as pistas abertas, e ela vale 0. Não há alternativas.

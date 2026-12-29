@@ -36,6 +36,11 @@ export const NEWS: NewsItem[] = [
   { id: 'share-decks', version: '1.206', icon: '📤', title: 'Compartilhe seus baralhos',
     text: 'Um baralho do 🧤 Porta-luvas agora vira um arquivo para mandar a um amigo. Quem recebe carrega em 📓 Diário → 📂 Carregar baralho recebido.',
     action: { label: 'Abrir o Porta-luvas', to: '/porta-luvas' } },
+  { id: 'own-cards-in-tests', version: '1.264', icon: '🖌️', title: 'Seu card também nas provas',
+    text: 'O significado e as frases que você mudou na Funilaria agora valem nos chefões e nas outras provas. Só não dá para salvar um significado que tenha a resposta.',
+    action: { label: 'Abrir a Funilaria', to: '/funilaria' } },
+  { id: 'whoami-picture', version: '1.266', icon: '📷', title: 'Sua imagem nas cartas do jogo',
+    text: 'No 🕵️ jogo de adivinhar, vire a carta e coloque uma foto que ajude a memorizar. Ela nunca aparece durante as pistas.' },
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */
