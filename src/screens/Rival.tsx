@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
-import { originalOf } from '../bodyshop/overlay.ts'
+import { examVersionOf } from '../bodyshop/overlay.ts'
 import { getSense } from '../content/index.ts'
 import type { GapSentence, Sense } from '../content/types.ts'
 import { getSettings, type Accent } from '../db/db.ts'
@@ -72,11 +72,15 @@ export default function Rival() {
       </section>
     )
 
-  const senses = challenge.senseIds.map((id) => getSense(id)).filter((s): s is Sense => !!s).map(originalOf) // a test: the app's own cards
+  const senses = challenge.senseIds.map((id) => getSense(id)).filter((s): s is Sense => !!s).map(examVersionOf)
 
   function accept() {
     void startRival(challenge!.round, challenge!.senseIds)
-    setQuestions(shuffled(senses).map((sense) => ({ sense, example: sense.examples[Math.floor(Math.random() * sense.examples.length)] })))
+    setQuestions(shuffled(senses).map((sense) => {
+      // The question is the Portuguese sentence, so one the learner left without it stays out.
+      const translated = sense.examples.filter((e) => e.pt)
+      return { sense, example: translated[Math.floor(Math.random() * translated.length)] ?? sense.examples[0] }
+    }))
     setIndex(0)
     setRight(0)
     setWon(null)

@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.264 | 29/12 | #351 | Melhoria | O card personalizado na 🖌️ Funilaria vale também nas provas (menos no nivelamento e no Duelo); o app não salva um significado com a resposta dentro. Significado novo em "depend" |
 | 1.263 | 29/12 | #350 | Melhoria | 🧭 Direções: o Siga o caminho cabe inteiro na tela, com a instrução numa janela ajustável, 🔊 🐢 antes da frase e Traduzir (aberto no modo iniciante, ausente no mini chefão) |
 | 1.262 | 29/12 | #349 | Melhoria | 🧭 Como estudar melhor com quase metade do texto, nos 4 idiomas; a dica da nota virou "Não chute: use as ajudas" |
 | 1.261 | 29/12 | #348 | Melhoria | A ordem da Sessão do dia é sorteada a cada entrada (as datas das revisões não mudam), e sair do card depois de ver a resposta grava a nota já obtida |

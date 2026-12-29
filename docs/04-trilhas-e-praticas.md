@@ -321,12 +321,17 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   formulário de 💡 Sugestões já preenchido (`correctionFormUrl` em `src/suggestions.ts`): tipo
   "Conteúdo (palavra, tradução ou áudio errado)" e as mudanças ("original" → "do aluno",
   `correctionText`). O aluno só envia.
-- **Onde vale:** no estudo e nos treinos (Sessão do dia, 🔁 Revisões, ⭐ Favoritos, 🔧 Oficina).
+- **Onde vale:** no estudo e nos treinos (Sessão do dia, 🔁 Revisões, ⭐ Favoritos, 🔧 Oficina) e nas provas.
   Frase editada fica na mesma posição; as do aluno entram depois e se revezam com as outras. O
   progresso (semáforo e agenda) não muda.
-- **Onde vale só o original** (`originalOf`): **todas as provas** (chefões, mini chefões de pacotes,
-  Coringas, Porta-luvas e Rádio, Aduana, Chefão Final, nivelamento, todas por `makeBossQuestions`, e
-  o Zé Ferrugem), para ninguém se enganar com a resposta no enunciado; o **⚔️ Duelo**, porque o
+- **Nas provas** (`examVersionOf`): chefões, mini chefões, Aduana, Chefão Final (todas por
+  `makeBossQuestions`) e o Zé Ferrugem perguntam a **versão do aluno**. O que entregaria a resposta
+  (card personalizado antes da 1.264) volta ao original naquela parte: o significado, ou a frase dele
+  com a palavra fora da lacuna. As conversas do B1/B2 não mostram o significado, então nada muda nelas.
+- **O significado não pode ter a resposta** (`giveaway.ts`, `meaningGiveaway`): Salvar no card é
+  recusado se a palavra, uma forma dela ou a resposta de uma frase estiver no significado (em
+  português, só a palavra idêntica com mais de 3 letras). O que o significado original já diz é aceito.
+- **Onde vale só o original** (`originalOf`): o nivelamento; o **⚔️ Duelo**, porque o
   amigo tem o card do app; e o **🎧 Ditado**, que usa só as frases do app (`own`).
 
 ### 📷 Sua imagem (`src/pictures/`)
