@@ -1214,6 +1214,9 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .radio-warning .link { color: var(--red); font-weight: 700; }
 .radio-missing { border: 2px solid var(--red); }
 .radio-repeat { margin: 6px 0 0 24px; font-size: 0.85rem; color: var(--yellow); }
+.radio-hint { margin: 6px 0 0 24px; font-size: 0.85rem; color: var(--muted); }
+.radio-hint.alert { color: var(--red); font-weight: 600; }
+.radio-ready { color: var(--green); font-size: 0.85rem; font-weight: 600; }
 .radio-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .radio-toggle input { width: auto; flex: none; transform: scale(1.3); }
 .skeleton-actions { display: flex; gap: 8px; margin: 8px 0; }
@@ -1232,6 +1235,7 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .radio-field .radio-translation { margin-top: 2px; font-weight: normal; }
 .radio-links { display: flex; gap: 14px; margin: 6px 0 0; font-size: 0.85rem; }
 .radio-actions .button { flex: 1; }
+.radio-actions > * { margin: 0; }
 
 /* The record message at the end of a retake: green border for a new record, yellow when below it. */
 .record-note { border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }

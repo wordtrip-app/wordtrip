@@ -262,6 +262,26 @@ export function suggestions(verses: { n: number; tokens: Token[] }[], facts: (wo
   return list
 }
 
+/** One card being chosen: ready, or what it still needs (`word`: a marked verse with no word tapped). */
+export type PickState = 'ready' | 'word' | 'repeat' | 'meaning'
+
+/** The numbers of "Escolha o que estudar", the same on the top bar and on the Confirmar button. */
+export function songCount(picks: PickState[]) {
+  const marked = picks.length
+  const ready = picks.filter((p) => p === 'ready').length
+  const goal = Math.max(marked, SONG_MIN_CARDS)
+  return { marked, ready, goal, lacking: goal - ready, pending: marked - ready, toMark: goal - marked, tooMany: Math.max(0, marked - SONG_MAX_CARDS) }
+}
+
+/** What stops Confirmar, in words; null when the deck can be created. */
+export function songProblem({ marked, pending, toMark, tooMany }: ReturnType<typeof songCount>): string | null {
+  const cards = (n: number) => `${n} ${n === 1 ? 'card' : 'cards'}`
+  if (tooMany) return `Você marcou ${cards(marked)} e o máximo é ${SONG_MAX_CARDS}. Desmarque ${tooMany}.`
+  const more = `${toMark === 1 ? 'falta' : 'faltam'} ${cards(toMark)} para o mínimo de ${SONG_MIN_CARDS}: marque mais versos ou outra palavra num verso`
+  if (pending) return `Você marcou ${cards(marked)} e falta configurar ${pending}.${toMark ? ` Depois, ${more}.` : ''}`
+  return toMark ? `${more[0].toUpperCase()}${more.slice(1)}.` : null
+}
+
 /** The `count` suggestions to mark: those the app can translate first (less typing), then song order. */
 export function bestSuggestions(list: Suggestion[], count: number): Suggestion[] {
   const ranked = [...list.filter((s) => s.knownPt), ...list.filter((s) => !s.knownPt)].slice(0, count)

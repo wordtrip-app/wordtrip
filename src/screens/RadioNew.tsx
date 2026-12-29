@@ -14,8 +14,8 @@ import { newSkeleton, skeletonProblems, withMeaning, wordOfSkeleton, type Skelet
 import { useAccent } from '../favorites/useAccent.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import {
-  bestSuggestions, GENRES, gapOf, isCommonWord, parseSong, routeWords, SONG_MAX_CARDS, SONG_MIN_CARDS, splitInterleaved,
-  SUGGESTED_DEFAULT, SUGGESTED_PRESETS, suggestions, tokenize, translationMismatch, type Suggestion, type Token, type Verse,
+  bestSuggestions, GENRES, gapOf, isCommonWord, parseSong, routeWords, SONG_MAX_CARDS, SONG_MIN_CARDS, songCount, songProblem, splitInterleaved,
+  SUGGESTED_DEFAULT, SUGGESTED_PRESETS, suggestions, tokenize, translationMismatch, type PickState, type Suggestion, type Token, type Verse,
 } from '../radio/radio.ts'
 import { createSong, deleteSongDraft, saveSongDraft, type SongPick } from '../radio/store.ts'
 import { db } from '../db/db.ts'
@@ -76,6 +76,7 @@ function newSpan(v: VerseState, from: number, to: number, dict: Dictionary): Spa
 }
 
 const spanKey = (n: number, s: Span) => `pick-${n}-${s.from}`
+const verseKey = (n: number) => `verse-${n}`
 
 /** Everything on the screen, kept by "Salvar rascunho" to continue later. */
 interface DraftState {
@@ -131,8 +132,9 @@ export default function RadioNew() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [nextMissing, setNextMissing] = useState(0)
   const [busy, setBusy] = useState(false)
-  // After a Confirmar with words missing their meaning: the alert (until closed) and the red outlines.
+  // After a Confirmar too early: the alert (until closed) and the verses outlined in red (until touched).
   const [attempted, setAttempted] = useState(false)
+  const [outlined, setOutlined] = useState<Set<number>>(new Set())
   const [alertOpen, setAlertOpen] = useState(false)
   // The draft being continued ("?rascunho=<id>"), if any.
   const draftParam = useSearchParams()[0].get('rascunho')
@@ -179,8 +181,18 @@ export default function RadioNew() {
     )
   }, [verses, dict])
   const cards = chosen.filter((c) => c.repeatOf === undefined)
-  const missing = cards.filter((c) => c.missing)
-  const total = cards.length
+  // Every card marked, in the song's order, with what it still needs. A marked verse counts even
+  // before a word is chosen in it.
+  const picked = (verses ?? []).flatMap((v): { n: number; at: string; state: PickState }[] => {
+    if (!v.checked) return []
+    if (!v.spans.length) return [{ n: v.verse.n, at: verseKey(v.verse.n), state: 'word' }]
+    return chosen.filter((c) => c.v === v).map((c) => ({
+      n: v.verse.n, at: spanKey(v.verse.n, c.s), state: c.repeatOf !== undefined ? 'repeat' : c.missing ? 'meaning' : 'ready',
+    }))
+  })
+  const pending = picked.filter((p) => p.state !== 'ready')
+  const count = songCount(picked.map((p) => p.state))
+  const problem = songProblem(count)
 
   const nowSource = sourceOf(lyrics, translation, interleaved)
 
@@ -243,6 +255,7 @@ export default function RadioNew() {
 
   const update = (n: number, change: (v: VerseState) => VerseState) => {
     setPreset(null)
+    setOutlined((all) => new Set([...all].filter((x) => x !== n)))
     setVerses((list) => list && list.map((v) => (v.verse.n === n ? change(v) : v)))
   }
 
@@ -261,18 +274,19 @@ export default function RadioNew() {
   }
 
   function goToMissing(from = nextMissing) {
-    if (!missing.length) return
-    const c = missing[from % missing.length]
+    if (!pending.length) return
+    const next = pending[from % pending.length]
     setNextMissing(from + 1)
-    const el = document.getElementById(spanKey(c.v.verse.n, c.s))
+    const el = document.getElementById(next.at)
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    el?.querySelector('input')?.focus({ preventScroll: true })
+    if (next.state === 'meaning') el?.querySelector<HTMLElement>('textarea, input:not([type=checkbox])')?.focus({ preventScroll: true })
   }
 
-  /** Confirmar: creates the deck, or points at the first word still missing its meaning. */
+  /** Confirmar: creates the deck, or says what is missing and goes to the first pending verse. */
   function confirm() {
-    if (missing.length > 0) {
+    if (problem) {
       setAttempted(true)
+      setOutlined(new Set(pending.map((p) => p.n)))
       setAlertOpen(true)
       setNextMissing(0)
       goToMissing(0)
@@ -358,20 +372,19 @@ export default function RadioNew() {
 
   if (verses && !onLyrics) {
     const repeated = verses.reduce((n, v) => n + v.verse.times - 1, 0)
-    const short = SONG_MIN_CARDS - total
-    const label = short > 0 ? `✔ Confirmar (faltam ${short} cards)`
-      : total > SONG_MAX_CARDS ? `✔ Confirmar (${total - SONG_MAX_CARDS} a mais)`
-      : `✔ Confirmar (${total})`
+    const label = count.tooMany ? `✔ Confirmar (tire ${count.tooMany})` : `✔ Confirmar (${count.ready}/${count.goal})`
+    // A song may have fewer suggestions than the button's number: it says what it really marks.
+    const presets = SUGGESTED_PRESETS.map((n) => ({ n, marks: bestSuggestions(suggested, n).length })).filter((p, i, all) => i === 0 || p.marks > all[i - 1].marks)
     return (
       <section className="screen radio-choose">
         <div className="radio-legend">
-          <span><strong>{total} cards</strong> · <span className={attempted && missing.length ? 'radio-missing-count' : undefined}>faltam {missing.length}</span></span>
+          <span><strong>{count.marked} cards</strong> · {count.ready} {count.ready === 1 ? 'pronto' : 'prontos'} · <span className={attempted && problem ? 'radio-missing-count' : undefined}>{count.tooMany ? <>tire <strong>{count.tooMany}</strong></> : <>faltam <strong>{count.lacking}</strong></>}</span></span>
           <button className="link" onClick={() => setHelpOpen((o) => !o)} aria-expanded={helpOpen}>❓ Ajuda</button>
         </div>
-        {alertOpen && missing.length > 0 && (
-          <p className="radio-warning">
-            ⚠️ {missing.length} {missing.length === 1 ? 'palavra sem significado' : 'palavras sem significado'} ·{' '}
-            <button className="link" onClick={() => goToMissing()}>Próxima ›</button>
+        {alertOpen && problem && (
+          <p className="radio-warning" role="alert">
+            ⚠️ {problem}{' '}
+            {pending.length > 0 && !count.tooMany && <button className="link" onClick={() => goToMissing()}>Próximo ›</button>}
             <button className="radio-warning-close" aria-label="Fechar o aviso" onClick={() => setAlertOpen(false)}>✕</button>
           </p>
         )}
@@ -382,12 +395,12 @@ export default function RadioNew() {
           <InfoIcon>Cada verso que você marcar vira um ou mais cards: a palavra escolhida some do verso e você completa. O baralho da música precisa de {SONG_MIN_CARDS} a {SONG_MAX_CARDS} cards. Toque em ❓ Ajuda para o passo a passo.</InfoIcon>
         </h1>
         <p className="muted">
-          {verses.length} versos{repeated > 0 && ` · ${repeated} repetidos tirados`} · <strong>{total} cards</strong> (mínimo {SONG_MIN_CARDS}, máximo {SONG_MAX_CARDS})
+          {verses.length} versos{repeated > 0 && ` · ${repeated} repetidos tirados`} · <strong>{count.marked} cards</strong> (mínimo {SONG_MIN_CARDS}, máximo {SONG_MAX_CARDS})
         </p>
         <details className="card radio-help" open={helpOpen} onToggle={(e) => setHelpOpen(e.currentTarget.open)}>
           <summary><strong>❓ Como usar</strong></summary>
           <ul>
-            <li>O app já marca até {SUGGESTED_DEFAULT} versos, cada um com uma palavra que ele ainda não ensina, sem repetir palavra. Mude à vontade.</li>
+            <li>Todo verso marcado conta como card e fica pronto quando tem a palavra e o significado. O app já marca até {SUGGESTED_DEFAULT} versos, cada um com uma palavra que ele ainda não ensina, sem repetir palavra. Mude à vontade.</li>
             <li>Toque numa palavra para escolher ou tirar. Toque na vizinha para juntar uma expressão ({byLanguage({ en: 'strike + a + deal', es: 'echar + de + menos', fr: 'faire + la + queue', it: 'fare + la + fila' })}).</li>
             <li>📍 = a palavra já está numa cidade: vem com a tradução da rota e não pede nada. Se na música o sentido for outro, desmarque "Estudar o card da rota" e crie o seu.</li>
             <li>As outras pedem o sentido e a tradução. ↻ outro sentido mostra os sentidos do dicionário: escolha o que combina com a música.</li>
@@ -395,7 +408,7 @@ export default function RadioNew() {
             <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em {COURSE.name}) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
             <li>💾 Salvar rascunho guarda tudo como está e você continua aqui; para retomar outro dia, abra em 📝 Rascunhos, na página do Rádio.</li>
             <li>✏️ Montar o card completo abre todos os campos de uma palavra. 💾 Salvar guarda, ▴ Recolher fecha sem perder nada e ↻ Resetar volta ao começo só aquele card.</li>
-            <li> ✔ Confirmar cria o baralho; se faltar algum significado, o app leva até ele.</li>
+            <li> ✔ Confirmar mostra quantos cards estão prontos e cria o baralho. Se faltar algo, o app diz o que é e leva até o verso.</li>
             <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
           </ul>
         </details>
@@ -405,9 +418,9 @@ export default function RadioNew() {
             <span>Todos / nenhum</span>
           </label>
           <div className="chips radio-presets">
-            {SUGGESTED_PRESETS.map((n) => (
+            {presets.map(({ n, marks }) => (
               <button key={n} type="button" className="chip" aria-pressed={preset === n} onClick={() => applyPreset(n)}>
-                {n === SUGGESTED_DEFAULT ? `${n} sugeridas` : n}
+                {n === SUGGESTED_DEFAULT ? `${marks} ${marks === 1 ? 'sugerida' : 'sugeridas'}` : marks}
               </button>
             ))}
             <button type="button" className="chip" aria-pressed={preset === 'route'} onClick={() => applyPreset('route')}>Só 📍 da rota</button>
@@ -416,7 +429,7 @@ export default function RadioNew() {
         </div>
         <div className="card">
           {verses.map((v) => (
-            <div key={v.verse.n} className={`radio-verse${attempted && missing.some((c) => c.v.verse.n === v.verse.n) ? ' radio-verse-missing' : ''}`}>
+            <div key={v.verse.n} id={verseKey(v.verse.n)} className={`radio-verse${outlined.has(v.verse.n) && pending.some((p) => p.n === v.verse.n) ? ' radio-verse-missing' : ''}`}>
               <label className="sense-option bare">
                 <input
                   type="checkbox"
@@ -443,11 +456,12 @@ export default function RadioNew() {
                       )
                     })}
                   </div>
+                  {!v.spans.length && <p className={`radio-hint${outlined.has(v.verse.n) ? ' alert' : ''}`}>{outlined.has(v.verse.n) && '⚠️ '}Toque numa palavra deste verso.</p>}
                   {v.spans.map((s) => {
                     const c = chosen.find((x) => x.v.verse.n === v.verse.n && x.s === s)
-                    if (c?.repeatOf !== undefined) return <p key={spanKey(v.verse.n, s)} className="radio-repeat">⚠️ "{c.f.text}" já foi escolhida no verso {c.repeatOf}: não vira outro card.</p>
+                    if (c?.repeatOf !== undefined) return <p key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} className="radio-repeat">⚠️ "{c.f.text}" já foi escolhida no verso {c.repeatOf}. Escolha outra palavra ou desmarque este verso.</p>
                     return (
-                      <SpanPanel key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} v={v} span={s} dict={dict} missing={attempted && !!c?.missing}
+                      <SpanPanel key={spanKey(v.verse.n, s)} id={spanKey(v.verse.n, s)} v={v} span={s} dict={dict} missing={attempted && !!c?.missing} ready={!!c && !c.missing}
                         saved={skeletonSaved(v.verse.n, s)} onSave={() => void saveDraft()}
                         onChange={(next) => update(v.verse.n, (cur) => ({ ...cur, spans: cur.spans.map((x) => (x === s ? next : x)) }))} />
                     )
@@ -460,7 +474,7 @@ export default function RadioNew() {
         {savedNote && <p className="muted small-note" role="status">{savedNote}</p>}
         <div className="radio-actions">
           <button className="button" disabled={busy} onClick={() => void saveDraft()}>💾 Salvar rascunho</button>
-          <button className="primary" disabled={busy || total < SONG_MIN_CARDS || total > SONG_MAX_CARDS} onClick={confirm}>{label}</button>
+          <button className="primary" disabled={busy} onClick={confirm}>{label}</button>
         </div>
       </section>
     )
@@ -525,8 +539,10 @@ export default function RadioNew() {
 }
 
 /** The chosen word's card: the route's card (📍) or the learner's own, with meaning and translation. */
-function SpanPanel({ id, v, span, dict, missing, saved, onSave, onChange }: {
+function SpanPanel({ id, v, span, dict, missing, ready, saved, onSave, onChange }: {
   id: string; v: VerseState; span: Span; dict: Dictionary; missing: boolean
+  /** Nothing left to fill: it counts as a ready card. */
+  ready: boolean
   /** The skeleton is in the saved draft as it is now. */
   saved: boolean
   onSave: () => void
@@ -552,7 +568,7 @@ function SpanPanel({ id, v, span, dict, missing, saved, onSave, onChange }: {
   const meaning = f.meanings[span.meaning]
   return (
     <div className="radio-pick" id={id}>
-      <p><strong>{f.text}</strong>{f.lemma !== f.text.toLowerCase() && <span className="muted"> ({f.lemma})</span>}</p>
+      <p><strong>{f.text}</strong>{f.lemma !== f.text.toLowerCase() && <span className="muted"> ({f.lemma})</span>}{ready && <span className="radio-ready"> ✔ pronto</span>}</p>
       {f.route && (
         <label className="sense-option bare">
           <input type="checkbox" checked={!span.own} onChange={() => onChange({ ...span, own: !span.own })} />
