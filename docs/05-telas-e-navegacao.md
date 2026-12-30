@@ -78,7 +78,7 @@ Chantilly. **França:** Otávio, Kenji, Ícaro, Samira, Dona Tereza, Naomi; Croi
 Tobias, Enzo, Dona Filomena, Ayla, Soraia; Grissina e Conte. Cada um vê e escolhe só a turma dos idiomas que
 já começou neste aparelho (`startedLanguages` em `db/db.ts` procura um perfil no banco de cada idioma),
 e ela vale em qualquer idioma. A turma ainda fechada aparece no fim de 👥 Conhecer, com 🔒 e em cinza.
-O inglês abre as duas turmas dele (EUA e Reino Unido), enquanto a rota britânica não existe no app. Quem já estava escolhido
+O inglês abre as duas turmas dele (EUA e Reino Unido), nos dois roteiros. Quem já estava escolhido
 continua valendo; se o personagem saiu do app, entra o primeiro parecido da turma da viagem (e a vaga do copiloto ou do
 Pet 2 fica livre). No
 cadastro ninguém vem escolhido: sem tocar em ✓ Escolher para o motorista, as outras vagas e o Continuar
@@ -327,7 +327,7 @@ fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
 graça. Só no modo desenvolvedor aparece, abaixo do 🧨 Zerar tudo, o botão 🗺️ Mapa ilustrado (em
 construção), e, no cartão dele, 🗣️ Idioma da viagem (Inglês | Espanhol | Francês | Italiano, em duas linhas; recarrega o app no banco do
-outro idioma, que na primeira vez abre o cadastro).
+outro idioma, que na primeira vez abre o cadastro). No inglês, logo abaixo, 🧭 Roteiro (🗽 Américas | 🎡 Mundo britânico) e, quando houver, o cartão do 🛂 visto; o cadastro pergunta **Para onde você vai?** ([15-roteiro-britanico.md](15-roteiro-britanico.md)).
 
 ## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
 
