@@ -30,6 +30,7 @@ const cmu = readCmu(cmuPath)
 const OVERRIDES = {
   dove: ['doʊv', 'dəʊv'], was: ['wʌz', 'wɒz'], sunblock: ['ˈsʌnblɑːk', 'ˈsʌnblɒk'], caiman: ['ˈkeɪmən', 'ˈkeɪmən'],
   'pull-off': ['ˈpʊlɔːf', 'ˈpʊlɒf'], windbreaker: ['ˈwɪndbreɪkɚ', 'ˈwɪndbreɪkə'], chairlift: ['ˈtʃerlɪft', 'ˈtʃeəlɪft'], upsold: ['ˈʌpsoʊld', 'ˈʌpsəʊld'],
+  resat: ['ˌriˈsæt', 'ˌriːˈsæt'], retake: ['ˌriˈteɪk', 'ˌriːˈteɪk'], dormitory: ['ˈdɔːrmətɔːri', 'ˈdɔːmətri'],
 }
 
 function fromCmu(word) {

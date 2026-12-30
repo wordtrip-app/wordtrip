@@ -370,4 +370,214 @@ export const STORIES: Record<string, CityStory> = {
       en: 'The runway of Gibraltar airport crosses the main road into the city. For many years, cars and people stopped at a red light to let the planes pass.',
     },
   },
+  'uk:b2:01': {
+    boss: { name: 'Nora Keane, a guardiã das cartas', icon: '✉️', about: 'Saudosa e perspicaz. Guarda as cartas de quem partiu deste cais e sabe, só de olhar, quem vai mesmo escrever para casa.' },
+    curiosity: {
+      pt: 'Annie Moore, uma jovem de Cork, embarcou em Cobh e foi a primeira imigrante registrada em Ellis Island, em 1º de janeiro de 1892. Uma estátua no porto mostra Annie com os dois irmãos mais novos.',
+      en: 'Annie Moore, a young woman from Cork, left from Cobh and was the first immigrant registered at Ellis Island, on 1 January 1892. A statue at the harbour shows her with her two younger brothers.',
+    },
+  },
+  'uk:b2:02': {
+    boss: { name: 'Cormac, o guia que não olha para baixo', icon: '🧶', about: 'Medroso e tagarela. Trabalha há nove anos na beira do penhasco e nunca olhou para baixo. Para disfarçar, fala sem parar.' },
+    curiosity: {
+      pt: 'No ponto mais alto, as Falésias de Moher têm 214 metros. A Torre de O’Brien, lá em cima, foi construída em 1835, já naquela época para os turistas verem a vista.',
+      en: 'At their highest point, the Cliffs of Moher are 214 metres high. O’Brien’s Tower, at the top, was built in 1835, already for tourists who came to see the view.',
+    },
+  },
+  'uk:b2:03': {
+    boss: { name: 'Deirdre, do pub da ponte', icon: '🍺', about: 'Rapidíssima na provocação. A resposta dela fica pronta antes de você abrir a boca, e ela ainda serve o copo sem derramar.' },
+    curiosity: {
+      pt: 'Em Dublin, Arthur Guinness assinou em 1759 um contrato de aluguel de nove mil anos para a sua cervejaria, por 45 libras ao ano.',
+      en: 'In Dublin, in 1759, Arthur Guinness signed a nine-thousand-year lease for his brewery, for 45 pounds a year.',
+    },
+  },
+  'uk:b2:04': {
+    boss: { name: 'Finlo, o mecânico da corrida', icon: '🔧', about: 'Impaciente e talentoso. Escuta você falar como quem escuta um motor com barulho estranho, e acha o defeito na segunda frase.' },
+    curiosity: {
+      pt: 'A Ilha de Man não faz parte do Reino Unido: tem parlamento próprio, o Tynwald, que existe há mais de mil anos. A bandeira mostra três pernas de armadura correndo em círculo.',
+      en: 'The Isle of Man is not part of the United Kingdom: it has its own parliament, Tynwald, which is more than a thousand years old. Its flag shows three legs in armour running in a circle.',
+    },
+  },
+  'uk:b2:05': {
+    boss: { name: 'Finn, o neto do gigante', icon: '🪨', about: 'Seguríssimo de si. O avô construiu tudo isto, o avô era um gigante, e a próxima pergunta, por favor.' },
+    curiosity: {
+      pt: 'A Calçada dos Gigantes tem cerca de 40 mil colunas de basalto, formadas por lava que esfriou há uns 60 milhões de anos. Na lenda, o gigante Finn McCool fez o caminho para ir brigar com um gigante escocês.',
+      en: 'The Giant’s Causeway has about 40,000 basalt columns, made by lava that cooled about 60 million years ago. In the legend, the giant Finn McCool built the path to go and fight a Scottish giant.',
+    },
+  },
+  'uk:b2:06': {
+    boss: { name: 'Isla MacRae, do resgate da montanha', icon: '⛑️', about: 'Heroína cansada. Já carregou gente mais forte que você montanha abaixo e se lembra de cada desculpa.' },
+    curiosity: {
+      pt: 'O Ben Nevis tem 1.345 metros e é a montanha mais alta do Reino Unido. O topo fica dentro das nuvens na maior parte dos dias do ano.',
+      en: 'Ben Nevis is 1,345 metres high, the highest mountain in the United Kingdom. Its top is inside the clouds on most days of the year.',
+    },
+  },
+  'uk:b2:07': {
+    boss: { name: 'Mairi, a capitã das baleias', icon: '🐋', about: 'Protetora e cortante. As baleias são bem-vindas aqui. Sobre os turistas, ela ainda não decidiu.' },
+    curiosity: {
+      pt: 'Desde 1995, uma ponte liga a ilha de Skye ao resto da Escócia. No começo havia pedágio, e os moradores protestaram durante anos, até ele acabar em 2004.',
+      en: 'Since 1995, a bridge has joined the Isle of Skye to the rest of Scotland. At first, people had to pay to cross, and the islanders protested for years, until the charge ended in 2004.',
+    },
+  },
+  'uk:b2:08': {
+    boss: { name: 'Tormod, o último tecelão', icon: '🧵', about: 'Solitário e de poucas palavras. O vizinho mais próximo mora a onze quilômetros, e ele acha isso um pouco perto demais.' },
+    curiosity: {
+      pt: 'O tecido Harris Tweed é protegido por lei: só leva esse nome se for tecido à mão, na casa do tecelão, nas ilhas Hébridas Exteriores, como Lewis e Harris.',
+      en: 'Harris Tweed is protected by law: a cloth can only have this name if it is woven by hand, at the weaver’s home, in the Outer Hebrides, islands such as Lewis and Harris.',
+    },
+  },
+  'uk:b2:09': {
+    boss: { name: 'Jarl Magnus, do festival do fogo', icon: '🔥', about: 'Festeiro e teatral. É assustador até as seis da tarde; depois tira o capacete e vai para casa consertar a geladeira.' },
+    curiosity: {
+      pt: 'No Up Helly Aa, na última terça-feira de janeiro, centenas de pessoas marcham com tochas por Lerwick e queimam um barco viking de madeira. As ilhas foram da Noruega até o século XV.',
+      en: 'At Up Helly Aa, on the last Tuesday of January, hundreds of people march through Lerwick with torches and burn a wooden Viking ship. The islands belonged to Norway until the fifteenth century.',
+    },
+  },
+  'uk:b2:10': {
+    boss: { name: 'Fear Liath, o gigante cinzento', icon: '👣', about: 'Lenda das montanhas, enorme e solitário. Parece bravo, mas carrega uma bússola que alguém perdeu e um chá quente para quem se perdeu.' },
+    curiosity: {
+      pt: 'Os Cairngorms têm o único rebanho de renas que vive solto no Reino Unido. Elas voltaram em 1952, trazidas da Suécia por um criador chamado Mikel Utsi.',
+      en: 'The Cairngorms have the only free-ranging reindeer herd in the United Kingdom. They came back in 1952, brought from Sweden by a herder called Mikel Utsi.',
+    },
+  },
+  'uk:b2:11': {
+    boss: { name: 'Doutora Fiona Blackwood, do debate', icon: '🎙️', about: 'Mestra da retórica. Defende qualquer lado de qualquer questão e vai escolher o contrário do seu.' },
+    curiosity: {
+      pt: 'Todo mês de agosto, Edimburgo recebe o Fringe, o maior festival de artes do mundo. Ele começou em 1947, quando oito grupos de teatro apareceram sem convite.',
+      en: 'Every August, Edinburgh hosts the Fringe, the largest arts festival in the world. It began in 1947, when eight theatre groups came without an invitation.',
+    },
+  },
+  'uk:b2:12': {
+    boss: { name: 'Lady Philippa, da casa de chá', icon: '☕', about: 'Elegante e passivo-agressiva. Você passou o creme antes da geleia. Que interessante.' },
+    curiosity: {
+      pt: 'Windermere é o maior lago da Inglaterra, com cerca de 17 quilômetros de comprimento. Beatrix Potter, a autora de Peter Rabbit, morou ali perto e deixou suas fazendas para o público.',
+      en: 'Windermere is the largest lake in England, about 17 kilometres long. Beatrix Potter, who wrote Peter Rabbit, lived nearby and left her farms to the public.',
+    },
+  },
+  'uk:b2:13': {
+    boss: { name: 'Goody Alice, a neta das acusadas', icon: '🧹', about: 'Irônica e injustiçada. A família dela foi acusada com menos provas do que ela tem contra a sua ortografia.' },
+    curiosity: {
+      pt: 'Em 1612, Jennet Device, uma menina de uns nove anos, testemunhou contra a própria família no julgamento das bruxas de Pendle. Dez pessoas foram enforcadas.',
+      en: 'In 1612, Jennet Device, a girl of about nine, spoke against her own family at the trial of the Pendle witches. Ten people were hanged.',
+    },
+  },
+  'uk:b2:14': {
+    boss: { name: 'Hilda, a arqueóloga viking', icon: '🪮', about: 'Suja de lama e entusiasmada. É só um pente, e ela consegue falar dele por seis horas.' },
+    curiosity: {
+      pt: 'Nos anos 1970, uma obra no centro de York revelou ruas inteiras da cidade viking, Jorvik: casas, sapatos, pentes e até um cocô fossilizado que hoje fica no museu.',
+      en: 'In the 1970s, building work in the centre of York uncovered whole streets of the Viking city, Jorvik: houses, shoes, combs and even a fossil poo that is now in the museum.',
+    },
+  },
+  'uk:b2:15': {
+    boss: { name: 'Dona Doreen, da arquibancada', icon: '📣', about: 'Torcedora feroz. Foi casada quarenta anos com um torcedor do time rival, então nenhuma discussão a assusta.' },
+    curiosity: {
+      pt: 'Manchester teve a primeira ferrovia do mundo entre duas cidades feita só com locomotivas a vapor. Ela ligava a cidade a Liverpool e abriu em 1830.',
+      en: 'Manchester had the first railway in the world between two cities that used only steam engines. It went to Liverpool and opened in 1830.',
+    },
+  },
+  'uk:b2:16': {
+    boss: { name: 'Eddie Marlowe, o último roadie', icon: '🎸', about: 'Exagerado e cheio de lábia. Quase entrou na banda mais famosa do mundo, e lá vem a história de novo.' },
+    curiosity: {
+      pt: 'Os Beatles tocaram quase 300 vezes no Cavern Club, em Liverpool, entre 1961 e 1963. O clube original foi demolido e reconstruído, em parte com os mesmos tijolos.',
+      en: 'The Beatles played at the Cavern Club in Liverpool almost 300 times between 1961 and 1963. The original club was knocked down and rebuilt, partly with the same bricks.',
+    },
+  },
+  'uk:b2:17': {
+    boss: { name: 'Rhys, o intérprete do parlamento', icon: '🎧', about: 'Preciso e irônico. Ouviu o erro que você cometeu no corredor e pode repeti-lo em duas línguas.' },
+    curiosity: {
+      pt: 'O galês é uma das línguas mais antigas da Europa ainda faladas. Desde 2011, a lei o reconhece como língua oficial no País de Gales.',
+      en: 'Welsh is one of the oldest languages in Europe that people still speak. Since 2011, the law has recognised it as an official language in Wales.',
+    },
+  },
+  'uk:b2:18': {
+    boss: { name: 'Jago Tregenza, o faroleiro', icon: '🗼', about: 'Mal-humorado e poeta em segredo. Escreveu um poema sobre você. Não é um elogio.' },
+    curiosity: {
+      pt: 'O farol de Godrevy, que se vê de St Ives, inspirou o romance "Ao farol", da escritora Virginia Woolf. Ela passava os verões da infância aqui.',
+      en: 'Godrevy Lighthouse, which you can see from St Ives, inspired the novel "To the Lighthouse" by Virginia Woolf. She spent her childhood summers here.',
+    },
+  },
+  'uk:b2:19': {
+    boss: { name: 'Mordomo Pemberton', icon: '🤵', about: 'Impecável e gélido. A educação dele quer dizer o contrário do que parece.' },
+    curiosity: {
+      pt: 'As casas dos Cotswolds têm essa cor de mel por causa da pedra calcária da região. Muitas foram pagas com o dinheiro da lã, há mais de quinhentos anos.',
+      en: 'The houses in the Cotswolds are the colour of honey because of the local limestone. Many were paid for with money from wool, more than five hundred years ago.',
+    },
+  },
+  'uk:b2:20': {
+    boss: { name: 'Nell Vance, a dona do canal', icon: '🎩', about: 'Calculista e elegante. Ela faz uma proposta, e a sua resposta tem um erro de gramática.' },
+    curiosity: {
+      pt: 'Birmingham gosta de dizer que tem mais quilômetros de canais que Veneza. Eles foram abertos no século 18 para levar carvão e ferro às fábricas.',
+      en: 'Birmingham likes to say that it has more kilometres of canals than Venice. They were built in the 18th century to take coal and iron to the factories.',
+    },
+  },
+  'uk:b2:21': {
+    boss: { name: 'Pip Sullivan, a joqueizinha', icon: '🏇', about: 'Competitiva sem freio. Ela já ganhou de você, e você nem sabia que era uma corrida.' },
+    curiosity: {
+      pt: 'O rei Carlos II gostava tanto de Newmarket que participava das corridas. Ele ganhou uma prova aqui em 1671, montando o próprio cavalo.',
+      en: 'King Charles II loved Newmarket so much that he rode in the races. He won a race here in 1671 on his own horse.',
+    },
+  },
+  'uk:b2:22': {
+    boss: { name: 'Reitora Ngozi Adeyemi', icon: '🎓', about: 'Brilhante e intimidadora. Fez uma pergunta muito simples. É por isso que você deve ter medo.' },
+    curiosity: {
+      pt: 'Ninguém sabe a data exata em que a Universidade de Oxford começou, mas já havia aulas aqui em 1096. Ela é mais antiga que o Império Asteca.',
+      en: 'Nobody knows exactly when Oxford University began, but there was teaching here in 1096. It is older than the Aztec Empire.',
+    },
+  },
+  'uk:b2:23': {
+    boss: { name: 'Frei Osbert, o escrivão da Carta', icon: '📜', about: 'Grande fofoqueiro da história. Ele sabe o que o rei realmente disse na hora de assinar.' },
+    curiosity: {
+      pt: 'O rei João não assinou a Magna Carta, em 1215: ele mandou pôr nela o seu selo de cera. Quatro cópias daquele ano existem até hoje.',
+      en: 'King John did not sign Magna Carta in 1215: his wax seal was put on it. Four copies from that year still exist today.',
+    },
+  },
+  'uk:b2:24': {
+    boss: { name: 'Baronesa Harcourt, a presidente da Câmara', icon: '🏛️', about: 'Autoritária e teatral. Está pedindo ordem na sala, e está adorando cada segundo.' },
+    curiosity: {
+      pt: 'Big Ben não é o nome da torre nem do relógio: é o apelido do sino grande que fica lá dentro. A torre se chama Elizabeth Tower.',
+      en: 'Big Ben is not the name of the tower or the clock: it is the nickname of the big bell inside. The tower is called Elizabeth Tower.',
+    },
+  },
+  'uk:b2:25': {
+    boss: { name: 'Zed, o grafiteiro mascarado', icon: '🎨', about: 'Misterioso, nunca mostra o rosto. O mural atrás dele, por algum motivo, tem a sua cara.' },
+    curiosity: {
+      pt: 'Shoreditch já era lugar de artistas em 1576: ali foi aberto um dos primeiros teatros de Londres, chamado simplesmente The Theatre.',
+      en: 'Shoreditch was already a place for artists in 1576: one of the first theatres in London opened there. It was simply called The Theatre.',
+    },
+  },
+  'uk:b2:26': {
+    boss: { name: 'Senhor Bertie, do caixote dos discursos', icon: '📦', about: 'Orador incansável. Discute aqui desde 1961 e discorda do seu café da manhã.' },
+    curiosity: {
+      pt: "No canto dos oradores do Hyde Park, o Speakers' Corner, qualquer pessoa pode falar em público desde 1872. Karl Marx e George Orwell passaram por lá.",
+      en: 'At Speakers’ Corner in Hyde Park, anyone has been able to speak in public since 1872. Karl Marx and George Orwell both went there.',
+    },
+  },
+  'uk:b2:27': {
+    boss: { name: 'Valentina Voss, a diva do musical', icon: '🎭', about: 'Dramática. Você chegou quatro segundos atrasado, e ela percebeu.' },
+    curiosity: {
+      pt: 'A peça "A ratoeira", de Agatha Christie, está em cartaz em Londres desde 1952. No fim, os atores pedem ao público que não conte quem é o assassino.',
+      en: '"The Mousetrap", a play by Agatha Christie, has been on in London since 1952. At the end, the actors ask the audience not to tell anyone who the killer is.',
+    },
+  },
+  'uk:b2:28': {
+    boss: { name: 'Sir Alistair Finch, do pregão', icon: '📉', about: 'Anti-herói das finanças. O seu vocabulário caiu três pontos, e ele está pensando em comprar tudo.' },
+    curiosity: {
+      pt: 'A City de Londres tem menos de três quilômetros quadrados, mas tem prefeito e polícia próprios. O prefeito, chamado Lord Mayor, existe desde 1189.',
+      en: 'The City of London is smaller than three square kilometres, but it has its own mayor and its own police. There has been a Lord Mayor since 1189.',
+    },
+  },
+  'uk:b2:29': {
+    boss: { name: 'Roxy, a apresentadora dos telões', icon: '🎤', about: 'Hiperativa e vaidosa. Você está ao vivo em três, dois, um.' },
+    curiosity: {
+      pt: 'O "circus" de Piccadilly Circus não tem nada a ver com palhaços: vem do latim e quer dizer círculo. O primeiro anúncio luminoso foi ligado ali em 1904 e vendia comida para bebês.',
+      en: 'The "circus" in Piccadilly Circus has nothing to do with clowns: it comes from Latin and means circle. The first electric advert was switched on there in 1904, for a baby food.',
+    },
+  },
+  'uk:b2:30': {
+    boss: { name: 'Nisha, a operadora da ponte', icon: '🌉', about: 'Filha de indianos e nascida em Londres, sarcástica e impassível, com a xícara lascada na mão. Ela levanta e abaixa a ponte da cadeira de rodas, e nenhum navio teve coragem de reclamar.' },
+    curiosity: {
+      pt: 'Em 1952, um ônibus de dois andares estava em cima da Tower Bridge quando ela começou a abrir. O motorista acelerou e pulou o vão. Ninguém se feriu com gravidade.',
+      en: 'In 1952, a double-decker bus was on Tower Bridge when it began to open. The driver went faster and jumped the gap. Nobody was badly hurt.',
+    },
+  },
 }

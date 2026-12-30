@@ -82,7 +82,7 @@ export const cidadeDoCabo: Stop = {
       scene: ['Oom Sipho has a free morning. He invites you to go up Table Mountain with him in the cable car.', 'O Oom Sipho tem a manhã livre. Ele convida você para subir a Montanha da Mesa com ele no bondinho aéreo.'],
       0: ['Good morning. I am Sipho. People here say Oom, “uncle”. The mountain is open today, so we go up.', 'Bom dia. Eu sou o Sipho. O pessoal daqui diz Oom, “tio”. A montanha está aberta hoje, então vamos subir.'],
       2: ['No hurry. It turns slowly, so everybody can see everything.', 'Sem pressa. Ele gira devagar, para todo mundo ver tudo.'],
-      3: ['Wow! And down there, the street goes up so ____ that it has steps on the sidewalk.', 'Uau! E lá embaixo, a rua sobe tão inclinada que tem degraus na calçada.'],
+      3: ['Wow! And down there, the street goes up so ____ that it has steps on the pavement.', 'Uau! E lá embaixo, a rua sobe tão inclinada que tem degraus na calçada.'],
       4: ['My mother lived on that street. Are you afraid?', 'A minha mãe morava naquela rua. Você está com medo?'],
       5: ['A little. But I read about it: a strong ____ pulls the cabin up the mountain.', 'Um pouco. Mas li sobre isso: um cabo forte puxa a cabine montanha acima.'],
       6: ['Yes. For almost a hundred years, with no accidents. Here is the first tower.', 'É. Há quase cem anos, sem acidentes. Esta é a primeira torre.'],

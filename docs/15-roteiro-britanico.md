@@ -2,7 +2,7 @@
 
 O curso de inglês tem **dois roteiros com o mesmo progresso**: 🗽 **Américas** (até Nova York) e 🎡 **Mundo britânico** (até
 Londres). Não é um idioma novo: o banco, os cards e as revisões são os mesmos. Hoje existem a **troca de roteiro, o visto e as
-cidades 1 a 50 (A1, A2 e B1), com as Aduanas de Nassau, de Darwin e de Gibraltar**, só no modo desenvolvedor.
+cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final**, só no modo desenvolvedor.
 
 ## Regras aprovadas
 
@@ -75,7 +75,7 @@ americana no roteiro, IPA e tradução dos sinônimos. As regras do visto estão
 
 ## O que falta
 
-- Etapa 4: cidades 51 a 80 (B2) e o Chefão Final. Etapa 5: três pacotes da lojinha, um baralho do Who am I? e as Direções.
+- Etapa 5: três pacotes da lojinha, um baralho do Who am I? e as Direções.
 - Imagens: mapa, cidades, chefões, cartões-postais e a capa do Início (hoje a do Início é a de Nova York). As cidades aparecem
   com o ícone, e a aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.
