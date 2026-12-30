@@ -54,7 +54,7 @@ export const vehiclePin = `${OWN_PICTURES}van.webp`
 /** The bosses of the Autoescola already drawn (file in public/mapa/v2/autoescola/), the same in every course. */
 const TRAIL_BOSS_PICTURES: Partial<Record<BossTheme, string>> = {
   grammar: 'dona-virgula', numbers: 'professor-tabuada', wildcards: 'joca-coringa', dictation: 'madame-gramofone',
-  ipa: 'guarda-orelhao', license: 'seu-freitas', workshop: 'ze-ferrugem',
+  ipa: 'guarda-orelhao', license: 'seu-freitas', workshop: 'ze-ferrugem', directions: 'norberto-sem-norte',
 }
 /** The portrait of a theme's boss, or null while it isn't drawn. */
 export const trailBossPicture = (theme: BossTheme): string | null => (TRAIL_BOSS_PICTURES[theme] ? `${NEW_PICTURES}autoescola/${TRAIL_BOSS_PICTURES[theme]}.webp` : null)
