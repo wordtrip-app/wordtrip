@@ -42,7 +42,7 @@ export default function Crowns() {
   return (
     <>
       <Fold title={<>💎 Platina <span className="muted crown-summary">· {settings.platinumAt ? 'conquistada' : `${platinum.gold} de ${platinum.total} ouros`}</span></>}
-        info={`Ouro (70% ou mais) em todas as provas: chefões das cidades, Aduanas, Chefão Final, mini chefões da Autoescola (CNH e trilhas), baralhos do ${GUESS_GAME} e mini chefões da lojinha (todos os publicados, comprados ou não). Oficina, Zé Ferrugem e Rádio não contam. Conquistada, a Platina não se perde, mesmo quando entra prova nova.`}>
+        info={`Ouro (70% ou mais) em todas as provas: chefões das cidades, Aduanas, Chefão Final, chefões da Autoescola (CNH e trilhas), baralhos do ${GUESS_GAME} e mini chefões da lojinha (todos os publicados, comprados ou não). Oficina, Zé Ferrugem e Rádio não contam. Conquistada, a Platina não se perde, mesmo quando entra prova nova.`}>
         <p>Ouro em todas as provas da viagem e da Autoescola.</p>
         <p className="crown-total"><strong>{platinum.gold} de {platinum.total}</strong><span className="muted">{platinumPct}%</span></p>
         <div className="crown-bar"><div style={{ width: `${platinumPct}%` }} /></div>

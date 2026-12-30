@@ -5,6 +5,7 @@ import { db } from '../db/db.ts'
 import { ERROR_KINDS } from '../study/errorKind.ts'
 import { formMistakes, grammarBoosts } from '../workshop/grammarBoost.ts'
 import { OWN_MIN, OWN_ROUND, ownSentencesFor } from '../workshop/ownSentences.ts'
+import { contrastTitle } from '../workshop/formContrast.ts'
 import { allSenses } from '../content/index.ts'
 import { TOPICS } from '../grammar/exercises.ts'
 import { RULE_TOPICS } from '../grammar/rules.ts'
@@ -37,8 +38,8 @@ export default function GrammarBoosts() {
             <div className="own-buttons">
             {b.own.sentences.length >= OWN_MIN && (
               <>
-                <p className="muted">Nos seus cards: {b.own.words.slice(0, 4).join(', ')}{b.own.words.length > 4 ? ` e mais ${b.own.words.length - 4}` : ''}.</p>
-                <Link className="button primary" to={`/gramatica?tema=${b.topic}&modo=suas&tipo=${b.kind}`}>🎯 Treinar com as suas frases ({OWN_ROUND})</Link>
+                <p className="muted">Frases misturadas dos seus cards: {b.own.words.slice(0, 4).join(', ')}{b.own.words.length > 4 ? ` e mais ${b.own.words.length - 4}` : ''}.</p>
+                <Link className="button primary" to={`/gramatica?tema=${b.topic}&modo=suas&tipo=${b.kind}`}>🎯 {contrastTitle(b.kind)} ({OWN_ROUND})</Link>
               </>
             )}
             <Link className="button" to={`/gramatica?tema=${b.topic}&modo=treino`}>📝 {b.own.sentences.length >= OWN_MIN ? 'Frases variadas' : 'Treinar'} (10)</Link>

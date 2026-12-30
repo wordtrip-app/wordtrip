@@ -34,6 +34,7 @@ function picturesOf(art: ShareArt): string[] {
   switch (art.kind) {
     case 'postcard': case 'stamp': return [art.picture, ...(art.boss ? [art.boss.picture] : []), ...own]
     case 'leg': return [art.map]
+    case 'trailBoss': return [art.picture]
     case 'week': case 'invite': return [art.scene, ...own]
     case 'caravan': return [art.cover, ...own]
     case 'album': return [art.scene, ...art.figures.map((f) => f.src)]
@@ -285,6 +286,18 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
       y = text(ctx, card.title, 400, y + 6, 34, { color: MUTED, align: 'left', width: 610 })
       circle(ctx, p[art.traveler.face], 444, y + 50, 40)
       text(ctx, names(art.traveler), 500, y + 62, 30, { weight: 700, align: 'left', width: 520 })
+      break
+    }
+    case 'trailBoss': {
+      shadow(ctx, true)
+      ctx.fillStyle = '#fff'
+      ctx.beginPath(); ctx.roundRect(170, 120, 740, 740, 30); ctx.fill()
+      shadow(ctx, false)
+      fill(ctx, p[art.picture], 170, 120, 740, 740, 30)
+      let y = text(ctx, card.eyebrow.toUpperCase(), W / 2, 930, 32, { weight: 700, color: GREEN })
+      y = text(ctx, card.title, W / 2, y + 32, 64, { weight: 800, width: 940 })
+      y = text(ctx, card.lines[0], W / 2, y + 6, 40, { width: 900 })
+      text(ctx, card.lines[1], W / 2, y + 6, 34, { color: MUTED })
       break
     }
     case 'license': {

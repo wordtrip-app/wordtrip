@@ -44,7 +44,7 @@ if (typeof window !== 'undefined') window.addEventListener('popstate', onBack, t
 export const LEAVE_EXAM_WARNING = 'ATENÇÃO: se você sair desta tela, a prova é cancelada e conta como uma tentativa perdida. Deseja sair mesmo assim?'
 
 /** Trail mini bosses have no limit of tries: leaving only starts the test over. */
-export const LEAVE_TRAIL_BOSS_WARNING = 'Se você sair desta tela, o mini chefão é interrompido e recomeça do zero na próxima vez. Deseja sair mesmo assim?'
+export const LEAVE_TRAIL_BOSS_WARNING = 'Se você sair desta tela, o desafio é interrompido e recomeça do zero na próxima vez. Deseja sair mesmo assim?'
 
 /** A form with changes not saved yet. */
 export const LEAVE_UNSAVED_WARNING = 'Você ainda não salvou. Se sair agora, o que você preencheu nesta página será perdido. Deseja sair mesmo assim?'

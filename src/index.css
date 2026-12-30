@@ -1696,6 +1696,8 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .image-popup-box:has(> .family-photo) { width: min(96vw, 960px); }
 .image-popup-box > img.family-photo { aspect-ratio: 16 / 9; }
 
+/* The word of the sentence that asks for the form ("Every"), after answering. */
+.form-cue { background: color-mix(in srgb, var(--yellow) 30%, transparent); color: inherit; border-radius: 4px; padding: 0 3px; }
 /* Oficina → Reforço sob medida: "suas frases" first, then the generated round. */
 .own-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .own-buttons .button { margin: 0; }
@@ -1765,3 +1767,28 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .sticky-action.bodyshop-foot button { flex: 1 1 0; min-width: 0; width: auto; margin: 0; padding-left: 8px; padding-right: 8px; }
 .study .sticky-action.dialogue-foot { flex-wrap: wrap; row-gap: 6px; }
 .study .dialogue-foot button:not(.primary) { flex: 1 0 100%; margin: 0; }
+
+/* The bosses of the Autoescola: a character per theme, on the theme's colours while it isn't drawn. */
+.trail-boss-card { display: flex; gap: 12px; align-items: center; padding: 12px 14px; }
+.trail-boss-card p { margin: 0; font-size: 0.85rem; }
+.trail-boss-face { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--primary); display: grid; place-items: center; font-size: 2rem; line-height: 1; }
+.trail-boss-hero { width: 100%; height: 190px; margin: 0; border-radius: 18px; background-position: center 15%; background-size: cover; display: grid; place-items: center; font-size: 8rem; line-height: 1; }
+.trail-boss-hero > span { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.3)); }
+.trail-boss-page { gap: 8px; }
+.trail-boss-page > .muted, .trail-boss-page > h1 { margin: 0; }
+.trail-boss-page .card > button, .result-title + .card > button, .result-title ~ .button { width: 100%; }
+.result-title ~ .button + .button { margin-top: 8px; }
+.trail-boss-page .card > .button + .button, .result-title + .card > .button + .button, .result-title + .card > .share-button { margin-top: 8px; }
+.theme-grammar { background-image: linear-gradient(135deg, #7c3aed, #db2777); }
+.theme-numbers { background-image: linear-gradient(135deg, #ea580c, #facc15); }
+.theme-wildcards { background-image: linear-gradient(135deg, #16a34a, #7c3aed); }
+.theme-directions { background-image: linear-gradient(135deg, #0284c7, #f59e0b); }
+.theme-dictation { background-image: linear-gradient(135deg, #be123c, #f97316); }
+.theme-ipa { background-image: linear-gradient(135deg, #15803d, #84cc16); }
+.theme-license { background-image: linear-gradient(135deg, #dc2626, #f59e0b); }
+.theme-workshop { background-image: linear-gradient(135deg, #92400e, #ea580c); }
+.boss-quote { font-style: italic; border-left: 4px solid var(--primary); padding: 4px 0 4px 10px; margin: 8px 0 14px; }
+.boss-facts { margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.boss-facts > div { display: flex; justify-content: space-between; gap: 12px; }
+.boss-facts dt { flex: none; }
+.boss-facts dd { margin: 0; font-weight: 700; text-align: right; }

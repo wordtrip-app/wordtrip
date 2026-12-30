@@ -38,3 +38,11 @@ describe('isFormError', () => {
     expect(isFormError(undefined)).toBe(false)
   })
 })
+
+describe('nouns that are also verbs', () => {
+  it('counts a missing -s as a plural mistake', () => {
+    expect(errorKind('drink', 'drink', 'drinks', true)).toBe('plural')
+    expect(errorKind('drink', 'drinks', 'drink', true)).toBe('singular')
+    expect(errorKind('drink', 'drink', 'drinks')).toBe('third-person')
+  })
+})

@@ -30,12 +30,15 @@ export const IRREGULAR_PLURALS: Record<string, string> = { man: 'men', woman: 'w
 const plural = (w: string) => IRREGULAR_PLURALS[w] ??
   (/(s|x|z|ch|sh)$/.test(w) ? `${w}es` : /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : `${w}s`)
 
-/** Which form of the lemma the answer is ("wants" → thirdPerson), if it is not the lemma itself. */
-export function formSlot(lemma: string, answer: string): Slot | null {
+/**
+ * Which form of the lemma the answer is ("wants" → thirdPerson), if it is not the lemma itself. With `noun`,
+ * the word is a noun that is also a verb: "drinks" is then the plural of "drink", not its 3rd person.
+ */
+export function formSlot(lemma: string, answer: string, noun = false): Slot | null {
   if (COURSE_FORMS) return COURSE_FORMS.slotOf(lemma, answer)
   const a = answer.toLowerCase()
   if (a === lemma) return null
-  const v = VERB_FORMS[lemma]
+  const v = noun ? undefined : VERB_FORMS[lemma]
   if (v) {
     for (const slot of ['thirdPerson', 'ing', 'past', 'pastParticiple'] as const) if (first(v[slot]) === a) return slot
   }

@@ -2,6 +2,8 @@
 
 import { isMasterPack } from '../game/shop.ts'
 import { COURSE } from '../language.ts'
+import { fmtPct } from '../game/score.ts'
+import { BOSS_CAST, theBoss, type BossTheme } from '../school/bossCast.ts'
 
 /**
  * The app's own address, taken from where it is running, so shared links follow the site if it
@@ -43,6 +45,8 @@ export type ShareArt =
   | { kind: 'stamp'; picture: string; boss?: { picture: string; name: string }; pack: string; date: Date; traveler: ShareTraveler
     /** A Bible pack: "Fui aprovado por…" and MESTRE on the postmark. */
     master?: boolean }
+  /** A boss of the Autoescola (or the rival of the Oficina) just beaten. */
+  | { kind: 'trailBoss'; picture: string }
   | { kind: 'license'; traveler: ShareTraveler; date: Date }
   | { kind: 'leg'; map: string; cefr: string }
   | { kind: 'week'; scene: string; traveler: ShareTraveler; city: string }
@@ -79,6 +83,20 @@ export function stampCard(pack: { id: string; name: string; icon: string; boss: 
     lines: [master ? `Fui aprovado por ${pack.boss.name} 🥇` : `Venci o mini chefão: ${pack.boss.name} 🥇`],
     text: `✉️ Ganhei o selo ${pack.name} no WordTrip! ${master ? 'Fui aprovado por' : 'Venci'} ${pack.boss.name} na minha viagem de motorhome aprendendo ${COURSE.name}. Bora junto? ${APP_URL}`,
     file: `wordtrip-selo-${slug(pack.name)}`,
+  }
+}
+
+/** A beaten boss of the Autoescola: who, in which challenge and with which score. `picture` = the boss's drawing. */
+export function trailBossCard(theme: BossTheme, challenge: string, pct: number, picture: string | null = null): ShareCard {
+  const boss = BOSS_CAST[theme]
+  return {
+    emoji: boss.icon,
+    eyebrow: `${theme === 'workshop' ? 'Painel' : 'Autoescola'} · ${boss.theme}`,
+    title: `Venci ${theBoss(theme)}!`,
+    lines: [`🥇 ${challenge}`, `${fmtPct(pct)} de acertos`],
+    text: `🥇 Venci ${theBoss(theme)} no WordTrip (${challenge}, ${fmtPct(pct)})! Sigo de motorhome até ${COURSE.destination}, aprendendo ${COURSE.name}. Bora junto? ${APP_URL}`,
+    file: `wordtrip-chefao-${slug(boss.theme)}-${slug(challenge)}`,
+    ...(picture ? { art: { kind: 'trailBoss', picture } } : {}),
   }
 }
 
@@ -122,7 +140,7 @@ export function achievementCard(kind: Achievement, legName?: string): ShareCard 
   if (kind === 'sharp-ear') {
     return {
       emoji: '👂', eyebrow: 'Conquista', title: 'Ouvido afiado!',
-      lines: ['Venci o Guarda-florestal na Trilha de IPA.', `Conheço todos os sons do ${COURSE.name}.`],
+      lines: ['Venci o Guarda Orelhão na Trilha de IPA.', `Conheço todos os sons do ${COURSE.name}.`],
       text: `👂 Ganhei o selo Ouvido afiado no WordTrip: conheço todos os sons do ${COURSE.name}! ${APP_URL}`,
       file: 'wordtrip-ouvido-afiado',
     }

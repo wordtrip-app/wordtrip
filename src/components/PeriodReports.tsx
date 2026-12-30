@@ -31,7 +31,7 @@ function Report({ r, prev, label }: { r: MonthReport; prev?: MonthReport; label?
       {r.trailBosses.length > 0 && (
         <li>
           <details className="report-trails">
-            <summary>🏕️ Trilhas: {r.trailBosses.length} {r.trailBosses.length === 1 ? 'mini chefão vencido' : 'mini chefões vencidos'}</summary>
+            <summary>🏕️ Trilhas: {r.trailBosses.length} {r.trailBosses.length === 1 ? 'desafio vencido' : 'desafios vencidos'}</summary>
             <ul>{r.trailBosses.map((b, i) => <li key={i}>{b}</li>)}</ul>
           </details>
         </li>

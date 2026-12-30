@@ -100,6 +100,7 @@ Minúsculas, sem acento, palavras separadas por hífen. A sigla é a do país do
 | Chefão Final | `sigla-final-chefao-nome` | `es-final-chefao-dom-quixote` |
 | Capa de pacote | `sigla-lojinha-capa-pacote` | `es-lojinha-capa-escola-2` |
 | Chefão de pacote | `sigla-lojinha-chefao-nome` | `es-lojinha-chefao-martina` |
+| Chefão da Autoescola e da Oficina | `app-autoescola-chefao-nome` (um só para todos os cursos) | `app-autoescola-chefao-dona-virgula` |
 | Capa de baralho | `sigla-baralho-capa-baralho` | `es-baralho-capa-lugares-mundo-hispanico` |
 
 A numeração de viajantes e pets começa em 1 em cada idioma. Estes são os nomes dos arquivos gerados; dentro do app valem

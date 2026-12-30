@@ -2,15 +2,39 @@
 
 Tudo aqui é **prática fora do calendário de revisões** dos cards da rota (exceto onde dito): dá km
 de "demais", conta para a sequência e grava cada resposta em `practiceLog` (com a trilha e o
-detalhe), mas não mexe no FSRS das palavras. As trilhas guardam o recorde dos mini chefões em
+detalhe), mas não mexe no FSRS das palavras. As trilhas guardam o recorde dos chefões em
 `schoolLessons` (melhor nota, total, data da primeira vitória).
 
-**Padrão das trilhas da Autoescola:** desafios em cadeia; o primeiro está aberto e cada mini chefão
+**Padrão das trilhas da Autoescola:** desafios em cadeia; o primeiro está aberto e cada chefão
 vencido abre o seguinte, **sem esperar o mapa**. O que está adiante da viagem mostra
-`💡 Recomendado ao …`. Mini chefões vencem com **70%**, não têm limite de tentativas e, se o aluno
+`💡 Recomendado ao …`. Os chefões se vencem com **70%**, não têm limite de tentativas e, se o aluno
 sair no meio, recomeçam do zero (aviso leve). Cada desafio mostra, num título de três linhas, o ícone e
 "Desafio N", a medalha da melhor nota ao lado do assunto e uma linha cinza com a nota ou o progresso (ver docs/03). Treinos livres têm quantidade escolhida: mínimo 10
 (ou tudo, se houver menos), máximo o disponível, até 50 (`roundSize.ts`).
+
+**Um chefão por tema** (`school/bossCast.ts`, telas em `components/TrailBoss.tsx`): o mesmo personagem em todos os
+desafios do tema e em todos os cursos. A prova não depende dele: ele é só o rosto, o nome e as falas.
+
+| Tema | Chefão |
+|---|---|
+| Gramática | 👩‍🏫 Dona Vírgula |
+| Palavras-coringa | 🤹 Joca Coringa |
+| Números | 👨‍🔬 Professor Tabuada |
+| Direções | 🤠 Norberto Sem-Norte |
+| Ditado | 💃 Madame Gramofone |
+| IPA | 🧑‍🌾 Guarda-florestal Orelhão |
+| Habilitação (CNH) | 🧑‍✈️ Seu Freitas Freio de Mão |
+| Oficina | 🧰 Zé Ferrugem (falas próprias, `workshop/rival.ts`) |
+
+- No topo de cada trilha, um cartão com o rosto e o nome. **⚔️ Enfrentar** abre a **página do chefão**, sempre colorida:
+  retrato, fala (muda de um desafio para outro, sempre a mesma no mesmo desafio), desafio, tamanho da prova, 🥇 70% e a
+  melhor nota. A prova só começa no botão dela, e o aviso de saída também.
+- No resultado, o rosto ao lado do título ("Você venceu a Dona Vírgula!" ou "A Dona Vírgula venceu desta vez"), a fala
+  e, na vitória, **📤 Compartilhar a vitória** (`trailBossCard`): chefão, tema, nome do desafio e nota. Na derrota,
+  ⚔️ Tentar de novo na hora (menos a CNH). A página de um desafio vencido também compartilha, com a melhor nota.
+- **Desafio Final** é a prova que fecha a trilha (Números, IPA e a CNH); **Desafio Bônus**, os níveis avançados depois dela.
+- As imagens (as mesmas em todos os cursos) ficam em `public/mapa/v2/autoescola/`, na lista `TRAIL_BOSS_PICTURES` de
+  `components/pictures.ts`, só no modo desenvolvedor. Sem imagem, o emoji aparece sobre as cores do tema.
 
 **Espanhol:** as mesmas trilhas, com conteúdo próprio em subpastas `es/`; o que muda está em
 [11-espanhol.md](11-espanhol.md), seções Autoescola e Painel do motorhome.
@@ -36,11 +60,11 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
 
 ## 🔢 Trilha dos números (`src/numbers/`)
 
-- 6 desafios (blocos retráteis) + 🏔️ Desafio avançado; cada **nível é um baralho de 30 cards
+- 6 desafios (blocos retráteis) + 🏔️ Desafio Bônus; cada **nível é um baralho de 30 cards
   fixos**, cada card com FSRS e semáforo próprios (tabela `numberCards`, id
   `num:<nível>:<item>`), como um pacote.
 
-| Desafio | Níveis (abre após o mini chefão de…) |
+| Desafio | Níveis (abre após vencer…) |
 |---|---|
 | 1 · Números | Números 1 (0–100 e centenas; livre) · Números 2 (milhares, milhões, decimais, zero "oh"; após Números 1) |
 | 2 · Preços | Preços (após Números 1) — dólar no US, libra no UK, jeito completo e do dia a dia |
@@ -48,7 +72,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
 | 4 · Datas | Datas 1 (dia, mês, ordinais, andares, endereços; após Horas) · Datas 2 (anos, décadas, séculos, BC/AD; após Datas 1) |
 | 5 · Medidas | Medidas (após Datas 1) · Medidas 2: conversões (após Medidas; perguntas de escolher + frase em inglês para memorizar) |
 | 6 · Contas | Contas 1 (quatro operações e frações; após Medidas) |
-| Avançado | Contas 2 (%, potência, raiz, média, sinais; após Contas 1; 💡 A2 ou 6.000 km) · Contas 3 (geometria; após Contas 2; 💡 B1 ou 15.000 km) |
+| Bônus | Contas 2 (%, potência, raiz, média, sinais; após Contas 1; 💡 A2 ou 6.000 km) · Contas 3 (geometria; após Contas 2; 💡 B1 ou 15.000 km) |
 
 - Jeitos de perguntar misturados: **read** (ver e escolher como se fala), **listen** (ouvir e
   digitar em algarismos), **write** (ler por extenso e digitar), **hear** (ouvir e escolher, para o
@@ -61,8 +85,8 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   botões Difícil/Bom/Fácil depois de acertar; erro = Errei. Vírgula decimal é aceita com aviso.
 - Medidas mostram embaixo da resposta a **📋 tabela** retrátil da medida (fórmula, valores
   comuns, truque; `guides.ts`).
-- Mini chefão quando 24 de 30 (80%) estão 🟡/🟢: 20 perguntas sem repetir card. Vencer os 6
-  desafios (não o avançado) abre o **🏆 Chefão dos números** (20 perguntas) → 🔢 Selo dos números.
+- O Professor Tabuada aparece quando 24 de 30 (80%) estão 🟡/🟢: 20 perguntas sem repetir card. Vencer os 6
+  desafios (não o Bônus) abre o **🏆 Desafio Final** (20 perguntas) → 🔢 Selo dos números.
 - Só o nível da vez começa aberto; nível vencido troca o ícone pela 🥇 e fica com o botão esmaecido.
 - **Treino livre** abaixo da trilha: categorias (cores incluídas), nível e quantidade; não mexe na
   trilha.
@@ -83,7 +107,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   EUA, *first floor* é o térreo.
 - Cada desafio: **✍️ palavras** (rodadas de 10: ver português, ver inglês ou ouvir), **🗺️ Siga o
   caminho** (rodadas de 6: o app lê e mostra instruções e o aluno toca, num mapinha SVG, o lugar
-  aonde elas levam, saindo do 📍) e **⚔️ mini chefão** (14 palavras + 6 caminhos, 70%). O mini
+  aonde elas levam, saindo do 📍) e **⚔️ chefão** (14 palavras + 6 caminhos, 70%). O
   chefão só aparece depois de **16 respostas de treino** no desafio (uma rodada de cada, contadas no
   `practiceLog`, `bossReady`); vencido, fica sempre disponível.
 - Depois da resposta, a palavra mostra a **IPA** do sotaque (`directions/ipa.ts`, nos 4 idiomas) e 🔊 🐢;
@@ -91,7 +115,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
 - **Tela do Siga o caminho:** explicação em 2 linhas + "mais" fora do painel; a instrução numa janela com
   alça de altura (`PassageWindow`); o mapa ocupa o espaço que sobra até o rodapé (`useMapHeight`), para
   caber inteiro; veredito acima do mapa e Continuar preso no rodapé. **Traduzir** abre a tradução antes
-  da resposta: já vem aberta no modo iniciante, não existe no mini chefão e, quando o treino é só
+  da resposta: já vem aberta no modo iniciante, não existe no chefão e, quando o treino é só
   ouvir (GPS, `listenFirst`), só aparece depois de "Mostrar o texto".
 - Aberta desde o início (útil para quem vai viajar logo).
 
@@ -164,7 +188,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   10, selo 🃏 Coringa; ver docs/02). **🏋️ Treinar as palavras** = `revisit` do desafio.
 - Cada desafio mostra a barra do semáforo (depois da 1ª palavra vista), "N de M palavras vistas" e,
   num retrátil fechado, a lista das palavras (padrão favoritos, semáforo à esquerda).
-- **⚔️ Mini chefão:** 10 perguntas escritas (sem tradução nem dica, `BossQuestionCard`), 70%,
+- **⚔️ Chefão:** 10 perguntas escritas (sem tradução nem dica, `BossQuestionCard`), 70%,
   aparece quando **todas as palavras do desafio foram vistas** (ou depois de enfrentado uma vez).
   Recorde em `schoolLessons` (`wild:<id>`); palavras erradas voltam para a revisão em 🔴
   (`markExamMisses`), como no pacote. Sem limite de tentativas; vencer abre o próximo desafio.
@@ -183,7 +207,7 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
 - Tempos verbais: frases **geradas** a partir dos verbos da rota (`VERB_FORMS`) com marcador de
   tempo e tradução por um conjugador português próprio (`portuguese.ts`); escolher ou digitar.
   Regrinhas, conectivos e armadilhas: frases escritas à mão (`rules.ts`), sempre de escolher.
-- Cada desafio: treino de 10 frases; **mini chefão** (10 perguntas, 70%) aparece depois de **10
+- Cada desafio: treino de 10 frases; **chefão** (10 perguntas, 70%) aparece depois de **10
   respostas treinadas** naquele assunto (contadas no `practiceLog`). Vencer abre o próximo desafio
   do grupo e libera o assunto no **🎯 Treino livre** (`/gramatica/livre`), que só tem assuntos
   vencidos. Desafio já vencido fica aberto mesmo que um desafio novo entre antes dele na cadeia.
@@ -205,8 +229,8 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
   quando volta; ⓘ "Como um som chega ao 🟢" ao lado da legenda.
 - Chefão do desafio quando 80% dos sons estão 🟡/🟢 (70% para vencer). Tem 2 perguntas por som
   (mínimo 10); o mesmo som nunca repete a pergunta: muda o tipo e, se der, a palavra. Depois de vencer, **👂
-  Treinar os sons deste desafio** e 🔁 refazer o chefão. Recomendados: desafio 2 após a CNH,
-  3 após o chefão da cidade 1, 4 após São Paulo, 5 após o Rio. Final: **🧑‍🌾 Guarda-florestal**
+  Treinar os sons deste desafio** e ⚔️ Enfrentar de novo. Recomendados: desafio 2 após a CNH,
+  3 após o chefão da cidade 1, 4 após São Paulo, 5 após o Rio. **Desafio Final**
   (20 perguntas de todos os sons) → selo 👂 Ouvido afiado.
 
 ## 🎧 Ditado (`src/dictation/`)
@@ -222,12 +246,12 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
   4) · 🛵 médias 7–9 (cidade 6) · 🔗 contrações (cidade 8) · 🚗 longas 10+ (fim do A1) · ⏩
   velocidade normal, sem 🐢, 2 audições (A2 cidade 4) · ❓ perguntas e falas de diálogo (A2 cidade
   8) · 💬 frases do dia a dia (A2 cidade 10) · 📜 duas frases seguidas (B1 cidade 1). Treinos de 10;
-  mini chefão de 8 frases depois de 10 treinadas, vence com 70% **das palavras**.
+  chefão de 8 frases depois de 10 treinadas, vence com 70% **das palavras**.
 - **🎧 Treino livre** (`/ditado/livre`, `src/dictation/freeRound.ts`): página própria, aberta pelo
-  botão no topo da trilha após o mini chefão do desafio 1. Mesmos filtros das 🔁 Revisões (Nível,
+  botão no topo da trilha após vencer o desafio 1. Mesmos filtros das 🔁 Revisões (Nível,
   Semáforo, Tema, Origem, com chave e contagem em cada botão) sobre as frases dos cards já
   respondidos, mais **Tipo de frase** (🚲 Curtas, 🛵 Médias, 🔗 Contrações, 🚗 Longas, ❓
-  Perguntas, 💬 Dia a dia; cada tipo abre com o mini chefão do seu desafio) e **🎯 Só as que mais
+  Perguntas, 💬 Dia a dia; cada tipo abre ao vencer o seu desafio) e **🎯 Só as que mais
   errei** (frases cuja última tentativa não foi perfeita, a pior primeiro). O Tema abre com o
   desafio 2 e o Só as que mais errei com o 3. Sem filtro, 70% das frases vêm das últimas 3
   cidades. Rodadas de 10 a 50 frases, com 🔊 e o 2º botão (🐢/🐆, velocidade dos Ajustes).
@@ -269,19 +293,26 @@ Papéis: a **Oficina conserta**, o **Zé Ferrugem prova** e as **🔁 Revisões 
   "📝 Treinar (10)" (treino do assunto na Gramática, `/gramatica?tema=…&modo=treino`, frases
   geradas com os verbos da rota). Uma rodada de treino do assunto com **80%+** (qualquer um dos
   dois treinos) zera a contagem (`schoolLessons` `boost:<assunto>`). Sem links externos.
-- **🎯 Treinar com as suas frases** (`ownSentences.ts`, `/gramatica?tema=…&modo=suas&tipo=<erro>`):
-  aparece no Reforço, acima de "📝 Frases variadas (10)", quando há **3+ frases de cards** na forma
-  errada (dos sentidos com mais erros desse tipo nos últimos 30 dias; com menos, todo o histórico).
-  Linha "Nos seus cards: goes, makes… e mais N". Rodada de 10, **digitada** (sem alternativas):
-  até 4 frases do card como estão (📌 Sua frase) e, no presente simples (3ª pessoa sem -s e -s onde
-  não vai), variações (🔀): troca de quem faz a ação (He, She, My brother, My friend, I, You, We,
-  They, My parents), a negativa (doesn't/don't ____) e a pergunta (Does/Do … ____?); cada frase do
-  card no máximo 2 vezes na rodada. Só varia frase que começa com uma pessoa logo antes da lacuna;
-  sem troca de pessoa se o resto aponta para ela (his, her, my…); nenhuma variação com outro verbo
-  da mesma pessoa ("sits … and reads"), nem com be ou have got. Outros erros usam só as frases do
-  card. O que faltar para 10 vem das frases geradas do assunto. Depois de responder: a frase, a frase
-  original do card com a tradução (📌 No seu card) e a dica ("My brother = he: com he, she, it, o
-  verbo ganha -s").
+- **🎯 Treino misturado com as suas frases** (`ownSentences.ts`, `formContrast.ts`,
+  `/gramatica?tema=…&modo=suas&tipo=<erro>`): aparece no Reforço, acima de "📝 Frases variadas (10)", quando
+  há **3+ frases de cards** na forma errada (dos sentidos com mais erros desse tipo nos últimos 30 dias; com
+  menos, todo o histórico). O botão é a pergunta que a rodada faz: "Singular ou plural?", "Com -s ou sem
+  -s?", "Qual forma combina?" (gênero e número) ou "Qual é a forma certa?" (tempos). Linha "Frases
+  misturadas dos seus cards: goes, makes… e mais N".
+  - Rodada de 10, **digitada** (sem alternativas): **5 na forma que o aluno erra e 5 nas outras formas dos
+    mesmos cards**, em ordem sorteada, para treinar a leitura da frase e não só a ortografia. As frases vêm
+    como estão no card (📌 Sua frase).
+  - No presente simples (3ª pessoa sem -s e -s onde não vai), cada metade tem até 3 frases do card e completa
+    com variações (🔀): troca de quem faz a ação (He, She, My brother, My friend, I, You, We, They, My
+    parents), a negativa (doesn't/don't ____) e a pergunta (Does/Do … ____?). Só varia frase que começa com
+    uma pessoa logo antes da lacuna; sem troca de pessoa se o resto aponta para ela (his, her, my…); nenhuma
+    variação com outro verbo da mesma pessoa ("sits … and reads"), nem com be ou have got.
+  - Cada frase do card entra no máximo 2 vezes. O que faltar para 10 vem das frases geradas do assunto.
+  - Nos treinos que misturam tempos, a tradução aparece antes da resposta (a frase sozinha aceitaria mais de um).
+  - Depois de responder: a **pista** da frase destacada ("Every", "The bus", "don't") com o porquê; sem pista
+    clara, a regra do assunto. Nos outros idiomas, o nome da forma ("particípio no feminino"). Nas variações,
+    a frase original do card com a tradução (📌 No seu card).
+  - Substantivo que também é verbo (drinks, books) conta como erro de plural, não de 3ª pessoa.
 - No fim do conserto, botão **🔁 Treinar nas Revisões** (abre as Revisões com o filtro da Oficina).
 - **🧰 Zé Ferrugem:** o banco dele é só o que já foi **consertado** (mais antigos primeiro). Com 10
   palavras ainda não desafiadas, ele provoca e desafia: ler a frase em português e digitar a

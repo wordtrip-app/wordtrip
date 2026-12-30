@@ -103,7 +103,7 @@ export default function GrammarFree() {
             {early(lastInfo.id) && <p>💡 Recomendado ao {milestoneText(grammarTopicOpens(lastInfo.id), tripInfo.homeCity)}.</p>}
           </>
         ) : (
-          <p>Toque nos assuntos para montar o seu baralho. Cada assunto abre aqui quando você vence o mini chefão dele na trilha.</p>
+          <p>Toque nos assuntos para montar o seu baralho. Cada assunto abre aqui quando você vence o desafio dele na trilha.</p>
         )}
       </div>
       {GROUPS.map((group) => (
@@ -114,7 +114,7 @@ export default function GrammarFree() {
               const info = ALL_TOPICS.find((t) => t.id === ch.topic)!
               return isOpen(ch.topic)
                 ? <button key={ch.topic} className="chip" aria-pressed={selected.includes(ch.topic)} onClick={() => toggle(ch.topic)}>{info.icon} {info.label}</button>
-                : <button key={ch.topic} className="chip" disabled title="Vença o mini chefão na trilha para abrir">🔒 {info.label}</button>
+                : <button key={ch.topic} className="chip" disabled title="Vença o desafio na trilha para abrir">🔒 {info.label}</button>
             })}
           </div>
         </details>
@@ -129,7 +129,7 @@ export default function GrammarFree() {
         {chosen.length > 0 && <RoundSize value={size} max={max} unit="frases" onChange={setSize} />}
         {chosen.length
           ? <button className="button primary" onClick={start}>Começar ({clampSize(size, max)} frases)</button>
-          : <button className="button primary" disabled>{unlocked.size || dev ? 'Começar (selecione 1 ou + assuntos)' : 'Vença um mini chefão na trilha para começar'}</button>}
+          : <button className="button primary" disabled>{unlocked.size || dev ? 'Começar (selecione 1 ou + assuntos)' : 'Vença um desafio na trilha para começar'}</button>}
       </div>
       <Link className="button" to="/gramatica">Voltar à trilha</Link>
     </section>

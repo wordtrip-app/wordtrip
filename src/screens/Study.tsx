@@ -302,7 +302,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
   // What kind of mistake a wrong answer was; the right word in the wrong form, or a synonym written
   // on the card, counts as "Difícil".
   const kindOf = (answer: string): ErrorKind | undefined => !answer.trim() ? undefined
-    : isCardSynonym(sense, answer, example.answer) ? 'synonym' : errorKind(sense.lemma, answer, example.answer)
+    : isCardSynonym(sense, answer, example.answer) ? 'synonym' : errorKind(sense.lemma, answer, example.answer, sense.pos === 'noun')
   const kind = check === 'wrong' ? kindOf(typed) : undefined
   const synonym = kind === 'synonym'
   const formError = isFormError(kind)

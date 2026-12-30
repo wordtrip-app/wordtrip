@@ -172,7 +172,7 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
         const turn = bossTalk.turns[r.turn]
         const sense = senseOfLine(phase!, turn)
         return isTyped(turn, true) && turn.answer
-          ? { senseId: sense?.id ?? '', expected: turn.answer, typed: r.given, kind: errorKind(sense?.lemma ?? turn.answer, r.given, turn.answer) }
+          ? { senseId: sense?.id ?? '', expected: turn.answer, typed: r.given, kind: errorKind(sense?.lemma ?? turn.answer, r.given, turn.answer, sense?.pos === 'noun') }
           : { senseId: sense?.id ?? '', expected: filled(turn), typed: r.given, kind: 'choice' }
       })
       await record(rounds[0].correct + rounds[1].correct, answers.length + lines, [...new Set([...words.map((a) => a.question.sense.id), ...lineIds])],

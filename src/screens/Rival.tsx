@@ -2,6 +2,8 @@ import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { COURSE } from '../language.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
+import { TrailBossCard, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { scorePct } from '../game/score.ts'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
@@ -73,6 +75,7 @@ export default function Rival() {
       </section>
     )
 
+  const faced: BossChallenge = { label: `Desafio ${challenge.round}`, title: `${RIVAL_WORDS} palavras da Oficina`, turn: challenge.round - 1 }
   const senses = challenge.senseIds.map((id) => getSense(id)).filter((s): s is Sense => !!s).map(examVersionOf)
 
   function accept() {
@@ -91,9 +94,10 @@ export default function Rival() {
     return (
       <section className="screen">
         <p className="eyebrow">🔧 Oficina · Desafio {challenge.round}</p>
-        <h1>{RIVAL.icon} {RIVAL.name} te desafiou!</h1>
+        <h1>{RIVAL.name} te desafiou!</h1>
+        <TrailBossCard theme="workshop" />
         <div className="card">
-          <p className="rival-taunt">“{taunt(challenge.round, senses.map((s) => s.lemma))}”</p>
+          <p className="boss-quote">“{taunt(challenge.round, senses.map((s) => s.lemma))}”</p>
           <p>São as <strong>{senses.length} palavras</strong> que você mais tem errado. Leia a frase em português e digite a palavra que falta em {COURSE.name}. Acertando {Math.round(RIVAL_PASS * 100)}%, você ganha <strong>{RIVAL_FUEL} ⛽</strong> e uma conquista no Mural. Pode tentar quantas vezes quiser; as palavras continuam nas revisões normais.</p>
           <button className="button primary" onClick={accept}>⚔️ Aceitar o desafio</button>
           <Link className="button" to="/oficina">Agora não</Link>
@@ -104,12 +108,13 @@ export default function Rival() {
   if (won !== null)
     return (
       <section className="screen">
-        <h1>{won ? `🥇 Você venceu o ${RIVAL.name}!` : `${RIVAL.icon} O ${RIVAL.name} riu por último…`}</h1>
+        <TrailBossTitle theme="workshop" won={won} />
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas (para vencer: {Math.round(RIVAL_PASS * 100)}%).</p>
+          <TrailBossWords theme="workshop" won={won} challenge={faced} pct={scorePct(right, questions.length)} />
           {won
-            ? <p>“Tá bom, tá bom… dessa vez você ganhou.” <strong>+{RIVAL_FUEL} ⛽</strong> e uma conquista nova no Mural de conquistas, no fim do mapa. Ele volta quando juntar mais 10 palavras difíceis.</p>
-            : <p>“Eu sabia!” Passe na Oficina para reforçar essas palavras e tente de novo quando quiser.</p>}
+            ? <p><strong>+{RIVAL_FUEL} ⛽</strong> e uma conquista nova no Mural de conquistas, no fim do mapa. Ele volta quando juntar mais 10 palavras difíceis.</p>
+            : <p>Passe na Oficina para reforçar essas palavras e tente de novo quando quiser.</p>}
           {!won && <button className="button primary" onClick={accept}>⚔️ Tentar de novo</button>}
           <Link className={`button ${won ? 'primary' : ''}`} to="/oficina">Voltar à Oficina</Link>
         </div>

@@ -181,7 +181,7 @@ As telas são as mesmas dos outros cursos; o que muda no francês:
   escrito como um brasileiro ouviria (ö e y pedem o bico do U); as outras, o falso cognato (*entendre* é ouvir) e o ^ que
   guarda o lugar do S (*fête*, festa). A frase própria aceita qualquer forma da palavra.
 - **🩺 Reforço sob medida:** a forma pedida diz o assunto da Gramática (`topicOfMistake`): "mangé" → passado com avoir,
-  "petite" → adjetivos, "petits" → plural. "Suas frases" traz as do card, sem variações.
+  "petite" → adjetivos, "petits" → plural. O treino misturado usa só frases do card, sem variações.
 - **🚌 Caravana e duelo:** convites falam de francês e Paris. No duelo, as opções erradas vêm na mesma forma e gênero da
   certa. Link de duelo de outro idioma diz qual é o idioma e avisa para trocar.
 - **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel), em `src/dictation/fr/`, e a

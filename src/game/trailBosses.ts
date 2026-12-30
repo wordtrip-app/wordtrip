@@ -16,10 +16,10 @@ export interface TrailBoss { id: string; trail: 'IPA' | 'Ditado' | 'Números' | 
 
 export const TRAIL_BOSSES: TrailBoss[] = [
   ...IPA_STAGES.map((s, i) => ({ id: lessonId(s.id), trail: 'IPA' as const, name: `Desafio ${i + 1} · ${s.name}` })),
-  { id: lessonId(RANGER.id), trail: 'IPA', name: `Chefão final · ${RANGER.name}` },
+  { id: lessonId(RANGER.id), trail: 'IPA', name: RANGER.name },
   ...DICTATION_STAGES.map((s, i) => ({ id: stageLessonId(s.id), trail: 'Ditado' as const, name: `Desafio ${i + 1} · ${s.name}` })),
   ...NUMBER_STAGES.map((s) => ({ id: numberLessonId(s.id), trail: 'Números' as const, name: stageTitle(s) })),
-  { id: numberLessonId(FINAL_BOSS.id), trail: 'Números', name: `Chefão final · ${FINAL_BOSS.name}` },
+  { id: numberLessonId(FINAL_BOSS.id), trail: 'Números', name: FINAL_BOSS.name },
   ...DIRECTIONS.map((c, i) => ({ id: directionsLessonId(c.id), trail: 'Direções' as const, name: `Desafio ${i + 1} · ${c.name}` })),
   ...WILDCARDS.map((c, i) => ({ id: wildcardLessonId(c.id), trail: 'Palavras-coringa' as const, name: `Desafio ${i + 1} · ${c.verb}` })),
   ...GRAMMAR_GROUPS.flatMap((g) => g.challenges.map((ch, i) => ({

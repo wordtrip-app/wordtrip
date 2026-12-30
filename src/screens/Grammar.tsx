@@ -23,10 +23,13 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { BOOST_CLEAR, boostLessonId } from '../workshop/grammarBoost.ts'
 import { ownRound, ownSentencesFor, type OwnQuestion } from '../workshop/ownSentences.ts'
+import { contrastTitle } from '../workshop/formContrast.ts'
 import { ERROR_KINDS, type ErrorKind } from '../study/errorKind.ts'
 import { allSenses } from '../content/index.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // 📝 Gramática: the trail page (four groups, each a chain of challenges with a mini boss), the
@@ -50,6 +53,8 @@ export default function Grammar() {
   return <Trail />
 }
 
+const BOSS_NAME = BOSS_CAST.grammar.name
+
 function Trail() {
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
   const practice = useLiveQuery(() => db.practiceLog.where('source').equals('grammar').toArray())
@@ -66,8 +71,9 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">📝 Gramática <InfoIcon>Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas. Cada desafio tem treino de 10 frases e um mini chefão de 10 perguntas, que aparece depois de 10 frases treinadas. O 🎯 Treino livre mistura os assuntos já vencidos.</InfoIcon></h1>
-      <MoreText>Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente o mini chefão ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</MoreText>
+      <h1 className="page-title">📝 Gramática <InfoIcon>Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas. Cada desafio tem treino de 10 frases e o desafio da Dona Vírgula, de 10 perguntas, que aparece depois de 10 frases treinadas. O 🎯 Treino livre mistura os assuntos já vencidos.</InfoIcon></h1>
+      <MoreText>Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente a Dona Vírgula ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</MoreText>
+      <TrailBossCard theme="grammar" />
       {GROUPS.map((group) => {
         const wonCount = group.challenges.filter((ch) => grammarBeaten(ch.topic, lessons)).length
         const allWon = wonCount === group.challenges.length
@@ -90,14 +96,14 @@ function Trail() {
                     })()}
                   </summary>
                   <p>{info.rule}</p>
-                  {!open && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}
+                  {!open && <p className="muted">🔒 Abre quando você vencer o desafio {i}.</p>}
                   {open && !won && early(ch.topic) && <Recommend when={milestoneText(grammarTopicOpens(ch.topic), tripInfo.homeCity)} why="É quando este assunto começa a aparecer nas frases da viagem." />}
                   {open && (
                     <div className="stage-actions">
                       <Link className="button" to={`/gramatica?tema=${ch.topic}&modo=treino`}>✍️ Treinar ({TRAIN_ROUND} frases)</Link>
                       {done >= BOSS_AFTER || won || dev
-                        ? <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/gramatica?tema=${ch.topic}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : 'Mini chefão'} ({BOSS_ROUND} perguntas)</Link>
-                        : <p className="muted">O mini chefão aparece depois de {BOSS_AFTER} frases treinadas neste desafio.</p>}
+                        ? <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/gramatica?tema=${ch.topic}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : `Enfrentar ${theBoss('grammar')}`}</Link>
+                        : <p className="muted">⚔️ A {BOSS_NAME} aparece depois de {BOSS_AFTER} frases treinadas neste desafio.</p>}
                     </div>
                   )}
                 </details>
@@ -138,10 +144,16 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
   const [index, setIndex] = useState(0)
   const [right, setRight] = useState(0)
   const [end, setEnd] = useState<{ won?: boolean } | null>(null)
+  // A boss waits on its own page until the learner starts the test.
+  const [started, setStarted] = useState(!boss)
   const [accent, setAccent] = useState<Accent>('US')
   const [soundEffects, setSoundEffects] = useState(true)
   useEffect(() => { void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects) }) }, [])
-  useExamGuard(boss && end === null, true)
+  useExamGuard(boss && started && end === null, true)
+  const group = GROUPS.find((g) => g.challenges.some((ch) => ch.topic === topic))
+  const place = group?.challenges.findIndex((ch) => ch.topic === topic) ?? 0
+  const challenge: BossChallenge = { label: `Desafio ${place + 1}`, title: info.label, turn: place }
+  const again = () => { setEnd(null); setIndex(0); setRight(0); setOwnQuestions(null); setRound((n) => n + 1) }
 
   async function next(ok: boolean) {
     const total = right + (ok ? 1 : 0)
@@ -160,16 +172,20 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
     setEnd({ won })
   }
 
+  if (!started)
+    return <TrailBossPage theme="grammar" eyebrow={`📝 Gramática · ${group?.name ?? ''}`} challenge={challenge} test={`${BOSS_ROUND} perguntas`} lessonId={grammarLessonId(topic)} back="/gramatica" onStart={() => setStarted(true)} />
   if (end) {
     return (
       <section className="screen">
-        <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : `📝 Gramática · ${info.label}`}</p>
-        <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 📝'}</h1>
+        <p className="eyebrow">{own ? `🎯 Reforço · ${contrastTitle(own)}` : `📝 Gramática · ${info.label}`}</p>
+        {boss ? <TrailBossTitle theme="grammar" won={!!end.won} /> : <h1 ref={openAtTop}>Treino concluído! 📝</h1>}
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (${fmtPct(scorePct(right, questions.length))}; para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
+          {boss && <TrailBossWords theme="grammar" won={!!end.won} challenge={challenge} pct={scorePct(right, questions.length)} />}
           {boss && end.won && <p>O próximo desafio do grupo abriu, e este assunto entrou no treino livre.</p>}
-          {boss && !end.won && <p>Treine mais um pouco e tente de novo quando quiser.</p>}
-          {!boss && <button className="button primary" onClick={() => { setEnd(null); setIndex(0); setRight(0); setOwnQuestions(null); setRound((n) => n + 1) }}>🔁 Mais uma rodada</button>}
+          {boss && !end.won && <button className="button primary" onClick={again}>⚔️ Tentar de novo</button>}
+          {boss && !end.won && <Link className="button" to={`/gramatica?tema=${topic}&modo=treino`}>✍️ Treinar {TRAIN_ROUND} frases</Link>}
+          {!boss && <button className="button primary" onClick={again}>🔁 Mais uma rodada</button>}
           {own ? <Link className="button" to="/oficina">Voltar à Oficina</Link> : <Link className="button" to="/gramatica">Voltar à trilha</Link>}
         </div>
       </section>
@@ -180,7 +196,7 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
   if (!question) return <section className="screen"><p className="muted">Carregando…</p></section>
   return (
     <section className="screen">
-      <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : boss ? `⚔️ Mini chefão · ${info.label}` : `✍️ ${info.label}`}</p>
+      <p className="eyebrow">{own ? `🎯 Reforço · ${contrastTitle(own)}` : boss ? `⚔️ ${BOSS_NAME} · ${info.label}` : `✍️ ${info.label}`}</p>
       <p className="muted">Frase {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
       {/* Your own sentences are typed: without the options is where the form slips. */}
       <GrammarQuestion key={`${round}-${index}`} question={question} mode={own ? 'type' : 'choice'} accent={accent} soundEffects={soundEffects} onNext={(ok) => void next(ok)} />

@@ -25,8 +25,8 @@ import { numberAutoRating, numberGradeInput } from '../numbers/grading.ts'
 import { AUTO_LABEL } from '../study/autoGrade.ts'
 import { answerNumberCard, previewNumberCard, saveNumberBoss, type NumberRating } from '../numbers/store.ts'
 import {
-  BOSS_PASS, BOSS_READY_SHARE, numberCardId, BOSS_ROUND, bossReady, bossRound, CORE_STAGES, DECK_SIZE, deckLights, FINAL_BOSS, finalOpen, finalQuestions,
-  ADVANCED_CHALLENGE, NUMBER_CHALLENGES, NUMBER_STAGES, NUMBERS_BADGE, stageTitle, numberBeaten, numberLessonId, numberStageOpen, gateOpen, opensAfter, stageById, trainingRound, type NumberStage, type TrailTrip,
+  BOSS_PASS, BOSS_READY_SHARE, numberCardId, BOSS_ROUND, bossReady, bossRound, CORE_STAGES, DECK_SIZE, deckLights, FINAL_BOSS, finalOpen, FINAL_ROUND, finalQuestions,
+  ADVANCED_CHALLENGE, NUMBER_CHALLENGES, NUMBER_STAGES, NUMBERS_BADGE, stageLabel, stageTitle, numberBeaten, numberLessonId, numberStageOpen, gateOpen, opensAfter, stageById, trainingRound, type NumberStage, type TrailTrip,
 } from '../numbers/trail.ts'
 import { customsId } from '../game/customs.ts'
 import { totalKm } from '../game/progress.ts'
@@ -39,6 +39,9 @@ import { waysOf, WAY_WORD } from '../numbers/ways.ts'
 import { COURSE, ONE_ACCENT } from '../language.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
 import { trailBossSummary } from '../game/testStats.ts'
+import { scorePct } from '../game/score.ts'
+import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 // 🔢 Números: a trail of ten stages (numbers, times, dates, years, prices, measures and three of
@@ -57,6 +60,8 @@ function useAudioSettings() {
   }, [])
   return { accent, soundEffects, auto }
 }
+
+const BOSS_NAME = BOSS_CAST.numbers.name
 
 export default function Numbers() {
   useScrollToNextChallenge()
@@ -95,19 +100,20 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🔢 Trilha dos números <InfoIcon>6 desafios (Números, Preços, Horas, Datas, Medidas e Contas), cada um aberto ao vencer o anterior. Cada nível é um baralho de 30 cards com semáforo; com 24 em 🟡 ou 🟢, aparece o mini chefão do nível. Vencendo os 6, abre o Chefão dos números.</InfoIcon></h1>
-      <MoreText>Números, horas, datas, preços, medidas e contas em {COURSE.name}, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o mini chefão ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
+      <h1 className="page-title">🔢 Trilha dos números <InfoIcon>6 desafios (Números, Preços, Horas, Datas, Medidas e Contas), cada um aberto ao vencer o anterior. Cada nível é um baralho de 30 cards com semáforo; com 24 em 🟡 ou 🟢, aparece o Professor Tabuada para testar o nível. Vencendo os 6, abre o Desafio Final.</InfoIcon></h1>
+      <MoreText>Números, horas, datas, preços, medidas e contas em {COURSE.name}, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o {BOSS_NAME} ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
+      <TrailBossCard theme="numbers" />
       {NUMBER_CHALLENGES.map((c) => <ChallengeBlock key={c.number} challenge={c} isOpen={isOpen} early={early} lessons={lessons} cards={cards} dev={dev} />)}
       <div className={`card ipa-stage ${finalReady ? '' : 'locked'}`}>
         <h2>{finalReady ? FINAL_BOSS.icon : '🔒'} {FINAL_BOSS.name}</h2>
         <MoreText className="">{FINAL_BOSS.about}</MoreText>
         {finalWon && <p>🥇 Você já tem o <strong>{NUMBERS_BADGE}</strong>.</p>}
         {finalReady
-          ? <Link className="button primary" to={`/numeros?etapa=${FINAL_BOSS.id}`}>⚔️ {finalWon ? 'Enfrentar de novo' : 'Enfrentar o chefão final'}</Link>
-          : <p className="muted">🔒 Abre quando você vencer os mini chefões dos {NUMBER_CHALLENGES.length} desafios ({CORE_STAGES.length} níveis).</p>}
+          ? <Link className="button primary" to={`/numeros?etapa=${FINAL_BOSS.id}`}>⚔️ {finalWon ? 'Enfrentar de novo' : `Enfrentar ${theBoss('numbers')}`}</Link>
+          : <p className="muted">🔒 Abre quando você vencer os {NUMBER_CHALLENGES.length} desafios ({CORE_STAGES.length} níveis).</p>}
       </div>
       <ChallengeBlock challenge={ADVANCED_CHALLENGE} isOpen={isOpen} early={early} lessons={lessons} cards={cards} dev={dev}
-        intro="Os níveis que esperam a viagem chegar mais longe. Ficam fora do chefão final." />
+        intro="Os níveis que esperam a viagem chegar mais longe. Ficam fora do Desafio Final." />
       <div className="card">
         <h2>🎨 Treino livre</h2>
         <MoreText>Escolha o que treinar, o nível e a quantidade, incluindo as cores. Não mexe na trilha.</MoreText>
@@ -163,7 +169,7 @@ function Level({ stage: s, single, open, early, focus, lessons, cards, dev }: {
       {single && boss && <p className="muted">{boss.medal} {boss.detail}</p>}
       <p>{s.about}</p>
       {!open && (
-        <p className="muted">🔒 Abre quando você vencer o mini chefão de {before?.name.split(':')[0]}.</p>
+        <p className="muted">🔒 Abre quando você vencer {before?.name.split(':')[0]}.</p>
       )}
       {early && s.gate && <Recommend when={s.gate.text} />}
       {open && (
@@ -176,7 +182,7 @@ function Level({ stage: s, single, open, early, focus, lessons, cards, dev }: {
           </p>
           <div className="stage-actions">
             <Link className={`button ${ready || won ? '' : 'primary'}`} to={`/numeros?etapa=${s.id}`}>✍️ Treinar o baralho ({DECK_SIZE} cards)</Link>
-            {ready && <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/numeros?etapa=${s.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : 'Mini chefão'} ({BOSS_ROUND} perguntas)</Link>}
+            {ready && <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/numeros?etapa=${s.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : `Enfrentar ${theBoss('numbers')}`}</Link>}
           </div>
         </>
       )}
@@ -245,7 +251,13 @@ function StageRun({ stage, boss }: { stage?: NumberStage; boss: boolean }) {
   const [round, setRound] = useState(0)
   const [questions, setQuestions] = useState<Exercise[] | null>(null)
   const [end, setEnd] = useState<{ right: number; won?: boolean; bossReady?: boolean; finalOpened?: boolean } | null>(null)
-  useExamGuard(boss && questions !== null && end === null, true)
+  // A boss waits on its own page until the learner starts the test.
+  const [started, setStarted] = useState(!boss)
+  useExamGuard(boss && started && questions !== null && end === null, true)
+  const again = () => { setEnd(null); setQuestions(null); setRound((r) => r + 1) }
+  const challenge: BossChallenge = stage
+    ? { label: stageLabel(stage), title: stage.name, turn: NUMBER_STAGES.indexOf(stage) }
+    : { label: FINAL_BOSS.name, title: FINAL_BOSS.title, turn: NUMBER_STAGES.length }
   useEffect(() => {
     void Promise.all([getSettings(), db.numberCards.toArray()]).then(([{ accent }, cards]) => {
       const uk = accent === 'UK'
@@ -254,25 +266,30 @@ function StageRun({ stage, boss }: { stage?: NumberStage; boss: boolean }) {
   }, [stage, boss, round])
   const name = stage ? stageTitle(stage) : FINAL_BOSS.name
   const icon = stage?.icon ?? FINAL_BOSS.icon
+  if (!started)
+    return <TrailBossPage theme="numbers" eyebrow="🔢 Trilha dos números" challenge={challenge} test={`${stage ? BOSS_ROUND : FINAL_ROUND} perguntas`} lessonId={numberLessonId(stage?.id ?? FINAL_BOSS.id)} back="/numeros" onStart={() => setStarted(true)}
+      note={!stage && <>Vencendo, você ganha o <strong>{NUMBERS_BADGE}</strong>.</>} />
   if (!questions) return <section className="screen"><p className="muted">Preparando as perguntas…</p></section>
   if (end) {
     const opened = stage ? opensAfter(stage.id) : []
     return (
       <section className="screen">
         <p className="eyebrow">{icon} {name}</p>
-        <h1 ref={openAtTop}>{boss ? (end.won ? (stage ? '🥇 Mini chefão vencido!' : '🥇 Chefão final vencido!') : 'Quase lá!') : 'Treino concluído! 🔢'}</h1>
+        {boss ? <TrailBossTitle theme="numbers" won={!!end.won} /> : <h1 ref={openAtTop}>Treino concluído! 🔢</h1>}
         <div className="card">
           <p><strong>{end.right}</strong> de {questions.length} certas{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
+          {boss && <TrailBossWords theme="numbers" won={!!end.won} challenge={challenge} pct={scorePct(end.right, questions.length)} />}
           {boss && end.won && opened.map((o) => <p key={o.id}>Abriu: <strong>{o.icon} {o.name}</strong>.</p>)}
           {boss && end.won && end.finalOpened && <p>Abriu o <strong>{FINAL_BOSS.icon} {FINAL_BOSS.name}</strong>!</p>}
           {boss && end.won && !stage && <p>O <strong>{NUMBERS_BADGE}</strong> foi para o Mural de conquistas, no fim do mapa. 🎉</p>}
-          {boss && !end.won && <p>Treine mais um pouco e tente de novo quando quiser.</p>}
+          {boss && !end.won && <button className="button primary" onClick={again}>⚔️ Tentar de novo</button>}
+          {boss && !end.won && stage && <Link className="button" to={`/numeros?etapa=${stage.id}`}>✍️ Treinar o baralho</Link>}
           <SaveNudge />
           {!boss && stage && (end.bossReady
-            ? <Link className="button primary" to={`/numeros?etapa=${stage.id}&modo=chefao`}>⚔️ Mini chefão</Link>
-            : <p className="muted">O mini chefão aparece quando {Math.ceil(DECK_SIZE * BOSS_READY_SHARE)} dos {DECK_SIZE} cards estiverem em 🟡 ou 🟢. Os cards que você acertou voltam a ficar no ponto depois de alguns minutos: treine de novo para firmar.</p>)}
-          {!boss && <button className={`button ${end.bossReady ? '' : 'primary'}`} onClick={() => { setEnd(null); setQuestions(null); setRound((r) => r + 1) }}>✍️ Treinar de novo</button>}
-          <Link className={`button ${boss ? 'primary' : ''}`} to="/numeros">Voltar à trilha</Link>
+            ? <Link className="button primary" to={`/numeros?etapa=${stage.id}&modo=chefao`}>⚔️ Enfrentar {theBoss('numbers')}</Link>
+            : <p className="muted">O {BOSS_NAME} aparece quando {Math.ceil(DECK_SIZE * BOSS_READY_SHARE)} dos {DECK_SIZE} cards estiverem em 🟡 ou 🟢. Os cards que você acertou voltam a ficar no ponto depois de alguns minutos: treine de novo para firmar.</p>)}
+          {!boss && <button className={`button ${end.bossReady ? '' : 'primary'}`} onClick={again}>✍️ Treinar de novo</button>}
+          <Link className={`button ${boss && end.won ? 'primary' : ''}`} to="/numeros">Voltar à trilha</Link>
         </div>
       </section>
     )

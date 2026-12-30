@@ -161,14 +161,14 @@ function courseErrorKind(lemma: string, typed: string, expected: string): ErrorK
 }
 
 /** The kind of a wrong typed answer, compared with the lemma of the card. */
-export function errorKind(lemma: string, typedRaw: string, expectedRaw: string): ErrorKind {
+export function errorKind(lemma: string, typedRaw: string, expectedRaw: string, noun = false): ErrorKind {
   const typed = canonical(typedRaw)
   const expected = canonical(expectedRaw)
   const base = lemma.toLowerCase()
   if (COURSE_FORMS) return courseErrorKind(base, typed, expected)
   if (!base.includes(' ')) {
-    const want = formSlot(base, expected)
-    const got = typed === base ? 'base' : formSlot(base, typed)
+    const want = formSlot(base, expected, noun)
+    const got = typed === base ? 'base' : formSlot(base, typed, noun)
     // Only the same word in another form (or made regular: "goed") is a form mistake; another
     // word ("snowboards" for "does", a wrong option) is not.
     const sameWord = got !== null || typed.startsWith(base.slice(0, Math.max(2, base.length - 1)))
@@ -190,8 +190,8 @@ export function errorKind(lemma: string, typedRaw: string, expectedRaw: string):
 }
 
 /** A wrong boss answer as it is saved with the try, with its kind of error. */
-export const mistakeOf = (a: { question: { sense: { id: string; lemma: string }; answer: string }; typed: string }): ExamMistake =>
-  ({ senseId: a.question.sense.id, expected: a.question.answer, typed: a.typed, kind: errorKind(a.question.sense.lemma, a.typed, a.question.answer) })
+export const mistakeOf = (a: { question: { sense: { id: string; lemma: string; pos?: string }; answer: string }; typed: string }): ExamMistake =>
+  ({ senseId: a.question.sense.id, expected: a.question.answer, typed: a.typed, kind: errorKind(a.question.sense.lemma, a.typed, a.question.answer, a.question.sense.pos === 'noun') })
 
 export interface ErrorPattern {
   kind: ErrorKind

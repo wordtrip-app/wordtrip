@@ -193,7 +193,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 | CNH (Autoescola) | `school:cnh` | 30 perguntas de todas as aulas; revanche igual à do chefão |
 | Nivelamento A1 / A2 | `placement:A1`, `placement:A2` | 50 perguntas do trecho; 5 tentativas (2ª na hora, depois 24 h, 1 semana, 1 mês) |
 | Mini chefão de pacote | `pack:<packId>` | 20 perguntas escritas; abre com as metas do chefão da cidade (todas vistas, 80% 🟡/🟢, 30% 🟢) e, depois de enfrentado uma vez, não fecha mais; erros contam como nas cidades |
-| Mini chefões das trilhas | linhas em `schoolLessons` | sem limite de tentativas; sair só recomeça do zero (aviso mais leve) |
+| Chefões das trilhas (Autoescola) | linhas em `schoolLessons` | um personagem por tema (docs/04); sem limite de tentativas; sair só recomeça do zero (aviso mais leve) |
 
 **Nivelamento** (só intermediário e avançado, em degraus A1 → A2; `placement.ts`, `released.ts`).
 A prova só aceita a palavra exata do card, e avisa isso antes. Passar:
@@ -221,7 +221,7 @@ avisos; a 💎 já conquistada não se perde.
 ## Medalhas e troféus
 
 - 🏆 só para os chefões do mapa principal.
-- 🥇 para mini chefões vencidos (trilhas, pacotes, Oficina/rival).
+- 🥇 para chefões das trilhas, mini chefões dos pacotes e o rival da Oficina.
 - Nas trilhas (direções, gramática, IPA, ditado), todo desafio tem o mesmo título em três
   linhas (`ChallengeHead`, dados de `trailBossSummary`): ícone do desafio + "Desafio N" em cinza;
   medalha (ou 🔒 fechado, 🚧 em breve) na mesma coluna + assunto em negrito; e, menor e em cinza,
@@ -235,8 +235,8 @@ avisos; a 💎 já conquistada não se perde.
   (`useScrollToNextChallenge`, que procura `data-next-challenge`).
 - Dashboard → Provas: medalha da **melhor nota** — 🥉 30–49%, 🥈 50–69%, 🥇 ≥ 70%, sem medalha abaixo de 30%; chefões do mapa
   vencidos mostram 🏆. A métrica é sempre **percentual**, nunca nota escolar.
-- Mural de conquistas (fim do mapa): 🗝️ Chave das Américas (🏆 do Chefão Final), recompensas pessoais, 🔢 Selo dos números (chefão final dos
-  números) e 🧰 vitórias sobre o Zé Ferrugem. O selo 👂 Ouvido afiado (Guarda-florestal) fica na
+- Mural de conquistas (fim do mapa): 🗝️ Chave das Américas (🏆 do Chefão Final), recompensas pessoais, 🔢 Selo dos números (Desafio Final dos
+  números) e 🧰 vitórias sobre o Zé Ferrugem. O selo 👂 Ouvido afiado (Desafio Final da IPA) fica na
   tela da IPA, e a CNH aparece como selo no topo do mapa.
 - 🏁 aparece só no calendário de sequência.
 
@@ -263,7 +263,7 @@ que faltam (até 3 pelo nome), "O que tem aqui" (3 linhas), "Uma espiada" (um ex
 "🗺️ Ver no mapa". A Garagem lista as peças na ordem em que abrem. O **modo desenvolvedor** abre tudo,
 menos enquanto o 🧪 simulador do mapa está ligado: aí os cadeados são os daquele ponto da viagem.
 
-As trilhas da Autoescola não esperam a viagem: dentro de cada uma, o mini chefão abre o próximo
+As trilhas da Autoescola não esperam a viagem: dentro de cada uma, vencer o chefão abre o próximo
 desafio. O que está adiante da viagem mostra **💡 Recomendado ao …** (componente `Recommend`);
 os marcos recomendados ficam em cada trilha (docs/04) e em `GRAMMAR_TOPIC_OPENS`.
 
@@ -277,7 +277,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 |---|---|
 | ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou outra viagem no Drive; leva a Ajustes) · convite para guardar no Google Drive (desligado e já com algum dia de estudo) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
 | 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? · 10 ou mais palavras esperando em 📥 Para completar (volta a cada dezena, `inboxNoticeStep`) |
-| ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem mini chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
+| ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
 | 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |
 
 - **OK** ou o botão do aviso marcam lido (`settings.notices`). O que abriu e as novidades não voltam.
@@ -405,12 +405,12 @@ dentro do grupo, a ordem em que os motivos são montados.
 
 As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
 salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
-mini chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
+chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
 das melhores marcas, sobre 300; os baralhos de Países da lojinha também, quando saírem do modo desenvolvedor) e os mini chefões dos pacotes da lojinha (só os liberados, sem `devOnly`; no modo desenvolvedor contam todos os pacotes e baralhos). Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆),
-  **Mini chefões da Autoescola** (a CNH e os mini chefões das trilhas; tocar na linha abre a conta
+  **Chefões da Autoescola** (a CNH e os chefões das trilhas; tocar na linha abre a conta
   da CNH e de cada trilha, `parts`), baralhos do 🕵️ Who am I? (🥇 = 210 de 300; os baralhos abrem pelo mapa sem
   gastar ⛽) e **Mini chefões da lojinha** (tocar na linha abre a conta de cada prateleira: 🧃 Básicos, 🥨 Do dia a dia, ☕ Especiais, 🎁 Premium; todos os publicados; pacote não comprado = sem
   ouro; pacote novo aumenta o total). A cidade liberada pelo

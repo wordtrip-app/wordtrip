@@ -2,6 +2,7 @@ import type { Cefr } from '../content/types.ts'
 import { isEnglish, LANGUAGE } from '../language.ts'
 import { deckArtFile, type DeckFamily } from '../deck/deckArt.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
+import type { BossTheme } from '../school/bossCast.ts'
 import { BOSS_PICTURES, CITY_PICTURES, COURSE_PACKS, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
 
 // The pictures of the illustrated map (public/mapa/), used by the map and by the roteiro, the city
@@ -49,6 +50,11 @@ export const homeCover = `${OWN_PICTURES}capa.webp`
 export const mapBanner = `${OWN_PICTURES}faixa.webp`
 /** The vehicle in a round picture, for its pin on the map (only the courses with a map have it). */
 export const vehiclePin = `${OWN_PICTURES}van.webp`
+
+/** The bosses of the Autoescola already drawn (file in public/mapa/v2/autoescola/), the same in every course. */
+const TRAIL_BOSS_PICTURES: Partial<Record<BossTheme, string>> = {}
+/** The portrait of a theme's boss, or null while it isn't drawn. */
+export const trailBossPicture = (theme: BossTheme): string | null => (TRAIL_BOSS_PICTURES[theme] ? `${NEW_PICTURES}autoescola/${TRAIL_BOSS_PICTURES[theme]}.webp` : null)
 
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
 /** Packs about another subject in each course (its own schools, holidays and politics): one drawing per course (pacotes/en/…). */

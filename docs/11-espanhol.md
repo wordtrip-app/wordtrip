@@ -244,7 +244,7 @@ As telas são as mesmas do inglês; o que muda no espanhol:
   própria aceita qualquer forma da palavra.
 - **🩺 Reforço sob medida:** os erros de Conjugação e de Gênero e número são largos; a forma pedida diz o assunto
   da Gramática (`topicOfMistake`): "hablé" → Pretérito, "tienes" → Presente que muda, "buen" → apócope. O aviso conta por
-  assunto. Erro de acento não tem assunto de Gramática. "Suas frases" traz as do card, sem variações.
+  assunto. Erro de acento não tem assunto de Gramática. O treino misturado usa só frases do card, sem variações.
 - **🚌 Caravana e duelo:** convites falam de espanhol e Toledo. No duelo, as opções erradas vêm na mesma forma e
   no mesmo gênero da certa. Link de duelo do outro idioma mostra um aviso para trocar o idioma da viagem.
 - **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel) e a 🎫 VIP
