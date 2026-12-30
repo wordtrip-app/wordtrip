@@ -67,6 +67,10 @@ export interface GrammarQuestion {
   source?: 'original' | 'variation'
   /** "Suas frases": the card sentence a variation came from, filled, with its translation. */
   origin?: { full: string; pt?: string }
+  /** The translation is shown before answering too: the sentence alone may fit more than one tense. */
+  translationFirst?: boolean
+  /** The words of the sentence that ask for this form ("Every"), highlighted after answering. */
+  cue?: string
 }
 
 type Rng = () => number

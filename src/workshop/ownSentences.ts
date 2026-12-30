@@ -5,6 +5,7 @@ import type { RuleTopic } from '../grammar/rules.ts'
 import { COURSE_FORMS } from '../study/courseForms.ts'
 import { formSlot } from '../study/examples.ts'
 import { ERROR_KINDS, topicOfMistake, type ErrorKind } from '../study/errorKind.ts'
+import { contrasts, fitsKind, NEEDS_TRANSLATION, slotFor, whyThisForm } from './formContrast.ts'
 
 // "Treinar com as suas frases" (Oficina → 🩺 Reforço sob medida): a training round built from the
 // sentences of the cards where the learner keeps making the same form mistake. A few come exactly
@@ -13,11 +14,17 @@ import { ERROR_KINDS, topicOfMistake, type ErrorKind } from '../study/errorKind.
 // "My brother goes" / "I go"), and add the negative ("She doesn't go") and the question ("Does she
 // go?"), so the form always follows from the sentence and is never ambiguous. Other kinds use the
 // card sentences as they are. Any room left is filled with the usual generated sentences.
+//
+// Half of the round asks for the form the learner keeps missing and half for the other forms of the
+// same cards ("Every child…" among "Three children…"), shuffled: knowing that all ten are plurals
+// would train the spelling only, not reading the sentence to find out which form it needs.
 
 /** Questions in a round. */
 export const OWN_ROUND = 10
-/** Card sentences shown as they are in a round. */
-export const OWN_ORIGINALS = 4
+/** Questions in the form the learner keeps missing; the rest of the round asks for the other forms. */
+export const OWN_MISSED = 5
+/** Card sentences shown as they are in each half, when the kind also has variations. */
+export const OWN_ORIGINALS = 3
 /** Most times one card sentence (itself or its variations) shows up in a round. */
 export const OWN_PER_SENTENCE = 2
 /** Card sentences needed to offer the button. */
@@ -39,7 +46,7 @@ function trains(kind: ErrorKind, lemma: string, answer: string, topic?: string):
   if (kind === 'conjugation') return isCourseVerb(lemma) && topicOfMistake(kind, lemma, answer) === topic
   // "gender": only a form that shows it (mucha, not mucho) is worth typing.
   if (kind === 'agreement') return !isCourseVerb(lemma) && formSlot(lemma, answer) !== null && topicOfMistake(kind, lemma, answer) === topic
-  const slot = formSlot(lemma, answer)
+  const slot = slotFor(kind, lemma, answer)
   switch (kind) {
     case 'third-person': return slot === 'thirdPerson'
     case 'past': case 'irregular-past': return slot === 'past'
@@ -127,12 +134,12 @@ export function presentVariations(example: GapSentence, lemma: string, gloss = '
 }
 
 /** A card sentence as it is, typed like the rest of the round. */
-function original(example: GapSentence, sense: Pick<Sense, 'lemma' | 'translationPt'>, topic: GrammarTopic | RuleTopic): OwnQuestion {
+function original(example: GapSentence, sense: Pick<Sense, 'lemma' | 'translationPt'>, topic: GrammarTopic | RuleTopic, kind: ErrorKind): OwnQuestion {
   const answers = [example.answer, ...(example.accepted ?? [])]
   return {
     topic, choiceOnly: false, text: example.text, hint: `(${sense.lemma} = ${sense.translationPt})`, answer: example.answer,
     accepted: answers, options: answers, full: example.text.replace('____', example.answer), translation: example.pt ?? '',
-    source: 'original',
+    translationFirst: NEEDS_TRANSLATION.includes(kind), source: 'original', ...whyThisForm(kind, sense.lemma.toLowerCase(), example),
   }
 }
 
@@ -141,7 +148,7 @@ export function ownSentences(kind: ErrorKind, senseIds: string[], senses: Map<st
   const out: { sense: Sense; example: GapSentence }[] = []
   for (const id of senseIds) {
     const sense = senses.get(id)
-    if (!sense) continue
+    if (!sense || !fitsKind(kind, sense.pos)) continue
     for (const example of sense.examples) if (example.text.includes('____') && trains(kind, sense.lemma.toLowerCase(), example.answer, topic)) out.push({ sense, example })
   }
   return out
@@ -167,36 +174,56 @@ function shuffle<T>(rng: Rng, items: T[]): T[] {
   return a
 }
 
+/** Takes from the lists in turns, one each, while `take` accepts and there is room. */
+function inTurns<T>(lists: T[][], room: () => boolean, take: (item: T) => boolean) {
+  const left = lists.map((l) => [...l])
+  while (room() && left.some((l) => l.length)) {
+    for (const list of left) {
+      while (room() && list.length) if (take(list.shift()!)) break
+    }
+  }
+}
+
 /**
- * The round: up to 4 card sentences as they are, then variations (present simple), each card
- * sentence at most twice in all, then generated sentences of the topic to fill 10. Shuffled.
+ * The round, shuffled: 5 questions in the missed form and 5 in the other forms of the same cards.
+ * Each half starts with card sentences as they are and, in the present simple, goes on with
+ * variations (each card sentence at most twice in all). Room left goes to generated sentences.
  */
 export function ownRound(kind: ErrorKind, sentences: { sense: Sense; example: GapSentence }[], rng: Rng = Math.random, topicId = ERROR_KINDS[kind].topic): OwnQuestion[] {
   const topic = topicId as GrammarTopic | RuleTopic
+  const varied = VARIED.includes(kind)
   const seen = new Set<string>()
-  const unique = sentences.filter(({ example }) => !seen.has(example.text) && seen.add(example.text))
-  const picked = unique.slice(0, OWN_ORIGINALS)
-  const round: OwnQuestion[] = picked.map(({ sense, example }) => original(example, sense, topic))
-  if (VARIED.includes(kind)) {
-    // Variations of the most missed sentences first, round-robin, each sentence up to twice in all.
-    const pools = unique.map(({ sense, example }) => ({ used: picked.some((p) => p.example === example) ? 1 : 0, list: shuffle(rng, presentVariations(example, sense.lemma.toLowerCase(), sense.translationPt, topic)) }))
-    let added = true
-    while (round.length < OWN_ROUND && added) {
-      added = false
-      for (const pool of pools) {
-        if (round.length >= OWN_ROUND) break
-        if (pool.used >= OWN_PER_SENTENCE || !pool.list.length) continue
-        round.push(pool.list.pop()!)
-        pool.used++
-        added = true
-      }
-    }
-  } else {
-    // Other kinds: the other card sentences as they are.
-    for (const { sense, example } of unique.slice(OWN_ORIGINALS)) if (round.length < OWN_ROUND) round.push(original(example, sense, topic))
+  const missed = sentences.filter(({ example }) => !seen.has(example.text) && seen.add(example.text))
+  // Most missed cards first, one sentence of each at a time.
+  const others = [...new Set(missed.map((m) => m.sense))].map((sense) => shuffle(rng, sense.examples
+    .filter((e) => e.text.includes('____') && !seen.has(e.text) && !trains(kind, sense.lemma.toLowerCase(), e.answer, topicId) && contrasts(kind, sense.lemma.toLowerCase(), e.answer))
+    .map((example) => ({ sense, example }))))
+
+  const used = new Map<GapSentence, number>()
+  const texts = new Set<string>()
+  const halves: { missed: OwnQuestion[]; other: OwnQuestion[] } = { missed: [], other: [] }
+  const add = (half: OwnQuestion[], q: OwnQuestion, from: GapSentence) => {
+    if (texts.has(q.text) || (used.get(from) ?? 0) >= OWN_PER_SENTENCE) return false
+    texts.add(q.text)
+    used.set(from, (used.get(from) ?? 0) + 1)
+    half.push(q)
+    return true
   }
-  const texts = new Set(round.map((q) => q.text))
-  if (round.length < OWN_ROUND) round.push(...makeSession([topic], OWN_ROUND, rng).filter((q) => !texts.has(q.text)).slice(0, OWN_ROUND - round.length))
+  const originals = (half: OwnQuestion[], lists: { sense: Sense; example: GapSentence }[][], max: number) =>
+    inTurns(lists, () => half.length < max, ({ sense, example }) => add(half, original(example, sense, topic, kind), example))
+  originals(halves.missed, [missed], varied ? OWN_ORIGINALS : OWN_MISSED)
+  originals(halves.other, others, varied ? OWN_ORIGINALS : OWN_ROUND - OWN_MISSED)
+
+  if (varied) {
+    const pools = [...missed, ...others.flat()].map(({ sense, example }) => {
+      const lemma = sense.lemma.toLowerCase()
+      return shuffle(rng, presentVariations(example, lemma, sense.translationPt, topic)).map((q) => ({ q, example, isMissed: trains(kind, lemma, q.answer, topicId) }))
+    })
+    for (const [half, isMissed, size] of [[halves.missed, true, OWN_MISSED], [halves.other, false, OWN_ROUND - OWN_MISSED]] as const)
+      inTurns(pools.map((p) => p.filter((v) => v.isMissed === isMissed)), () => half.length < size, ({ q, example }) => add(half, q, example))
+  }
+  const round = [...halves.missed, ...halves.other]
+  if (round.length < OWN_ROUND) round.push(...makeSession([varied ? 'present-simple' : topic], OWN_ROUND, rng).filter((q) => !texts.has(q.text)).slice(0, OWN_ROUND - round.length))
   return shuffle(rng, round)
 }
 

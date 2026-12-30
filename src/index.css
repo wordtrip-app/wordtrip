@@ -1696,6 +1696,8 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .image-popup-box:has(> .family-photo) { width: min(96vw, 960px); }
 .image-popup-box > img.family-photo { aspect-ratio: 16 / 9; }
 
+/* The word of the sentence that asks for the form ("Every"), after answering. */
+.form-cue { background: color-mix(in srgb, var(--yellow) 30%, transparent); color: inherit; border-radius: 4px; padding: 0 3px; }
 /* Oficina → Reforço sob medida: "suas frases" first, then the generated round. */
 .own-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .own-buttons .button { margin: 0; }

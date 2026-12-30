@@ -187,7 +187,7 @@ As telas são as mesmas dos outros cursos; o que muda no italiano:
 - **🔧 Oficina:** 600 âncoras sugeridas, uma por palavra do A1 (`src/content/it/anchorsA1.ts`). Onde a palavra é quase igual à
   nossa, a âncora prende o que **muda**: a letra dupla, o gênero ou o sentido (*burro* é manteiga).
 - **🩺 Reforço sob medida:** a forma pedida diz o assunto da Gramática (`topicOfMistake`): "mangiato" → passado com avere,
-  "nuova" → adjetivos, "case" → plural. "Suas frases" traz as do card, sem variações.
+  "nuova" → adjetivos, "case" → plural. O treino misturado usa só frases do card, sem variações.
 - **🚌 Caravana e duelo:** convites falam de italiano e Roma. Link de duelo de outro idioma diz qual é o idioma e avisa para trocar.
 - **🏪 Lojinha:** 3 ditados temáticos com 20 frases próprias (aeroporto, restaurante, hotel), em `src/dictation/it/`, e a
   🎫 VIP completa.

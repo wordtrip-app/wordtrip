@@ -23,6 +23,7 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
 import { BOOST_CLEAR, boostLessonId } from '../workshop/grammarBoost.ts'
 import { ownRound, ownSentencesFor, type OwnQuestion } from '../workshop/ownSentences.ts'
+import { contrastTitle } from '../workshop/formContrast.ts'
 import { ERROR_KINDS, type ErrorKind } from '../study/errorKind.ts'
 import { allSenses } from '../content/index.ts'
 import { trailBossSummary } from '../game/testStats.ts'
@@ -163,7 +164,7 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
   if (end) {
     return (
       <section className="screen">
-        <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : `📝 Gramática · ${info.label}`}</p>
+        <p className="eyebrow">{own ? `🎯 Reforço · ${contrastTitle(own)}` : `📝 Gramática · ${info.label}`}</p>
         <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 📝'}</h1>
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (${fmtPct(scorePct(right, questions.length))}; para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
@@ -180,7 +181,7 @@ function Run({ topic, boss, own }: { topic: Topic; boss: boolean; own?: ErrorKin
   if (!question) return <section className="screen"><p className="muted">Carregando…</p></section>
   return (
     <section className="screen">
-      <p className="eyebrow">{own ? `🎯 Reforço · ${ERROR_KINDS[own].label}` : boss ? `⚔️ Mini chefão · ${info.label}` : `✍️ ${info.label}`}</p>
+      <p className="eyebrow">{own ? `🎯 Reforço · ${contrastTitle(own)}` : boss ? `⚔️ Mini chefão · ${info.label}` : `✍️ ${info.label}`}</p>
       <p className="muted">Frase {index + 1} de {questions.length}{boss ? '' : ` · ${right} certas`}</p>
       {/* Your own sentences are typed: without the options is where the form slips. */}
       <GrammarQuestion key={`${round}-${index}`} question={question} mode={own ? 'type' : 'choice'} accent={accent} soundEffects={soundEffects} onNext={(ok) => void next(ok)} />

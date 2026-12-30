@@ -49,6 +49,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
         : <p className="muted">{topic.icon} {topic.label}</p>}
       <p className="sentence">{question.text}</p>
       {question.hint && <p className="muted">{question.hint}</p>}
+      {result === null && question.translationFirst && question.translation && <p className="translation"><Flag country="BR" /> {question.translation}</p>}
       {result === null ? (choosing ? (
         <div className="ipa-options">
           {question.options.map((o) => (
@@ -65,7 +66,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
             spellCheck={false}
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
-            placeholder="Verbo na forma certa"
+            placeholder={question.source ? 'Palavra na forma certa' : 'Verbo na forma certa'}
             aria-label="Sua resposta"
           />
           <button className="primary" type="submit">Responder</button>
@@ -80,7 +81,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
             // The target word with its IPA, so the long/short sound is seen as well as heard.
             <p className="big-prompt"><strong>{question.answer.split(' /')[0]}</strong> <span className="ipa">/{question.answer.split(' /')[1]}</span></p>
           )}
-          <p className="sentence">{question.full}</p>
+          <p className="sentence">{question.cue ? <Highlighted text={question.full} cue={question.cue} /> : question.full}</p>
           {question.translation && <p className="translation"><Flag country="BR" /> {question.translation}</p>}
           {question.origin && <p className="own-origin muted">📌 No seu card: {question.origin.full}{question.origin.pt && <><br /><Flag country="BR" /> {question.origin.pt}</>}</p>}
           {canSpeak() && (
@@ -94,7 +95,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
               {question.compare.map((w) => <button key={w} onClick={() => speak(w, accent, true)}>🔊 {w}</button>)}
             </div>
           )}
-          {question.note ? <p className="muted">💡 {question.note}</p> : <p className="muted">💡 {topic.rule}</p>}
+          {question.note !== '' && <p className="muted">💡 {question.note ?? topic.rule}</p>}
           <div className="sticky-action"><button className="button primary" onClick={() => onNext(result)}>Continuar</button></div>
         </div>
       )}
@@ -105,3 +106,9 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
 /** "No word at all": an article in English, the a before people in Spanish, an article where French has one. */
 const answerLabel = (answer: string) => (answer !== NOTHING ? answer : byLanguage({ en: 'sem artigo', es: 'sem preposição', fr: 'sem artigo', it: 'sem artigo' }))
 
+/** The sentence with the words that asked for the form marked ("Every child should…"). */
+function Highlighted({ text, cue }: { text: string; cue: string }) {
+  const at = text.search(new RegExp(`\\b${cue.replace("'", "['’]")}(?![\\w'’])`))
+  if (at < 0) return text
+  return <>{text.slice(0, at)}<mark className="form-cue">{text.slice(at, at + cue.length)}</mark>{text.slice(at + cue.length)}</>
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Sense } from '../content/types.ts'
-import { missedSenses, OWN_ROUND, ownRound, ownSentences, presentVariations } from './ownSentences.ts'
+import { whyThisForm } from './formContrast.ts'
+import { missedSenses, OWN_MISSED, OWN_ROUND, ownRound, ownSentences, presentVariations } from './ownSentences.ts'
 
 const sense = (id: string, lemma: string, examples: { text: string; answer: string; pt?: string }[]) =>
   ({ id, lemma, translationPt: 'ir', examples }) as unknown as Sense
@@ -47,9 +48,46 @@ describe('sentences of the learner', () => {
     const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
     const round = ownRound('third-person', list, rng)
     expect(round).toHaveLength(OWN_ROUND)
-    expect(round.filter((q) => q.source === 'original')).toHaveLength(2)
-    // Each card sentence at most twice: itself and one variation.
+    expect(round.filter((q) => q.source === 'original').map((q) => q.answer).sort()).toEqual(['go', 'goes', 'makes'])
+    // Each card sentence at most twice: itself and one variation ("Let us ____ home." has none).
     expect(round.filter((q) => q.source === 'variation')).toHaveLength(2)
     expect(new Set(round.map((q) => q.text)).size).toBe(OWN_ROUND)
+  })
+  it('mixes the missed form with the other forms of the same cards', () => {
+    const nouns = ['child', 'day', 'box', 'car', 'book', 'room'].map((lemma) => sense(lemma, lemma, [
+      { text: `Every ____ is new (${lemma}).`, answer: lemma },
+      { text: `Two ____ are here (${lemma}).`, answer: lemma === 'child' ? 'children' : lemma === 'box' ? 'boxes' : `${lemma}s` },
+      { text: `This is my ____ (${lemma}).`, answer: lemma },
+    ]))
+    const plurals = ownSentences('plural', nouns.map((n) => n.id), new Map(nouns.map((n) => [n.id, n])))
+    expect(plurals).toHaveLength(6)
+    const round = ownRound('plural', plurals)
+    expect(round).toHaveLength(OWN_ROUND)
+    expect(round.filter((q) => q.text.startsWith('Two'))).toHaveLength(OWN_MISSED)
+    expect(round.filter((q) => !q.text.startsWith('Two')).every((q) => q.source === 'original')).toBe(true)
+  })
+
+  it('never asks for one single form in the present simple', () => {
+    const verbs = ['work', 'live', 'play', 'walk'].map((lemma) => sense(lemma, lemma, [{ text: `She ____ in the city (${lemma}).`, answer: `${lemma}s` }]))
+    const round = ownRound('third-person', ownSentences('third-person', verbs.map((v) => v.id), new Map(verbs.map((v) => [v.id, v]))))
+    const withS = round.filter((q) => q.source && q.answer.endsWith('s')).length
+    expect(withS).toBeGreaterThan(0)
+    expect(round.filter((q) => q.source).length - withS).toBeGreaterThan(0)
+  })
+})
+
+describe('what in the sentence asks for the form', () => {
+  const why = (kind: 'third-person' | 'extra-s' | 'plural' | 'singular', lemma: string, text: string, answer: string) => whyThisForm(kind, lemma, { text, answer }).cue
+  it('points to the word that decides', () => {
+    expect(why('plural', 'child', 'Every ____ should go to school.', 'child')).toBe('Every')
+    expect(why('plural', 'child', 'The ____ are playing in the park.', 'children')).toBe('are')
+    expect(why('singular', 'day', 'We stayed a few ____ there.', 'days')).toBe('few')
+    expect(why('third-person', 'leave', 'The bus ____ at seven.', 'leaves')).toBe('The bus')
+    expect(why('extra-s', 'get', "We didn’t ____ the tickets in the mail.", 'get')).toBe("didn't")
+    expect(why('extra-s', 'have', 'Does the hotel ____ a pool?', 'have')).toBe('Does')
+  })
+  it('says nothing when it is not sure', () => {
+    expect(why('plural', 'day', 'Have a lot of ____ off.', 'day')).toBeUndefined()
+    expect(why('third-person', 'go', 'Please ____ home.', 'go')).toBeUndefined()
   })
 })
