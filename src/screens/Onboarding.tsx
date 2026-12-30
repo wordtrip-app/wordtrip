@@ -183,6 +183,7 @@ export default function Onboarding() {
             <input value={homeCity} onChange={(e) => setHomeCity(e.target.value)} placeholder="Ex.: Santo André" />
           </label>
           <HomeCityWarning name={homeCity} />
+          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: trip === 'uk' ? 'Boa Vista, Georgetown' : 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba', it: 'Santa Teresa, Venda Nova do Imigrante' })} e outras cidades até {isEnglish ? TRIPS[trip].to : COURSE.destination}.</p>
           {dev && isEnglish && (
             <div className="field">
               Para onde você vai?
@@ -194,10 +195,9 @@ export default function Onboarding() {
                   </button>
                 ))}
               </div>
-              <span className="muted">Dá para trocar depois em Ajustes: as palavras e o progresso são os mesmos.</span>
             </div>
           )}
-          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: trip === 'uk' ? 'Boa Vista, Georgetown' : 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba', it: 'Santa Teresa, Venda Nova do Imigrante' })} e outras cidades até {isEnglish ? TRIPS[trip].to : COURSE.destination}.</p>
+          {dev && isEnglish && <p className="muted">Dá para trocar depois em Ajustes: as palavras e o progresso são os mesmos.</p>}
           <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}
