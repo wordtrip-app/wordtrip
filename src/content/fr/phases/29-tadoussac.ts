@@ -1164,7 +1164,7 @@ export const phase29: Phase = {
         { speaker: 'them', text: "Montez, et pas un mot. Elles ont l'oreille fine.", pt: 'Suba, e nem uma palavra. Elas têm o ouvido apurado.' },
         { speaker: 'you', text: "D'accord. C'est la ____ fois que je vois une baleine.", answer: 'première', wrong: ['premier', 'dernier', 'primaire'], pt: 'Certo. É a primeira vez que eu vejo uma baleia.' },
         { speaker: 'them', text: 'Alors, ouvrez les yeux. Là, derrière la vague !', pt: 'Então abra os olhos. Ali, atrás da onda!' },
-        { speaker: 'you', text: 'Où ? À cette ____, on ne voit rien.', answer: 'distance', wrong: ['distances', 'dimanche', 'diamant'], pt: 'Onde? A esta distância, não se vê nada.' },
+        { speaker: 'you', text: "Où ? J'ai oublié mes ____ au chalet.", answer: 'jumelles', wrong: ['jumelle', 'jumelage', 'jungle'], pt: 'Onde? Esqueci o meu binóculo no chalé.' },
         { speaker: 'them', text: 'Prenez ça. Et maintenant ?', pt: 'Tome isto. E agora?' },
         { speaker: 'you', text: "Je la vois ! Sa ____ frappe l'eau.", answer: 'queue', wrong: ['queues', 'qualité', 'quai'], pt: 'Estou vendo! A cauda dela bate na água.' },
         { speaker: 'them', text: "C'est Mathilde. Elle dit bonjour. Écoutez.", pt: 'É a Mathilde. Está dando bom dia. Escute.' },

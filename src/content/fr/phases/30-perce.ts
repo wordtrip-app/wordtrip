@@ -1186,7 +1186,7 @@ export const phase30: Phase = {
         { speaker: 'them', text: "Il parle, je l'ai entendu ! Il connaît tous les secrets.", pt: 'Ele fala, eu ouvi! Conhece todos os segredos.' },
         { speaker: 'you', text: "Je sais que Une ____ parle d'un bateau fantôme.", answer: 'légende', wrong: ['légendes', 'légume', 'lettre'], pt: 'Eu sei que Uma lenda fala de um navio fantasma.' },
         { speaker: 'them', text: 'Celle-là est fausse. La mienne est vraie. Regardez là-haut !', pt: 'Essa é falsa. A minha é verdadeira. Olhe lá em cima!' },
-        { speaker: 'you', text: "Où ? L'oiseau a ____ son poisson.", answer: 'lâché', wrong: ['lâcher', 'lâchons', 'lâchez'], pt: 'Onde? A ave largou o peixe.' },
+        { speaker: 'you', text: 'Oh non ! Un ____ a volé mes frites !', answer: 'goéland', wrong: ['goélands', 'goélette', 'gobelet'], pt: 'Ah, não! Um gaivotão roubou as minhas batatas fritas!' },
         { speaker: 'them', text: "C'est un message ! Il dit qu'il va pleuvoir.", pt: 'É uma mensagem! Diz que vai chover.' },
         { speaker: 'you', text: 'Le bateau partira ? On ____ bien.', answer: 'verra', wrong: ['voit', 'vraiment', 'verrai'], pt: 'O barco vai sair? Vamos ver.' },
         { speaker: 'them', text: "Vous ne me croyez pas. Pourtant, j'ai des preuves.", pt: 'Você não acredita em mim. E olhe que tenho provas.' },

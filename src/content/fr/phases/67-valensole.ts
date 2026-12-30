@@ -1179,7 +1179,7 @@ export const phase67: Phase = {
         { speaker: 'them', text: "Ferme les yeux. Savon à l'orange, café, et... un petit mensonge.", pt: 'Feche os olhos. Sabonete de laranja, café e... uma mentirinha.' },
         { speaker: 'you', text: "Quel mensonge ? Je n'ai rien dit !", pt: 'Que mentira? Eu não disse nada!', wrong: ["Quel mensonge ? Je n'ai dit rien !", "Quelle mensonge ? Je n'ai rien dit !", "Quel mensonge ? Je n'ai rien dire !"] },
         { speaker: 'them', text: "Voilà, le mensonge sent la sueur froide. Qu'as-tu mangé dans mon jardin ?", pt: 'Pronto, a mentira tem cheiro de suor frio. O que você comeu no meu jardim?' },
-        { speaker: 'you', text: 'La ____ des cerises finit dans la bouche. Une seule, promis.', answer: 'cueillette', wrong: ['cueillettes', 'cuillère', 'cuisine'], pt: 'A colheita das cerejas termina na boca. Uma só, juro.' },
+        { speaker: 'you', text: 'Cette ____ était là avant moi. Bon, une cerise. Une seule, promis.', answer: 'tache', wrong: ['taches', 'tacher', 'tâches'], pt: 'Esta mancha já estava aqui antes de mim. Está bem, uma cereja. Uma só, juro.' },
         { speaker: 'them', text: 'Sept. Et une framboise. Les yeux se trompent, le nez jamais.', pt: 'Sete. E uma framboesa. Os olhos se enganam, o nariz nunca.' },
         { speaker: 'you', text: 'Et quand tu as un rhume ?', pt: 'E quando você está resfriada?', wrong: ['Et quand tu es un rhume ?', 'Et quand tu as une rhume ?', 'Et quant tu as un rhume ?'] },
         { speaker: 'them', text: "Quand j'ai un rhume, je ne parle à personne. C'est trop dangereux.", pt: 'Quando estou resfriada, não falo com ninguém. É perigoso demais.' },
