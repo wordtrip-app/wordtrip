@@ -20,6 +20,9 @@ import { schoolIpa, schoolSpeech } from '../school/ipa.ts'
 import { timeUntil } from '../study/when.ts'
 import ExamGate from '../components/ExamGate.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
+import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
+import { bestPct, medalFor } from '../game/testStats.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 
 // Autoescola: first lessons (alphabet, greetings, numbers…) and the driving test that opens the
@@ -28,7 +31,10 @@ import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/at
 /** In the Spanish and French courses the map is open from the start, so the CNH opens nothing. */
 const MAP_OPENS = NEEDS_LICENSE.length > 0
 
-type View = { kind: 'list' } | { kind: 'lesson'; lesson: Lesson } | { kind: 'exam'; attemptId: number }
+/** The CNH, the only challenge of the Habilitação. */
+const EXAM: BossChallenge = { label: 'Desafio Final', title: 'Prova da CNH' }
+
+type View = { kind: 'list' } | { kind: 'boss' } | { kind: 'lesson'; lesson: Lesson } | { kind: 'exam'; attemptId: number }
 
 export default function School() {
   // Practice time counts for the day's streak (10 minutes make the day).
@@ -47,7 +53,21 @@ export default function School() {
   const done = new Map(data.lessons.map((l) => [l.id, l]))
   const license = hasLicense(data.attempts)
   const tryAt = nextTryAt(EXAM_ID, data.attempts, data.now)
+  const canTry = !license && !(tryAt && tryAt > data.now)
   const passedCount = LESSONS.filter((l) => done.get(l.id)?.passedAt).length
+
+  if (view.kind === 'boss') {
+    const best = bestPct(EXAM_ID, data.attempts)
+    return (
+      <TrailBossPage theme="license" eyebrow="🪪 Habilitação" challenge={EXAM} test={`${EXAM_QUESTIONS} perguntas`} back={back}
+        best={best === undefined ? undefined : { pct: best, medal: medalFor(best), won: license }}
+        note={leftLastTry(EXAM_ID, data.attempts) ? '🚪 Você saiu da última tentativa no meio, e ela contou como reprovação.' : 'Palavras de todas as aulas.'}>
+        {canTry
+          ? <ExamGate label="⚔️ Fazer a prova" minutes={minutesFor(EXAM_QUESTIONS)} onStart={async () => setView({ kind: 'exam', attemptId: await startAttempt(EXAM_ID, EXAM_QUESTIONS) })} />
+          : license ? <p>✅ Você já tirou a sua CNH.</p> : <p className="muted">⏳ Nova tentativa {timeUntil(tryAt!, data.now)}. Enquanto isso, revise as aulas.</p>}
+      </TrailBossPage>
+    )
+  }
 
   return (
     <section className="screen">
@@ -83,18 +103,21 @@ export default function School() {
         <p className="muted">{passedCount} de {LESSONS.length} aulas concluídas.</p>
       </div>
 
+      <TrailBossCard theme="license" />
       <div className="card exam-card">
         <h2>🪪 Prova da CNH</h2>
         <p>{EXAM_QUESTIONS} perguntas com palavras de todas as aulas. Acerte {Math.round(EXAM_PASS_SHARE * 100)}% para tirar a carteira{MAP_OPENS ? ' e liberar o mapa' : ''}.</p>
         {license ? (
-          <p>✅ Aprovado! A estrada está liberada.</p>
-        ) : tryAt && tryAt > data.now ? (
-          <p className="muted">⏳ Nova tentativa {timeUntil(tryAt, data.now)}. Enquanto isso, revise as aulas.</p>
+          <>
+            <p>✅ Aprovado! A estrada está liberada.</p>
+            <button className="button" onClick={() => setView({ kind: 'boss' })}>Ver {theBoss('license')} e compartilhar</button>
+          </>
+        ) : !canTry ? (
+          <p className="muted">⏳ Nova tentativa {timeUntil(tryAt!, data.now)}. Enquanto isso, revise as aulas.</p>
         ) : (
           <>
             {passedCount < LESSONS.length && <p className="muted">Dica: faça as aulas antes. Mas, se já souber o básico, pode tentar a prova direto.</p>}
-            {leftLastTry(EXAM_ID, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como reprovação.</p>}
-            <ExamGate label="Fazer a prova" minutes={minutesFor(EXAM_QUESTIONS)} onStart={async () => setView({ kind: 'exam', attemptId: await startAttempt(EXAM_ID, EXAM_QUESTIONS) })} />
+            <button className="button primary" onClick={() => setView({ kind: 'boss' })}>⚔️ Enfrentar {theBoss('license')}</button>
           </>
         )}
       </div>
@@ -161,8 +184,8 @@ function ExamRun({ attemptId, accent, soundEffects, onExit }: { attemptId: numbe
   const [questions] = useState(() => makeExam(Math.random, EXAM_QUESTIONS, canSpeak()))
   return (
     <QuizRun
-      title="🪪 Prova da CNH"
-      hideScore
+      title={`🪪 Prova da CNH · ${BOSS_CAST.license.name}`}
+      boss
       guard
       questions={questions}
       share={EXAM_PASS_SHARE}
@@ -180,10 +203,10 @@ function ExamRun({ attemptId, accent, soundEffects, onExit }: { attemptId: numbe
   )
 }
 
-function QuizRun({ title, hideScore, guard = false, questions, share, accent, soundEffects, onFinish, passText, failText, onExit, passLink, passExtra }: {
+function QuizRun({ title, boss = false, guard = false, questions, share, accent, soundEffects, onFinish, passText, failText, onExit, passLink, passExtra }: {
   title: string
-  /** Tests keep the score hidden until the end; lessons show it as they go. */
-  hideScore?: boolean
+  /** The CNH: the score stays hidden until the end (lessons show it as they go) and the boss speaks in the result. */
+  boss?: boolean
   /** A test: leaving before the end loses the try, so the tab bar asks first. */
   guard?: boolean
   questions: SchoolQuestion[]
@@ -213,9 +236,10 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
     const ok = passed(correct, questions.length, share)
     return (
       <section className="screen">
-        <h1>{ok ? '🎉 Aprovado!' : '💪 Continue treinando'}</h1>
+        {boss ? <TrailBossTitle theme="license" won={ok} /> : <h1>{ok ? '🎉 Aprovado!' : '💪 Continue treinando'}</h1>}
         <div className="card">
           <p><strong>{correct}</strong> de {questions.length} certas ({fmtPct(scorePct(correct, questions.length))}).</p>
+          {boss && <TrailBossWords theme="license" won={ok} challenge={EXAM} pct={scorePct(correct, questions.length)} />}
           <p>{ok ? passText : failText}</p>
           {ok && passExtra}
           {ok && passLink && <Link className="button primary" to={passLink.to}>{passLink.label}</Link>}
@@ -251,7 +275,7 @@ function QuizRun({ title, hideScore, guard = false, questions, share, accent, so
   return (
     <section className="screen">
       <p className="eyebrow">🚗 {title}</p>
-      <p className="muted">Pergunta {index + 1} de {questions.length}{hideScore ? '' : ` · ${correct} certas`}</p>
+      <p className="muted">Pergunta {index + 1} de {questions.length}{boss ? '' : ` · ${correct} certas`}</p>
       <div className="card study">
         {q.kind === 'see-pt' && (
           <>

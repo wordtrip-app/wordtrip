@@ -48,7 +48,7 @@ const ENGLISH_STAGES: Stage[] = [
 
 export const STAGES = byLanguage({ en: ENGLISH_STAGES, es: SPANISH_STAGES, fr: FRENCH_STAGES, it: ITALIAN_STAGES })
 
-export const RANGER = { id: 'guarda', icon: '🧑‍🌾', name: 'Guarda-florestal', badge: '👂 Ouvido afiado' }
+export const RANGER = { id: 'guarda', icon: '🧑‍🌾', name: 'Desafio Final', title: 'Todos os sons', badge: '👂 Ouvido afiado' }
 
 /** Share of a stage's sounds that must be yellow or green before its boss opens. */
 export const BOSS_READY = 0.8

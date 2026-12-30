@@ -103,7 +103,7 @@ export default function Workshop() {
   if (words.length === 0) {
     return (
       <section className="screen">
-        <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem com um mini chefão delas.</InfoIcon></h1>
+        <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem para um desafio com elas.</InfoIcon></h1>
       <RivalBanner />
         <GrammarBoosts />
         <div className="card">
@@ -119,7 +119,7 @@ export default function Workshop() {
   if (!word) {
     return (
       <section className="screen">
-        <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem com um mini chefão delas.</InfoIcon></h1>
+        <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem para um desafio com elas.</InfoIcon></h1>
       <RivalBanner />
         <GrammarBoosts />
         <div className="card">
@@ -137,7 +137,7 @@ export default function Workshop() {
   // The page opens on the first word; from its second station on, the repair is under way.
   return (
     <section className={`screen${index > 0 || station > 0 ? ' in-exercise' : ''}`}>
-      <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem com um mini chefão delas.</InfoIcon></h1>
+      <h1 className="page-title">🔧 Oficina <InfoIcon>Conserta até 10 palavras que travam de verdade (as que você marca com 🚨, erra em 3 dias diferentes em 30 dias ou esquece 2 vezes em 60), passando cada uma por 4 estações: ⚓ âncora, ✍️ produção, 🎧 ditado e 💬 uma frase sua. Com 10 consertadas, aparece o 🧰 Zé Ferrugem para um desafio com elas.</InfoIcon></h1>
       <RivalBanner />
       {index === 0 && station === 0 && <GrammarBoosts />}
       <p className="muted">Palavra {index + 1} de {words.length}{returned.has(word.id) ? ' · 🔙 voltou' : ''}{marked.has(word.id) ? ' · 🚨 você marcou' : ''}</p>

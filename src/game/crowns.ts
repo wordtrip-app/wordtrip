@@ -25,7 +25,7 @@ export const TRAIL_DEFAULT_SIZE = 10
 /** Weight of each block in the 💯 bar (they add up to 1). */
 export const COMPLETION_BLOCKS = [
   { id: 'trip', icon: '🗺️', name: 'Viagem', weight: 0.6, about: 'Chefões das cidades, Aduanas e Chefão Final' },
-  { id: 'school', icon: '🏫', name: 'Autoescola e trilhas', weight: 0.25, about: `CNH, mini chefões das trilhas e baralhos do ${GUESS_GAME}` },
+  { id: 'school', icon: '🏫', name: 'Autoescola e trilhas', weight: 0.25, about: `CNH, chefões das trilhas e baralhos do ${GUESS_GAME}` },
   { id: 'shop', icon: '🏪', name: 'Lojinha', weight: 0.15, about: 'Mini chefões dos pacotes (pacote não comprado conta 0%)' },
 ] as const
 
@@ -123,7 +123,7 @@ export function platinumGroups(tests: CrownTest[], attempts: BossAttempt[]): Pla
     // The two rounds make one gold: the 🏆.
     { id: 'final', icon: '🏆', name: 'Chefão Final (os 2 rounds)', gold: finalTrophy(attempts) ? 1 : 0, total: 1 },
     // The CNH counts once, as the first line inside the Autoescola.
-    { id: 'school', icon: '🥇', name: 'Mini chefões da Autoescola', ...count(school), parts: partsOf(school) },
+    { id: 'school', icon: '🥇', name: 'Chefões da Autoescola', ...count(school), parts: partsOf(school) },
     { id: 'whoami', icon: '🕵️', name: `Baralhos do ${GUESS_GAME}`, ...count(tests.filter((t) => t.id.startsWith('whoami-deck:'))) },
     { id: 'packs', icon: '🏪', name: 'Mini chefões da lojinha', ...count(shop), parts: partsOf(shop) },
   ]

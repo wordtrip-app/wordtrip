@@ -53,7 +53,7 @@ export default function DictationFree() {
 
   if (!data || !lessons) return <section className="screen"><p className="muted">Preparando o ditado…</p></section>
   const opened = freeUnlocks(lessons, dev)
-  if (!opened.page) return <NotEnough text={`O treino livre abre quando você vencer o mini chefão do Desafio 1 (${STAGES[0].name}).`} />
+  if (!opened.page) return <NotEnough text={`O treino livre abre quando você vencer o Desafio 1 (${STAGES[0].name}).`} />
 
   // A filter that is off (or on with nothing chosen) lets everything pass; a locked one stays off.
   const filters: FreeFilters = {
@@ -103,7 +103,7 @@ export default function DictationFree() {
     <section className="screen">
       <PageCover page={{ id: 'dictation', icon: '🎧', label: 'Treino livre', block: 'school' }} />
       <p className="eyebrow page-title">🎧 Ditado</p>
-      <h1 className="page-title">🎧 Treino livre <InfoIcon>Monte um ditado com as frases das palavras que você já respondeu. Cada filtro tem uma chave: desligado, vale tudo. Sem nenhum filtro, a maior parte das frases vem das últimas cidades. O Tema, o Só as que mais errei e cada tipo de frase abrem com os mini chefões da trilha. Ouça quantas vezes quiser, no normal 🔊 ou no segundo botão, na velocidade dos Ajustes. As respostas não mexem no semáforo nem nas revisões.</InfoIcon></h1>
+      <h1 className="page-title">🎧 Treino livre <InfoIcon>Monte um ditado com as frases das palavras que você já respondeu. Cada filtro tem uma chave: desligado, vale tudo. Sem nenhum filtro, a maior parte das frases vem das últimas cidades. O Tema, o Só as que mais errei e cada tipo de frase abrem com os desafios da trilha. Ouça quantas vezes quiser, no normal 🔊 ou no segundo botão, na velocidade dos Ajustes. As respostas não mexem no semáforo nem nas revisões.</InfoIcon></h1>
       <p className="muted">Ditado sob medida com as frases das palavras que você já viu.</p>
 
       {fold('levels', 'Nível', picked.levels, <div className="chips">{levels.map((l) => chip('levels', l.cefr, `${l.cefr} · ${l.name}`))}</div>)}
@@ -111,7 +111,7 @@ export default function DictationFree() {
         <div className="chips">{LIGHT_ORDER.map((l) => chip('lights', l, `${LIGHTS[l].icon} ${LIGHTS[l].label}`))}</div>)}
       {opened.topics
         ? fold('topics', 'Tema', picked.topics.map((t) => TOPIC_PT[t]), <div className="chips">{topics.map((t) => chip('topics', t, TOPIC_PT[t]))}</div>)
-        : <div className="card"><h2>🔒 Tema</h2><p className="muted">Abre ao vencer o mini chefão do Desafio 2 ({STAGES[1].name}).</p></div>}
+        : <div className="card"><h2>🔒 Tema</h2><p className="muted">Abre ao vencer o Desafio 2 ({STAGES[1].name}).</p></div>}
       {fold('origins', 'Origem', originSummary(picked.origins, origins),
         <OriginFilter origins={origins} picked={picked.origins} disabled={!on.origins} count={(o) => count({ ...filters, origins: [o] })}
           onChange={(next) => setPicked((p) => ({ ...p, origins: next }))} />)}
@@ -119,7 +119,7 @@ export default function DictationFree() {
         <div className="chips">{SENTENCE_TYPES.map((t) => opened.types.has(t.id)
           ? chip('types', t.id, `${t.icon} ${t.name}`)
           : <button key={t.id} className="chip chip-locked" disabled>🔒 {t.icon} {t.name} <small>Desafio {stageNumber(t.id)}</small></button>)}</div>
-        {opened.types.size < SENTENCE_TYPES.length && <p className="muted">🔒 Cada tipo abre ao vencer o mini chefão do desafio dele na trilha.</p>}
+        {opened.types.size < SENTENCE_TYPES.length && <p className="muted">🔒 Cada tipo abre ao vencer o desafio dele na trilha.</p>}
       </>)}
 
       <div className="card">
@@ -128,7 +128,7 @@ export default function DictationFree() {
               <input type="checkbox" checked={missed} onChange={(e) => setMissed(e.target.checked)} />
               🎯 Só as que mais errei <small className="muted">{count({ ...filters, missed: true })}</small>
             </label>
-          : <p className="muted">🔒 🎯 Só as que mais errei: abre ao vencer o mini chefão do Desafio 3 ({STAGES[2].name}).</p>}
+          : <p className="muted">🔒 🎯 Só as que mais errei: abre ao vencer o Desafio 3 ({STAGES[2].name}).</p>}
       </div>
 
       <div className="card settings-group">

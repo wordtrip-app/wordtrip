@@ -36,7 +36,7 @@ export default function DictationRound({ items, stage, boss, eyebrow, onEnd }: {
       <div className="progress" aria-hidden="true"><div style={{ width: `${(index / items.length) * 100}%` }} /></div>
       <DictationCard key={index} item={items[index]} accent={accent} soundEffects={soundEffects}
         slow={stage?.slow ?? true} maxPlays={stage?.maxPlays} stage={boss ? undefined : stage?.id}
-        label={boss ? '⚔️ mini chefão' : '🎧 ditado'}
+        label={boss ? '⚔️ desafio' : '🎧 ditado'}
         onDone={(gained, check) => {
           const all = [...checks, check]
           setChecks(all)

@@ -211,8 +211,8 @@ export default function Home() {
 
       {trip && (
         <div className="card">
-          <h2><SchoolIcon /> Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e {GUESS_GAME}, cada uma com desafios, mini chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem. Segure um botão apertado para mudar a ordem deles.</InfoIcon></h2>
-          <ButtonBlock block="school" text="Trilhas com desafios, mini chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} />
+          <h2><SchoolIcon /> Autoescola <InfoIcon>As trilhas do app: gramática, coringas, números, direções, ditado, IPA e {GUESS_GAME}, cada uma com desafios, chefões e medalhas 🥇🥈🥉. Não mexem no calendário de revisões. Na 🪪 Habilitação ficam as aulas iniciais e a prova da CNH, que depois servem de reciclagem. Segure um botão apertado para mudar a ordem deles.</InfoIcon></h2>
+          <ButtonBlock block="school" text="Trilhas com desafios, chefões e medalhas 🥇. Sem limite diário: treine o que quiser, quando quiser." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} />
         </div>
       )}
 

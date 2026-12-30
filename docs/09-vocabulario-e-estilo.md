@@ -20,8 +20,10 @@ O app fala português do Brasil, com o tema da viagem de motorhome. Use sempre e
 | **Platina** (💎) | ouro em todas as provas (pacotes da lojinha inclusos) | "troféu de platina" |
 | **Zerar o app** (💯) | 100% em todas as provas do app; completo dá o título **🌟 Lenda da Estrada** | "completar", "100% do jogo" |
 | **Round** | cada metade do Chefão Final (Round 1 = A1 + A2, Round 2 = B1 + B2) | "parte", "fase" |
-| **Mini chefão** | prova de um desafio de trilha, de um pacote ou do rival (🥇) | "chefão" para esses |
-| **Chefão final** | Chefão dos números, Guarda-florestal (IPA) | — |
+| **Mini chefão** | prova de um pacote da lojinha, de um baralho ou de uma música (🥇) | "chefão" para esses |
+| **Chefão da Gramática, dos Números…** | o personagem de cada tema da Autoescola (docs/04), o mesmo em todos os desafios e cursos (🥇) | "mini chefão" nas trilhas |
+| **Desafio Final** | a prova que fecha uma trilha (Números, IPA, CNH) | "Chefão dos números", "chefão final" |
+| **Desafio Bônus** | os níveis avançados, depois do Desafio Final | "Desafio avançado", "Revanche" (que é tentar de novo depois de perder) |
 | **Prova da CNH** | prova da Autoescola que libera o mapa | — |
 | **Prova de nivelamento** | prova para pular um trecho | — |
 | **Autoescola** | bloco das trilhas no Início + 🪪 Habilitação (aulas iniciais e CNH); cada botão com uma palavra só (exceção: Who am I?), o nome completo fica no título da tela | "Academia"; "Prática livre" (nome antigo do menu) |
@@ -68,7 +70,7 @@ significados confunde. Antes de usar um emoji novo, confira se ele já represent
 app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *behind* nas Direções).
 
 - 🔴🟡🟢 semáforo, sempre com o emoji, em todo o app.
-- 🏆 só chefões do mapa; 🥇 mini chefões; 🥇🥈🥉 medalhas pela melhor nota (≥ 70%, 50–69%, 30–49%; abaixo
+- 🏆 só chefões do mapa; 🥇 chefões das trilhas e mini chefões; 🥇🥈🥉 medalhas pela melhor nota (≥ 70%, 50–69%, 30–49%; abaixo
   de 30%, sem medalha). Cidade com 🥈 ou 🥉 é **pendente** (nunca "perdida").
 - 🏁 só no calendário (dia estudado); 🛞 estepe; 🏨 hotel; 🚩 dia sem estudo.
 - ⛽ combustível; 🛣️ km; 📈 nível do viajante; ⭐/☆ favoritos; 🎓 trecho atual; 🔒 peça fechada.

@@ -75,12 +75,14 @@ const ALL_CHALLENGES = [
   { number: 4, icon: '📅', name: 'Datas', title: 'Desafio 4 · Datas' },
   { number: 5, icon: '📏', name: 'Medidas', title: 'Desafio 5 · Medidas' },
   { number: 6, icon: '➕', name: 'Contas', title: 'Desafio 6 · Contas' },
-  { number: 7, icon: '🏔️', name: 'Desafio avançado', title: 'Desafio avançado', advanced: true },
+  { number: 7, icon: '🏔️', name: 'Desafio Bônus', title: 'Desafio Bônus', advanced: true },
 ].map((c) => ({ ...c, stages: NUMBER_STAGES.filter((s) => s.challenge === c.number) }))
 export const NUMBER_CHALLENGES = ALL_CHALLENGES.filter((c) => !c.advanced)
 export const ADVANCED_CHALLENGE = ALL_CHALLENGES.find((c) => c.advanced)!
-/** "Desafio 4 · Datas 2: …" or "Desafio avançado · Contas 3: …", for Provas and headers. */
-export const stageTitle = (stage: NumberStage) => `${stage.challenge === ADVANCED_CHALLENGE.number ? 'Desafio avançado' : `Desafio ${stage.challenge}`} · ${stage.name}`
+/** "Desafio 4" or "Desafio Bônus". */
+export const stageLabel = (stage: NumberStage) => (stage.challenge === ADVANCED_CHALLENGE.number ? ADVANCED_CHALLENGE.name : `Desafio ${stage.challenge}`)
+/** "Desafio 4 · Datas 2: …" or "Desafio Bônus · Contas 3: …", for Provas and headers. */
+export const stageTitle = (stage: NumberStage) => `${stageLabel(stage)} · ${stage.name}`
 
 export const stageById = (id: string) => NUMBER_STAGES.find((s) => s.id === id)
 
@@ -88,7 +90,7 @@ export const stageById = (id: string) => NUMBER_STAGES.find((s) => s.id === id)
 export const CORE_STAGES = NUMBER_STAGES.filter((s) => s.challenge !== ADVANCED_CHALLENGE.number)
 
 export const FINAL_BOSS = {
-  id: 'final', icon: '🏆', name: 'Chefão dos números',
+  id: 'final', icon: '🏆', name: 'Desafio Final', title: 'Um pouco de cada desafio',
   about: `Um pouco de cada nível dos ${NUMBER_CHALLENGES.length} desafios. Quem vence ganha o 🔢 Selo dos números no Mural de conquistas.`,
 }
 export const NUMBERS_BADGE = '🔢 Selo dos números'

@@ -21,6 +21,8 @@ import { ownsPack } from '../game/shop.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
@@ -32,6 +34,7 @@ import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 /** Fewer sentences than this and a round is not worth it yet. */
 const MIN_ROUND = 4
+const BOSS_NAME = BOSS_CAST.dictation.name
 
 export default function Dictation() {
   useScrollToNextChallenge()
@@ -65,11 +68,12 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🎧 Ditado</p>
-      <h1 className="page-title">Trilha do ditado <InfoIcon>Ouça a frase (normal ou 🐢) e escreva inteira; maiúsculas e pontuação não contam. A correção mostra palavra por palavra o que ficou certo, quase, errado ou faltou. São 8 desafios, cada um com mini chefão de 8 frases, e o treino livre abre com eles.</InfoIcon></h1>
-      <MoreText>O app lê a frase e você escreve tudo. São {STAGES.length} desafios, das frases curtas a duas frases seguidas, e cada uma termina num mini chefão. A trilha acompanha a viagem: as frases saem só das palavras que você já estudou.</MoreText>
+      <h1 className="page-title">Trilha do ditado <InfoIcon>Ouça a frase (normal ou 🐢) e escreva inteira; maiúsculas e pontuação não contam. A correção mostra palavra por palavra o que ficou certo, quase, errado ou faltou. São 8 desafios, cada um com um teste de 8 frases da Madame Gramofone, e o treino livre abre com eles.</InfoIcon></h1>
+      <MoreText>O app lê a frase e você escreve tudo. São {STAGES.length} desafios, das frases curtas a duas frases seguidas, e cada um termina com a {BOSS_NAME}. A trilha acompanha a viagem: as frases saem só das palavras que você já estudou.</MoreText>
       {dev || freeModeOpen('mixed', lessons)
         ? <Link className="button free-mode" to="/ditado/livre"><strong>🎧 Treino livre</strong><small>Monte o seu ditado com filtros, como nas Revisões.</small></Link>
-        : <span className="button disabled feature-locked free-mode"><strong>🔒 Treino livre</strong><small>Abre ao vencer o mini chefão do Desafio 1 ({STAGES[0].name}).</small></span>}
+        : <span className="button disabled feature-locked free-mode"><strong>🔒 Treino livre</strong><small>Abre ao vencer o Desafio 1 ({STAGES[0].name}).</small></span>}
+      <TrailBossCard theme="dictation" />
       {STAGES.map((s, i) => {
         const open = isOpen(i)
         const won = beaten(s.id)
@@ -84,14 +88,14 @@ function Trail() {
               })()}
             </summary>
             <p>{s.about}</p>
-            {!open && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}
+            {!open && <p className="muted">🔒 Abre quando você vencer o desafio {i}.</p>}
             {open && !won && early(i) && <Recommend when={opensAt(s)} why="As frases ficam mais variadas quando você já estudou as palavras até lá; antes disso, a rodada pode vir curta." />}
             {open && (
               <div className="stage-actions">
                 <Link className="button" to={`/ditado?etapa=${s.id}`}>✍️ Treinar ({TRAIN_ROUND} frases)</Link>
                 {done >= BOSS_AFTER || won || dev
-                  ? <Link className="button primary" to={`/ditado?etapa=${s.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : 'Mini chefão'} ({BOSS_ROUND} frases)</Link>
-                  : <p className="muted">O mini chefão aparece depois de {BOSS_AFTER} frases treinadas neste desafio.</p>}
+                  ? <Link className="button primary" to={`/ditado?etapa=${s.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : `Enfrentar ${theBoss('dictation')}`}</Link>
+                  : <p className="muted">⚔️ A {BOSS_NAME} aparece depois de {BOSS_AFTER} frases treinadas neste desafio.</p>}
               </div>
             )}
           </details>
@@ -115,31 +119,39 @@ function StageRun({ stage, boss }: { stage: DictationStage; boss: boolean }) {
   const index = STAGES.indexOf(stage)
   const [items, setItems] = useState<DictationItem[] | null>(null)
   const [end, setEnd] = useState<{ checks: DictationCheck[]; xp: number; won?: boolean; bossReady?: boolean } | null>(null)
-  useExamGuard(boss && end === null, true)
+  // A boss waits on its own page until the learner starts the test.
+  const [started, setStarted] = useState(!boss)
+  useExamGuard(boss && started && items !== null && items.length >= MIN_ROUND && end === null, true)
+  const again = () => { setEnd(null); setItems(null); setRound((r) => r + 1) }
+  const challenge: BossChallenge = { label: `Desafio ${index + 1}`, title: stage.name, turn: index }
   const [round, setRound] = useState(0)
   useEffect(() => { void studiedPool().then((pool) => setItems(stageRound(stage, pool, boss ? BOSS_ROUND : TRAIN_ROUND))) }, [stage, boss, round])
   const name = `Desafio ${index + 1} · ${stage.name}`
   if (!items) return <section className="screen"><p className="muted">Preparando o ditado…</p></section>
   if (items.length < MIN_ROUND)
     return <NotEnough text={`Ainda há poucas frases das palavras que você estudou para o desafio "${stage.name}". Estude mais um pouco na viagem e volte aqui.`} />
+  if (!started)
+    return <TrailBossPage theme="dictation" eyebrow="🎧 Trilha do ditado" challenge={challenge} test={`${items.length} frases`} note="Para vencer, 70% das palavras certas." lessonId={stageLessonId(stage.id)} back="/ditado" onStart={() => setStarted(true)} />
   if (end) {
     const accuracy = bossAccuracy(end.checks)
     const next = STAGES[index + 1]
     return (
       <section className="screen">
         <p className="eyebrow">{stage.icon} {name}</p>
-        <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Treino concluído! 🎧'}</h1>
+        {boss ? <TrailBossTitle theme="dictation" won={!!end.won} /> : <h1 ref={openAtTop}>Treino concluído! 🎧</h1>}
         <div className="card">
           <p><strong>{fmtPct(roundScore(accuracy * 100))}</strong> das palavras certas em {end.checks.length} frases{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
           <p><strong>+{end.xp} km</strong> rodados <MotorhomeIcon /></p>
+          {boss && <TrailBossWords theme="dictation" won={!!end.won} challenge={challenge} pct={roundScore(accuracy * 100)} />}
           {boss && end.won && next && <p>O próximo desafio, <strong>{next.icon} {next.name}</strong>, abre assim que a viagem chegar lá.</p>}
           {boss && end.won && freeOpened(stage).map((what) => <p key={what}>🆕 {what}.</p>)}
-          {boss && !end.won && <p>Treine mais um pouco neste desafio e tente de novo quando quiser.</p>}
+          {boss && !end.won && <button className="button primary" onClick={again}>⚔️ Tentar de novo</button>}
+          {boss && !end.won && <Link className="button" to={`/ditado?etapa=${stage.id}`}>✍️ Treinar {TRAIN_ROUND} frases</Link>}
           {!boss && (end.bossReady
-            ? <Link className="button primary" to={`/ditado?etapa=${stage.id}&modo=chefao`}>⚔️ Mini chefão</Link>
-            : <p className="muted">O mini chefão aparece depois de {BOSS_AFTER} frases treinadas neste desafio.</p>)}
-          {!boss && <button className={`button ${end.bossReady ? '' : 'primary'}`} onClick={() => { setEnd(null); setItems(null); setRound((r) => r + 1) }}>✍️ Treinar de novo</button>}
-          <Link className={`button ${boss ? 'primary' : ''}`} to="/ditado">Voltar à trilha</Link>
+            ? <Link className="button primary" to={`/ditado?etapa=${stage.id}&modo=chefao`}>⚔️ Enfrentar {theBoss('dictation')}</Link>
+            : <p className="muted">⚔️ A {BOSS_NAME} aparece depois de {BOSS_AFTER} frases treinadas neste desafio.</p>)}
+          {!boss && <button className={`button ${end.bossReady ? '' : 'primary'}`} onClick={again}>✍️ Treinar de novo</button>}
+          <Link className={`button ${boss && end.won ? 'primary' : ''}`} to="/ditado">Voltar à trilha</Link>
         </div>
       </section>
     )

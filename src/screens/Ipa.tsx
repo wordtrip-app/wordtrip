@@ -1,5 +1,5 @@
 import { fmtPct, marksFor, scorePct } from '../game/score.ts'
-import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
+import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -29,6 +29,8 @@ import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
 /** The accent that isn't the learner's, to show how it says a sound differently. */
@@ -39,9 +41,13 @@ const OTHER_ACCENT = byLanguage({ en: { US: 'britânico', UK: 'americano' }, es:
 
 interface Boss {
   id: string
-  title: string
-  questions: IpaQuestion[]
+  challenge: BossChallenge
+  /** Draws the questions: new ones on every try. */
+  draw: () => IpaQuestion[]
+  size: number
 }
+
+const bossSize = (stage: Stage) => Math.max(10, stage.soundIds.length * 2)
 
 export default function Ipa() {
   useScrollToNextChallenge()
@@ -76,27 +82,23 @@ export default function Ipa() {
 
   if (boss) {
     return (
-      <section className="screen">
-        <p className="eyebrow">🏕️ Trilha de IPA · Chefão</p>
-        <h1>{boss.title}</h1>
-        <BossRun boss={boss} accent={accent} soundEffects={soundEffects} onExit={() => setBoss(null)} />
-      </section>
+      <BossRun boss={boss} accent={accent} soundEffects={soundEffects} onExit={() => setBoss(null)} />
     )
   }
 
   const startStageBoss = (stage: Stage) => setBoss({
-    id: stage.id, title: `${stage.icon} Chefão da ${stage.name}`,
-    questions: makeBossTest(stage.soundIds, Math.max(10, stage.soundIds.length * 2), accent),
+    id: stage.id, challenge: { label: `Desafio ${STAGES.indexOf(stage) + 1}`, title: stage.name, turn: STAGES.indexOf(stage) },
+    draw: () => makeBossTest(stage.soundIds, bossSize(stage), accent), size: bossSize(stage),
   })
   const startRanger = () => setBoss({
-    id: RANGER.id, title: `${RANGER.icon} ${RANGER.name}`,
-    questions: makeBossTest(STAGES.flatMap((s) => s.soundIds), RANGER_QUESTIONS, accent),
+    id: RANGER.id, challenge: { label: RANGER.name, title: RANGER.title, turn: STAGES.length },
+    draw: () => makeBossTest(STAGES.flatMap((s) => s.soundIds), RANGER_QUESTIONS, accent), size: RANGER_QUESTIONS,
   })
 
   return (
     <section className={`screen${tab === 'train' ? ' in-exercise' : ''}`}>
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os {SOUNDS.length} sons do {COURSE.name} em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos ({byLanguage({ en: 'ship × sheep', es: 'pero × perro', fr: 'rue × roue', it: 'casa × cassa' })}). Com 80% dos sons em 🟡 ou 🟢, aparece o chefão do desafio; no fim vem o Guarda-florestal.</InfoIcon></h1>
+      <h1 className="page-title">🏕️ Trilha de IPA no camping <InfoIcon>Os {SOUNDS.length} sons do {COURSE.name} em 5 desafios no camping. Cada som é um card com semáforo: ouvir e escolher o som, ver o símbolo e escolher a palavra, e pares mínimos ({byLanguage({ en: 'ship × sheep', es: 'pero × perro', fr: 'rue × roue', it: 'casa × cassa' })}). Com 80% dos sons em 🟡 ou 🟢, aparece o Guarda-florestal Orelhão para testar o desafio; no fim vem o Desafio Final, com todos os sons.</InfoIcon></h1>
       <MoreText>
         O IPA (Alfabeto Fonético Internacional) mostra como as palavras soam: é o que aparece entre barras nos cards,
         como /{byLanguage({ en: 'ʃɪp', es: 'ˈpero', fr: 'ʁy', it: 'ˈɲɔkki' })}/. No camping, cada atividade ensina alguns sons, comparados com o português.{!ONE_ACCENT && <> Os símbolos seguem o
@@ -107,7 +109,7 @@ export default function Ipa() {
           <span className="license-icon" aria-hidden="true">👂</span>
           <div>
             <strong>Ouvido afiado!</strong>
-            <p className="muted">Você venceu o Guarda-florestal e conhece todos os sons do {COURSE.name}.</p>
+            <p className="muted">Você venceu o Desafio Final do {BOSS_CAST.ipa.name} e conhece todos os sons do {COURSE.name}.</p>
             <ShareButton card={achievementCard('sharp-ear')} />
           </div>
         </div>
@@ -153,6 +155,7 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
           (os chefões não contam) e quando ele volta.
         </InfoIcon></span>
       </p>
+      <TrailBossCard theme="ipa" />
       {STAGES.map((stage, i) => {
         const isOpen = open.has(stage.id)
         const beaten = passed(stage.id, lessons)
@@ -170,16 +173,16 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
             <p>{stage.about}</p>
             {!isOpen && (i > 0 && passed(STAGES[i - 1].id, lessons) && !trailAllows(i)
               ? <p className="muted">🔒 Você venceu o desafio anterior! Para seguir para o Desafio {i + 1}, a trilha espera a viagem: ela abre ao <strong>{trailNeeds(i)}</strong>. Dá para espiar os sons aqui embaixo.</p>
-              : <p className="muted">🔒 Abre quando você vencer o chefão do desafio anterior{trailAllows(i) ? '' : ` e ${trailNeeds(i)}`}. Dá para espiar os sons aqui embaixo.</p>)}
+              : <p className="muted">🔒 Abre quando você vencer o desafio anterior{trailAllows(i) ? '' : ` e ${trailNeeds(i)}`}. Dá para espiar os sons aqui embaixo.</p>)}
             {isOpen && !beaten && early(i) && <Recommend when={trailNeeds(i)} why="Os sons deste desafio aparecem nas palavras que a viagem ensina até lá." />}
             {isOpen && !beaten && (
               <>
                 <div className="progress" aria-hidden="true"><div style={{ width: `${(ready / total) * 100}%` }} /></div>
                 {bossReady(stage, cards) ? (
-                  <button className="button primary" onClick={() => onBoss(stage)}>⚔️ Enfrentar o chefão da {stage.name}</button>
+                  <button className="button primary" onClick={() => onBoss(stage)}>⚔️ Enfrentar {theBoss('ipa')}</button>
                 ) : (
                   <>
-                    <p className="muted">O chefão aparece quando {Math.round(BOSS_READY * 100)}% dos sons deste desafio estiverem em 🟡 Aprendendo ou 🟢 Aprendido.</p>
+                    <p className="muted">⚔️ O {BOSS_CAST.ipa.name} aparece quando {Math.round(BOSS_READY * 100)}% dos sons deste desafio estiverem em 🟡 Aprendendo ou 🟢 Aprendido.</p>
                     <button className="button" onClick={onTrain}>👂 Treinar estes sons</button>
                   </>
                 )}
@@ -188,7 +191,7 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
             {isOpen && beaten && (
               <>
                 <button className="button primary" onClick={() => onTrainStage(stage)}>👂 Treinar os sons deste desafio</button>
-                <button className="button" onClick={() => onBoss(stage)}>🔁 Refazer o chefão da {stage.name} (melhor nota: {bestOf(stage)})</button>
+                <button className="button" onClick={() => onBoss(stage)}>⚔️ Enfrentar de novo (melhor nota: {bestOf(stage)})</button>
               </>
             )}
             {stageSounds(stage).map((s) => <SoundItem key={s.id} sound={s} accent={accent} card={byId.get(s.id)} tally={tallies.get(s.id)} />)}
@@ -196,15 +199,15 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
         )
       })}
       <div className={`card ipa-stage ${rangerOpen(lessons) ? '' : 'locked'}`}>
-        <h2>{rangerOpen(lessons) ? RANGER.icon : '🔒'} Chefão final · {RANGER.name}</h2>
+        <h2>{rangerOpen(lessons) ? RANGER.icon : '🔒'} {RANGER.name}</h2>
         <p>
-          O guarda do parque testa todos os sons, de todos os desafios: {RANGER_QUESTIONS} perguntas. Vencendo, você ganha
+          O {BOSS_CAST.ipa.name} testa todos os sons, de todos os desafios: {RANGER_QUESTIONS} perguntas. Vencendo, você ganha
           o selo <strong>{RANGER.badge}</strong>.
         </p>
         {passed(RANGER.id, lessons)
           ? <p>🥇 Vencido! Pode enfrentar de novo quando quiser.</p>
-          : !rangerOpen(lessons) && <p className="muted">Aparece depois que você vencer os 5 chefões dos desafios.</p>}
-        {rangerOpen(lessons) && <button className="button primary" onClick={onRanger}>⚔️ Enfrentar o Guarda-florestal</button>}
+          : !rangerOpen(lessons) && <p className="muted">Aparece depois que você vencer os 5 desafios.</p>}
+        {rangerOpen(lessons) && <button className="button primary" onClick={onRanger}>⚔️ {passed(RANGER.id, lessons) ? 'Enfrentar de novo' : `Enfrentar ${theBoss('ipa')}`}</button>}
       </div>
     </>
   )
@@ -322,10 +325,14 @@ function EarTraining({ accent, soundEffects, lessons, trailAllows, focus, onAll 
 }
 
 function BossRun({ boss, accent, soundEffects, onExit }: { boss: Boss; accent: Accent; soundEffects: boolean; onExit: () => void }) {
-  const total = boss.questions.length
+  // The boss waits on its own page until the learner starts the test.
+  const [questions, setQuestions] = useState<IpaQuestion[] | null>(null)
+  const [round, setRound] = useState(0)
+  const total = questions?.length ?? 0
   const needed = marksFor(BOSS_PASS * 100, total)
   const [saved, setSaved] = useState(false)
-  useExamGuard(!saved, true)
+  useExamGuard(questions !== null && !saved, true)
+  const start = () => { setSaved(false); setQuestions(boss.draw()); setRound((r) => r + 1) }
 
   async function save(score: number) {
     const id = lessonId(boss.id)
@@ -337,28 +344,33 @@ function BossRun({ boss, accent, soundEffects, onExit }: { boss: Boss; accent: A
     setSaved(true)
   }
 
+  if (!questions)
+    return <TrailBossPage theme="ipa" eyebrow="🏕️ Trilha de IPA" challenge={boss.challenge} test={`${boss.size} perguntas`} note={boss.id === RANGER.id ? <>Vencendo, você ganha o selo <strong>{RANGER.badge}</strong>. O teste não mexe nas suas revisões.</> : 'O teste não mexe nas suas revisões.'}
+      lessonId={lessonId(boss.id)} back={onExit} onStart={start} />
   return (
-    <>
-      <p className="muted">{total} perguntas, sem dicas. Para vencer, acerte {needed}. O chefão não mexe nas suas revisões.</p>
+    <section className="screen">
+      <p className="eyebrow">⚔️ {BOSS_CAST.ipa.name} · {boss.challenge.label}</p>
       <QuizRun
-        questions={boss.questions}
+        key={round}
+        questions={questions}
         accent={accent}
         soundEffects={soundEffects}
         onFinish={(score) => void save(score)}
-        end={(score) => (
-          <>
-            <h2 ref={openAtTop}>{score >= needed ? '🥇 Chefão vencido!' : 'Quase!'}</h2>
-            <p><strong>{score}</strong> de {total} certas.</p>
-            <p className="muted">
-              {score >= needed
-                ? boss.id === RANGER.id ? `Você ganhou o selo ${RANGER.badge}.` : 'O próximo desafio do camping está aberto.'
-                : `Era preciso acertar ${needed}. Treine mais um pouco e tente de novo quando quiser.`}
-            </p>
-            <button className="button primary" disabled={!saved} onClick={onExit}>Voltar ao camping</button>
-          </>
-        )}
+        end={(score) => {
+          const won = score >= needed
+          return (
+            <>
+              <TrailBossTitle theme="ipa" won={won} />
+              <p><strong>{score}</strong> de {total} certas (para vencer: {needed}).</p>
+              <TrailBossWords theme="ipa" won={won} challenge={boss.challenge} pct={scorePct(score, total)} />
+              {won && <p className="muted">{boss.id === RANGER.id ? `Você ganhou o selo ${RANGER.badge}.` : 'O próximo desafio do camping está aberto.'}</p>}
+              {!won && <button className="button primary" disabled={!saved} onClick={start}>⚔️ Tentar de novo</button>}
+              <button className={`button ${won ? 'primary' : ''}`} disabled={!saved} onClick={onExit}>Voltar ao camping</button>
+            </>
+          )
+        }}
       />
-    </>
+    </section>
   )
 }
 

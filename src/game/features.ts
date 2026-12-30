@@ -29,13 +29,13 @@ export interface Feature {
 }
 
 const PARTS: Feature[] = [
-  { id: 'numbers', icon: '🔢', name: 'Números, horas e cores', about: 'Uma trilha de 6 desafios com baralhos de 30 cards e mini chefões, para treinar antes mesmo da CNH, e treino livre com cores.', to: '/numeros', visible: 'start', opens: 'start' },
-  { id: 'directions', icon: '🧭', name: 'Direções', about: 'Pedir informação e entender o caminho, na rua e em lugares fechados: palavras, Siga o caminho no mapinha e mini chefões.', to: '/direcoes', visible: 'start', opens: 'start' },
-  { id: 'wildcards', icon: '🃏', name: 'Palavras-coringa', about: 'Os outros sentidos de get, take e outros verbos que servem para tudo, com os phrasal verbs mais comuns. Grátis, com cards na revisão e mini chefões.', to: '/coringas', visible: 'start', opens: 'start' },
+  { id: 'numbers', icon: '🔢', name: 'Números, horas e cores', about: 'Uma trilha de 6 desafios com baralhos de 30 cards e um chefão, para treinar antes mesmo da CNH, e treino livre com cores.', to: '/numeros', visible: 'start', opens: 'start' },
+  { id: 'directions', icon: '🧭', name: 'Direções', about: 'Pedir informação e entender o caminho, na rua e em lugares fechados: palavras, Siga o caminho no mapinha e um chefão.', to: '/direcoes', visible: 'start', opens: 'start' },
+  { id: 'wildcards', icon: '🃏', name: 'Palavras-coringa', about: 'Os outros sentidos de get, take e outros verbos que servem para tudo, com os phrasal verbs mais comuns. Grátis, com cards na revisão e um chefão.', to: '/coringas', visible: 'start', opens: 'start' },
   { id: 'ipa', icon: '🏕️', name: 'Trilha de IPA', about: 'Os sons do inglês comparados com o português. O desafio 1 é livre; as seguintes acompanham a viagem.', to: '/ipa', visible: 'start', opens: 'start' },
   { id: 'caravan', icon: '🚌', name: 'Caravana', about: 'Desafio da semana, duelo por link e convite para os amigos no WhatsApp.', to: '/caravana', visible: 'license', opens: 'en:a1:01' },
-  { id: 'dictation', icon: '🎧', name: 'Ditado', about: 'O app lê uma frase e você escreve. Uma trilha de 8 desafios com mini chefões, com as palavras que você já estudou, e treino livre por assunto.', to: '/ditado', visible: 'start', opens: 'start' },
-  { id: 'grammar', icon: '📝', name: 'Gramática', about: 'Uma trilha em quatro grupos (tempos verbais, regrinhas, conectivos e armadilhas), com mini chefões e treino livre dos assuntos vencidos.', to: '/gramatica', visible: 'start', opens: 'start' },
+  { id: 'dictation', icon: '🎧', name: 'Ditado', about: 'O app lê uma frase e você escreve. Uma trilha de 8 desafios com um chefão, com as palavras que você já estudou, e treino livre por assunto.', to: '/ditado', visible: 'start', opens: 'start' },
+  { id: 'grammar', icon: '📝', name: 'Gramática', about: 'Uma trilha em quatro grupos (tempos verbais, regrinhas, conectivos e armadilhas), com um chefão e treino livre dos assuntos vencidos.', to: '/gramatica', visible: 'start', opens: 'start' },
   { id: 'sync', icon: '☁️', name: 'Sincronizar pelo Google Drive', about: 'Guarda a viagem e junta o que você estudou no celular e no computador.', to: '/ajustes', visible: 'start', opens: 'start' },
   { id: 'workshop', icon: '🔧', name: 'Oficina', about: 'Conserta as palavras que você mais erra, com âncoras, ditado e frases suas. Depois, o Zé Ferrugem desafia.', to: '/oficina', visible: 'en:a1:01', opens: 'en:a1:02' },
   { id: 'shop', icon: '🏪', name: 'Parada no posto', about: 'A lojinha: gaste o combustível em pacotes de palavras, ditados temáticos e estepes.', to: '/loja', visible: 'start', opens: 'start' },
@@ -49,21 +49,21 @@ const PARTS: Feature[] = [
 
 /** What changes in the Spanish course. */
 const SPANISH_ABOUT: Partial<Record<FeatureId, string>> = {
-  wildcards: 'Os outros sentidos de hacer, tener, echar e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
+  wildcards: 'Os outros sentidos de hacer, tener, echar e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e um chefão.',
   whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em espanhol. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do espanhol comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
 }
 
 /** What changes in the French course. */
 const FRENCH_ABOUT: Partial<Record<FeatureId, string>> = {
-  wildcards: 'Os outros sentidos de faire, prendre, mettre e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
+  wildcards: 'Os outros sentidos de faire, prendre, mettre e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e um chefão.',
   whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em francês. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do francês comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
 }
 
 /** What changes in the Italian course. */
 const ITALIAN_ABOUT: Partial<Record<FeatureId, string>> = {
-  wildcards: 'Os outros sentidos de fare, prendere, mettere e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e mini chefões.',
+  wildcards: 'Os outros sentidos de fare, prendere, mettere e outros verbos que servem para tudo, com as expressões mais comuns. Grátis, com cards na revisão e um chefão.',
   whoami: 'Adivinhe a comida, o objeto ou a profissão com o mínimo de pistas em italiano. Seis baralhos de 30 cartas: o primeiro é presente da Aduana do B1 e os outros abrem no caminho do B2.',
   ipa: 'Os sons do italiano comparados com o português. O desafio 1 é livre; os seguintes acompanham a viagem.',
 }

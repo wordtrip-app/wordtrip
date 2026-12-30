@@ -1,4 +1,4 @@
-import { reaches } from '../game/score.ts'
+import { reaches, scorePct } from '../game/score.ts'
 import { COURSE } from '../language.ts'
 import { openAtTop, scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
@@ -18,6 +18,8 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 import {
   BOSS_AFTER, BOSS_PASS, BOSS_ROUTES, bossReady, BOSS_WORDS, bossRound, CHALLENGES, challengeOpen, directionsLessonId, ROUTE_ROUND, routeRound,
@@ -26,6 +28,8 @@ import {
 
 // 🧭 Direções: the trail page, the word rounds, "Siga o caminho" (tap where the directions lead)
 // and the mini boss. URLs: /direcoes · ?desafio=words&modo=palavras|caminho|chefao
+
+const BOSS_NAME = BOSS_CAST.directions.name
 
 type Mode = 'palavras' | 'caminho' | 'chefao'
 
@@ -52,8 +56,9 @@ function Trail() {
   return (
     <section className="screen">
       <p className="eyebrow page-title">🚗 Autoescola</p>
-      <h1 className="page-title">🧭 Direções <InfoIcon>Para pedir informação e entender a resposta: na rua, em lugares fechados, no transporte e no GPS. Cada desafio tem as palavras, o 🗺️ Siga o caminho (ouça e toque no mapinha onde as instruções levam) e o mini chefão, que aparece depois de uma rodada de cada.</InfoIcon></h1>
-      <MoreText>Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e um mini chefão.</MoreText>
+      <h1 className="page-title">🧭 Direções <InfoIcon>Para pedir informação e entender a resposta: na rua, em lugares fechados, no transporte e no GPS. Cada desafio tem as palavras, o 🗺️ Siga o caminho (ouça e toque no mapinha onde as instruções levam) e o teste do Norberto Sem-Norte, que aparece depois de uma rodada de cada.</InfoIcon></h1>
+      <MoreText>Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e o teste do {BOSS_NAME}.</MoreText>
+      <TrailBossCard theme="directions" />
       {CHALLENGES.map((c, i) => {
         const open = challengeOpen(i, beaten)
         const won = beaten(c.id)
@@ -70,14 +75,14 @@ function Trail() {
               })()}
             </summary>
             <p>{c.about}</p>
-            {!open && !soon && <p className="muted">🔒 Abre quando você vencer o mini chefão do desafio {i}.</p>}
+            {!open && !soon && <p className="muted">🔒 Abre quando você vencer o desafio {i}.</p>}
             {open && (
               <div className="stage-actions">
                 <Link className="button" to={`/direcoes?desafio=${c.id}&modo=palavras`}>✍️ Treinar as palavras ({TRAIN_ROUND})</Link>
                 <Link className="button" to={`/direcoes?desafio=${c.id}&modo=caminho`}>🗺️ Siga o caminho ({ROUTE_ROUND} rotas)</Link>
                 {ready
-                  ? <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/direcoes?desafio=${c.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : 'Mini chefão'} ({BOSS_WORDS + BOSS_ROUTES} perguntas)</Link>
-                  : <p className="muted">⚔️ O mini chefão aparece depois de {BOSS_AFTER} respostas de treino (uma rodada de palavras e uma do Siga o caminho). Faltam {BOSS_AFTER - done}.</p>}
+                  ? <Link className={`button ${won ? 'boss-again' : 'primary'}`} to={`/direcoes?desafio=${c.id}&modo=chefao`}>⚔️ {won ? 'Enfrentar de novo' : `Enfrentar ${theBoss('directions')}`}</Link>
+                  : <p className="muted">⚔️ O {BOSS_NAME} aparece depois de {BOSS_AFTER} respostas de treino (uma rodada de palavras e uma do Siga o caminho). Faltam {BOSS_AFTER - done}.</p>}
               </div>
             )}
           </details>
@@ -104,8 +109,13 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
   const [soundEffects, setSoundEffects] = useState(true)
   const [beginnerMode, setBeginnerMode] = useState(false)
   useEffect(() => { void getSettings().then((s) => { setAccent(s.accent); setSoundEffects(s.soundEffects); setBeginnerMode(s.beginnerMode) }) }, [])
-  useExamGuard(boss && end === null, true)
-  const title = boss ? `⚔️ Mini chefão · ${challenge.name}` : mode === 'caminho' ? '🗺️ Siga o caminho' : `✍️ ${challenge.name}`
+  // A boss waits on its own page until the learner starts the test.
+  const [started, setStarted] = useState(!boss)
+  useExamGuard(boss && started && end === null, true)
+  const place = CHALLENGES.indexOf(challenge)
+  const faced: BossChallenge = { label: `Desafio ${place + 1}`, title: challenge.name, turn: place }
+  const again = () => { setEnd(null); setIndex(0); setRight(0); setRound((n) => n + 1) }
+  const title = boss ? `⚔️ ${BOSS_NAME} · ${challenge.name}` : mode === 'caminho' ? '🗺️ Siga o caminho' : `✍️ ${challenge.name}`
 
   const answered = async (ok: boolean) => {
     void recordPractice('directions', challenge.id)
@@ -125,15 +135,19 @@ function Run({ challenge, mode }: { challenge: DirectionsChallenge; mode: Mode }
     setEnd({ won })
   }
 
+  if (!started)
+    return <TrailBossPage theme="directions" eyebrow="🧭 Direções" challenge={faced} test={`${BOSS_WORDS} palavras e ${BOSS_ROUTES} caminhos`} lessonId={directionsLessonId(challenge.id)} back="/direcoes" onStart={() => setStarted(true)} />
   if (end) {
     return (
       <section className="screen">
         <p className="eyebrow">{challenge.icon} {challenge.name}</p>
-        <h1 ref={openAtTop}>{boss ? (end.won ? '🥇 Mini chefão vencido!' : 'Quase lá!') : 'Rodada concluída! 🧭'}</h1>
+        {boss ? <TrailBossTitle theme="directions" won={!!end.won} /> : <h1 ref={openAtTop}>Rodada concluída! 🧭</h1>}
         <div className="card">
           <p><strong>{right}</strong> de {questions.length} certas{boss ? ` (para vencer: ${Math.round(BOSS_PASS * 100)}%)` : ''}.</p>
-          {boss && !end.won && <p>Treine mais um pouco as palavras e o Siga o caminho e tente de novo quando quiser.</p>}
-          {!boss && <button className="button primary" onClick={() => { setEnd(null); setIndex(0); setRight(0); setRound((n) => n + 1) }}>🔁 Mais uma rodada</button>}
+          {boss && <TrailBossWords theme="directions" won={!!end.won} challenge={faced} pct={scorePct(right, questions.length)} />}
+          {boss && !end.won && <button className="button primary" onClick={again}>⚔️ Tentar de novo</button>}
+          {boss && !end.won && <p className="muted">Se preferir, treine antes as palavras e o Siga o caminho na trilha.</p>}
+          {!boss && <button className="button primary" onClick={again}>🔁 Mais uma rodada</button>}
           <Link className="button" to="/direcoes">Voltar à trilha</Link>
         </div>
       </section>

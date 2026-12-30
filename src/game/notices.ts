@@ -194,7 +194,7 @@ export function stalledNotice(trail: { key: string; icon: string; name: string; 
   return {
     id: `stalled:${trail.key}`, group: 'reminder', icon: trail.icon, repeat: true,
     title: `${trail.name}: desafio parado há ${days} dias`,
-    text: `Você começou o desafio ${step.number}, ${step.name}, e ainda falta o mini chefão.`,
+    text: `Você começou o desafio ${step.number}, ${step.name}, e ainda falta vencer o chefão.`,
     action: { label: 'Continuar ›', to: trail.to },
   }
 }
