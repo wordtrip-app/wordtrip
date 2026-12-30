@@ -1,7 +1,7 @@
 import { fmtPct, PASS_FROM } from '../game/score.ts'
 import type { LanguageCode } from '../content/types.ts'
-import { withoutReleases } from '../game/released.ts'
-import { byLanguage, COURSE, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
+import { openedByVisa, withoutReleases } from '../game/released.ts'
+import { byLanguage, byTrip, COURSE, isBritish, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
 import type { RoteiroTarget } from '../components/roteiroTarget.ts'
 import { postcardCardOf, stampCardOf, useShareTraveler, withArt } from '../components/shareArt.ts'
 import StackedBar from '../components/StackedBar.tsx'
@@ -200,7 +200,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
                 share={postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler)} /></div>} />
           </details>
         )}
-        {dev && isEnglish && <AlbumSection />}
+        {dev && isEnglish && !isBritish && <AlbumSection />}
         {magnets.length > 0 && dev && (
           <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
@@ -338,7 +338,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
         )}
         {status === 'released' && city.available && (
           <>
-            <p className="muted">🔓 Liberada pelo nivelamento: vença o chefão quando quiser para ganhar o 🏆 e o cartão-postal.</p>
+            <p className="muted">🔓 Liberada pelo {openedByVisa(bosses).has(city.phaseId) ? 'visto' : 'nivelamento'}: vença o chefão quando quiser para ganhar o 🏆 e o cartão-postal.</p>
             <Link className="button" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>
           </>
         )}
@@ -443,7 +443,7 @@ function CustomsStop({ road, half, cefr, cities, next, bosses, now, locked, trav
         )}
         {status === 'done' && (
           <>
-            <p className="muted">🛂 Passaporte carimbado{best !== undefined && <> · melhor nota: <strong>{fmtPct(best)}</strong></>}</p>
+            <p className="muted">{openedByVisa(bosses).has(id) ? '🛂 Liberada pelo visto' : '🛂 Passaporte carimbado'}{best !== undefined && <> · melhor nota: <strong>{fmtPct(best)}</strong></>}</p>
             <Link className="button" to={`/aduana/${cefr}`}>🔁 Refazer a prova</Link>
           </>
         )}
@@ -491,7 +491,7 @@ function FinalStop({ bosses, now, locked, motorhome }: { bosses: BossAttempt[]; 
         {open && status === 'ahead' && <p className="muted">🔒 Abre quando você passar na 🛂 Aduana do trecho B2. São 2 rounds de {FINAL_PER_LEVEL * 2} perguntas; o prêmio é a 🗝️ {TROPHY}.</p>}
         {open && status !== 'ahead' && (
           <>
-            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {byLanguage({ en: 'na Times Square', es: 'ao lado dos moinhos', fr: 'ao pé da Torre Eiffel', it: 'em frente ao Coliseu' })}</p>}
+            {status === 'current' && <p className="trail-here"><MotorhomeIcon /> {motorhome ?? 'Seu motorhome'} está estacionado {byLanguage({ en: byTrip('na Times Square', 'ao lado da Tower Bridge'), es: 'ao lado dos moinhos', fr: 'ao pé da Torre Eiffel', it: 'em frente ao Coliseu' })}</p>}
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)

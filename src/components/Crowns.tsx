@@ -5,8 +5,11 @@ import { packs, releasedPacks } from '../content/index.ts'
 import { releasedShopDecks, SHOP_DECKS } from '../content/en/whoami/shop.ts'
 import { useDevMode } from '../dev.ts'
 import { db, getSettings } from '../db/db.ts'
-import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion } from '../game/crowns.ts'
-import { routeCities } from '../game/route.ts'
+import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion, type CrownTest } from '../game/crowns.ts'
+import { otherTripRoute, routeCities } from '../game/route.ts'
+import { asOtherTrip, otherTripAttempts } from '../game/trips.ts'
+import type { City } from '../content/types.ts'
+import type { BossAttempt } from '../db/db.ts'
 import Fold from './Fold.tsx'
 
 // The last two crowns, in the Dashboard between 📝 Provas and the reports: 💎 Platina (gold in
@@ -20,8 +23,16 @@ export default function Crowns() {
   const dev = useDevMode()
   const data = useLiveQuery(async () => {
     const [attempts, lessons, profile, settings] = await Promise.all([db.bossAttempts.toArray(), db.schoolLessons.toArray(), db.profile.get('me'), getSettings()])
-    const tests = crownTests({ route: routeCities(profile?.homeCity), attempts, lessons, packs: dev ? packs : releasedPacks, shopDecks: dev ? SHOP_DECKS : releasedShopDecks })
-    const groups = platinumGroups(tests, attempts)
+    const testsOf = (route: City[], tripAttempts: BossAttempt[]) =>
+      crownTests({ route, attempts: tripAttempts, lessons, packs: dev ? packs : releasedPacks, shopDecks: dev ? SHOP_DECKS : releasedShopDecks })
+    // One complete trip is enough: with two (English), the one with more golds counts.
+    const golds = (tests: CrownTest[]) => tests.filter((t) => t.block === 'trip' && t.gold).length
+    const here = testsOf(routeCities(profile?.homeCity), attempts)
+    const there = otherTripAttempts(attempts).length ? asOtherTrip(attempts) : null
+    const other = there && testsOf(otherTripRoute(profile?.homeCity), there)
+    const useOther = other !== null && golds(other) > golds(here)
+    const tests = useOther ? other : here
+    const groups = platinumGroups(tests, useOther ? there! : attempts)
     return { groups, platinum: platinumScore(groups), done: completion(tests), settings }
   }, [dev])
   const platinumNow = !!data?.platinum.won && !data.settings.platinumAt

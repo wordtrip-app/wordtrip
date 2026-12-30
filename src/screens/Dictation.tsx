@@ -190,7 +190,7 @@ function PackDictation({ slug }: { slug: string }) {
       <section className="screen">
         <h1>🎧 Ditado</h1>
         <div className="card">
-          <p>Este pacote de ditado está na lojinha do posto. Ele abre quando você chegar ao fim do trecho da América do Sul.</p>
+          <p>Este pacote de ditado está na lojinha do posto. Ele abre quando você chegar ao fim do trecho A2.</p>
           <Link className="button" to="/loja">Ir para a lojinha</Link>
           <Link className="button primary" to="/">Voltar ao início</Link>
         </div>

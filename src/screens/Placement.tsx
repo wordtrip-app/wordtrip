@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import ExamGate from '../components/ExamGate.tsx'
 import { phases } from '../content/index.ts'
 import { citiesA1, citiesA2 } from '../content/en/journey.ts'
+import { byTrip } from '../language.ts'
 import { LEGS } from '../content/legs.ts'
 import { db, type BossAttempt, type ReviewEntry } from '../db/db.ts'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -133,7 +134,7 @@ function PlacementStep({ leg, attempts, now }: { leg: PlacementLeg; attempts: Bo
   return (
     <section className="screen">
       <p className="eyebrow">📝 Prova de nivelamento</p>
-      <h1>{leg === 'A1' ? 'Já sabe o básico? Pule o Brasil!' : 'Vai bem no A2? Pule a América do Sul!'}</h1>
+      <h1>{leg === 'A1' ? byTrip('Já sabe o básico? Pule o Brasil!', 'Já sabe o básico? Pule o A1!') : byTrip('Vai bem no A2? Pule a América do Sul!', 'Vai bem no A2? Pule o trecho!')}</h1>
       <div className="card boss-intro">
         <p>{PLACEMENT_QUESTIONS} perguntas escritas, sorteadas entre as {pool.length} palavras do trecho {leg} ({legName}). Sem tradução e sem dica.</p>
         <ul>

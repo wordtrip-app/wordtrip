@@ -1,4 +1,4 @@
-import { byLanguage } from '../language.ts'
+import { byLanguage, byTrip } from '../language.ts'
 import * as en from './en/illustratedMap.ts'
 import * as es from './es/illustratedMap.ts'
 import type { Cefr } from './types.ts'
@@ -57,14 +57,14 @@ interface CourseMap {
   REGION_PATHS: Record<Cefr, string>
 }
 
-// French and Italian: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
-const fr: CourseMap = { ...en, CITY_PICTURES: [], BOSS_PICTURES: [], CUSTOMS_PICTURES: [], FINAL_BOSS_PICTURE: null }
+// French, Italian and the 🎡 British trip: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
+const noPictures: CourseMap = { ...en, CITY_PICTURES: [], BOSS_PICTURES: [], CUSTOMS_PICTURES: [], FINAL_BOSS_PICTURE: null }
 /** Whether the trip being studied has its illustrated map. */
-export const HAS_MAP = byLanguage({ en: true, es: true, fr: false, it: false })
+export const HAS_MAP = byLanguage({ en: byTrip(true, false), es: true, fr: false, it: false })
 export const {
   MAP_FOLDER, MAPS, PANORAMA_LEGS, PANORAMA_PAD, FINAL_BOSS_PIN, CITY_PICTURES, BOSS_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_PICTURE,
   SHARE_MAPS, LANDMARKS, ROUTE, SIDE, HAND_ROUTE, REGION_PATHS,
-} = byLanguage<CourseMap>({ en, es, fr, it: fr })
+} = byLanguage<CourseMap>({ en: byTrip<CourseMap>(en, noPictures), es, fr: noPictures, it: noPictures })
 
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/v2/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [

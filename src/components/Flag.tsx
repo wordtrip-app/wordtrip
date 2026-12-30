@@ -1,5 +1,6 @@
 // Small flags drawn in SVG: flag emojis don't render on Windows (they show letters like "BR").
 import type { Country } from '../content/countries.ts'
+import { TRIP_FLAGS } from './tripFlags.tsx'
 
 const LABEL: Record<Country, string> = {
   BR: 'Português', US: 'Inglês americano', UK: 'Inglês britânico', AR: 'Argentina', CL: 'Chile', BO: 'Bolívia',
@@ -9,6 +10,9 @@ const LABEL: Record<Country, string> = {
   FR: 'França', QC: 'Quebec', HT: 'Haiti', MA: 'Marrocos', SN: 'Senegal', CI: 'Costa do Marfim', BJ: 'Benin', MG: 'Madagascar', MU: 'Maurício',
   SC: 'Seicheles', DJ: 'Djibuti', TN: 'Tunísia', MC: 'Mônaco', CH: 'Suíça', LU: 'Luxemburgo', BE: 'Bélgica',
   AU: 'Austrália', ER: 'Eritreia', EG: 'Egito', MT: 'Malta', GR: 'Grécia', AL: 'Albânia', ME: 'Montenegro', HR: 'Croácia', SI: 'Eslovênia', IT: 'Itália', SM: 'San Marino', VA: 'Vaticano',
+  GY: 'Guiana', GD: 'Granada', TT: 'Trinidad e Tobago', DM: 'Dominica', KN: 'São Cristóvão e Névis', JM: 'Jamaica', KY: 'Ilhas Cayman', BS: 'Bahamas',
+  BZ: 'Belize', BM: 'Bermudas', FJ: 'Fiji', NZ: 'Nova Zelândia', PH: 'Filipinas', HK: 'Hong Kong', SG: 'Singapura', IN: 'Índia', KE: 'Quênia', NA: 'Namíbia',
+  ZA: 'África do Sul', LS: 'Lesoto', NG: 'Nigéria', GH: 'Gana', GI: 'Gibraltar', IE: 'Irlanda', IM: 'Ilha de Man', SCO: 'Escócia', ENG: 'Inglaterra', WLS: 'País de Gales',
 }
 
 /** Horizontal (h) or vertical (v) stripes, as [color, weight] pairs. */
@@ -48,6 +52,13 @@ const STRIPES: Partial<Record<Country, { dir: 'h' | 'v'; bands: [string, number]
   IT: { dir: 'v', bands: [['#009246', 1], ['#fff', 1], ['#ce2b37', 1]] },
   SM: { dir: 'h', bands: [['#fff', 1], ['#5eb6e4', 1]] },
   VA: { dir: 'v', bands: [['#ffe000', 1], ['#fff', 1]] },
+  IN: { dir: 'h', bands: [['#ff9933', 1], ['#fff', 1], ['#138808', 1]] },
+  KE: { dir: 'h', bands: [['#000', 6], ['#fff', 1], ['#bb0000', 6], ['#fff', 1], ['#006600', 6]] },
+  LS: { dir: 'h', bands: [['#00209f', 3], ['#fff', 4], ['#009543', 3]] },
+  NG: { dir: 'v', bands: [['#008751', 1], ['#fff', 1], ['#008751', 1]] },
+  GH: { dir: 'h', bands: [['#ce1126', 1], ['#fcd116', 1], ['#006b3f', 1]] },
+  GI: { dir: 'h', bands: [['#fff', 2], ['#da000c', 1]] },
+  IE: { dir: 'v', bands: [['#169b62', 1], ['#fff', 1], ['#ff883e', 1]] },
 }
 
 function Stripes({ dir, bands }: { dir: 'h' | 'v'; bands: [string, number][] }) {
@@ -186,6 +197,7 @@ export default function Flag({ country, big = false }: { country: Country; big?:
           <path d="M14 0v20M0 10h28" stroke="#c8102e" strokeWidth="3.5" />
         </>
       )}
+      {TRIP_FLAGS[country]}
       <rect width="28" height="20" fill="none" stroke="rgba(0,0,0,0.15)" strokeWidth="0.5" rx="1" />
     </svg>
   )

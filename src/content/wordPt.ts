@@ -2,6 +2,7 @@ import { frenchDictionary } from '../dictionary/french.ts'
 import { italianDictionary } from '../dictionary/italian.ts'
 import { spanishDictionary } from '../dictionary/spanish.ts'
 import { byLanguage } from '../language.ts'
+import { americanSpelling } from './en/britishSpelling.ts'
 import { SYNONYM_PT } from './en/synonymPt.ts'
 import { allSenses, packs } from './index.ts'
 import type { PartOfSpeech, Sense } from './types.ts'
@@ -25,5 +26,5 @@ const lemmaIndex = () => {
 export function synonymPt(word: string, pos: PartOfSpeech): string | undefined {
   const senses = lemmaIndex().get(word.toLowerCase())
   if (senses?.length) return (senses.find((s) => s.pos === pos) ?? senses[0]).translationPt
-  return byLanguage<() => string | undefined>({ en: () => SYNONYM_PT[word], es: () => spanishDictionary().translation(word.toLowerCase()), fr: () => frenchDictionary().translation(word.toLowerCase()), it: () => italianDictionary().translation(word.toLowerCase()) })()
+  return byLanguage<() => string | undefined>({ en: () => SYNONYM_PT[word] ?? SYNONYM_PT[americanSpelling(word)], es: () => spanishDictionary().translation(word.toLowerCase()), fr: () => frenchDictionary().translation(word.toLowerCase()), it: () => italianDictionary().translation(word.toLowerCase()) })()
 }

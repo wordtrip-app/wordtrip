@@ -1,5 +1,8 @@
 import { fmtPct, scorePct } from '../game/score.ts'
-import { isCityId } from '../language.ts'
+import Segmented from '../components/Segmented.tsx'
+import { isCityId, isEnglish, TRIP, type Trip } from '../language.ts'
+import { LEG_NAMES_BY_TRIP } from '../content/legs.ts'
+import { asOtherTrip, otherTrip, otherTripAttempts, tripOf, TRIPS } from '../game/trips.ts'
 import { scenePicture } from '../components/pictures.ts'
 import { useShareTraveler, withArt } from '../components/shareArt.ts'
 import { Fragment, useState, type ReactNode } from 'react'
@@ -14,7 +17,7 @@ import PeriodReports, { TotalReport } from '../components/PeriodReports.tsx'
 import VocabularySize from '../components/VocabularySize.tsx'
 import FuelStatement from '../components/FuelStatement.tsx'
 import StackedBar from '../components/StackedBar.tsx'
-import { routeCities } from '../game/route.ts'
+import { otherTripRoute, routeCities } from '../game/route.ts'
 import { weeklyCard } from '../share/cards.ts'
 import { allSenses, packs } from '../content/index.ts'
 import { cityTestsByLeg, medalFor, testDates, testStats, type TestStats, type TestTry } from '../game/testStats.ts'
@@ -64,10 +67,10 @@ export default function Dashboard() {
     ])
     const route = routeCities(profile?.homeCity)
     const city = route[roadOf(route, bosses).last]
-    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), spareDays: spareDates(purchases), hotelDays: hotelDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, skippedLeft: plan.skippedLeft, now }
+    return { cards, reviews, days, ipaCards, city, route, tests: testStats(bosses.filter((a) => tripOf(a.phaseId) !== otherTrip())), otherTests: otherTripAttempts(bosses).length ? testStats(asOtherTrip(bosses)) : null, otherRoute: otherTripRoute(profile?.homeCity), misses: grammarMisses(reviews, bosses), boosts: grammarBoosts(formMistakes(reviews, bosses), lessons, now), trails: trailBossRecords(lessons), bonus: bonusKm(bosses), covered: coveredDates(purchases), spareDays: spareDates(purchases), hotelDays: hotelDates(purchases), usedSpares: sparesUsed(purchases), spares: sparesLeft(purchases), plannedToday: plan.reviewsPlanned, skippedLeft: plan.skippedLeft, now }
   }, [day])
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
-  const { cards, reviews, days, ipaCards, city, route, tests, trails, bonus, covered, spareDays, hotelDays, usedSpares, spares, plannedToday, skippedLeft, now } = data
+  const { cards, reviews, days, ipaCards, city, route, tests, otherTests, otherRoute, trails, bonus, covered, spareDays, hotelDays, usedSpares, spares, plannedToday, skippedLeft, now } = data
   const inARow = streak(days, now, covered)
   const senses = new Map(allSenses().map((s) => [s.id, s]))
   const counts = lightCounts(cards)
@@ -215,7 +218,7 @@ export default function Dashboard() {
       )}
       <VocabularySize />
       <FuelStatement />
-      {(tests.length > 0 || trails.length > 0) && <TestsCard tests={tests} trails={trails} route={route} />}
+      {(tests.length > 0 || trails.length > 0 || otherTests) && <TestsCard tests={tests} trails={trails} route={route} other={otherTests ? { tests: otherTests, route: otherRoute } : undefined} />}
       <Crowns />
       <PeriodReports />
     </section>
@@ -231,7 +234,7 @@ function testName(id: string, route: City[]): string {
   if (id.startsWith('placement:')) return `📝 Nivelamento ${id.slice('placement:'.length)}`
   if (id.startsWith('pack:')) return `🏪 ${packBossWords(id).boss} · ${packName(id)}`
   if (isCustomsId(id)) return `🛂 Aduana · fim do trecho ${cefrOfCustoms(id)}`
-  if (isFinalId(id)) return `🏆 Chefão Final · Round ${id.slice('final:'.length)}`
+  if (isFinalId(id)) return `🏆 Chefão Final · Round ${id.slice(-1)}`
   const city = route.find((c) => c.phaseId === id)
   return city ? `⚔️ Chefão de ${city.name}` : id
 }
@@ -281,12 +284,17 @@ function TryLine({ label, tries, best }: { label: string; tries: TestTry[]; best
 }
 
 /** Every test taken: tries, best and average score and the evolution, try by try. */
-function TestsCard({ tests, trails, route }: { tests: TestStats[]; trails: ReturnType<typeof trailBossRecords>; route: City[] }) {
+function TestsCard({ tests, trails, route, other }: { tests: TestStats[]; trails: ReturnType<typeof trailBossRecords>; route: City[]; other?: { tests: TestStats[]; route: City[] } }) {
+  // English: the bosses of the two trips are never mixed; the button picks which one the map groups show.
+  const [shown, setShown] = useState<Trip>(TRIP)
+  const map = other && shown !== TRIP ? other : { tests, route }
   return (
     <Fold title="📝 Provas" info="Todas as provas que você fez, da mais recente para a mais antiga. 🏆 chefão de cidade vencido · medalha da melhor nota: 🥇 70% ou mais, 🥈 de 50% a 69%, 🥉 de 30% a 49%, sem medalha abaixo disso · só a melhor nota de cada prova fica colorida: verde se passou, vermelha se ainda não · 🚪 saiu no meio (fica fora da média).">
       {tests.length === 0 && trails.length === 0 && <p className="muted">Nenhuma prova ainda.</p>}
-      <CityTests tests={tests.filter((t) => isRouteTest(t.id))} route={route} />
-      <TestGroup title="🏆 Chefão Final" tests={tests.filter((t) => isFinalId(t.id))} route={route} />
+      {other && <Segmented label="Roteiro das provas" value={shown} options={(['us', 'uk'] as const).map((t) => ({ value: t, label: `${TRIPS[t].icon} ${TRIPS[t].name}` }))} onChange={setShown} />}
+      {other && map.tests.every((t) => !isRouteTest(t.id)) && <p className="muted">Nenhum chefão enfrentado neste roteiro ainda.</p>}
+      <CityTests tests={map.tests.filter((t) => isRouteTest(t.id))} route={map.route} legNames={isEnglish ? LEG_NAMES_BY_TRIP[shown] : undefined} />
+      <TestGroup title="🏆 Chefão Final" tests={map.tests.filter((t) => isFinalId(t.id))} route={map.route} />
       <TestGroup title="📋 Autoescola e nivelamento" tests={tests.filter((t) => !isRouteTest(t.id) && !isFinalId(t.id) && !isPackTest(t.id))} route={route} />
       {(['Gramática', 'IPA', 'Ditado', 'Números', 'Direções', 'Palavras-coringa'] as const).map((trail) => {
         const list = trails.filter((t) => t.trail === trail)
@@ -346,9 +354,9 @@ function TestGroup({ title, tests, route }: { title: string; tests: TestStats[];
  * City bosses: one fold per level ("A1 · Brasil 🏆 12 de 12"), shown once its first boss is
  * beaten, and the boss being tried now on top.
  */
-function CityTests({ tests, route }: { tests: TestStats[]; route: City[] }) {
+function CityTests({ tests, route, legNames }: { tests: TestStats[]; route: City[]; legNames?: Record<string, string> }) {
   if (tests.length === 0) return null
-  const { next, legs } = cityTestsByLeg(tests, route)
+  const { next, legs } = cityTestsByLeg(tests, route, legNames)
   return (
     <details className="month-group">
       <summary>⚔️ Chefões das cidades <span className="muted">({tests.length})</span></summary>

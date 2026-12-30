@@ -3,6 +3,7 @@ import type { BossAttempt } from '../db/db.ts'
 import { customsId, isCustomsId, isLegEnd } from './customs.ts'
 import { FINAL_ROUNDS, finalRoundId, isFinalId } from './finalBoss.ts'
 import { featuresOpenedBy } from './features.ts'
+import { otherTrip, tripOf } from './trips.ts'
 import type { NoticeMemory } from './notices.ts'
 
 // 🧪 The trip simulator of the developer mode: pretends the first N bosses of the route (cities, the
@@ -43,7 +44,7 @@ export const stopAfterCity = (stops: SimStop[], n: number): number => stops.find
 
 /** Whether the simulator stands in for this attempt (the CNH, packs and placement stay as they are). */
 export const isMapAttempt = (attempt: BossAttempt, route: City[]): boolean =>
-  isCustomsId(attempt.phaseId) || isFinalId(attempt.phaseId) || route.some((c) => c.phaseId === attempt.phaseId)
+  ((isCustomsId(attempt.phaseId) || isFinalId(attempt.phaseId)) && tripOf(attempt.phaseId) !== otherTrip()) || route.some((c) => c.phaseId === attempt.phaseId)
 
 const DAY = 86_400_000
 

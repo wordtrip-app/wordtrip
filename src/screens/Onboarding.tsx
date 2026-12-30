@@ -14,7 +14,8 @@ import { forgetToken } from '../sync/drive.ts'
 import type { TripSummary } from '../db/tripSummary.ts'
 import { GoalSlider, POMODORO_PITCH, PomodoroFields } from '../components/Pomodoro.tsx'
 import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTravelerName, mainPetOf, secondPetOf, travelerOf, type TeamDraft } from '../game/traveler.ts'
-import { byLanguage, COURSE, LANGUAGE, ONE_ACCENT } from '../language.ts'
+import { byLanguage, COURSE, isEnglish, LANGUAGE, ONE_ACCENT, rememberTrip, TRIP, type Trip } from '../language.ts'
+import { TRIPS } from '../game/trips.ts'
 import Flag from '../components/Flag.tsx'
 import { useDevMode } from '../dev.ts'
 import { TeamPicker } from './Characters.tsx'
@@ -52,6 +53,9 @@ export default function Onboarding() {
   const [cardsPerDay, setCardsPerDay] = useState(15)
   // No default: the learner picks the accent they want to hear first.
   const [accent, setAccent] = useState<Accent | null>(ONE_ACCENT ? 'US' : null)
+  // The two trips of the English course (developer mode): the app reopens on the one chosen.
+  const [trip, setTrip] = useState<Trip>(TRIP)
+  const pickTrip = (to: Trip) => { setTrip(to); setAccent(to === 'uk' ? 'UK' : null) }
   const copies = useCopies()
   const [newTrip, setNewTrip] = useState(false)
   const [moreCopies, setMoreCopies] = useState(false)
@@ -95,9 +99,10 @@ export default function Onboarding() {
     // Right after the setup, the app opens on the study tips.
     window.location.hash = '#/dicas'
     await db.transaction('rw', db.profile, db.settings, async () => {
-      await db.settings.put({ ...settings, accent: accent ?? settings.accent, cardsPerDay, dailyGoalMinutes: goalMinutes, pomodoro: { ...pomodoro, enabled: longGoal && pomodoro.enabled !== false }, beginnerMode: STARTS_AS_BEGINNER.includes(level) })
+      await db.settings.put({ ...settings, ...(trip !== 'us' ? { trip } : {}), accent: accent ?? settings.accent, cardsPerDay, dailyGoalMinutes: goalMinutes, pomodoro: { ...pomodoro, enabled: longGoal && pomodoro.enabled !== false }, beginnerMode: STARTS_AS_BEGINNER.includes(level) })
       await db.profile.put(profile)
     })
+    if (trip !== TRIP && rememberTrip(trip)) window.location.reload()
   }
 
   if (!copies) return null
@@ -178,7 +183,21 @@ export default function Onboarding() {
             <input value={homeCity} onChange={(e) => setHomeCity(e.target.value)} placeholder="Ex.: Santo André" />
           </label>
           <HomeCityWarning name={homeCity} />
-          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba', it: 'Santa Teresa, Venda Nova do Imigrante' })} e outras cidades até {COURSE.destination}.</p>
+          {dev && isEnglish && (
+            <div className="field">
+              Para onde você vai?
+              <div className="level-list">
+                {(['us', 'uk'] as const).map((r) => (
+                  <button key={r} className="choice level-choice" aria-pressed={trip === r} onClick={() => pickTrip(r)}>
+                    <strong>{TRIPS[r].icon} {TRIPS[r].name}, até {TRIPS[r].to}</strong>
+                    <span className="muted">{TRIPS[r].about}</span>
+                  </button>
+                ))}
+              </div>
+              <span className="muted">Dá para trocar depois em Ajustes: as palavras e o progresso são os mesmos.</span>
+            </div>
+          )}
+          <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: trip === 'uk' ? 'Boa Vista, Georgetown' : 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba', it: 'Santa Teresa, Venda Nova do Imigrante' })} e outras cidades até {isEnglish ? TRIPS[trip].to : COURSE.destination}.</p>
           <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}

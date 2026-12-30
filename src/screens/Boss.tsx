@@ -1,5 +1,5 @@
 import { FOCUS_ANSWER } from '../components/answerFocus.ts'
-import { COURSE, GUESS_GAME, isEnglish } from '../language.ts'
+import { COURSE, GUESS_GAME, isBritish, isEnglish } from '../language.ts'
 import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
@@ -54,7 +54,7 @@ import { useExamGuard } from '../game/examGuard.ts'
 import { featuresOpenedBy } from '../game/features.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { fmt } from '../game/shop.ts'
-import { paidByPlacement, releasedCities, withoutReleases } from '../game/released.ts'
+import { openedByVisa, paidByPlacement, releasedCities, withoutReleases } from '../game/released.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
@@ -286,7 +286,7 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
         </ul>
         {leftLastTry(city.phaseId, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
         {data.reward && !data.reward.claimedAt && <p>🎁 Sua recompensa ao vencer: <strong>{data.reward.text}</strong></p>}
-        {releasedCities(data.attempts).has(city.phaseId) && <p>🔓 Cidade liberada pelo nivelamento, que já pagou o ⛽ dela. Vencendo, você ganha o 🏆 e o cartão-postal.</p>}
+        {releasedCities(data.attempts).has(city.phaseId) && <p>🔓 Cidade liberada pelo {openedByVisa(data.attempts).has(city.phaseId) ? <>🛂 visto. Vencendo, você ganha o 🏆, o cartão-postal e o ⛽.</> : <>nivelamento, que já pagou o ⛽ dela. Vencendo, você ganha o 🏆 e o cartão-postal.</>}</p>}
         {!paid && !medal && featuresOpenedBy(city.phaseId).length > 0 && (
           <p>🎛️ Peças novas para o motorhome ao seguir viagem: <strong>{featuresOpenedBy(city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}</strong>.</p>
         )}
@@ -621,7 +621,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
               <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>
             <Link className="button" to="/mapa" state={{ postcard: city.phaseId } satisfies RoteiroTarget}>📮 Ver nos meus cartões-postais</Link>
-            {dev && isEnglish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
+            {dev && isEnglish && !isBritish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
             {paid ? null : special ? <RoadAhead road={road} route={cities} /> : legEnd ? (
               <>
                 <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>

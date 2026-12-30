@@ -6,7 +6,7 @@ import { britishSpelling } from '../britishSpelling.ts'
 const spell = britishSpelling
 
 /** "practice" is the one verb the table can't tell from the noun. */
-const spellVerb = (word: string) => spell(word).replace(/^practice(s?)$/, 'practise$1')
+export const spellVerb = (word: string) => spell(word).replace(/^practice(s?)$/, 'practise$1')
 
 export const britishForms = (f: VerbForms): VerbForms =>
   ({ ...f, thirdPerson: spellVerb(f.thirdPerson), past: spell(f.past), pastParticiple: spell(f.pastParticiple), ing: spell(f.ing) })

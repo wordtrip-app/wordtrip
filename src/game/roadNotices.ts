@@ -1,3 +1,4 @@
+import { byTrip } from '../language.ts'
 import type { City } from '../content/types.ts'
 import type { BossAttempt } from '../db/db.ts'
 import { customsId } from './customs.ts'
@@ -23,7 +24,7 @@ export function roadNotices(route: City[], road: Road, attempts: BossAttempt[]):
       action: { label: 'Refazer ›', to: `/chefao/${blocker.phaseId}` } })
   }
   if (stop.kind === 'half') {
-    out.push({ id: `half:${stop.cefr}`, group: 'attention', icon: '🚧', repeat: true, title: 'Você chegou à metade do trecho',
+    out.push({ id: `half:${byTrip('', 'uk:')}${stop.cefr}`, group: 'attention', icon: '🚧', repeat: true, title: 'Você chegou à metade do trecho',
       text: `Daqui em diante, só com 🏆 na Aduana do ${stop.cefr}. A sua melhor nota é ${fmtPct(best(customsId(stop.cefr)))}, e ela pede ${PASS_FROM}%.`,
       action: { label: 'Refazer ›', to: `/aduana/${stop.cefr}` } })
   }

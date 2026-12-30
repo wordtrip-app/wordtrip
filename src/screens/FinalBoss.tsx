@@ -1,4 +1,4 @@
-import { byLanguage, COURSE, isEnglish, TROPHY } from '../language.ts'
+import { byLanguage, byTrip, COURSE, isBritish, isEnglish, TROPHY } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -262,7 +262,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
         {result.trophyNow ? (
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>
-            <p>🗝️ {byLanguage({ en: 'O Tio Sam', es: 'Dom Quixote', fr: "D'Artagnan", it: 'Dante' })} entregou a <strong>{TROPHY}</strong>: ela está no Mural de conquistas. Do Brasil a {COURSE.destination}, a viagem inteira em {COURSE.name}. Parabéns!</p>
+            <p>🗝️ {byLanguage({ en: byTrip('O Tio Sam', 'Sherlock Holmes'), es: 'Dom Quixote', fr: "D'Artagnan", it: 'Dante' })} entregou a <strong>{TROPHY}</strong>: ela está no Mural de conquistas. Do Brasil a {COURSE.destination}, a viagem inteira em {COURSE.name}. Parabéns!</p>
             <FinalAlbumPhoto />
           </>
         ) : goldBoth ? null : (
@@ -288,5 +288,5 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
 /** The bonus photo of the album, in Times Square (English trip, developer mode, with the illustrated map). */
 function FinalAlbumPhoto() {
   const dev = useDevMode()
-  return dev && isEnglish ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
+  return dev && isEnglish && !isBritish ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
 }

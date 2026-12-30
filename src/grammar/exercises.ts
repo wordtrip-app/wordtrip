@@ -1,5 +1,6 @@
 import { distinct } from '../game/distinct.ts'
 import { allSenses } from '../content/index.ts'
+import { americanSpelling } from '../content/en/britishSpelling.ts'
 import { VERB_FORMS } from '../content/en/verbForms.ts'
 import type { VerbForms } from '../content/types.ts'
 import { checkAnswer } from '../study/answer.ts'
@@ -149,7 +150,7 @@ export function grammarVerbs(): Verb[] {
   const pt = new Map<string, string>()
   for (const s of allSenses()) if (s.pos === 'verb' && !pt.has(s.lemma)) pt.set(s.lemma, s.translationPt)
   verbCache = Object.entries(VERB_FORMS)
-    .filter(([base]) => WORKS_ALONE.has(base) && pt.has(base) && mainVerb(pt.get(base)!))
+    .filter(([base]) => (WORKS_ALONE.has(base) || WORKS_ALONE.has(americanSpelling(base))) && pt.has(base) && mainVerb(pt.get(base)!))
     .map(([base, forms]) => ({ base, pt: pt.get(base)!, ptVerb: mainVerb(pt.get(base)!)!, forms }))
   return verbCache
 }
