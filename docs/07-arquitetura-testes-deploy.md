@@ -69,7 +69,7 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
   O conteúdo é separado do código do app (`contentChunk`, em `vite.config.ts`) e **o app só lê o do idioma em uso**
   (`src/content/course.ts`): `content-*` tem o que o curso ensina (cidades, frases, pacotes, coringas) e `words-<idioma>`,
   o que várias telas usam (formas, IPA, histórias). O inglês sai em um arquivo por nível (`content-a1` a `content-b2`)
-  mais `content-packs`; o espanhol, em `content-es`; o francês, em `content-fr`; o italiano, em `content-it`. O nível vem do nome do arquivo: número da
+  mais `content-packs` e `content-uk` (cidades do roteiro britânico); o espanhol, em `content-es`; o francês, em `content-fr`; o italiano, em `content-it`. O nível vem do nome do arquivo: número da
   cidade em `phases/NN-*.ts` (até 12 A1, até 24 A2, até 50 B1, depois B2) e prefixo em `examples/` e `phrases/`
   (`b2-*.ts`). Cidade nova cai no arquivo certo sozinha. Todos os idiomas são baixados na instalação, então tudo (até
   trocar de idioma) funciona offline. Limite de precache: **5 MB por arquivo** (o maior hoje, `content-es`, tem ~3,7 MB:

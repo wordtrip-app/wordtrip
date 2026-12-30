@@ -296,7 +296,7 @@ export const STORIES: Record<string, CityStory> = {
   'uk:b1:16': {
     boss: { name: 'Almirante Pipoca, a pinguim da base', icon: '🐧', about: 'A menor almirante do mundo, com vaidade de gigante. Exige continência antes de cada resposta, e ouve muito bem os seus erros.' },
     curiosity: {
-      pt: 'Em Simon’s Town viveu Just Nuisance, um cão dinamarquês enorme que gostava de andar de trem com os marinheiros. Em 1939, ele foi alistado na Marinha Real, e até hoje tem uma estátua na praça.',
+      pt: 'Em Simon’s Town viveu Just Nuisance, um dogue alemão enorme que gostava de andar de trem com os marinheiros. Em 1939, ele foi alistado na Marinha Real, e até hoje tem uma estátua na praça.',
       en: 'Simon’s Town was the home of Just Nuisance, a huge Great Dane who loved to take the train with the sailors. In 1939, he joined the Royal Navy, and he still has a statue in the square.',
     },
   },
@@ -352,8 +352,8 @@ export const STORIES: Record<string, CityStory> = {
   'uk:b1:24': {
     boss: { name: 'Rosina, a faz-tudo da vila de mentira', icon: '🔨', about: 'Mentirosa encantadora, de olhos inocentes. Diz que construiu a vila inteira sozinha, na terça passada, e quase não tem provas.' },
     curiosity: {
-      pt: 'A Popeye Village foi construída para o filme Popeye, de 1980, com Robin Williams. Como Malta tem poucas árvores, a madeira veio de navio da Holanda e do Canadá.',
-      en: 'Popeye Village was built for the 1980 film Popeye, with Robin Williams. Malta has few trees, so the wood came by ship from the Netherlands and Canada.',
+      pt: 'A Popeye Village foi construída para o filme Popeye, de 1980, com Robin Williams. Como Malta tem poucas árvores, a madeira veio da Holanda e do Canadá.',
+      en: 'Popeye Village was built for the 1980 film Popeye, with Robin Williams. Malta has few trees, so the wood came from the Netherlands and Canada.',
     },
   },
   'uk:b1:25': {

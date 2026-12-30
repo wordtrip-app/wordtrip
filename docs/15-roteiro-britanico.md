@@ -2,8 +2,7 @@
 
 O curso de inglês tem **dois roteiros com o mesmo progresso**: 🗽 **Américas** (até Nova York) e 🎡 **Mundo britânico** (até
 Londres). Não é um idioma novo: o banco, os cards e as revisões são os mesmos. Hoje existem a **troca de roteiro, o visto e as
-cidades 1 a 24 (A1 e A2), com as Aduanas de Nassau e de Darwin**, só no modo desenvolvedor. As etapas seguintes só com ordem
-do dono do projeto.
+cidades 1 a 50 (A1, A2 e B1), com as Aduanas de Nassau, de Darwin e de Gibraltar**, só no modo desenvolvedor.
 
 ## Regras aprovadas
 
@@ -51,25 +50,32 @@ As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `
 ## Conteúdo (`src/content/en/uk/`)
 
 - `journey.ts`: as 80 cidades. `stories.ts`: chefões, curiosidades e fiscais. `arrivals.ts`: textos de chegada.
-- `phases.ts`: junta cada cidade com as 50 palavras de uma cidade das Américas do mesmo trecho (o A1 na mesma ordem; o A2 em
-  outra, pelo tema).
+- `phases.ts`: junta cada cidade com as 50 palavras de uma cidade das Américas do mesmo trecho (o A1 na mesma ordem; os outros
+  em outra, pelo tema).
 - `sentencesA1.ts` e `sentencesA2.ts`: as frases trocadas, por card e posição.
+- `cities/b1-*.ts` (uma cidade por arquivo, do B1 em diante): de qual cidade das Américas vêm as palavras, chegada, cards que só
+  existem aqui, frases trocadas e falas recontadas. `stop.ts` monta a cidade; a fala que não está ali é a das Américas, na
+  grafia britânica. Quem conversa no chefão é sempre o chefão britânico.
 - `vocabulary.ts`: palavras que mudam dentro das outras frases (*truck* → *lorry*). `inBritish.ts`: a grafia do card inteiro.
 - `senses.ts`: os cards que só existem aqui. `anchors.ts`: as âncoras sugeridas deles.
 - `course.ts`: o que o app carrega, com lojinha, Coringas e Explicações na grafia britânica.
+
+A conversa usa as palavras da cidade: quem muda a frase da lição muda também a fala que a repete (quatro palavras seguidas
+iguais, três nas expressões). `content.test.ts` roda as regras gerais do conteúdo com este roteiro aberto.
 
 O teste `british.test.ts` confere 50 palavras por cidade, três frases por card, resposta que cabe na lacuna, nenhuma grafia
 americana no roteiro, IPA e tradução dos sinônimos. As regras do visto estão em `src/game/trips.test.ts`.
 
 ### Como adicionar cidades
 
-1. Escreva as frases num `sentencesXX.ts` e ligue as cidades às das Américas em `phases.ts`.
-2. Palavra que muda no Reino Unido: card novo em `senses.ts` (id novo, nunca o da americana).
+1. Crie o arquivo da cidade em `cities/` e ponha-a em `cities/index.ts`, na ordem da rota.
+2. Palavra que muda no Reino Unido: card novo em `words` da cidade (id novo, nunca o da americana). Rode
+   `scripts/build-word-ipa.mjs` e traduza os sinônimos novos em `synonymPt.ts`.
 3. História e chefão em `stories.ts`. Trecho completo entra em `READY_LEGS`.
 
 ## O que falta
 
-- Etapa 3: cidades 25 a 50 (B1) e a Aduana de Gibraltar. Etapa 4: cidades 51 a 80 (B2) e o Chefão Final.
+- Etapa 4: cidades 51 a 80 (B2) e o Chefão Final. Etapa 5: três pacotes da lojinha, um baralho do Who am I? e as Direções.
 - Imagens: mapa, cidades, chefões, cartões-postais e a capa do Início (hoje a do Início é a de Nova York). As cidades aparecem
   com o ícone, e a aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.
