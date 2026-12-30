@@ -23,7 +23,7 @@ const STEMS: [us: string, uk: string, endings: string][] = [
 ]
 
 const WORDS: Record<string, string> = {
-  gray: 'grey', cozy: 'cosy', enroll: 'enrol', aluminum: 'aluminium', anesthesia: 'anaesthesia', checkbook: 'chequebook', curb: 'kerb',
+  gray: 'grey', distill: 'distil', distills: 'distils', cozy: 'cosy', enroll: 'enrol', aluminum: 'aluminium', anesthesia: 'anaesthesia', checkbook: 'chequebook', curb: 'kerb',
   defense: 'defence', offense: 'offence', jewelry: 'jewellery', license: 'licence', licenses: 'licences', math: 'maths', mustache: 'moustache', pajamas: 'pyjamas',
   pediatrician: 'paediatrician', sulfur: 'sulphur', toward: 'towards', meters: 'metres',
 }

@@ -1,4 +1,4 @@
-import type { Explanation, GapSentence, Sense, VerbForms } from '../../types.ts'
+import type { Dialogue, Explanation, GapSentence, Sense, VerbForms } from '../../types.ts'
 import { britishSpelling } from '../britishSpelling.ts'
 
 // A card shown in the British spelling: a copy, the original keeps the American one.
@@ -13,6 +13,11 @@ const britishForm = (form: string) => spellVerb(form.split(' / ').find((f) => f.
 
 export const britishForms = (f: VerbForms): VerbForms =>
   ({ ...f, thirdPerson: britishForm(f.thirdPerson), past: britishForm(f.past), pastParticiple: britishForm(f.pastParticiple), ing: britishForm(f.ing) })
+
+export const dialogueInBritish = (d: Dialogue): Dialogue => ({
+  ...d, scene: spell(d.scene),
+  turns: d.turns.map((t) => ({ ...t, text: spell(t.text), answer: t.answer && spell(t.answer), accepted: t.accepted?.map(spell), wrong: t.wrong?.map(spell) })),
+})
 
 export function inBritish(s: Sense): Sense {
   // Bible passages keep the wording of their translation.
@@ -29,12 +34,7 @@ export function inBritish(s: Sense): Sense {
     antonym: s.antonym && spell(s.antonym),
     examples: s.examples.map(sentence),
     forms: s.forms && britishForms(s.forms),
-    ...(s.dialogue ? {
-      dialogue: {
-        ...s.dialogue, scene: spell(s.dialogue.scene),
-        turns: s.dialogue.turns.map((t) => ({ ...t, text: spell(t.text), answer: t.answer && spell(t.answer), accepted: t.accepted?.map(spell), wrong: t.wrong?.map(spell) })),
-      },
-    } : {}),
+    ...(s.dialogue ? { dialogue: dialogueInBritish(s.dialogue) } : {}),
   }
 }
 

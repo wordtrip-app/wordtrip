@@ -1,13 +1,12 @@
 import { phrase, sense, senseAt } from '../../helpers.ts'
 import type { Sense } from '../../types.ts'
 import { x } from '../examples/helpers.ts'
-import { why } from '../explanations/helpers.ts'
+import { explained } from './explained.ts'
 
 // The words that only the 🎡 British trip teaches: where the two countries use different words, the
 // British one is a card of its own (new id), with the American word as its synonym.
 
 const a2 = senseAt('A2')
-const explained = (s: Sense, text: string): Sense => ({ ...s, explanation: why(text) })
 
 /** By the id of the American card it stands in for. */
 export const BRITISH_CARDS: Record<string, Sense> = {

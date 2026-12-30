@@ -71,7 +71,7 @@ export function furthestLeg(route: City[], attempts: BossAttempt[], at?: Date): 
 // ——— 🛂 The visa ———
 
 /** Legs of each trip whose cities are ready: a visa is only offered for them. */
-export const READY_LEGS: Record<Trip, Cefr[]> = { us: ['A1', 'A2', 'B1', 'B2'], uk: ['A1', 'A2'] }
+export const READY_LEGS: Record<Trip, Cefr[]> = { us: ['A1', 'A2', 'B1', 'B2'], uk: ['A1', 'A2', 'B1'] }
 
 /**
  * The next visa the traveler can ask for on `trip`: the first leg still closed there whose customs

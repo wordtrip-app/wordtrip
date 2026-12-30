@@ -1,0 +1,140 @@
+import { phase34 } from '../../phases/34-miami.ts'
+import { senseAt } from '../../../helpers.ts'
+import { x } from '../../examples/helpers.ts'
+import { explained } from '../explained.ts'
+import type { Stop } from '../stop.ts'
+
+// Hong Kong (B1): the words of Miami, told here.
+
+const card = senseAt('B1')
+
+export const hongKong: Stop = {
+  from: phase34,
+  arrival: 'Neon refletido no asfalto molhado, bondes de dois andares e vapor saindo das cestas de bambu. Hong Kong foi colônia britânica até 1997, e o inglês continua nas placas. O vocabulário de hoje é de noite, moda, luxo e cidade grande.',
+  words: {
+    'en:manatee:n:1': explained(card('junk', 'noun', 'dʒʌŋk', 'dʒʌŋk', {
+      definition: 'a traditional Chinese sailing boat with a flat bottom',
+      definitionPt: 'barco a vela tradicional chinês, de fundo chato',
+      translationPt: 'junco (barco)',
+      examples: [
+        x('An old ____ with red sails is crossing the harbor.', 'junk', 'Um junco antigo de velas vermelhas está atravessando o porto.', 'c'),
+        x('We saw a ____ moving slowly near the boat.', 'junk', 'Vimos um junco andando devagar perto do barco.', 's'),
+        x('Today, most ____ carry tourists.', 'junks', 'Hoje, a maioria dos juncos leva turistas.', 'p'),
+      ],
+      synonyms: [], topics: ['transport'],
+    }), 'O outro **junk** é tralha, coisa sem valor (**junk food**). Este vem do malaio e do português: é o nosso **junco**.'),
+  },
+  sentences: {
+    'spray:v:1': { 0: ['In the old streets of Hong Kong, artists ____ paint on the walls.', 'spray', 'Nas ruas antigas de Hong Kong, artistas borrifam tinta nas paredes.'] },
+    'flaunt:v:1': { 0: ['In the city centre, rich people ____ their fancy cars.', 'flaunt', 'No centro, gente rica ostenta seus carrões.'] },
+    'immigrate:v:1': { 0: ['Many families ____ to Hong Kong in the 1950s.', 'immigrated', 'Muitas famílias imigraram para Hong Kong nos anos 1950.'] },
+    'embrace:v:1': { 0: ['Hong Kong ____ people from all over Asia.', 'embraces', 'Hong Kong acolhe gente da Ásia inteira.'] },
+    'renovate:v:1': { 0: ['People ____ the old blue house and opened a small museum.', 'renovated', 'Reformaram a velha casa azul e abriram um pequeno museu.'] },
+    'indulge:v:1': { 0: ['You should ____ in a warm egg tart at least once.', 'indulge', 'Você deveria se dar ao luxo de comer uma tortinha de ovo quentinha pelo menos uma vez.'] },
+    'palm:n:1': { 0: ['The path by the water is full of tall ____ trees.', 'palm', 'O caminho à beira da água é cheio de palmeiras altas.'] },
+    'espresso:n:1': { 0: ['In this old café, people drink ____ with sweet milk.', 'espresso', 'Neste café antigo, as pessoas tomam espresso com leite adoçado.'] },
+    'cigar:n:1': { 0: ['In this tiny shop, an old man sells each ____ by hand.', 'cigar', 'Nesta lojinha, um velhinho vende cada charuto à mão.'] },
+    'neon:n:1': { 0: ['At night, the narrow streets shine with pink and blue ____ lights.', 'neon', 'À noite, as ruas estreitas brilham com luzes de neon rosa e azuis.'] },
+    'skyline:n:1': { 0: ['From the boat, we took photos of the Hong Kong ____.', 'skyline', 'Do barco, a gente tirou fotos dos prédios de Hong Kong.'] },
+    'promenade:n:1': { 0: ['The ____ by the harbour has the best view of the city.', 'promenade', 'O calçadão do porto tem a melhor vista da cidade.'] },
+    'immigrant:n:1': { 0: ['My grandfather was an ____ from Shanghai.', 'immigrant', 'Meu avô era um imigrante de Xangai.'] },
+    'exile:n:1': { 0: ['Some writers came to Hong Kong and lived in ____ for the rest of their lives.', 'exile', 'Alguns escritores vieram para Hong Kong e viveram no exílio pelo resto da vida.'] },
+    'facade:n:1': { 0: ['The ____ of this old house is bright blue.', 'facade', 'A fachada desta casa antiga é azul-viva.'] },
+    'pastry:n:1': { 0: ['I ate a pineapple ____ with my coffee.', 'pastry', 'Comi um folhado de abacaxi com o meu café.'] },
+    'causeway:n:1': { 0: ['We drove across the ____ from the city to the island.', 'causeway', 'Atravessamos de carro a via sobre a água, da cidade até a ilha.'] },
+    'salsa:n:1': { 0: ['On Friday nights, people dance ____ in this bar.', 'salsa', 'Nas noites de sexta, o pessoal dança salsa neste bar.'], 1: ['We took a ____ class in Hong Kong.', 'salsa', 'Fizemos uma aula de salsa em Hong Kong.'] },
+    'accent:n:1': { 0: ['She speaks English with a Cantonese ____.', 'accent', 'Ela fala inglês com sotaque cantonês.'] },
+    'designer:n:1': { 0: ['This shopping centre has shops of famous fashion ____.', 'designers', 'Este shopping tem lojas de estilistas famosos.'] },
+    'pastel:adj:1': { 0: ['The old flats are painted in ____ colours.', 'pastel', 'Os prédios antigos são pintados em tons pastel.'] },
+    'bustling:adj:1': { 0: ['Temple Street is a ____ market full of food and music.', 'bustling', 'A Temple Street é uma feira movimentada, cheia de comida e música.'] },
+    'multicultural:adj:1': { 0: ['Hong Kong is a ____ city where you hear Cantonese, English and Mandarin.', 'multicultural', 'Hong Kong é uma cidade multicultural, onde se ouve cantonês, inglês e mandarim.'] },
+    'fluently:adv:1': { 0: ['Many people in Hong Kong speak Cantonese and English ____.', 'fluently', 'Muita gente em Hong Kong fala cantonês e inglês fluentemente.'] },
+    'fashionably:adv:1': { 0: ['In this city, stars arrive at parties ____ late.', 'fashionably', 'Nesta cidade, as estrelas chegam às festas elegantemente atrasadas.'] },
+  },
+  phrases: {
+
+  },
+  talks: {
+    'miami-coffee-window': {
+      with: 'Mei, a atendente',
+      scene: ['In a narrow street, you stop at the small window of an old café that sells coffee and tea to the street.', 'Numa rua estreita, você para na janelinha de um café antigo que vende café e chá para a rua.'],
+      title: ['At the window of an old café', 'Na janelinha de um café antigo: espresso duplo, doce de abacaxi e o sotaque da atendente'],
+      0: ['Jo san! Good morning! What can I get you?', 'Jo san! Bom dia! O que vai querer?'],
+      2: ['A double, with sweet milk, coming up!', 'Um duplo com leite adoçado, saindo!'],
+      3: ['Great. And “mgoi”? How do you ____ it in English?', 'Ótimo. E “mgoi”? Como se diz isso em inglês?'],
+      4: ['It’s “thank you” and also “please”. Here, you say it all day long.', 'É “obrigado” e também “por favor”. Aqui se fala isso o dia inteiro.'],
+      5: ['I see! Yesterday I ate a pineapple ____ with my coffee. Can I have one, too?', 'Entendi! Ontem comi um folhado de abacaxi com o meu café. Pode me dar um também?'],
+      7: ['Your English is great. You speak English with a Cantonese ____.', 'O seu inglês é ótimo. Você fala inglês com sotaque cantonês.'],
+      8: ['Thank you! I speak Cantonese at home and English at work.', 'Obrigada! Falo cantonês em casa e inglês no trabalho.'],
+      9: ['Many people in Hong Kong speak Cantonese and English ____.', 'Muita gente em Hong Kong fala cantonês e inglês fluentemente.'],
+      10: ['That’s Hong Kong! Enjoy your coffee.', 'Isso é Hong Kong! Aproveite o café.'],
+    },
+    'miami-nightclub': {
+      with: 'Kelvin, o segurança',
+      scene: ['It is Saturday night, and you arrive with a friend at a famous nightclub on the top floor of a tower.', 'É sábado à noite, e você chega com um amigo a uma balada famosa no último andar de um prédio.'],
+
+    },
+    'miami-front-desk': {
+      with: 'Simon, o recepcionista',
+      scene: ['It is a very hot morning, and you go down to the front desk of your hotel in Hong Kong.', 'É uma manhã muito quente, e você desce à recepção do seu hotel em Hong Kong.'],
+
+    },
+    boss0: {
+      scene: ['After midnight, in a small room full of green tables, Madame Lau tells you the story of her family between two games of mahjong.', 'Depois da meia-noite, numa salinha cheia de mesas verdes, a Madame Lau conta a história da família entre duas partidas de mahjong.'],
+      0: ['Sit. I’m Madame Lau. I don’t smile, so don’t look for it. Coffee?', 'Sente. Eu sou a Madame Lau. Eu não sorrio, então não procure. Café?'],
+      1: ['Yes, please! In this old café, people drink ____ with sweet milk, right?', 'Sim, por favor! Neste café antigo, as pessoas tomam espresso com leite adoçado, né?'],
+      2: ['Yes. Sweet and strong. My parents brought almost nothing when they came here. Only this game.', 'É. Doce e forte. Os meus pais não trouxeram quase nada quando vieram. Só este jogo.'],
+      3: ['I read that many families ____ to Hong Kong in the 1950s.', 'Eu li que muitas famílias imigraram para Hong Kong nos anos 1950.'],
+      4: ['That’s right. My father was a writer. He thought it was for a few months. He never went back.', 'Isso mesmo. O meu pai era escritor. Achou que era por alguns meses. Nunca voltou.'],
+      5: ['So he came to Hong Kong and lived in ____ for the rest of his life?', 'Então ele veio para Hong Kong e viveu no exílio pelo resto da vida?'],
+      6: ['Yes. But this city became our home. Look out of the window, at the little park.', 'Sim. Mas esta cidade virou a nossa casa. Olhe pela janela, a pracinha.'],
+      8: ['Every day. And at night, they come here and lose. Next door, my cousin has a shop. He is eighty-five.', 'Todo dia. E, de noite, vêm aqui e perdem. Aqui do lado, o meu primo tem uma loja. Tem oitenta e cinco anos.'],
+      9: ['I know! In that tiny shop, he sells each ____ by hand.', 'Eu sei! Naquela lojinha, ele vende cada charuto à mão.'],
+      10: ['Exactly. He speaks Cantonese all day. But English, too, when he wants to win.', 'Exatamente. Ele fala cantonês o dia todo. Mas inglês também, quando quer ganhar.'],
+      11: ['Many people in Hong Kong speak Cantonese and English ____.', 'Muita gente em Hong Kong fala cantonês e inglês fluentemente.'],
+      12: ['And now my players come from everywhere: India, the Philippines, France, Brazil...', 'E agora os meus jogadores vêm de todo lugar: Índia, Filipinas, França, Brasil...'],
+      13: ['Hong Kong is a ____ city where you hear Cantonese, English and Mandarin.', 'Hong Kong é uma cidade multicultural, onde se ouve cantonês, inglês e mandarim.'],
+      14: ['Yes. There is always a free chair at my table.', 'É. Na minha mesa sempre tem uma cadeira vaga.'],
+      15: ['That’s beautiful. Hong Kong ____ people from all over Asia.', 'Que bonito. Hong Kong acolhe gente da Ásia inteira.'],
+      16: ['Don’t be sentimental. Eat something before you lose.', 'Sem sentimentalismo. Coma alguma coisa antes de perder.'],
+      17: ['Yesterday I ate a pineapple ____ with my coffee, and it was amazing!', 'Ontem eu comi um folhado de abacaxi com o meu café, e estava incrível!'],
+      18: ['Good. Your turn. You have no idea what I have in my hand, do you?', 'Bom. A sua vez. Você não faz ideia do que eu tenho na mão, faz?'],
+    },
+    boss1: {
+      scene: ['Madame Lau walks with you through the old streets and tells you how the neighbourhood changed.', 'A Madame Lau caminha com você pelas ruas antigas e conta como o bairro mudou.'],
+      0: ['Walk. Sitting is for people who win. When I was young, there was only water here.', 'Ande. Sentar é para quem ganha. Quando eu era jovem, aqui só tinha água.'],
+      1: ['Really? Now the path by the water is full of tall ____ trees.', 'É mesmo? Agora o caminho à beira da água é cheio de palmeiras altas.'],
+      2: ['Yes. The city took land from the sea. Now look at that blue building. Twenty years ago, it was falling down.', 'É. A cidade tomou terra do mar. Agora olhe aquele prédio azul. Vinte anos atrás, estava caindo.'],
+      3: ['And then people ____ the old blue house and opened a small museum.', 'E aí reformaram a velha casa azul e abriram um pequeno museu.'],
+      4: ['Correct. You did your homework. Look at the front.', 'Correto. Você fez a lição de casa. Olhe a frente.'],
+      5: ['The ____ of this old house is bright blue. I love it!', 'A fachada desta casa antiga é azul-viva. Adorei!'],
+      6: ['They say the workers only had blue paint. A good story. Maybe true.', 'Dizem que os pintores só tinham tinta azul. Boa história. Talvez seja verdade.'],
+      7: ['And the old flats over there are painted in ____ colours.', 'E os prédios antigos ali são pintados em tons pastel.'],
+      8: ['At night, you don’t see them. You see only the signs.', 'De noite, ninguém vê os prédios. Só se veem os letreiros.'],
+      9: ['I know! At night, the narrow streets shine with pink and blue ____ lights.', 'Eu sei! À noite, as ruas estreitas brilham com luzes de neon rosa e azuis.'],
+      10: ['Fewer every year. Look at that car. Its owner owes me money.', 'Cada ano menos. Olhe aquele carro. O dono me deve dinheiro.'],
+      12: ['Red is for luck. He needs it when he plays with me.', 'Vermelho é para dar sorte. Ele precisa, quando joga comigo.'],
+      13: ['In the city centre, rich people ____ their fancy cars.', 'No centro, gente rica ostenta seus carrões.'],
+      14: ['I never show anything. That’s why I win. The young people skate over there, by the water.', 'Eu nunca mostro nada. É por isso que ganho. A juventude patina ali, à beira da água.'],
+      15: ['Me too! Yesterday we ____ along the beach path at sunset.', 'Eu também! Ontem patinamos no caminho da praia ao pôr do sol.'],
+      16: ['I noticed. Your face is very brown.', 'Eu percebi. O seu rosto está bem moreno.'],
+      18: ['Hmm. Did you see my eyebrow move? No? Good.', 'Hum. Você viu a minha sobrancelha se mexer? Não? Ótimo.'],
+    },
+    boss2: {
+      scene: ['On your last night in Hong Kong, Madame Lau takes you across the harbour on her nephew’s boat, and then to a party.', 'Na sua última noite em Hong Kong, a Madame Lau leva você pelo porto no barco do sobrinho, e depois a uma festa.'],
+      0: ['Tonight we cross the harbour on my nephew’s boat. Don’t touch the sails.', 'Hoje vamos atravessar o porto no barco do meu sobrinho. Não mexa nas velas.'],
+      1: ['Great! Yesterday we drove across the ____ from the city to the island. Now we go by boat!', 'Ótimo! Ontem atravessamos de carro a via sobre a água, da cidade até a ilha. Agora vamos de barco!'],
+      2: ['Look to your left. Something very old is on the water.', 'Olhe à sua esquerda. Tem uma coisa muito antiga na água.'],
+      3: ['Wow! We saw a ____ moving slowly near the boat!', 'Uau! Vimos um junco andando devagar perto do barco!', 'junk', ['canoe', 'raft', 'kayak']],
+      4: ['My grandfather had one like that. And look up. The birds are fishing.', 'O meu avô tinha um igual. E olhe para cima. Os pássaros estão pescando.'],
+      5: ['Yes! The seabirds ____ low over the water, looking for fish.', 'É! As aves marinhas planam baixo sobre a água, procurando peixe.'],
+      7: ['From the boat, we took photos of the Hong Kong ____.', 'Do barco, a gente tirou fotos dos prédios de Hong Kong.'],
+      8: ['At eight o’clock, the towers dance with light. I still watch it. Don’t tell anyone.', 'Às oito, os prédios dançam com as luzes. Eu ainda assisto. Não conte a ninguém.'],
+      10: ['Now a party. My nephew’s friends are on the roof of a hotel.', 'Agora, uma festa. Os amigos do meu sobrinho estão na cobertura de um hotel.'],
+      14: ['This is my nephew’s girlfriend. She’s from Santo André, in Brazil.', 'Esta é a namorada do meu sobrinho. Ela é de Santo André, no Brasil.'],
+      16: ['Hmm. I knew it before you. Now everybody, raise your glass.', 'Hum. Eu já sabia antes de você. Agora todos, ergam o copo.'],
+      18: ['To your trip. And now, if you look carefully, you will see me smile. Finished.', 'À sua viagem. E agora, se olhar com atenção, vai me ver sorrir. Acabou.'],
+      19: ['Thank you for everything, Madame Lau. I will miss you!', 'Obrigado por tudo, Madame Lau. Vou sentir saudade!', '', ['Thank you for everything, Madame Lau. I will miss of you!', 'Thanks you for everything, Madame Lau. I will miss you!', 'Thank you for all, Madame Lau. I will lose you!']],
+    },
+  },
+}

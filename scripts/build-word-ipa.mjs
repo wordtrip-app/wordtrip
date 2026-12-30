@@ -15,6 +15,11 @@ import { cmuToUs, readCmu, usToUk } from './cmu.mjs'
 
 await loadCourse()
 const { allSenses } = await import('../src/content/index.ts')
+const { BRITISH_CARDS } = await import('../src/content/en/uk/senses.ts')
+const { STOPS } = await import('../src/content/en/uk/cities/index.ts')
+
+/** Every card of the course, with the ones only the 🎡 British trip has. */
+const senses = [...allSenses(), ...[BRITISH_CARDS, ...STOPS.map((stop) => stop.words ?? {})].flatMap((cards) => Object.values(cards))]
 
 const cmuPath = process.argv[2]
 if (!cmuPath) throw new Error('Pass the path to cmudict.dict')
@@ -24,7 +29,7 @@ const cmu = readCmu(cmuPath)
 /** Words the CMU dictionary lacks or gets wrong for our use. */
 const OVERRIDES = {
   dove: ['doʊv', 'dəʊv'], was: ['wʌz', 'wɒz'], sunblock: ['ˈsʌnblɑːk', 'ˈsʌnblɒk'], caiman: ['ˈkeɪmən', 'ˈkeɪmən'],
-  chairlift: ['ˈtʃerlɪft', 'ˈtʃeəlɪft'], upsold: ['ˈʌpsoʊld', 'ˈʌpsəʊld'],
+  'pull-off': ['ˈpʊlɔːf', 'ˈpʊlɒf'], windbreaker: ['ˈwɪndbreɪkɚ', 'ˈwɪndbreɪkə'], chairlift: ['ˈtʃerlɪft', 'ˈtʃeəlɪft'], upsold: ['ˈʌpsoʊld', 'ˈʌpsəʊld'],
 }
 
 function fromCmu(word) {
@@ -50,7 +55,7 @@ const ing = (spelling) => (t) => t + (/(ə|ɑː|ɔː|ɜː|ɪə|eə|ʊə)$/.test(
 
 // The lemma's own IPA, from the first sense of each lemma.
 const lemmaIpa = new Map()
-for (const s of allSenses()) if (!lemmaIpa.has(s.lemma)) lemmaIpa.set(s.lemma, [s.ipaUS, s.ipaUK])
+for (const s of senses) if (!lemmaIpa.has(s.lemma)) lemmaIpa.set(s.lemma, [s.ipaUS, s.ipaUK])
 const contentWord = (w) => lemmaIpa.get(w) ?? null
 
 const missing = new Set()
@@ -106,7 +111,7 @@ for (const [lemma, forms] of Object.entries(VERB_FORMS)) {
 
 // Synonyms and antonyms that are not lemmas in the content.
 const wordIpa = {}
-for (const s of allSenses()) {
+for (const s of senses) {
   for (const w of [...s.synonyms, ...(s.antonym ? [s.antonym] : [])]) {
     if (lemmaIpa.has(w) || wordIpa[w]) continue
     const found = phraseIpa(w)
