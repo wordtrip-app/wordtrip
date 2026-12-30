@@ -29,6 +29,18 @@ for (const phase of phases) {
 
 const senseById = new Map<string, Sense>()
 const phaseBySense = new Map<string, Phase>()
+/** The cities of the other English trip (language.ts); empty when it isn't loaded. */
+export const otherTripPhases: Phase[] = course.otherTrip?.phases ?? []
+export const otherTripCities: City[] = course.otherTrip?.cities ?? []
+/** The words only the other trip has: they come back in the reviews, and stay out of this trip's new words. */
+for (const phase of otherTripPhases) {
+  for (const s of phaseCards(phase)) {
+    s.examples = [...s.examples, ...(course.otherTrip?.extraExamples[s.id] ?? [])]
+    senseById.set(s.id, s)
+    phaseBySense.set(s.id, phase)
+  }
+}
+// A word both trips have is the one of the trip in use, with its city and sentences.
 for (const phase of phases) {
   for (const s of phaseCards(phase)) {
     senseById.set(s.id, s)

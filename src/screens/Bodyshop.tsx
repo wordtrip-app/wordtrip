@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { InfoIcon } from '../components/Info.tsx'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { bodyshopLists, canCustomize, changeTags, type Customization } from '../bodyshop/bodyshop.ts'
+import { onThisTrip, bodyshopLists, canCustomize, changeTags, type Customization } from '../bodyshop/bodyshop.ts'
 import Fold from '../components/Fold.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { getSense } from '../content/index.ts'
@@ -26,7 +26,7 @@ const editPath = (id: string) => `/funilaria/${encodeURIComponent(id)}`
 interface Row { sense: Sense; row: Customization }
 
 export default function Bodyshop() {
-  const rows = useLiveQuery(() => db.customizations.toArray())
+  const rows = useLiveQuery(() => db.customizations.toArray().then((all) => all.map((row) => onThisTrip(row))))
   const cards = useLiveQuery(() => db.cards.toArray())
   const pictures = useLiveQuery(() => db.cardPictures.toCollection().primaryKeys())
   const lights = useMemo(() => new Map((cards ?? []).map((c) => [c.senseId, lightOf(c.fsrs)])), [cards])

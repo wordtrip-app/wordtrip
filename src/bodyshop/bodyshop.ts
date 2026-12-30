@@ -1,3 +1,4 @@
+import { TRIP, type Trip } from '../language.ts'
 import type { GapSentence, Sense, VerbForms } from '../content/types.ts'
 import type { DictPos, DictSense } from '../dictionary/dictionary.ts'
 import { makeGap, POS_FROM_DICT } from '../explorer/explorer.ts'
@@ -33,6 +34,13 @@ export interface Customization {
   definitionPt?: string
   /** App sentences the learner rewrote, by their position in the app's list. */
   sentences?: Record<number, OwnSentence>
+  /**
+   * The two English trips (language.ts) can have different sentences on the same card, so each keeps
+   * its own rewrites: `trip` says whose `sentences` are (undefined = 🗽), and the other trip's wait
+   * in `otherSentences`. Screens read the row through `onThisTrip`.
+   */
+  trip?: Trip
+  otherSentences?: Record<number, OwnSentence>
   /** The learner's extra sentences (at most MAX_OWN_SENTENCES). */
   extra?: OwnSentence[]
   synonyms?: string[]
@@ -50,10 +58,17 @@ export type CustomFields = Pick<Sense, (typeof CUSTOM_FIELDS)[number]>
 /** Only plain word cards go to the Funilaria (everyday phrases and mini-dialogues have other parts). */
 export const canCustomize = (sense: Sense) => !sense.kind
 
+/** The row as the trip in use reads it: its own rewritten sentences in `sentences`. */
+export function onThisTrip(c: Customization, trip: Trip = TRIP): Customization {
+  if ((c.trip ?? 'us') === trip) return c
+  const { sentences, otherSentences, draft: _, ...rest } = c
+  return { ...rest, trip, ...(otherSentences ? { sentences: otherSentences } : {}), ...(sentences ? { otherSentences: sentences } : {}) }
+}
+
 /** Whether a customization changes anything on the card. */
 export function hasChanges(c: Partial<Customization>): boolean {
   return c.translationPt !== undefined || c.definition !== undefined || c.definitionPt !== undefined ||
-    Object.keys(c.sentences ?? {}).length > 0 || (c.extra?.length ?? 0) > 0 ||
+    Object.keys(c.sentences ?? {}).length > 0 || Object.keys(c.otherSentences ?? {}).length > 0 || (c.extra?.length ?? 0) > 0 ||
     c.synonyms !== undefined || c.antonym !== undefined || c.forms !== undefined
 }
 

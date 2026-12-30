@@ -1,3 +1,4 @@
+import { byTrip } from '../language.ts'
 import type { Cefr, Phase, Sense } from '../content/types.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { addLight, countsForBoss } from '../study/scheduler.ts'
@@ -35,8 +36,8 @@ export const FINAL_LOCK_HOURS = 24
 /** ⛽ for the 🏆, on the first time both rounds are won. */
 export const FINAL_FUEL = 1000
 
-/** Id of a round in the attempts table (stable: saved progress points to it). */
-export const finalRoundId = (n: FinalRound['n']) => `final:${n}`
+/** Id of a round in the attempts table (stable: saved progress points to it); the British trip has its own Final Boss (`final:uk:1`). */
+export const finalRoundId = (n: FinalRound['n']) => `final:${byTrip('', 'uk:')}${n}`
 
 export const isFinalId = (id: string) => id.startsWith('final:')
 

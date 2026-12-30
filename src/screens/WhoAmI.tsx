@@ -22,7 +22,7 @@ import { byLanguage, COURSE, GUESS_GAME } from '../language.ts'
 import { DECKS, deckById } from '../content/en/whoami/index.ts'
 import { ownedShopDecks, SHOP_DECKS, type ShopDeck } from '../content/en/whoami/shop.ts'
 import { SHELVES } from '../game/shop.ts'
-import { roadOf } from '../game/road.ts'
+import { crossedOnEitherTrip } from '../game/trips.ts'
 import { routeCities } from '../game/route.ts'
 import {
   CARD_POINTS, cardRecords, CLUE_COST, deckAccess, deckCeiling, deckMedal, deckScore, isLost, isRightGuess, MAX_WRONG, medalLine,
@@ -43,7 +43,7 @@ export default function WhoAmI() {
   const deck = deckById(params.get('baralho') ?? '')
   const data = useLiveQuery(async () => {
     const [lessons, attempts, settings, purchases] = await Promise.all([db.schoolLessons.toArray(), db.bossAttempts.toArray(), getSettings(), db.purchases.toArray()])
-    return { records: cardRecords(lessons), beaten: roadOf(routeCities(), attempts).crossed, picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases), bought: purchases.map((p) => p.itemId) }
+    return { records: cardRecords(lessons), beaten: crossedOnEitherTrip(routeCities(), attempts), picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases), bought: purchases.map((p) => p.itemId) }
   })
   const dev = useDevMode()
   const allOpen = useAllPartsOpen()

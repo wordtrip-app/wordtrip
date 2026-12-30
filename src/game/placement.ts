@@ -72,12 +72,13 @@ export function waitLabel(hours: number) {
 }
 
 /**
- * The step to take now: the first leg not finished yet (its customs not passed), or null when
+ * The step to take now: the first leg not finished yet (its customs not passed; on the other English trip, a leg already
+ * skipped by its test asks for the 🛂 visa instead), or null when
  * every leg with a placement test is behind. Its tries may already be used up.
  */
 export function currentPlacementLeg(attempts: BossAttempt[]): PlacementLeg | null {
   const beaten = new Set(attempts.filter((a) => a.passed).map((a) => a.phaseId))
-  return PLACEMENT_LEGS.find((leg) => !beaten.has(customsId(leg))) ?? null
+  return PLACEMENT_LEGS.find((leg) => !beaten.has(customsId(leg)) && !beaten.has(placementId(leg))) ?? null
 }
 
 /** The words asked in the test, as the result needs them. */

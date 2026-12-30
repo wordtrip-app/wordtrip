@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import {
   canCustomize, correctionText, customizationFrom, draftOf, draftProblems, MAX_OWN_SENTENCES, sentenceIsOriginal, suggestSentences,
   type Customization, type Draft,
+  onThisTrip,
 } from '../bodyshop/bodyshop.ts'
 import { originalOf } from '../bodyshop/overlay.ts'
 import { saveCustomization, saveCustomizationDraft } from '../bodyshop/store.ts'
@@ -37,7 +38,7 @@ export default function BodyshopEdit() {
   const { id = '' } = useParams()
   const sense = getSense(id)
   const saved = useLiveQuery(async () => ({
-    row: (await db.customizations.get(id)) ?? null,
+    row: await db.customizations.get(id).then((row) => (row ? onThisTrip(row) : null)),
     anchor: (await db.mnemonics.get(id))?.text ?? '',
   }), [id])
   if (!sense || !canCustomize(sense)) return <section className="screen"><p className="muted">Este card não pode ser personalizado.</p></section>

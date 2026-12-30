@@ -12,7 +12,7 @@ import { LEGS } from '../content/legs.ts'
 import { db, getSettings, type Purchase } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
 import { routeProgress, totalKm } from '../game/progress.ts'
-import { roadOf } from '../game/road.ts'
+import { crossedOnEitherTrip } from '../game/trips.ts'
 import { bonusKm } from '../game/bossBonus.ts'
 import { routeCities } from '../game/route.ts'
 import { COMING_SOON, fmt, PACK_SIZE, shelfOrder, fuelBonus, fuelLeft, ownsPack, packSlug, SHELVES, shelfKm, shelfOnTime, SPARE_TIRE, sparesLeft } from '../game/shop.ts'
@@ -42,7 +42,7 @@ export default function Shop() {
     ])
     const current = routeProgress(routeCities(profile?.homeCity), phases, cards, bosses).find((p) => p.status === 'current')
     return { fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons)), km: totalKm(days, bonusKm(bosses)), purchases, cards, leg: current?.city.cefr ?? 'B2', dictation: await dictationOpen(),
-      beaten: roadOf(routeCities(), bosses).crossed, picked: settings.whoAmIDecks ?? [], records: cardRecords(lessons) }
+      beaten: crossedOnEitherTrip(routeCities(), bosses), picked: settings.whoAmIDecks ?? [], records: cardRecords(lessons) }
   })
   if (!data || !tripState) return <section className="screen"><p className="muted">Carregando…</p></section>
   const { fuel, km, purchases, leg } = data

@@ -2,6 +2,7 @@ import { COURSE, GUESS_GAME, isEnglish, LANGUAGE, ONE_ACCENT, switchLanguage } f
 import { HAS_MAP } from '../content/illustratedMap.ts'
 import type { Country } from '../content/countries.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
+import { TripSwitch } from '../components/TripSwitch.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -602,6 +603,7 @@ function VersionLine() {
           <MoreText>Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</MoreText>
           <MoreText>🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</MoreText>
           <LanguageSwitch />
+          <TripSwitch />
           <OneTeamSwitch />
           <DevProfileReset />
           <button className="button" onClick={leaveDevMode}>Desligar</button>

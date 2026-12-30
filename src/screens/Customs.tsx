@@ -35,6 +35,8 @@ import { markExamMisses } from '../study/examMiss.ts'
 import { timeUntil } from '../study/when.ts'
 import { BossCharacter, BossQuestionCard, MedalGoal, TestPatterns, type Answer, type Missed } from './Boss.tsx'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
+import { VisaOffer } from '../components/TripSwitch.tsx'
+import { openedByVisa } from '../game/released.ts'
 
 // 🛂 Aduana: the written test of a whole leg, after the boss of its last city. Passing it crosses
 // into the next leg, upgrades the motorhome and pays the customs ⛽. Same rules as a city boss:
@@ -79,7 +81,7 @@ export default function Customs() {
   if (result) {
     const retryAt = nextTryAt(id, data.attempts, data.now)
     const retryNow = !result.passed && retryAt !== null && retryAt <= data.now
-    const firstTry = data.attempts.filter((a) => a.phaseId === id).length === 1
+    const firstTry = data.attempts.filter((a) => a.phaseId === id && !a.visa).length === 1
     // A 🥈 crosses into half of the next leg, once every city of this one has its 🏆.
     const before = roadOf(route, data.attempts.filter((a) => a.id !== attemptId))
     const won = !result.passed && !before.medals.has(id) && medal === '🥈'
@@ -121,6 +123,7 @@ export default function Customs() {
               </ul>
             </>
           )}
+          {result.passed && !retake && <VisaOffer />}
           {(retryNow || retake) && <button className="button primary" onClick={tryAgain}>{retake ? '🔁 Refazer de novo' : '🛂 Tentar de novo'}</button>}
           <Link className={`button ${retryNow || retake ? '' : 'primary'}`} to="/mapa">Voltar ao mapa</Link>
         </div>
@@ -154,7 +157,9 @@ export default function Customs() {
   }
 
   const { now } = data
-  const status = customsStatus(cities, data.attempts)
+  // Opened by the 🛂 visa of the other trip: the road is open, and the test still waits for whoever wants it.
+  const visa = openedByVisa(data.attempts).has(id)
+  const status = visa ? 'visa' : customsStatus(cities, data.attempts)
   const tryAt = nextTryAt(id, data.attempts, now)
   // Developer mode asks every word of the leg, studied or not.
   const pool = customsPool(cities, phases, dev ? phases.flatMap((p) => p.senses).map((s) => ({ senseId: s.id })) : data.cards)
@@ -194,6 +199,11 @@ export default function Customs() {
           <>
             <p>🛂 Você já passou nesta aduana. Se quiser, refaça a prova para melhorar a nota: as refeitas aparecem separadas no Dashboard e não valem prêmio nem espera.</p>
             <ExamGate label="🔁 Refazer a prova" minutes={minutesFor(count)} onStart={start} />
+          </>
+        ) : status === 'visa' && !(tryAt && tryAt > now) ? (
+          <>
+            <p>🛂 O trecho já está liberado pelo visto. Passando na prova, você ganha o carimbo e o ⛽ da Aduana.</p>
+            <ExamGate label="🛂 Enfrentar a aduana" minutes={minutesFor(count)} onStart={start} />
           </>
         ) : status === 'ahead' ? (
           <p className="muted">🔒 Abre quando você passar pelo chefão de {last.name}.</p>

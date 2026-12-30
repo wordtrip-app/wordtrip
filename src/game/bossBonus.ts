@@ -19,13 +19,13 @@ const paysFuel = (id: string) => isCityId(id) || isCustomsId(id)
 
 /** ⛽ from every city boss and customs beaten (counted once each). */
 export function bossFuel(attempts: BossAttempt[]): number {
-  const won = new Set(attempts.filter((a) => a.passed && paysFuel(a.phaseId)).map((a) => a.phaseId))
+  const won = new Set(attempts.filter((a) => a.passed && !a.visa && paysFuel(a.phaseId)).map((a) => a.phaseId))
   return [...won].reduce((sum, id) => sum + bossFuelFor(id), 0)
 }
 
 /** Whether the first try of this boss was a perfect win (it pays the extra fuel). */
 export function perfectFirstTry(phaseId: string, attempts: BossAttempt[]): boolean {
-  const first = attempts.filter((a) => a.phaseId === phaseId).sort((a, b) => +a.at - +b.at)[0]
+  const first = attempts.filter((a) => a.phaseId === phaseId && !a.visa).sort((a, b) => +a.at - +b.at)[0]
   return !!first && first.passed && first.correct === first.total
 }
 

@@ -1,7 +1,7 @@
 import type { RoundResult } from '../game/score.ts'
 import type { ErrorKind, ExamMistake } from '../study/errorKind.ts'
 import { isDevMode } from '../dev.ts'
-import { LANGUAGE } from '../language.ts'
+import { LANGUAGE, type Trip as RouteName } from '../language.ts'
 import Dexie, { type EntityTable } from 'dexie'
 import type { Card } from 'ts-fsrs'
 
@@ -59,6 +59,12 @@ export interface Settings {
   /** How long the learner plans to study per day; above POMODORO_GOAL_MINUTES the pomodoro is offered. */
   dailyGoalMinutes: number
   accent: Accent
+  /** English: the trip in use (undefined = 🗽 Americas). The copy read when the app opens is in language.ts. */
+  trip?: RouteName
+  /** English: the accent chosen on each trip, put back when the traveler returns to it. */
+  tripAccents?: Partial<Record<RouteName, Accent>>
+  /** 🛂 Visas the traveler said "not now" to (trip and leg, `uk:A1`): the offer stays in Ajustes. */
+  visasLater?: string[]
   /** Voice gender per accent; undefined = American woman and British man (DEFAULT_VOICES). */
   voices?: Record<Accent, 'female' | 'male'>
   /** The second speech speed (the 🐢/🐆 button); undefined = RATE.slow (0.5). */
@@ -354,6 +360,8 @@ export interface BossAttempt {
   skipped?: boolean
   /** With `skipped`: saved since 1.248, when a skipped city stopped counting as beaten. */
   released?: boolean
+  /** With `skipped`: a city or a customs opened by the 🛂 visa of the other English trip (game/trips.ts): it paid no ⛽. */
+  visa?: boolean
   /** A win made up by the trip simulator (developer mode). */
   simulated?: boolean
   /** The wrong answers, with their kind (city bosses and pack mini-bosses, from v1.27 on). */
