@@ -2,7 +2,8 @@ import type { BossAttempt, EnglishLevel } from '../db/db.ts'
 import { byLanguage, GUESS_GAME, isCityId, isEnglish, routeId } from '../language.ts'
 import { hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
-import { roadOf } from './road.ts'
+import { cefrOfCustoms } from './customs.ts'
+import { crossedOnEitherTrip } from './trips.ts'
 import { DEFAULT_HOME, routeCities } from './route.ts'
 
 // The motorhome's panel grows with the trip, like a shop window: a feature first shows up locked
@@ -72,7 +73,7 @@ const COURSE_ABOUT = byLanguage<Partial<Record<FeatureId, string>>>({ en: {}, es
 /** The parts, with their milestones on the route of the language being studied. */
 export const FEATURES: Feature[] = PARTS.map((f) => ({ ...f, about: COURSE_ABOUT[f.id] ?? f.about, visible: routeId(f.visible), opens: routeId(f.opens) }))
 
-/** What the trip has reached: the driving licence and the bosses it went past (a 🥈 or 🥉 opens the parts too, see road.ts). */
+/** What the trip has reached: the driving licence and the bosses it went past (a 🥈 or 🥉 opens the parts too, see road.ts). What opened on one of the English trips is open on the other. */
 export interface TripState {
   license: boolean
   beaten: Set<string>
@@ -81,7 +82,7 @@ export interface TripState {
 }
 
 export function tripState(bosses: BossAttempt[], level?: EnglishLevel): TripState {
-  const beaten = roadOf(routeCities(), bosses).crossed
+  const beaten = crossedOnEitherTrip(routeCities(), bosses)
   // Only travelers who start from zero take the CNH exam; the others start with it. In the
   // other courses the CNH is optional : everyone starts with the map open.
   const license = !isEnglish || !level || !NEEDS_LICENSE.includes(level) || hasLicense(bosses) || [...beaten].some((id) => isCityId(id))
@@ -112,7 +113,7 @@ export function featureStatus(f: Feature | FeatureId, trip: TripState, dev = fal
 export function milestoneText(m: Milestone, homeCity?: string): string {
   if (m === 'start') return 'começar a viagem'
   if (m === 'license') return 'tirar a CNH'
-  if (m.startsWith('customs:')) return `passar na Aduana do ${m.slice('customs:'.length)}`
+  if (m.startsWith('customs:')) return `passar na Aduana do ${cefrOfCustoms(m)}`
   const city = routeCities(homeCity).find((c) => c.phaseId === m)
   if (city?.name === DEFAULT_HOME) return 'vencer o chefão da sua cidade'
   return `vencer o chefão de ${city?.name ?? m}`
@@ -126,7 +127,7 @@ export function milestoneOrder(m: Milestone): number {
   if (m === 'start') return -2
   if (m === 'license') return -1
   // An Aduana comes right after the last city of its leg.
-  if (m.startsWith('customs:')) return routeCities().map((c) => c.cefr as string).lastIndexOf(m.slice('customs:'.length)) + 0.5
+  if (m.startsWith('customs:')) return routeCities().map((c) => c.cefr as string).lastIndexOf(cefrOfCustoms(m)) + 0.5
   return routeCities().findIndex((c) => c.phaseId === m)
 }
 
@@ -215,7 +216,7 @@ export const grammarTopicOpens = (topic: string): Milestone => GRAMMAR_TOPIC_OPE
 export function citiesUntil(m: Milestone, trip: TripState, homeCity?: string): string[] {
   const route = routeCities(homeCity)
   let last = -1
-  if (m.startsWith('customs:')) last = route.map((c) => c.cefr as string).lastIndexOf(m.slice('customs:'.length))
+  if (m.startsWith('customs:')) last = route.map((c) => c.cefr as string).lastIndexOf(cefrOfCustoms(m))
   else if (m !== 'start' && m !== 'license') last = route.findIndex((c) => c.phaseId === m)
   return route.slice(0, last + 1).filter((c) => !trip.beaten.has(c.phaseId)).map((c) => c.name)
 }

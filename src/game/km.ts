@@ -50,9 +50,10 @@ export const cardKmKind = (source: StudyCard['source'] | undefined, isNew: boole
 
 /**
  * Recomputes every day's km with the current scale, from the saved answers: each card answer
- * by its kind and each practice answer as "other", at the leg the traveler was on that day.
+ * by its kind and each practice answer as "other", at the leg the traveler was on that day (`legAt`:
+ * the furthest of the two English trips, game/trips.ts).
  */
-export function recomputeDays(days: StudyDay[], reviews: ReviewEntry[], cards: StudyCard[], attempts: BossAttempt[], route: City[], localDate: (d: Date) => string): StudyDay[] {
+export function recomputeDays(days: StudyDay[], reviews: ReviewEntry[], cards: StudyCard[], attempts: BossAttempt[], route: City[], localDate: (d: Date) => string, legAt: typeof travelerLeg = travelerLeg): StudyDay[] {
   const source = new Map(cards.map((c) => [c.id, c.source]))
   const firstSeen = new Set<string>()
   const km = new Map<string, number>()
@@ -61,11 +62,11 @@ export function recomputeDays(days: StudyDay[], reviews: ReviewEntry[], cards: S
     const isNew = !firstSeen.has(r.cardId)
     firstSeen.add(r.cardId)
     const date = localDate(r.at)
-    km.set(date, (km.get(date) ?? 0) + kmFor(cardKmKind(source.get(r.cardId), isNew), travelerLeg(route, attempts, r.at)))
+    km.set(date, (km.get(date) ?? 0) + kmFor(cardKmKind(source.get(r.cardId), isNew), legAt(route, attempts, r.at)))
   }
   return days.map((d) => {
     const endOfDay = new Date(`${d.date}T23:59:59`)
-    const practice = (d.practiceAnswers ?? 0) * kmFor('other', travelerLeg(route, attempts, endOfDay))
+    const practice = (d.practiceAnswers ?? 0) * kmFor('other', legAt(route, attempts, endOfDay))
     return { ...d, xp: (km.get(d.date) ?? 0) + practice + (d.gameKm ?? 0) }
   })
 }

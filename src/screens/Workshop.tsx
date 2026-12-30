@@ -7,11 +7,12 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { SUGGESTED_ANCHORS } from '../content/en/anchorsA1.ts'
+import { BRITISH_ANCHORS } from '../content/en/uk/anchors.ts'
 import { SPANISH_ANCHORS } from '../content/es/anchorsA1.ts'
 import { FRENCH_ANCHORS } from '../content/fr/anchorsA1.ts'
 import { ITALIAN_ANCHORS } from '../content/it/anchorsA1.ts'
 import { makeGap } from '../explorer/explorer.ts'
-import { byLanguage, COURSE, isEnglish } from '../language.ts'
+import { byTrip, byLanguage, COURSE, isEnglish } from '../language.ts'
 import CardPictureField from '../components/CardPictureField.tsx'
 import Flag from '../components/Flag.tsx'
 import { useEffect, useRef, useState } from 'react'
@@ -184,7 +185,7 @@ function WordHeader({ sense, accent }: { sense: Sense; accent: Accent }) {
   )
 }
 
-const ANCHORS = byLanguage({ en: SUGGESTED_ANCHORS, es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS, it: ITALIAN_ANCHORS })
+const ANCHORS = byLanguage({ en: byTrip(SUGGESTED_ANCHORS, BRITISH_ANCHORS), es: SPANISH_ANCHORS, fr: FRENCH_ANCHORS, it: ITALIAN_ANCHORS })
 
 /** How to make an anchor in each course: by the sound in English, by what changes in Spanish, by the sound again in French, by what changes again in Italian. */
 const ANCHOR_HELP = byLanguage({

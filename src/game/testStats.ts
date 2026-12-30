@@ -161,7 +161,7 @@ export interface LegTests {
  * first boss is beaten (or its customs, by a placement test). `next` is the boss being tried now (first city still without a medal, with tries):
  * it stays on top, even when it is the first boss of a level that has not shown up yet.
  */
-export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' | 'cefr'>[]): { next?: TestStats; legs: LegTests[] } {
+export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' | 'cefr'>[], legNames?: Record<string, string>): { next?: TestStats; legs: LegTests[] } {
   const cefrOf = new Map<string, string>(route.map((c) => [c.phaseId, c.cefr]))
   for (const leg of LEGS) cefrOf.set(customsId(leg.cefr), leg.cefr)
   const passed = new Set(tests.filter((t) => t.passed).map((t) => t.id))
@@ -176,7 +176,7 @@ export function cityTestsByLeg(tests: TestStats[], route: Pick<City, 'phaseId' |
     const list = tests.filter((t) => cefrOf.get(t.id) === leg.cefr)
     // The customs is listed with its leg but is not a city: it stays out of "🏆 12 de 12".
     const cityTests = list.filter((t) => !isCustomsId(t.id))
-    return { cefr: leg.cefr, name: leg.name, beaten: cityTests.filter((t) => t.passed).length, total: route.filter((c) => c.cefr === leg.cefr).length, tests: list }
+    return { cefr: leg.cefr, name: legNames?.[leg.cefr] ?? leg.name, beaten: cityTests.filter((t) => t.passed).length, total: route.filter((c) => c.cefr === leg.cefr).length, tests: list }
   }).filter((leg) => leg.beaten > 0 || behind.has(leg.cefr) || leg.tests.some((t) => t.id !== current && medalFor(t.best) !== ''))
   return { ...(next ? { next } : {}), legs }
 }

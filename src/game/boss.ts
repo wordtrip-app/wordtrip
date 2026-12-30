@@ -1,7 +1,7 @@
 import { withoutReleases } from './released.ts'
 import { examVersionOf, originalOf } from '../bodyshop/overlay.ts'
 import type { City, Dialogue, DialogueTurn, Passage, Phase, Sense } from '../content/types.ts'
-import { byLanguage } from '../language.ts'
+import { byLanguage, byTrip } from '../language.ts'
 import { referenceOptions } from '../study/passage.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 import { customsId } from './customs.ts'
@@ -29,6 +29,13 @@ const ENGLISH_UPGRADES = [
   { icon: '✨', name: 'Pintura nova', text: 'Pronto para chegar em grande estilo a Nova York.' },
 ]
 
+const BRITISH_UPGRADE_TEXTS = [
+  'Agora dá para acampar em qualquer canto, de Belize à Austrália.',
+  'Para passear pela Ásia e pela África.',
+  'Energia limpa até nos dias nublados da Irlanda e do Reino Unido.',
+  'Pronto para chegar em grande estilo a Londres.',
+]
+
 /** The same upgrades, with the roads of the Spanish trip. */
 const SPANISH_UPGRADE_TEXTS = [
   'Agora dá para acampar em qualquer canto dos Andes.',
@@ -52,7 +59,7 @@ const ITALIAN_UPGRADE_TEXTS = [
 ]
 
 export const MOTORHOME_UPGRADES = byLanguage({
-  en: ENGLISH_UPGRADES,
+  en: byTrip(ENGLISH_UPGRADES, ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: BRITISH_UPGRADE_TEXTS[i] }))),
   es: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: SPANISH_UPGRADE_TEXTS[i] })),
   fr: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: FRENCH_UPGRADE_TEXTS[i] })),
   it: ENGLISH_UPGRADES.map((u, i) => ({ ...u, text: ITALIAN_UPGRADE_TEXTS[i] })),

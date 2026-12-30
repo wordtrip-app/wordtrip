@@ -17,7 +17,10 @@ import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
 import { ROTEIRO } from '../game/practice.ts'
-import { byLanguage } from '../language.ts'
+import type { Cefr } from '../content/types.ts'
+import { byLanguage, byTrip, TRIP, type Trip } from '../language.ts'
+import { furthestLeg, otherTrip, TRIPS, visaOffer } from '../game/trips.ts'
+import { visaKey } from '../game/tripStore.ts'
 import { useAllPartsOpen } from '../devSim.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { partsKeptOpen } from '../game/vouchers.ts'
@@ -93,7 +96,12 @@ export default function Home() {
     const customs = stop.kind === 'customs' ? stop.cefr : null
     // Announced only while it has no medal: after that, the board tells what is still missing.
     const customsTryAt = stop.kind === 'customs' && !stop.blockedBy && !road.medals.has(customsId(stop.cefr)) ? nextTryAt(customsId(stop.cefr), bosses, now) : null
-    return { km, customs, cefr: route[road.last].cefr, half: stop.kind === 'half', roadNotices: roadNotices(route, road, bosses), frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, blockOrders: settings.blockOrders, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
+    const later = settings.visasLater ?? []
+    const visas = (dev ? [TRIP, otherTrip()] : []).flatMap((to) => {
+      const cefr = visaOffer(bosses, to)
+      return cefr && !later.includes(visaKey(cefr, to)) ? [{ cefr, to }] : []
+    })
+    return { km, customs, cefr: route[road.last].cefr, leg: furthestLeg(route, bosses), visas, half: stop.kind === 'half', roadNotices: roadNotices(route, road, bosses), frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, blockOrders: settings.blockOrders, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
       needsLicense: !!profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses),
       releasedByOldRule: releasedByOldRule(bosses),
       offerPlacement: placementOffer(profile?.level, bosses),
@@ -131,7 +139,7 @@ export default function Home() {
             <Info label={<StatTile icon="🎓" value={trip.needsLicense ? 'CNH' : trip.cefr} unit={trip.needsLicense ? 'autoescola' : 'trecho'} />}>
               <strong>Em que nível você está.</strong> {trip.needsLicense
                 ? 'Você ainda está na Autoescola: passe na prova da CNH para pegar a estrada no trecho A1.'
-                : `Você está no trecho ${trip.cefr} da viagem. A1 e A2 são o básico (${byLanguage({ en: 'Brasil e América do Sul', es: 'Brasil e América do Sul', fr: 'do Brasil ao Haiti', it: 'do Brasil à Austrália' })}), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
+                : `Você está no trecho ${trip.cefr} da viagem. A1 e A2 são o básico (${byLanguage({ en: byTrip('Brasil e América do Sul', 'do Brasil à Austrália'), es: 'Brasil e América do Sul', fr: 'do Brasil ao Haiti', it: 'do Brasil à Austrália' })}), B1 é o intermediário e B2 a meta final, já perto de ${COURSE.destination}.`}
             </Info>
             <Info label={<StatTile icon="🛣️" value={fmt(trip.km)} unit="km" />}>
               <strong>Quilômetros rodados.</strong> Cada resposta faz o motorhome andar: revisões, palavras novas e prática valem km fixos, que aumentam a cada trecho. Os km nunca diminuem e definem o seu nível.
@@ -147,7 +155,7 @@ export default function Home() {
       </header>
 
       <JoinedCard />
-      {trip && <NoticeBoard base={homeNotices(trip, workshop, allOpen)} context={{ trip: trip.panel, homeCity: trip.profile?.homeCity, km: trip.km, leg: trip.cefr }} />}
+      {trip && <NoticeBoard base={homeNotices(trip, workshop, allOpen)} context={{ trip: trip.panel, homeCity: trip.profile?.homeCity, km: trip.km, leg: trip.leg }} />}
 
       {pendingDuel() && (
         <div className="card boss-invite">
@@ -229,8 +237,8 @@ export default function Home() {
         <div className="card school-gate">
           <h2>📝 Prova de nivelamento <InfoIcon>Uma prova para quem já sabe inglês pular trechos. Começou, valeu: sair conta como tentativa. São {PLACEMENT_TRIES} tentativas, com espera crescente entre elas. Passando, as cidades do trecho ficam liberadas, a Aduana dele fica vencida com a sua nota e você ganha km e ⛽ de bônus. Os 🏆 vêm dos chefões, quando você quiser.</InfoIcon></h2>
           <MoreText className="">{trip.offerPlacement === 'A1'
-            ? `Já sabe o básico? Passe na prova do trecho A1, as cidades do Brasil ficam liberadas, o A2 abre e você ganha ${fmt(PLACEMENT_BONUS.A1)} km e ⛽ de bônus. Antes, vale fazer alguns exercícios das cidades do Brasil para pegar o jeito do app.`
-            : `Vai bem no A2? Passe na prova do trecho A2, as cidades da América do Sul ficam liberadas, o B1 abre e você ganha ${fmt(PLACEMENT_BONUS.A2)} km e ⛽ de bônus.`}</MoreText>
+            ? `Já sabe o básico? Passe na prova do trecho A1, as cidades ${byTrip('do Brasil', 'dele')} ficam liberadas, o A2 abre e você ganha ${fmt(PLACEMENT_BONUS.A1)} km e ⛽ de bônus. Antes, vale fazer alguns exercícios das ${byTrip('cidades do Brasil', 'primeiras cidades')} para pegar o jeito do app.`
+            : `Vai bem no A2? Passe na prova do trecho A2, as cidades ${byTrip('da América do Sul', 'dele')} ficam liberadas, o B1 abre e você ganha ${fmt(PLACEMENT_BONUS.A2)} km e ⛽ de bônus.`}</MoreText>
           <Link className="button primary" to="/nivelamento">Fazer a prova</Link>
         </div>
       )}
@@ -252,7 +260,7 @@ const INVITE: Record<WorkshopReason, string> = {
 
 /** The 📢 Quadro de avisos notices that come from the trip on Home (the board adds trails, parts and news). */
 function homeNotices(trip: {
-  releasedByOldRule: boolean; roadNotices: Notice[]; bossNow: boolean; customsNow: boolean; customs: string | null; insuranceDue: boolean; panel: ReturnType<typeof tripState>
+  visas: { cefr: Cefr; to: Trip }[]; releasedByOldRule: boolean; roadNotices: Notice[]; bossNow: boolean; customsNow: boolean; customs: string | null; insuranceDue: boolean; panel: ReturnType<typeof tripState>
   current?: { city: { name: string; phaseId: string }; share: number }; frontier?: { status: string; city: { name: string; phaseId: string } }
 }, workshop: WorkshopReason | null | undefined, dev: boolean): Notice[] {
   const out: Notice[] = []
@@ -267,8 +275,12 @@ function homeNotices(trip: {
       text: `Você já domina ${Math.round(trip.current.share * 100)}% das palavras da cidade. Enfrente o chefão para seguir viagem.${gifts.length ? ` 🎁 Passando por ele, o motorhome ganha: ${gifts.map((f) => `${f.icon} ${f.name}`).join(', ')}.` : ''}`,
       action: { label: 'Enfrentar ›', to: `/chefao/${trip.current.city.phaseId}` } })
   }
+  for (const { cefr, to } of trip.visas) {
+    out.push({ id: `visa:${visaKey(cefr, to)}`, group: 'opened', icon: '🛂', title: `Visto do trecho ${cefr} · ${TRIPS[to].icon} ${TRIPS[to].name}`,
+      text: 'Você já passou por este trecho no outro roteiro. Com o visto, as cidades dele abrem e o motorhome vai direto para o trecho seguinte.', action: { label: 'Ver o visto ›', to: '/ajustes' } })
+  }
   if (trip.customsNow && trip.customs) {
-    out.push({ id: `customs:${trip.customs}`, group: 'attention', icon: '🛂', title: `A Aduana do trecho ${trip.customs} abriu!`,
+    out.push({ id: customsId(trip.customs as Cefr), group: 'attention', icon: '🛂', title: `A Aduana do trecho ${trip.customs} abriu!`,
       text: 'Passe na prova do trecho para ganhar o upgrade do motorhome e seguir viagem.', action: { label: 'Enfrentar ›', to: `/aduana/${trip.customs}` } })
   }
   out.push(...trip.roadNotices)

@@ -94,5 +94,6 @@ app (`grep` em `src/`). Exceção: ícone de palavra no conteúdo (ex.: 🔙 *be
 - Números no padrão brasileiro (`1.500`, `fmt()` em `game/shop.ts`). Tempo de estudo:
   `33 min`, `2h05min`, `73 horas`.
 - Termos do inglês em itálico ou entre aspas quando citados no meio do texto em português.
-- Conteúdo dos cards em inglês americano como padrão, com o britânico aceito e mostrado.
+- Conteúdo dos cards em inglês americano como padrão, com o britânico aceito e mostrado. No 🎡 roteiro britânico é o
+  contrário (docs/15). **Visto** é só o do trecho entre os dois roteiros; a Aduana carimba o **passaporte**.
 - Textos do jogo seguem o tema (motorhome, estrada, posto, oficina, garagem, hotel), sem forçar.

@@ -1,4 +1,6 @@
-import { cities } from '../content/index.ts'
+import { TRIP } from '../language.ts'
+import { idOnTrip } from './trips.ts'
+import { cities, otherTripCities } from '../content/index.ts'
 import type { City } from '../content/types.ts'
 
 // The route with the traveler's own starting point: phase 1 is wherever they leave from
@@ -9,4 +11,10 @@ export const DEFAULT_HOME = 'Sua cidade'
 export function routeCities(homeCity?: string): City[] {
   const name = homeCity?.trim() || DEFAULT_HOME
   return cities.map((c, i) => (i === 0 ? { ...c, name, region: '' } : c))
+}
+
+/** The other English trip's route, with this trip's ids: read together with `asOtherTrip` (trips.ts). */
+export function otherTripRoute(homeCity?: string): City[] {
+  const home = routeCities(homeCity)[0]
+  return otherTripCities.map((c, i) => ({ ...c, phaseId: idOnTrip(c.phaseId, TRIP), ...(i === 0 ? { name: home.name, region: '' } : {}) }))
 }

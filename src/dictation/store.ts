@@ -3,6 +3,7 @@ import { State } from 'ts-fsrs'
 import { cities, phaseCards, phases } from '../content/index.ts'
 import { db } from '../db/db.ts'
 import { unlockedPhaseIds } from '../game/progress.ts'
+import { otherTripAttempts } from '../game/trips.ts'
 import { senseMap, type QueueItem } from '../study/session.ts'
 import { kmNow } from '../game/kmStore.ts'
 import { addPractice } from '../study/practice.ts'
@@ -37,6 +38,12 @@ export async function dictationsFor(count: number, exclude: Set<string> = new Se
   return pickDictations(studied, senses, count, Math.random, recent)
 }
 
+/** Cities open on the trip in use, or whose twin is open on the other one: what opened stays open on both. */
+async function openOnEitherTrip(): Promise<Set<string>> {
+  const attempts = await db.bossAttempts.toArray()
+  return new Set([attempts, otherTripAttempts(attempts)].flatMap((a) => [...unlockedPhaseIds(cities, a)]))
+}
+
 /** The words (and phrases) of the last RECENT_CITIES cities the traveler has reached. */
 async function recentSenseIds(): Promise<Set<string>> {
   const open = unlockedPhaseIds(cities, await db.bossAttempts.toArray())
@@ -49,7 +56,7 @@ async function recentSenseIds(): Promise<Set<string>> {
  * with sentences of words studied before (never the words of this session).
  */
 export async function insertDictations(queue: QueueItem[]): Promise<QueueItem[]> {
-  const open = unlockedPhaseIds(cities, await db.bossAttempts.toArray())
+  const open = await openOnEitherTrip()
   if (!open.has(DICTATION_FROM_PHASE) || queue.length < DICTATION_EVERY) return queue
   const wanted = Math.min(DICTATIONS_PER_SESSION, Math.floor(queue.length / DICTATION_EVERY))
   const items = await dictationsFor(wanted, new Set(queue.map((q) => q.sense.id)))
@@ -79,12 +86,12 @@ export async function packBest(packId: string): Promise<Map<string, number>> {
 
 /** Whether free-practice dictation is open: the traveler beat the first boss (São Paulo). */
 export async function freeDictationOpen(): Promise<boolean> {
-  return unlockedPhaseIds(cities, await db.bossAttempts.toArray()).has(FREE_DICTATION_FROM_PHASE)
+  return (await openOnEitherTrip()).has(FREE_DICTATION_FROM_PHASE)
 }
 
 /** Whether dictation packs and daily-session dictations are open: the traveler reached the last cities of A2. */
 export async function dictationOpen(): Promise<boolean> {
-  return unlockedPhaseIds(cities, await db.bossAttempts.toArray()).has(DICTATION_FROM_PHASE)
+  return (await openOnEitherTrip()).has(DICTATION_FROM_PHASE)
 }
 
 // The dictation trail and the free practice that grows with it.

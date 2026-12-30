@@ -1,7 +1,7 @@
 import { getSense } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { meaningGiveaway, sentenceGivesAway } from './giveaway.ts'
-import { CUSTOM_FIELDS, customize, type CustomFields, type Customization } from './bodyshop.ts'
+import { CUSTOM_FIELDS, customize, onThisTrip, type CustomFields, type Customization } from './bodyshop.ts'
 
 // The learner's 🖌 Funilaria changes, laid over the app's cards in memory. Every screen reads the
 // cards from the content (getSense and friends), so the personalized card shows up everywhere:
@@ -14,14 +14,14 @@ const fieldsOf = (sense: Sense) => Object.fromEntries(CUSTOM_FIELDS.map((f) => [
 
 /** Puts the learner's changes on the cards (and the app's version back on cards no longer changed). */
 export function applyCustomizations(rows: Customization[]) {
-  const byId = new Map(rows.map((r) => [r.senseId, r]))
+  const byId = new Map(rows.map((r) => [r.senseId, onThisTrip(r)]))
   for (const [id, fields] of originals) {
     if (byId.has(id)) continue
     const sense = getSense(id)
     if (sense) Object.assign(sense, fields)
     originals.delete(id)
   }
-  for (const row of rows) {
+  for (const row of byId.values()) {
     const sense = getSense(row.senseId)
     if (!sense) continue
     if (!originals.has(sense.id)) originals.set(sense.id, fieldsOf(sense))

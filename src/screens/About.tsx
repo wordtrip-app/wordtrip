@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
 import { useDevMode } from '../dev.ts'
-import { COURSE, GUESS_GAME, isEnglish } from '../language.ts'
+import { COURSE, GUESS_GAME, isBritish, isEnglish } from '../language.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 import { homeCover } from '../components/pictures.ts'
 
@@ -13,7 +13,7 @@ import { homeCover } from '../components/pictures.ts'
 const N = ({ children }: { children: number }) => <strong className="about-number">{fmtCount(children)}</strong>
 
 /** "Da Argentina ao Peru" follows "cidades" as it is; a plain list of countries needs a preposition. */
-const placeOf = (leg: string) => (/^D[ao]s? /.test(leg) ? leg.charAt(0).toLowerCase() + leg.slice(1) : `em ${leg}`)
+const placeOf = (leg: string) => (/^D([ao]s?|e) /.test(leg) ? leg.charAt(0).toLowerCase() + leg.slice(1) : `em ${leg}`)
 
 export default function About({ onStart }: { onStart?: () => void }) {
   const dev = useDevMode()
@@ -21,7 +21,8 @@ export default function About({ onStart }: { onStart?: () => void }) {
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
-  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {isEnglish ? (leg.cefr === 'A2' ? 'da ' : 'pela ') : ''}{isEnglish ? leg.name : placeOf(leg.name)}</span>)
+  const places = (leg: { cefr: string; name: string }) => (isEnglish && !isBritish ? `${leg.cefr === 'A2' ? 'da' : 'pela'} ${leg.name}` : placeOf(leg.name))
+  const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {places(leg)}</span>)
   return (
     <section className="screen about">
       <img className="about-cover" src={dev ? homeCover : cover} alt="Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol" width={1200} height={dev ? 675 : 655} />
@@ -33,8 +34,8 @@ export default function About({ onStart }: { onStart?: () => void }) {
 
       <h2>🗺️ A viagem</h2>
       {first && (
-        <p>A jornada começa na sua cidade e atravessa <N>{first.cities}</N> cidades do {first.name}, com <N>{first.cards}</N> cards.
-          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> {isEnglish ? 'pelo' : 'na'} {last.name}.</>}
+        <p>A jornada começa na sua cidade e atravessa <N>{first.cities}</N> cidades {isBritish ? placeOf(first.name) : `do ${first.name}`}, com <N>{first.cards}</N> cards.
+          {last && <> Vencendo os chefões e passando pela 🛂 Aduana, você segue {legList}{middle.length > 0 ? ', e mais ' : 'para '}<N>{last.cities}</N> {isBritish ? placeOf(last.name) : `${isEnglish ? 'pelo' : 'na'} ${last.name}`}.</>}
           {' '}São <N>{s.route.cities}</N> cidades, <N>{s.route.bosses}</N> chefões e <N>{s.route.customs}</N> aduanas até o 🏆 Chefão Final.</p>
       )}
 

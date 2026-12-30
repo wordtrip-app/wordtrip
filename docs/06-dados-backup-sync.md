@@ -55,6 +55,10 @@
 | `cardPictures` | senseId | 📷 imagem do aluno no card ou na carta do Who am I? (`en:whoami:…`), 512×512 (**só no aparelho**) |
 
 Mudança de esquema: sempre uma nova `this.version(n).stores({...})` com só as tabelas/índices novos.
+
+Do roteiro britânico (docs/15): `Settings.trip` (roteiro aberto), `tripAccents` (sotaque de cada um) e `visasLater` (vistos
+adiados); em `bossAttempts`, `visa: true` marca o que o 🛂 visto abriu. Não há tabela nova.
+
 Nunca altere versões antigas. `getSettings()` espalha os padrões por cima do salvo, então campos
 novos de `Settings` precisam de valor padrão (ou de `undefined` tratado no código).
 

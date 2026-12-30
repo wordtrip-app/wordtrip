@@ -1,3 +1,4 @@
+import { routeId } from '../language.ts'
 import type { Cefr, City, Phase, Sense } from '../content/types.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
 
@@ -8,13 +9,13 @@ import type { BossAttempt, StudyCard } from '../db/db.ts'
 
 export const CUSTOMS_QUESTIONS = 50
 
-/** Id of a leg's customs in the attempts table (stable: saved progress points to it). */
-export const customsId = (cefr: Cefr) => `customs:${cefr}`
+/** Id of a leg's customs in the attempts table (stable: saved progress points to it): `customs:A1`, or `customs:uk:A1` on the British trip. */
+export const customsId = (cefr: Cefr) => routeId(`customs:${cefr}`)
 
 export const isCustomsId = (id: string) => id.startsWith('customs:')
 
-/** The level of a customs id, such as "A1" for "customs:A1". */
-export const cefrOfCustoms = (id: string) => id.slice('customs:'.length) as Cefr
+/** The level of a customs id, such as "A1" for "customs:A1" and "customs:uk:A1". */
+export const cefrOfCustoms = (id: string) => id.slice(-2) as Cefr
 
 /** Whether this city closes its leg (the next city of the route is from another level, or there is none). */
 export const isLegEnd = (city: City, route: City[]) => {
@@ -22,9 +23,9 @@ export const isLegEnd = (city: City, route: City[]) => {
   return i >= 0 && route[i + 1]?.cefr !== city.cefr
 }
 
-/** The levels whose customs was passed. */
+/** The levels whose customs was passed on the trip in use. */
 export const customsPassed = (attempts: BossAttempt[]): Set<Cefr> =>
-  new Set(attempts.filter((a) => a.passed && isCustomsId(a.phaseId)).map((a) => cefrOfCustoms(a.phaseId)))
+  new Set(attempts.filter((a) => a.passed && isCustomsId(a.phaseId) && a.phaseId === customsId(cefrOfCustoms(a.phaseId))).map((a) => cefrOfCustoms(a.phaseId)))
 
 /** Words the customs asks about: the words of every city of the leg already studied. */
 export function customsPool(leg: City[], phases: Phase[], cards: Pick<StudyCard, 'senseId'>[]): Sense[] {

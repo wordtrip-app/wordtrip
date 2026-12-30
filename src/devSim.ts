@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { isDevMode, useDevMode } from './dev.ts'
-import { LANGUAGE } from './language.ts'
+import { byTrip, LANGUAGE } from './language.ts'
 import type { BossAttempt } from './db/db.ts'
 import type { NoticeMemory } from './game/notices.ts'
 
@@ -8,8 +8,8 @@ import type { NoticeMemory } from './game/notices.ts'
 // Kept in this browser, like the developer mode, so the simulation goes on across screens and
 // reloads. The simulated bosses themselves are written by db/devSimulation.ts.
 
-// Each language has its own test profile, so its own simulation.
-const OF_LANGUAGE = LANGUAGE === 'en' ? '' : `.${LANGUAGE}`
+// Each language has its own test profile, and each trip of the English course its own bosses.
+const OF_LANGUAGE = LANGUAGE === 'en' ? byTrip('', '.uk') : `.${LANGUAGE}`
 const STOP_KEY = `wordtrip.devSim.stop${OF_LANGUAGE}`
 const SAVED_KEY = `wordtrip.devSim.saved${OF_LANGUAGE}`
 const listeners = new Set<() => void>()

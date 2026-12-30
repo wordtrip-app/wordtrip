@@ -1,4 +1,4 @@
-import { cities } from '../content/index.ts'
+import { cities, otherTripCities } from '../content/index.ts'
 import type { City } from '../content/types.ts'
 
 // The starting point is the traveler's own city, so it can't be one of the trip's destinations
@@ -16,7 +16,7 @@ export function normalizeCityName(name: string): string {
 }
 
 /** The route city with this name (phase 1, the starting point itself, never counts). */
-export function routeDestination(name: string, route: City[] = cities): City | undefined {
+export function routeDestination(name: string, route: City[] = [...cities, ...otherTripCities.slice(1)]): City | undefined {
   const key = normalizeCityName(name)
   if (!key) return undefined
   return route.slice(1).find((c) => normalizeCityName(c.name) === key)

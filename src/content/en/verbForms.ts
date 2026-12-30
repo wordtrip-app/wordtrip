@@ -1,4 +1,6 @@
+import { isBritish } from '../../language.ts'
 import type { VerbForms } from '../types.ts'
+import { britishForms, spellVerb } from './uk/inBritish.ts'
 
 // Verb forms by lemma. `irregular` marks verbs whose past/participle don't end in -ed.
 // Where US and UK differ, the US form comes first (e.g. gotten / got).
@@ -1315,3 +1317,7 @@ export const VERB_FORMS: Record<string, VerbForms> = {
   marinate: v('marinates', 'marinated', 'marinated', 'marinating', false),
   mash: v('mashes', 'mashed', 'mashed', 'mashing', false),
 }
+
+// On the British trip each verb is also found by its British spelling ("organise", "practise"), with
+// the forms in it ("travelled"). The American keys stay: the cards are built from them.
+if (isBritish) for (const [lemma, forms] of Object.entries(VERB_FORMS)) VERB_FORMS[spellVerb(lemma)] = britishForms(forms)

@@ -1,3 +1,4 @@
+import { americanSpelling } from '../content/en/britishSpelling.ts'
 import { VERB_FORMS } from '../content/en/verbForms.ts'
 import { isFrench, isItalian, isSpanish } from '../language.ts'
 import { COURSE_FORMS } from './courseForms.ts'
@@ -29,14 +30,6 @@ const CONTRACTIONS: Record<string, string> = {
   "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will', "it'll": 'it will', "i've": 'i have', "you've": 'you have', "we've": 'we have',
   "i'd": 'i would', "you'd": 'you would', "we'd": 'we would',
 }
-const BRITISH: Record<string, string> = {
-  colour: 'color', colourful: 'colorful', favourite: 'favorite', centre: 'center', theatre: 'theater', grey: 'gray', neighbour: 'neighbor',
-  neighbourhood: 'neighborhood', travelling: 'traveling', travelled: 'traveled', traveller: 'traveler', metre: 'meter', metres: 'meters',
-  kilometre: 'kilometer', kilometres: 'kilometers', litre: 'liter', litres: 'liters', organise: 'organize', realise: 'realize', apologise: 'apologize',
-  recognise: 'recognize', mum: 'mom', jewellery: 'jewelry', programme: 'program', cheque: 'check', tyre: 'tire', tyres: 'tires', aeroplane: 'airplane',
-  honour: 'honor', flavour: 'flavor', behaviour: 'behavior', humour: 'humor', harbour: 'harbor', labour: 'labor', licence: 'license', defence: 'defense',
-  catalogue: 'catalog', cosy: 'cozy', pyjamas: 'pajamas', moustache: 'mustache',
-}
 
 /** The answer in one standard form, so contractions and British spellings match the card. */
 export function canonical(text: string): string {
@@ -46,7 +39,7 @@ export function canonical(text: string): string {
   return normalize(text)
     .replace(/\bcan not\b/g, 'cannot')
     .split(' ')
-    .map((w) => CONTRACTIONS[w] ?? BRITISH[w] ?? w)
+    .map((w) => CONTRACTIONS[w] ?? americanSpelling(w))
     .join(' ')
 }
 
@@ -71,7 +64,7 @@ const endingSlip = (typed: string, expected: string) => {
 let verbWords: Set<string> | undefined
 const isVerb = (word: string) => {
   verbWords ??= new Set(Object.entries(VERB_FORMS).flatMap(([lemma, f]) =>
-    [lemma, f.thirdPerson, f.past, f.pastParticiple, f.ing].flatMap((form) => form.split(' / ').map((x) => x.split(' (')[0].toLowerCase()))))
+    [lemma, f.thirdPerson, f.past, f.pastParticiple, f.ing].flatMap((form) => form.split(' / ').map((x) => americanSpelling(x.split(' (')[0].toLowerCase())))))
   return verbWords.has(word)
 }
 

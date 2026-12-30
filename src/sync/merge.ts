@@ -122,7 +122,7 @@ export function mergeTrips(base: BackupFile | null, local: BackupFile, remote: B
     settings: [byId, (bv, lv, rv) => {
       const before = replaced
       const out = fields(bv, lv, rv, {
-        openedBosses: union, whoAmIDecks: union, cheersShown: union, platinumAt: earliest, legendAt: earliest, lastBackupAt: latest, numbersTrail: highest,
+        openedBosses: union, whoAmIDecks: union, cheersShown: union, visasLater: union, platinumAt: earliest, legendAt: earliest, lastBackupAt: latest, numbersTrail: highest,
         // km saved in an older scale are worked out again when the trip opens (migrateKm).
         kmScale: (_b, x, y) => Math.min(Number(x ?? 1), Number(y ?? 1)),
         notices: (_b, x, y) => mergeNotices((x ?? {}) as Notices, (y ?? {}) as Notices),

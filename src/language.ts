@@ -27,6 +27,39 @@ export const isItalian = LANGUAGE === 'it'
 export const ONE_ACCENT = isItalian
 
 /**
+ * The two trips of the English course, both from "Sua cidade": 🗽 the Americas up to New York and
+ * 🎡 the British world up to London. Unlike a language, they share the same database: the cards,
+ * km, ⛽ and streak are one, and each trip keeps its own cities, customs and trophies
+ * (game/trips.ts). Like the language, it is read once when the app opens; only developer mode has the second one.
+ */
+export type Trip = 'us' | 'uk'
+const TRIP_KEY = 'wordtrip.trip'
+
+function savedTrip(): Trip {
+  try {
+    return LANGUAGE === 'en' && isDevMode() && localStorage.getItem(TRIP_KEY) === 'uk' ? 'uk' : 'us'
+  } catch {
+    return 'us'
+  }
+}
+
+export const TRIP: Trip = savedTrip()
+export const isBritish = TRIP === 'uk'
+
+/** Leaves the trip chosen for the next time the app opens; false when the browser didn't keep it. */
+export function rememberTrip(to: Trip): boolean {
+  try {
+    localStorage.setItem(TRIP_KEY, to)
+    return localStorage.getItem(TRIP_KEY) === to
+  } catch {
+    return false
+  }
+}
+
+/** What each trip of the English course uses (the other courses have one trip, the first value). */
+export const byTrip = <T>(us: T, uk: T): T => (isBritish ? uk : us)
+
+/**
  * What each course uses, picked once: a new language has to say what it does here.
  */
 export const byLanguage = <T>(options: Record<LanguageCode, T>): T => options[LANGUAGE]
@@ -95,19 +128,29 @@ const COURSES: Record<LanguageCode, Course> = {
   },
 }
 
-export const COURSE = COURSES[LANGUAGE]
+/** What changes in the English course on the 🎡 British trip. */
+const BRITISH_TRIP: Pick<Course, 'destination' | 'destinationIcon' | 'finalCountry'> = {
+  destination: 'Londres', destinationIcon: '🎡',
+  finalCountry: { flag: 'UK', name: 'Reino Unido', inIt: 'no Reino Unido', toIt: 'ao Reino Unido' },
+}
+
+export const COURSE: Course = isBritish ? { ...COURSES.en, ...BRITISH_TRIP } : COURSES[LANGUAGE]
 
 /** The Portuguese name of the language of an id ("fr:…" → francês), for what comes from another course. */
 export const languageOfId = (id: string): string => COURSES[id.slice(0, 2) as LanguageCode]?.name ?? 'outro idioma'
 
-/** A route id of the English course (`en:a1:05`, the milestones in the code) as the current course's. */
-export const routeId = (id: string): string => id.replace(/^en:/, `${LANGUAGE}:`)
+/** How the city ids of the trip in use start (`en:a1:05`, `uk:a1:05`). */
+export const ROUTE_PREFIX: string = isBritish ? 'uk' : LANGUAGE
 
-/** Whether a test id is a city of the route (`en:a1:05`), not a trail, a pack or an Aduana. */
-export const isCityId = (id: string): boolean => id.startsWith(`${LANGUAGE}:`)
+/** A route id of the English course (`en:a1:05` or `customs:B1`, the milestones in the code) as the current trip's. */
+export const routeId = (id: string): string =>
+  id.replace(/^en:/, `${ROUTE_PREFIX}:`).replace(/^customs:(?=[AB]\d$)/, isBritish ? 'customs:uk:' : 'customs:')
+
+/** Whether a test id is a city of the route (`en:a1:05`, and `uk:a1:05` in English), not a trail, a pack or an Aduana. */
+export const isCityId = (id: string): boolean => id.startsWith(`${LANGUAGE}:`) || (isEnglish && id.startsWith('uk:'))
 
 /** The 🕵️ guessing game, named in the language being studied. */
 export const GUESS_GAME = byLanguage({ en: 'Who am I?', es: '¿Quién soy?', fr: 'Qui suis-je ?', it: 'Chi sono?' })
 
 /** What the Final Boss hands over. */
-export const TROPHY = byLanguage({ en: 'Chave das Américas', es: 'Chave de Toledo', fr: 'Chave de Paris', it: 'Chave de Roma' })
+export const TROPHY = byLanguage({ en: byTrip('Chave das Américas', 'Chave de Londres'), es: 'Chave de Toledo', fr: 'Chave de Paris', it: 'Chave de Roma' })

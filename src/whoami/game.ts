@@ -151,7 +151,7 @@ export function roundCards(deck: WhoAmIDeck, records: Map<string, CardRecord>, n
 export const FIRST_DECK = 'food'
 export const SECOND_DECK = 'home'
 export const LAST_DECK = 'places'
-export const FIRST_DECK_MILESTONE = 'customs:B1'
+export const FIRST_DECK_MILESTONE = routeId('customs:B1')
 /** The B2 cities whose boss lets the traveler open one more deck. */
 export const CHOICE_MILESTONES = ['en:b2:06', 'en:b2:12', 'en:b2:18', 'en:b2:24', 'en:b2:30'].map(routeId)
 

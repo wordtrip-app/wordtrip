@@ -2,6 +2,7 @@ import { reaches } from '../game/score.ts'
 import { createEmptyCard, Rating, type Card as FsrsCard, type Grade } from 'ts-fsrs'
 import { db, getSettings } from '../db/db.ts'
 import { recomputeDays } from '../game/km.ts'
+import { furthestLeg } from '../game/trips.ts'
 import { cities } from '../content/index.ts'
 import { localDate } from '../study/session.ts'
 import { scheduleFsrs } from '../study/scheduler.ts'
@@ -68,7 +69,7 @@ export async function resetOldNumbersTrail(): Promise<boolean> {
         day.practiceAnswers -= take
       }
       const [reviews, cards, attempts] = await Promise.all([db.reviews.toArray(), db.cards.toArray(), db.bossAttempts.toArray()])
-      await db.days.bulkPut(recomputeDays(days, reviews, cards, attempts, cities, localDate))
+      await db.days.bulkPut(recomputeDays(days, reviews, cards, attempts, cities, localDate, furthestLeg))
       await db.schoolLessons.bulkDelete(old.map((l) => l.id))
     }
     // A traveler who hasn't set up the app yet keeps no settings row (the onboarding looks for it).

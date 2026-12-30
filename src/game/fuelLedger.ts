@@ -1,6 +1,6 @@
 import { isCityId } from '../language.ts'
 import type { BossAttempt, Purchase, SchoolLesson, StudyDay } from '../db/db.ts'
-import { packs, phases } from '../content/index.ts'
+import { otherTripPhases, packs, phases } from '../content/index.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { SHOP_DECKS, shopDeckItemId } from '../content/en/whoami/shop.ts'
 import { dictationPacks } from '../dictation/packs.ts'
@@ -46,7 +46,7 @@ export const FUEL_KINDS: { kind: FuelKind; icon: string; name: string }[] = [
   { kind: 'voucher', icon: '🎫', name: 'Vouchers' },
 ]
 
-const cityName = new Map(phases.map((p) => [p.id, p.city]))
+const cityName = new Map([...otherTripPhases, ...phases].map((p) => [p.id, p.city]))
 /** City bosses and customs pay ⛽ (trail and pack mini-bosses don't). */
 const paysFuel = (id: string) => isCityId(id) || isCustomsId(id)
 const testName = (id: string) => (isCustomsId(id) ? `Aduana do ${cefrOfCustoms(id)}` : cityName.get(id) ?? 'Chefão')
@@ -81,7 +81,7 @@ export function fuelEntries(days: StudyDay[], purchases: Purchase[], attempts: B
   }
 
   const byTest = new Map<string, BossAttempt[]>()
-  for (const a of attempts) if (paysFuel(a.phaseId)) byTest.set(a.phaseId, [...(byTest.get(a.phaseId) ?? []), a])
+  for (const a of attempts) if (paysFuel(a.phaseId) && !a.visa) byTest.set(a.phaseId, [...(byTest.get(a.phaseId) ?? []), a])
   for (const [id, list] of byTest) {
     const sorted = [...list].sort((a, b) => +a.at - +b.at)
     const win = sorted.find((a) => a.passed)

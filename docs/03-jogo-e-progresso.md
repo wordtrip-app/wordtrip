@@ -4,6 +4,9 @@ Código principal: `src/game/` (km, progress, boss, bossBonus, attempts, examGua
 placement, shop, vacation, stats, reports, testStats, cheers, trailBosses), `src/shop/store.ts`.
 As funções de `src/game/` são puras (sem banco) e testadas.
 
+> O inglês tem dois roteiros com o mesmo progresso (só no modo desenvolvedor): o que muda está em
+> [15-roteiro-britanico.md](15-roteiro-britanico.md).
+
 ## Km, combustível e nível
 
 - Cada resposta vale **km fixos**, que não dependem da nota e crescem com o trecho em que o

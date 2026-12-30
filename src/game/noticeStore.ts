@@ -7,6 +7,7 @@ import { deckVouchers } from './vouchers.ts'
 import { db, type PracticeAnswer, type PracticeSource, type SchoolLesson } from '../db/db.ts'
 import { FEATURES, featureStatus, grammarTopicOpens, ipaStageMilestone, milestoneText, reached, type TripState } from './features.ts'
 import { idleNotice, milestoneDates, onTimeNotices, stalledNotice, type Notice, type TrailStep } from './notices.ts'
+import { eitherTripAttempts } from './trips.ts'
 import { newsNotices } from './news.ts'
 import { LAST_CITY, mapRevealNotice } from './illustratedMap.ts'
 import { CITY_PICTURES } from '../content/illustratedMap.ts'
@@ -61,7 +62,7 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
     db.schoolLessons.toArray(), db.bossAttempts.toArray(), db.practiceLog.toArray(), db.ipaCards.toArray(), db.numberCards.toArray(), db.settings.get('app'),
   ])
   const lessons = new Map(lessonRows.map((l) => [l.id, l]))
-  const dates = milestoneDates(attempts, EXAM_ID)
+  const dates = milestoneDates(eitherTripAttempts(attempts), EXAM_ID)
   const label = (m: string) => milestoneText(m, ctx.homeCity)
   const out: Notice[] = []
 

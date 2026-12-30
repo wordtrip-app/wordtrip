@@ -103,7 +103,7 @@ export async function dueReviews(now: Date): Promise<StudyCard[]> {
 /** The words skipped by placement tests, in the order they come back. */
 async function waitingSkipped(): Promise<StudyCard[]> {
   const cards = await db.cards.where('source').equals('side-trip').toArray()
-  return skippedLine(cards.filter((c) => getPhaseOfSense(c.senseId)), (id) => cities.find((c) => c.phaseId === getPhaseOfSense(id)?.id)?.cefr)
+  return skippedLine(cards.filter((c) => getPhaseOfSense(c.senseId)), (id) => getPhaseOfSense(id)?.cefr)
 }
 
 /** A studied card in the queue; a skipped word comes as the new card it is for the learner. */

@@ -1,6 +1,7 @@
 // The four legs of the journey (80 cities, 50 words each), one per CEFR level. Shown in the manual. Word counts are cumulative targets.
 
-import { byLanguage } from '../language.ts'
+import { byLanguage, byTrip, type Trip } from '../language.ts'
+import { allCities } from './en/uk/journey.ts'
 
 export interface Leg {
   cefr: 'A1' | 'A2' | 'B1' | 'B2'
@@ -16,6 +17,12 @@ const ENGLISH_LEGS: Leg[] = [
   { cefr: 'B1', name: 'América Central, México e EUA', words: 2500, places: 'Costa Rica, Tikal, Cancún, Tulum, Cidade do México, Acapulco, Houston, San Antonio, Nova Orleans, Miami, Key West, Orlando, Nashville, Memphis, Santa Fe, Grand Canyon, Monument Valley, Las Vegas, San Diego, Los Angeles, Big Sur, San Francisco, Yosemite, Portland, Seattle e Vancouver (fronteira)' },
   { cefr: 'B2', name: 'Canadá, Alasca e Nova York', words: 4000, places: 'Anchorage, Denali, Juneau, Yukon, Banff, Lago Louise, Calgary, Yellowstone, Monte Rushmore, Denver, Chicago, Detroit, Toronto, Niágara, Ottawa, Montreal, Quebec, Boston, Salem, Cape Cod, Filadélfia, Washington, The Hamptons e o tour final por Nova York: Brooklyn, Estátua da Liberdade, Central Park, Broadway, Wall Street, Times Square e Empire State Building' },
 ]
+
+const BRITISH_LEG_NAMES = { A1: 'Do Brasil às Bahamas', A2: 'De Belize à Austrália', B1: 'Da Ásia a Gibraltar', B2: 'Da Irlanda a Londres' }
+const BRITISH_LEGS: Leg[] = ENGLISH_LEGS.map((leg) => ({
+  ...leg, name: BRITISH_LEG_NAMES[leg.cefr],
+  places: allCities.filter((c) => c.cefr === leg.cefr).map((c) => c.name).join(', '),
+}))
 
 const SPANISH_LEGS: Leg[] = [
   { cefr: 'A1', name: 'Brasil, Paraguai e Uruguai', words: 600, places: 'Sua cidade (ponto de partida), Jericoacoara, Olinda, Brasília, Paraty, Gramado, Assunção, Encarnación, Salto, Punta del Este, Montevidéu e Colônia do Sacramento (fronteira)' },
@@ -38,4 +45,10 @@ const ITALIAN_LEGS: Leg[] = [
   { cefr: 'B2', name: 'Itália', words: 4000, places: 'do Lago de Como à Sicília e à Sardenha, com San Marino no caminho, e o tour final por Roma: Vaticano, Panteão, Piazza Navona, Fontana di Trevi e Coliseu' },
 ]
 
-export const LEGS = byLanguage({ en: ENGLISH_LEGS, es: SPANISH_LEGS, fr: FRENCH_LEGS, it: ITALIAN_LEGS })
+/** The name of a leg on each trip of the English course (📝 Provas shows both). */
+export const LEG_NAMES_BY_TRIP: Record<Trip, Record<string, string>> = {
+  us: Object.fromEntries(ENGLISH_LEGS.map((l) => [l.cefr, l.name])),
+  uk: BRITISH_LEG_NAMES,
+}
+
+export const LEGS = byLanguage({ en: byTrip(ENGLISH_LEGS, BRITISH_LEGS), es: SPANISH_LEGS, fr: FRENCH_LEGS, it: ITALIAN_LEGS })
