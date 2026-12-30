@@ -21,6 +21,7 @@ import { ownsPack } from '../game/shop.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailConquest } from '../components/Achievement.tsx'
 import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
@@ -74,6 +75,7 @@ function Trail() {
         ? <Link className="button free-mode" to="/ditado/livre"><strong>🎧 Treino livre</strong><small>Monte o seu ditado com filtros, como nas Revisões.</small></Link>
         : <span className="button disabled feature-locked free-mode"><strong>🔒 Treino livre</strong><small>Abre ao vencer o Desafio 1 ({STAGES[0].name}).</small></span>}
       <TrailBossCard theme="dictation" />
+      <TrailConquest id="dictation" />
       {STAGES.map((s, i) => {
         const open = isOpen(i)
         const won = beaten(s.id)

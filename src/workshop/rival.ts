@@ -44,10 +44,6 @@ export const rivalWins = (lessons: SchoolLesson[]) => rivalRounds(lessons).filte
 /** ⛽ won from the rival, added to the fuel bonus. */
 export const rivalFuel = (lessons: SchoolLesson[]) => rivalWins(lessons).length * RIVAL_FUEL
 
-/** Badges for the Mural de conquistas. */
-export const rivalBadges = (lessons: SchoolLesson[]) =>
-  rivalWins(lessons).map((r) => ({ id: r.id, text: `${RIVAL.icon} Venceu o ${RIVAL.name}${roundOf(r) > 1 ? ` (${roundOf(r)}ª vez)` : ''}`, at: r.passedAt! }))
-
 const TAUNTS = [
   (w: string) => `Ô motorista! Ainda tropeçando em ${w}? No meu motorhome até o papagaio sabe essas. Duvido você acertar 7 de 10!`,
   (w: string) => `Olha quem voltou… Agora é ${w} que te deixa na mão? Meu motorhome enferrujado anda mais que o seu ${COURSE.name}. Aposta?`,

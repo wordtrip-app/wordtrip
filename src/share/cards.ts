@@ -1,5 +1,6 @@
 // Shareable cards: what each picture says. Kept apart from the drawing so it is easy to test.
 
+import { ACHIEVEMENTS, type MuralItem } from '../game/achievements.ts'
 import { isMasterPack } from '../game/shop.ts'
 import { COURSE } from '../language.ts'
 import { fmtPct } from '../game/score.ts'
@@ -48,6 +49,8 @@ export type ShareArt =
   /** A boss of the Autoescola (or the rival of the Oficina) just beaten. */
   | { kind: 'trailBoss'; picture: string }
   | { kind: 'license'; traveler: ShareTraveler; date: Date }
+  /** A conquest of the Mural, as a stamp; `sign` = the learner's reward, written on the present's sign. */
+  | { kind: 'conquest'; picture: string; mark: string; date: Date; sign?: string }
   | { kind: 'leg'; map: string; cefr: string }
   | { kind: 'week'; scene: string; traveler: ShareTraveler; city: string }
   | { kind: 'duel'; traveler: ShareTraveler }
@@ -126,7 +129,7 @@ export function weeklyCard(w: WeekSummary): ShareCard {
   }
 }
 
-export type Achievement = 'license' | 'sharp-ear' | 'leg'
+export type Achievement = 'license' | 'leg'
 
 export function achievementCard(kind: Achievement, legName?: string): ShareCard {
   if (kind === 'license') {
@@ -137,19 +140,26 @@ export function achievementCard(kind: Achievement, legName?: string): ShareCard 
       file: 'wordtrip-cnh',
     }
   }
-  if (kind === 'sharp-ear') {
-    return {
-      emoji: '👂', eyebrow: 'Conquista', title: 'Ouvido afiado!',
-      lines: ['Venci o Guarda Orelhão na Trilha de IPA.', `Conheço todos os sons do ${COURSE.name}.`],
-      text: `👂 Ganhei o selo Ouvido afiado no WordTrip: conheço todos os sons do ${COURSE.name}! ${APP_URL}`,
-      file: 'wordtrip-ouvido-afiado',
-    }
-  }
   return {
     emoji: '🛣️', eyebrow: 'Conquista', title: `Trecho concluído: ${legName ?? ''}`,
     lines: ['Passei na aduana do trecho.', `Mais um pedaço da viagem até ${COURSE.destination}!`],
     text: `🛣️ Terminei o trecho ${legName ?? ''} no WordTrip e passei na aduana! ${APP_URL}`,
     file: `wordtrip-trecho-${slug(legName ?? 'trecho')}`,
+  }
+}
+
+/** A conquest of the Mural de conquistas. `picture` = its drawing. */
+export function conquestCard(item: Pick<MuralItem, 'id' | 'name' | 'about' | 'at' | 'mark' | 'sign'>, picture: string | null = null): ShareCard {
+  const { icon, title } = ACHIEVEMENTS[item.id]
+  return {
+    emoji: icon,
+    eyebrow: 'Conquista',
+    title,
+    // Without the present's sign, the reward goes in words.
+    lines: [...(item.sign && !picture ? [item.sign] : []), item.about],
+    text: `${icon} ${title} ${item.sign ? `${item.sign}. ` : ''}${item.about} Sigo de motorhome até ${COURSE.destination}, aprendendo ${COURSE.name} com o WordTrip. Bora junto? ${APP_URL}`,
+    file: `wordtrip-conquista-${slug(item.name).slice(0, 40)}`,
+    ...(picture ? { art: { kind: 'conquest' as const, picture, mark: item.mark, date: item.at, ...(item.sign ? { sign: item.sign } : {}) } } : {}),
   }
 }
 

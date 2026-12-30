@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailConquest } from '../components/Achievement.tsx'
 import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import FavoriteRow from '../components/FavoriteRow.tsx'
@@ -60,6 +61,7 @@ function Trail() {
       <MoreText>Oito verbos que servem para quase tudo. Cada desafio traz os outros sentidos do verbo e {isEnglish ? 'os phrasal verbs' : 'as expressões'} mais comuns. As palavras entram na sua revisão, como as dos pacotes, e o {BOSS_NAME} aparece quando você já viu todas.
       </MoreText>
       <TrailBossCard theme="wildcards" />
+      <TrailConquest id="wildcards" />
       {wildcards.map((c, i) => {
         const open = challengeOpen(i, beaten)
         const won = beaten(c.id)

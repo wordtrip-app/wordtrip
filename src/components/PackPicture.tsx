@@ -1,10 +1,12 @@
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { useDevMode } from '../dev.ts'
+import { dictationPackSlug, type DictationPack } from '../dictation/packs.ts'
 import type { ShareCard } from '../share/cards.ts'
 import ImagePopup from './ImagePopup.tsx'
 import { StampMark } from './Postcard.tsx'
 import ShareButton from './ShareButton.tsx'
-import { deckPicture, packBossPicture, packPicture } from './pictures.ts'
+import { deckPicture, dictationPicture, packBossPicture, packPicture } from './pictures.ts'
 
 // The pictures of the shop packs (developer mode until the illustrated map is released): the
 // pack's scene in a circle, grey until the pack is bought and with a green ring once its
@@ -22,6 +24,19 @@ export function PackCircle({ packId, name, look, big = false, deck = false }: { 
     <>
       <button type="button" className={`round-photo pack-circle ${look} ${big ? 'big' : ''}`} style={{ backgroundImage: `url(${src})` }}
         aria-label={`Imagem do pacote ${name}`} onClick={() => setOpen(true)} />
+      {open && <ImagePopup src={src} grey={look === 'shelf'} onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
+/** A themed dictation of the shop: its picture in the same circle (developer mode), or its emoji while it isn't drawn. */
+export function DictationIcon({ pack, look }: { pack: DictationPack; look: PackLook }) {
+  const [open, setOpen] = useState(false)
+  const src = useDevMode() ? dictationPicture(dictationPackSlug(pack)) : null
+  if (!src) return <span className="pack-icon" aria-hidden="true">{pack.icon}</span>
+  return (
+    <>
+      <button type="button" className={`round-photo pack-circle ${look}`} style={{ backgroundImage: `url(${src})` }} aria-label={`Imagem do ditado ${pack.name}`} onClick={() => setOpen(true)} />
       {open && <ImagePopup src={src} grey={look === 'shelf'} onClose={() => setOpen(false)} />}
     </>
   )

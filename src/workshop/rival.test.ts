@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db, type SchoolLesson } from '../db/db.ts'
-import { RIVAL_FUEL, rivalBadges, rivalChallenge, rivalFuel, taunt } from './rival.ts'
+import { RIVAL_FUEL, rivalChallenge, rivalFuel, taunt } from './rival.ts'
 import { saveRival, startRival } from './rivalStore.ts'
 
 const now = new Date('2026-12-01T12:00:00Z')
@@ -24,7 +24,6 @@ describe('rivalChallenge', () => {
     expect(rivalChallenge([won], [repaired([...ids(10), ...ids(9, 50)])])).toBeNull()
     expect(rivalChallenge([won], [repaired([...ids(10), ...ids(10, 50)])])).toMatchObject({ round: 2, started: false })
     expect(rivalFuel([won])).toBe(RIVAL_FUEL)
-    expect(rivalBadges([won])[0].text).toContain('Zé Ferrugem')
   })
 
   it('names three words in the taunt', () => {

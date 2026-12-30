@@ -41,7 +41,7 @@
 | `detours` | auto | desvios antigos (texto importado), 🛣️ Passeios (`trip`: `leftovers` = 📋 Sobras ainda não completadas, `draft` = rascunho da tela de escolha), baralhos do 🧤 Porta-luvas (`deck`: prateleira, `tripId` do Passeio, `from` = quem enviou um baralho recebido, tentativas do mini chefão, `draft` = rascunho com as palavras escolhidas) e músicas do 📻 Rádio (`song`: artista, gênero, versos, tentativas do mini chefão, melhor % do Complete a letra e do Ditado dos versos; `draft` = rascunho da tela de escolha, sem cards) |
 | `ipaCards` / `ipaReviews` | som / auto | FSRS de cada som e respostas do treino de IPA |
 | `numberCards` | `num:<nível>:<item>` | FSRS dos cards da trilha dos números |
-| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), `whoami:<carta>` (melhor marca de 0 a 10 em `best` e `playedAt`), aulas da Autoescola |
+| `schoolLessons` | id | recorde de aulas e mini chefões: `ipa:*`, `dict:*`, `num:*`, `dir:*`, `gram:*`, `wild:<desafio>` (🃏 Palavras-coringa), `rival:N`, `badge:<trilha>` (conquista do Mural, com a data em `passedAt`), `boost:<assunto>` (rodada de treino com 80%+ que zera o 🩺 Reforço sob medida), `whoami:<carta>` (melhor marca de 0 a 10 em `best` e `playedAt`), aulas da Autoescola |
 | `practiceLog` | auto | cada resposta de prática: data, trilha (`school`, `ipa`, `grammar`, `numbers`, `dictation`, `workshop`, `rival`, `directions`, `favorites`, `whoami`), detalhe, km |
 | `mnemonics` | senseId | âncora da Oficina |
 | `workshops` | auto | sessões da Oficina (palavras e as produzidas certo) |

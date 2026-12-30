@@ -98,6 +98,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 - ⏸️ **Links externos por assunto de gramática** (vídeos e sites grátis dentro do 🩺 Reforço sob
   medida): adiado em 08/12. Precisam de internet, quebram com o tempo e pedem curadoria; o gerador
   de frases da Gramática já cobre o reforço. Se voltar, só fontes estáveis (British Council, BBC).
+- ⏸️ **Imagens das conquistas e dos ditados temáticos:** 19 desenhos esperando o dono do projeto gerar (nomes em docs/08); até lá aparece o emoji.
 - ✅ **Refazer as imagens no estilo detalhado** ([14-estilo-das-imagens.md](14-estilo-das-imagens.md)), aprovado em
   27/12 para todos os idiomas. Cada idioma só começa quando o dono pedir.
 

@@ -10,8 +10,8 @@ import ShareButton from '../components/ShareButton.tsx'
 import { kmToReach } from '../game/km.ts'
 import { achievementCard } from '../share/cards.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { trailBadges } from '../game/trailBosses.ts'
-import { rivalBadges } from '../workshop/rival.ts'
+import { ACHIEVEMENTS, muralItems } from '../game/achievements.ts'
+import { AchievementFace, MuralGrid } from '../components/Achievement.tsx'
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { TravelerBadge } from '../components/Traveler.tsx'
 import { Link, useLocation } from 'react-router-dom'
@@ -30,7 +30,7 @@ import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { bestPct, medalFor, SILVER_FROM } from '../game/testStats.ts'
-import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, resumableTry, roundBest } from '../game/finalBoss.ts'
+import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, resumableTry, roundBest } from '../game/finalBoss.ts'
 import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, STUDY_AHEAD_LIMIT, routeProgress, studyOpening, type CityProgress, type StudyOpening } from '../game/progress.ts'
@@ -63,7 +63,7 @@ import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 const useMapData = () => useLiveQuery(async () => {
     const [cards, bosses, profile, rewards, lessons, settings] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), db.profile.get('me'), db.rewards.toArray(), db.schoolLessons.toArray(), getSettings()])
     const route = routeCities(profile?.homeCity)
-    return { route, progress: routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses), bosses, profile, rewards, badges: [...trailBadges(lessons), ...rivalBadges(lessons)], now: new Date() }
+    return { route, progress: routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses), bosses, profile, rewards, lessons, now: new Date() }
   })
 
 export default function JourneyMap() {
@@ -108,7 +108,7 @@ function showCity(city: City) {
 function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> }) {
   const { city: target, postcard, stamp } = useRoteiroTarget()
   useScrollToCurrent(target, postcard ?? stamp)
-  const { route, progress, bosses, profile, rewards, badges, now } = data
+  const { route, progress, bosses, profile, rewards, lessons, now } = data
   const locked = Boolean(profile?.level && NEEDS_LICENSE.includes(profile.level) && !hasLicense(bosses))
   const license = bosses.find((b) => b.phaseId === EXAM_ID && b.passed)
   // The first win gives the date (a test taken again later doesn't change it).
@@ -128,9 +128,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const upgrades = upgradesEarned(legs.map((l) => l.stops.map((p) => p.city)), bosses)
   const currentLeg = LEGS.find((l) => l.cefr === route[roadOf(route, bosses).last].cefr) ?? LEGS[0]
   const showAsLocked = (p: CityProgress) => (locked ? { ...p, status: 'ahead' as const, bossReady: false } : p)
-  const claimed = rewards.filter((r) => r.claimedAt)
-  const trophyAt = finalTrophyAt(bosses)
-  const muralCount = claimed.length + badges.length + (trophyAt ? 1 : 0)
+  const mural = muralItems({ lessons, attempts: bosses, rewards, cityName: (id) => route.find((c) => c.phaseId === id)?.name })
   // The traveler beside "está aqui": the drawings in developer mode, the emojis otherwise.
   const travelerMark = !profile ? '' : dev ? <TravelerBadge profile={profile} /> : `${characterIcon(profile.character)}${petIcon(profile.pet)}`
 
@@ -140,7 +138,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       <MapTabs sticky />
       <p className="eyebrow">Trecho {LEGS.indexOf(currentLeg) + 1} · {currentLeg.cefr} · {currentLeg.name}</p>
       <h1 className="page-title">🗺️ Mapa da jornada</h1>
-      {muralCount > 0 && (
+      {mural.length > 0 && (
         <button className="button" onClick={() => { const m = document.getElementById('mural') as HTMLDetailsElement | null; if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth' }) } }}>🏆 Ver o mural de conquistas</button>
       )}
       <MoreText>De {route[0].name === 'Sua cidade' ? 'sua cidade' : route[0].name} até {COURSE.destination}: {route.length} cidades em 4 trechos, um por nível. O chefão da cidade abre quando você já viu todas as palavras, {Math.round(BOSS_READY_SHARE * 100)}% delas estão amarelas ou verdes e pelo menos {Math.round(BOSS_GREEN_SHARE * 100)}% estão verdes. Depois de aberto, ele não fecha mais. A próxima cidade já abre para estudo antes disso: basta ver todas as palavras e deixar {Math.round(BOSS_READY_SHARE * 100)}% amarelas ou verdes. Dá para estudar até {STUDY_AHEAD_LIMIT} cidades à frente do motorhome, e os chefões seguem em ordem. Com 🏆 (70%) a cidade está vencida; com 🥈 (50%) a viagem segue até a Aduana e, com 🥉 (30%), no máximo 2 cidades. O próximo trecho só abre com 🏆 em todas.</MoreText>
@@ -153,7 +151,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       )}
       {license && (
         <div className="card license-badge">
-          <span className="license-icon" aria-hidden="true">🪪</span>
+          <AchievementFace id="license" />
           <div>
             <strong>CNH conquistada!</strong>
             <p className="muted">Aprovado na prova da Autoescola em {license.at.toLocaleDateString('pt-BR')}. A estrada está liberada.</p>
@@ -225,17 +223,13 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         <Link className="button" to="/loja">⛽ Parada no posto</Link>
       </div>
 
-      {muralCount > 0 && (
+      {mural.length > 0 && (
         <details className="card settings-block" id="mural">
-          <summary><h2>🏆 Mural de conquistas ({muralCount})</h2></summary>
-          <MonthGroups
-            items={[
-              ...(trophyAt ? [{ id: 'final', at: trophyAt, node: <>🗝️ <strong>{TROPHY}</strong> <span className="muted">· Chefão Final · {trophyAt.toLocaleDateString('pt-BR')}</span></> }] : []),
-              ...badges.map((b) => ({ id: b.id, at: b.at, node: <>🥇 <strong>{b.text}</strong> <span className="muted">· {b.at.toLocaleDateString('pt-BR')}</span></> })),
-              ...claimed.map((r) => ({ id: r.phaseId, at: r.claimedAt, node: <>🎁 <strong>{r.text}</strong> <span className="muted">· {route.find((c) => c.phaseId === r.phaseId)?.name} · {r.claimedAt?.toLocaleDateString('pt-BR')}</span></> })),
-            ]}
-            dateOf={(m) => m.at}
-            render={(m) => <p key={m.id} className="achievement">{m.node}</p>} />
+          <summary><h2>🏆 Mural de conquistas ({mural.length})</h2></summary>
+          {dev ? <MuralGrid items={mural} /> : (
+            <MonthGroups items={mural} dateOf={(m) => m.at}
+              render={(m) => <p key={m.key} className="achievement">{ACHIEVEMENTS[m.id].icon} <strong>{m.name}</strong> <span className="muted">· {m.about} · {m.at.toLocaleDateString('pt-BR')}</span></p>} />
+          )}
         </details>
       )}
     </section>

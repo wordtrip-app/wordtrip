@@ -1615,6 +1615,19 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .pack-stamp-emoji { display: grid; place-items: center; font-size: 2.4rem; color: initial; }
 .pack-stamp-emoji::before { content: none; }
 .pack-stamps > :nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
+/* 🏆 Mural de conquistas: three stamps in a row; the reward goes on the present's sign (SIGN in components/pictures.ts), only when big. */
+.mural-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin: 10px 0 14px; }
+.mural-grid .pack-stamp { width: 100%; min-width: 0; align-content: start; font: inherit; color: inherit; cursor: pointer; }
+.mural-grid > :nth-child(even) .pack-stamp-img { transform: rotate(2deg); }
+.mural-grid .pack-stamp-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+.pack-stamp-paper.with-sign .stamp-mark { top: -6px; bottom: auto; }
+.pack-stamp-paper.with-sign .pack-stamp-img { position: relative; }
+.gift-sign { display: none; }
+.pack-stamp-big .pack-stamp-paper.with-sign .pack-stamp-img { container-type: inline-size; }
+.pack-stamp-big .gift-sign { position: absolute; left: calc(14px + (100% - 28px) * 0.1); right: calc(14px + (100% - 28px) * 0.1); top: calc(14px + (100% - 28px) * 0.73); height: calc((100% - 28px) * 0.2); display: grid; place-items: center; text-align: center; overflow: hidden; overflow-wrap: anywhere; font-size: 7cqw; font-weight: 800; line-height: 1.08; color: #4a2f17; }
+.pack-stamp-big .gift-sign.long { font-size: 5.2cqw; }
+.pack-stamp-big .gift-sign.longest { font-size: 4.4cqw; }
+.boss-heading { display: flex; align-items: center; gap: 12px; }
 .pack-stamp-name { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 👥 Os personagens: whole bodies on a soft floor, name below. */

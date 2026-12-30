@@ -186,7 +186,9 @@ dois circulinhos no lugar dos emojis.
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
   imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com ‹ anterior / próximo › e 📤 Compartilhar) e 🧲 ímãs de
   geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com ‹ anterior / próximo ›, 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão
-  da lojinha e 🏆 Mural de conquistas (retrátil). No modo desenvolvedor, entre os postais e os selos,
+  da lojinha e 🏆 Mural de conquistas (retrátil, por mês). No modo desenvolvedor, o Mural mostra as conquistas como selos, 3 por linha:
+  imagem, carimbo vinho com a origem (trilha ou cidade) e a data, e o nome embaixo; tocar amplia, com ‹ anterior / próximo › e 📤. A recompensa pessoal é um presente: o
+  app escreve o texto na placa (só na imagem grande e na de compartilhar) e o carimbo sobe para não cobrir a placa. Fora dele, é uma lista de texto. No modo desenvolvedor, entre os postais e os selos,
   o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
 
 **📸 Álbum da viagem** (modo desenvolvedor até o mapa sair; `game/album.ts`, `components/Album.tsx`,

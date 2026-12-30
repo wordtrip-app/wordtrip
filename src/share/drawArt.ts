@@ -1,7 +1,7 @@
 import { APP_URL, type ShareArt, type ShareCard, type ShareTraveler } from './cards.ts'
 import { wrap } from './draw.ts'
 import { COURSE } from '../language.ts'
-import { faceTint, homeCover as cover } from '../components/pictures.ts'
+import { faceTint, homeCover as cover, SIGN } from '../components/pictures.ts'
 import { VEHICLE_ICON } from '../components/vehicleIcon.ts'
 
 // The illustrated share pictures (developer mode until the illustrated map is released): the same
@@ -34,7 +34,7 @@ function picturesOf(art: ShareArt): string[] {
   switch (art.kind) {
     case 'postcard': case 'stamp': return [art.picture, ...(art.boss ? [art.boss.picture] : []), ...own]
     case 'leg': return [art.map]
-    case 'trailBoss': return [art.picture]
+    case 'trailBoss': case 'conquest': return [art.picture]
     case 'week': case 'invite': return [art.scene, ...own]
     case 'caravan': return [art.cover, ...own]
     case 'album': return [art.scene, ...art.figures.map((f) => f.src)]
@@ -226,7 +226,12 @@ function stamp(ctx: Ctx, lines: string[], cx: number, cy: number, round: boolean
   }
   const sizes = round ? [26, 40, 24] : [44, 28]
   let y = round ? -24 : -8
-  lines.forEach((line, i) => { y = text(ctx, line, 0, y, sizes[i], { weight: 900, color }) + (round ? 6 : 0) })
+  lines.forEach((line, i) => {
+    // A long city name gets smaller, so it stays inside the ring.
+    ctx.font = `900 ${sizes[i]}px ${FONT}`
+    const size = round ? Math.min(sizes[i], sizes[i] * 165 / ctx.measureText(line).width) : sizes[i]
+    y = text(ctx, line, 0, y, size, { weight: 900, color, lineHeight: sizes[i] * 1.18 }) + (round ? 6 : 0)
+  })
   ctx.restore()
 }
 
@@ -256,6 +261,28 @@ function postageStamp(ctx: Ctx, img: HTMLImageElement, x: number, y: number, siz
   ctx.rotate(tilt)
   shadow(ctx, true)
   ctx.drawImage(paper, -size / 2, -size / 2)
+  ctx.restore()
+}
+
+/** The reward on the blank sign of the present, centered and as big as it fits (the sign's place is SIGN in pictures.ts). */
+function signText(ctx: Ctx, value: string, x: number, y: number, size: number, tilt: number) {
+  const w = size * (SIGN.right - SIGN.left - 0.06)
+  const h = size * (SIGN.bottom - SIGN.top - 0.03)
+  let font = 58
+  let lines: string[] = []
+  for (; font >= 18; font -= 2) {
+    ctx.font = `800 ${font}px ${FONT}`
+    lines = wrap(ctx, value, w)
+    if (lines.length * font * 1.08 <= h && lines.every((l) => ctx.measureText(l).width <= w)) break
+  }
+  ctx.save()
+  ctx.translate(x + size / 2, y + size / 2)
+  ctx.rotate(tilt)
+  ctx.fillStyle = '#4a2f17'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  const middle = size * ((SIGN.top + SIGN.bottom) / 2 - 0.5)
+  lines.forEach((line, i) => ctx.fillText(line, 0, middle + (i - (lines.length - 1) / 2) * font * 1.08, w))
   ctx.restore()
 }
 
@@ -298,6 +325,19 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
       y = text(ctx, card.title, W / 2, y + 32, 64, { weight: 800, width: 940 })
       y = text(ctx, card.lines[0], W / 2, y + 6, 40, { width: 900 })
       text(ctx, card.lines[1], W / 2, y + 6, 34, { color: MUTED })
+      break
+    }
+    case 'conquest': {
+      const [x, y0, size, tilt] = [170, 125, 740, -0.03]
+      postageStamp(ctx, p[art.picture], x, y0, size, tilt)
+      // The picture sits inside the paper's edge (the same inset as in postageStamp).
+      const edge = Math.round(size / 17 * 1.1)
+      if (art.sign) signText(ctx, art.sign, x + edge, y0 + edge, size - edge * 2, tilt)
+      // The rubber stamp keeps away from the sign, which is at the bottom.
+      stamp(ctx, [art.mark, date(art.date), 'WORDTRIP'], 880, art.sign ? 235 : 790, true, 'rgba(120, 30, 30, 0.85)')
+      let y = text(ctx, card.eyebrow.toUpperCase(), W / 2, 945, 32, { weight: 700, color: GREEN })
+      y = text(ctx, card.title, W / 2, y + 32, 64, { weight: 800, width: 940 })
+      text(ctx, card.lines.join(' '), W / 2, y + 6, 36, { color: MUTED, width: 900 })
       break
     }
     case 'license': {
