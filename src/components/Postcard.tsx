@@ -38,12 +38,34 @@ export function StampMark({ date }: { date: Date }) {
   )
 }
 
+/** What is printed on a postcard. */
+export interface PostcardInfo { picture: string; number: number; name: string; landmark: string; date?: Date }
+
+function PostcardSides({ picture, number, name, landmark, date }: PostcardInfo) {
+  return (
+    <>
+      <span className="postcard-img" style={{ backgroundImage: `url(${picture})` }} />
+      <span className="postcard-back">
+        <strong>{name}</strong>Cidade {number} · {landmark}
+        <span className="postcard-lines" aria-hidden="true" />
+        {date && <Postmark date={date} />}
+      </span>
+    </>
+  )
+}
+
+/** The postcard big, inside a popup. */
+export const PostcardBig = (info: PostcardInfo) => <div className="postcard-real"><PostcardSides {...info} /></div>
+
+export const PostcardShare = ({ card }: { card: ShareCard }) => <ShareButton card={card} label="📤 Compartilhar o postal" />
+
 /**
  * A postcard earned by beating a city's boss, stuck on the motorhome: the city's picture on one side,
- * the back with the postmark on the other. A tap shows it bigger, with a button to share it (`share`). Without a picture, the city's icon.
+ * the back with the postmark on the other. A tap shows it bigger, with a button to share it (`share`),
+ * or lets the collection open it among the others (`onOpen`). Without a picture, the city's icon.
  */
-export default function Postcard({ icon, picture, number, name, landmark, date, share }: {
-  icon: string; picture: string | null; number: number; name: string; landmark: string; date?: Date; share?: ShareCard
+export default function Postcard({ icon, picture, share, onOpen, ...info }: Omit<PostcardInfo, 'picture'> & {
+  icon: string; picture: string | null; share?: ShareCard; onOpen?: () => void
 }) {
   const [big, setBig] = useState(false)
   // Without a picture (outside developer mode, until the illustrated map is released): the classic card.
@@ -51,25 +73,17 @@ export default function Postcard({ icon, picture, number, name, landmark, date, 
     <div className="postcard">
       <span className="postcard-icon" aria-hidden="true">{icon}</span>
       <div>
-        <strong>Cartão-postal de {name}</strong>
-        <p className="muted">{landmark}{date && ` · ${date.toLocaleDateString('pt-BR')}`}</p>
+        <strong>Cartão-postal de {info.name}</strong>
+        <p className="muted">{info.landmark}{info.date && ` · ${info.date.toLocaleDateString('pt-BR')}`}</p>
       </div>
     </div>
   )
-  const card = (
-    <button type="button" className="postcard-real" onClick={() => setBig(true)} aria-label={`Cartão-postal de ${name}`}>
-      <span className="postcard-img" style={{ backgroundImage: `url(${picture})` }} />
-      <span className="postcard-back">
-        <strong>{name}</strong>Cidade {number} · {landmark}
-        <span className="postcard-lines" aria-hidden="true" />
-        {date && <Postmark date={date} />}
-      </span>
-    </button>
-  )
   return (
     <>
-      {card}
-      {big && <ImagePopup onClose={() => setBig(false)} actions={share && <ShareButton card={share} label="📤 Compartilhar o postal" />}>{card}</ImagePopup>}
+      <button type="button" className="postcard-real" onClick={onOpen ?? (() => setBig(true))} aria-label={`Cartão-postal de ${info.name}`}>
+        <PostcardSides picture={picture} {...info} />
+      </button>
+      {big && <ImagePopup onClose={() => setBig(false)} actions={share && <PostcardShare card={share} />}><PostcardBig picture={picture} {...info} /></ImagePopup>}
     </>
   )
 }
