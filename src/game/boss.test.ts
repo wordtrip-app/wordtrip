@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { phases } from '../content/index.ts'
 import { citiesA1 as cities } from '../content/en/journey.ts'
 import type { BossAttempt, StudyCard } from '../db/db.ts'
-import { bossPool, makeBossQuestions, nextTryAt, pickBossTalk, ROUND_ONE_QUESTIONS, roundOneWords, talkSenseIds, upgradesEarned } from './boss.ts'
+import { bossPool, makeBossQuestions, nextTryAt, pickBossTalk, ROUND_ONE_QUESTIONS, roundOneWords, senseOfLine, talkSenseIds, upgradesEarned } from './boss.ts'
 import { customsId } from './customs.ts'
 import { unlockedPhaseIds } from './progress.ts'
 
@@ -68,6 +68,28 @@ describe('conversation boss', () => {
     const costaRica = phases.find((p) => p.id === 'en:b1:01')!
     const missed = costaRica.bossTalks![0].turns.filter((t) => t.answer === 'lava' || t.answer === 'preserves' || (t.speaker === 'you' && !t.answer))
     expect(sensesForMissedLines(costaRica, missed).map((s) => s.lemma).sort()).toEqual(['lava', 'preserve'])
+  })
+})
+
+describe('words with the same written form', () => {
+  const [base] = phases[0].senses
+  const word = (id: string, lemma: string, answer: string, ...texts: string[]) =>
+    ({ ...base, id, lemma, examples: texts.map((text) => ({ text, answer, pt: '' })) })
+  const city = {
+    ...phases[0],
+    senses: [word('verb', 'influenzare', 'influenza', 'La musica ____ i giovani.'), word('noun', 'influenza', 'influenza', "Si vede l'____ italiana.")],
+    phrases: [word('phrase', 'Under the influence', 'influenza', "Sotto l'____ della luna.")],
+  }
+  const line = (text: string, answer = 'influenza') => senseOfLine(city, { speaker: 'you', text, pt: '', answer })?.id
+
+  it('takes the word whose sentence the line repeats', () => {
+    expect(line("Tre? Qui l'____ italiana si vede.")).toBe('noun')
+    expect(line('Il clima ____ i giovani!')).toBe('verb')
+    expect(line("Siamo sotto l'____ della luna.")).toBe('phrase')
+  })
+  it('takes the first one when nothing tells them apart, and none for another word', () => {
+    expect(line('____?')).toBe('verb')
+    expect(line('____?', 'gelato')).toBeUndefined()
   })
 })
 

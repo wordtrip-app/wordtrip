@@ -274,6 +274,11 @@ describe('Italian conversations', () => {
       expect(senseOfLine(p, t), t.text).toBeDefined()
     }
   })
+  it('sends the noun of a missed line to review, not the verb with the same form', () => {
+    const asmara = phases.find((p) => p.id === 'it:b1:02')!
+    const line = asmara.bossTalks!.flatMap((d) => d.turns).find((t) => t.answer === 'influenza')!
+    expect(senseOfLine(asmara, line)?.id).toBe('it:influenza:n:1')
+  })
   it('gives every conversation an id of its own', () => {
     const ids = talkative.flatMap((p) => p.dialogues!.map((d) => d.id))
     expect(new Set(ids).size).toBe(ids.length)

@@ -123,8 +123,10 @@ do inglês ([08-conteudo.md](08-conteudo.md)): `why(ideia, block?)`, num arquivo
 ### Frases, mini-diálogos e conversas do chefão
 
 Igual ao inglês (ver [08-conteudo.md](08-conteudo.md)): cidades 22 a 24 (fim do A2) têm 5 frases do dia a dia; **toda cidade
-do B1 tem 10 frases, 3 mini-diálogos e 3 conversas do chefão**. Por isso, a partir da cidade 25 o chefão é uma
-conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho (Veracruz) tem conversas mais longas.
+do B1 tem 10 frases, 3 mini-diálogos e 3 conversas do chefão**. A partir da cidade 25 o chefão tem
+2 rounds, cada um valendo metade da nota: 14 palavras escritas e uma dessas conversas (regra em
+[03-jogo-e-progresso.md](03-jogo-e-progresso.md), "Chefão do B1 em diante"). Até a 24 e nas Aduanas, a prova é só
+escrita. A última cidade do trecho (Veracruz) tem conversas mais longas.
 
 - **Ids:** `es:phr:<frase>` (cada frase só em uma cidade) e `es:dlg:<cidade-cena>`.
 - **Lacuna:** é sempre uma palavra da lição da cidade, e a fala repete pelo menos 3 palavras seguidas de uma
@@ -133,6 +135,8 @@ conversa; prova escrita, só até a 24 e nas Aduanas. A última cidade do trecho
   tempo que faça sentido).
 - **B2 (cidades 51 a 80), desde o começo:** cerca de 15 expressões, 1 diálogo longo e 2 conversas de
   argumentação por cidade (3 na última).
+- **Em cidade nova, as conversas do chefão não repetem palavras entre elas:** assim os 2 rounds passam por mais
+  palavras da cidade em poucas tentativas. Nas 56 cidades prontas, 26 têm de 1 a 4 palavras em mais de uma conversa.
 
 ### Como adicionar uma cidade
 

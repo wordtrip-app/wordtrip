@@ -140,12 +140,33 @@ export function sensesForMissedLines(phase: Phase, missed: DialogueTurn[]): Sens
   return [...found.values()]
 }
 
-/** The city word (or phrase) a line's blank practices, if any. */
+/**
+ * The city word (or phrase) a line's blank practices, if any. When several share the written form
+ * (Italian "influenza" is a noun and a form of "influenzare"), it is the one whose example has the
+ * most words in common around the blank, since the lines repeat the sentences of the lesson.
+ */
 export function senseOfLine(phase: Phase, t: DialogueTurn): Sense | undefined {
   const answer = t.answer?.toLowerCase()
   if (!answer) return undefined
   const words = [...phase.senses, ...(phase.phrases ?? [])].map(originalOf)
-  return words.find((s) => s.lemma.toLowerCase() === answer || s.examples.some((e) => e.answer.toLowerCase() === answer))
+  const sameForm = words.filter((s) => s.lemma.toLowerCase() === answer || s.examples.some((e) => e.answer.toLowerCase() === answer))
+  if (sameForm.length < 2) return sameForm[0]
+  const closeness = (s: Sense) =>
+    Math.max(-1, ...s.examples.filter((e) => e.answer.toLowerCase() === answer).map((e) => sharedAroundBlank(t.text, e.text)))
+  return sameForm.reduce((best, s) => (closeness(s) > closeness(best) ? s : best))
+}
+
+/** How many words in a row two sentences share on each side of their blanks (`____`). */
+function sharedAroundBlank(a: string, b: string): number {
+  const sides = (text: string) => {
+    const [before, after = ''] = text.toLowerCase().split('____').map((side) => side.match(/[\p{L}\p{M}\d'’-]+/gu) ?? [])
+    return [[...before].reverse(), [...after]]
+  }
+  const sidesOfB = sides(b)
+  return sides(a).reduce((sum, side, i) => {
+    const firstDifferent = side.findIndex((word, j) => word !== sidesOfB[i][j])
+    return sum + (firstDifferent < 0 ? side.length : firstDifferent)
+  }, 0)
 }
 
 /**

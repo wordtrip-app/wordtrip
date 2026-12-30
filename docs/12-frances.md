@@ -59,10 +59,14 @@ lojinha, a Autoescola, o Painel do motorhome, o jogo Qui suis-je ? e o dicionár
 - **Frases do dia a dia** (`phrases`, 5 em cada uma das três últimas cidades do A2, 22 a 24, 10 em cada cidade do B1 e 15 expressões em cada cidade do B2, como nos outros cursos): `frenchPhrase('A2')`,
   id `fr:phr:<frase>`, uma frase com lacuna e 3 opções erradas escritas à mão. A resposta é sempre uma palavra da frase.
 - **Conversas** (como nos outros cursos): em cada cidade do B1, 3 mini-diálogos na lição (`dialogues`, com `frenchDialogue`, id
-  próprio que nunca muda) e 3 conversas de chefão (`bossTalks`, sorteadas na prova, com pelo menos 8 falas suas). Em cada cidade
+  próprio que nunca muda) e 3 conversas de chefão (`bossTalks`, com pelo menos 8 falas suas). Em cada cidade
   do B2, 1 diálogo longo e 2 conversas de argumentação (3 na Torre Eiffel), com pelo menos 10 falas suas. Cerca de metade
   das suas falas repete, com lacuna, uma frase de exemplo da cidade, e assim vale a revisão daquela palavra; as outras são frases
   inteiras, com 3 opções erradas escritas à mão.
+- **Chefão do B1 e do B2:** 2 rounds, metade da nota cada, como nos outros cursos ([03-jogo-e-progresso.md](03-jogo-e-progresso.md),
+  "Chefão do B1 em diante"): 14 palavras escritas e depois uma das conversas de chefão da cidade. Por isso, cidade nova ou
+  reescrita mantém 50 palavras, 3 conversas no B1 e 2 no B2, **sem repetir palavras da cidade entre as conversas do chefão**.
+  Em 13 das 56 cidades prontas (11 do B1, Valensole e Chambord), de 1 a 3 palavras ou frases aparecem em mais de uma conversa.
 - **💬 Explicação** (`explanation`, obrigatória, no lugar da `note`): retrátil próprio logo abaixo do Significado
   (`ExplanationFold.tsx`), fora de "Mais sobre a palavra". Começa fechado e lembra a escolha no aparelho (o próximo card vem como o último ficou). Formato:
   - `lead`: uma ou duas frases com o essencial, para quem parte do zero;
