@@ -94,6 +94,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
 
 ## 🧭 Direções (`src/directions/`)
 
+- No roteiro britânico, as palavras e os caminhos são os de lá ([15-roteiro-britanico.md](15-roteiro-britanico.md)).
 - 5 desafios, todos prontos: 🧭 As palavras do caminho, 🏢 Em lugares fechados, 🚶 Na rua, 🚕 No
   transporte e 🛰️ GPS e instruções longas.
 - Cada desafio tem o seu mapinha (`map`: lugares + linhas). O 1º é um bairro (`TOWN`); o 2º é o
@@ -126,7 +127,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
 - Jogo de adivinhar no estilo Perfil. Peça do painel (`whoami`): aparece trancada com a CNH e abre
   ao passar na 🛂 Aduana do B1 (`customs:B1`).
 - 6 baralhos de 30 cartas (`DECKS`), dos temas mais fáceis para o mais difícil: 🍔 Comida, 🛋️ Objetos
-  de casa, 👩‍⚕️ Profissões, 🎬 Filmes e séries, 💼 Negócios e finanças, 🏞️ Lugares dos EUA, todos prontos. Um baralho sem cartas
+  de casa, 👩‍⚕️ Profissões, 🎬 Filmes e séries, 💼 Negócios e finanças, 🏞️ Lugares dos EUA (no roteiro britânico, 🏰 Lugares do mundo britânico), todos prontos. Um baralho sem cartas
   mostraria 🚧 Em breve (o código ainda aceita isso, para baralhos futuros).
 - **Desbloqueio:** Comida é o presente da Aduana do B1. Vencer o chefão das cidades 56, 62,
   68, 74 e 80 (`CHOICE_MILESTONES`) dá **mais um baralho** (`settings.whoAmIDecks`),

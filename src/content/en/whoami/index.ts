@@ -1,8 +1,10 @@
 import type { WhoAmIDeck } from '../../../whoami/game.ts'
-import { byLanguage } from '../../../language.ts'
+import { byLanguage, byTrip, isEnglish } from '../../../language.ts'
 import { SPANISH_DECKS } from '../../es/whoami/index.ts'
 import { FRENCH_DECKS } from '../../fr/whoami/index.ts'
 import { ITALIAN_DECKS } from '../../it/whoami/index.ts'
+import { inBritishClues } from '../uk/whoami/clues.ts'
+import { BRITISH_PLACES } from '../uk/whoami/places.ts'
 import { BUSINESS } from './business.ts'
 import { FOOD } from './food.ts'
 import { HOME } from './home.ts'
@@ -23,8 +25,16 @@ const ENGLISH_DECKS: WhoAmIDeck[] = [
   { id: 'places', icon: '🏞️', name: 'Lugares dos EUA', kind: 'I am a place.', about: 'Parques, cidades, monumentos e paisagens famosas dos Estados Unidos, com pistas em inglês sobre história e geografia.', cards: PLACES },
 ]
 
+/** On the 🎡 British trip: the same decks in British English, and Lugares with the places of that world. */
+const BRITISH_DECKS: WhoAmIDeck[] = ENGLISH_DECKS.map((d) => d.id === 'places'
+  ? { ...d, icon: '🏰', name: 'Lugares do mundo britânico', about: 'Castelos, montanhas, estádios e paisagens famosas do Reino Unido à Austrália, com pistas em inglês sobre história e geografia.', cards: BRITISH_PLACES }
+  : inBritishClues(d))
+
+/** The decks of the 🎡/🗽 trip the learner is not on: a picture they gave to one of those cards still belongs here. */
+export const OTHER_TRIP_DECKS: WhoAmIDeck[] = isEnglish ? byTrip(BRITISH_DECKS, ENGLISH_DECKS) : []
+
 /** The six decks of the language being studied. */
-export const DECKS = byLanguage({ en: ENGLISH_DECKS, es: SPANISH_DECKS, fr: FRENCH_DECKS, it: ITALIAN_DECKS })
+export const DECKS = byLanguage({ en: byTrip(ENGLISH_DECKS, BRITISH_DECKS), es: SPANISH_DECKS, fr: FRENCH_DECKS, it: ITALIAN_DECKS })
 
 /** A deck of the map or of the shop, by id. */
 export const deckById = (id: string) => DECKS.find((d) => d.id === id) ?? SHOP_DECKS.find((d) => d.id === id)

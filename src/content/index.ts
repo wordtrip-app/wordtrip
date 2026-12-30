@@ -55,6 +55,13 @@ for (const pack of packs) {
     packBySense.set(s.id, pack)
   }
 }
+// The words only the other trip's version of a pack has: studied over there, they come back here too.
+for (const pack of course.otherTrip?.packs ?? []) {
+  for (const s of pack.senses.filter((x) => !senseById.has(x.id))) {
+    senseById.set(s.id, s)
+    packBySense.set(s.id, packs.find((p) => p.id === pack.id) ?? pack)
+  }
+}
 
 // 🃏 Palavras-coringa (Autoescola): studied and reviewed like pack words, off the route.
 // The verb's senses that live on the route or in a pack join the challenge (same card) and get

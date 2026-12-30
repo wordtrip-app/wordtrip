@@ -3,10 +3,11 @@
 // and the traveler taps the place they lead to on a little map. A mini boss mixes both (70%).
 // Like the other Autoescola trails, a challenge opens with the mini boss before it, not with the map.
 
-import { byLanguage } from '../language.ts'
+import { byLanguage, byTrip } from '../language.ts'
 import { SPANISH_CHALLENGES } from './es/trail.ts'
 import { FRENCH_CHALLENGES } from './fr/trail.ts'
 import { ITALIAN_CHALLENGES } from './it/trail.ts'
+import { inBritain } from './uk/trail.ts'
 
 export interface DirectionWord {
   en: string
@@ -390,7 +391,7 @@ const translated = (texts: typeof SPANISH_CHALLENGES | typeof FRENCH_CHALLENGES 
 }
 
 export const CHALLENGES = byLanguage({
-  en: () => ENGLISH_CHALLENGES, es: () => ENGLISH_CHALLENGES.map(translated(SPANISH_CHALLENGES, 'SALIDA')), fr: () => ENGLISH_CHALLENGES.map(translated(FRENCH_CHALLENGES, 'SORTIE')),
+  en: () => byTrip(ENGLISH_CHALLENGES, ENGLISH_CHALLENGES.map(inBritain)), es: () => ENGLISH_CHALLENGES.map(translated(SPANISH_CHALLENGES, 'SALIDA')), fr: () => ENGLISH_CHALLENGES.map(translated(FRENCH_CHALLENGES, 'SORTIE')),
   it: () => ENGLISH_CHALLENGES.map(translated(ITALIAN_CHALLENGES, 'USCITA')),
 })()
 
