@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { packs } from '../content/index.ts'
 import { SHOP_DECKS } from '../content/en/whoami/shop.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
-import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, PACK_PICTURES, DECK_PICTURES, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
+import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, PACK_PICTURES, COURSE_PACKS, DECK_PICTURES, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
 import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
 
@@ -199,19 +199,21 @@ describe('grey maps and where a map opens', () => {
 })
 
 describe('shop pack pictures', () => {
-  it('lists exactly the packs drawn in public/mapa/pacotes, each with its mini-boss portrait', () => {
-    const files = Object.keys(import.meta.glob('../../public/mapa/pacotes/*.webp')).map((path) => path.split('/').pop()!)
-    const drawn = files.filter((f) => f.endsWith('.webp') && !f.endsWith('-chefao.webp')).map((f) => f.replace('.webp', '')).sort()
-    expect([...PACK_PICTURES].sort()).toEqual(drawn)
+  it('lists exactly the packs drawn in public/mapa/v2/pacotes, each with its mini-boss portrait', () => {
+    const files = Object.keys(import.meta.glob('../../public/mapa/v2/pacotes/**/*.webp')).map((path) => path.split('/pacotes/')[1])
+    const drawn = files.filter((f) => !f.endsWith('-chefao.webp')).map((f) => f.replace('.webp', '')).sort()
+    const listed = PACK_PICTURES.flatMap((p) => (COURSE_PACKS.includes(p) ? ['en', 'es', 'fr', 'it'].map((l) => `${l}/${p}`) : [p]))
+    expect(listed.sort()).toEqual(drawn)
     for (const p of drawn) expect(files).toContain(`${p}-chefao.webp`)
     // Every listed picture belongs to a published pack.
     const slugs = packs.map((p) => p.id.replace(/^[a-z]+:pack:/, ''))
     for (const p of PACK_PICTURES) expect(slugs).toContain(p)
   })
 
-  it('keeps the drawings about the US out of the Spanish packs with another subject', () => {
-    expect([packPicture('es:pack:school-2'), packBossPicture('es:pack:politics-1')]).toEqual([null, null])
-    expect([packPicture('en:pack:school-2'), packPicture('es:pack:school-1')]).not.toContain(null)
+  it('gives each course its own drawing in the packs with another subject', () => {
+    expect(packPicture('es:pack:school-2')).toMatch(/v2\/pacotes\/es\/school-2\.webp$/)
+    expect(packBossPicture('it:pack:politics-1')).toMatch(/v2\/pacotes\/it\/politics-1-chefao\.webp$/)
+    expect(packPicture('es:pack:school-1')).toMatch(/v2\/pacotes\/school-1\.webp$/)
   })
 
   it('lists exactly the shop decks drawn in public/mapa/v2/baralhos', () => {

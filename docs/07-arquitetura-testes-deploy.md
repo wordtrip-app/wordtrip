@@ -86,12 +86,12 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
   `index.html` mostra sozinho "🛠️ O WordTrip não abriu" com o mesmo botão, em JavaScript puro.
 - Manifesto em português, `start_url` e `scope` iguais ao `base` (`/wordtrip/`, ou a variável
   `BASE_PATH`). Ícones em `public/icons/` (alfinete de mapa com o motorhome, gerados de uma imagem 2048 px) e `public/favicon.png`.
-- Imagens do 🗺️ Mapa ilustrado em `public/mapa/` (webp: mapas, `cidades/NN.webp`,
-  `chefoes/NN.webp`, `chefoes/aduana-a1.webp`…, `chefoes/tio-sam.webp`, retratos e cartões
-  480×480; as do espanhol em `public/mapa/es/`, com os mesmos nomes de pasta). O estilo novo (docs/14) fica em `public/mapa/v2/`: personagens, capas, baralhos,
+- Imagens do 🗺️ Mapa ilustrado em `public/mapa/` (webp: os mapas e, em `public/mapa/es/`, as cidades e os chefões do espanhol). O estilo novo (docs/14) fica em
+  `public/mapa/v2/`: a rota US (`cidades/NN.webp`, `chefoes/NN.webp`, `chefoes/aduana-a1.webp`…, `chefoes/tio-sam.webp`, 480×480),
+  pacotes da lojinha (com pastas por idioma para `COURSE_PACKS`), personagens, capas, baralhos,
   porta-luvas, álbum e cenários, mais uma pasta por idioma (`en/`, `es/`, `fr/`, `it/`) com capa do Início, faixa do mapa, foto
-  de família e veículo no alfinete. Cidade ou chefão da rota US já refeito entra na lista `REDRAWN` de
-  `components/pictures.ts`; o teste ao lado confere se cada arquivo existe. O ícone 3D do veículo de cada idioma é
+  de família e veículo no alfinete. O teste ao lado de
+  `components/pictures.ts` confere se cada arquivo existe. O ícone 3D do veículo de cada idioma é
   `src/assets/vehicle-<idioma>.webp`. As imagens ilustradas ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` na
   primeira vez que aparecem (`runtimeCaching`, CacheFirst). Por isso **imagem alterada ganha nome
   novo** (ex.: `b1b-v2.webp`): com o mesmo nome, o celular continua mostrando a antiga do cache.

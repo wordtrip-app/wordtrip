@@ -58,6 +58,9 @@ describe('Final Boss (🏆 Chefão Final)', () => {
     // Its first half is not a score yet: showing it would spoil the result.
     expect(roundBest(1, [paused])).toBeUndefined()
     expect(roundState(round1, [customsB2, paused], true, now).kind).toBe('resume')
+    // Developer mode opens every round, but a paused one is still resumed.
+    expect(roundState(round1, [paused], false, now, true).kind).toBe('resume')
+    expect(roundState(round1, [], false, now, true)).toEqual({ kind: 'open', triesLeft: null })
     expect(resumableTry(1, [{ ...paused, at: hours(-25) }], now)).toBeUndefined()
     expect(resumableTry(1, [{ ...paused, paused: false }], now)).toBeUndefined()
   })

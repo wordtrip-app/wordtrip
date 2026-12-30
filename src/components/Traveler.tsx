@@ -6,15 +6,15 @@ import ImagePopup from './ImagePopup.tsx'
 import { photoToDataUrl } from './photo.ts'
 
 // The illustrated traveler and pet (developer mode until the illustrated map is released): the
-// Home profile picture, the scene it opens and the sheet where the traveler puts their own photos (shown only on the Home).
+// Home profile picture, the scene it opens and the sheet where the traveler puts their own photos (shown on the Home and in the roteiro).
 
-/** The traveler and the pet in two tiny circles, for a line of text (the roteiro's "está aqui"). */
+/** The traveler and the pet (or the learner's own photos) in two tiny circles, for a line of text (the roteiro's "está aqui"). */
 export function TravelerBadge({ profile }: { profile: Profile }) {
   const pet = mainPetOf(profile)
   return (
     <span className="traveler-badge" aria-hidden="true">
-      <img src={travelerPicture(travelerOf(profile), true)} style={{ background: faceTint(travelerPicture(travelerOf(profile))) }} alt="" />
-      {pet && <img src={petPicture(pet.file, true)} style={{ background: faceTint(pet.file) }} alt="" />}
+      <img src={profile.photo ?? travelerPicture(travelerOf(profile), true)} style={{ background: faceTint(travelerPicture(travelerOf(profile))) }} alt="" />
+      {pet && <img src={profile.petPhoto ?? petPicture(pet.file, true)} style={{ background: faceTint(pet.file) }} alt="" />}
     </span>
   )
 }
@@ -69,7 +69,7 @@ function TravelerScene({ profile, onPhotos, onClose }: { profile: Profile; onPho
   )
 }
 
-/** The traveler's own photo and the pet's, for the Home profile picture only. */
+/** The traveler's own photo and the pet's, for the Home profile picture and the roteiro. */
 function HomePhotos({ profile, onClose }: { profile: Profile; onClose: () => void }) {
   const [error, setError] = useState('')
   const pet = mainPetOf(profile)
@@ -97,7 +97,7 @@ function HomePhotos({ profile, onClose }: { profile: Profile; onClose: () => voi
     <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="card home-photos" onClick={(e) => e.stopPropagation()}>
         <h2>Fotos do Início</h2>
-        <p className="muted">Só aparecem aqui no Início. No resto do app aparece o seu viajante.</p>
+        <p className="muted">Aparecem no Início e no Roteiro, ao lado de “está aqui”. No resto do app aparece o seu viajante.</p>
         <h3>👤 Sua foto</h3>
         {row('photo', travelerPicture(travelerOf(profile), true), 'Usar o viajante')}
         {pet && <><h3>🐾 Foto do pet</h3>{row('petPhoto', petPicture(pet.file, true), 'Usar o desenho')}</>}

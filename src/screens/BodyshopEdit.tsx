@@ -227,16 +227,18 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
           </div>
         </details>
 
-        {problems.length > 0 && <ul className="warning">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
-        <button type="button" className="button" disabled={saving} onClick={() => void saveDraft()}>📝 Salvar rascunho</button>
         <p className="muted small-note" role="status">
           {draftAt ? `📝 Rascunho salvo ${draftAt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}. O card só muda com 💾 Salvar no card.` : 'O rascunho guarda a edição para continuar depois, sem mudar o card.'}
         </p>
-        <button className="primary" disabled={saving} onClick={() => void save()}>💾 Salvar no card</button>
         <TwoStepButton label="↺ Voltar o card inteiro ao original do app" question="Voltar o card inteiro ao original? Tudo o que você mudou nesta página sai. A âncora e a imagem ficam."
           yes="↺ Sim, voltar" onConfirm={() => { setDraft(draftOf(original, undefined)); setEditing(new Set()); setRestored(true) }} />
         {restored && <p className="muted small-note" role="status">↺ Original de volta na página. Toque em 💾 Salvar no card para valer.</p>}
         {saved.row?.editedAt && <SendCorrection text={correctionText(original, saved.row)} />}
+        {problems.length > 0 && <ul className="warning">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+        <div className="sticky-action bodyshop-foot">
+          <button type="button" className="button" disabled={saving} onClick={() => void saveDraft()}>📝 Salvar rascunho</button>
+          <button type="button" className="primary" disabled={saving} onClick={() => void save()}>💾 Salvar no card</button>
+        </div>
       </div>
     </section>
   )

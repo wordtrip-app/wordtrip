@@ -17,7 +17,7 @@ import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
 import { useDevMode } from '../dev.ts'
 import { ROTEIRO } from '../game/practice.ts'
-import { byLanguage, isEnglish } from '../language.ts'
+import { byLanguage } from '../language.ts'
 import { useAllPartsOpen } from '../devSim.ts'
 import { FEATURES, featureStatus, featuresOpenedBy, keepOpen, milestoneText, nextFeature, tripState } from '../game/features.ts'
 import { partsKeptOpen } from '../game/vouchers.ts'
@@ -219,7 +219,7 @@ export default function Home() {
       {trip && (
         <div className="card">
           <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🖌️ Funilaria, 🧤 Porta-luvas, 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças. Segure um botão apertado para mudar a ordem deles.</InfoIcon></h2>
-          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} extra={dev && isEnglish ? [ROTEIRO] : undefined} />
+          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} extra={dev ? [ROTEIRO] : undefined} />
           <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />
         </div>
       )}

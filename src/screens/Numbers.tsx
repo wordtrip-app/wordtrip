@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import MoreText from '../components/MoreText.tsx'
@@ -460,7 +461,7 @@ function Question({ exercise, trail, accent, soundEffects, rate, auto, cardId, o
       ) : (
         <form className="typing" onSubmit={(e) => guard(e, () => submit(typed))}>
           <input
-            autoFocus
+            autoFocus={FOCUS_ANSWER}
             // Times use a 00:00 mask, so the number pad is enough; prices and decimals need "." or ",".
             inputMode={input === 'time' ? 'numeric' : input}
             autoCapitalize="off"

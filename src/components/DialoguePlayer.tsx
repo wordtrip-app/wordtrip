@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from './answerFocus.ts'
 import { useEffect, useRef, useState } from 'react'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import type { Dialogue, DialogueTurn } from '../content/types.ts'
@@ -93,7 +94,7 @@ export default function DialoguePlayer({ dialogue, typing, helpers, accent, soun
               if (looksLikeSlip(typed, translated || hinted === current)) setAskBlank(true)
               else answer(typed)
             }}>
-              <input ref={input} autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
+              <input ref={input} autoFocus={FOCUS_ANSWER} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
                 onChange={(e) => setTyped(e.target.value)} placeholder="Digite a palavra que falta" aria-label="Sua resposta" />
               <button className="primary" type="submit">Responder</button>
             </form>

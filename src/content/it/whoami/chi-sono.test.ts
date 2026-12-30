@@ -60,10 +60,10 @@ describe('Chi sono? content', () => {
     expect(leaks).toEqual([])
   })
 
-  it('keeps the decks in developer mode and leaves out the picture that shows the USA', () => {
+  it('keeps the decks in developer mode and has its own picture of the places deck', () => {
     expect(releasedShopDecks).toEqual([])
     expect(shopDeckItemId('countries-1')).toBe('it:whoami:countries-1')
-    expect(deckPicture(LAST_DECK)).toBeNull()
+    expect(deckPicture(LAST_DECK)).toContain('baralhos/it/places.webp')
     expect(deckPicture('food')).toBeTruthy()
   })
 })

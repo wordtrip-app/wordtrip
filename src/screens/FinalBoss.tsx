@@ -18,7 +18,7 @@ import type { BossQuestion } from '../game/boss.ts'
 import { fmtPct, hasPassed, scorePct } from '../game/score.ts'
 import {
   FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_ROUNDS, FINAL_TRIES_PER_DAY, finalRoundId, finalTrophy, lockedSenses,
-  makeFinalQuestions, pauseAt, resumeQuestions, roundBest, roundGoals, roundSenses, roundState, type FinalRound, type RoundState,
+  makeFinalQuestions, pauseAt, resumeQuestions, resumableTry, roundBest, roundGoals, roundSenses, roundState, type FinalRound, type RoundState,
 } from '../game/finalBoss.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { routeCities } from '../game/route.ts'
@@ -144,7 +144,7 @@ export default function FinalBoss() {
     const senses = roundSenses(round, phases, cefrOf)
     const goals = roundGoals(senses, cards)
     const id = finalRoundId(round.n)
-    const state: RoundState = dev ? { kind: 'open', triesLeft: null } : roundState(round, attempts, goals.met || opened.has(id), now)
+    const state: RoundState = roundState(round, attempts, goals.met || opened.has(id), now, dev)
     return { round, senses, goals, id, state, best: roundBest(round.n, attempts) }
   })
 
@@ -245,8 +245,10 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
   const dev = useDevMode()
   const pct = scorePct(result.correct, result.total)
   const medal = medalFor(pct)
+  const [seenAt] = useState(() => new Date())
   const other = FINAL_ROUNDS.find((r) => r.n !== result.round.n) as FinalRound
   const otherBest = roundBest(other.n, attempts)
+  const otherPaused = resumableTry(other.n, attempts, seenAt)
   const thisBest = Math.max(pct, roundBest(result.round.n, attempts) ?? 0)
   const title = result.trophyNow ? '🏆 Chefão Final vencido!' : `${medal} ${result.passed ? `Round ${result.round.n} vencido!` : `Round ${result.round.n}: ${fmtPct(pct)}`}`
   const goldBoth = thisBest >= 70 && (otherBest ?? 0) >= 70
@@ -256,7 +258,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
       <div className="card">
         <p><strong>{result.correct}</strong> de {result.total} acertos ({fmtPct(pct)}).</p>
         <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">{medal}</span><span>{roundName(result.round)}{pct >= 70 ? ' no ouro' : pct >= FINAL_FREE_FROM ? ' na prata' : ' no bronze'}</span></p>
-        <p>{roundName(other)}: {otherBest !== undefined ? `${medalFor(otherBest)} ${fmtPct(otherBest)}` : 'ainda não feito'}</p>
+        <p>{roundName(other)}: {otherPaused ? `⏸️ pausado em ${otherPaused.answered} de ${otherPaused.total}` : otherBest !== undefined ? `${medalFor(otherBest)} ${fmtPct(otherBest)}` : 'ainda não feito'}</p>
         {result.trophyNow ? (
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>

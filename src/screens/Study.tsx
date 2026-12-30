@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { State } from 'ts-fsrs'
@@ -455,7 +456,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
             }}>
               <input
                 ref={input}
-                autoFocus
+                autoFocus={FOCUS_ANSWER || knownAttempt}
                 autoCapitalize="off"
                 autoCorrect="off"
                 spellCheck={false}
@@ -704,14 +705,10 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
           <p className={`verdict ${correct ? 'ok' : 'wrong'}`}>
             {correct ? `✔ Cena completa! ${right} de ${total} falas certas` : `✘ ${right} de ${total} falas certas`}
           </p>
-          {canSpeak() && (
-            <div className="audio-row">
-              <button onClick={() => speakAll(dialogue.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>
-            </div>
-          )}
           <p className="muted">{correct ? 'A cena volta de tempos em tempos para você refazer.' : 'Revise as falas marcadas: a cena volta logo para você tentar de novo.'}{card.mode === 'choice' ? ' Depois de alguns acertos, as lacunas passam a ser digitadas.' : ''}</p>
           {grade ? <AutoGradeNote grade={grade} input={autoInput} /> : <ScoreSlider selfScore={selfScore} onChange={setSelfScore} score={score} />}
-          <div className="sticky-action">
+          <div className="sticky-action dialogue-foot">
+            {canSpeak() && <button className="button" onClick={() => speakAll(dialogue.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>}
             {updated && answeredAt && <LightChange after={updated} at={answeredAt} />}
             <button className="primary" onClick={next}>Continuar</button>
           </div>

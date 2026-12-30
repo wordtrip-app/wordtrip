@@ -51,6 +51,9 @@ todas foram vistas, começa outra rodada sem repetir a última. O chefão també
 - **Já sei** (só card novo): troca para escrita; se acertar exato sem tradução e sem dica, aplica
   FSRS "Easy" e o card já fica em escrita (conta como digitado certo), com revisão bem mais distante.
 
+**Teclado:** no celular, nenhum campo de resposta (card, mini-diálogo, provas, Oficina, Números, Gramática) ganha o foco
+sozinho, para o teclado não cobrir o card antes da leitura. No computador (mouse), o foco continua (`answerFocus.ts`).
+
 ## 🧪 Avaliação automática (`autoGrade.ts`)
 
 Teste em andamento: chave em Ajustes, **ligada por padrão** (`settings.autoGrade`, indefinido =
@@ -270,8 +273,8 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   nas falas do viajante 🧳 ou se escolhe a palavra da lacuna, ou a fala mais natural entre 3 com
   erros típicos de brasileiro. Começa de escolher; depois de alguns acertos, as lacunas passam a
   ser digitadas (aceitando todas as respostas cadastradas), exceto as marcadas `choiceOnly`.
-  Conta como certa só com todas as falas certas (typo vale). No fim, a tela desce até o resultado, com o botão opcional **Ler
-  conversa inteira 🔊** (nunca começa sozinho).
+  Conta como certa só com todas as falas certas (typo vale). No fim, a tela desce até o resultado, e o botão opcional **Ler
+  conversa inteira 🔊** (nunca começa sozinho) fica preso no rodapé, acima do Continuar.
   No B1, 2 a 3 por cidade, estudados depois das frases; no B2, um diálogo mais longo por cidade.
 - **Passagem da Bíblia** (`kind: 'passage'`, só nos pacotes Bíblia 1 a 5 da lojinha): o card é uma
   passagem de 1 a 3 versículos. No lugar do significado vem a referência (🔊 🐢 📖 John 3:16 · João 3:16, `PassageReference`; 🔊 lê o
