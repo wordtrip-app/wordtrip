@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.276 | 30/12 | #366 | Conteúdo | Modo desenvolvedor: em 11 cidades do francês (B1 e B2), as conversas do chefão não repetem mais palavras entre elas (13 falas novas) |
 | 1.275 | 29/12 | #365 | Conteúdo | Italiano: 23 falas novas nas conversas dos chefões de 18 cidades (17 do B1 e a Piazza Navona), para nenhuma palavra cair em duas conversas da mesma cidade |
 | 1.274 | 29/12 | #364 | Correção | ⚔️ Errar uma fala da conversa com o chefão manda para a revisão a palavra certa, também quando outra da cidade se escreve igual; no resultado, tocar no chefão que espera a prata abre a tela dele |
 | — | 29/12 | #361 | Melhoria | Manual do italiano (`docs/13`): chefão do B1 e do B2 em 2 rounds e a regra das conversas sem palavras repetidas |

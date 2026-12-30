@@ -1184,7 +1184,7 @@ export const phase44: Phase = {
         { speaker: 'them', text: 'Un volcan ? Quelle horreur ! Le travail te reprend.', pt: 'Um vulcão? Que horror! O trabalho está pegando você de novo.' },
         { speaker: 'you', text: "Je suis ____ en vacances. Demain, c'est fini.", answer: 'paresseux', wrong: ['paresseuse', 'paresseuses', 'pareil'], pt: 'Sou preguiçoso nas férias. Amanhã, acabou.' },
         { speaker: 'them', text: 'Alors, encore une heure. Pousse-toi, je viens.', pt: 'Então, mais uma hora. Chegue para lá, vou entrar.' },
-        { speaker: 'you', text: "Un ____ vaut mieux qu'un médicament. Eh, tu es doux !", answer: 'câlin', wrong: ['câlins', 'camion', 'cabine'], pt: 'Um abraço vale mais que um remédio. Ei, você é macio!' },
+        { speaker: 'you', text: 'Viens. Quelle ____ douce !', answer: 'fourrure', wrong: ['fourrures', 'fourchette', 'fourmi'], pt: 'Venha. Que pelo macio!' },
         { speaker: 'them', text: "Ne le dis à personne. J'ai une réputation.", pt: 'Não conte a ninguém. Tenho uma reputação.' },
       ],
     },

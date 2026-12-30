@@ -1177,7 +1177,7 @@ export const phase40: Phase = {
         { speaker: 'them', text: 'Tirez fort... Lâchez ! LÂCHEZ !', pt: 'Puxe com força... Solte! SOLTE!' },
         { speaker: 'you', text: 'Aaah ! Je vole !', pt: 'Aaah! Estou voando!', wrong: ['Aaah ! Je voler !', 'Aaah ! Je vole-moi !', 'Aaah ! Je suis vole !'] },
         { speaker: 'them', text: 'Un ange de plus ! Redescendez doucement.', pt: 'Mais um anjo! Desça devagar.' },
-        { speaker: 'you', text: 'Un ____ de pierre garde la porte. Et moi, je garde le plafond !', answer: 'ange', wrong: ['anges', 'angle', 'âne'], pt: 'Um anjo de pedra guarda a porta. E eu guardo o teto!' },
+        { speaker: 'you', text: "Un oiseau vole dans le ____. Et l'oiseau, c'est moi !", answer: 'dôme', wrong: ['dômes', 'dos', 'drame'], pt: 'Um pássaro voa dentro da cúpula. E o pássaro sou eu!' },
         { speaker: 'them', text: 'Vous avez sonné treize heures. Il est onze heures.', pt: 'O senhor tocou treze horas. São onze.' },
         { speaker: 'you', text: "Pardon ! C'était ma première cloche.", pt: 'Desculpe! Foi o meu primeiro sino.', wrong: ["Pardon ! C'était mon première cloche.", "Pardon ! C'était ma premier cloche.", "Pardon ! C'était ma première poche."] },
         { speaker: 'them', text: 'Toute la ville va déjeuner trop tôt. Merci, mon ami !', pt: 'A cidade inteira vai almoçar cedo demais. Obrigado, meu amigo!' },

@@ -1216,7 +1216,7 @@ export const phase41: Phase = {
         { speaker: 'them', text: 'Voilà ! Regarde, le proprio danse avec les locataires.', pt: 'Pronto! Olhe, o dono está dançando com os inquilinos.' },
         { speaker: 'you', text: 'Incroyable ! Le nouveau ____ joue du tambour.', answer: 'locataire', wrong: ['locataires', 'colocataire', 'secrétaire'], pt: 'Incrível! O novo inquilino toca tambor.' },
         { speaker: 'them', text: 'Ha ha ! Tu vois, la ville se parle enfin.', pt: 'Ha, ha! Está vendo, a cidade enfim conversa.' },
-        { speaker: 'you', text: 'Le ____ a cinquante étages. Et pas une lumière !', answer: 'gratte-ciel', wrong: ['gratte-ciels', 'grotte', 'grand-mère'], pt: 'O arranha-céu tem cinquenta andares. E nenhuma luz!' },
+        { speaker: 'you', text: 'La vie ____ ne dort jamais. Mais ce soir, pas une lumière !', answer: 'urbaine', wrong: ['urbain', 'urbains', 'urbaines'], pt: 'A vida urbana nunca dorme. Mas esta noite, nem uma luz!' },
         { speaker: 'them', text: 'Alors, on voit les étoiles. Même à Abidjan !', pt: 'Então, a gente vê as estrelas. Até em Abidjan!' },
         { speaker: 'you', text: "C'est vrai. J'aimerais que la panne dure.", pt: 'É verdade. Queria que a pane durasse.', wrong: ["C'est vrai. J'aimerai que la panne durer.", "C'est vrai. J'aimerais que le panne dure.", "C'est vrai. J'aimerais la panne que dure."] },
         { speaker: 'them', text: "Zut ! Ça y est, tout s'allume !", pt: 'Droga! Pronto, tudo acendeu!' },

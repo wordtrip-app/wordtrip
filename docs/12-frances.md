@@ -66,7 +66,7 @@ lojinha, a Autoescola, o Painel do motorhome, o jogo Qui suis-je ? e o dicionár
 - **Chefão do B1 e do B2:** 2 rounds, metade da nota cada, como nos outros cursos ([03-jogo-e-progresso.md](03-jogo-e-progresso.md),
   "Chefão do B1 em diante"): 14 palavras escritas e depois uma das conversas de chefão da cidade. Por isso, cidade nova ou
   reescrita mantém 50 palavras, 3 conversas no B1 e 2 no B2, **sem repetir palavras da cidade entre as conversas do chefão**.
-  Em 13 das 56 cidades prontas (11 do B1, Valensole e Chambord), de 1 a 3 palavras ou frases aparecem em mais de uma conversa.
+  As 56 cidades prontas já seguem a regra, e o teste confere.
 - **💬 Explicação** (`explanation`, obrigatória, no lugar da `note`): retrátil próprio logo abaixo do Significado
   (`ExplanationFold.tsx`), fora de "Mais sobre a palavra". Começa fechado e lembra a escolha no aparelho (o próximo card vem como o último ficou). Formato:
   - `lead`: uma ou duas frases com o essencial, para quem parte do zero;

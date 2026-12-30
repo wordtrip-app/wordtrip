@@ -10,7 +10,7 @@ vi.hoisted(() => {
 import { DB_NAME } from '../../db/db.ts'
 import { FrenchDictionary } from '../../dictionary/french.ts'
 import { makeGap } from '../../explorer/explorer.ts'
-import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine } from '../../game/boss.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine, talkSenseIds } from '../../game/boss.ts'
 import { CUSTOMS_QUESTIONS, customsPool } from '../../game/customs.ts'
 import { customsStatus } from '../../game/road.ts'
 import { featuresOpenedBy, tripState } from '../../game/features.ts'
@@ -299,6 +299,10 @@ describe('French conversations', () => {
       expect(lessons.some((l) => said.includes(l)), `"${t.text}" should repeat a sentence of the lesson`).toBe(true)
       expect(senseOfLine(p, t), t.text).toBeDefined()
     }
+  })
+  it.each(talkative.map((p) => [p.city, p] as const))('%s asks each word in a single boss conversation', (_city, p) => {
+    const asked = p.bossTalks!.flatMap((d) => talkSenseIds(p, d))
+    expect(asked.filter((id, i) => asked.indexOf(id) !== i)).toEqual([])
   })
   it('gives every conversation an id of its own', () => {
     const ids = talkative.flatMap((p) => p.dialogues!.map((d) => d.id))

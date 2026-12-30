@@ -1218,7 +1218,7 @@ export const phase46: Phase = {
         { speaker: 'them', text: 'Le tambour de 1835 ! Envolé cette nuit !', pt: 'O tambor de 1835! Sumiu esta noite!' },
         { speaker: 'you', text: 'Volé ? Mais par qui ?', pt: 'Roubado? Mas por quem?', wrong: ['Volée ? Mais par quoi ?', 'Voler ? Mais par qui ?', 'Volé ? Mais pour que ?'] },
         { speaker: 'them', text: 'Il y a des traces de pieds nus près de la porte.', pt: 'Há pegadas de pés descalços perto da porta.' },
-        { speaker: 'you', text: 'La montagne est pleine de ____. On commence où ?', answer: 'cachettes', wrong: ['cachette', 'carottes', 'camionnettes'], pt: 'A montanha é cheia de esconderijos. Por onde a gente começa?' },
+        { speaker: 'you', text: "L'____ a eu lieu une nuit sans lune. On commence où ?", answer: 'évasion', wrong: ['évasions', 'éviter', 'évidence'], pt: 'A fuga aconteceu numa noite sem lua. Por onde a gente começa?' },
         { speaker: 'them', text: "Par l'oreille. Tais-toi et écoute.", pt: 'Pelo ouvido. Fique quieto e escute.' },
         { speaker: 'you', text: "J'entends... un tambour ! Sur la plage !", pt: 'Estou ouvindo... um tambor! Na praia!', wrong: ["J'attends... un tambour ! Sur la plage !", "J'entends... une tambour ! Sur la plage !", "J'entends... un tambour ! Sous le plage !"] },
         { speaker: 'them', text: 'Cours ! Il ne faut pas le perdre !', pt: 'Corra! Não podemos perdê-lo!' },
