@@ -27,6 +27,13 @@ const IPA: Record<string, [string, string?]> = {
   take: ['teɪk'], taken: ['ˈteɪkən'], taxi: ['ˈtæksi'], there: ['ðɛr', 'ðeə'], this: ['ðɪs'], ticket: ['ˈtɪkɪt'], tip: ['tɪp'], toll: ['toʊl', 'təʊl'], toward: ['tɔːrd', 'təˈwɔːd'], traffic: ['ˈtræfɪk'], trains: ['treɪnz'],
   transfer: ['trænsˈfɝː', 'trænsˈfɜː'], trip: ['trɪp'], tunnel: ['ˈtʌnəl'], turn: ['tɝːn', 'tɜːn'], turnstile: ['ˈtɝːnstaɪl', 'ˈtɜːnstaɪl'], u: ['juː'], until: ['ənˈtɪl'], up: ['ʌp'], upstairs: ['ˌʌpˈstɛrz', 'ˌʌpˈsteəz'],
   walk: ['wɔːk'], walking: ['ˈwɔːkɪŋ'], way: ['weɪ'], where: ['wɛr', 'weə'], which: ['wɪtʃ'], within: ['wɪˈðɪn'], you: ['juː'], your: ['jʊr', 'jɔː'],
+  // Only on the 🎡 British trip.
+  a: ['ə'], are: ['ɑːr', 'ɑː'], barrier: ['ˈbæriɚ', 'ˈbæriə'], car: ['kɑːr', 'kɑː'], carriageway: ['ˈkærɪdʒweɪ'], centre: ['ˈsɛntɚ', 'ˈsɛntə'], city: ['ˈsɪti'],
+  corridor: ['ˈkɔːrɪdɚ', 'ˈkɒrɪdɔː'], crossing: ['ˈkrɔːsɪŋ', 'ˈkrɒsɪŋ'], crossroads: ['ˈkrɔːsroʊdz', 'ˈkrɒsrəʊdz'], dual: ['ˈduːəl', 'ˈdjuːəl'], flyover: ['ˈflaɪoʊvɚ', 'ˈflaɪəʊvə'],
+  hard: ['hɑːrd', 'hɑːd'], join: ['dʒɔɪn'], junction: ['ˈdʒʌŋkʃən'], leave: ['liːv'], lift: ['lɪft'], motorway: ['ˈmoʊtɚweɪ', 'ˈməʊtəweɪ'], over: ['ˈoʊvɚ', 'ˈəʊvə'],
+  pavement: ['ˈpeɪvmənt'], petrol: ['ˈpɛtrəl'], reception: ['rɪˈsɛpʃən'], reclaim: ['rɪˈkleɪm'], return: ['rɪˈtɝːn', 'rɪˈtɜːn'],
+  services: ['ˈsɝːvɪsɪz', 'ˈsɜːvɪsɪz'], single: ['ˈsɪŋɡəl'], slip: ['slɪp'], timetable: ['ˈtaɪmteɪbəl'], toilets: ['ˈtɔɪləts'],
+  towards: ['tɔːrdz', 'təˈwɔːdz'], tube: ['tuːb', 'tjuːb'], turning: ['ˈtɝːnɪŋ', 'ˈtɜːnɪŋ'], underground: ['ˈʌndɚɡraʊnd', 'ˈʌndəɡraʊnd'], yards: ['jɑːrdz', 'jɑːdz'], zebra: ['ˈziːbrə', 'ˈzɛbrə'],
   300: ['θriː ˈhʌndrəd'],
   2: ['tuː'],
 }

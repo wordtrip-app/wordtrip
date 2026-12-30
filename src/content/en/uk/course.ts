@@ -3,14 +3,14 @@ import type { Explanation, GapSentence } from '../../types.ts'
 import { britishSpelling } from '../britishSpelling.ts'
 import { why } from '../explanations/helpers.ts'
 import { EXPLANATIONS } from '../explanations/index.ts'
-import { packs } from '../packs/index.ts'
 import { wildcards } from '../wildcards/index.ts'
 import { explainInBritish, inBritish } from './inBritish.ts'
 import { allCities } from './journey.ts'
+import { britishPacks } from './packs/index.ts'
 import { phases } from './phases.ts'
 import { inBritishEnglish } from './vocabulary.ts'
 
-// What the 🎡 British trip shows: its own route, and the shop, the trails and the Explicações of the
+// What the 🎡 British trip shows: its own route and shop, and the trails and the Explicações of the
 // English course in the British spelling.
 
 /** The Explicações that compare the two spellings: the British one comes first here. */
@@ -36,7 +36,7 @@ const trailSentence = (e: GapSentence): GapSentence => ({ ...e, text: inBritishE
 export const course: CourseContent = {
   phases,
   cities: allCities,
-  packs: packs.map((p) => ({ ...p, senses: p.senses.map(inBritish) })),
+  packs: britishPacks,
   wildcards: wildcards.map((w) => ({
     ...w,
     senses: w.senses.map((s) => inBritish({ ...s, examples: s.examples.map(trailSentence) })),

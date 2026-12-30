@@ -1,5 +1,5 @@
 import type { Cefr } from '../content/types.ts'
-import { byLanguage, byTrip, isEnglish, LANGUAGE } from '../language.ts'
+import { byLanguage, byTrip, isBritish, isEnglish, LANGUAGE } from '../language.ts'
 import { deckArtFile, type DeckFamily } from '../deck/deckArt.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
 import type { BossTheme } from '../school/bossCast.ts'
@@ -82,14 +82,15 @@ export const dictationPicture = (slug: string): string | null => (DICTATION_PICT
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
 /** Packs about another subject in each course (its own schools, holidays and politics): one drawing per course (pacotes/en/…). */
 const packPath = (packId: string) => `${NEW_PICTURES}pacotes/${COURSE_PACKS.includes(packFile(packId)) ? `${packId.split(':')[0]}/` : ''}${packFile(packId)}`
-const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId))
+/** The drawings of those packs show the USA, so the 🎡 British trip keeps the emoji until it has its own. */
+const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId)) && !(isBritish && COURSE_PACKS.includes(packFile(packId)))
 /** The scene of a shop pack (square, shown round on the shelf), in public/mapa/v2/pacotes/, or null while it isn't drawn. */
 export const packPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${packPath(packId)}.webp` : null)
 /** The portrait of a shop pack's mini-boss, or null while it isn't drawn. */
 export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${packPath(packId)}-chefao.webp` : null)
 
-/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares has a drawing per course. */
-export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) ? `${NEW_PICTURES}baralhos/${deckId === 'places' && !isEnglish ? `${LANGUAGE}/` : ''}${deckId}.webp` : null)
+/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares has a drawing per course, and none yet on the British trip. */
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && !(isBritish && deckId === 'places') ? `${NEW_PICTURES}baralhos/${deckId === 'places' && !isEnglish ? `${LANGUAGE}/` : ''}${deckId}.webp` : null)
 
 /** The cover of a deck of the learner's own (its sign is blank: the app writes the name), or its mini-boss. */
 export const deckArtPicture = (family: DeckFamily, cards: number, boss = false): string => `${NEW_PICTURES}porta-luvas/${deckArtFile(family, cards, boss)}`

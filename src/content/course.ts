@@ -7,7 +7,7 @@ import type { City, Explanation, GapSentence, Pack, Phase, WildcardChallenge } f
 
 export interface CourseContent {
   /** English in developer mode: the other trip (language.ts), whose words also come back in the reviews. */
-  otherTrip?: Pick<CourseContent, 'phases' | 'cities' | 'extraExamples'>
+  otherTrip?: Pick<CourseContent, 'phases' | 'cities' | 'packs' | 'extraExamples'>
   phases: Phase[]
   cities: City[]
   packs: Pack[]

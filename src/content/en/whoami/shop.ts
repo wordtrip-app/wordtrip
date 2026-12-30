@@ -1,8 +1,9 @@
 import type { Shelf } from '../../types.ts'
-import { byLanguage, LANGUAGE } from '../../../language.ts'
+import { byLanguage, byTrip, LANGUAGE } from '../../../language.ts'
 import { SPANISH_SHOP_DECKS } from '../../es/whoami/shop.ts'
 import { FRENCH_SHOP_DECKS } from '../../fr/whoami/shop.ts'
 import { ITALIAN_SHOP_DECKS } from '../../it/whoami/shop.ts'
+import { inBritishClues } from '../uk/whoami/clues.ts'
 import type { WhoAmICard, WhoAmIDeck } from '../../../whoami/game.ts'
 import { COUNTRIES_1 } from './countries1.ts'
 import { COUNTRIES_2 } from './countries2.ts'
@@ -84,7 +85,7 @@ const ENGLISH_SHOP_DECKS: Omit<ShopDeck, 'name'>[] = [
 ]
 
 /** The decks on the shelves, in the language being studied. */
-export const SHOP_DECKS: ShopDeck[] = byLanguage({ en: ENGLISH_SHOP_DECKS, es: SPANISH_SHOP_DECKS, fr: FRENCH_SHOP_DECKS, it: ITALIAN_SHOP_DECKS }).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
+export const SHOP_DECKS: ShopDeck[] = byLanguage({ en: byTrip(ENGLISH_SHOP_DECKS, ENGLISH_SHOP_DECKS.map(inBritishClues)), es: SPANISH_SHOP_DECKS, fr: FRENCH_SHOP_DECKS, it: ITALIAN_SHOP_DECKS }).map((d) => ({ ...d, name: `${d.theme} · ${d.title}` }))
 
 /** The purchase id of a shop deck. */
 export const shopDeckItemId = (deckId: string) => `${LANGUAGE}:whoami:${deckId}`

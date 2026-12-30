@@ -8,10 +8,15 @@
 // then from the content's own transcriptions, then from the CMU Pronouncing Dictionary.
 
 import { writeFileSync } from 'node:fs'
-import { ipaOf } from '../src/content/pronounce.ts'
-import { DECKS } from '../src/content/en/whoami/index.ts'
-import { SHOP_DECKS } from '../src/content/en/whoami/shop.ts'
+import { loadCourse } from '../src/content/course.ts'
+import { inBritishClues } from '../src/content/en/uk/whoami/clues.ts'
+import { BRITISH_PLACES } from '../src/content/en/uk/whoami/places.ts'
 import { cmuToUs, readCmu, usToUk } from './cmu.mjs'
+
+await loadCourse('en')
+const { ipaOf } = await import('../src/content/pronounce.ts')
+const { DECKS } = await import('../src/content/en/whoami/index.ts')
+const { SHOP_DECKS } = await import('../src/content/en/whoami/shop.ts')
 
 const cmuPath = process.argv[2]
 if (!cmuPath) throw new Error('Pass the path to cmudict.dict')
@@ -46,6 +51,10 @@ const OVERRIDES = {
   stockholm: ['ˈstɑːkhoʊm', 'ˈstɒkhəʊm'], copenhagen: ['ˈkoʊpənheɪɡən', 'ˌkəʊpənˈheɪɡən'], helsinki: same('helˈsɪŋki'), reykjavík: same('ˈreɪkjəvɪk'), budapest: ['ˈbuːdəpest', 'ˌbuːdəˈpest'], kyiv: same('ˈkiːɪv'), rabat: same('rəˈbɑːt'),
   abuja: same('əˈbuːdʒə'), riyadh: ['riˈjɑːd', 'ˈriːæd'], 'abu': same('ˌɑːbuː'), hanoi: same('hæˈnɔɪ'), tehran: ['teˈrɑːn', 'teəˈrɑːn'], kathmandu: same('ˌkætmænˈduː'), addis: ['ˈædɪs', 'ˈædɪs'], ababa: same('ˈæbəbə'), luanda: ['luˈɑːndə', 'luˈændə'],
   doha: ['ˈdoʊhə', 'ˈdəʊhə'], 'san': same('sæn'), josé: ['hoʊˈzeɪ', 'həʊˈzeɪ'], bucharest: ['ˈbuːkərest', 'ˌbuːkəˈrest'], beijing: same('ˌbeɪˈdʒɪŋ'), philippines: same('ˈfɪlɪpiːnz'), thailand: same('ˈtaɪlænd'),
+  "hadrian's": same('ˈheɪdriənz'), edinburgh: ['ˈedɪnbɝːoʊ', 'ˈedɪnbərə'], buckingham: ['ˈbʌkɪŋhæm', 'ˈbʌkɪŋəm'], loch: ['lɑːk', 'lɒx'], ness: same('nes'), "giant's": same('ˈdʒaɪənts'),
+  causeway: same('ˈkɔːzweɪ'), moher: ['ˈmoʊɚ', 'ˈməʊə'], abbey: same('ˈæbi'), wembley: same('ˈwembli'), trafford: ['ˈtræfɚd', 'ˈtræfəd'], oxford: ['ˈɑːksfɚd', 'ˈɒksfəd'], dover: ['ˈdoʊvɚ', 'ˈdəʊvə'],
+  windermere: ['ˈwɪndɚmɪr', 'ˈwɪndəmɪə'], nevis: same('ˈnevɪs'), uluru: ['ˌuːləˈruː', 'ˌuːləˈruː'], hobbiton: ['ˈhɑːbɪtən', 'ˈhɒbɪtən'], taj: ['tɑːʒ', 'tɑːdʒ'], mahal: ['məˈhɑːl', 'məˈhɑːl'],
+  gibraltar: ['dʒɪˈbrɔːltɚ', 'dʒɪˈbrɔːltə'], marina: same('məˈriːnə'), "shakespeare's": ['ˈʃeɪkspɪrz', 'ˈʃeɪkspɪəz'], stonehenge: ['ˌstoʊnˈhendʒ', 'ˌstəʊnˈhendʒ'], tower: ['ˈtaʊɚ', 'ˈtaʊə'], bridge: same('brɪdʒ'),
   netherlands: ['ˈneðɚləndz', 'ˈneðələndz'], poland: ['ˈpoʊlənd', 'ˈpəʊlənd'], bahamas: same('bəˈhɑːməz'),
 }
 
@@ -62,7 +71,7 @@ function wordIpa(word) {
 }
 
 const lines = []
-for (const answer of new Set([...DECKS, ...SHOP_DECKS].flatMap((d) => d.cards.map((c) => c.answer)))) {
+for (const answer of new Set([...DECKS, ...SHOP_DECKS, ...[...DECKS.filter((d) => d.id !== 'places'), ...SHOP_DECKS].map(inBritishClues), { cards: BRITISH_PLACES }].flatMap((d) => d.cards.map((c) => c.answer)))) {
   const whole = OVERRIDES[answer.toLowerCase()]
   const words = whole ? [whole] : answer.replace(/,/g, '').split(/[ -]/).map(wordIpa)
   if (words.some((w) => !w)) continue

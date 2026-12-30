@@ -677,6 +677,7 @@ export const VERB_FORMS: Record<string, VerbForms> = {
   resit: v('resits', 'resat', 'resat', 'resitting', true),
   revise: v('revises', 'revised', 'revised', 'revising', false),
   beg: v('begs', 'begged', 'begged', 'begging', false),
+  'bunk off': v('bunks off', 'bunked off', 'bunked off', 'bunking off', false),
   abseil: v('abseils', 'abseiled', 'abseiled', 'abseiling', false),
   fancy: v('fancies', 'fancied', 'fancied', 'fancying', false),
   moan: v('moans', 'moaned', 'moaned', 'moaning', false),

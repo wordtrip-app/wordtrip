@@ -2,7 +2,7 @@
 
 O curso de inglês tem **dois roteiros com o mesmo progresso**: 🗽 **Américas** (até Nova York) e 🎡 **Mundo britânico** (até
 Londres). Não é um idioma novo: o banco, os cards e as revisões são os mesmos. Hoje existem a **troca de roteiro, o visto e as
-cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final**, só no modo desenvolvedor.
+cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final, a lojinha, o Who am I? e as Direções**, só no modo desenvolvedor.
 
 ## Regras aprovadas
 
@@ -20,6 +20,19 @@ cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final**, só no mo
   voz começa britânica, e cada roteiro guarda o seu sotaque.
 - **Palavra que muda** (*lift* no lugar de *elevator*) é um card novo, com id próprio, a palavra americana como sinônimo e a
   comparação na 💬 Explicação. As outras são o mesmo card das Américas, com frases do lugar.
+
+### 🏪 Lojinha e 🚗 Autoescola
+
+- **São os mesmos pacotes**, com o mesmo id: comprado (e vencido) em um roteiro, está aberto (e vencido) no outro.
+- **Escola 2, Feriados 2 e Política 1** têm outras 30 palavras: escola britânica (*GCSE*, *sixth form*), feriados de lá
+  (*Bonfire Night*, *Boxing Day*) e o Parlamento. Palavra já vista na versão americana continua nas revisões.
+- **Nos outros 70**, preço em libras e a palavra britânica no lugar da americana (*trousers*, *trolley*, *nappy*): card novo,
+  com a americana como sinônimo quando ela quer dizer o mesmo.
+- **🕵️ Who am I?:** 🏰 **Lugares do mundo britânico** no lugar de Lugares dos EUA, com 30 cartas próprias e a mesma vez na fila de
+  abertura; a medalha é de cada baralho. Os outros são os mesmos, com pistas em inglês britânico.
+- **🧭 Direções:** mesmos mapas e desafios, com *lift*, *car park*, *petrol station*, *first floor* (acima do térreo) e, no GPS,
+  *motorway*, *junction 1* e *yards*. A medalha vale para os dois. **🔢 Números** já tinha libra e metro com o sotaque britânico.
+- Gramática, IPA, ditados, Coringas e Habilitação são os mesmos.
 
 ### 🛂 Visto
 
@@ -58,13 +71,17 @@ As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `
   grafia britânica. Quem conversa no chefão é sempre o chefão britânico.
 - `vocabulary.ts`: palavras que mudam dentro das outras frases (*truck* → *lorry*). `inBritish.ts`: a grafia do card inteiro.
 - `senses.ts`: os cards que só existem aqui. `anchors.ts`: as âncoras sugeridas deles.
+- `packs/`: `school2.ts`, `holidays2.ts` e `politics1.ts` (pacotes próprios), `cards.ts` (cards que trocam a palavra americana),
+  `sentences.ts` (frases, definições e traduções recontadas) e `index.ts`, que monta a lojinha.
+- `whoami/`: `places.ts` (o baralho de lugares) e `clues.ts` (pistas e respostas que mudam nos outros baralhos).
 - `course.ts`: o que o app carrega, com lojinha, Coringas e Explicações na grafia britânica.
 
 A conversa usa as palavras da cidade: quem muda a frase da lição muda também a fala que a repete (quatro palavras seguidas
 iguais, três nas expressões). `content.test.ts` roda as regras gerais do conteúdo com este roteiro aberto.
 
 O teste `british.test.ts` confere 50 palavras por cidade, três frases por card, resposta que cabe na lacuna, nenhuma grafia
-americana no roteiro, IPA e tradução dos sinônimos. As regras do visto estão em `src/game/trips.test.ts`.
+americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere a lojinha, o Who am I? e as Direções
+(`src/directions/uk/trail.ts`). As regras do visto estão em `src/game/trips.test.ts`.
 
 ### Como adicionar cidades
 
@@ -75,7 +92,6 @@ americana no roteiro, IPA e tradução dos sinônimos. As regras do visto estão
 
 ## O que falta
 
-- Etapa 5: três pacotes da lojinha, um baralho do Who am I? e as Direções.
-- Imagens: mapa, cidades, chefões, cartões-postais e a capa do Início (hoje a do Início é a de Nova York). As cidades aparecem
+- Imagens: mapa, cidades, chefões, cartões-postais, os três pacotes próprios da lojinha, o baralho de lugares e a capa do Início (hoje a do Início é a de Nova York). As cidades aparecem
   com o ícone, e a aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.

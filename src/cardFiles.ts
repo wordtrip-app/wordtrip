@@ -1,4 +1,4 @@
-import { DECKS } from './content/en/whoami/index.ts'
+import { DECKS, OTHER_TRIP_DECKS } from './content/en/whoami/index.ts'
 import { SHOP_DECKS } from './content/en/whoami/shop.ts'
 import { getSense } from './content/index.ts'
 import { db } from './db/db.ts'
@@ -35,7 +35,7 @@ export const dayName = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}
 /** The words of the cards on this device, the app's (study and Who am I? cards) and the learner's own, by id. */
 export async function cardWords() {
   const own = new Map((await db.explorer.toArray()).map((e) => [explorerSenseId(e.id!), e.custom?.lemma ?? e.word]))
-  const game = new Map([...DECKS, ...SHOP_DECKS].flatMap((d) => d.cards.map((c) => [whoAmIPictureId(c.id), c.answer] as const)))
+  const game = new Map([...OTHER_TRIP_DECKS, ...DECKS, ...SHOP_DECKS].flatMap((d) => d.cards.map((c) => [whoAmIPictureId(c.id), c.answer] as const)))
   const isOwn = (id: string) => id.startsWith(EXPLORER_PREFIX)
   const wordOf = (id: string) => (isOwn(id) ? own.get(id) : getSense(id)?.lemma ?? game.get(id))
   return {

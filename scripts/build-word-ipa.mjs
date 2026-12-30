@@ -16,10 +16,11 @@ import { cmuToUs, readCmu, usToUk } from './cmu.mjs'
 await loadCourse()
 const { allSenses } = await import('../src/content/index.ts')
 const { BRITISH_CARDS } = await import('../src/content/en/uk/senses.ts')
+const { britishPacks } = await import('../src/content/en/uk/packs/index.ts')
 const { STOPS } = await import('../src/content/en/uk/cities/index.ts')
 
 /** Every card of the course, with the ones only the 🎡 British trip has. */
-const senses = [...allSenses(), ...[BRITISH_CARDS, ...STOPS.map((stop) => stop.words ?? {})].flatMap((cards) => Object.values(cards))]
+const senses = [...allSenses(), ...[BRITISH_CARDS, ...STOPS.map((stop) => stop.words ?? {})].flatMap((cards) => Object.values(cards)), ...britishPacks.flatMap((pack) => pack.senses)]
 
 const cmuPath = process.argv[2]
 if (!cmuPath) throw new Error('Pass the path to cmudict.dict')
@@ -30,7 +31,7 @@ const cmu = readCmu(cmuPath)
 const OVERRIDES = {
   dove: ['doʊv', 'dəʊv'], was: ['wʌz', 'wɒz'], sunblock: ['ˈsʌnblɑːk', 'ˈsʌnblɒk'], caiman: ['ˈkeɪmən', 'ˈkeɪmən'],
   'pull-off': ['ˈpʊlɔːf', 'ˈpʊlɒf'], windbreaker: ['ˈwɪndbreɪkɚ', 'ˈwɪndbreɪkə'], chairlift: ['ˈtʃerlɪft', 'ˈtʃeəlɪft'], upsold: ['ˈʌpsoʊld', 'ˈʌpsəʊld'],
-  resat: ['ˌriˈsæt', 'ˌriːˈsæt'], retake: ['ˌriˈteɪk', 'ˌriːˈteɪk'], dormitory: ['ˈdɔːrmətɔːri', 'ˈdɔːmətri'],
+  resat: ['ˌriˈsæt', 'ˌriːˈsæt'], retake: ['ˌriˈteɪk', 'ˌriːˈteɪk'], shrove: ['ʃroʊv', 'ʃrəʊv'], 'to-go': ['tə ˈɡoʊ', 'tə ˈɡəʊ'], dormitory: ['ˈdɔːrmətɔːri', 'ˈdɔːmətri'],
 }
 
 function fromCmu(word) {
