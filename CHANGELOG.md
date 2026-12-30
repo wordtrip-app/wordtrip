@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.278 | 30/12 | #368 | Melhoria | 7ª rodada do checklist: teclado não abre sozinho no celular, página do chefão e da Aduana resumida com ⓘ, Chefão Final pausado aparece como pausado, Ler conversa inteira e botões da Funilaria presos no rodapé; modo desenvolvedor: suas fotos no Roteiro, botão Roteiro em todos os idiomas e imagens novas da rota US e da lojinha |
 | 1.277 | 30/12 | #367 | Correção | O seguro salvo no modo desenvolvedor não abre mais como viagem de verdade nem vai para o Drive; o arquivo mostra a hora no nome e antes de abrir |
 | 1.276 | 30/12 | #366 | Conteúdo | Modo desenvolvedor: em 11 cidades do francês (B1 e B2), as conversas do chefão não repetem mais palavras entre elas (13 falas novas) |
 | 1.275 | 29/12 | #365 | Conteúdo | Italiano: 23 falas novas nas conversas dos chefões de 18 cidades (17 do B1 e a Piazza Navona), para nenhuma palavra cair em duas conversas da mesma cidade |

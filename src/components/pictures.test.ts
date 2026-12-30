@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { BOSS_PICTURES, CITY_PICTURES } from '../content/illustratedMap.ts'
+import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES } from '../content/illustratedMap.ts'
 import { ALBUM } from '../game/album.ts'
-import { albumPicture, bossPicture, cityPicture, COVER_IDS, coverCircle, coverPicture, familyPhoto, homeCover, mapBanner, scenePicture, vehiclePin } from './pictures.ts'
+import { albumPicture, bossPicture, cityPicture, COVER_IDS, coverCircle, coverPicture, customsPicture, deckPicture, familyPhoto, finalBossPicture, homeCover, mapBanner, scenePicture, vehiclePin } from './pictures.ts'
 
 const files = new Set(Object.keys(import.meta.glob('../../public/mapa/**/*.webp')).map((path) => path.replace('../../public/', '')))
 const missing = (urls: (string | null)[]) => urls.map((url) => (url ?? 'none').replace(/^.*?mapa\//, 'mapa/')).filter((file) => !files.has(file))
 
 describe('pictures of the app', () => {
   it('has the file of every picture the US route shows', () => {
-    expect(missing([...CITY_PICTURES.map(cityPicture), ...BOSS_PICTURES.map(bossPicture)])).toEqual([])
+    expect(missing([...CITY_PICTURES.map(cityPicture), ...BOSS_PICTURES.map(bossPicture), ...CUSTOMS_PICTURES.map(customsPicture), finalBossPicture()])).toEqual([])
     expect(missing(ALBUM.map((photo) => albumPicture(photo.id)))).toEqual([])
-    expect(missing([vehiclePin])).toEqual([])
+    expect(missing([vehiclePin, ...['', 'es/', 'fr/', 'it/'].map((l) => deckPicture('places')!.replace('places', `${l}places`))])).toEqual([])
   })
 
   it('has the covers and scenes of every course, each with its own vehicle', () => {

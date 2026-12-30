@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { COURSE, GUESS_GAME, isEnglish } from '../language.ts'
 import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
@@ -15,6 +16,7 @@ import AudioPair from '../components/AudioPair.tsx'
 import { canSpeak, speak } from '../study/speech.ts'
 import SaveNudge from '../components/SaveNudge.tsx'
 import Postcard from '../components/Postcard.tsx'
+import { InfoIcon } from '../components/Info.tsx'
 import ImagePopup from '../components/ImagePopup.tsx'
 import { bossPicture, cityPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
@@ -29,7 +31,7 @@ import { markExamMisses } from '../study/examMiss.ts'
 import { errorKind, mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
-import { BOSS_PASS_SHARE, bossPool, CITY_BOSS_QUESTIONS, makeBossQuestions, nextTryAt, ROUND_ONE_QUESTIONS, roundOneWords, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, talkSenseIds, type BossQuestion } from '../game/boss.ts'
+import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, bossPool, CITY_BOSS_QUESTIONS, makeBossQuestions, nextTryAt, ROUND_ONE_QUESTIONS, roundOneWords, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, talkSenseIds, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankFields } from '../components/PassageText.tsx'
@@ -38,7 +40,7 @@ import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { allRight, blankOrder, checkBlank, nextEmptyBlank } from '../study/passage.ts'
 import { filled, isTyped, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import { routeProgress } from '../game/progress.ts'
-import { blockedBy, BRONZE_RULE, nextMedalText, roadOf, tryMedal, type BossMedal, type Road } from '../game/road.ts'
+import { blockedBy, BRONZE_REACH, BRONZE_RULE, nextMedalText, roadOf, tryMedal, type BossMedal, type Road } from '../game/road.ts'
 import RoadAhead from '../components/RoadAhead.tsx'
 import { bestPct, BRONZE_FROM, medalFor, SILVER_FROM } from '../game/testStats.ts'
 import { attemptPct, fmtPct, fmtPoints, fmtRoundPct, marksFor, PASS_FROM, passMark, type RoundResult } from '../game/score.ts'
@@ -253,38 +255,36 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
   return (
     <section className="screen">
       <p className="eyebrow">Fase {city.number} · {city.name}</p>
-      <h1>⚔️ {title}</h1>
+      <h1 className="boss-title">⚔️ {title} <InfoIcon label="Como funciona o chefão">
+        <span className="info-lines">
+          <span>{bossTalk
+            ? <>São 2 rounds seguidos, e cada um vale metade da nota: um compensa o outro.</>
+            : <>As perguntas mostram só a definição em {COURSE.name} e a frase com a lacuna.</>}</span>
+          {!paid && <span>Sem o 🏆 a viagem também anda: a 🥈 basta em todas as cidades até a 🛂 Aduana do trecho. {BRONZE_RULE.replace('Com bronze', 'Com 🥉')} Para entrar no trecho seguinte, todas as cidades precisam do 🏆.</span>}
+          <span>As palavras que errar voltam para a revisão. Dá para tentar de novo na hora; depois de {BOSS_TRIES_IN_A_ROW} tentativas seguidas sem o 🏆, espere {BOSS_RETRY_HOURS} horas.</span>
+          {!paid && <span>Gabarito na primeira tentativa: mais {PERFECT_FIRST_TRY_FUEL} ⛽.</span>}
+          <Link to="/manual?topico=viagem-chefoes">📘 Regra completa no manual ›</Link>
+        </span>
+      </InfoIcon></h1>
       {STORIES[city.phaseId] && <BossCharacter story={STORIES[city.phaseId]} picture={portrait} beaten={beaten} />}
       <div className="card boss-intro">
         {bossTalk ? (
           <>
-            <p>A prova tem <strong>2 rounds seguidos</strong>, e cada um vale metade da nota.</p>
+            <p><strong>2 rounds seguidos</strong>, sem tradução e sem dica.</p>
             <div className="rounds">
               <RoundRow n={1} side={`${ROUND_ONE_QUESTIONS} perguntas`}>Escritas, só com a definição e a frase.</RoundRow>
               <RoundRow n={2} side={`${fewest === most ? most : `${fewest} a ${most}`} falas`}>Um papo com {bossTalk.partner.name}, para escolher ou digitar.</RoundRow>
             </div>
           </>
-        ) : <p>{count} perguntas escritas com as palavras de {city.name}.</p>}
-        <ul>
-          {bossTalk ? (
-            <>
-              <li>Sem tradução e sem dica.</li>
-              <li>🏆 com nota final a partir de {PASS_FROM}%. Não há mínimo por round: um compensa o outro.</li>
-            </>
-          ) : (
-            <>
-              <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>
-              <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para vencer.</li>
-            </>
-          )}
-          {!paid && <li>Com 🥈 ({SILVER_FROM}%) a viagem segue até a Aduana do trecho. {BRONZE_RULE.replace('Com bronze', `Com 🥉 (${BRONZE_FROM}%)`)} Cartão-postal, ⛽ e recompensa, só com o 🏆.</li>}
-          <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 tentativas seguidas sem o 🏆, o chefão espera 24 horas pela revanche.</li>
-          {legEnd && !paid && <li>Vencendo, abre a 🛂 Aduana do trecho {city.cefr}: a prova com as palavras de todas as cidades do trecho, que libera a estrada para o próximo.</li>}
+        ) : <p>{count} perguntas escritas com as palavras de {city.name}, sem tradução e sem dica.</p>}
+        <ul className="medal-goals">
+          <MedalGoal medal="🏆" score={bossTalk ? `${PASS_FROM}%` : `${PASS_FROM}% (${passMark(count)} de ${count})`}>você vence e ganha o cartão-postal{!paid && tryAt !== null && <>, +{fmt(bossFuelFor(city.phaseId))} ⛽</>}{data.reward && !data.reward.claimedAt && ' e a sua recompensa'}.</MedalGoal>
+          {!paid && <MedalGoal medal="🥈" score={`${SILVER_FROM}%`}>{legEnd ? <>já abre a 🛂 Aduana do trecho {city.cefr}.</> : 'a viagem segue para a próxima cidade.'} O 🏆 pode ficar para depois.</MedalGoal>}
+          {!paid && !legEnd && <MedalGoal medal="🥉" score={`${BRONZE_FROM}%`}>a viagem segue, mas no máximo {BRONZE_REACH} cidades.</MedalGoal>}
         </ul>
         {leftLastTry(city.phaseId, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
         {data.reward && !data.reward.claimedAt && <p>🎁 Sua recompensa ao vencer: <strong>{data.reward.text}</strong></p>}
         {releasedCities(data.attempts).has(city.phaseId) && <p>🔓 Cidade liberada pelo nivelamento, que já pagou o ⛽ dela. Vencendo, você ganha o 🏆 e o cartão-postal.</p>}
-        {tryAt !== null && !paid && <p>⛽ Vencendo: <strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
         {!paid && !medal && featuresOpenedBy(city.phaseId).length > 0 && (
           <p>🎛️ Peças novas para o motorhome ao seguir viagem: <strong>{featuresOpenedBy(city.phaseId).map((f) => `${f.icon} ${f.name}`).join(', ')}</strong>.</p>
         )}
@@ -314,6 +314,11 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
       </div>
     </section>
   )
+}
+
+/** One line of a boss's (or customs') page: what each medal is worth. */
+export function MedalGoal({ medal, score, children }: { medal: string; score: string; children: ReactNode }) {
+  return <li><span aria-hidden="true">{medal}</span><span><strong>{score}:</strong> {children}</span></li>
 }
 
 /** Stand-in cards so the boss pool includes every word of the city. */
@@ -368,7 +373,7 @@ function WordBossCard({ title, icon, question, number, total, round, last, dev, 
         {dev && check === null && <p className="dev-note">🛠️ Resposta: {question.answer}</p>}
         {check === null ? (
           <form className="typing" onSubmit={(e) => guard(e, () => void submit())}>
-            <input autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
+            <input autoFocus={FOCUS_ANSWER} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={typed}
               onChange={(e) => setTyped(e.target.value)} placeholder="Digite a palavra" aria-label="Sua resposta" />
             <button className="primary" type="submit">Responder</button>
             {popup}

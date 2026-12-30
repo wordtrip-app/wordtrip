@@ -316,7 +316,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   (`TwoStepButton`) e falta salvar.
 - **📝 Salvar rascunho** guarda a edição pela metade (`customizations.draft`) sem mudar o card, que
   só muda com **💾 Salvar no card**. Ao reabrir, a edição volta como estava; a lista mostra "📝
-  rascunho". Salvar no card apaga o rascunho.
+  rascunho". Salvar no card apaga o rascunho. Os dois botões ficam presos no rodapé.
 - **Como guarda** (`customizations`, docs/06): só os campos que diferem do app (`customizationFrom`).
   O conteúdo nunca muda: a versão do aluno é uma camada por cima (`overlay.ts`, aplicada na memória
   ao abrir o app e a cada mudança da tabela, inclusive seguro e sync). Correção futura do app num

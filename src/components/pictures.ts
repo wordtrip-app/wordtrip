@@ -2,7 +2,7 @@ import type { Cefr } from '../content/types.ts'
 import { isEnglish, LANGUAGE } from '../language.ts'
 import { deckArtFile, type DeckFamily } from '../deck/deckArt.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
-import { BOSS_PICTURES, CITY_PICTURES, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
+import { BOSS_PICTURES, CITY_PICTURES, COURSE_PACKS, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
 
 // The pictures of the illustrated map (public/mapa/), used by the map and by the roteiro, the city
 // and boss pages. They are cached on the phone the first time they show (docs/07).
@@ -14,20 +14,19 @@ export const TRIP_PICTURES = `${MAP_PICTURES}${MAP_FOLDER}`
 const NEW_PICTURES = `${MAP_PICTURES}v2/`
 /** The new pictures that show the course's own vehicle: Home cover, map banner, round map pin, scenes. */
 const OWN_PICTURES = `${NEW_PICTURES}${LANGUAGE}/`
-/** Stops of the US route already redrawn in the new style (city and boss). */
-const REDRAWN = isEnglish ? [21, 37, 67] : []
-const stopFolder = (n: number) => (REDRAWN.includes(n) ? NEW_PICTURES : TRIP_PICTURES)
+/** The cities and bosses of the route: the US one lives among the new drawings, the others in their trip's folder. */
+const STOP_PICTURES = isEnglish ? NEW_PICTURES : TRIP_PICTURES
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
 /** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
-export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${stopFolder(n)}cidades/${pad2(n)}.webp` : null)
+export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${STOP_PICTURES}cidades/${pad2(n)}.webp` : null)
 /** The boss's portrait of city n, or null while it isn't drawn. */
-export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${stopFolder(n)}chefoes/${pad2(n)}.webp` : null)
+export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${STOP_PICTURES}chefoes/${pad2(n)}.webp` : null)
 
 /** The portrait of a leg's customs officer, or null while it isn't drawn. */
-export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.includes(cefr) ? `${TRIP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
+export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.includes(cefr) ? `${STOP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)
 /** The portrait of the Final Boss, or null while it isn't drawn. */
-export const finalBossPicture = (): string | null => (FINAL_BOSS_PICTURE ? `${TRIP_PICTURES}chefoes/${FINAL_BOSS_PICTURE}` : null)
+export const finalBossPicture = (): string | null => (FINAL_BOSS_PICTURE ? `${STOP_PICTURES}chefoes/${FINAL_BOSS_PICTURE}` : null)
 
 /** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/v2/capas/. */
 const COVERS: Record<string, string> = {
@@ -54,16 +53,16 @@ export const mapBanner = `${OWN_PICTURES}faixa.webp`
 export const vehiclePin = `${OWN_PICTURES}van.webp`
 
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
-/** Packs about another subject in Spanish: the drawing shows the US (flags, turkey), so they stay without one. */
-const REDRAW_IN_SPANISH = ['es:pack:school-2', 'es:pack:holidays-2', 'es:pack:politics-1']
-const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId)) && !REDRAW_IN_SPANISH.includes(packId)
-/** The scene of a shop pack (square, shown round on the shelf), in public/mapa/pacotes/, or null while it isn't drawn. */
-export const packPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}.webp` : null)
+/** Packs about another subject in each course (its own schools, holidays and politics): one drawing per course (pacotes/en/…). */
+const packPath = (packId: string) => `${NEW_PICTURES}pacotes/${COURSE_PACKS.includes(packFile(packId)) ? `${packId.split(':')[0]}/` : ''}${packFile(packId)}`
+const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId))
+/** The scene of a shop pack (square, shown round on the shelf), in public/mapa/v2/pacotes/, or null while it isn't drawn. */
+export const packPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${packPath(packId)}.webp` : null)
 /** The portrait of a shop pack's mini-boss, or null while it isn't drawn. */
-export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${MAP_PICTURES}pacotes/${packFile(packId)}-chefao.webp` : null)
+export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${packPath(packId)}-chefao.webp` : null)
 
-/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares shows the USA. */
-export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && (isEnglish || deckId !== 'places') ? `${NEW_PICTURES}baralhos/${deckId}.webp` : null)
+/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares has a drawing per course. */
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) ? `${NEW_PICTURES}baralhos/${deckId === 'places' && !isEnglish ? `${LANGUAGE}/` : ''}${deckId}.webp` : null)
 
 /** The cover of a deck of the learner's own (its sign is blank: the app writes the name), or its mini-boss. */
 export const deckArtPicture = (family: DeckFamily, cards: number, boss = false): string => `${NEW_PICTURES}porta-luvas/${deckArtFile(family, cards, boss)}`

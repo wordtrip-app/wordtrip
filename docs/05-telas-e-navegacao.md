@@ -103,7 +103,7 @@ em tamanho grande, se houver; senão mostra, numa polaroide (filtro vintage em t
 fundo), o viajante e o pet ao lado do
 motorhome (cenário de fim de tarde, ou de lua cheia das 18h às 6h: `v2/cenarios/<idioma>-dia.webp` e `-noite.webp`; os do francês e do italiano são uma montagem provisória) e o botão 📷 Fotos do Início, onde a pessoa pode usar uma
 foto sua e uma do pet (cortadas em quadrado de 512 px, guardadas no perfil e no seguro). Essas fotos
-aparecem só no Início. No Roteiro, "Braddock está aqui" mostra o viajante e o pet em
+aparecem no Início e no Roteiro, onde "Braddock está aqui" mostra o viajante e o pet (ou as fotos) em
 dois circulinhos no lugar dos emojis.
 
 ## Início (`Home`), de cima para baixo
@@ -181,7 +181,8 @@ dois circulinhos no lugar dos emojis.
   inglês da viagem inteira"; abre ao tocar (já aberta quando é a próxima parada). Trancada, diz
   que abre com a Aduana do B2 e qual é o prêmio; aberta, "🚐 … está estacionado na Times Square", os 2 rounds com medalha
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
-  🔁 Refazer os rounds.
+  🔁 Refazer os rounds. Round pausado mostra "⏸️ pausado em 50 de 100" e o botão vira ▶️ Continuar o Round N (também no
+  modo desenvolvedor, onde todos os rounds ficam abertos).
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
   imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com 📤 Compartilhar) e 🧲 ímãs de
   geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão

@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { COURSE } from '../language.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
@@ -156,7 +157,7 @@ function RivalQuestion({ question, accent, onAnswer, onNext }: { question: Quest
       <p className="sentence">{example.text}</p>
       {result === null ? (
         <form className="typing" onSubmit={(e) => guard(e, submit)}>
-          <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
+          <input autoFocus={FOCUS_ANSWER} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
           <button className="primary" type="submit">Responder</button>
           {popup}
         </form>

@@ -107,6 +107,8 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (fora dela, o retrato fica cinza até ser vencido). O resultado de toda prova de chefão traz o retrato ao
   lado do título (`ResultTitle`): colorido na vitória, cinza na derrota. Vencendo, o botão 📮 Ver nos meus
   cartões-postais abre o Roteiro no postal novo.
+- **Página do chefão e da Aduana:** só o essencial, com uma linha por medalha (`MedalGoal`: o que 🏆, 🥈 e 🥉 abrem). O resto
+  fica no ⓘ ao lado do título, que termina com o link para o manual.
 - **Vence com 70%.** Placar escondido durante a prova.
 - **Arredondamento de todas as provas do app** (`src/game/score.ts`): arredonda-se a **nota**, não o número de
   acertos. Decimal acima de ,5 sobe, abaixo desce, e ,5 exato fica com a casa decimal (69,5% é 🥈; 69,6% vira 70% e
@@ -356,7 +358,7 @@ dentro do grupo, a ordem em que os motivos são montados.
   falta (`missingGoals`).
 - Pacote comprado: palavras entram na repetição espaçada com selo 🏪 (km de "demais"); mini chefão
   dá um **ímã de geladeira** (souvenir) colado no motorhome. No modo desenvolvedor (sai junto com o
-  mapa ilustrado), cada pacote tem imagem (`public/mapa/pacotes/<id>.webp` e `<id>-chefao.webp`,
+  mapa ilustrado), cada pacote tem imagem (`public/mapa/v2/pacotes/<id>.webp` e `<id>-chefao.webp`; Escola 2, Feriados 2 e Política 1 têm uma por idioma, `COURSE_PACKS`,
   `PackPicture.tsx`): círculo cinza na prateleira, colorido no Bagageiro e com borda verde depois do
   mini chefão; a tela do pacote mostra o círculo ao lado do nome e o retrato do mini chefão (cinza até
   vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote, com carimbo azul e a data da vitória; a tela de vitória mostra o

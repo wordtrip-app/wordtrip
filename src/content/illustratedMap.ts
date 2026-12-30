@@ -66,7 +66,7 @@ export const {
   SHARE_MAPS, LANDMARKS, ROUTE, SIDE, HAND_ROUTE, REGION_PATHS,
 } = byLanguage<CourseMap>({ en, es, fr, it: fr })
 
-/** Shop packs that already have a scene and a mini-boss portrait (public/mapa/pacotes/<pack>.webp, <pack>-chefao.webp). */
+/** Shop packs that already have a scene and a mini-boss portrait (public/mapa/v2/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [
   'airport-1', 'airport-2', 'bible-1', 'bible-2', 'bible-3', 'bible-4', 'bible-5', 'business-1', 'business-2', 'chat-1', 'cinema-1', 'clothes',
   'dating', 'dating-2', 'environment-1', 'family', 'family-2', 'food-weather-1', 'grocery-1', 'grocery-2', 'grocery-3', 'grocery-4', 'health-1',
@@ -76,5 +76,7 @@ export const PACK_PICTURES: readonly string[] = [
   'sports', 'sports-2', 'sports-3', 'sports-4', 'street-1', 'street-2', 'tech-1', 'tech-2', 'travel-1', 'travel-2', 'travel-3', 'wild-animals',
   'work-1', 'work-2', 'work-3',
 ]
-/** Who am I? decks (the game's own and the shop's) that already have a picture (public/mapa/baralhos/<deck>.webp). */
+/** The packs whose subject changes with the course: their pictures are in public/mapa/v2/pacotes/<language>/. */
+export const COURSE_PACKS: readonly string[] = ['school-2', 'holidays-2', 'politics-1']
+/** Who am I? decks (the game's own and the shop's) that already have a picture (public/mapa/v2/baralhos/<deck>.webp). */
 export const DECK_PICTURES: readonly string[] = ['places', 'jobs', 'food', 'home', 'screen', 'business', 'countries-1', 'countries-2', 'countries-3', 'countries-4', 'capitals-1', 'capitals-2', 'literature-2']

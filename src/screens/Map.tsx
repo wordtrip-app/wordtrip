@@ -27,7 +27,7 @@ import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
 import { useRememberOpenedBosses } from '../game/useOpenedBosses.ts'
 import { bestPct, medalFor, SILVER_FROM } from '../game/testStats.ts'
-import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, roundBest } from '../game/finalBoss.ts'
+import { FINAL_PER_LEVEL, FINAL_ROUNDS, finalReached, finalTrophy, finalTrophyAt, resumableTry, roundBest } from '../game/finalBoss.ts'
 import { MOTORHOME_UPGRADES, nextTryAt, upgradesEarned } from '../game/boss.ts'
 import { cityPreview } from '../game/preview.ts'
 import { BOSS_GREEN_SHARE, BOSS_READY_SHARE, STUDY_AHEAD_LIMIT, routeProgress, studyOpening, type CityProgress, type StudyOpening } from '../game/progress.ts'
@@ -185,7 +185,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
           </details>
         )
       })}
-      <ol className="trail final-trail"><FinalStop bosses={bosses} locked={locked} motorhome={profile?.motorhomeName} /></ol>
+      <ol className="trail final-trail"><FinalStop bosses={bosses} now={now} locked={locked} motorhome={profile?.motorhomeName} /></ol>
 
       <div className="card">
         <h2><MotorhomeIcon /> {profile?.motorhomeName ?? 'Seu motorhome'}</h2>
@@ -472,8 +472,9 @@ function HalfStop({ here, cefr, best, bosses, now, traveler, motorhome }: { here
 }
 
 /** 🏆 The Final Boss, after the B2 customs: two rounds, a medal for each, the 🏆 with gold in both. */
-function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locked: boolean; motorhome?: string }) {
+function FinalStop({ bosses, now, locked, motorhome }: { bosses: BossAttempt[]; now: Date; locked: boolean; motorhome?: string }) {
   const status = locked || !finalReached(bosses) ? 'ahead' : finalTrophy(bosses) ? 'done' : 'current'
+  const paused = FINAL_ROUNDS.find((r) => resumableTry(r.n, bosses, now))
   // The grades wait for both rounds, so the first one doesn't spoil the end.
   const bothDone = FINAL_ROUNDS.every((r) => roundBest(r.n, bosses) !== undefined)
   // Folds to its name and character, like the cities; it starts open only while it is the next stop.
@@ -494,10 +495,12 @@ function FinalStop({ bosses, locked, motorhome }: { bosses: BossAttempt[]; locke
             {status === 'current' && <p>📝 2 rounds de {FINAL_PER_LEVEL * 2} perguntas escritas. 🏆 com 70% nos dois.</p>}
             {FINAL_ROUNDS.map((r) => {
               const best = roundBest(r.n, bosses)
+              const waiting = resumableTry(r.n, bosses, now)
+              if (waiting) return <p key={r.n}><strong>Round {r.n} ({r.levels.join(' + ')}): ⏸️ pausado em {waiting.answered} de {waiting.total}</strong></p>
               return <p key={r.n} className="muted">Round {r.n} ({r.levels.join(' + ')}): {best === undefined ? 'ainda não feito' : bothDone ? `${medalFor(best)} ${fmtPct(best)}` : 'feito ✓ (a nota aparece depois dos 2 rounds)'}</p>
             })}
             {status === 'done' && <p className="muted">🗝️ {TROPHY} no Mural</p>}
-            <Link className={`button ${status === 'current' ? 'primary trail-boss-button' : ''}`} to="/chefao-final">{status === 'current' ? '🏆 Enfrentar o Chefão Final' : '🔁 Refazer os rounds'}</Link>
+            <Link className={`button ${status === 'current' || paused ? 'primary trail-boss-button' : ''}`} to="/chefao-final">{paused ? `▶️ Continuar o Round ${paused.n}` : status === 'current' ? '🏆 Enfrentar o Chefão Final' : '🔁 Refazer os rounds'}</Link>
           </>
         )}
       </div>

@@ -1753,3 +1753,15 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .round-row-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 650; }
 .round-total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 0 12px; font-weight: 700; }
 .round-total strong { font-size: 1.45rem; }
+
+/* The boss and customs pages: the ⓘ beside the title and what each medal is worth. */
+.boss-title { position: relative; font-size: 1.3rem; }
+.boss-title .info-icon .info-trigger { font-size: 1.1rem; }
+.boss-title .info-icon .info-bubble { top: calc(100% + 6px); left: 0; right: 0; line-height: 1.4; }
+.boss-intro .medal-goals { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.medal-goals li { display: flex; gap: 8px; line-height: 1.4; }
+
+/* Two buttons that stay on screen: 🖌️ Funilaria and the end of a mini-dialogue. */
+.sticky-action.bodyshop-foot button { flex: 1 1 0; min-width: 0; width: auto; margin: 0; padding-left: 8px; padding-right: 8px; }
+.study .sticky-action.dialogue-foot { flex-wrap: wrap; row-gap: 6px; }
+.study .dialogue-foot button:not(.primary) { flex: 1 0 100%; margin: 0; }

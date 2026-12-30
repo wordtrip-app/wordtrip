@@ -93,12 +93,14 @@ export type RoundState =
 /**
  * Where a round stands. `goalsOpen`: its goals are met now or were met once (it never closes).
  * Round 2 also needs 50% in round 1. Below 🥈, FINAL_TRIES_PER_DAY tries a day (triesLeft); from
- * 🥈 on, free (null). A paused try that can still be resumed comes first.
+ * 🥈 on, free (null). A paused try that can still be resumed comes first, also in developer mode,
+ * where everything else is open.
  */
-export function roundState(round: FinalRound, attempts: BossAttempt[], goalsOpen: boolean, now: Date): RoundState {
+export function roundState(round: FinalRound, attempts: BossAttempt[], goalsOpen: boolean, now: Date, dev = false): RoundState {
+  const paused = resumableTry(round.n, attempts, now)
+  if (dev) return paused ? { kind: 'resume', attempt: paused } : { kind: 'open', triesLeft: null }
   if (!finalReached(attempts)) return { kind: 'hidden' }
   const tries = mine(round.n, attempts)
-  const paused = resumableTry(round.n, attempts, now)
   if (paused) return { kind: 'resume', attempt: paused }
   if (!goalsOpen && tries.length === 0) return { kind: 'goals' }
   if (round.n === 2 && tries.length === 0 && (roundBest(1, attempts) ?? 0) < FINAL_ROUND2_FROM) return { kind: 'needsRound1' }

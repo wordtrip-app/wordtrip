@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
 import MoreText from '../components/MoreText.tsx'
@@ -278,7 +279,7 @@ function Produce({ sense, accent, onAnswer, onNext }: {
       <p className="muted">{sense.definitionPt}</p>
       {result === null ? (
         <form className="typing" onSubmit={(e) => guard(e, submit)}>
-          <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label={`A palavra em ${COURSE.name}`} />
+          <input autoFocus={FOCUS_ANSWER} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label={`A palavra em ${COURSE.name}`} />
           <button className="primary" type="submit">Responder</button>
           {popup}
         </form>
@@ -332,7 +333,7 @@ function Dictation({ sense, accent, onAnswer, onNext }: {
       <p className="sentence">{example.text}</p>
       {result === null ? (
         <form className="typing" onSubmit={(e) => guard(e, submit)}>
-          <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
+          <input autoFocus={FOCUS_ANSWER} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
           <button className="primary" type="submit">Responder</button>
           {popup}
         </form>

@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from './answerFocus.ts'
 import { useBlankGuard } from './useBlankGuard.tsx'
 import { scrollToReveal } from './scrollToReveal.ts'
 import { useState } from 'react'
@@ -57,7 +58,7 @@ export default function GrammarQuestion({ question, mode, accent, soundEffects, 
       ) : (
         <form className="typing" onSubmit={(e) => guard(e, () => submit(typed))}>
           <input
-            autoFocus
+            autoFocus={FOCUS_ANSWER}
             autoComplete="off"
             autoCapitalize="none"
             autoCorrect="off"

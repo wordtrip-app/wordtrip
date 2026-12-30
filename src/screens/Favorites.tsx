@@ -1,3 +1,4 @@
+import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -223,7 +224,7 @@ function Question({ sense, accent, onAnswer, onNext }: { sense: Sense; accent: A
         ) : (
           <>
             <form className="typing" onSubmit={(e) => guard(e, () => void answer(typed))}>
-              <input autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
+              <input autoFocus={FOCUS_ANSWER} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="A palavra que falta" />
               <button className="primary" type="submit">Responder</button>
               {popup}
             </form>

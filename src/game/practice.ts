@@ -57,8 +57,7 @@ export const BLOCKS: Record<BlockId, PracticeButton[]> = {
 }
 
 /**
- * A shortcut to the 📋 Roteiro in the Painel (developer mode, with the illustrated map: without it
- * the 🗺️ Mapa tab already is the roteiro). It isn't a page of the Painel, so ‹ › don't stop there.
+ * A shortcut to the 📋 Roteiro in the Painel (developer mode, in every course). It isn't a page of the Painel, so ‹ › don't stop there.
  */
 export const ROTEIRO: PracticeButton = { id: 'roteiro', icon: '📋', label: 'Roteiro', to: '/mapa' }
 

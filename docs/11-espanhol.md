@@ -161,8 +161,7 @@ Os 73 temas do inglês ganham versão em espanhol, **todos prontos (v1.224)**: �
   letra (`ser uña y carne` → "to be joined at the hip"). Quando o inglês usa a mesma imagem (`perder la cabeza` → "to lose
   your head"), a Explicação avisa. Se a imagem do espanhol for curiosa, ela traz o sentido ao pé da letra.
 - **Assunto trocado:** Escola 2 (colégio e universidade), Feriados 2 (festas do mundo hispânico) e Política 1 (eleições e
-  imprensa) eram sobre os EUA. As imagens deles também, então ficam com o emoji até haver desenho novo
-  (`REDRAW_IN_SPANISH`, em `components/pictures.ts`).
+  imprensa) eram sobre os EUA. As imagens deles são próprias do idioma (`COURSE_PACKS`, em `content/illustratedMap.ts`).
 - **Bíblia:** texto da `spabes` (cópia do corpus `BibleNLP/ebible`, no GitHub), só com erros de digitação corrigidos e
   cortes no começo ou no fim do trecho; tradução nossa. A palavra nova sai do próprio texto, sem repetir entre as Bíblias.
 - **Também à venda:** 7 baralhos do ¿Quién soy? (abaixo), 3 🎧 ditados temáticos e a 🎫 VIP com os vouchers do Rádio, do
@@ -290,6 +289,6 @@ cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.t
 
 ## O que falta
 
-Imagens novas de Escola 2, Feriados 2, Política 1 e do baralho Lugares do mundo hispânico · postais, retratos
+Postais, retratos
 e álbum · escolha do idioma no cadastro para todos · convite e link de duelo que já abrem o app no
 idioma certo, quando o espanhol for liberado.

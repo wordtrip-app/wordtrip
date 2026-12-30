@@ -1,4 +1,4 @@
-import { fmtPct, hasPassed, passMark, scorePct } from '../game/score.ts'
+import { fmtPct, hasPassed, passMark, PASS_FROM, scorePct } from '../game/score.ts'
 import { COURSE } from '../language.ts'
 import NewParts from '../components/NewParts.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -16,7 +16,7 @@ import { customsPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
 import { useDevMode } from '../dev.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
-import { BOSS_PASS_SHARE, BOSS_RETRY_HOURS, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, type BossQuestion } from '../game/boss.ts'
+import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, type BossQuestion } from '../game/boss.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
 import { CUSTOMS_QUESTIONS, customsId, customsPool } from '../game/customs.ts'
 import { customsStatus, halfOf, nextMedalText, roadOf } from '../game/road.ts'
@@ -25,6 +25,7 @@ import { useExamGuard } from '../game/examGuard.ts'
 import { routeCities } from '../game/route.ts'
 import { fmt } from '../game/shop.ts'
 import { bestPct, SILVER_FROM } from '../game/testStats.ts'
+import { InfoIcon } from '../components/Info.tsx'
 import RecordNote from '../components/RecordNote.tsx'
 import { achievementCard } from '../share/cards.ts'
 import { legMapPicture, useShareTraveler, withArt } from '../components/shareArt.ts'
@@ -32,7 +33,7 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { mistakeOf, type ExamMistake } from '../study/errorKind.ts'
 import { markExamMisses } from '../study/examMiss.ts'
 import { timeUntil } from '../study/when.ts'
-import { BossCharacter, BossQuestionCard, TestPatterns, type Answer, type Missed } from './Boss.tsx'
+import { BossCharacter, BossQuestionCard, MedalGoal, TestPatterns, type Answer, type Missed } from './Boss.tsx'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 
 // 🛂 Aduana: the written test of a whole leg, after the boss of its last city. Passing it crosses
@@ -167,19 +168,24 @@ export default function Customs() {
   return (
     <section className="screen">
       <p className="eyebrow">Trecho {LEGS.indexOf(leg) + 1} · {leg.name}</p>
-      <h1>🛂 {title}</h1>
+      <h1 className="boss-title">🛂 {title} <InfoIcon label="Como funciona a Aduana">
+        <span className="info-lines">
+          <span>As perguntas são sorteadas entre as palavras do trecho que você já estudou, só com a definição em {COURSE.name} e a frase com a lacuna.</span>
+          {next && halfCity && <span>Para entrar no trecho {next.cefr}, todas as cidades do {level} também precisam do 🏆. Quem passa aqui com 🥈 vai até {halfCity.name} e abre o resto quando voltar e ganhar o 🏆.</span>}
+          <span>As palavras que errar voltam para a revisão. Dá para tentar de novo na hora; depois de {BOSS_TRIES_IN_A_ROW} tentativas seguidas sem o 🏆, espere {BOSS_RETRY_HOURS} horas.</span>
+          <span>Gabarito na primeira tentativa: mais {PERFECT_FIRST_TRY_FUEL} ⛽.</span>
+          <Link to="/manual?topico=viagem-aduana">📘 Regra completa no manual ›</Link>
+        </span>
+      </InfoIcon></h1>
       <BossCharacter story={{ boss: { icon: '🛂', ...officer } }} picture={dev ? customsPicture(level) : null} beaten={status === 'done'} />
       <div className="card boss-intro">
-        <p>A prova do trecho {leg.name}: {CUSTOMS_QUESTIONS} perguntas escritas com as palavras das {cities.length} cidades do trecho que você já estudou.</p>
-        <ul>
-          <li>Sem tradução e sem dica: só a definição em {COURSE.name} e a frase.</li>
-          <li>Acerte {passMark(count)} de {count} ({Math.round(BOSS_PASS_SHARE * 100)}%) para passar.</li>
-          {next && halfCity && <li>O trecho {next.cefr} abre com 🏆 em todas as cidades: inteiro com 🏆 aqui, ou até a metade ({halfCity.name}) com 🥈, a partir de {SILVER_FROM}%.</li>}
-          <li>Se perder, as palavras que errar voltam para revisão e você pode tentar de novo na hora. Depois de 2 tentativas seguidas sem o 🏆, a aduana espera {BOSS_RETRY_HOURS} horas pela revanche.</li>
-          {upgrade && <li>Passando, o motorhome ganha um upgrade: {upgrade.icon} {upgrade.name}.</li>}
+        <p>{CUSTOMS_QUESTIONS} perguntas escritas com as palavras das {cities.length} cidades do trecho, sem tradução e sem dica.</p>
+        <ul className="medal-goals">
+          <MedalGoal medal="🏆" score={`${PASS_FROM}% (${passMark(count)} de ${count})`}>{next ? <>abre o trecho {next.cefr} inteiro</> : <>abre o Chefão Final</>}{upgrade && <>, com {upgrade.icon} {upgrade.name} no motorhome</>}{tryAt !== null && <> e +{fmt(bossFuelFor(id))} ⛽</>}.</MedalGoal>
+          {next && halfCity && <MedalGoal medal="🥈" score={`${SILVER_FROM}%`}>abre o trecho {next.cefr} só até a metade ({halfCity.name}).</MedalGoal>}
         </ul>
+        {next && <p className="muted">Para seguir, você também precisa do 🏆 em todas as cidades do {level}.</p>}
         {leftLastTry(id, data.attempts) && <p className="muted">🚪 Você saiu da última tentativa no meio, e ela contou como derrota.</p>}
-        {tryAt !== null && <p>⛽ Passando: <strong>+{fmt(bossFuelFor(id))} ⛽</strong>, e mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> se gabaritar logo na primeira tentativa.</p>}
         {medal === '🥈' && <p><strong>{nextMedalText(medal, bestPct(id, data.attempts) ?? 0)}</strong></p>}
         {missing.length > 0 && medal && <RoadAhead road={road} route={route} />}
         {dev ? (
