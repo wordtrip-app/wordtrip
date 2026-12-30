@@ -28,7 +28,7 @@ export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.i
 /** The portrait of the Final Boss, or null while it isn't drawn. */
 export const finalBossPicture = (): string | null => (FINAL_BOSS_PICTURE ? `${STOP_PICTURES}chefoes/${FINAL_BOSS_PICTURE}` : null)
 
-/** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/v2/capas/. */
+/** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/v2/capas/: the same in every course, with no vehicle. */
 const COVERS: Record<string, string> = {
   school: 'autoescola', panel: 'painel-do-motorhome',
   license: 'habilitacao', grammar: 'gramatica', wildcards: 'coringas', numbers: 'numeros', directions: 'direcoes',
@@ -37,9 +37,7 @@ const COVERS: Record<string, string> = {
   glovebox: 'porta-luvas', hotel: 'hotel', caravan: 'caravana', radio: 'radio', roteiro: 'roteiro',
 }
 export const COVER_IDS = Object.keys(COVERS)
-/** The covers without the vehicle, the same in every course; the others have one per course (capas/en/…). */
-const SHARED_COVERS = ['painel-do-motorhome', 'habilitacao', 'who-am-i', 'porta-luvas', 'roteiro']
-const coverFile = (id: string) => `${NEW_PICTURES}capas/${SHARED_COVERS.includes(COVERS[id]) ? '' : `${LANGUAGE}/`}${COVERS[id]}`
+const coverFile = (id: string) => `${NEW_PICTURES}capas/${COVERS[id]}`
 /** The wide cover (3:1) of a page or block, or null if it has none. */
 export const coverPicture = (id: string): string | null => (COVERS[id] ? `${coverFile(id)}.webp` : null)
 /** The round cut of the same cover, for its button. */
