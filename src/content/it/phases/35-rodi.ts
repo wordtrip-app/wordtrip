@@ -744,7 +744,7 @@ export const phase35: Phase = {
         { speaker: 'them', text: "E alle regole, vedo. Dov'è il suo cappello?", pt: 'E a regras, pelo visto. Cadê o seu chapéu?' },
         { speaker: 'you', text: 'Lo ha mangiato una capra... Mi sono ____ in agosto!', answer: 'raffreddato', wrong: ['assediato', 'ricordato', 'accettato'], pt: 'Uma cabra comeu... Eu me resfriei em agosto!' },
         { speaker: 'them', text: 'Una capra! Diagnosi: turista. Cura: ombra.', pt: 'Uma cabra! Diagnóstico: turista. Tratamento: sombra.' },
-        { speaker: 'you', text: 'Tutto qui? La ____ dura una settimana.', answer: 'cura', wrong: ['cure', 'mura', 'camera'], pt: 'Só isso? O tratamento dura uma semana.' },
+        { speaker: 'you', text: 'Mi dica la verità! Dottoressa, è ____?', answer: 'grave', accepted: ['serio'], wrong: ['gravi', 'grande', 'greca'], pt: 'Diga a verdade! Doutora, é grave?' },
         { speaker: 'them', text: 'Ombra, acqua, tre frasi in italiano al giorno. Il prossimo!', pt: 'Sombra, água, três frases em italiano por dia. O próximo!' },
         { speaker: 'you', text: 'Grazie, dottoressa. La pillola funziona: mi sento ____.', answer: 'meglio', wrong: ['migliore', 'bene', 'meno'], pt: 'Obrigado, doutora. O comprimido está funcionando: estou me sentindo melhor.' },
         { speaker: 'them', text: 'Quale pillola? Era una caramella!', pt: 'Que comprimido? Era uma bala!' },

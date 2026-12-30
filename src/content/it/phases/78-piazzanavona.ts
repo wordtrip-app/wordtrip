@@ -776,7 +776,7 @@ export const phase78: Phase = {
         { speaker: 'them', text: 'Sano, sì. Il mio barbiere ha firmato una volta, e adesso fa il pescatore.', pt: 'Saudável, sim. O meu barbeiro assinou uma vez, e agora é pescador.' },
         { speaker: 'you', text: 'Pace, allora?', pt: 'Paz, então?', wrong: ['Pace, allore?', 'Pace, allora sia?', 'Pacé, allora?'] },
         { speaker: 'them', text: 'Tregua. La pace mi fa venire la ruggine.', pt: 'Trégua. A paz me enferruja.' },
-        { speaker: 'you', text: 'Le lascio un ricordo: La ____ morde, poi chiede scusa a nessuno.', answer: 'satira', wrong: ['satire', 'salita', 'sartoria'], pt: 'Deixo uma lembrança: A sátira morde e depois não pede desculpas a ninguém.' },
+        { speaker: 'you', text: 'Le lascio un ultimo biglietto: meno ____ e più parmigiano!', answer: 'chiacchiere', accepted: ['parole'], wrong: ['chiacchiera', 'chitarre', 'chiocciole'], pt: 'Deixo um último bilhete: menos conversa e mais parmesão!' },
         { speaker: 'them', text: 'Verissimo! E adesso vada alla fontana, là dietro. Un tritone conta le monete e bara sul totale.', pt: 'Verdade pura! E agora vá até a fonte, lá atrás. Um tritão conta as moedas e trapaceia no total.' },
       ],
     },

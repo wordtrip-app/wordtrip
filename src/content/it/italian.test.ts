@@ -10,7 +10,7 @@ vi.hoisted(() => {
 import { DB_NAME } from '../../db/db.ts'
 import { italianDictionary } from '../../dictionary/italian.ts'
 import { makeGap } from '../../explorer/explorer.ts'
-import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine } from '../../game/boss.ts'
+import { makeBossQuestions, MOTORHOME_UPGRADES, senseOfLine, talkSenseIds } from '../../game/boss.ts'
 import { featuresOpenedBy, tripState } from '../../game/features.ts'
 import { openTeams } from '../../game/traveler.ts'
 import { COURSE, ONE_ACCENT } from '../../language.ts'
@@ -278,6 +278,10 @@ describe('Italian conversations', () => {
     const asmara = phases.find((p) => p.id === 'it:b1:02')!
     const line = asmara.bossTalks!.flatMap((d) => d.turns).find((t) => t.answer === 'influenza')!
     expect(senseOfLine(asmara, line)?.id).toBe('it:influenza:n:1')
+  })
+  it.each(talkative.map((p) => [p.city, p] as const))('%s asks no word in two boss conversations', (_city, p) => {
+    const asked = p.bossTalks!.flatMap((d) => talkSenseIds(p, d))
+    expect(asked.filter((id, i) => asked.indexOf(id) !== i)).toEqual([])
   })
   it('gives every conversation an id of its own', () => {
     const ids = talkative.flatMap((p) => p.dialogues!.map((d) => d.id))

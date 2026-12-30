@@ -789,7 +789,7 @@ export const phase49: Phase = {
         { speaker: 'them', text: 'E la capra che cade nel lago... Ho riso, lo ammetto.', pt: 'E a cabra que cai no lago... Eu ri, admito.' },
         { speaker: 'you', text: "Gli altri giudici sono d'accordo? La ____ ha litigato tutta la notte.", answer: 'giuria', wrong: ['giurie', 'guardia', 'giustizia'], pt: 'Os outros jurados concordam? O júri brigou a noite toda.' },
         { speaker: 'them', text: 'Con me? Ho mostrato i denti, ed è tornata la pace.', pt: 'Comigo? Mostrei os dentes, e a paz voltou.' },
-        { speaker: 'you', text: "Allora diciamolo! Il ____ d'oro va a una regista.", answer: 'pardo', wrong: ['pardi', 'marmo', 'pacco'], pt: 'Então vamos dizer! O leopardo de ouro vai para uma diretora.' },
+        { speaker: 'you', text: "Allora diciamolo: vince una donna! Il primo ____ è un pardo d'oro.", answer: 'premio', wrong: ['premi', 'prezzo', 'permesso'], pt: 'Então vamos anunciar: uma mulher vence! O primeiro prêmio é um leopardo de ouro.' },
         { speaker: 'them', text: "Piano con quell'oro, è mio zio. Salga sul palco!", pt: 'Cuidado com esse ouro, é meu tio. Suba no palco!' },
         { speaker: 'you', text: 'Ottomila persone! Gli ____ portano la coperta.', answer: 'spettatori', wrong: ['spettatore', 'spettacoli', 'ascoltatori'], pt: 'Oito mil pessoas! Os espectadores trazem cobertor.' },
         { speaker: 'them', text: 'E io la zampa. Dica qualcosa di breve.', pt: 'E eu a pata. Diga alguma coisa curta.' },
