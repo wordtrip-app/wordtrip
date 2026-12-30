@@ -789,7 +789,7 @@ export const phase47: Phase = {
         { speaker: 'them', text: 'Ma no, li lanciano in aria! Per me?', pt: 'Que nada, estão jogando para o alto! Para mim?' },
         { speaker: 'you', text: "Certo! Lo ____ guarda l'orologio.", answer: 'svizzero', wrong: ['svizzeri', 'sciopero', 'scienziato'], pt: 'Claro! O suíço olha o relógio.' },
         { speaker: 'them', text: 'Io? Per la prima volta non lo guardo.', pt: 'Eu? Pela primeira vez não estou olhando.' },
-        { speaker: 'you', text: 'Una sorpresa: ____ la nuova stazione.', answer: 'Inaugurano', wrong: ['Esagerano', 'Inquinano', 'Insinuano'], pt: 'Uma surpresa: Inauguram a nova estação.' },
+        { speaker: 'you', text: "Una sorpresa: la stazione nuova! L'____ è domenica alle dieci.", answer: 'inaugurazione', accepted: ['apertura'], wrong: ['inaugurazioni', 'inondazione', 'immaginazione'], pt: 'Uma surpresa: a estação nova! A inauguração é domingo às dez.' },
         { speaker: 'them', text: 'Con il mio nome? "Fermata Battista"? Oh, mamma.', pt: 'Com o meu nome? "Parada Battista"? Minha nossa.' },
         { speaker: 'you', text: 'Permesso, ____ alla prossima.', answer: 'scendo', wrong: ['scelgo', 'sento', 'scende'], pt: 'Com licença, desço na próxima.' },
         { speaker: 'them', text: "Anch'io. Per la prima volta, scendo anch'io. In orario!", pt: 'Eu também. Pela primeira vez, eu também desço. No horário!' },

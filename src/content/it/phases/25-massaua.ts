@@ -795,7 +795,7 @@ export const phase25: Phase = {
         { speaker: 'them', text: "Tra un'ora è qui. Chiuda le finestre!", pt: 'Em uma hora está aqui. Feche as janelas!' },
         { speaker: 'you', text: 'Subito. Oggi il vento ____ forte.', answer: 'soffia', wrong: ['sfoglia', 'sospira', 'sfida'], pt: 'Já. Hoje o vento sopra forte.' },
         { speaker: 'them', text: 'E porti acqua. Quanta ne ha?', pt: 'E leve água. Quanta tem?' },
-        { speaker: 'you', text: "Nessuna! Abbiamo ____ tutta l'acqua.", answer: 'consumato', wrong: ['consultato', 'costato', 'conquistato'], pt: 'Nenhuma! Gastamos toda a água.' },
+        { speaker: 'you', text: 'Poca, e che caldo! Ho ____ tre magliette!', answer: 'sudato', wrong: ['sudata', 'suonato', 'saputo'], pt: 'Pouca, e que calor! Suei três camisetas!' },
         { speaker: 'them', text: "Prenda la mia. Qui l'acqua vale più dell'oro.", pt: 'Pegue a minha. Aqui a água vale mais que ouro.' },
         { speaker: 'you', text: 'Lo so. La ____ dura da due anni.', answer: 'siccità', wrong: ['facciata', 'schiavitù', 'libertà'], pt: 'Eu sei. A seca dura há dois anos.' },
         { speaker: 'them', text: 'E noi siamo ancora qui. La strada è di sabbia, attento!', pt: 'E nós ainda estamos aqui. A estrada é de areia, cuidado!' },
