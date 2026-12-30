@@ -80,3 +80,7 @@ export const PACK_PICTURES: readonly string[] = [
 export const COURSE_PACKS: readonly string[] = ['school-2', 'holidays-2', 'politics-1']
 /** Who am I? decks (the game's own and the shop's) that already have a picture (public/mapa/v2/baralhos/<deck>.webp). */
 export const DECK_PICTURES: readonly string[] = ['places', 'jobs', 'food', 'home', 'screen', 'business', 'countries-1', 'countries-2', 'countries-3', 'countries-4', 'capitals-1', 'capitals-2', 'literature-2']
+/** Conquests of the Mural that already have a picture (public/mapa/v2/conquistas/<name>.webp; the names are in components/pictures.ts). */
+export const ACHIEVEMENT_PICTURES: readonly string[] = []
+/** Themed dictations of the shop that already have a picture (public/mapa/v2/ditados/<name>.webp): airport, restaurant and hotel. */
+export const DICTATION_PICTURES: readonly string[] = []

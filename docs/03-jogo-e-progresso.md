@@ -239,9 +239,14 @@ avisos; a 💎 já conquistada não se perde.
   (`useScrollToNextChallenge`, que procura `data-next-challenge`).
 - Dashboard → Provas: medalha da **melhor nota** — 🥉 30–49%, 🥈 50–69%, 🥇 ≥ 70%, sem medalha abaixo de 30%; chefões do mapa
   vencidos mostram 🏆. A métrica é sempre **percentual**, nunca nota escolar.
-- Mural de conquistas (fim do mapa): 🗝️ Chave das Américas (🏆 do Chefão Final), recompensas pessoais, 🔢 Selo dos números (Desafio Final dos
-  números) e 🧰 vitórias sobre o Zé Ferrugem. O selo 👂 Ouvido afiado (Desafio Final da IPA) fica na
-  tela da IPA, e a CNH aparece como selo no topo do mapa.
+- **🏆 Mural de conquistas** (fim do Roteiro; regras em `game/achievements.ts`, telas em `components/Achievement.tsx`): 🗝️ chave
+  do Chefão Final (uma por roteiro), CNH, recompensas pessoais, cada vitória sobre o 🧰 Zé Ferrugem e uma conquista por trilha
+  da Autoescola. **Todos os chefões da trilha vencidos:** 📝 Pena de ouro (Gramática), 🃏 Carta mestra (Palavras-coringa),
+  🧭 Bússola de ouro (Direções), 🎧 Gramofone de ouro (Ditado). **Desafio Final:** 🔢 Selo dos números, 👂 Ouvido afiado (IPA).
+  **🥇 em todos os baralhos do Who am I? da Autoescola** (sem os da lojinha): 🕵️ Lupa de ouro. A data é a da última vitória.
+  Conquista ganha é guardada (`badge:<trilha>` em `schoolLessons`, por `useKeepBadges`) e não se perde quando entra desafio novo.
+  Ela aparece no resultado do chefão que a completou, na página da trilha e no Mural, com 📤. A CNH continua também no topo do mapa;
+  💎 Platina e 🌟 Lenda da Estrada ficam no Dashboard, com 📤.
 - 🏁 aparece só no calendário de sequência.
 
 ## O painel que cresce (`features.ts`)

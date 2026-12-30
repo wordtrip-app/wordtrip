@@ -2,7 +2,7 @@ import { FOCUS_ANSWER } from '../components/answerFocus.ts'
 import { COURSE } from '../language.ts'
 import { useBlankGuard } from '../components/useBlankGuard.tsx'
 import { scrollToReveal } from '../components/scrollToReveal.ts'
-import { TrailBossCard, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { BossFace, TrailBossCard, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { scorePct } from '../game/score.ts'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -30,7 +30,7 @@ export function RivalBanner() {
   if (!challenge) return null
   return (
     <div className="card workshop-invite">
-      <h2>{RIVAL.icon} {RIVAL.name} quer te desafiar</h2>
+      <h2 className="boss-heading"><BossFace theme="workshop" /> {RIVAL.name} quer te desafiar</h2>
       <p>Um viajante rival está tirando sarro das {challenge.senseIds.length} palavras que você mais erra. Vença o desafio e ganhe {RIVAL_FUEL} ⛽.</p>
       <Link className="button primary" to="/oficina/rival">{challenge.started ? 'Tentar de novo' : 'Ver o desafio'}</Link>
     </div>

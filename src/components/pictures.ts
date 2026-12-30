@@ -1,9 +1,10 @@
 import type { Cefr } from '../content/types.ts'
-import { isEnglish, LANGUAGE } from '../language.ts'
+import { byLanguage, byTrip, isEnglish, LANGUAGE } from '../language.ts'
 import { deckArtFile, type DeckFamily } from '../deck/deckArt.ts'
 import { PET_BREEDS } from '../game/traveler.ts'
 import type { BossTheme } from '../school/bossCast.ts'
-import { BOSS_PICTURES, CITY_PICTURES, COURSE_PACKS, CUSTOMS_PICTURES, DECK_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
+import type { AchievementId } from '../game/achievements.ts'
+import { ACHIEVEMENT_PICTURES, BOSS_PICTURES, CITY_PICTURES, COURSE_PACKS, CUSTOMS_PICTURES, DECK_PICTURES, DICTATION_PICTURES, FINAL_BOSS_PICTURE, MAP_FOLDER, PACK_PICTURES } from '../content/illustratedMap.ts'
 
 // The pictures of the illustrated map (public/mapa/), used by the map and by the roteiro, the city
 // and boss pages. They are cached on the phone the first time they show (docs/07).
@@ -58,6 +59,25 @@ const TRAIL_BOSS_PICTURES: Partial<Record<BossTheme, string>> = {
 }
 /** The portrait of a theme's boss, or null while it isn't drawn. */
 export const trailBossPicture = (theme: BossTheme): string | null => (TRAIL_BOSS_PICTURES[theme] ? `${NEW_PICTURES}autoescola/${TRAIL_BOSS_PICTURES[theme]}.webp` : null)
+
+/** The key of the Chefão Final: one per trip. Every other conquest has the same picture in all courses. */
+const FINAL_KEY = byLanguage({ en: byTrip('chave-us', 'chave-uk'), es: 'chave-es', fr: 'chave-fr', it: 'chave-it' })
+/** The file of each conquest's drawing, in public/mapa/v2/conquistas/. */
+const ACHIEVEMENT_FILES: Record<Exclude<AchievementId, 'rival'>, string> = {
+  license: 'cnh', grammar: 'gramatica', wildcards: 'coringas', numbers: 'selo-dos-numeros', directions: 'direcoes', dictation: 'ditado',
+  ipa: 'ouvido-afiado', whoami: 'baralhos', reward: 'recompensa', final: FINAL_KEY, platinum: 'platina', legend: 'lenda-da-estrada',
+}
+/** The drawing of a conquest, or null while it isn't drawn. The rival's is his own portrait. */
+export function achievementPicture(id: AchievementId): string | null {
+  if (id === 'rival') return trailBossPicture('workshop')
+  const file = ACHIEVEMENT_FILES[id]
+  return ACHIEVEMENT_PICTURES.includes(file) ? `${NEW_PICTURES}conquistas/${file}.webp` : null
+}
+/** Where the present's blank sign is, as shares of the picture (docs/14): the app writes the reward there. */
+export const SIGN = { left: 0.08, right: 0.92, top: 0.72, bottom: 0.94 }
+
+/** The picture of a themed dictation of the shop, or null while it isn't drawn. */
+export const dictationPicture = (slug: string): string | null => (DICTATION_PICTURES.includes(slug) ? `${NEW_PICTURES}ditados/${slug}.webp` : null)
 
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
 /** Packs about another subject in each course (its own schools, holidays and politics): one drawing per course (pacotes/en/…). */

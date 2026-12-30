@@ -28,6 +28,7 @@ import { ERROR_KINDS, type ErrorKind } from '../study/errorKind.ts'
 import { allSenses } from '../content/index.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailConquest } from '../components/Achievement.tsx'
 import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
@@ -74,6 +75,7 @@ function Trail() {
       <h1 className="page-title">📝 Gramática <InfoIcon>Quatro grupos, cada um no seu ritmo: ⏳ Tempos verbais, 📐 Regrinhas, 🔗 Conectivos e 🪤 Armadilhas. Cada desafio tem treino de 10 frases e o desafio da Dona Vírgula, de 10 perguntas, que aparece depois de 10 frases treinadas. O 🎯 Treino livre mistura os assuntos já vencidos.</InfoIcon></h1>
       <MoreText>Quatro trilhas, cada uma com desafios em ordem: treine {TRAIN_ROUND} frases, enfrente a Dona Vírgula ({Math.round(BOSS_PASS * 100)}% para vencer) e o próximo desafio do grupo abre, sem esperar a viagem. Cada assunto vencido entra no treino livre, lá embaixo, para misturar como quiser.</MoreText>
       <TrailBossCard theme="grammar" />
+      <TrailConquest id="grammar" />
       {GROUPS.map((group) => {
         const wonCount = group.challenges.filter((ch) => grammarBeaten(ch.topic, lessons)).length
         const allWon = wonCount === group.challenges.length

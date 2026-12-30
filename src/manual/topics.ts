@@ -171,6 +171,17 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         ],
       },
       {
+        id: 'mural',
+        title: '🏆 Mural de conquistas',
+        bullets: [
+          'Fica no fim do 📋 Roteiro e guarda, por mês, a CNH, as suas recompensas, as vitórias sobre o Zé Ferrugem, a chave do Chefão Final e as conquistas das trilhas.',
+          'Cada trilha da Autoescola dá uma conquista quando você vence **todos os chefões** dela: Pena de ouro (Gramática), Carta mestra (Palavras-coringa), Bússola de ouro (Direções) e Gramofone de ouro (Ditado).',
+          'Nos Números (Selo dos números) e na IPA (Ouvido afiado), ela vem com o **Desafio Final**.',
+          `A Lupa de ouro pede 🥇 em todos os baralhos do ${GUESS_GAME} da Autoescola. Os da lojinha não contam.`,
+          'Conquista ganha não se perde, mesmo quando a trilha recebe desafios novos. Todas têm 📤 para compartilhar.',
+        ],
+      },
+      {
         id: 'km',
         title: '🛣️ Km e nível',
         intro: 'Cada resposta roda uma quantidade fixa de km, que não depende da nota e cresce a cada trecho:',
@@ -851,7 +862,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '📤 Compartilhar',
         bullets: [
           'O app cria imagens prontas para o WhatsApp ou o Instagram, com o link do WordTrip.',
-          'Dá para compartilhar o cartão-postal de cada chefão (na vitória ou depois, no 📋 Roteiro), o resumo da semana (no Dashboard) e as conquistas.',
+          'Dá para compartilhar o cartão-postal de cada chefão (na vitória ou depois, no 📋 Roteiro), o resumo da semana (no Dashboard), as conquistas das trilhas (na página de cada uma), a 💎 Platina e a 🌟 Lenda da Estrada.',
         ],
       },
     ],

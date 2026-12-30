@@ -7,8 +7,6 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
-import ShareButton from '../components/ShareButton.tsx'
-import { achievementCard } from '../share/cards.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { LIGHTS } from '../study/lights.ts'
 import { db, getSettings, type Accent, type IpaCard, type SchoolLesson } from '../db/db.ts'
@@ -29,7 +27,8 @@ import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
-import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
+import { TrailConquest } from '../components/Achievement.tsx'
+import { BossFace, TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
 
@@ -104,16 +103,7 @@ export default function Ipa() {
         como /{byLanguage({ en: 'ʃɪp', es: 'ˈpero', fr: 'ʁy', it: 'ˈɲɔkki' })}/. No camping, cada atividade ensina alguns sons, comparados com o português.{!ONE_ACCENT && <> Os símbolos seguem o
         sotaque escolhido nos Ajustes ({COURSE.accents[accent].label}).</>}
       </MoreText>
-      {passed(RANGER.id, lessons) && (
-        <div className="card license-badge">
-          <span className="license-icon" aria-hidden="true">👂</span>
-          <div>
-            <strong>Ouvido afiado!</strong>
-            <p className="muted">Você venceu o Desafio Final do {BOSS_CAST.ipa.name} e conhece todos os sons do {COURSE.name}.</p>
-            <ShareButton card={achievementCard('sharp-ear')} />
-          </div>
-        </div>
-      )}
+      <TrailConquest id="ipa" />
       <div className="segmented" role="group" aria-label="Seção">
         <button aria-pressed={tab === 'trail'} onClick={() => setTab('trail')}>🏕️ Trilha</button>
         <button aria-pressed={tab === 'train'} onClick={() => { setFocus(null); setTab('train') }}>👂 Treinar</button>
@@ -199,7 +189,7 @@ function Trail({ accent, cards, tallies, lessons, trailAllows, trailNeeds, early
         )
       })}
       <div className={`card ipa-stage ${rangerOpen(lessons) ? '' : 'locked'}`}>
-        <h2>{rangerOpen(lessons) ? RANGER.icon : '🔒'} {RANGER.name}</h2>
+        <h2 className="boss-heading">{rangerOpen(lessons) ? <BossFace theme="ipa" /> : '🔒'} {RANGER.name}</h2>
         <p>
           O {BOSS_CAST.ipa.name} testa todos os sons, de todos os desafios: {RANGER_QUESTIONS} perguntas. Vencendo, você ganha
           o selo <strong>{RANGER.badge}</strong>.

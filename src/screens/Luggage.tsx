@@ -1,6 +1,6 @@
 import { fmtPct } from '../game/score.ts'
 import MoreText from '../components/MoreText.tsx'
-import { PackCircle } from '../components/PackPicture.tsx'
+import { DictationIcon, PackCircle } from '../components/PackPicture.tsx'
 import { useDevMode } from '../dev.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
@@ -81,7 +81,7 @@ export default function Luggage() {
           <ul className="packs">
             {dictations.map((pack) => (
               <li key={pack.id} className="pack">
-                <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.sentences.length} frases</span></p>
+                <p className="pack-title"><DictationIcon pack={pack} look="owned" /> <strong>{pack.name}</strong> <span className="muted">· {pack.sentences.length} frases</span></p>
                 <Link className="button primary owned" to={`/ditado?pacote=${dictationPackSlug(pack)}`}>🎧 Fazer o ditado</Link>
               </li>
             ))}

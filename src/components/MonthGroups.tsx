@@ -18,14 +18,15 @@ function groupByMonth<T>(items: T[], dateOf: (item: T) => Date | undefined): { k
 /**
  * A folding list split by month (the newest month starts open), so a long collection of
  * postcards or conquests opens a dozen months at most instead of everything at once.
+ * `grid`: the class of the box around the items of a month.
  */
-export default function MonthGroups<T>({ items, dateOf, render }: { items: T[]; dateOf: (item: T) => Date | undefined; render: (item: T) => ReactNode }) {
+export default function MonthGroups<T>({ items, dateOf, render, grid }: { items: T[]; dateOf: (item: T) => Date | undefined; render: (item: T) => ReactNode; grid?: string }) {
   return (
     <div className="month-groups">
       {groupByMonth(items, dateOf).map((g, i) => (
         <details key={g.key} className="month-group" open={i === 0}>
           <summary>{g.label} <span className="muted">({g.items.length})</span></summary>
-          {g.items.map(render)}
+          {grid ? <div className={grid}>{g.items.map(render)}</div> : g.items.map(render)}
         </details>
       ))}
     </div>

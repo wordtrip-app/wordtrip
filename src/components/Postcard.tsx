@@ -20,17 +20,20 @@ export function Postmark({ date, className = 'postcard-mark' }: { date: Date; cl
   )
 }
 
-/** The postmark of a ✉️ stamp: blue, with a single dashed ring and wavy lines across the stamp. */
-export function StampMark({ date }: { date: Date }) {
+/** The postmark of a ✉️ stamp: a single dashed ring and wavy lines across the stamp; blue for the shop, wine for the Mural. */
+export function StampMark({ date, label = 'LOJINHA', color = '#1d3b6f' }: { date: Date; label?: string; color?: string }) {
+  // A long name (a city) gets smaller, then cut, to stay inside the ring.
+  const word = label.length > 17 ? `${label.slice(0, 16)}…` : label
+  const size = Math.min(5.5, 46 / word.length)
   return (
     <svg className="stamp-mark" viewBox="0 0 84 48" aria-hidden="true">
       <circle cx="58" cy="24" r="22" fill="#fffaf0" fillOpacity=".72" />
-      <g fill="none" stroke="#1d3b6f" strokeWidth="1.8">
+      <g fill="none" stroke={color} strokeWidth="1.8">
         <circle cx="58" cy="24" r="22" /><circle cx="58" cy="24" r="18.5" strokeWidth=".9" strokeDasharray="2 1.6" />
         <path d="M0 14 q6 -4 12 0 t12 0 t12 0 M0 21 q6 -4 12 0 t12 0 t11 0 M0 28 q6 -4 12 0 t12 0 t11 0 M0 35 q6 -4 12 0 t12 0 t12 0" />
       </g>
-      <g fill="#1d3b6f" fontWeight="700" textAnchor="middle">
-        <text x="58" y="17" fontSize="5.5">LOJINHA</text>
+      <g fill={color} fontWeight="700" textAnchor="middle">
+        <text x="58" y="17" fontSize={size}>{word}</text>
         <text x="58" y="27" fontSize="7.4">{markDate(date)}</text>
         <text x="58" y="36" fontSize="7">★</text>
       </g>

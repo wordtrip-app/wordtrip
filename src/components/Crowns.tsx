@@ -10,13 +10,12 @@ import { otherTripRoute, routeCities } from '../game/route.ts'
 import { asOtherTrip, otherTripAttempts } from '../game/trips.ts'
 import type { City } from '../content/types.ts'
 import type { BossAttempt } from '../db/db.ts'
+import { AchievementCard } from './Achievement.tsx'
 import Fold from './Fold.tsx'
 
 // The last two crowns, in the Dashboard between 📝 Provas and the reports: 💎 Platina (gold in
 // every test of the base game) and 💯 Zerar o app (100% in every test of the app). Once won, each
 // is saved with its date and never lost, even when new tests arrive. Rules in src/game/crowns.ts.
-
-const date = (d: Date) => d.toLocaleDateString('pt-BR')
 
 export default function Crowns() {
   // Developer mode counts everything it shows, the packs and decks still being prepared included.
@@ -68,7 +67,7 @@ export default function Crowns() {
           ) : <li key={g.id}><span>{g.icon} {g.name}</span><span>{g.gold} de {g.total}</span></li>)}
         </ul>
         {settings.platinumAt && (
-          <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">💎</span><span><strong>Platina conquistada!</strong><br /><span className="muted">em {date(settings.platinumAt)}</span></span></p>
+          <AchievementCard id="platinum" at={settings.platinumAt} title="Platina conquistada!" />
         )}
       </Fold>
       <Fold title={<>💯 Zerar o app <span className="muted crown-summary">· {pct}%</span></>}
@@ -79,7 +78,7 @@ export default function Crowns() {
         <p className="muted crown-small">Toque num bloco para ver as provas que estão mais perto dos 100%.</p>
         {done.blocks.map((b) => <Block key={b.id} block={b} />)}
         {settings.legendAt && (
-          <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">🌟</span><span><strong>Lenda da Estrada</strong><br /><span className="muted">100% em tudo, desde {date(settings.legendAt)}. O título fica mesmo se entrar prova nova.</span></span></p>
+          <AchievementCard id="legend" at={settings.legendAt} text="100% em tudo. O título fica mesmo se entrar prova nova." />
         )}
       </Fold>
     </>

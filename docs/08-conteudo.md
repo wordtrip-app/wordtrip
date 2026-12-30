@@ -186,3 +186,13 @@ frases sem algarismos e sem aspas, com tradução.
 actions, communication, descriptions, family, feelings, food, greetings, health, home, money,
 nature, people, places, time, transport, work, sports, hobbies, music, animals, clothes. Nome em PT
 de cada um em `game/preview.ts` (`TOPIC_PT`). Tópico novo: acrescente nos dois lugares.
+
+## Imagens das conquistas e dos ditados temáticos
+
+- Conquistas em `public/mapa/v2/conquistas/<nome>.webp` (800×800), iguais em todos os cursos: `cnh`, `gramatica`, `coringas`,
+  `selo-dos-numeros`, `direcoes`, `ditado`, `ouvido-afiado`, `baralhos`, `recompensa`, `platina`, `lenda-da-estrada` e a chave do
+  Chefão Final, uma por roteiro (`chave-us`, `chave-uk`, `chave-es`, `chave-fr`, `chave-it`). A vitória sobre o Zé Ferrugem usa o retrato dele.
+- Ditados da lojinha em `public/mapa/v2/ditados/`: `airport`, `restaurant`, `hotel`.
+- Para ligar uma imagem, ponha o arquivo e acrescente o nome em `ACHIEVEMENT_PICTURES` ou `DICTATION_PICTURES`
+  (`content/illustratedMap.ts`). Enquanto não está na lista, o app mostra o emoji. A placa do presente (`recompensa`) fica em
+  `SIGN`, em `components/pictures.ts`: ajuste ali (e em `.gift-sign`, no `index.css`) se o desenho mudar de lugar.

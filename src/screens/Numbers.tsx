@@ -40,6 +40,7 @@ import { COURSE, ONE_ACCENT } from '../language.ts'
 import { portugueseFor } from '../numbers/portuguese.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import { scorePct } from '../game/score.ts'
+import { TrailConquest } from '../components/Achievement.tsx'
 import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
@@ -103,6 +104,7 @@ function Trail() {
       <h1 className="page-title">🔢 Trilha dos números <InfoIcon>6 desafios (Números, Preços, Horas, Datas, Medidas e Contas), cada um aberto ao vencer o anterior. Cada nível é um baralho de 30 cards com semáforo; com 24 em 🟡 ou 🟢, aparece o Professor Tabuada para testar o nível. Vencendo os 6, abre o Desafio Final.</InfoIcon></h1>
       <MoreText>Números, horas, datas, preços, medidas e contas em {COURSE.name}, com áudio. São {NUMBER_CHALLENGES.length} desafios e o {ADVANCED_CHALLENGE.title}, cada nível com um baralho de {DECK_SIZE} cards e o semáforo de cada card, como nos pacotes da lojinha. O treino passa pelo baralho inteiro, misturando ouvir, escolher e escrever. Quando {Math.round(BOSS_READY_SHARE * 100)}% do baralho estiver em 🟡 ou 🟢, aparece o {BOSS_NAME} ({BOSS_ROUND} perguntas); vencendo com {Math.round(BOSS_PASS * 100)}%, abre o que vem depois.</MoreText>
       <TrailBossCard theme="numbers" />
+      <TrailConquest id="numbers" />
       {NUMBER_CHALLENGES.map((c) => <ChallengeBlock key={c.number} challenge={c} isOpen={isOpen} early={early} lessons={lessons} cards={cards} dev={dev} />)}
       <div className={`card ipa-stage ${finalReady ? '' : 'locked'}`}>
         <h2>{finalReady ? FINAL_BOSS.icon : '🔒'} {FINAL_BOSS.name}</h2>
