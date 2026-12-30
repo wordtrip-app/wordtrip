@@ -1,7 +1,9 @@
-import { useRef, useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { albumLayout, shadowOf, type AlbumPhoto, type Team } from '../game/album.ts'
 import { albumCard, scenePictureOf, useAlbum, type AlbumItem } from './albumData.ts'
 import ShareButton from './ShareButton.tsx'
+import { Steps } from './Steps.tsx'
+import { stepTo, useSwipe } from './swipe.ts'
 
 // 📸 Álbum da viagem (developer mode until the illustrated map is released): the team's photos in
 // the trip's landmark places, as instant photos. Rules and spots in game/album.ts.
@@ -53,19 +55,13 @@ export function AlbumGrid({ items, team, onOpen }: { items: AlbumItem[]; team: T
 export function AlbumViewer({ items, first, team, names, motorhome, onClose }: { items: AlbumItem[]; first: string; team: Team; names: string; motorhome: string; onClose: () => void }) {
   const taken = items.filter((i) => i.at)
   const [index, setIndex] = useState(Math.max(0, taken.findIndex((i) => i.photo.id === first)))
-  const touch = useRef<number | null>(null)
+  const move = (step: number) => setIndex((i) => stepTo(i, step, taken.length))
+  const swipe = useSwipe(move)
   const item = taken[index]
   if (!item) return null
-  const move = (step: number) => setIndex((i) => (i + step + taken.length) % taken.length)
   return (
     <div className="image-popup" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="image-popup-box album-viewer" onClick={(e) => e.stopPropagation()}
-        onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
-        onTouchEnd={(e) => {
-          const dx = e.changedTouches[0].clientX - (touch.current ?? e.changedTouches[0].clientX)
-          if (Math.abs(dx) > 50 && taken.length > 1) move(dx < 0 ? 1 : -1)
-          touch.current = null
-        }}>
+      <div className="image-popup-box album-viewer" onClick={(e) => e.stopPropagation()} {...swipe}>
         <figure className="traveler-polaroid">
           <AlbumScene photo={item.photo} team={team} />
           <figcaption>{names} · {item.photo.place}<small>{motorhome} · {item.at && day(item.at)}</small></figcaption>
@@ -74,13 +70,7 @@ export function AlbumViewer({ items, first, team, names, motorhome, onClose }: {
           <ShareButton card={albumCard(item, team, names, taken.length)} />
           <button type="button" className="button primary" onClick={onClose}>Fechar</button>
         </div>
-        {taken.length > 1 && (
-          <div className="album-steps">
-            <button type="button" className="link-button" onClick={() => move(-1)}>‹ anterior</button>
-            <span>{index + 1} de {taken.length}</span>
-            <button type="button" className="link-button" onClick={() => move(1)}>próxima ›</button>
-          </div>
-        )}
+        <Steps index={index} total={taken.length} move={move} next="próxima" />
       </div>
     </div>
   )

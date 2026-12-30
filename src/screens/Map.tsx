@@ -17,11 +17,14 @@ import { TravelerBadge } from '../components/Traveler.tsx'
 import { Link, useLocation } from 'react-router-dom'
 import MapTabs from '../components/MapTabs.tsx'
 import PageCover from '../components/PageCover.tsx'
+import CollectionPopup from '../components/CollectionPopup.tsx'
 import MonthGroups from '../components/MonthGroups.tsx'
-import Postcard from '../components/Postcard.tsx'
+import { newestFirst } from '../components/newestFirst.ts'
+import Postcard, { PostcardBig, PostcardShare, type PostcardInfo } from '../components/Postcard.tsx'
+import type { ShareCard } from '../share/cards.ts'
 import { Album } from '../components/Album.tsx'
 import { useAlbum } from '../components/albumData.ts'
-import { PackStamp } from '../components/PackPicture.tsx'
+import { PackStamp, PackStampActions, PackStampBig, type StampInfo } from '../components/PackPicture.tsx'
 import { cities, packs, phases } from '../content/index.ts'
 import { packBossId, packSlug } from '../game/shop.ts'
 import { db, getSettings, type BossAttempt, type Reward } from '../db/db.ts'
@@ -195,22 +198,15 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         ) : (
           <details className="collection" open={!!postcard}>
             <summary><h3>📮 Cartões-postais ({postcards.length})</h3></summary>
-            <MonthGroups items={postcards} dateOf={(c) => beatenAt.get(c.phaseId)}
-              render={(c) => <div key={c.phaseId} data-prize={c.phaseId}><Postcard icon={c.icon} picture={dev ? cityPicture(c.number) : null} number={c.number} name={c.name} landmark={c.landmark} date={beatenAt.get(c.phaseId)}
-                share={postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler)} /></div>} />
+            <PostcardList items={postcards.map((c) => ({ icon: c.icon, phaseId: c.phaseId, picture: dev ? cityPicture(c.number) : null, number: c.number, name: c.name, landmark: c.landmark,
+              date: beatenAt.get(c.phaseId)!, share: postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler) }))} />
           </details>
         )}
         {dev && isEnglish && !isBritish && <AlbumSection />}
         {magnets.length > 0 && dev && (
           <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
-            <div className="pack-stamps">
-              {magnets.map((p) => (
-                <div key={p.id} data-prize={p.id}>
-                  <PackStamp packId={p.id} name={p.name} icon={p.icon} to={`/loja/${packSlug(p)}`} date={wonAt(p)} share={stampCardOf(p, wonAt(p), traveler)} />
-                </div>
-              ))}
-            </div>
+            <StampList items={magnets.map((p) => ({ packId: p.id, name: p.name, icon: p.icon, to: `/loja/${packSlug(p)}`, date: wonAt(p), share: stampCardOf(p, wonAt(p), traveler) }))} />
           </details>
         )}
         {magnets.length > 0 && !dev && (
@@ -243,6 +239,40 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         </details>
       )}
     </section>
+  )
+}
+
+type WonPostcard = Omit<PostcardInfo, 'picture'> & { phaseId: string; icon: string; picture: string | null; date: Date; share: ShareCard }
+
+/** 📮 The postcards by month; a tap opens one big, with ‹ › to the others. */
+function PostcardList({ items }: { items: WonPostcard[] }) {
+  const [open, setOpen] = useState<string | null>(null)
+  // A city without its picture yet has only the classic card, which doesn't open.
+  const drawn = newestFirst(items, (c) => c.date).filter((c): c is WonPostcard & { picture: string } => c.picture !== null)
+  const first = drawn.find((c) => c.phaseId === open)
+  return (
+    <>
+      <MonthGroups items={items} dateOf={(c) => c.date}
+        render={({ phaseId, ...c }) => <div key={phaseId} data-prize={phaseId}><Postcard {...c} onOpen={() => setOpen(phaseId)} /></div>} />
+      {first && <CollectionPopup items={drawn} first={first} onClose={() => setOpen(null)}
+        picture={(c) => <PostcardBig picture={c.picture} number={c.number} name={c.name} landmark={c.landmark} date={c.date} />}
+        actions={(c) => <PostcardShare card={c.share} />} />}
+    </>
+  )
+}
+
+/** ✉️ The stamps of the beaten packs; a tap opens one big, with ‹ › to the others. */
+function StampList({ items }: { items: StampInfo[] }) {
+  const [open, setOpen] = useState<string | null>(null)
+  const first = items.find((p) => p.packId === open)
+  return (
+    <>
+      <div className="pack-stamps">
+        {items.map((p) => <div key={p.packId} data-prize={p.packId}><PackStamp {...p} onOpen={() => setOpen(p.packId)} /></div>)}
+      </div>
+      {first && <CollectionPopup items={items} first={first} onClose={() => setOpen(null)}
+        picture={(p) => <PackStampBig stamp={p} />} actions={(p) => <PackStampActions stamp={p} />} />}
+    </>
   )
 }
 
