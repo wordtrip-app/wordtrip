@@ -121,7 +121,9 @@ As funções de `src/game/` são puras (sem banco) e testadas.
   (🔴, revisão em minutos) e um `ReviewEntry` com `exam: true` (não dá km e fica fora do % de
   acertos dos relatórios, mas entra nas Palavras mais difíceis e nas regras da Oficina, exceto erro
   de forma; o tipo do erro vai junto em `errorKind`). Na conversa, os
-  mini-diálogos da cidade também voltam para revisão quando há erro.
+  mini-diálogos da cidade também voltam para revisão quando há erro. Se a lacuna da fala serve a duas
+  palavras da cidade com a mesma escrita, vale a que tem a frase de exemplo mais parecida com a fala
+  em volta da lacuna (`senseOfLine`).
 - Cada erro é salvo na tentativa com seu **tipo** (`errorKind.ts`): 3ª pessoa sem -s, -s onde não
   vai, passado -ed, passado irregular, particípio, -ing, plural, singular, forma base, ortografia,
   palavra trocada, fala escolhida errada. O fim da prova mostra **🔍 Onde você mais errou** (% por

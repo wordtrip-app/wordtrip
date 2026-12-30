@@ -76,10 +76,15 @@ export function TestPatterns({ mistakes }: { mistakes: ExamMistake[] }) {
 /** What the result screen lists: the words (or lines) that escaped. */
 export interface Missed { key: string; text: string; note?: string }
 
+/** Each city's boss starts afresh: a link from one boss to another must not keep the first one's result. */
 export default function Boss() {
+  const { phaseId } = useParams()
+  return <CityBoss key={phaseId} phaseId={phaseId} />
+}
+
+function CityBoss({ phaseId }: { phaseId?: string }) {
   // Practice time counts for the day's streak (10 minutes make the day).
   useActiveTime(true)
-  const { phaseId } = useParams()
   const profile = useLiveQuery(() => db.profile.get('me'))
   const cities = routeCities(profile?.homeCity)
   const city = cities.find((c) => c.phaseId === phaseId)

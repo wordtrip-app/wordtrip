@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.274 | 29/12 | #364 | Correção | ⚔️ Errar uma fala da conversa com o chefão manda para a revisão a palavra certa, também quando outra da cidade se escreve igual; no resultado, tocar no chefão que espera a prata abre a tela dele |
 | — | 29/12 | #361 | Melhoria | Manual do italiano (`docs/13`): chefão do B1 e do B2 em 2 rounds e a regra das conversas sem palavras repetidas |
 | — | 29/12 | #363 | Melhoria | Manual do francês (`docs/12`): chefões do B1 e do B2 em 2 rounds e a regra das conversas sem palavras repetidas |
 | — | 29/12 | #362 | Melhoria | Manual do espanhol: chefões do B1 e B2 com os 2 rounds e a regra de não repetir palavras entre as conversas (`docs/11`) |
