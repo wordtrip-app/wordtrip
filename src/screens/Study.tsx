@@ -707,11 +707,13 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
           </p>
           <p className="muted">{correct ? 'A cena volta de tempos em tempos para você refazer.' : 'Revise as falas marcadas: a cena volta logo para você tentar de novo.'}{card.mode === 'choice' ? ' Depois de alguns acertos, as lacunas passam a ser digitadas.' : ''}</p>
           {grade ? <AutoGradeNote grade={grade} input={autoInput} /> : <ScoreSlider selfScore={selfScore} onChange={setSelfScore} score={score} />}
-          <div className="sticky-action dialogue-foot">
-            {canSpeak() && <button className="button" onClick={() => speakAll(dialogue.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>}
-            {updated && answeredAt && <LightChange after={updated} at={answeredAt} />}
-            <button className="primary" onClick={next}>Continuar</button>
-          </div>
+        </div>
+      )}
+      {results && (
+        <div className="sticky-action dialogue-foot">
+          {canSpeak() && <button className="button" onClick={() => speakAll(dialogue.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>}
+          {updated && answeredAt && <LightChange after={updated} at={answeredAt} />}
+          <button className="primary" onClick={next}>Continuar</button>
         </div>
       )}
     </div>

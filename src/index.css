@@ -1792,3 +1792,5 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .boss-facts > div { display: flex; justify-content: space-between; gap: 12px; }
 .boss-facts dt { flex: none; }
 .boss-facts dd { margin: 0; font-weight: 700; text-align: right; }
+.button.read-talk { width: 100%; }
+.study:has(> .dialogue-foot) .reveal { scroll-margin-bottom: 200px; }

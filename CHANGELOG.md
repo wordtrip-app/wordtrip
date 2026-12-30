@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.281 | 30/12 | #371 | Melhoria | ⚔️ Ler conversa inteira 🔊 no fim da conversa e no resultado dos chefões do B1 e B2; modo desenvolvedor: retratos de 7 chefões da Autoescola |
 | 1.280 | 30/12 | #370 | Novidade | 🚗 Um chefão por tema na Autoescola, o mesmo em todos os desafios e cursos, com página própria, falas, Tentar de novo na hora e 📤 Compartilhar a vitória; Desafio Final e Desafio Bônus no lugar dos nomes antigos. 🩺 Reforço sob medida mistura as formas dos mesmos cards, com a pista da frase destacada. 🃏 O chefão dos Coringas não trava mais na última pergunta |
 | 1.279 | 30/12 | #369 | Melhoria | Modo desenvolvedor: capas e círculos da Autoescola e do Painel sem o veículo montado, iguais em todos os idiomas |
 | 1.278 | 30/12 | #368 | Melhoria | 7ª rodada do checklist: teclado não abre sozinho no celular, página do chefão e da Aduana resumida com ⓘ, Chefão Final pausado aparece como pausado, Ler conversa inteira e botões da Funilaria presos no rodapé; modo desenvolvedor: suas fotos no Roteiro, botão Roteiro em todos os idiomas e imagens novas da rota US e da lojinha |

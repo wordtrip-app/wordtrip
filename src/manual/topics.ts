@@ -94,7 +94,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           `Ele abre quando você já viu **todas** as palavras da cidade pelo menos uma vez, ${ready} delas estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
           'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 amarelas ou verdes e 15 verdes. Na tela do chefão aparece também o que ainda falta. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
-          `Do B1 em diante, a prova tem **2 rounds** seguidos, e cada um vale metade da nota. No Round 1, ${ROUND_ONE_QUESTIONS} perguntas escritas; no Round 2, uma **conversa** com o personagem. Não há mínimo por round: um compensa o outro.`,
+          `Do B1 em diante, a prova tem **2 rounds** seguidos, e cada um vale metade da nota. No Round 1, ${ROUND_ONE_QUESTIONS} perguntas escritas; no Round 2, uma **conversa** com o personagem. Não há mínimo por round: um compensa o outro. No fim, **Ler conversa inteira 🔊** toca a cena toda.`,
           'O Round 1 prefere palavras que não estão na conversa e que ainda não caíram para você. A conversa também muda a cada tentativa, até passar por todas.',
           'Na conversa, parte das falas é de escolher e parte é de digitar a palavra que falta. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e o motorhome segue para a próxima cidade. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
