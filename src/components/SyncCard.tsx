@@ -11,8 +11,8 @@ import TripCard from './TripCard.tsx'
 const when = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 const titled = (where: string, trip: TripSummary) => `${where}: ${[trip.name, trip.motorhomeName].filter(Boolean).join(' · ')}`
 
-/** `trip`: the one on this device. */
-export default function SyncCard({ trip }: { trip: TripSummary }) {
+/** `trip`: the one on this device. `test`: it came from the test profile, so the Drive can only bring the real one. */
+export default function SyncCard({ trip, test = false }: { trip: TripSummary; test?: boolean }) {
   const sync = useSyncState()
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
@@ -41,11 +41,11 @@ export default function SyncCard({ trip }: { trip: TripSummary }) {
         <button className="button primary" disabled={busy} onClick={() => void run('drive')}>{busy ? 'Um momento…' : 'Abrir a do Drive'}</button>
         <button className="button" disabled={busy} onClick={() => { disconnect(); setMessage('O Google Drive ficou desligado neste aparelho. A viagem de lá continua como está.') }}>Continuar nesta, sem mexer no Drive</button>
         <p className="muted">Nenhuma das duas é apagada: se abrir a do Drive, a daqui fica em Cópias da viagem.</p>
-        <details className="insurance-fold">
+        {!test && <details className="insurance-fold">
           <summary>Quero guardar esta no Drive</summary>
           <p>Esta entra no lugar da que está no Drive. A de lá vira uma cópia neste aparelho.</p>
           <button className="button" disabled={busy} onClick={() => void run('device')}>Trocar a do Drive por esta</button>
-        </details>
+        </details>}
         {status}
       </div>
     )
@@ -53,7 +53,7 @@ export default function SyncCard({ trip }: { trip: TripSummary }) {
   return (
     <div className="settings-group sync-card">
       <button className="button primary" disabled={busy} onClick={() => void run()}>
-        {busy ? 'Guardando…' : sync.connected ? 'Guardar agora' : '☁️ Guardar no meu Google Drive'}
+        {busy ? (test ? 'Trazendo…' : 'Guardando…') : test ? '☁️ Trazer a viagem do meu Google Drive' : sync.connected ? 'Guardar agora' : '☁️ Guardar no meu Google Drive'}
       </button>
       {status}
       {sync.lastSyncAt && <p className="muted">Última sincronização: {when(sync.lastSyncAt)}</p>}

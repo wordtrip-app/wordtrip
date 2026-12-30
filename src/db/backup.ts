@@ -1,19 +1,27 @@
 import { explorerSenseId } from '../explorer/explorer.ts'
 import { fingerprint } from '../sync/plan.ts'
-import type { CardPicture, ExplorerEntry, Recording, WordTripDB } from './db.ts'
+import type { BossAttempt, CardPicture, ExplorerEntry, Recording, WordTripDB } from './db.ts'
 
 // "Seguro da viagem": the whole progress saved to a JSON file and loaded back later.
 // Dates are written as {"$date": "<ISO>"} so they come back as real dates.
 
 export const BACKUP_APP = 'wordtrip'
 export const BACKUP_VERSION = 1
+/** How the test profile's databases end, in every language (DEV_DB_NAME in db.ts). */
+const TEST_DB_SUFFIX = '-dev'
 
 export interface BackupFile {
   app: typeof BACKUP_APP
   version: number
   exportedAt: Date
+  /** Saved from the developer mode's test profile, not from the learner's trip. */
+  test?: true
   tables: Record<string, unknown[]>
 }
+
+/** Whether a trip comes from the test profile: marked when saved, or with bosses made up by the 🧪 simulator (files from before the mark). */
+export const isTestTrip = (backup: Pick<BackupFile, 'test' | 'tables'>): boolean =>
+  !!backup.test || ((backup.tables.bossAttempts ?? []) as BossAttempt[]).some((a) => a.simulated)
 
 export function encodeBackup(backup: BackupFile): string {
   return JSON.stringify(backup, function (this: Record<string, unknown>, key, value) {
@@ -51,7 +59,7 @@ export const backedUpTables = (db: WordTripDB) => db.tables.filter((t) => !LOCAL
 export async function createBackup(db: WordTripDB, now = new Date()): Promise<BackupFile> {
   const tables: Record<string, unknown[]> = {}
   for (const table of backedUpTables(db)) tables[table.name] = await table.toArray()
-  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now, tables }
+  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now, ...(db.name.endsWith(TEST_DB_SUFFIX) ? { test: true } : {}), tables }
 }
 
 /** Fingerprint of a trip: the same for two backups with the same progress. Settings (which change just by looking at Home) stay out. */
@@ -124,8 +132,11 @@ export async function restoreBackup(db: WordTripDB, backup: BackupFile, keptOuts
   })
 }
 
-export const backupFileName = (now: Date) =>
-  `wordtrip-seguro-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}.json`
+const two = (n: number) => String(n).padStart(2, '0')
+
+/** "wordtrip-seguro-2026-12-30-10h42.json": the time tells apart two files of the same day. */
+export const backupFileName = (now: Date, test = false) =>
+  `wordtrip-${test ? 'teste' : 'seguro'}-${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}h${two(now.getMinutes())}.json`
 
 /** True when the reminder is on and the last backup (or the trip's start) is older than the interval. */
 export function backupDue(reminderDays: number, lastBackupAt: Date | undefined, tripStart: Date | undefined, now: Date): boolean {

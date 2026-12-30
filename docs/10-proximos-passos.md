@@ -110,8 +110,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
   lista do que falta em [13-italiano.md](13-italiano.md).
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
-- ⏸️ Ronaldo: tirar o login do Google do modo de teste (docs/06, item 5), para qualquer pessoa usar o
-  Drive, que agora abre desde o cadastro. Depois, se quiser, verificar a marca (pede página de privacidade).
+- 💭 Verificar a marca no Google (login com nome e logo): pede provar a posse do domínio (docs/06).
 
 ## Limitações conhecidas
 

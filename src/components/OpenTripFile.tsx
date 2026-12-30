@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import type { BackupFile } from '../db/backup.ts'
-import { readBackupText } from '../db/loadBackup.ts'
+import { readTripFile } from '../db/loadBackup.ts'
 import { tripSummary, type TripSummary } from '../db/tripSummary.ts'
 import { openFileHere } from '../sync/sync.ts'
 import { useSyncState } from '../sync/useSync.ts'
+import { copyTime } from './copyTime.ts'
 import { DRIVE_GOES_OFF, DRIVE_WENT_OFF } from './driveTexts.ts'
 import TripCard from './TripCard.tsx'
 
@@ -28,7 +29,7 @@ export default function OpenTripFile({ current, onOpened, onFound, children }: {
     if (!file) return
     setError(null)
     try {
-      const backup = readBackupText(await file.text())
+      const backup = readTripFile(await file.text())
       show({ backup, trip: tripSummary(backup)! })
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Não deu para ler o arquivo.')
@@ -63,7 +64,7 @@ export default function OpenTripFile({ current, onOpened, onFound, children }: {
   const older = !!current?.lastStudy && current.lastStudy > (found.trip.lastStudy ?? '')
   return (
     <div role="alertdialog" aria-label="Abrir a viagem do arquivo?">
-      <p className="muted">No arquivo:</p>
+      <p className="muted">No arquivo, salvo {copyTime(found.backup.exportedAt).toLowerCase()}:</p>
       <TripCard trip={found.trip} />
       {current && (
         <>

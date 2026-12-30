@@ -25,6 +25,9 @@ export interface TripCopy {
   text: string
 }
 
+/** A copy with bosses made up by the 🧪 simulator: it is not the learner's trip. Read from the text, so it knows copies of any version. */
+export const isSimulatedCopy = (copy: Pick<TripCopy, 'text'>): boolean => copy.text.includes('"simulated":true')
+
 /** Recordings and pictures of the learner's own words that left with a replaced trip, waiting for it to come back. */
 interface ParkedMedia extends OwnWordMedia {
   id?: number

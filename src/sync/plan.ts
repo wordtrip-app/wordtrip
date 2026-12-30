@@ -11,15 +11,18 @@ export interface SyncFacts {
   localChanged: boolean
   /** Nothing studied or written yet (a fresh install). */
   localEmpty: boolean
+  /** The trip here has bosses made up by the 🧪 simulator: it never goes to the Drive. */
+  localTest?: boolean
   /** Both trips come from the same setup (first screen). */
   sameTrip: boolean
 }
 
 export function decideSync(f: SyncFacts): SyncAction {
-  if (f.remote === 'none') return f.localEmpty ? 'none' : 'upload'
+  if (f.remote === 'none') return f.localEmpty || f.localTest ? 'none' : 'upload'
   // An app with nothing in it takes the trip from Drive, and never replaces it.
   if (f.localEmpty) return 'download'
   if (!f.sameTrip) return 'ask'
+  if (f.localTest) return 'download'
   if (f.remote === 'changed') return f.localChanged ? 'merge' : 'download'
   return f.localChanged ? 'upload' : 'none'
 }

@@ -73,9 +73,13 @@ baixar do Drive.
   fora do aparelho no dia do último estudo ou depois.
 - **Aviso de lugar errado:** no navegador do iPhone, ou com 3+ dias sem estudo (`STALE_DAYS`), avisa que
   a viagem de agora pode estar no ícone, em outro navegador ou aparelho. No iPhone também vai ao 📢 Quadro.
-- **Arquivo:** `wordtrip-seguro-AAAA-MM-DD.json` com todas as tabelas exceto `recordings` e
+- **Arquivo:** `wordtrip-seguro-AAAA-MM-DD-HHhMM.json` (a hora separa dois do mesmo dia, e aparece antes de abrir) com todas as tabelas exceto `recordings` e
   `cardPictures` (`LOCAL_ONLY_TABLES`; valem também para o Drive e a exportação). Datas gravadas como
   `{"$date": "<ISO>"}`. Campo `version` (hoje 1): arquivo de versão mais nova é recusado com aviso.
+- **Perfil de teste separado** (`isTestTrip`): o arquivo salvo no modo desenvolvedor se chama
+  `wordtrip-teste-…`, leva `test: true` e só abre no modo desenvolvedor (`readTripFile`). Arquivos antigos,
+  sem a marca, são reconhecidos pelas provas `simulated`. Se uma viagem assim já está aberta no modo normal
+  (ou nas cópias), o seguro avisa, a cópia fica sem Voltar e ela nunca vai para o Drive: o botão traz a de lá.
 - **Cópias da viagem** (`copies.ts`): banco à parte, `<banco>-copies`, com as 5 últimas (`MAX_COPIES`):
   uma por dia ao abrir o app (antes das migrações) e uma antes de abrir arquivo, voltar a uma cópia,
   zerar, baixar do Drive ou juntar (das cópias da sincronização ficam só 2, `MAX_SYNC_COPIES`). Viagem igual (impressão digital sem `settings`) não repete. Somem se o app
@@ -109,7 +113,7 @@ baixar do Drive.
   (impressão digital FNV-1a dos dados, ignorando a data do backup, e `modifiedTime` do arquivo):
   sem arquivo → envia (se há dados); app vazio → baixa, nunca envia; só o Drive mudou → baixa; só o
   aparelho mudou → envia; os dois → **junta**; viagem de outro cadastro (`profile.createdAt`
-  diferente) → **pergunta** qual abrir. Antes de enviar, confere se outro aparelho gravou no meio.
+  diferente) → **pergunta** qual abrir; viagem com provas do simulador → só baixa. Antes de enviar, confere se outro aparelho gravou no meio.
 - **Juntar** (`merge.ts`, `renumber.ts`, `same.ts`, puros e testados): três lados, com a **base** = a
   viagem da última sincronização, guardada no banco das cópias (tabela `base`). O que só um lado mudou
   vale; apagado de um lado e intocado no outro, sai; na dúvida, fica. Sem base (primeira vez no

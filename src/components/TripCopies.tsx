@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { MAX_COPIES, type CopyReason, type TripCopy } from '../db/copies.ts'
+import { isSimulatedCopy, MAX_COPIES, type CopyReason, type TripCopy } from '../db/copies.ts'
+import { isDevMode } from '../dev.ts'
 import { wordsText } from '../db/tripSummary.ts'
 import { openCopyHere } from '../sync/sync.ts'
 import { useSyncState } from '../sync/useSync.ts'
@@ -52,15 +53,16 @@ export default function TripCopies({ copies, onOpened }: { copies: TripCopy[]; o
     <>
       <p className="muted">O app guarda sozinho as {MAX_COPIES} últimas neste aparelho. Se apagar o app, elas somem junto.</p>
       <ul className="trip-copies">
-        {copies.map((c) => (
-          <li key={c.id}>
+        {copies.map((c) => {
+          const test = !isDevMode() && isSimulatedCopy(c)
+          return (<li key={c.id}>
             <div>
               <strong>{copyTime(c.at)}</strong>
-              <p className="muted">{c.summary.city} · {wordsText(c.summary.words)}<br />{REASON[c.reason]}</p>
+              <p className="muted">{c.summary.city} · {wordsText(c.summary.words)}<br />{test ? '🧪 do modo desenvolvedor: não é a sua viagem' : REASON[c.reason]}</p>
             </div>
-            <button className="button" onClick={() => setAsking(c)}>Voltar</button>
-          </li>
-        ))}
+            {!test && <button className="button" onClick={() => setAsking(c)}>Voltar</button>}
+          </li>)
+        })}
       </ul>
     </>
   )
