@@ -8,8 +8,11 @@ const spell = britishSpelling
 /** "practice" is the one verb the table can't tell from the noun. */
 export const spellVerb = (word: string) => spell(word).replace(/^practice(s?)$/, 'practise$1')
 
+/** "gotten (US) / got (UK)" shows only the British form here. */
+const britishForm = (form: string) => spellVerb(form.split(' / ').find((f) => f.endsWith(' (UK)'))?.replace(' (UK)', '') ?? form)
+
 export const britishForms = (f: VerbForms): VerbForms =>
-  ({ ...f, thirdPerson: spellVerb(f.thirdPerson), past: spell(f.past), pastParticiple: spell(f.pastParticiple), ing: spell(f.ing) })
+  ({ ...f, thirdPerson: britishForm(f.thirdPerson), past: britishForm(f.past), pastParticiple: britishForm(f.pastParticiple), ing: britishForm(f.ing) })
 
 export function inBritish(s: Sense): Sense {
   // Bible passages keep the wording of their translation.

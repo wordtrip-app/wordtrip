@@ -204,7 +204,7 @@ export const SENTENCES_A1: TripSentences = {
   'energy:n:1': { 0: ['The sun gives this island a lot of clean ____.', 'energy', 'O sol dá a esta ilha muita energia limpa.'] },
   'dam:n:1': { 0: ['There is a small ____ on the river near the village.', 'dam', 'Há uma pequena barragem no rio perto do vilarejo.'] },
   'rainbow:n:1': { 0: ['Look! There is a ____ over the port!', 'rainbow', 'Olha! Tem um arco-íris em cima do porto!'] },
-  'dollar:n:1': { 0: ['One Bahamian ____ is the same as one US dollar.', 'dollar', 'Um dólar das Bahamas vale o mesmo que um dólar americano.'] },
+  'dollar:n:1': { 0: ['One Bahamian ____ is the same as one from the US.', 'dollar', 'Um dólar das Bahamas vale o mesmo que um dólar americano.'] },
   'currency:n:1': { 0: ['The ____ of the United Kingdom is the pound.', 'currency', 'A moeda do Reino Unido é a libra.'] },
   'visa:n:1': { 0: ['Do Brazilians need a ____ to visit the Bahamas?', 'visa', 'Os brasileiros precisam de visto para visitar as Bahamas?'] },
   'foreign:adj:1': { 0: ['Many ____ tourists visit the port.', 'foreign', 'Muitos turistas estrangeiros visitam o porto.'] },

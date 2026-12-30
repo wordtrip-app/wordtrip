@@ -46,6 +46,11 @@ const TO_AMERICAN: ReadonlyMap<string, string> = new Map([...[...TO_BRITISH].map
 /** The American spelling of one lower-case word ("colour" → "color"), or the word itself. */
 export const americanSpelling = (word: string): string => TO_AMERICAN.get(word) ?? word
 
+const FROM_AMERICAN: ReadonlyMap<string, string> = new Map([...TO_AMERICAN].map(([uk, us]): [string, string] => [us, uk]))
+
+/** A word followed by its other spelling, when it has one: to look it up wherever it was written. */
+export const bothSpellings = (word: string): string[] => [word, TO_AMERICAN.get(word) ?? FROM_AMERICAN.get(word) ?? ''].filter(Boolean)
+
 /** Words that only change in some uses, told by the words next to them. */
 const IN_CONTEXT: [RegExp, string][] = [
   [/\b(an? |one |per |square |cubic |[a-z0-9]+-)meter\b/g, '$1metre'],

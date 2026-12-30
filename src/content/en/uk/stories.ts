@@ -107,8 +107,8 @@ export const STORIES: Record<string, CityStory> = {
   'uk:a2:01': {
     boss: { name: 'A Dama de Pedra', icon: '👻', about: 'O fantasma da lenda atravessa a mesma parede há séculos e está morrendo de tédio. Ela espera que você, pelo menos, diga algo interessante. Em inglês.' },
     curiosity: {
-      pt: 'Xunantunich quer dizer “dama de pedra” em maia. Desde 1892, há quem conte que viu uma mulher de branco subir a pirâmide e sumir na parede. Para chegar às ruínas, o carro cruza o rio numa balsa movida à manivela.',
-      en: 'Xunantunich means “stone woman” in Maya. Since 1892, some people have said they saw a woman in white climb the pyramid and disappear into the wall. To reach the ruins, cars cross the river on a ferry moved by hand.',
+      pt: 'Xunantunich quer dizer “dama de pedra” em maia. Desde 1892, há quem conte que viu uma mulher de branco subir a pirâmide e sumir na parede. Por muitos anos, só se chegava às ruínas cruzando o rio numa balsa movida à manivela.',
+      en: 'Xunantunich means “stone woman” in Maya. Since 1892, some people have said they saw a woman in white climb the pyramid and disappear into the wall. For many years, the way to the ruins was across the river on a ferry moved by hand.',
     },
   },
   'uk:a2:02': {
