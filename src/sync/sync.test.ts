@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { copiesDb, listCopies } from '../db/copies.ts'
+import { copiesDb, isSimulatedCopy, listCopies } from '../db/copies.ts'
 import { createBackup, encodeBackup } from '../db/backup.ts'
 import { db, DEFAULT_SETTINGS, WordTripDB } from '../db/db.ts'
 
@@ -143,5 +143,27 @@ describe('sync flow', () => {
     expect(await dates()).toEqual(['2026-11-28'])
     expect(await syncNow()).not.toBe('sent')
     expect(drive.file!.text).toContain('2026-11-29')
+  })
+
+  it('a trip from the simulator never reaches the Drive: the real one comes back', async () => {
+    await studyDay('2026-11-28')
+    await syncNow({ interactive: true })
+    const inDrive = drive.file!.text
+    disconnect()
+    await db.bossAttempts.add({ phaseId: 'en:a1:01', at: setup, correct: 8, total: 10, passed: true, simulated: true })
+    await studyDay('2026-11-29')
+    await expect(syncNow({ interactive: true, keep: 'device' })).rejects.toThrow('perfil de teste')
+    expect(await syncNow({ interactive: true })).toBe('received')
+    expect(await db.bossAttempts.count()).toBe(0)
+    expect(await dates()).toEqual(['2026-11-28'])
+    expect(drive.file!.text).toBe(inDrive)
+    expect((await listCopies()).filter(isSimulatedCopy)).toHaveLength(1)
+  })
+
+  it('a trip from the simulator is not sent to an empty Drive either', async () => {
+    await studyDay('2026-11-28')
+    await db.bossAttempts.add({ phaseId: 'en:a1:01', at: setup, correct: 8, total: 10, passed: true, simulated: true })
+    await expect(syncNow({ interactive: true })).rejects.toThrow('perfil de teste')
+    expect(drive.file).toBeNull()
   })
 })

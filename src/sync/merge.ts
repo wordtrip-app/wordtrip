@@ -53,8 +53,12 @@ const tries: Merge = (_b, l, r) => {
   return [...byTime.entries()].sort((a, b) => a[0] - b[0]).map(([, t]) => t)
 }
 
+/** Bosses made up by the 🧪 simulator are never progress, wherever they came from. */
+const withoutSimulated = (tables: BackupFile['tables']): BackupFile['tables'] =>
+  tables.bossAttempts ? { ...tables, bossAttempts: (tables.bossAttempts as BossAttempt[]).filter((a) => !a.simulated) } : tables
+
 export function mergeTrips(base: BackupFile | null, local: BackupFile, remote: BackupFile): Joined {
-  const [l, r, b] = renumber(local.tables, remote.tables, base?.tables)
+  const [l, r, b] = renumber(withoutSimulated(local.tables), withoutSimulated(remote.tables), base?.tables)
   const hasBase = !!b
   let replaced = false
 

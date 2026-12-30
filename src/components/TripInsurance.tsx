@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { backupFileName, createBackup, encodeBackup } from '../db/backup.ts'
+import { backupFileName, createBackup, encodeBackup, isTestTrip } from '../db/backup.ts'
+import { useDevMode } from '../dev.ts'
 import { db, getSettings } from '../db/db.ts'
 import { isStale, shortDate, tripSummary } from '../db/tripSummary.ts'
 import { download } from '../download.ts'
@@ -25,11 +26,16 @@ const REMINDER_OPTIONS = [
 /** 🛡️ Seguro da viagem, in Ajustes: one place for everything that keeps the trip safe (Drive, copies on the device, a file). */
 export default function TripInsurance() {
   const settings = useLiveQuery(getSettings)
-  const trip = useLiveQuery(async () => tripSummary(await createBackup(db)))
+  const now = useLiveQuery(async () => {
+    const backup = await createBackup(db)
+    return { trip: tripSummary(backup), test: isTestTrip(backup) }
+  })
+  const dev = useDevMode()
   const copies = useCopies()
   const [today] = useState(() => localDate(new Date()))
   const [message, setMessage] = useState<string | null>(null)
-  if (!settings || !trip) return null
+  if (!settings || !now?.trip) return null
+  const { trip, test } = now
 
   const savedAt = settings.lastBackupAt
   // Saved on the last day of study or later: near enough to what the learner did.
@@ -43,23 +49,28 @@ export default function TripInsurance() {
       : null
 
   const saveFile = async () => {
-    const now = new Date()
-    const file = download(encodeBackup(await createBackup(db, now)), backupFileName(now), 'application/json')
-    await db.settings.put({ ...(await getSettings()), lastBackupAt: now })
-    setMessage(`✅ Arquivo ${file.name} salvo, com a viagem em ${trip.city}. Guarde fora do celular: no Google Drive, no e-mail ou no computador.`)
+    const at = new Date()
+    const file = download(encodeBackup(await createBackup(db, at)), backupFileName(at, test), 'application/json')
+    await db.settings.put({ ...(await getSettings()), lastBackupAt: at })
+    setMessage(test ? `🧪 Arquivo ${file.name} salvo, com o perfil de teste. Ele só abre no modo desenvolvedor.` : `✅ Arquivo ${file.name} salvo, com a viagem em ${trip.city}. Guarde fora do celular: no Google Drive, no e-mail ou no computador.`)
   }
 
   return (
     <div className="settings-group trip-insurance">
-      <TripCard trip={trip} saved={upToDate}>
-        <p>{upToDate ? <>✅ Guardada: <strong>{copyTime(savedAt!).toLowerCase()}</strong></>
+      {test && (
+        <p className="warning">{dev
+          ? <>🧪 <strong>Este é o perfil de teste</strong>, não a sua viagem. Para guardar a de verdade, desligue o modo desenvolvedor antes.</>
+          : <>❗ <strong>Esta não é a sua viagem de verdade.</strong> Ela veio do modo desenvolvedor, com chefões que você não venceu, e não vai para o Drive. Traga a sua do Google Drive, de um arquivo ou de uma cópia: tudo aqui embaixo.</>}</p>
+      )}
+      <TripCard trip={trip} saved={upToDate && !test}>
+        {!test && <p>{upToDate ? <>✅ Guardada: <strong>{copyTime(savedAt!).toLowerCase()}</strong></>
           : savedAt ? <>❗ Guardada só até <strong>{copyTime(savedAt).toLowerCase()}</strong>. O que veio depois só existe neste aparelho.</>
-          : <>❗ <strong>Só existe neste aparelho.</strong> Se apagar o app, ela se perde.</>}</p>
+          : <>❗ <strong>Só existe neste aparelho.</strong> Se apagar o app, ela se perde.</>}</p>}
       </TripCard>
       {wrongPlace && <p className="warning">❗ {wrongPlace}</p>}
       {message && <p role="status">{message}</p>}
       <JoinedCard />
-      {drive ? <SyncCard trip={trip} /> : <button className="button primary" onClick={() => void saveFile()}>Guardar num arquivo</button>}
+      {drive ? <SyncCard trip={trip} test={test} /> : <button className="button primary" onClick={() => void saveFile()}>Guardar num arquivo</button>}
 
       <details className="insurance-fold">
         <summary>Cópias da viagem ({copies?.length ?? 0})</summary>

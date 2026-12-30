@@ -1,4 +1,4 @@
-import { createBackup, decodeBackup, encodeBackup, type BackupFile } from '../db/backup.ts'
+import { createBackup, decodeBackup, encodeBackup, isTestTrip, type BackupFile } from '../db/backup.ts'
 import { copiesDb, keepCopy, type CopyReason, type TripCopy } from '../db/copies.ts'
 import { joinTrip, openCopy, openTrip, readBackupText } from '../db/loadBackup.ts'
 import { db, getSettings } from '../db/db.ts'
@@ -67,7 +67,7 @@ async function snapshot() {
   const text = encodeBackup(backup)
   const tables = { ...backup.tables, settings: backup.tables.settings?.map((s) => ({ ...(s as object), lastBackupAt: undefined })) }
   const empty = ['cards', 'days', 'explorer', 'detours', 'practiceLog', 'schoolLessons'].every((t) => !backup.tables[t]?.length)
-  return { text, hash: fingerprint(encodeBackup({ ...backup, exportedAt: new Date(0), tables })), empty, startedAt: startOf(backup) }
+  return { text, hash: fingerprint(encodeBackup({ ...backup, exportedAt: new Date(0), tables })), empty, test: isTestTrip(backup), startedAt: startOf(backup) }
 }
 
 /** The trip as both sides had it at the last sync, or null when this device doesn't have it. */
@@ -133,11 +133,13 @@ async function syncOnce(token: string, keep?: 'device' | 'drive'): Promise<SyncR
   const hasRemote = !!file && (!text || !!remote)
   const local = await snapshot()
   if (!state.connected) throw new Error('O Google Drive foi desligado neste aparelho.')
+  if (local.test && (keep === 'device' || !hasRemote)) throw new Error('A viagem aberta aqui veio do perfil de teste, por isso não vai para o Drive. Abra a sua viagem de verdade e tente de novo.')
   const action = keep === 'drive' && remote ? 'download' : keep === 'device' ? 'upload'
     : decideSync({
       remote: !hasRemote ? 'none' : changed ? 'changed' : 'same',
       localChanged: local.hash !== state.lastHash,
       localEmpty: local.empty,
+      localTest: local.test,
       sameTrip: startOf(remote ?? base ?? { tables: {} }) === local.startedAt,
     })
 

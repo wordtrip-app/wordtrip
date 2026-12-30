@@ -4,6 +4,13 @@ import { decideSync, fingerprint, type SyncFacts } from './plan.ts'
 const base: SyncFacts = { remote: 'same', localChanged: false, localEmpty: false, sameTrip: true }
 
 describe('sync plan', () => {
+  it('never sends a trip from the simulator', () => {
+    const test = { ...base, localChanged: true, localTest: true }
+    expect(decideSync({ ...test, remote: 'none' })).toBe('none')
+    expect(decideSync(test)).toBe('download')
+    expect(decideSync({ ...test, remote: 'changed' })).toBe('download')
+    expect(decideSync({ ...test, remote: 'changed', sameTrip: false })).toBe('ask')
+  })
   it('does nothing when nothing changed', () => {
     expect(decideSync(base)).toBe('none')
   })

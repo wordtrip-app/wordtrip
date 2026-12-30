@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
-import { backupDue, createBackup, decodeBackup, encodeBackup, restoreBackup } from './backup.ts'
-import { WordTripDB } from './db.ts'
+import { backupDue, backupFileName, createBackup, decodeBackup, encodeBackup, isTestTrip, restoreBackup } from './backup.ts'
+import { DEV_DB_NAME, WordTripDB } from './db.ts'
+import { readTripFile } from './loadBackup.ts'
 
 const now = new Date('2026-11-28T12:00:00Z')
 
@@ -36,5 +37,22 @@ describe('backup', () => {
     expect(backupDue(7, now, eightDaysAgo, now)).toBe(false)
     expect(backupDue(7, undefined, eightDaysAgo, now)).toBe(true)
     expect(backupDue(0, eightDaysAgo, undefined, now)).toBe(false)
+  })
+  it('a file saved in the test profile says so, and never opens as the real trip', async () => {
+    const test = new WordTripDB(DEV_DB_NAME)
+    await test.profile.put({ id: 'me', name: 'R', character: 'male', pet: 'cat', motorhomeName: 'M', language: 'en', createdAt: now })
+    const file = await createBackup(test, now)
+    expect(isTestTrip(file)).toBe(true)
+    expect(() => readTripFile(encodeBackup(file))).toThrow(/perfil de teste/)
+    // Files from before the mark are known by the simulator's bosses.
+    const real = { ...file, test: undefined }
+    expect(readTripFile(encodeBackup(real)).tables.profile).toHaveLength(1)
+    const simulated = { ...real, tables: { ...real.tables, bossAttempts: [{ phaseId: 'en:a1:01', at: now, correct: 8, total: 10, passed: true, simulated: true }] } }
+    expect(() => readTripFile(encodeBackup(simulated))).toThrow(/perfil de teste/)
+  })
+  it('names the file with the time, and the test profile apart', () => {
+    const at = new Date(2026, 11, 30, 10, 5)
+    expect(backupFileName(at)).toBe('wordtrip-seguro-2026-12-30-10h05.json')
+    expect(backupFileName(at, true)).toBe('wordtrip-teste-2026-12-30-10h05.json')
   })
 })

@@ -902,7 +902,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '🛡️ Seguro da viagem',
         bullets: [
           'Fica em Ajustes. A ficha no topo mostra a cidade, as palavras, o último estudo e quando a viagem foi guardada fora do aparelho. Confira antes de confiar.',
-          '**Guardar num arquivo:** salva a viagem toda. **Abrir um arquivo de seguro** mostra o que há nele e compara com a viagem do aparelho antes de trocar.',
+          '**Guardar num arquivo:** salva a viagem toda. **Abrir um arquivo de seguro** mostra o que há nele, quando foi salvo, e compara com a viagem do aparelho antes de trocar. O nome do arquivo tem o dia e a hora.',
           '**Cópias da viagem:** o app guarda sozinho as 5 últimas neste aparelho (uma por dia ao abrir e uma antes de qualquer troca). Tocou errado? Use Voltar; a viagem de agora também vira cópia.',
           'As cópias ficam no aparelho: apagar o app ou limpar os dados do navegador apaga as cópias também. Contra isso, só o arquivo ou o Google Drive.',
           '**No iPhone, o ícone e o navegador guardam viagens separadas.** Estude e guarde sempre pelo mesmo lugar. Apagar o ícone apaga a viagem dele.',

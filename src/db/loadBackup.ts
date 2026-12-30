@@ -3,7 +3,7 @@ import { forgetSimulation } from '../devSim.ts'
 import { migrateKm } from '../game/kmMigration.ts'
 import { resetOldNumbersTrail } from '../numbers/store.ts'
 import { mergeTrips, type Joined } from '../sync/merge.ts'
-import { createBackup, decodeBackup, ownWordKeys, putOwnWordMedia, restoreBackup, type BackupFile, type OwnWordMedia } from './backup.ts'
+import { createBackup, decodeBackup, isTestTrip, ownWordKeys, putOwnWordMedia, restoreBackup, type BackupFile, type OwnWordMedia } from './backup.ts'
 import { copyThisTrip, parkMedia, takeParkedMedia, type CopyReason, type TripCopy } from './copies.ts'
 import { COURSE, LANGUAGE } from '../language.ts'
 import { db, type Profile } from './db.ts'
@@ -15,6 +15,15 @@ export function readBackupText(text: string): BackupFile {
   const profile = backup.tables.profile?.[0] as Partial<Profile> | undefined
   if (!profile) throw new Error('Esse arquivo não tem uma viagem.')
   if ((profile.language ?? 'en') !== LANGUAGE) throw new Error(`Este seguro é de outro idioma. Aqui você está no curso de ${COURSE.name}.`)
+  return backup
+}
+
+/** Reads a file the learner picked. One saved in the developer mode only opens there: it never takes the place of the real trip. */
+export function readTripFile(text: string): BackupFile {
+  const backup = readBackupText(text)
+  if (isTestTrip(backup) && !isDevMode()) {
+    throw new Error('Este arquivo é do perfil de teste do modo desenvolvedor, não da sua viagem. Nada foi trocado. No aparelho onde você o salvou, desligue o modo desenvolvedor e guarde o arquivo de novo.')
+  }
   return backup
 }
 
