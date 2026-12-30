@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.285 | 30/12 | #376 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico com o trecho B1 inteiro, cidades 25 a 50 (das Filipinas a Gibraltar), conversas contadas de novo em cada lugar e a Aduana de Gibraltar |
 | 1.284 | 30/12 | #375 | Novidade | 🏆 Conquista para cada trilha da Autoescola (Pena, Carta mestra, Bússola, Gramofone e Lupa de ouro) ao vencer todos os chefões, com 📤; Platina, Lenda da Estrada e chave do Chefão Final também compartilham; modo desenvolvedor: Mural em selos com ‹ › e recompensa na placa do presente |
 | 1.283 | 30/12 | #374 | Melhoria | Modo desenvolvedor: ‹ anterior e próximo › ao abrir um cartão-postal ou selo no Roteiro (também deslizando o dedo) |
 | 1.282 | 30/12 | #372 | Novidade | Modo desenvolvedor: 🎡 roteiro britânico do inglês, até Londres, com o mesmo progresso das Américas: troca em Ajustes e no cadastro, 🛂 visto por trecho, grafia britânica e as cidades 1 a 24 (A1 e A2) |

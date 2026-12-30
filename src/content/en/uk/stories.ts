@@ -188,4 +188,186 @@ export const STORIES: Record<string, CityStory> = {
       en: 'Darwin is named after the scientist Charles Darwin, but he never went there: in 1839, the sailors of the Beagle, the ship he had travelled on before, chose the name for their old friend.',
     },
   },
+  'uk:b1:01': {
+    boss: { name: 'Tita Baby, da barraca de halo-halo', icon: '🍧', about: 'Dramática e generosa, ela jura que o vulcão explode a qualquer momento. Por isso, primeiro a sobremesa, depois a prova.' },
+    curiosity: {
+      pt: 'Em 1814, uma erupção do Mayon cobriu a cidade de Cagsawa. O que mais se vê dela hoje é a torre da igreja, de pé no meio do campo.',
+      en: 'In 1814, an eruption of Mayon covered the town of Cagsawa. Most of what you can see today is the bell tower of the church, still standing in a field.',
+    },
+  },
+  'uk:b1:02': {
+    boss: { name: 'Junjun, o barqueiro', icon: '🛶', about: 'Onze anos e já sabe negociar. O preço do passeio acaba de subir, porque ele ouviu o seu último erro.' },
+    curiosity: {
+      pt: 'As lagoas e grutas de El Nido ficam na ilha de Palawan, dentro de paredões de calcário que podem ter mais de 200 milhões de anos.',
+      en: 'The lagoons and caves of El Nido are on the island of Palawan, inside limestone cliffs that may be more than 200 million years old.',
+    },
+  },
+  'uk:b1:03': {
+    boss: { name: 'Madame Lau, do mahjong da meia-noite', icon: '🀄', about: 'Setenta e sete anos e nenhuma expressão no rosto. Só a sobrancelha dela sobe um milímetro quando você erra. É o sinal de que ela já ganhou.' },
+    curiosity: {
+      pt: 'Os bondes de dois andares de Hong Kong circulam desde o começo do século XX. O apelido deles é “ding ding”, por causa do som do sino.',
+      en: 'The double-decker trams of Hong Kong have been running since the early 1900s. Their nickname is “ding ding”, after the sound of their bell.',
+    },
+  },
+  'uk:b1:04': {
+    boss: { name: 'Engenheiro Farid, do porto automático', icon: '🦾', about: 'Calculista, ele controla navios sem sair da cadeira. Sabe exatamente em quantos segundos você vai errar.' },
+    curiosity: {
+      pt: 'O nome Singapura vem do malaio Singapura, “cidade do leão”. O curioso é que, até onde se sabe, nunca houve leões selvagens na ilha.',
+      en: 'The name Singapore comes from the Malay word Singapura, “lion city”. The funny thing is that, as far as we know, there were never any wild lions on the island.',
+    },
+  },
+  'uk:b1:05': {
+    boss: { name: 'Doutora Lakshmi, do controle da missão', icon: '🚀', about: 'Pousou uma nave na Lua e não tem paciência nenhuma para tempo verbal errado. O seu inglês deveria ser mais fácil do que isso.' },
+    curiosity: {
+      pt: 'Em 2023, a missão indiana Chandrayaan-3 foi a primeira a pousar perto do polo sul da Lua. O controle da missão fica aqui, em Bengaluru.',
+      en: 'In 2023, the Indian mission Chandrayaan-3 was the first to land near the south pole of the Moon. Its control centre is here, in Bengaluru.',
+    },
+  },
+  'uk:b1:06': {
+    boss: { name: 'Arjun, o menino do elefante', icon: '🐘', about: 'Nove anos, orgulhoso e muito teimoso. Só deixa você passar quando a frase sai perfeita. O elefante concorda com ele.' },
+    curiosity: {
+      pt: 'Num dos templos de Hampi, há colunas de pedra que soam como instrumentos musicais quando alguém bate nelas. Hoje é proibido tocar, para não estragar.',
+      en: 'One of the temples in Hampi has stone pillars that sound like musical instruments when you tap them. Today, nobody is allowed to touch them, to keep them safe.',
+    },
+  },
+  'uk:b1:07': {
+    boss: { name: 'Rani Kapadia, a diretora de Bollywood', icon: '🎬', about: 'Perfeccionista e fabulosa. Manda você repetir a mesma frase quarenta vezes, até sair com brilho e com o tempo verbal certo.' },
+    curiosity: {
+      pt: 'A palavra Bollywood junta o B de Bombay, o nome antigo de Mumbai, com Hollywood. A Índia faz mais filmes por ano do que qualquer outro país.',
+      en: 'The word Bollywood joins the B of Bombay, the old name of Mumbai, to Bollywood. India makes more films every year than any other country.',
+    },
+  },
+  'uk:b1:08': {
+    boss: { name: 'Coronel Bhatia, guia aposentado', icon: '🪖', about: 'Pontual e teatral, ele marcha pela cidade com um guarda-chuva. Um único erro de gramática faz tremer o bigode inteiro.' },
+    curiosity: {
+      pt: 'Em 1911, os britânicos decidiram mudar a capital da Índia de Calcutá para Délhi, e construíram uma cidade nova ao lado da antiga. Nova Délhi foi inaugurada em 1931.',
+      en: 'In 1911, the British decided to move the capital of India from Calcutta to Delhi, and they built a new city next to the old one. New Delhi was opened in 1931.',
+    },
+  },
+  'uk:b1:09': {
+    boss: { name: 'Iogue Ananda, do silêncio', icon: '🧘', about: 'Fez voto de silêncio e cumpre quase o dia inteiro. Os comentários irônicos ficam por conta da única sobrancelha que se mexe.' },
+    curiosity: {
+      pt: 'Em 1968, os Beatles passaram semanas num retiro em Rishikesh e escreveram dezenas de músicas aqui, muitas do Álbum Branco. As ruínas do lugar hoje recebem visitas.',
+      en: 'In 1968, the Beatles spent weeks at a retreat in Rishikesh and wrote dozens of songs here, many of them for the White Album. Today, visitors can walk around the ruins of the place.',
+    },
+  },
+  'uk:b1:10': {
+    boss: { name: 'Wanjiru, a guia do gelo', icon: '🧗', about: 'Sobe ao topo sem ficar ofegante. Sorri pouco, mas acena com a cabeça quando você acerta, e isso vale mais que um troféu.' },
+    curiosity: {
+      pt: 'O pico mais alto do Monte Quênia tem 5.199 metros e fica a poucos quilômetros da linha do Equador. As geleiras dele estão encolhendo depressa.',
+      en: 'The highest peak of Mount Kenya is 5,199 metres high and stands only a few kilometres from the Equator. Its glaciers are shrinking fast.',
+    },
+  },
+  'uk:b1:11': {
+    boss: { name: 'Mzee Otieno, o livreiro do mercado', icon: '📚', about: 'O maior contador de histórias exageradas do Quênia. Jura que leu todos os livros da banca. Duas vezes. Um deles, escrito por ele.' },
+    curiosity: {
+      pt: 'Nairóbi é uma das poucas capitais com um parque nacional dentro da cidade: lá, dá para ver girafas e leões com os prédios ao fundo.',
+      en: 'Nairobi is one of the few capitals with a national park inside the city: there, you can see giraffes and lions with tall buildings behind them.',
+    },
+  },
+  'uk:b1:12': {
+    boss: { name: 'Greta, a caçadora de naufrágios', icon: '🧭', about: 'Aventureira e sinistra. Conta histórias de fantasma e para bem na melhor parte, só para ver se você faz a pergunta certa.' },
+    curiosity: {
+      pt: 'Em 2008, funcionários de uma mina acharam na areia da Namíbia um navio português do século XVI, com mais de duas mil moedas de ouro. Acredita-se que seja o Bom Jesus, que sumiu em 1533.',
+      en: 'In 2008, mine workers found a Portuguese ship from the 1500s in the sand of Namibia, with more than two thousand gold coins. It is believed to be the Bom Jesus, which disappeared in 1533.',
+    },
+  },
+  'uk:b1:13': {
+    boss: { name: 'Tio Hendrik, da duna mais alta', icon: '🏜️', about: 'Setenta e um anos subindo a mesma duna. Ele ri tanto dos seus erros que escorrega na areia, e depois ajuda você a acertar.' },
+    curiosity: {
+      pt: 'As árvores de Deadvlei morreram há centenas de anos, quando as dunas cortaram a água. O ar é tão seco que elas não apodrecem: continuam de pé, pretas.',
+      en: 'The trees of Deadvlei died hundreds of years ago, when the dunes cut off the water. The air is so dry that they do not rot: they are still standing, black.',
+    },
+  },
+  'uk:b1:14': {
+    boss: { name: 'Geóloga Maren, das camadas de pedra', icon: '🔨', about: 'Nerd assumida, fala com pedras e se emociona. Trata cada camada como um parente de muitos milhões de anos e quer um “uau” sincero.' },
+    curiosity: {
+      pt: 'O Cânion do Rio Fish tem cerca de 160 quilômetros de comprimento e mais de 500 metros de profundidade. A trilha pelo fundo leva uns cinco dias e fecha no verão, por causa do calor.',
+      en: 'The Fish River Canyon is about 160 kilometres long and more than 500 metres deep. The trail along the bottom takes about five days, and it closes in summer because of the heat.',
+    },
+  },
+  'uk:b1:15': {
+    boss: { name: 'Oom Sipho, do barco para a ilha', icon: '⛴️', about: 'Voz calma, sorriso lento e a conversa mais séria da viagem. Pede só uma coisa: que você escolha bem as palavras.' },
+    curiosity: {
+      pt: 'Nelson Mandela passou 18 dos seus 27 anos de prisão em Robben Island. Hoje a ilha é um museu, e muitos guias foram presos políticos ali.',
+      en: 'Nelson Mandela spent 18 of his 27 years in prison on Robben Island. Today the island is a museum, and many of its guides were political prisoners there.',
+    },
+  },
+  'uk:b1:16': {
+    boss: { name: 'Almirante Pipoca, a pinguim da base', icon: '🐧', about: 'A menor almirante do mundo, com vaidade de gigante. Exige continência antes de cada resposta, e ouve muito bem os seus erros.' },
+    curiosity: {
+      pt: 'Em Simon’s Town viveu Just Nuisance, um dogue alemão enorme que gostava de andar de trem com os marinheiros. Em 1939, ele foi alistado na Marinha Real, e até hoje tem uma estátua na praça.',
+      en: 'Simon’s Town was the home of Just Nuisance, a huge Great Dane who loved to take the train with the sailors. In 1939, he joined the Royal Navy, and he still has a statue in the square.',
+    },
+  },
+  'uk:b1:17': {
+    boss: { name: 'Zanele, a motociclista da serra', icon: '🏍️', about: 'Rebelde e veloz, com um sorriso torto. Dá trinta segundos de vantagem para você, e diz que não vai adiantar nada.' },
+    curiosity: {
+      pt: 'Na ponte de Bloukrans, na Rota Jardim, as pessoas saltam de bungee jump de 216 metros de altura. É um dos saltos de ponte mais altos do mundo.',
+      en: 'At Bloukrans Bridge, on the Garden Route, people bungee jump from a height of 216 metres. It is one of the highest bridge jumps in the world.',
+    },
+  },
+  'uk:b1:18': {
+    boss: { name: 'Enfermeira Nomvula, do hospital do cerco', icon: '🩺', about: 'Firme e corajosa, com um olhar que não desvia. Esta cidade resistiu por quatro meses; você consegue resistir a mais cinco perguntas.' },
+    curiosity: {
+      pt: 'Ladysmith é a terra do Ladysmith Black Mambazo, o coral que cantou com Paul Simon e ganhou vários prêmios Grammy. O nome mistura a cidade, a cor dos bois mais fortes e a palavra zulu para machado.',
+      en: 'Ladysmith is the home of Ladysmith Black Mambazo, the choir that sang with Paul Simon and won several Grammy awards. The name mixes the town, the colour of the strongest oxen and the Zulu word for axe.',
+    },
+  },
+  'uk:b1:19': {
+    boss: { name: 'Vovó Thandi, do coral da rua', icon: '🎶', about: 'Doce, firme e cheia de memória. Ela cantou quando era proibido, então não vai deixar você falar para dentro.' },
+    curiosity: {
+      pt: 'Na rua Vilakazi, em Soweto, moraram duas pessoas que ganharam o Nobel da Paz: Nelson Mandela e Desmond Tutu.',
+      en: 'Two winners of the Nobel Peace Prize lived on Vilakazi Street, in Soweto: Nelson Mandela and Desmond Tutu.',
+    },
+  },
+  'uk:b1:20': {
+    boss: { name: 'Senhor Vusi, o crupiê do palácio', icon: '🎰', about: 'Elegante, de pálpebras baixas e sorriso de um lado só. A casa sempre vence e hoje, por acaso, a casa é ele.' },
+    curiosity: {
+      pt: 'Sun City tem uma praia com ondas de verdade e areia branca, a centenas de quilômetros do mar. As ondas são feitas por máquinas.',
+      en: 'Sun City has a beach with real waves and white sand, hundreds of kilometres from the sea. Machines make the waves.',
+    },
+  },
+  'uk:b1:21': {
+    boss: { name: 'Ntate Thabo, o cavaleiro do cobertor', icon: '🐎', about: 'Fala pouco e olha firme por baixo do chapéu. O pônei acha que você fala demais, e ele concorda.' },
+    curiosity: {
+      pt: 'Lesoto é o único país do mundo que fica inteiro acima de mil metros de altitude. E ele está todo cercado por um país só, a África do Sul.',
+      en: 'Lesotho is the only country in the world that is entirely above one thousand metres. And it is completely surrounded by a single country, South Africa.',
+    },
+  },
+  'uk:b1:22': {
+    boss: { name: 'Femi Trovão, do afrobeat', icon: '🎷', about: 'Líder de banda, queixo erguido e sorriso orgulhoso. A música dele dura trinta e um minutos, e sentar é proibido.' },
+    curiosity: {
+      pt: 'No centro de Lagos existe um bairro brasileiro. Ele foi criado no século 19 por africanos libertos que voltaram do Brasil e construíram casas como as da Bahia.',
+      en: 'In the centre of Lagos there is a Brazilian Quarter. Freed Africans who came back from Brazil built it in the 1800s, with houses like the ones in Bahia.',
+    },
+  },
+  'uk:b1:23': {
+    boss: { name: 'Anansi, a aranha das histórias', icon: '🕷️', about: 'Trapaceira brilhante, com oito pernas e um sorriso comprido. O pote dela guarda todas as histórias do mundo, e ela aposta que você não ganha nenhuma.' },
+    curiosity: {
+      pt: 'Em Acra, há caixões feitos sob medida em forma de peixe, avião, sapato ou garrafa. Cada um conta o que a pessoa foi ou amou na vida.',
+      en: 'In Accra, some coffins are made in the shape of a fish, a plane, a shoe or a bottle. Each one tells what the person was or loved in life.',
+    },
+  },
+  'uk:b1:24': {
+    boss: { name: 'Rosina, a faz-tudo da vila de mentira', icon: '🔨', about: 'Mentirosa encantadora, de olhos inocentes. Diz que construiu a vila inteira sozinha, na terça passada, e quase não tem provas.' },
+    curiosity: {
+      pt: 'A Popeye Village foi construída para o filme Popeye, de 1980, com Robin Williams. Como Malta tem poucas árvores, a madeira veio da Holanda e do Canadá.',
+      en: 'Popeye Village was built for the 1980 film Popeye, with Robin Williams. Malta has few trees, so the wood came from the Netherlands and Canada.',
+    },
+  },
+  'uk:b1:25': {
+    boss: { name: 'Salvu, o eremita da torre', icon: '🗼', about: 'Antissocial, com um olho que treme e o queixo para a frente. Três mil pessoas vieram hoje, e foi você que resolveu falar com ele.' },
+    curiosity: {
+      pt: 'A torre de Comino foi construída em 1618 contra os piratas. No cinema, ela já virou a prisão do filme O Conde de Monte Cristo, de 2002.',
+      en: 'The tower on Comino was built in 1618 as a defence against pirates. In the cinema, it was the prison in the 2002 film The Count of Monte Cristo.',
+    },
+  },
+  'uk:b1:26': {
+    boss: { name: 'Sargento Pereira, da fronteira do rochedo', icon: '🛃', about: 'Desconfiado em dois idiomas, com uma sobrancelha para cima e a outra para baixo. O macaco já aprovou você; ele, ainda não.' },
+    curiosity: {
+      pt: 'A pista do aeroporto de Gibraltar atravessa a principal avenida da cidade. Por muitos anos, carros e pedestres paravam no sinal vermelho para o avião passar.',
+      en: 'The runway of Gibraltar airport crosses the main road into the city. For many years, cars and people stopped at a red light to let the planes pass.',
+    },
+  },
 }

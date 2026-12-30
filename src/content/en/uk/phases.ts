@@ -26,10 +26,13 @@ import { phase22 } from '../phases/22-medellin.ts'
 import { phase23 } from '../phases/23-cartagena.ts'
 import { phase24 } from '../phases/24-panama.ts'
 import { ARRIVALS } from './arrivals.ts'
+import { STOPS } from './cities/index.ts'
 import { inBritish } from './inBritish.ts'
 import { allCities } from './journey.ts'
 import { BRITISH_CARDS } from './senses.ts'
 import { SENTENCES } from './sentences.ts'
+import { tellStop } from './stop.ts'
+import { STORIES } from './stories.ts'
 import { inBritishEnglish } from './vocabulary.ts'
 
 // The words of the 🎡 British trip. Each stop takes the whole block of words of one stop of the
@@ -37,7 +40,7 @@ import { inBritishEnglish } from './vocabulary.ts'
 // is the scenery (sentences*.ts), the spelling and the everyday vocabulary (vocabulary.ts), and the
 // few words that are different cards (senses.ts).
 
-/** For each British stop, in order, the American stop its words come from. */
+/** For each stop of the A1 and A2 legs, in order, the American stop its words come from. The B1 and B2 stops say it themselves (cities/). */
 const WORDS_FROM: Phase[] = [
   phase01, phase02, phase03, phase04, phase05, phase06, phase07, phase08, phase09, phase10, phase11, phase12,
   phase19, phase21, phase23, phase20, phase22, phase17, phase14, phase15, phase16, phase13, phase18, phase24,
@@ -80,7 +83,7 @@ const word = (s: Sense): Sense => {
 const phraseCard = (s: Sense): Sense =>
   BRITISH_CARDS[s.id] ?? inBritish({ ...s, definitionPt: SCENES_PT[s.id] ?? s.definitionPt, examples: s.examples.map((e) => ({ ...e, ...PHRASE_SENTENCES[s.id] })) })
 
-export const phases: Phase[] = WORDS_FROM.map((from, i) => {
+const firstLegs: Phase[] = WORDS_FROM.map((from, i) => {
   const city = allCities[i]
   return {
     id: city.phaseId, number: i + 1, cefr: from.cefr, city: city.name, region: city.region, arrival: ARRIVALS[i],
@@ -88,3 +91,10 @@ export const phases: Phase[] = WORDS_FROM.map((from, i) => {
     phrases: PHRASES_AT[i + 1]?.phrases?.map(phraseCard),
   }
 })
+
+const lastLegs: Phase[] = STOPS.map((stop, i) => {
+  const { number, phaseId, name, region } = allCities[WORDS_FROM.length + i]
+  return { id: phaseId, number, city: name, region, ...tellStop(stop, STORIES[phaseId].boss) }
+})
+
+export const phases: Phase[] = [...firstLegs, ...lastLegs]

@@ -20,6 +20,8 @@ function contentChunk(id: string): string | null {
   const [, language, rest] = id.replace(/\\/g, '/').match(/\/src\/content\/(en|es|fr|it)\/(.+)$/) ?? []
   // course.ts, which joins the parts of a course, is loaded with them, never with the app.
   if (!language || rest === 'course.ts') return null
+  // The 🎡 British trip of the English course: the words, sentences and conversations of its stops.
+  if (/^uk\/(?:cities\/|(?:anchors|arrivals|phases|senses|sentences\w*|stop)\.ts)/.test(rest)) return 'content-uk'
   if (!/^(?:phases|phrases|examples|explanations|packs|wildcards)\//.test(rest)) return `words-${language}`
   // Split Spanish and French by level like the English one if they get too big.
   if (language !== 'en') return `content-${language}`

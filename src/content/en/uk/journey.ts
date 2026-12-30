@@ -7,7 +7,7 @@ import type { Cefr, City } from '../../types.ts'
 type Stop = [name: string, region: string, landmark: string, icon: string]
 
 /** Legs whose words are ready (the visas read the same list: READY_LEGS in game/trips.ts). */
-const READY: Cefr[] = ['A1', 'A2']
+const READY: Cefr[] = ['A1', 'A2', 'B1']
 
 const leg = (cefr: Cefr, stops: Stop[]): City[] =>
   stops.map(([name, region, landmark, icon], i) => ({

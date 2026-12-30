@@ -1,0 +1,140 @@
+import { phase35 } from '../../phases/35-key-west.ts'
+import { senseAt } from '../../../helpers.ts'
+import { x } from '../../examples/helpers.ts'
+import { explained } from '../explained.ts'
+import type { Stop } from '../stop.ts'
+
+// Costa dos Esqueletos (B1): the words of Key West, told here.
+
+const card = senseAt('B1')
+
+export const costaDosEsqueletos: Stop = {
+  from: phase35,
+  arrival: 'Neblina, areia e o casco enferrujado de um navio no meio do nada. A Costa dos Esqueletos ganhou esse nome pelos ossos de baleia e pelos naufrágios. O inglês é a língua oficial da Namíbia, e o vocabulário de hoje é de mar, navios, piratas e tesouros.',
+  words: {
+    'en:highway:n:1': explained(card('motorway', 'noun', 'ˈmoʊtɚweɪ', 'ˈməʊtəweɪ', {
+      definition: 'a wide road for fast traffic between cities, with two or more lanes on each side',
+      definitionPt: 'estrada larga e rápida entre cidades, com duas ou mais pistas de cada lado',
+      translationPt: 'rodovia, autoestrada',
+      examples: [
+        x('There is no ____ here, only a road of sand and salt.', 'motorway', 'Aqui não tem rodovia, só uma estrada de areia e sal.', 'p'),
+        x('There was an accident on the ____.', 'motorway', 'Houve um acidente na rodovia.', 's'),
+        x('Take the ____ north to the airport.', 'motorway', 'Pegue a rodovia para o norte até o aeroporto.', 'i'),
+      ],
+      synonyms: ['highway', 'freeway'], topics: ['transport', 'places'],
+    }), 'Reino Unido: **motorway** (a M1, a M25). EUA: **highway** ou **freeway**. No Reino Unido, **highway** aparece mais em textos de lei.'),
+    'en:conch:n:1': explained(card('squid', 'noun', 'skwɪd', 'skwɪd', {
+      definition: 'a sea animal with a soft body and ten arms, that people often eat fried',
+      definitionPt: 'animal marinho de corpo mole e dez braços, muito comido frito',
+      translationPt: 'lula',
+      examples: [
+        x('Locals eat fried ____ with lemon and hot sauce.', 'squid', 'O pessoal daqui come lula frita com limão e molho de pimenta.', 'p'),
+        x('A giant ____ can be longer than a bus.', 'squid', 'Uma lula gigante pode ser maior do que um ônibus.', 'm'),
+        x('You will love the ____ at this restaurant.', 'squid', 'Você vai adorar a lula deste restaurante.', 'f'),
+      ],
+      synonyms: ['calamari'], topics: ['animals', 'food'],
+    }), 'No prato, o nome italiano é comum: **calamari** é a lula frita em anéis.'),
+  },
+  sentences: {
+    'wreck:v:1': { 0: ['Thick fog ____ a German ship on this beach in 1909.', 'wrecked', 'A neblina densa destruiu um navio alemão nesta praia em 1909.'] },
+    'kayak:v:1': { 0: ['We were ____ through the lagoon when we saw a baby shark.', 'kayaking', 'A gente estava andando de caiaque pela lagoa quando viu um filhote de tubarão.'] },
+    'smuggle:v:1': { 0: ['When nobody was looking, boats ____ diamonds to Europe.', 'smuggled', 'Quando ninguém estava olhando, barcos contrabandeavam diamantes para a Europa.'] },
+    'board:v:1': { 2: ['We are ____ the boat to the island.', 'boarding', 'Estamos embarcando no barco para a ilha.'] },
+    'roam:v:1': { 0: ['Jackals ____ the beach at night.', 'roam', 'Os chacais vagueiam pela praia à noite.'] },
+    'crow:v:1': { 0: ['In this village, the roosters ____ at five in the morning.', 'crow', 'Neste vilarejo, os galos cantam às cinco da manhã.'] },
+    'juggle:v:1': { 0: ['At sunset, a man ____ five knives near the old pier.', 'juggled', 'Ao pôr do sol, um homem fazia malabarismo com cinco facas perto do píer antigo.'] },
+    'toe:n:1': { 0: ['Some cats in Greta’s house have six ____ on each paw.', 'toes', 'Alguns gatos da casa da Greta têm seis dedos em cada pata.'] },
+    'typewriter:n:1': { 0: ['The captain wrote his stories on an old ____.', 'typewriter', 'O capitão escrevia as histórias numa velha máquina de escrever.'], 2: ['You can see the captain’s ____ in the museum.', 'typewriter', 'Dá para ver a máquina de escrever do capitão no museu.'] },
+    'author:n:1': { 0: ['The ____ of this book lived alone on the coast for almost ten years.', 'author', 'O autor deste livro morou sozinho no litoral por quase dez anos.'] },
+    'moat:n:1': { 0: ['A ____ full of sea water goes all around the old fort.', 'moat', 'Um fosso cheio de água do mar cerca todo o forte antigo.'] },
+    'seaplane:n:1': { 0: ['We flew over the shipwrecks in a small ____.', 'seaplane', 'Sobrevoamos os naufrágios num pequeno hidroavião.'] },
+    'rum:n:1': { 0: ['Many cocktails here have ____ and lime.', 'rum', 'Muitos coquetéis daqui levam rum e limão.'] },
+    'mile:n:1': { 0: ['The nearest petrol station is only ninety ____ from here.', 'miles', 'O posto mais perto fica a só noventa milhas daqui.'] },
+    'pie:n:1': { 0: ['We ate apple ____ with cream on the porch.', 'pie', 'Comemos torta de maçã com creme na varanda.'] },
+    'busker:n:1': { 0: ['Every evening, ____ entertain the crowd near the old pier.', 'buskers', 'Todo fim de tarde, artistas de rua divertem o público perto do píer antigo.'], 2: ['We gave the ____ some coins.', 'busker', 'Demos umas moedas ao artista de rua.'] },
+    'buoy:n:1': { 0: ['Tourists take photos next to the big colourful ____ on the beach.', 'buoy', 'Os turistas tiram fotos ao lado da grande boia colorida na praia.'] },
+    'southernmost:adj:1': { 0: ['Cape Agulhas is the ____ point of Africa.', 'southernmost', 'O Cabo das Agulhas é o ponto mais ao sul da África.'] },
+    'isolated:adj:1': { 0: ['The old fort is on an ____ island, seven miles from the coast.', 'isolated', 'O forte antigo fica numa ilha isolada, a sete milhas da costa.'] },
+    'sleepy:adj:1': { 0: ['In the morning, this is a ____ little town.', 'sleepy', 'De manhã, esta é uma cidadezinha sonolenta.'] },
+    'eccentric:adj:1': { 0: ['This town is full of ____ artists and writers.', 'eccentric', 'Esta cidade é cheia de artistas e escritores excêntricos.'] },
+    'quirky:adj:1': { 0: ['The main street has many ____ little shops.', 'quirky', 'A rua principal tem muitas lojinhas peculiares.'] },
+    'scenic:adj:1': { 0: ['The drive along this coast is one of the most ____ in the country.', 'scenic', 'A estrada por este litoral é uma das mais bonitas do país.'] },
+  },
+  phrases: {
+
+  },
+  talks: {
+    'key-west-fishing-charter': {
+      with: 'Capitão Dirk, o pescador',
+      2: ['That’s right. I’m Captain Dirk. All aboard! Here is your fishing rod.', 'Isso. Sou o Capitão Dirk. Todos a bordo! Aqui está a sua vara de pesca.'],
+    },
+    'key-west-kayak-tour': {
+      scene: ['You join a kayak tour on a big lagoon where seals live.', 'Você entra num passeio de caiaque numa lagoa grande onde vivem focas.'],
+      0: ['Welcome! Ready to meet the seals?', 'Bem-vindo! Pronto para conhecer as focas?'],
+      3: ['I know! Last time, we were ____ through the lagoon when we saw a baby shark.', 'Eu sei! Da última vez, a gente estava andando de caiaque pela lagoa quando viu um filhote de tubarão.'],
+    },
+    'key-west-ferry-office': {
+      scene: ['You want to visit the old fort on a small island, and you go to the ferry ticket office.', 'Você quer visitar o forte antigo de uma ilhota e vai ao guichê da balsa.'],
+      0: ['Hi there! Going to the island?', 'Oi! Vai para a ilha?'],
+      2: ['At eight. The trip takes one hour, if there is no fog.', 'Às oito. A viagem leva uma hora, se não tiver neblina.'],
+      5: ['OK. The old fort is on an ____ island, seven miles from the coast, right?', 'Certo. O forte antigo fica numa ilha isolada, a sete milhas da costa, né?'],
+    },
+    boss0: {
+      scene: ['Greta, who looks for old shipwrecks, rides with you in the motorhome along the Skeleton Coast.', 'A Greta, que procura naufrágios antigos, vai com você no motorhome pela Costa dos Esqueletos.'],
+      0: ['I’m Greta. Thanks for the ride. The last driver who took this road... Well, never mind.', 'Eu sou a Greta. Obrigada pela carona. O último motorista que pegou esta estrada... Bom, deixa para lá.'],
+      1: ['What happened to him? There is no ____ here, only a road of sand and salt!', 'O que aconteceu com ele? Aqui não tem rodovia, só uma estrada de areia e sal!', 'motorway', ['dock', 'marina', 'compass'], ['highway']],
+      2: ['He stopped to take a photo. That’s all. Look: the desert on one side, the sea on the other.', 'Ele parou para tirar uma foto. Só isso. Olhe: o deserto de um lado, o mar do outro.'],
+      3: ['Wow! The drive along this coast is one of the most ____ in the country.', 'Uau! A estrada por este litoral é uma das mais bonitas do país.'],
+      4: ['Open the window. Can you hear the wind? Some people hear voices in it.', 'Abra a janela. Está ouvindo o vento? Tem gente que ouve vozes nele.'],
+      5: ['I like it! It was a ____ afternoon like this when I learned to sail.', 'Eu gosto! Foi numa tarde de brisa como esta que aprendi a velejar.'],
+      6: ['Sailors didn’t like it. You look nervous.', 'Os marinheiros não gostavam. Você parece nervoso.'],
+      8: ['Almost. Do you have petrol?', 'Quase. Você tem gasolina?'],
+      9: ['Not much. But the nearest petrol station is only ninety ____ from here.', 'Pouca. Mas o posto mais perto fica a só noventa milhas daqui.'],
+      10: ['Only ninety! Ha! Stop here. This is the famous spot.', 'Só noventa! Rá! Pare aqui. Este é o lugar famoso.'],
+      11: ['Tourists take photos next to the big colourful ____ on the beach. I want one too!', 'Os turistas tiram fotos ao lado da grande boia colorida na praia. Eu também quero!'],
+      12: ['It came from a ship. Nobody knows which one. After this, there is only sand, and then more sand.', 'Ela veio de um navio. Ninguém sabe qual. Depois daqui, só tem areia, e depois mais areia.'],
+      13: ['Is this the end of the continent? No, wait. Cape Agulhas is the ____ point of Africa.', 'Aqui é o fim do continente? Não, espera. O Cabo das Agulhas é o ponto mais ao sul da África.'],
+      14: ['Right. Many days from here. Look down, on the sand. Do you see those marks?', 'Isso. A muitos dias daqui. Olhe para baixo, na areia. Está vendo essas marcas?'],
+      15: ['Are they from a bird? In this village, the roosters ____ at five in the morning, but... these are bigger.', 'São de ave? Neste vilarejo, os galos cantam às cinco da manhã, mas... estas são maiores.'],
+      16: ['Much bigger. And they are new.', 'Bem maiores. E são novas.'],
+      17: ['I know! Jackals ____ the beach at night.', 'Já sei! Os chacais vagueiam pela praia à noite.'],
+      18: ['Good. You asked the right question. Welcome to the Skeleton Coast.', 'Bom. Você fez a pergunta certa. Bem-vindo à Costa dos Esqueletos.'],
+    },
+    boss1: {
+      scene: ['In her house full of things from the sea, Greta tells you about storms, pirates and sunken treasure.', 'Na casa dela, cheia de coisas do mar, a Greta fala de tempestades, piratas e tesouros afundados.'],
+      0: ['Do you know why this place is called the Skeleton Coast?', 'Você sabe por que este lugar se chama Costa dos Esqueletos?'],
+      2: ['Whale bones on the beach. And the bones of ships. Hundreds of ships stopped here for ever.', 'Ossos de baleia na praia. E os ossos dos navios. Centenas de navios pararam aqui para sempre.'],
+      4: ['Yes. And sometimes, at night, they saw a light on a ship with nobody inside. And then... More tea?', 'É. E às vezes, de noite, viam uma luz num navio sem ninguém dentro. E então... Mais chá?'],
+      5: ['No, go on! Was it pirates? Pirates ____ the ships that passed near the islands.', 'Não, continue! Eram piratas? Os piratas saqueavam os navios que passavam perto das ilhas.'],
+      6: ['The light was the moon. Sorry. But my job is real: I look for old ships.', 'A luz era a lua. Desculpe. Mas o meu trabalho é real: eu procuro navios antigos.'],
+      7: ['Like the big one on the beach? Thick fog ____ a German ship on this beach in 1909, right?', 'Como aquele grande na praia? A neblina densa destruiu um navio alemão nesta praia em 1909, né?'],
+      8: ['Yes. Now it is far from the water, in the middle of the sand. The desert ate the sea.', 'Sim. Agora ele está longe da água, no meio da areia. O deserto comeu o mar.'],
+      9: ['Amazing. And I read that treasure hunters looked for ____ ships for many years.', 'Incrível. E eu li que caçadores de tesouros procuraram navios afundados por muitos anos.'],
+      10: ['And in 2008, the desert gave one back: a Portuguese ship, almost five hundred years old!', 'E, em 2008, o deserto devolveu um: um navio português, de quase quinhentos anos!'],
+      11: ['No way! Did they find a ____ full of silver coins?', 'Não acredito! Acharam um baú cheio de moedas de prata?'],
+      12: ['Better: gold. Two thousand coins, in the sand. But tell me: how did ships find the way with no GPS?', 'Melhor: ouro. Duas mil moedas, na areia. Mas me diga: como os navios achavam o caminho sem GPS?'],
+      16: ['This one came from the beach. It always points to the same place. Strange. And this coast had other secrets.', 'Esta veio da praia. Ela aponta sempre para o mesmo lugar. Estranho. E este litoral tinha outros segredos.'],
+      17: ['I know! When nobody was looking, boats ____ diamonds to Europe.', 'Eu sei! Quando ninguém estava olhando, barcos contrabandeavam diamantes para a Europa.'],
+      18: ['Shh. Not so loud. My neighbour is ninety-five. Tomorrow, let’s dive together.', 'Psiu. Mais baixo. O meu vizinho tem noventa e cinco anos. Amanhã, vamos mergulhar juntos.'],
+    },
+    boss2: {
+      scene: ['On your last day, Greta shows you her cats and the room of a strange captain, and then the sunset by the old pier.', 'No seu último dia, a Greta mostra os gatos dela e o quarto de um capitão esquisito, e depois o pôr do sol no píer antigo.'],
+      0: ['Before me, a captain lived in this house. He wrote one book and never spoke to anyone.', 'Antes de mim, um capitão morou nesta casa. Escreveu um livro só e nunca falou com ninguém.'],
+      1: ['I saw it on the shelf! The ____ of this book lived alone on the coast for almost ten years.', 'Eu vi na estante! O autor deste livro morou sozinho no litoral por quase dez anos.'],
+      2: ['Alone? Not exactly. They were here before him. Look at the porch.', 'Sozinho? Não exatamente. Eles já estavam aqui antes dele. Olhe a varanda.'],
+      5: ['Wow! Some cats in Greta’s house have six ____ on each paw. That’s what the neighbours say, and it’s true!', 'Uau! Alguns gatos da casa da Greta têm seis dedos em cada pata. É o que os vizinhos dizem, e é verdade!'],
+      6: ['The captain’s cat had six, too. A hundred years ago. This was his room.', 'A gata do capitão também tinha seis. Há cem anos. Este era o quarto dele.'],
+      7: ['I see! The captain wrote his stories on an old ____.', 'Entendi! O capitão escrevia as histórias numa velha máquina de escrever.'],
+      8: ['Some nights, I hear it. Tac, tac, tac... And then I open the door, and... It’s the cat.', 'Algumas noites, eu escuto. Tac, tac, tac... Aí eu abro a porta, e... É a gata.'],
+      9: ['Ha! Now I understand. This town is full of ____ artists and writers.', 'Rá! Agora entendi. Esta cidade é cheia de artistas e escritores excêntricos.'],
+      10: ['Thank you. Now hurry! Everybody watches the sunset at the old pier.', 'Obrigada. Agora corra! Todo mundo vê o pôr do sol no píer antigo.'],
+      13: ['I love it! Every evening, ____ entertain the crowd near the old pier.', 'Adoro! Todo fim de tarde, artistas de rua divertem o público perto do píer antigo.'],
+      15: ['Yesterday, at sunset, a man ____ five knives near the old pier, too!', 'Ontem, ao pôr do sol, um homem também fazia malabarismo com cinco facas perto do píer antigo!'],
+      17: ['Locals eat fried ____ with lemon and hot sauce, right? I want to try it.', 'O pessoal daqui come lula frita com limão e molho de pimenta, né? Quero provar.', 'squid', ['compass', 'buoy', 'sponge']],
+      18: ['And for dessert, a present from the Germans who lived here.', 'E, de sobremesa, um presente dos alemães que moraram aqui.'],
+      19: ['Yesterday we ate apple ____ with cream on the porch. It was my favourite!', 'Ontem comemos torta de maçã com creme na varanda. Foi a minha preferida!'],
+      20: ['Goodbye, my friend. And if you hear a voice in the wind... It’s only me.', 'Adeus, meu amigo. E, se ouvir uma voz no vento... Sou só eu.'],
+      21: ['Thank you, Greta! I’ll never forget this coast.', 'Obrigado, Greta! Nunca vou esquecer este litoral.', '', ['Thank you, Greta! I’ll never forget of this coast.', 'Thanks you, Greta! I’ll never forget this coast.', 'Thank you, Greta! I’ll ever forget this coast.']],
+    },
+  },
+}
