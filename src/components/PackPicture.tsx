@@ -40,31 +40,44 @@ export function PackBossPortrait({ packId, name, icon, beaten }: { packId: strin
   )
 }
 
-/**
- * A beaten pack's stamp (✉️ Selos, in place of the 🧲 magnet): its picture with a perforated edge.
- * and the postmark of the day it was won. A tap shows it bigger, with a button to share it and a
- * link to the pack's page (`to`).
- */
-export function PackStamp({ packId, name, icon, to, date, share }: { packId: string; name: string; icon: string; to?: string; date?: Date; share?: ShareCard }) {
-  const [open, setOpen] = useState(false)
+/** What a pack's stamp shows; `to` is the pack's page. */
+export interface StampInfo { packId: string; name: string; icon: string; to?: string; date?: Date; share?: ShareCard }
+
+function StampPaper({ packId, icon, date }: StampInfo) {
   const src = packPicture(packId)
-  const picture = <span className="pack-stamp-paper">{src
-    ? <span className="pack-stamp-img" style={{ '--stamp': `url(${src})` } as CSSProperties} />
-    : <span className="pack-stamp-img pack-stamp-emoji" aria-hidden="true">{icon}</span>}{date && <StampMark date={date} />}</span>
+  return (
+    <span className="pack-stamp-paper">
+      {src
+        ? <span className="pack-stamp-img" style={{ '--stamp': `url(${src})` } as CSSProperties} />
+        : <span className="pack-stamp-img pack-stamp-emoji" aria-hidden="true">{icon}</span>}
+      {date && <StampMark date={date} />}
+    </span>
+  )
+}
+
+/** The stamp big, inside a popup, and the buttons that go with it. */
+export const PackStampBig = ({ stamp }: { stamp: StampInfo }) => <span className="pack-stamp-big"><StampPaper {...stamp} /></span>
+export const PackStampActions = ({ stamp: { share, to, icon } }: { stamp: StampInfo }) => (
+  <>
+    {share && <ShareButton card={share} label="📤 Compartilhar o selo" />}
+    {to && <Link className="button primary" to={to}>{icon} Ver o pacote na lojinha</Link>}
+  </>
+)
+
+/**
+ * A beaten pack's stamp (✉️ Selos, in place of the 🧲 magnet): its picture with a perforated edge
+ * and the postmark of the day it was won. A tap shows it bigger, or lets the collection open it
+ * among the others (`onOpen`).
+ */
+export function PackStamp({ onOpen, ...stamp }: StampInfo & { onOpen?: () => void }) {
+  const [open, setOpen] = useState(false)
   return (
     <>
-      <button type="button" className="pack-stamp" title={name} onClick={() => setOpen(true)}>
-        {picture}
-        <span className="pack-stamp-name">{name}</span>
+      <button type="button" className="pack-stamp" title={stamp.name} onClick={onOpen ?? (() => setOpen(true))}>
+        <StampPaper {...stamp} />
+        <span className="pack-stamp-name">{stamp.name}</span>
       </button>
-      {open && (
-        <ImagePopup onClose={() => setOpen(false)} actions={<>
-          {share && <ShareButton card={share} label="📤 Compartilhar o selo" />}
-          {to && <Link className="button primary" to={to}>{icon} Ver o pacote na lojinha</Link>}
-        </>}>
-          <span className="pack-stamp-big">{picture}</span>
-        </ImagePopup>
-      )}
+      {open && <ImagePopup onClose={() => setOpen(false)} actions={<PackStampActions stamp={stamp} />}><PackStampBig stamp={stamp} /></ImagePopup>}
     </>
   )
 }

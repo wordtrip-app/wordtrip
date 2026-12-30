@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
+import { newestFirst } from './newestFirst.ts'
 
 /** Items grouped by month, newest month first and newest item first inside each month. */
 function groupByMonth<T>(items: T[], dateOf: (item: T) => Date | undefined): { key: string; label: string; items: T[] }[] {
   const groups = new Map<string, T[]>()
-  const dated = items.filter((i) => dateOf(i)).sort((a, b) => dateOf(b)!.getTime() - dateOf(a)!.getTime())
-  for (const item of dated) {
+  for (const item of newestFirst(items, dateOf)) {
     const d = dateOf(item)!
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
     groups.set(key, [...(groups.get(key) ?? []), item])

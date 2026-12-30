@@ -184,8 +184,8 @@ dois circulinhos no lugar dos emojis.
   🔁 Refazer os rounds. Round pausado mostra "⏸️ pausado em 50 de 100" e o botão vira ▶️ Continuar o Round N (também no
   modo desenvolvedor, onde todos os rounds ficam abertos).
 - Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
-  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com 📤 Compartilhar) e 🧲 ímãs de
-  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão
+  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com ‹ anterior / próximo › e 📤 Compartilhar) e 🧲 ímãs de
+  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com ‹ anterior / próximo ›, 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão
   da lojinha e 🏆 Mural de conquistas (retrátil). No modo desenvolvedor, entre os postais e os selos,
   o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
 
