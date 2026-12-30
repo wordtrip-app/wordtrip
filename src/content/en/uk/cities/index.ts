@@ -24,6 +24,36 @@ import { acra } from './b1-acra.ts'
 import { popeyeVillage } from './b1-popeye-village.ts'
 import { comino } from './b1-comino.ts'
 import { gibraltar } from './b1-gibraltar.ts'
+import { cobh } from './b2-cobh.ts'
+import { falesiasDeMoher } from './b2-falesias-de-moher.ts'
+import { dublin } from './b2-dublin.ts'
+import { ilhaDeMan } from './b2-ilha-de-man.ts'
+import { calcadaDosGigantes } from './b2-calcada-dos-gigantes.ts'
+import { benNevis } from './b2-ben-nevis.ts'
+import { ilhaDeSkye } from './b2-ilha-de-skye.ts'
+import { ilhaDeLewis } from './b2-ilha-de-lewis.ts'
+import { shetland } from './b2-shetland.ts'
+import { cairngorms } from './b2-cairngorms.ts'
+import { edimburgo } from './b2-edimburgo.ts'
+import { windermere } from './b2-windermere.ts'
+import { pendle } from './b2-pendle.ts'
+import { york } from './b2-york.ts'
+import { manchester } from './b2-manchester.ts'
+import { liverpool } from './b2-liverpool.ts'
+import { cardiff } from './b2-cardiff.ts'
+import { stIves } from './b2-st-ives.ts'
+import { cotswolds } from './b2-cotswolds.ts'
+import { birmingham } from './b2-birmingham.ts'
+import { newmarket } from './b2-newmarket.ts'
+import { oxford } from './b2-oxford.ts'
+import { runnymede } from './b2-runnymede.ts'
+import { westminster } from './b2-westminster.ts'
+import { shoreditch } from './b2-shoreditch.ts'
+import { hydePark } from './b2-hyde-park.ts'
+import { westEnd } from './b2-west-end.ts'
+import { cityDeLondres } from './b2-city-de-londres.ts'
+import { piccadillyCircus } from './b2-piccadilly-circus.ts'
+import { towerBridge } from './b2-tower-bridge.ts'
 import type { Stop } from '../stop.ts'
 
 /** The stops of the B1 and B2 legs, in the order of the trip. */
@@ -54,4 +84,34 @@ export const STOPS: Stop[] = [
   popeyeVillage,
   comino,
   gibraltar,
+  cobh,
+  falesiasDeMoher,
+  dublin,
+  ilhaDeMan,
+  calcadaDosGigantes,
+  benNevis,
+  ilhaDeSkye,
+  ilhaDeLewis,
+  shetland,
+  cairngorms,
+  edimburgo,
+  windermere,
+  pendle,
+  york,
+  manchester,
+  liverpool,
+  cardiff,
+  stIves,
+  cotswolds,
+  birmingham,
+  newmarket,
+  oxford,
+  runnymede,
+  westminster,
+  shoreditch,
+  hydePark,
+  westEnd,
+  cityDeLondres,
+  piccadillyCircus,
+  towerBridge,
 ]

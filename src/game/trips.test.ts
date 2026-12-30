@@ -40,14 +40,16 @@ describe('visa', () => {
     expect(visaOffer([...legOn('A1', 'us'), ...legOn('A1', 'uk')], 'uk')).toBeNull()
   })
 
-  it('goes leg by leg, and never to one whose cities are not ready', () => {
+  it('goes leg by leg, up to the last one', () => {
     const us = [...legOn('A1', 'us'), ...legOn('A2', 'us'), ...legOn('B1', 'us'), ...legOn('B2', 'us')]
     expect(visaOffer(us, 'uk')).toBe('A1')
     const first = [...us, ...visaRows('A1', cities, us, at, 'uk')]
     expect(visaOffer(first, 'uk')).toBe('A2')
     const second = [...first, ...visaRows('A2', cities, first, at, 'uk')]
     expect(visaOffer(second, 'uk')).toBe('B1')
-    expect(visaOffer([...second, ...visaRows('B1', cities, second, at, 'uk')], 'uk')).toBeNull()
+    const third = [...second, ...visaRows('B1', cities, second, at, 'uk')]
+    expect(visaOffer(third, 'uk')).toBe('B2')
+    expect(visaOffer([...third, ...visaRows('B2', cities, third, at, 'uk')], 'uk')).toBeNull()
   })
 
   it('opens the leg without a trophy, and keeps what was really won', () => {

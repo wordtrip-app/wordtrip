@@ -1,0 +1,73 @@
+import { phase75 } from '../../phases/75-statue-of-liberty.ts'
+import type { Stop } from '../stop.ts'
+
+// Cobh (B2): the words of Estátua da Liberdade, told here.
+
+export const cobh: Stop = {
+  from: phase75,
+  arrival: 'Casas de todas as cores descem a ladeira até o porto, e uma catedral enorme vigia tudo. Daqui milhões de irlandeses foram embora, com uma mala e uma carta para escrever. O vocabulário de hoje é de partida, travessia e recomeço, e abre o trecho B2.',
+  sentences: {
+    'resettle:v:1': { 0: ['Many families ____ in Liverpool.', 'resettled', 'Muitas famílias se reassentaram em Liverpool.'] },
+    'vow:v:1': { 1: ['I ____ never to miss it again.', 'vowed', 'Jurei nunca mais perder isso.'], 2: ['I’ll ____ to send one letter a week.', 'vow', 'Vou prometer mandar uma carta por semana.'] },
+    'ancestry:n:1': { 0: ['Millions of people can trace their ____ to Ireland.', 'ancestry', 'Milhões de pessoas têm origem na Irlanda.'] },
+    'registry:n:1': { 0: ['This hall was the ____ room, where every passenger was checked.', 'registry', 'Este salão era a sala de registro, onde cada passageiro era conferido.'] },
+    'voyage:n:1': { 0: ['The ____ from Cobh took about a week.', 'voyage', 'A viagem de navio desde Cobh levava cerca de uma semana.'] },
+    'gateway:n:1': { 0: ['Cobh was the ____ to a new life for millions.', 'gateway', 'Cobh foi a porta de entrada de uma vida nova para milhões de pessoas.'] },
+    'landfall:n:1': { 0: ['After seven days at sea, the ship made ____ in New York.', 'landfall', 'Depois de sete dias no mar, o navio avistou terra em Nova York.'] },
+    'foreign-born:adj:1': { 0: ['About a fifth of the people in Ireland are ____.', 'foreign-born', 'Cerca de um quinto das pessoas na Irlanda nasceu no exterior.'] },
+    'multilingual:adj:1': { 0: ['Every port needed ____ interpreters.', 'multilingual', 'Todo porto precisava de intérpretes que falassem várias línguas.'] },
+    'hopefully:adv:1': { 2: ['We’ll ____ see the whole harbour from the hill.', 'hopefully', 'Com sorte, vamos ver o porto inteiro do alto da colina.'] },
+    'triumphantly:adv:1': { 1: ['We reached the top and smiled ____.', 'triumphantly', 'Chegamos ao alto e sorrimos com ar de triunfo.'] },
+  },
+  phrases: {
+    'start-a-new-chapter': ['Começar uma fase nova na vida, geralmente depois de uma grande mudança.', 'Moving to Dublin, she started a new ____ in her life.', 'Ao se mudar para Dublin, ela começou um novo capítulo na vida.'],
+    'put-down-roots': ['Fixar-se num lugar e começar a sentir que ali é a sua casa.', 'After years of moving, they finally put down ____ in Cork.', 'Depois de anos de mudanças, eles finalmente criaram raízes em Cork.'],
+    'when-in-rome-do-as-the-romans-do': ['Num lugar novo, siga os costumes de quem mora lá.', 'Everyone here thanks the bus driver. When in Rome, do as the ____ do.', 'Aqui todo mundo agradece ao motorista do ônibus. Em Roma, faça como os romanos.'],
+  },
+  talks: {
+    'statue-of-liberty-ferry-and-ellis-island': {
+      with: 'Rosa, a guia do porto',
+      scene: ['A guide shows your group around the old harbour of Cobh and the exhibition about the millions of people who left Ireland from here.', 'Uma guia leva o seu grupo pelo porto antigo de Cobh e pela exposição sobre os milhões de pessoas que partiram da Irlanda por aqui.'],
+      title: ['The harbour of goodbyes', 'Com uma guia em Cobh: a maquete da Estátua da Liberdade, o cobre que ficou verde, o porão do navio, o inspetor, a quarentena e a lista de passageiros'],
+      0: ['Good morning, everyone! The tour starts here. Look at this model of the Statue of Liberty: for most people who left Cobh, she was the first thing they saw.', 'Bom dia, pessoal! A visita começa aqui. Olhem esta maquete da Estátua da Liberdade: para quase todos que saíram de Cobh, ela era a primeira coisa que viam.'],
+      1: ['She’s beautiful! Did France pay for everything?', 'Ela é linda! A França pagou tudo?', '', ['She’s beautiful! Did France paid for everything?', 'She’s beautiful! France did pay for all thing?', 'She’s beautiful! Did France pay for every things?']],
+      10: ['You studied! Now, what is she holding in her right hand?', 'Você estudou! Agora, o que ela segura na mão direita?'],
+      14: ['July 4, 1776. Now, the ship. Who wants to go up to the captain’s deck?', '4 de julho de 1776. Agora, o navio. Quem quer subir ao convés do capitão?'],
+      15: ['Me! We’ll ____ see the whole harbour from there.', 'Eu! Se tudo der certo, vamos ver o porto inteiro lá de cima.'],
+      16: ['On a clear day, yes. Two and a half million people sailed away from this harbour.', 'Num dia claro, sim. Dois milhões e meio de pessoas partiram deste porto.'],
+      17: ['Wow. So Cobh was the ____ to a new life for millions.', 'Nossa. Então Cobh foi a porta de entrada de uma vida nova para milhões de pessoas.'],
+      18: ['Yes. And most of them didn’t travel in nice cabins.', 'Sim. E a maioria não viajava em boas cabines.'],
+      20: ['When they arrived in New York, they came into a great hall and stood in long lines.', 'Quando chegavam a Nova York, entravam num salão enorme e ficavam em filas compridas.'],
+      26: ['How wonderful! And what happened to him in America?', 'Que maravilha! E o que aconteceu com ele na América?'],
+      28: ['That’s a true Cobh story. And your family stayed there?', 'Essa é uma história bem de Cobh. E a sua família ficou lá?'],
+    },
+    boss0: {
+      scene: ['In the old waiting room at the harbour, Nora Keane, who keeps the letters of the people who left, plays a game with visitors. Today she pretends to be an old inspector and says newcomers should speak perfect English. You disagree.', 'Na antiga sala de espera do porto, Nora Keane, que guarda as cartas de quem partiu, faz uma brincadeira com os visitantes. Hoje ela finge ser um inspetor antigo e diz que quem chega deveria falar inglês perfeito. Você discorda.'],
+      0: ['Next! Name, country, and say something in English. Perfect English, or you stay on the quay!', 'Próximo! Nome, país, e diga alguma coisa em inglês. Inglês perfeito, ou você fica no cais!'],
+      9: ['Not always. And speaking other languages is useful. Every port needed ____ interpreters.', 'Nem sempre. E falar outras línguas é útil. Todo porto precisava de intérpretes multilíngues.'],
+      11: ['Ireland has two official languages, and it works. And about a fifth of the people in Ireland are ____.', 'A Irlanda tem duas línguas oficiais, e funciona. E cerca de um quinto das pessoas na Irlanda nasceu no exterior.'],
+      12: ['A fifth? Really?', 'Um quinto? Sério?'],
+      13: ['Really. And millions of people can trace their ____ to Ireland. Everybody comes from somewhere!', 'Sério. E milhões de pessoas têm origem na Irlanda. Todo mundo vem de algum lugar!'],
+      14: ['True. My grandmother’s brother left from this window with one suitcase. He spoke only Irish.', 'É verdade. O irmão da minha avó partiu daqui, desta janela, com uma mala. Só falava irlandês.'],
+      15: ['See? Many Irish ____ left during the famine, and they built whole cities.', 'Viu? Muitos emigrantes irlandeses partiram durante a fome, e eles construíram cidades inteiras.'],
+      18: ['Hmm. You argue well. And I think you write home, too.', 'Hum. Você argumenta bem. E acho que você também escreve para casa.'],
+      20: ['Ha! Stamp! You may come in. Céad míle fáilte: a hundred thousand welcomes!', 'Ha! Carimbado! Pode entrar. Céad míle fáilte: cem mil boas-vindas!'],
+    },
+    boss1: {
+      scene: ['You booked a visit to the letter room and the cathedral tower months ago, but Nora can’t find your name in the system. You need to solve it before the last group goes up.', 'Você reservou há meses uma visita à sala das cartas e à torre da catedral, mas a Nora não acha o seu nome no sistema. Você precisa resolver antes de o último grupo subir.'],
+      0: ['You again, dear! The tower? Let me look... Sorry, your name isn’t here.', 'Você de novo, meu bem! A torre? Deixe eu ver... Sinto muito, o seu nome não está aqui.'],
+      2: ['The computer says no. You can visit the little museum by the statue instead.', 'O computador diz que não. Você pode visitar o museuzinho da estátua no lugar.'],
+      3: ['That’s nice too. There’s a small museum inside the ____. But I came for the tower!', 'Também é legal. Tem um museuzinho dentro do pedestal. Mas eu vim pela torre!'],
+      4: ['Many people come for the tower. It has forty-nine bells, and only a few people go up each day.', 'Muita gente vem pela torre. Ela tem quarenta e nove sinos, e só poucas pessoas sobem por dia.'],
+      5: ['I know. When I wrote to you, I ____ never to miss it!', 'Eu sei. Quando escrevi para vocês, jurei que nunca perderia isso!', 'vowed', ['tarnished', 'erected', 'detained']],
+      10: ['The system changes dates sometimes. Only Father Declan can change it, and he’s up at the cathedral.', 'O sistema às vezes muda as datas. Só o padre Declan pode mudar, e ele está lá na catedral.'],
+      11: ['Can you call him? I’ll wait. I’m ____ that we’ll find a solution.', 'Você pode ligar para ele? Eu espero. Tenho esperança de que vamos achar uma solução.'],
+      12: ['Grand, grand. Ringing... He says maybe. If someone cancels.', 'Está bem, está bem. Chamando... Ele diz que talvez. Se alguém cancelar.'],
+      16: ['Go, go! And don’t forget: a lot of steps and no lift.', 'Vá, vá! E não esqueça: muitos degraus e nenhum elevador.'],
+      17: ['No problem. I’ll write a letter about every step, and I’ll ____ to send it!', 'Sem problema. Vou escrever uma carta sobre cada degrau, e juro que vou mandar!', 'vow', ['corrode', 'erect', 'detain']],
+      18: ['Ha! And after all those steps, you’ll be very tired.', 'Ha! E depois de tantos degraus, você vai estar com muito cansaço.'],
+      19: ['Tired, but happy. Tomorrow I’ll write: we reached the top and smiled ____!', 'Cansaço, mas felicidade. Amanhã vou escrever: chegamos ao topo e sorrimos triunfantes!'],
+      20: ['Then you are one of the good ones. You really are going to write home.', 'Então você é dos bons. Você vai mesmo escrever para casa.'],
+    },
+  },
+}

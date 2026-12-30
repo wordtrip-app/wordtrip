@@ -1,0 +1,156 @@
+import { phase79 } from '../../phases/79-times-square.ts'
+import { phrase, senseAt } from '../../../helpers.ts'
+import { x } from '../../examples/helpers.ts'
+import { explained } from '../explained.ts'
+import type { Stop } from '../stop.ts'
+
+// Piccadilly Circus (B2): the words of Times Square, told here.
+
+const card = senseAt('B2')
+
+export const piccadillyCircus: Stop = {
+  from: phase79,
+  arrival: 'Telões enormes, ônibus vermelhos e gente de todos os países tentando tirar a mesma foto. Em Piccadilly Circus, em Londres, o vocabulário de hoje é de multidão, barulho e luz.',
+  words: {
+    'en:crosswalk:n:1': explained(card('zebra crossing', 'noun', 'ˈzibrə ˈkrɔsɪŋ', 'ˌzebrə ˈkrɒsɪŋ', {
+      definition: 'the black and white lines on a road where cars must stop for people',
+      definitionPt: 'faixas pretas e brancas na rua, onde os carros têm que parar para as pessoas',
+      translationPt: 'faixa de pedestres',
+      examples: [
+        x('Always cross at the ____.', 'zebra crossing', 'Atravesse sempre na faixa de pedestres.', 'i'),
+        x('A taxi stopped right on the ____.', 'zebra crossing', 'Um táxi parou bem em cima da faixa.', 's'),
+        x('The most famous ____ is in Abbey Road.', 'zebra crossing', 'A faixa de pedestres mais famosa fica na Abbey Road.', 'p'),
+      ],
+      synonyms: ['crosswalk'], topics: ['transport', 'places'],
+    }), 'Reino Unido: **zebra crossing**, com **ze** curto, como em **bed**. EUA: **crosswalk**, e lá a zebra tem som de **zee**.'),
+    'en:intersection:n:1': explained(card('junction', 'noun', 'ˈdʒʌŋkʃən', 'ˈdʒʌŋkʃn', {
+      definition: 'a place where two or more roads meet',
+      definitionPt: 'lugar onde duas ou mais ruas se encontram',
+      translationPt: 'cruzamento',
+      examples: [
+        x('Piccadilly Circus is the ____ of five busy streets.', 'junction', 'Piccadilly Circus é o cruzamento de cinco ruas movimentadas.', 'p'),
+        x('Turn left at the next ____.', 'junction', 'Vire à esquerda no próximo cruzamento.', 'i'),
+        x('This is one of the busiest ____ in London.', 'junctions', 'Este é um dos cruzamentos mais movimentados de Londres.', 'p'),
+      ],
+      synonyms: ['intersection'], topics: ['transport', 'places'],
+    }), 'Reino Unido: **junction**. EUA: **intersection**. Nas rodovias britânicas, as saídas também são **junctions**, com número.'),
+    'en:panhandle:v:1': explained(card('beg', 'verb', 'bɛɡ', 'beɡ', {
+      definition: 'to ask people in the street for money or food',
+      definitionPt: 'pedir dinheiro ou comida às pessoas na rua',
+      translationPt: 'pedir esmola, mendigar',
+      examples: [
+        x('A man is ____ near the station entrance.', 'begging', 'Um homem está pedindo esmola perto da entrada da estação.', 'p'),
+        x('He ____ for years before he found a job.', 'begged', 'Ele pediu esmola por anos antes de achar um emprego.', 's'),
+        x('Some people ____ with funny signs.', 'beg', 'Algumas pessoas pedem dinheiro com placas engraçadas.', 'p'),
+      ],
+      synonyms: ['panhandle'], topics: ['money', 'actions'],
+    }), 'Reino Unido: **beg**. EUA: também **panhandle**. **Beg** também é implorar: **I beg you!**'),
+    'en:panhandler:n:1': explained(card('beggar', 'noun', 'ˈbɛɡɚ', 'ˈbeɡə', {
+      definition: 'a poor person who asks for money in the street',
+      definitionPt: 'pessoa pobre que pede dinheiro na rua',
+      translationPt: 'mendigo, pedinte',
+      examples: [
+        x('A friendly ____ asked us for a pound.', 'beggar', 'Um pedinte simpático nos pediu uma libra.', 's'),
+        x('Some ____ play music for money.', 'beggars', 'Alguns pedintes tocam música por dinheiro.', 'p'),
+        x('I gave my sandwich to a ____.', 'beggar', 'Dei o meu sanduíche a um mendigo.', 's'),
+      ],
+      synonyms: ['panhandler'], topics: ['people', 'money'],
+    }), 'Reino Unido: **beggar**. EUA: também **panhandler**. Provérbio: **Beggars can’t be choosers** (quem pede não escolhe).'),
+    'en:ball-drop:n:1': explained(card('firework display', 'noun', 'ˈfaɪɚˌwɝk dɪˈspleɪ', 'ˈfaɪəwɜːk dɪˈspleɪ', {
+      definition: 'a show of bright explosions in the night sky',
+      definitionPt: 'espetáculo de explosões coloridas no céu à noite',
+      translationPt: 'queima de fogos',
+      examples: [
+        x('Millions of people watch the ____ on TV.', 'firework display', 'Milhões de pessoas assistem à queima de fogos na TV.', 'p'),
+        x('People waited for hours to see the ____.', 'firework display', 'As pessoas esperaram horas para ver a queima de fogos.', 's'),
+        x('The ____ lasts about twelve minutes.', 'firework display', 'A queima de fogos dura uns doze minutos.', 'p'),
+      ],
+      synonyms: ['fireworks show'], topics: ['hobbies', 'places'],
+    }), 'Reino Unido: **firework display**. EUA: **fireworks show**. O Ano-Novo em Londres é à beira do rio, com o Big Ben marcando a hora.'),
+    'en:phr:in-a-new-york-minute': explained(phrase('In two ticks', 'ɪn ˈtu ˈtɪks', 'ɪn ˈtuː ˈtɪks', {
+      cefr: 'B2', topics: ['time'],
+      definition: 'very soon, in a very short time',
+      definitionPt: 'muito em breve, em pouquíssimo tempo',
+      translationPt: 'num instante, rapidinho',
+      example: { text: 'Wait here. I’ll be back in two ____.', answer: 'ticks', wrong: ['clocks', 'shakes', 'bells'], pt: 'Espere aqui. Eu volto num instante.' },
+    }), 'Informal e bem britânica: cada **tick** é um tique do relógio. Nos EUA, existe **in a New York minute**.'),
+  },
+  sentences: {
+    'gawk:v:1': { 2: ['Londoners never ____ at the screens.', 'gawk', 'Os londrinos nunca ficam de boca aberta olhando os telões.'] },
+    'blare:v:1': { 0: ['Music is ____ from every shop.', 'blaring', 'Tem música no último volume em todas as lojas.'] },
+    'tout:v:1': { 1: ['The ad ____ the restaurant as “the best in London”.', 'touted', 'O anúncio vendia o restaurante como “o melhor de Londres”.'] },
+    'scurry:v:1': { 2: ['A mouse is ____ along the underground tracks.', 'scurrying', 'Um camundongo está correndo pelos trilhos do metrô.'] },
+    'confetti:n:1': { 1: ['Some people write their wishes on the ____.', 'confetti', 'Algumas pessoas escrevem os desejos no confete.'] },
+    'midnight:n:1': { 0: ['The big bell rings at exactly ____.', 'midnight', 'O grande sino toca exatamente à meia-noite.'] },
+    'sightseer:n:1': { 0: ['Millions of ____ stop here every year.', 'sightseers', 'Milhões de turistas param aqui todo ano.'] },
+    'tourist-trap:n:1': { 0: ['That restaurant is a ____: a hamburger costs thirty pounds.', 'tourist trap', 'Aquele restaurante é um pega-turista: um hambúrguer custa trinta libras.'], 1: ['Many Londoners say Piccadilly Circus is a ____.', 'tourist trap', 'Muitos londrinos dizem que Piccadilly Circus é uma armadilha para turistas.'] },
+    'jaywalker:n:1': { 0: ['In London, almost everyone is a ____.', 'jaywalker', 'Em Londres, quase todo mundo atravessa fora da faixa.'], 2: ['A bus driver shouted at two ____.', 'jaywalkers', 'Um motorista de ônibus gritou com dois pedestres que atravessavam fora da faixa.'] },
+    'street-performer:n:1': { 2: ['We gave the ____ five pounds.', 'street performer', 'A gente deu cinco libras para o artista de rua.'] },
+    'selfie-stick:n:1': { 0: ['A man was selling ____ for five pounds.', 'selfie sticks', 'Um homem vendia paus de selfie por cinco libras.'] },
+    'hawker:n:1': { 1: ['A ____ shouted, “Umbrellas! Five pounds!”', 'hawker', 'Um ambulante gritou: “Guarda-chuva! Cinco libras!”'] },
+    'extravaganza:n:1': { 0: ['New Year’s Eve by the river is a huge ____.', 'extravaganza', 'O Réveillon à beira do rio é um espetáculo enorme.'] },
+    'cabbie:n:1': { 1: ['London ____ learn every street by heart.', 'cabbies', 'Os taxistas de Londres aprendem todas as ruas de cor.'] },
+    'larger-than-life:adj:1': { 0: ['Everything in Piccadilly Circus is ____.', 'larger-than-life', 'Tudo em Piccadilly Circus é grandioso.'] },
+    'frenetic:adj:1': { 0: ['Life in central London is ____.', 'frenetic', 'A vida no centro de Londres é frenética.'] },
+    'jam-packed:adj:1': { 0: ['On New Year’s Eve, the riverside is ____.', 'jam-packed', 'No Réveillon, a beira do rio fica lotada.'] },
+    'kitschy:adj:1': { 0: ['We bought a ____ snow globe with Big Ben inside.', 'kitschy', 'Compramos um globo de neve cafona com o Big Ben dentro.'] },
+    'frantically:adv:1': { 2: ['The workers are ____ cleaning the riverside after the party.', 'frantically', 'O pessoal está limpando a beira do rio às pressas depois da festa.'] },
+  },
+  phrases: {
+    'the-city-that-never-sleeps': ['Um apelido de Nova York, onde sempre tem algo aberto e alguém acordado.', 'They call New York the city that never ____.', 'Chamam Nova York de a cidade que nunca dorme.'],
+    'paint-the-town-red': ['Sair para comemorar de um jeito animado e barulhento.', 'It’s our last night in London. Let’s paint the town ____!', 'É a nossa última noite em Londres. Vamos cair na farra!'],
+    'the-place-to-be': ['O lugar mais popular ou empolgante num certo momento.', 'On a Saturday night, Piccadilly Circus is the ____ to be.', 'Num sábado à noite, Piccadilly Circus é o lugar certo para estar.'],
+    'all-eyes-on': ['Todo mundo está olhando para alguém ou algo.', 'When the clock started to ring, all ____ were on it.', 'Quando o relógio começou a tocar, todos os olhos estavam nele.'],
+  },
+  talks: {
+    'times-square-new-years-eve': {
+      with: 'Tasneem, uma londrina',
+      scene: ['On the steps under the statue in Piccadilly Circus, a Londoner tells you about the night she spent New Year’s Eve by the river, near Big Ben.', 'Nos degraus embaixo da estátua de Piccadilly Circus, uma londrina conta como foi a noite em que passou o Réveillon à beira do rio, perto do Big Ben.'],
+      title: ["New Year's Eve in London", 'Com uma londrina que passou o Réveillon à beira do rio: os telões, o cruzamento, a espera pelos fogos, o confete com desejos, a multidão, a atração principal, a meia-noite, a limpeza e as promessas de Ano-Novo'],
+      0: ['First time in Piccadilly Circus? You look a little lost.', 'Primeira vez em Piccadilly Circus? Você parece meio perdido.'],
+      4: ['And everybody meets here, under the statue. Do you know where we are, exactly?', 'E todo mundo se encontra aqui, embaixo da estátua. Você sabe onde estamos, exatamente?'],
+      5: ['I read about it. Piccadilly Circus is the ____ of five busy streets.', 'Li sobre isso. Piccadilly Circus é o cruzamento de cinco ruas movimentadas.', 'junction', ['kiosk', 'megaphone', 'headliner']],
+      6: ['Right. From here, I walked to the river for New Year’s Eve, three years ago.', 'Isso. Daqui eu fui a pé até o rio no Réveillon, três anos atrás.'],
+      7: ['Really? I heard people waited for hours to see the ____.', 'É mesmo? Ouvi dizer que as pessoas esperaram horas para ver a queima de fogos.', 'firework display', ['selfie stick', 'tourist trap', 'megaphone']],
+      8: ['Six hours! In the rain. Just cold, music and one sandwich.', 'Seis horas! Na chuva. Só frio, música e um sanduíche.'],
+      9: ['Six hours? Was it full?', 'Seis horas? Estava cheio?', '', ['Six hours? It was full?', 'Six hours? Was full?', 'Six hours? Were it full?']],
+      11: ['I can imagine. On New Year’s Eve, the riverside is ____.', 'Imagino. No Réveillon, a beira do rio fica lotada.'],
+      12: ['And a singer was on the big stage while we waited.', 'E um cantor estava no palco grande enquanto a gente esperava.'],
+      19: ['And the big bell rings at exactly ____.', 'E o grande sino toca exatamente à meia-noite.'],
+      20: ['Exactly. Big Ben! Then everybody screamed and kissed.', 'Exatamente. O Big Ben! Aí todo mundo gritou e se beijou.'],
+      23: ['I know! Some people write their wishes on the ____.', 'Eu sei! Algumas pessoas escrevem os desejos no confete.'],
+      25: ['Wow. So the workers are ____ cleaning the riverside after the party.', 'Nossa. Então o pessoal limpa a beira do rio às pressas depois da festa.'],
+    },
+    boss0: {
+      scene: ['Three, two, one... you’re live! Roxy presents the show on the giant screens of Piccadilly Circus. For her, they are the magic of London. You think the adverts that never turn off are too much. She wants to debate, with her good side to the camera.', 'Três, dois, um... você está ao vivo! A Roxy apresenta o programa dos telões gigantes de Piccadilly Circus. Para ela, eles são a magia de Londres. Você acha que os anúncios que nunca se apagam são um exagero. Ela quer debater, com o lado bom do rosto para a câmera.'],
+      0: ['You’re live in three, two, one! Hello, London! Look at these lights! Is this the most beautiful place on Earth, or is it me?', 'Você está ao vivo em três, dois, um! Olá, Londres! Olhe essas luzes! Este é o lugar mais bonito da Terra, ou sou eu?'],
+      2: ['Ugly! On MY show! These lights are famous all over the world!', 'Feios! No MEU programa! Essas luzes são famosas no mundo inteiro!'],
+      4: ['That’s the point! I’m on them!', 'É essa a ideia! Eu apareço neles!'],
+      8: ['London never stops, my love! I never stop! I drank five coffees!', 'Londres nunca para, meu amor! Eu nunca paro! Tomei cinco cafés!'],
+      9: ['New York is the city that never ____. The people who live here need to sleep.', 'Nova York é que é a cidade que nunca dorme. As pessoas que moram aqui precisam dormir.'],
+      11: ['Ha! But it’s not only the lights. The car horns honk ____.', 'Ha! Mas não são só as luzes. As buzinas dos carros tocam sem parar.'],
+      14: ['See? You’re a real Londoner! Camera two, closer!', 'Viu? Você é um londrino de verdade! Câmera dois, mais perto!'],
+      15: ['Maybe. But many Londoners say Piccadilly Circus is a ____.', 'Talvez. Mas muitos londrinos dizem que Piccadilly Circus é uma armadilha para turistas.'],
+      16: ['Rude! They just don’t like crowds. Or fun. Or me.', 'Que grosseria! Eles só não gostam de multidão. Nem de diversão. Nem de mim.'],
+      18: ['Hmm. And I would still be magic until one?', 'Hum. E eu ainda seria mágica até a uma?'],
+      19: ['Of course. Everything in Piccadilly Circus is ____. It doesn’t need to shine all night.', 'Claro. Tudo em Piccadilly Circus é grandioso. Não precisa brilhar a noite toda.'],
+      20: ['OK! The lights can sleep a little. But not me! We’ll be right back after these adverts!', 'Está bem! As luzes podem dormir um pouco. Mas eu não! Voltamos já, depois dos anúncios!'],
+    },
+    boss1: {
+      scene: ['During her show, Roxy pulled you out of the crowd, danced with you and put your face on the giant screen. Now she says the photo costs twenty pounds. Time to negotiate.', 'Durante o programa, a Roxy puxou você da multidão, dançou com você e pôs o seu rosto no telão. Agora ela diz que a foto custa vinte libras. Hora de negociar.'],
+      0: ['What a dancer! You were almost as good as me! The photo is twenty pounds. Smile!', 'Que dançarino! Você foi quase tão bom quanto eu! A foto são vinte libras. Sorria!'],
+      4: ['And it was worth it! Four seconds on the big screen!', 'E valeu a pena! Quatro segundos no telão!'],
+      6: ['Oh no! I’m sorry about the hot dog. But fame is not free, my love.', 'Ah, não! Sinto muito pelo cachorro-quente. Mas a fama não é de graça, meu amor.'],
+      7: ['I agree. Yesterday, we gave the ____ five pounds, and he was very happy.', 'Concordo. Ontem a gente deu cinco libras para o artista de rua, e ele ficou muito feliz.'],
+      8: ['Five pounds is for amateurs. I’m on a screen as big as a tennis court!', 'Cinco libras é para amadores. Eu apareço num telão do tamanho de uma quadra de tênis!'],
+      10: ['That was me? Of course it was. Free bonus! Look at my hair in it!', 'Fui eu? Claro que fui. Bônus grátis! Olhe o meu cabelo na foto!'],
+      11: ['Everybody here wants money. A ____ shouted, “Umbrellas! Five pounds!” and a man sold me a selfie stick.', 'Todo mundo aqui quer dinheiro. Um ambulante gritou “Guarda-chuva! Cinco libras!”, e um homem me vendeu um pau de selfie.'],
+      12: ['That’s Piccadilly, my love. OK, fifteen. Quick, I’m live in two minutes.', 'Isso é Piccadilly, meu amor. Está bem, quinze. Rápido, entro ao vivo em dois minutos.'],
+      13: ['Five. Even a friendly ____ asked us for only a pound.', 'Cinco. Até um pedinte simpático nos pediu só uma libra.', 'beggar', ['cabbie', 'sightseer', 'jaywalker']],
+      14: ['A pound! I dance, I shine, I make you famous!', 'Uma libra! Eu danço, eu brilho, eu deixo você famoso!'],
+      16: ['That was my assistant. OK, OK. Ten pounds, final price.', 'Aquela era a minha assistente. Tá, tá. Dez libras, preço final.'],
+      18: ['Ha! Smart tourist. Eight pounds. Deal. But tell everyone I was wonderful.', 'Ha! Turista esperto. Oito libras. Fechado. Mas conte para todo mundo que eu fui maravilhosa.'],
+      20: ['Thank you! Same place tomorrow! And we’re live in three, two...', 'Obrigada! No mesmo lugar amanhã! E estamos ao vivo em três, dois...'],
+    },
+  },
+}
