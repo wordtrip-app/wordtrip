@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.284 | 30/12 | #375 | Novidade | 🏆 Conquista para cada trilha da Autoescola (Pena, Carta mestra, Bússola, Gramofone e Lupa de ouro) ao vencer todos os chefões, com 📤; Platina, Lenda da Estrada e chave do Chefão Final também compartilham; modo desenvolvedor: Mural em selos com ‹ › e recompensa na placa do presente |
 | 1.283 | 30/12 | #374 | Melhoria | Modo desenvolvedor: ‹ anterior e próximo › ao abrir um cartão-postal ou selo no Roteiro (também deslizando o dedo) |
 | 1.282 | 30/12 | #372 | Novidade | Modo desenvolvedor: 🎡 roteiro britânico do inglês, até Londres, com o mesmo progresso das Américas: troca em Ajustes e no cadastro, 🛂 visto por trecho, grafia britânica e as cidades 1 a 24 (A1 e A2) |
 | 1.281 | 30/12 | #371 | Melhoria | ⚔️ Ler conversa inteira 🔊 no fim da conversa e no resultado dos chefões do B1 e B2; modo desenvolvedor: retratos dos 8 chefões da Autoescola |

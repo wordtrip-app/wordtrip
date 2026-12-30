@@ -18,6 +18,7 @@ import { playCorrect, playWrong } from '../audio/effects.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import ChallengeHead from '../components/ChallengeHead.tsx'
+import { TrailConquest } from '../components/Achievement.tsx'
 import { TrailBossCard, TrailBossPage, TrailBossTitle, TrailBossWords, type BossChallenge } from '../components/TrailBoss.tsx'
 import { BOSS_CAST, theBoss } from '../school/bossCast.ts'
 import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge.ts'
@@ -59,6 +60,7 @@ function Trail() {
       <h1 className="page-title">🧭 Direções <InfoIcon>Para pedir informação e entender a resposta: na rua, em lugares fechados, no transporte e no GPS. Cada desafio tem as palavras, o 🗺️ Siga o caminho (ouça e toque no mapinha onde as instruções levam) e o teste do Norberto Sem-Norte, que aparece depois de uma rodada de cada.</InfoIcon></h1>
       <MoreText>Pedir informação e, principalmente, entender a resposta: na rua, no hostel, no shopping, no táxi e no GPS. Cada desafio tem as palavras, o <strong>🗺️ Siga o caminho</strong> (você ouve ou lê as instruções e toca no lugar onde elas levam) e o teste do {BOSS_NAME}.</MoreText>
       <TrailBossCard theme="directions" />
+      <TrailConquest id="directions" />
       {CHALLENGES.map((c, i) => {
         const open = challengeOpen(i, beaten)
         const won = beaten(c.id)

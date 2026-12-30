@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import PageCover from '../components/PageCover.tsx'
 import { openAtTop } from '../components/scrollToReveal.ts'
 import { PlayedCardPicture, TurnedCardPicture } from '../components/GameCardPicture.tsx'
+import { TrailConquest } from '../components/Achievement.tsx'
 import MoreText from '../components/MoreText.tsx'
 import { deckPicture } from '../components/pictures.ts'
 import { PackCircle, type PackLook } from '../components/PackPicture.tsx'
@@ -102,6 +103,7 @@ function Decks({ records, access, shopDecks }: { records: Map<string, CardRecord
         toque num número, leia a pista e tente responder ou abra outra. Cada carta vale até {CARD_POINTS} km e {CARD_POINTS} ⛽: a 1ª
         pista é grátis, cada pista a mais tira {CLUE_COST} e cada palpite errado tira {WRONG_COST}. Com {MAX_WRONG} erros ou 0 pontos, a carta é perdida.
       </MoreText>
+      <TrailConquest id="whoami" />
       {DECKS.some(choosable) && (
         <div className="tip">🎁 Você ganhou {access.choices === 1 ? '1 baralho' : `${access.choices} baralhos`} no mapa: toque no que está com 🔓 para abrir.</div>
       )}
@@ -352,6 +354,7 @@ function RoundEnd({ deck, km, training, back, backLabel }: { deck: WhoAmIDeck; k
         <p>Placar do baralho: <strong>{score} de {deckCeiling(deck)}</strong>{medal && ` ${medal}`}{nextMedal && ` · faltam ${nextMedal.points - score} para o ${nextMedal.medal}`}</p>
         <Link className="button primary" to={back}>{backLabel}</Link>
       </div>
+      <TrailConquest id="whoami" justNow />
     </section>
   )
 }

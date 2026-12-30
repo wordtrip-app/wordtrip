@@ -7,7 +7,7 @@ import { wildcardLessonId } from '../wildcards/trail.ts'
 import { GROUPS as GRAMMAR_GROUPS, grammarLessonId } from '../grammar/trail.ts'
 import { TOPICS as TENSES } from '../grammar/exercises.ts'
 import { RULE_TOPICS } from '../grammar/rules.ts'
-import { FINAL_BOSS, NUMBER_STAGES, NUMBERS_BADGE, numberLessonId, stageTitle } from '../numbers/trail.ts'
+import { FINAL_BOSS, NUMBER_STAGES, numberLessonId, stageTitle } from '../numbers/trail.ts'
 
 // The mini bosses of the side trails (IPA, dictation and numbers), for the Dashboard and the monthly report.
 // They keep only the best score and when they were first beaten.
@@ -38,10 +38,4 @@ export function trailBossRecords(lessons: SchoolLesson[]) {
     // A numbers stage row exists as soon as it is practiced; it counts once the boss was faced.
     return l && l.total > 0 ? [{ ...b, best: l.best, total: l.total, passedAt: l.passedAt }] : []
   })
-}
-
-/** Badges for the Mural de conquistas, won by beating a trail's final boss. */
-export function trailBadges(lessons: SchoolLesson[]): { id: string; text: string; at: Date }[] {
-  const final = lessons.find((l) => l.id === numberLessonId(FINAL_BOSS.id))
-  return final?.passedAt ? [{ id: final.id, text: NUMBERS_BADGE, at: final.passedAt }] : []
 }

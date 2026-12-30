@@ -3,7 +3,7 @@ import MoreText from '../components/MoreText.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState } from 'react'
-import { PackCircle } from '../components/PackPicture.tsx'
+import { DictationIcon, PackCircle } from '../components/PackPicture.tsx'
 import { deckPicture, packPicture } from '../components/pictures.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import { Link, useNavigate } from 'react-router-dom'
@@ -163,7 +163,7 @@ export default function Shop() {
               const link = `/ditado?pacote=${dictationPackSlug(pack)}`
               return (
                 <li key={pack.id} id={shelfItemId(pack.id)} className="pack">
-                  <p className="pack-title"><span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong> <span className="muted">· {pack.sentences.length} frases</span></p>
+                  <p className="pack-title"><DictationIcon pack={pack} look="shelf" /> <strong>{pack.name}</strong> <span className="muted">· {pack.sentences.length} frases</span></p>
                   <p>{pack.about}</p>
                   <BuyButton label={`Comprar · ${fmt(DICTATION_PACK_PRICE)} ⛽`} price={DICTATION_PACK_PRICE} fuel={fuel} free={dev}
                     onBuy={async () => {

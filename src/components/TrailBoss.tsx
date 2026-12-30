@@ -3,10 +3,12 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { db } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
+import { isTrailAchievement } from '../game/achievements.ts'
 import { fmtPct } from '../game/score.ts'
 import { trailBossSummary } from '../game/testStats.ts'
 import { BOSS_CAST, bossLine, theBoss, type BossTheme } from '../school/bossCast.ts'
 import { trailBossCard } from '../share/cards.ts'
+import { TrailConquest } from './Achievement.tsx'
 import ImagePopup from './ImagePopup.tsx'
 import { trailBossPicture } from './pictures.ts'
 import { openAtTop } from './scrollToReveal.ts'
@@ -30,7 +32,7 @@ const challengeName = (c: BossChallenge) => `${c.label} · ${c.title}`
 const usePicture = (theme: BossTheme) => (useDevMode() ? trailBossPicture(theme) : null)
 
 /** The round portrait; without a drawing yet, the emoji on the theme's colours. */
-function Face({ theme }: { theme: BossTheme }) {
+export function BossFace({ theme }: { theme: BossTheme }) {
   const picture = usePicture(theme)
   const [big, setBig] = useState(false)
   if (!picture) return <span className={`trail-boss-face theme-${theme}`} aria-hidden="true">{BOSS_CAST[theme].icon}</span>
@@ -46,7 +48,7 @@ function Face({ theme }: { theme: BossTheme }) {
 export function TrailBossCard({ theme }: { theme: BossTheme }) {
   return (
     <div className="card trail-boss-card">
-      <Face theme={theme} />
+      <BossFace theme={theme} />
       <div>
         <p className="muted">{BOSS_CAST[theme].rules}</p>
         <strong>{BOSS_CAST[theme].name}</strong>
@@ -113,7 +115,7 @@ export function TrailBossTitle({ theme, won }: { theme: BossTheme; won: boolean 
   const name = theBoss(theme)
   return (
     <div className="result-title">
-      <Face theme={theme} />
+      <BossFace theme={theme} />
       <h1 ref={openAtTop}>{won ? `🥇 Você venceu ${name}!` : `${name[0].toUpperCase()}${name.slice(1)} venceu desta vez`}</h1>
     </div>
   )
@@ -125,6 +127,7 @@ export function TrailBossWords({ theme, won, challenge, pct }: { theme: BossThem
     <>
       <p className="boss-quote">“{bossLine(theme, won ? 'beaten' : 'wins', challenge.turn)}”</p>
       {won && <ShareWin theme={theme} challenge={challenge} pct={pct} />}
+      {won && isTrailAchievement(theme) && <TrailConquest id={theme} justNow />}
     </>
   )
 }

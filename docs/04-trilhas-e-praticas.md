@@ -33,6 +33,7 @@ desafios do tema e em todos os cursos. A prova não depende dele: ele é só o r
   e, na vitória, **📤 Compartilhar a vitória** (`trailBossCard`): chefão, tema, nome do desafio e nota. Na derrota,
   ⚔️ Tentar de novo na hora (menos a CNH). A página de um desafio vencido também compartilha, com a melhor nota.
 - **Desafio Final** é a prova que fecha a trilha (Números, IPA e a CNH); **Desafio Bônus**, os níveis avançados depois dela.
+- Quem completa a trilha ganha a **conquista** dela (docs/03, Mural): um cartão no resultado e, depois, no topo da página da trilha.
 - As imagens (as mesmas em todos os cursos) ficam em `public/mapa/v2/autoescola/`, na lista `TRAIL_BOSS_PICTURES` de
   `components/pictures.ts`, só no modo desenvolvedor. Sem imagem, o emoji aparece sobre as cores do tema.
 
@@ -231,7 +232,7 @@ Trilha em 4 grupos, cada um com sua cadeia de desafios (o 1º de cada grupo aber
   (mínimo 10); o mesmo som nunca repete a pergunta: muda o tipo e, se der, a palavra. Depois de vencer, **👂
   Treinar os sons deste desafio** e ⚔️ Enfrentar de novo. Recomendados: desafio 2 após a CNH,
   3 após o chefão da cidade 1, 4 após São Paulo, 5 após o Rio. **Desafio Final**
-  (20 perguntas de todos os sons) → selo 👂 Ouvido afiado.
+  (20 perguntas de todos os sons) → conquista 👂 Ouvido afiado.
 
 ## 🎧 Ditado (`src/dictation/`)
 
@@ -561,7 +562,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   No modo desenvolvedor (até sair com o mapa), as imagens são **ilustradas** (`drawArt.ts`, 1080×1350,
   fundo creme, faixa verde com o link): postal = imagem da cidade + carimbo do correio (cidade, data,
   nº) + retrato do chefão com 🏆; selo = imagem do pacote em papel picotado com carimbo azul + retrato do
-  mini chefão; CNH = carteira com o rosto do viajante; trecho = mapa do trecho com
+  mini chefão; conquista = a imagem em papel de selo com carimbo vinho (na recompensa pessoal, o texto vai na placa do presente); CNH = carteira com o rosto do viajante; trecho = mapa do trecho com
   carimbo 🛂 da Aduana; semana = polaroide do viajante no cenário + 4 números; duelo = rosto do
   viajante ⚔️ "?"; placar = os dois rostos com 🏆 no vencedor; os dois convites da Caravana também
   ganham imagem (polaroide no cenário; capa da Caravana com o rosto e um "+"), com a mesma mensagem

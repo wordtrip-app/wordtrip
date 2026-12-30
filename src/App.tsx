@@ -79,6 +79,7 @@ import type { LanguageCode } from './content/types.ts'
 import PageCover from './components/PageCover.tsx'
 import SimulationBar from './components/SimulationBar.tsx'
 import { useDevMode } from './dev.ts'
+import { useKeepBadges } from './game/useKeepBadges.ts'
 
 const tabs = [
   { to: '/', label: 'Início', icon: '🏠' },
@@ -105,6 +106,7 @@ export default function App() {
   // The copy of the day comes first, with the trip as it was left.
   // A day missed since the last study? A spare tire ("estepe"), if there is one, covers it.
   useEffect(() => { void dailyCopy().catch(() => {}).then(migrateKm).then(() => resetOldNumbersTrail()).then(() => forgiveHungTests()).then(() => applySpareTires()).then(autoSync) }, [])
+  useKeepBadges()
   // Google Drive sync, when connected: also when the app goes to the background.
   useEffect(() => {
     const onHide = () => { if (document.visibilityState === 'hidden') void autoSync() }

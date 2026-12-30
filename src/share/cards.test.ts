@@ -32,7 +32,6 @@ describe('share cards', () => {
 
   it('has a card for every achievement', () => {
     expect(achievementCard('license').title).toContain('CNH')
-    expect(achievementCard('sharp-ear').title).toContain('Ouvido afiado')
     expect(achievementCard('leg', 'América do Sul').file).toBe('wordtrip-trecho-america-do-sul')
   })
 })

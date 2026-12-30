@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import ExamGate from '../components/ExamGate.tsx'
 import Flag from '../components/Flag.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
+import { AchievementCard } from '../components/Achievement.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
 import { phases } from '../content/index.ts'
 import { FINAL_BOSS } from '../content/stories.ts'
@@ -17,7 +18,7 @@ import { finishAttempt, minutesFor } from '../game/attempts.ts'
 import type { BossQuestion } from '../game/boss.ts'
 import { fmtPct, hasPassed, scorePct } from '../game/score.ts'
 import {
-  FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_ROUNDS, FINAL_TRIES_PER_DAY, finalRoundId, finalTrophy, lockedSenses,
+  FINAL_FREE_FROM, FINAL_FUEL, FINAL_LOCK_HOURS, FINAL_PER_LEVEL, FINAL_ROUND2_FROM, FINAL_ROUNDS, FINAL_TRIES_PER_DAY, finalRoundId, finalTrophy, finalTrophyAt, lockedSenses,
   makeFinalQuestions, pauseAt, resumeQuestions, resumableTry, roundBest, roundGoals, roundSenses, roundState, type FinalRound, type RoundState,
 } from '../game/finalBoss.ts'
 import { useExamGuard } from '../game/examGuard.ts'
@@ -241,6 +242,12 @@ function RoundAction({ r, now, onStart, onResume }: {
   }
 }
 
+/** The key just won, once the win is saved. */
+function FinalKey({ attempts }: { attempts: BossAttempt[] }) {
+  const at = finalTrophyAt(attempts)
+  return at ? <AchievementCard id="final" at={at} /> : null
+}
+
 function FinalResult({ result, attempts, senseById, onAgain }: { result: Result; attempts: BossAttempt[]; senseById: Map<string, Sense>; onAgain: () => void }) {
   const dev = useDevMode()
   const pct = scorePct(result.correct, result.total)
@@ -263,6 +270,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
           <>
             <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(FINAL_FUEL)} ⛽</strong>!</span></p>
             <p>🗝️ {byLanguage({ en: byTrip('O Tio Sam', 'Sherlock Holmes'), es: 'Dom Quixote', fr: "D'Artagnan", it: 'Dante' })} entregou a <strong>{TROPHY}</strong>: ela está no Mural de conquistas. Do Brasil a {COURSE.destination}, a viagem inteira em {COURSE.name}. Parabéns!</p>
+            <FinalKey attempts={attempts} />
             <FinalAlbumPhoto />
           </>
         ) : goldBoth ? null : (
