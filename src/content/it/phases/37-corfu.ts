@@ -743,8 +743,8 @@ export const phase37: Phase = {
         { speaker: 'them', text: 'Una pausa? Una fuga! Da quella parte!', pt: 'Uma pausa? Uma fuga! Por ali!' },
         { speaker: 'you', text: 'Vedo il ____!', answer: 'traguardo', wrong: ['traguardi', 'ritardo', 'ricordo'], pt: 'Estou vendo a linha de chegada!' },
         { speaker: 'them', text: 'Quello è il bar! Bravo, il vero traguardo.', pt: 'Aquilo é o bar! Muito bem, a verdadeira linha de chegada.' },
-        { speaker: 'you', text: 'Il ____ offre la cena.', answer: 'perdente', wrong: ['perdenti', 'parente', 'serpente'], pt: 'O perdedor paga o jantar.' },
-        { speaker: 'them', text: 'Il perdente è il sindaco! Due limonate, Maria!', pt: 'O perdedor é o prefeito! Duas limonadas, Maria!' },
+        { speaker: 'you', text: 'Abbiamo vinto! Siamo ____!', answer: 'campioni', wrong: ['campione', 'campanelli', 'cantine'], pt: 'Ganhamos! Somos campeões!' },
+        { speaker: 'them', text: 'Campioni di sete! Due limonate, Maria!', pt: 'Campeões de sede! Duas limonadas, Maria!' },
       ],
     },
     {

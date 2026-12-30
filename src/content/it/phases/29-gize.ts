@@ -800,7 +800,7 @@ export const phase29: Phase = {
         { speaker: 'them', text: 'Allora? Il sole tramonta!', pt: 'E então? O sol está se pondo!' },
         { speaker: 'you', text: "Circa trecento. La ____ non è un'opinione.", answer: 'matematica', wrong: ['matematiche', 'mattina', 'battaglia'], pt: 'Cerca de trezentos. A matemática não é questão de opinião.' },
         { speaker: 'them', text: 'Trecento al giorno! E io qui, ferma, a guardare.', pt: 'Trezentos por dia! E eu aqui, parada, olhando.' },
-        { speaker: 'you', text: 'E quanto è larga? Ogni ____ misura duecentotrenta metri.', answer: 'lato', wrong: ['lati', 'alfabeto', 'lavoro'], pt: 'E qual é a largura dela? Cada lado mede duzentos e trinta metros.' },
+        { speaker: 'you', text: 'E che precisione! Hanno ____ i massi con le stelle.', answer: 'allineato', wrong: ['allineate', 'allenato', 'allegato'], pt: 'E que precisão! Alinharam os blocos com as estrelas.' },
         { speaker: 'them', text: 'Bravo. E quanto manca alla cima?', pt: 'Muito bem. E quanto falta para o topo?' },
         { speaker: 'you', text: 'Nove metri. Le pietre ____ sono sparite.', answer: 'esterne', wrong: ['esterna', 'serene', 'strane'], pt: 'Nove metros. As pedras externas sumiram.' },
         { speaker: 'them', text: 'Le hanno prese per fare case. Che gente!', pt: 'Pegaram para fazer casas. Que gente!' },

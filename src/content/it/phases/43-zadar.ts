@@ -761,7 +761,7 @@ export const phase43: Phase = {
         { speaker: 'them', text: 'Troppo gentile. Qualcosa di più forte!', pt: 'Gentil demais. Alguma coisa mais forte!' },
         { speaker: 'you', text: '"Chiudi il rubinetto mentre lavi i denti: basta un ____. La bottiglia nel bidone!"', answer: 'gesto', wrong: ['gusto', 'getto', 'giusto'], pt: '"Feche a torneira enquanto escova os dentes: basta um gesto. A garrafa na lixeira!"' },
         { speaker: 'them', text: 'Bene, e sotto un teschio con le cuffie.', pt: 'Muito bem, e embaixo uma caveira de fones.' },
-        { speaker: 'you', text: 'Provo a soffiare... Che ____ dolce!', answer: 'suono', wrong: ['suoni', 'ruolo', 'uomo'], pt: 'Vou tentar soprar... Que som doce!' },
+        { speaker: 'you', text: 'Provo a soffiare... Che buone ____ qui!', answer: 'vibrazioni', wrong: ['vibrazione', 'votazioni', 'visioni'], pt: 'Vou tentar soprar... Que boas vibrações aqui!' },
         { speaker: 'them', text: "Il do! È tornato! Lei adesso è l'idraulico della musica.", pt: 'O dó! Voltou! Você agora é o encanador da música.' },
       ],
     },

@@ -71,8 +71,7 @@ Coliseu, e o Chefão Final Dante e Virgílio), os 73 pacotes da lojinha, a Autoe
   suas. As palavras da cidade entram nas falas com uma das três frases do card, e a parte da fala antes da lacuna não pode conter a resposta.
 - **Chefão do B1 e do B2:** 2 rounds, metade da nota cada, como nos outros cursos ([docs/03](03-jogo-e-progresso.md), "Chefão do
   B1 em diante"): 14 palavras escritas e depois uma das conversas da cidade. Por isso, cidade nova ou reescrita mantém 50
-  palavras, 3 conversas no B1 e 2 no B2, **sem repetir palavras da cidade entre as conversas**. Em 18 cidades escritas antes
-  dessa regra (17 do B1 e a Piazza Navona), de 1 a 3 palavras aparecem em duas conversas.
+  palavras, 3 conversas no B1 e 2 no B2, **sem repetir palavras da cidade entre as conversas** (o teste confere).
 - **Tabela do verbo:** traz também o imperfeito do subjuntivo (`congiuntivoImperfetto`: che io parlassi), usado nas frases do B2.
 - **Tempos das frases** (último valor do `x`): `p` presente, `pp` passato prossimo, `im` imperfetto, `f` futuro,
   `i` imperativo, `inf` infinito, `c` condizionale, `s` congiuntivo.
