@@ -624,7 +624,7 @@ function SpanPanel({ id, v, span, dict, missing, ready, saved, onSave, onChange 
                 <input className="radio-translation" value={span.translation} onChange={(e) => onChange({ ...span, translation: e.target.value })} />
               </label>
               <label className="radio-field">Tradução do significado <span className="muted">(opcional)</span>
-                <input className="radio-translation" value={span.meaningPt} onChange={(e) => onChange({ ...span, meaningPt: e.target.value })} />
+                <textarea className="radio-translation" rows={2} value={span.meaningPt} onChange={(e) => onChange({ ...span, meaningPt: e.target.value })} />
               </label>
             </>
           )}

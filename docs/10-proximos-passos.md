@@ -18,6 +18,8 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 - ✅ **🎡 Roteiro britânico, etapa 6:** a liberação para todos. O que falta está no fim de [15-roteiro-britanico.md](15-roteiro-britanico.md).
 
+- ⏸️ **Capas do Diário, Dicionário, Dashboard e Ajustes** no padrão das outras páginas: aguardam as imagens (`app-capa-diario`, `-dicionario`, `-dashboard`, `-ajustes`).
+
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
 

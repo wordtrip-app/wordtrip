@@ -112,7 +112,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
             {!!sentence.text && <button type="button" className="link-button" onClick={() => setSentence(i, { text: '', pt: '', tapped: undefined, fixed: undefined })}>✕ Limpar a frase</button>}
           </p>
         )}
-        <input className="skeleton-slot" value={sentence.pt} onChange={(e) => setSentence(i, { pt: e.target.value })}
+        <textarea className="skeleton-slot" rows={2} value={sentence.pt} onChange={(e) => setSentence(i, { pt: e.target.value })}
           placeholder="Tradução da frase (opcional)" aria-label={`Tradução da frase ${i + 1}`} />
       </div>
     )
@@ -163,7 +163,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
           <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
           <a href={translateUrl(lemma)} target="_blank" rel="noreferrer">🌐 Google Tradutor ↗</a>
         </p>
-        <input className="skeleton-slot" value={value.meaningPt} onChange={(e) => set({ meaningPt: e.target.value })}
+        <textarea className="skeleton-slot" rows={2} value={value.meaningPt} onChange={(e) => set({ meaningPt: e.target.value })}
           placeholder="Tradução do significado (opcional)" aria-label="Tradução do significado" />
       </div>
 

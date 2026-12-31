@@ -190,7 +190,7 @@ function Editor({ sense, saved }: { sense: Sense; saved: { row: Customization | 
             <a href={wiktionaryUrl(lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
             <a href={translateUrl(lemma)} target="_blank" rel="noreferrer">🌐 Google Tradutor ↗</a>
           </p>
-          <input className="skeleton-slot" value={draft.definitionPt} onChange={(e) => set({ definitionPt: e.target.value })}
+          <textarea className="skeleton-slot" rows={2} value={draft.definitionPt} onChange={(e) => set({ definitionPt: e.target.value })}
             placeholder="Tradução do significado" aria-label="Tradução do significado" />
           {restoreLink(draft.definitionPt.trim() !== (original.definitionPt ?? '').trim(), () => set({ definitionPt: original.definitionPt ?? '' }))}
         </div>
@@ -275,7 +275,7 @@ function SentenceFields({ sentence, lemma, onChange, placeholder }: {
           </div>
         </div>
       )}
-      <input className="skeleton-slot" value={sentence.pt} onChange={(e) => onChange({ pt: e.target.value })}
+      <textarea className="skeleton-slot" rows={2} value={sentence.pt} onChange={(e) => onChange({ pt: e.target.value })}
         placeholder="Tradução da frase (opcional)" aria-label="Tradução da frase" />
     </>
   )

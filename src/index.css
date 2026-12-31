@@ -1356,6 +1356,8 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .card-skeleton { gap: 12px; }
 .card-skeleton .word-hero { gap: 6px; }
 .card-skeleton .skeleton-slot { border-style: dashed; border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); }
+/* Sentences, meanings and their translations grow with the text; the corner still resizes them by hand. */
+.card-skeleton textarea, textarea.radio-translation { field-sizing: content; }
 .card-skeleton .skeleton-top { display: flex; align-items: center; gap: 8px; }
 .card-skeleton .skeleton-top .inline-audio { margin-left: 0; }
 .card-skeleton .word-hero .radio-field { width: 100%; margin-top: 2px; color: var(--muted); }
