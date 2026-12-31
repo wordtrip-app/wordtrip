@@ -7,7 +7,7 @@ vi.hoisted(() => {
 })
 
 import { mapBanner, TRIP_PICTURES, vehiclePin } from '../../../components/pictures.ts'
-import { MAP_ORDER, citiesOf, mapOfCity, roadOf } from '../../../game/illustratedMap.ts'
+import { MAP_ORDER, citiesOf, mapOfCity, mapOfLeg, neighbourMaps, roadOf, tripOnMap } from '../../../game/illustratedMap.ts'
 import { HAND_ROUTE, HAS_MAP, LANDMARKS, MAPS, PANORAMA_LEGS, REGION_PATHS, ROUTE, SHARE_MAPS, SIDE } from '../../illustratedMap.ts'
 
 const files = Object.keys(import.meta.glob('../../../../public/mapa/**/*.webp')).map((path) => path.replace(/^.*public\//, ''))
@@ -40,12 +40,26 @@ describe('illustrated map of the British trip', () => {
     }
   })
 
+  it('keeps the dashed circle only for B2 parte 2 and London', () => {
+    expect(MAP_ORDER.filter((v) => MAPS[v].spot)).toEqual(['b2a', 'b2b'])
+  })
+
+  it('opens a leg on the part where the motorhome is', () => {
+    const at = (n: number) => tripOnMap(Array.from({ length: 80 }, (_, i) => (i < n - 1 ? 'done' : i === n - 1 ? 'current' : 'ahead')), new Set(PANORAMA_LEGS.filter((l) => l.last < n).map((l) => l.cefr)), false)
+    const [a1, a2, b1] = PANORAMA_LEGS
+    expect(mapOfLeg(a1, at(1))).toBe('a1a')
+    expect(mapOfLeg(a1, at(9))).toBe('a1b')
+    expect(mapOfLeg(b1, at(47))).toBe('b1d')
+    // The other legs still open on their first part, and a leg's customs is on its last.
+    expect([mapOfLeg(a1, at(47)), mapOfLeg(a2, at(9))]).toEqual(['a1a', 'a2a'])
+    expect(mapOfLeg(a1, { ...at(13), current: null, atCustoms: 'A1' })).toBe('a1b')
+  })
+
   it('goes from map to map and back, and ends each leg at its customs', () => {
     MAP_ORDER.forEach((v, i) => {
-      expect(MAPS[v].prev?.to, v).toBe(MAP_ORDER[i - 1])
-      expect(MAPS[v].next?.to, v).toBe(MAP_ORDER[i + 1])
+      expect(neighbourMaps(v)).toEqual({ prev: MAP_ORDER[i - 1], next: MAP_ORDER[i + 1] })
       // Between continents the road stops at the last city and a button goes on.
-      const goesOn = MAPS[v].customs || MAPS[v].next?.spot
+      const goesOn = MAPS[v].customs || MAPS[v].spot || MAPS[v].exit
       expect(roadOf(v, { width: 400, height: 711 }).stretches.length, v).toBe(citiesOf(v).length - (goesOn ? 0 : 1))
     })
     for (const leg of PANORAMA_LEGS) {

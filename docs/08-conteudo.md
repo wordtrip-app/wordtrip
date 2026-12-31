@@ -39,8 +39,9 @@ Conteúdo das trilhas fica nas pastas delas: `school/lessons.ts`, `numbers/deck.
 
 O 🗺️ Mapa ilustrado (docs/05) tem as posições em `content/<idioma>/illustratedMap.ts`, em % de cada
 imagem: monumento de cada cidade (`LANDMARKS`), ponto na rota (`ROUTE`) e ao lado (`SIDE`) quando
-o rascunho do Ronaldo muda o padrão, trechos de rota desenhados à mão (`HAND_ROUTE`), aduanas e
-botões entre mapas (`MAPS`). `customsVan` diz onde o motorhome espera a aduana, quando não é logo à direita dela. Imagem nova de cidade ou chefão: salvar em `public/mapa/v2/cidades/NN.webp`
+o rascunho do Ronaldo muda o padrão, trechos de rota desenhados à mão (`HAND_ROUTE`), aduanas,
+círculo tracejado (`spot`), por onde a rota sai da imagem para a parte seguinte (`exit`) e pedaço da imagem que aparece (`shown`), em `MAPS`.
+Os botões ‹ anterior e próximo › seguem a ordem dos mapas em `LANDMARKS`; deixe uns 45 px livres no alto, nos cantos, para eles não cobrirem alfinetes. `customsVan` diz onde o motorhome espera a aduana, quando não é logo à direita dela. Imagem nova de cidade ou chefão: salvar em `public/mapa/v2/cidades/NN.webp`
 ou `chefoes/NN.webp` (quadrado, 480 px; no roteiro britânico, em `public/mapa/v2/uk/`; no espanhol, em `public/mapa/es/`) e pôr o número em `CITY_PICTURES` ou `BOSS_PICTURES`
 do idioma (no inglês, as 80; no espanhol, por enquanto as cidades 5, 18 e 21 e o chefão 5). Sem imagem, aparece o emoji. Fiscal da aduana: `CUSTOMS_PICTURES`; Chefão Final: `FINAL_BOSS_PICTURE`. Pacote da lojinha: `v2/pacotes/<id>.webp` e `<id>-chefao.webp` e o id em `PACK_PICTURES` (em `content/illustratedMap.ts`, igual para todos os idiomas; os de `COURSE_PACKS` em `v2/pacotes/<idioma>/`). Imagem trocada precisa de nome
 novo (docs/07). A descrição do chefão (`about` em `content/en/stories.ts`) acompanha o retrato.

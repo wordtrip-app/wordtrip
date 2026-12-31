@@ -12,8 +12,8 @@ export type Point = [number, number]
 export type LegView = string
 export type MapView = 'panorama' | LegView
 
-/** A discreet button (or, with `spot`, a dashed circle) that moves to a neighbouring map. */
-export interface MapLink { to: MapView; at: Point; label: string; spot?: boolean }
+/** A dashed circle on the map, over the area that the next map shows up close. */
+export interface MapSpot { at: Point; label: string }
 
 export interface MapPicture {
   title: string
@@ -25,10 +25,12 @@ export interface MapPicture {
   customs?: Point
   /** Where the motorhome waits for the customs (right beside the pin when missing). */
   customsVan?: Point
-  prev?: MapLink
-  next?: MapLink
-  /** The map the header's back button returns to (the panorama when missing). */
-  parent?: MapView
+  /** The way into the next map drawn on this one (‹ anterior and próximo › are on every map). */
+  spot?: MapSpot
+  /** Where the road leaves the picture on its way to the leg's next part. */
+  exit?: Point
+  /** The part of the picture worth showing, in % from the top: the rest only appears on taller screens. */
+  shown?: [number, number]
   /** The city pins stand on the landmarks themselves, not on the road beside them. */
   pinsOnLandmarks?: boolean
 }

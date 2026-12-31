@@ -280,6 +280,7 @@ cidade e o botão da 🛂 Aduana. Posições em `src/content/es/illustratedMap.t
 - **Panorama e 8 mapas, todos em pé** por causa do celular, com o norte para cima: A1 1–5 (Brasil) e 6–12 (Gramado, Paraguai
   e Uruguai); A2 13–24; B1 25–35 (Andes e Caribe) e 36–50 (Panamá ao México); B2 51–59 (Canárias e Andaluzia), 60–66
   (Mediterrâneo e Andorra) e 67–80 (norte e centro). Pode esticar e cortar, desde que fique reconhecível.
+- **Círculo tracejado** só na entrada do B2 parte 2; as outras partes abrem pelo próximo ›.
 - **Panorama:** Atlântico encurtado e Espanha maior; Canadá, França e África viram mar, para sobrar espaço para a faixa. O
   alfinete do Chefão Final é menor (`small`) e fica ao lado dos moinhos.
 - **Jipe** no lugar do motorhome (alfinete, pílula do trecho e janela da cidade). Ele fica

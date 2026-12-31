@@ -83,8 +83,8 @@ Também são próprios deste roteiro: os três pacotes de assunto britânico (`v
 | B2 | Irlanda e Escócia (51–61) · Inglaterra e País de Gales (62–73) · Londres (74–80) | Tower Bridge |
 
 O mundo do panorama é apertado de propósito, com as ilhas britânicas gigantes; ilhas pequenas da rota crescem e os vizinhos ficam
-em creme. Sherlock e Watson esperam no mar, ao lado da Inglaterra. Depois da Índia e do Lesoto a rota desenhada para na última cidade, e o botão leva ao mapa
-seguinte. A faixa e o alfinete têm o motorhome britânico (`v2/en/faixa-londres.webp` e `van-londres.webp`).
+em creme. Sherlock e Watson esperam no mar, ao lado da Inglaterra. Depois da Índia e do Lesoto a rota desenhada para na última cidade, e o próximo › leva ao mapa
+seguinte. Os alfinetes e a rota seguem os rascunhos do Ronaldo de 31/12. A faixa e o alfinete têm o motorhome britânico (`v2/en/faixa-londres.webp` e `van-londres.webp`).
 
 As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `trip`, `tripAccents` e `visasLater` (docs/06).
 
@@ -123,5 +123,4 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Mapa ilustrado: as posições dos alfinetes e da rota são as primeiras; faltam os rascunhos do Ronaldo sobre os mapas.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.

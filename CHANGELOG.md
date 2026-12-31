@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.296 | 31/12 | #387 | Melhoria | Modo desenvolvedor: 🗺️ Mapa ilustrado com ‹ anterior e próximo › fixos no alto de todos os mapas, em todos os cursos; tocar num trecho abre a parte onde o motorhome está; mapas sem as partes vazias; alfinetes e rota do roteiro britânico nos lugares dos rascunhos |
 | 1.295 | 31/12 | #386 | Melhoria | 📓 Diário com cinco painéis fechados em três grupos e Rascunho/Salvar presos no rodapé; 🛣️ Passeio: topo em duas linhas com marcadas, prontas e faltando, filtros ✨ Novas e 📍 Da rota junto com a quantidade, card com 💾 Salvar, ▴ Recolher e ↻ Resetar, baralhos "<título> · baralho N"; montar card: campos na largura toda, ↻ Frase do app e ✕ Limpar a frase |
 | 1.294 | 31/12 | #385 | Novidade | Modo desenvolvedor: 🗺️ Mapa ilustrado do 🎡 roteiro britânico, com panorama e 11 mapas, do Brasil a Londres, e o motorhome britânico na faixa e no alfinete |
 | 1.293 | 31/12 | #384 | Melhoria | 🎭 Conversa inteira com ▶️ Ouvir / ⏸️ Pausar e ⏹️ Parar, tela no começo da conversa e silêncio ao sair; 🛣️ Passeio: 💾 Salvar rascunho fica na página e a frase do card é só a frase da palavra, mesmo em texto colado da Wikipédia |
