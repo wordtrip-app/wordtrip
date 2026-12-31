@@ -61,10 +61,10 @@ export const coverCircle = (id: string): string | null => (COVERS[id] ? `${cover
 
 /** The cover of the Home and of ℹ️ Sobre: from Brazil to the course's last city, with its vehicle. The 🎡 British trip has its own, up to London. */
 export const homeCover = `${OWN_PICTURES}${isBritish ? 'capa-londres' : 'capa'}.webp`
-/** The WordTrip banner on top of the whole map, with the course's vehicle. */
-export const mapBanner = `${OWN_PICTURES}faixa.webp`
+/** The WordTrip banner on top of the whole map, with the vehicle of the course or of the 🎡 British trip. */
+export const mapBanner = `${OWN_PICTURES}${isBritish ? 'faixa-londres' : 'faixa'}.webp`
 /** The vehicle in a round picture, for its pin on the map (only the courses with a map have it). */
-export const vehiclePin = `${OWN_PICTURES}van.webp`
+export const vehiclePin = `${OWN_PICTURES}${isBritish ? 'van-londres' : 'van'}.webp`
 
 /** The bosses of the Autoescola already drawn (file in public/mapa/v2/autoescola/), the same in every course. */
 const TRAIL_BOSS_PICTURES: Partial<Record<BossTheme, string>> = {

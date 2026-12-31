@@ -72,6 +72,20 @@ Também são próprios deste roteiro: os três pacotes de assunto britânico (`v
 (27), Sossusvlei (37), Calçada dos Gigantes (55), Westminster (74) e, depois do Chefão Final, Tower Bridge. As regras são as do
 álbum das Américas (docs/05), e cada roteiro tem o seu.
 
+**🗺️ Mapa ilustrado:** um panorama e 11 mapas em pé (9:16), em `public/mapa/uk/`, com as posições em
+`src/content/en/uk/illustratedMap.ts`. As regras são as de docs/05 e docs/08.
+
+| Trecho | Mapas (cidades) | 🛂 Aduana |
+|---|---|---|
+| A1 | Brasil e sul do Caribe (1–7) · Ilhas do Caribe (8–12) | Nassau |
+| A2 | Belize e Bermudas (13–15) · Fiji, Nova Zelândia e Austrália (16–24) | Darwin |
+| B1 | Filipinas, Hong Kong e Singapura (25–28) · Índia (29–33) · Quênia, Namíbia e África do Sul (34–45) · Nigéria, Gana, Malta e Gibraltar (46–50) | Gibraltar |
+| B2 | Irlanda e Escócia (51–61) · Inglaterra e País de Gales (62–73) · Londres (74–80) | Tower Bridge |
+
+O mundo do panorama é apertado de propósito, com as ilhas britânicas gigantes; ilhas pequenas da rota crescem e os vizinhos ficam
+em creme. Sherlock e Watson esperam no mar, ao lado da Inglaterra. Depois da Índia e do Lesoto a rota desenhada para na última cidade, e o botão leva ao mapa
+seguinte. A faixa e o alfinete têm o motorhome britânico (`v2/en/faixa-londres.webp` e `van-londres.webp`).
+
 As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `trip`, `tripAccents` e `visasLater` (docs/06).
 
 ## Conteúdo (`src/content/en/uk/`)
@@ -109,5 +123,5 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Imagens: o mapa ilustrado. A aba 🗺️ Mapa ilustrado some neste roteiro.
+- Mapa ilustrado: as posições dos alfinetes e da rota são as primeiras; faltam os rascunhos do Ronaldo sobre os mapas.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.
