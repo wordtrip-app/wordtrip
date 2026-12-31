@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.290 | 31/12 | #381 | Melhoria | Modo desenvolvedor: ícone 3D do motorhome britânico no 🎡 roteiro britânico |
 | 1.289 | 31/12 | #380 | Correção | Modo desenvolvedor: o 🛂 visto só vale com o trecho vencido de verdade no outro roteiro (o do simulador é recolhido quando ele volta) e capa de Londres no roteiro britânico. Tocar na capa do Início amplia a imagem; 📝 Provas mostra a cidade com o número ("🏆 12. Foz do Iguaçu") |
 | 1.288 | 30/12 | #379 | Melhoria | Modo desenvolvedor: imagens das 80 cidades, dos 80 chefões, das Aduanas e do Chefão Final do roteiro britânico; das conquistas (o presente recebe a recompensa na placa), das 5 chaves do Chefão Final e dos 3 ditados temáticos da lojinha |
 | 1.287 | 30/12 | #378 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico com Escola 2, Feriados 2 e Política 1 próprios, palavras de lá e libras nos outros pacotes, baralho 🏰 Lugares do mundo britânico e 🧭 Direções com lift, car park e motorway |
