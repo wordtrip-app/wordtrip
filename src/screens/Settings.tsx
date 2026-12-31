@@ -57,7 +57,7 @@ export default function Settings() {
 
   return (
     <section className="screen">
-      <h1>Ajustes</h1>
+      <h1 className="page-title">Ajustes</h1>
       <p className="muted">Toque num assunto para abrir.</p>
 
       <Block title="🚐 Viajante e motorhome">

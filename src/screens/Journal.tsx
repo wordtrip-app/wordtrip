@@ -63,7 +63,7 @@ export default function Journal() {
 
   return (
     <section className="screen diary">
-      <h1>Diário de bordo 📓 <InfoIcon>
+      <h1 className="page-title">Diário de bordo 📓 <InfoIcon>
         Aqui ficam as palavras que você encontra por aí. Primeiro junte palavras, depois monte baralhos com elas. Os baralhos vão para o
         🧤 Porta-luvas, no 🎛️ Painel, onde você estuda. Fora de um baralho, a palavra espera e não entra no estudo.
       </InfoIcon></h1>

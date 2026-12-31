@@ -385,7 +385,8 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
   dos botões também têm capa, desenhada pela própria página (`PageCover page={…}`, só na tela
   principal): o 🎧 Treino livre do Ditado (mesma capa do Ditado; as ‹ › são as do Ditado) e o 📋 Roteiro (capa `roteiro`,
   linha "🗺️ Mapa · 📋 Roteiro"; as abas do mapa ficam presas logo abaixo, e a cidade aberta ao
-  entrar para logo abaixo delas). Arquivos: `components/PageCover.tsx`, imagens em
+  entrar para logo abaixo delas). O **Diário**, o **Dicionário** (também com uma palavra aberta), o **Dashboard** e os
+  **Ajustes** têm capa no mesmo padrão, com uma linha só com o nome da página, sem bloco nem ‹ › (`TAB_COVERS`). Arquivos: `components/PageCover.tsx`, imagens em
   `public/mapa/v2/capas/<nome>.webp` (iguais em todos os idiomas, sem veículo) e o recorte redondo `<nome>-c.webp`, lista em
   `components/pictures.ts` (capa recortada de novo ganha nome novo, `-v2`, e mantém o recorte
   redondo original). No modo desenvolvedor, o 🚗 da Autoescola vira uma placa amarela 3D de

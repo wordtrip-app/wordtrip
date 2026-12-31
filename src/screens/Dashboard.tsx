@@ -89,8 +89,8 @@ export default function Dashboard() {
 
   return (
     <section className="screen">
-      <p className="eyebrow">📊 Dashboard</p>
-      <h1>Sua evolução</h1>
+      <p className="eyebrow page-title">📊 Dashboard</p>
+      <h1 className="page-title">Sua evolução</h1>
       <TotalReport />
       {cards.length === 0 ? (
         <div className="card">

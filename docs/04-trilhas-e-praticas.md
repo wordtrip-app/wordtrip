@@ -449,7 +449,8 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   links 🔎 Wiktionary e 🌐 Google Tradutor. A lacuna é achada com `makeGap`; se não achar (ou o
   aluno quiser outra), ele toca na palavra da frase. **↻ Frase do app** passa pelas frases dos cards do app com a
   palavra, em qualquer forma e já traduzidas (`appSentences`; sem nenhuma, o botão some), e volta à frase que estava lá;
-  **✕ Limpar a frase** deixa o campo em branco. **Mais sobre a palavra** (opcional,
+  **✕ Limpar a frase** deixa o campo em branco. Frase, significado e as traduções deles crescem com o texto e podem ser
+  esticados pelo canto (também na Rádio e na Funilaria). **Mais sobre a palavra** (opcional,
   fechado): classe, formas do verbo (`guessVerbForms`: irregulares da lista do dicionário, as outras
   pelas regras; editáveis), um sinônimo e um antônimo com tradução (`relatedPt`). Sentido próprio
   tem id `ex:<id>`. A palavra completa fica **pronta**; ela só é estudada dentro de um baralho
