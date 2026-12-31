@@ -342,9 +342,9 @@ ilustrado) e 📋 Roteiro (a lista atual), que passa a ser aberta por aqui.
 No Roteiro as abas ficam presas no topo ao rolar.
 Mapa da viagem em estilo de parque de diversões. A tela e as regras (`game/illustratedMap.ts`) são as mesmas em
 todos os cursos; as posições e as imagens são de cada um: inglês em `content/en/illustratedMap.ts` e `public/mapa/`,
-espanhol em `content/es/illustratedMap.ts` e `public/mapa/es/`. `content/illustratedMap.ts` entrega o do idioma em uso.
+roteiro britânico em `content/en/uk/illustratedMap.ts` e `public/mapa/uk/`, espanhol em `content/es/illustratedMap.ts` e `public/mapa/es/`. `content/illustratedMap.ts` entrega o do idioma em uso.
 O francês e o italiano ainda não têm mapa (`HAS_MAP`): neles só aparece o Roteiro. Abaixo, os exemplos são do inglês; o que muda no
-espanhol está em [11-espanhol.md](11-espanhol.md).
+espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em [15-roteiro-britanico.md](15-roteiro-britanico.md).
 
 - **Panorama:** faixa "WordTrip" no alto, os 4 trechos contornados pela costa (vencido = verde
   fixo, atual = vermelho pulsando, futuro = branco, com fronteiras em linhas paralelas), pílula

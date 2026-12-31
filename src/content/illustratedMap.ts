@@ -1,10 +1,11 @@
 import { byLanguage, byTrip } from '../language.ts'
 import * as en from './en/illustratedMap.ts'
+import * as uk from './en/uk/illustratedMap.ts'
 import * as es from './es/illustratedMap.ts'
 import type { Cefr } from './types.ts'
 
 // The illustrated map (🗺️ in developer mode while it is being built) of the language being studied:
-// each course has its own pictures and positions, in the same shape. French has no map yet.
+// each course, and each trip of the English one, has its own pictures and positions, in the same shape. French and Italian have no map yet.
 
 export type Point = [number, number]
 /** A map of a leg, or of a part of it ('a1', 'b1a'…): each course has its own. */
@@ -59,14 +60,12 @@ interface CourseMap {
 
 // French and Italian: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
 const noPictures: CourseMap = { ...en, CITY_PICTURES: [], BOSS_PICTURES: [], CUSTOMS_PICTURES: [], FINAL_BOSS_PICTURE: null }
-// The 🎡 British trip has its cities and bosses drawn (public/mapa/v2/uk/), but not its map.
-const british: CourseMap = { ...en, FINAL_BOSS_PICTURE: 'sherlock-e-watson.webp' }
 /** Whether the trip being studied has its illustrated map. */
-export const HAS_MAP = byLanguage({ en: byTrip(true, false), es: true, fr: false, it: false })
+export const HAS_MAP = byLanguage({ en: true, es: true, fr: false, it: false })
 export const {
   MAP_FOLDER, MAPS, PANORAMA_LEGS, PANORAMA_PAD, FINAL_BOSS_PIN, CITY_PICTURES, BOSS_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_PICTURE,
   SHARE_MAPS, LANDMARKS, ROUTE, SIDE, HAND_ROUTE, REGION_PATHS,
-} = byLanguage<CourseMap>({ en: byTrip<CourseMap>(en, british), es, fr: noPictures, it: noPictures })
+} = byLanguage<CourseMap>({ en: byTrip<CourseMap>(en, uk), es, fr: noPictures, it: noPictures })
 
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/v2/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [
