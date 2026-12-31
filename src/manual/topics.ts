@@ -661,6 +661,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               'Marque os versos e toque nas palavras que quer estudar. Tocar na palavra vizinha junta uma expressão.',
               'O app já marca 10 palavras que ele ainda não ensina, sem repetir. Os atalhos marcam 10, 15 ou 20, ou só palavras 📍 da rota. 📍 = a palavra já está na rota: você estuda o card da rota antes. Se o sentido da música for outro, desmarque e crie o seu.',
               'Palavra que o dicionário não conhece pede o significado em inglês, a tradução da palavra e, se quiser, a do significado. Os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam (sites de terceiros, com internet).',
+              ...(isEnglish ? ['**🧠 Completar com IA** preenche as palavras escolhidas que você ainda não completou. Quando a IA mandar dois significados, escolha o que combina com o verso.'] : []),
               '💾 Salvar rascunho guarda tudo sem sair da página, desde a primeira tela (bastam o artista e o título). Para continuar outro dia, abra em 📝 Rascunhos. Todo verso marcado conta como card; ele fica pronto quando tem a palavra e o significado. ✔ Confirmar mostra os prontos (6/16) e cria o baralho; se faltar algo, o app diz o que é e leva até o verso.',
               'Cada música vira um baralho de 10 a 30 cards, com o verso como frase. Os cards dão km e as revisões entram no estudo do dia, mas não liberam chefões. As palavras novas usam a cota extra do dia, dividida com a lojinha, as Palavras-coringa e o 🧤 Porta-luvas.',
             ],
@@ -705,8 +706,8 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'completar-com-ia',
         title: '🧠 Completar com IA',
         bullets: [
-          'Muitas palavras para completar? Em 📥 Completar palavras e no 🛣️ Passeio, **🧠 Completar com IA** deixa a IA que você já usa preencher até 30 cards por vez: tradução, significado e duas frases, no seu nível de inglês.',
-          '**Copiar pedido**, colar na sua IA, copiar a resposta inteira e **Colar resposta** no app. Vão só as palavras e a frase onde cada uma apareceu.',
+          'Muitas palavras para completar? Em 📥 Completar palavras, no 🛣️ Passeio e no 📻 Rádio, **🧠 Completar com IA** deixa a IA que você já usa preencher até 30 cards por vez: tradução, significado e duas frases, no seu nível de inglês.',
+          '**Copiar pedido**, colar na sua IA, copiar a resposta inteira e **Colar resposta** no app. Vão só as palavras e a frase onde cada uma apareceu. No Rádio vão só as palavras: a letra nunca sai do seu aparelho.',
           'O app confere e mostra os cards antes de guardar. **A IA pode errar:** leia as traduções, desmarque o que não quiser e corrija no ✏️. Se alguma palavra ficar de fora, **Pedir de novo** copia um pedido só com as que faltaram.',
           'Só entram palavras que o app não ensina e que você ainda não preencheu à mão. A sua frase continua a primeira do card, e ele mostra **🧠 feito com IA** em Mais sobre a palavra.',
         ],
@@ -725,7 +726,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'compartilhar-baralho',
         title: '📤 Compartilhar um baralho',
         bullets: [
-          'Na página do baralho, no 🧤 Porta-luvas, **📤 Compartilhar o baralho** tem dois passos: **1. Enviar a mensagem**, um convite com o link do app, e **2. Enviar o arquivo** do baralho (no computador, ele é baixado). Vão as palavras, frases, significados e traduções. Seu progresso, âncoras, imagens, gravações e onde você achou cada palavra ficam com você.',
+          'Na página do baralho, no 🧤 Porta-luvas, **📤 Compartilhar o baralho** tem dois passos: **1. Enviar a mensagem com a imagem**, um convite com a imagem do baralho e o link do app, e **2. Enviar o arquivo** do baralho (no computador, ele é baixado). Vão as palavras, frases, significados e traduções. Seu progresso, âncoras, imagens, gravações e onde você achou cada palavra ficam com você.',
           'Para carregar um baralho que você recebeu, salve o arquivo no aparelho e use **📂 Carregar baralho recebido**, em 🗂️ Meus baralhos, no Diário. O app mostra tudo antes de guardar: dá para trocar o nome e desmarcar palavras.',
           'O baralho entra nos 🔖 Achados e as palavras novas começam do zero. Palavra 📍 da rota usa o card da rota, mesmo de uma cidade em que você ainda não chegou. Palavra que você já tem no Diário vem desmarcada. Com menos de 10 marcadas, elas vão para as prontas, fora de baralho.',
         ],

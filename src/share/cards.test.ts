@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { achievementCard, APP_URL, postcardCard, stampCard, weeklyCard, withAppLink } from './cards.ts'
+import { achievementCard, APP_URL, deckCard, postcardCard, stampCard, weeklyCard, withAppLink } from './cards.ts'
 
 describe('share cards', () => {
   it('adds the link of the app to a message without one, and only then', () => {
@@ -33,5 +33,13 @@ describe('share cards', () => {
   it('has a card for every achievement', () => {
     expect(achievementCard('license').title).toContain('CNH')
     expect(achievementCard('leg', 'América do Sul').file).toBe('wordtrip-trecho-america-do-sul')
+  })
+
+  it('draws a deck with how many words it has and a few of them', () => {
+    const card = deckCard('Porto antigo', ['ledge', 'crane', 'tide', 'grab', 'toll', 'cling'])
+    expect(card.lines).toEqual(['6 palavras de inglês', 'ledge · crane · tide · grab · toll e mais 1'])
+    expect(card).toMatchObject({ title: 'Porto antigo', file: 'wordtrip-baralho-porto-antigo' })
+    expect(card.text).toContain('6 palavras')
+    expect(deckCard('🎈', ['tide'])).toMatchObject({ lines: ['1 palavra de inglês', 'tide'], file: 'wordtrip-baralho-novo' })
   })
 })

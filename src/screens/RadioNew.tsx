@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import AiCards from '../components/AiCards.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { getPackOfSense, getPhaseOfSense, getRouteSensesByLemma, getSensesByLemma } from '../content/index.ts'
@@ -18,8 +19,8 @@ import {
   SUGGESTED_DEFAULT, SUGGESTED_PRESETS, suggestions, tokenize, translationMismatch, type PickState, type Suggestion, type Token, type Verse,
 } from '../radio/radio.ts'
 import { createSong, deleteSongDraft, saveSongDraft, type SongPick } from '../radio/store.ts'
-import { db } from '../db/db.ts'
-import { byLanguage, COURSE } from '../language.ts'
+import { db, type Accent } from '../db/db.ts'
+import { byLanguage, COURSE, isEnglish } from '../language.ts'
 
 /** Suggested site to find lyrics with their translation (opens outside the app). */
 const LYRICS_SITE = 'https://www.letras.mus.br/'
@@ -74,6 +75,22 @@ function newSpan(v: VerseState, from: number, to: number, dict: Dictionary): Spa
   const pos = f.meanings[0] ? POS_FROM_DICT[f.meanings[0].pos] : 'noun'
   return { ...draft, translation: f.known?.translationPt ?? synonymPt(f.lemma, pos) ?? '' }
 }
+
+/** The card's skeleton with what the quick fields hold (its "point zero"); the verse stays the first sentence. */
+function freshSkeleton(v: VerseState, span: Span, dict: Dictionary, accent: Accent): Skeleton {
+  const f = spanFacts(v, span, dict)
+  const meaning = f.meanings[span.meaning]
+  const base = withMeaning(newSkeleton(f.lemma, v.verse.en, f.meanings, accent, span.translation), meaning)
+  return {
+    ...base,
+    sentences: [{ text: v.verse.en, pt: v.verse.pt ?? '', fixed: gapOf(v.verse.en, v.tokens, span.from, span.to) }],
+    ...(meaning ? {} : { definition: span.definition, meaningPt: span.meaningPt, pos: span.to > span.from ? 'expression' as const : base.pos }),
+  }
+}
+
+/** Whether the learner hasn't filled anything in this word's card yet. */
+const isUntouched = (v: VerseState, s: Span, dict: Dictionary) =>
+  JSON.stringify({ ...s, own: undefined }) === JSON.stringify(newSpan(v, s.from, s.to, dict))
 
 const spanKey = (n: number, s: Span) => `pick-${n}-${s.from}`
 const verseKey = (n: number) => `verse-${n}`
@@ -132,6 +149,10 @@ export default function RadioNew() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [nextMissing, setNextMissing] = useState(0)
   const [busy, setBusy] = useState(false)
+  const accent = useAccent()
+  const [aiOpen, setAiOpen] = useState(false)
+  /** How many cards the AI just filled, to say so. */
+  const [aiFilled, setAiFilled] = useState(0)
   // After a Confirmar too early: the alert (until closed) and the verses outlined in red (until touched).
   const [attempted, setAttempted] = useState(false)
   const [outlined, setOutlined] = useState<Set<number>>(new Set())
@@ -321,7 +342,7 @@ export default function RadioNew() {
           synonyms: w.synonyms,
           translationPt: w.translationPt,
           meaningPt: w.meaningPt,
-          extra: { moreGaps: w.moreGaps, ipa: w.ipa, forms: w.forms, antonym: w.antonym, relatedPt: w.relatedPt },
+          extra: { moreGaps: w.moreGaps, ipa: w.ipa, forms: w.forms, antonym: w.antonym, relatedPt: w.relatedPt, ai: w.ai },
         }
       }
       const meaning = f.meanings[s.meaning]
@@ -370,6 +391,29 @@ export default function RadioNew() {
       </section>
     )
 
+  // 🧠 The learner's own words of the song they haven't filled; only the words go, never a verse.
+  const forAi = isEnglish ? cards.filter((c) => c.own && isUntouched(c.v, c.s, dict)) : []
+  if (verses && !onLyrics && aiOpen) {
+    return (
+      <AiCards
+        song
+        words={forAi.map((c) => ({ word: c.f.lemma }))}
+        baseOf={(lemma) => { const c = forAi.find((x) => x.f.lemma === lemma)!; return freshSkeleton(c.v, c.s, dict, accent) }}
+        // The phone may close the app while the learner is at the AI: the draft brings the song back.
+        onCopy={() => void saveDraft()}
+        onSave={async (done) => {
+          const byLemma = new Map(done.map((d) => [d.word, d.skeleton]))
+          const filled = new Map(forAi.flatMap((c) => { const sk = byLemma.get(c.f.lemma); return sk ? [[c.s, sk] as const] : [] }))
+          setVerses(verses.map((v) => ({ ...v, spans: v.spans.map((s) => { const sk = filled.get(s); return sk ? { ...s, skeleton: sk, folded: true } : s }) })))
+          setAiFilled(done.length)
+          setAiOpen(false)
+          window.scrollTo(0, 0)
+        }}
+        onBack={() => setAiOpen(false)}
+      />
+    )
+  }
+
   if (verses && !onLyrics) {
     const repeated = verses.reduce((n, v) => n + v.verse.times - 1, 0)
     const label = count.tooMany ? `✔ Confirmar (tire ${count.tooMany})` : `✔ Confirmar (${count.ready}/${count.goal})`
@@ -407,6 +451,7 @@ export default function RadioNew() {
             <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em {COURSE.name} (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>
             <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em {COURSE.name}) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
             <li>💾 Salvar rascunho guarda tudo como está e você continua aqui; para retomar outro dia, abra em 📝 Rascunhos, na página do Rádio.</li>
+            {isEnglish && <li>🧠 Completar com IA leva as palavras escolhidas que você ainda não preencheu para a IA que você usa. Vão só as palavras, nunca a letra. Você confere tudo antes de guardar.</li>}
             <li>✏️ Montar o card completo abre todos os campos de uma palavra. 💾 Salvar guarda, ▴ Recolher fecha sem perder nada e ↻ Resetar volta ao começo só aquele card.</li>
             <li> ✔ Confirmar mostra quantos cards estão prontos e cria o baralho. Se faltar algo, o app diz o que é e leva até o verso.</li>
             <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
@@ -425,6 +470,8 @@ export default function RadioNew() {
             ))}
             <button type="button" className="chip" aria-pressed={preset === 'route'} onClick={() => applyPreset('route')}>Só 📍 da rota</button>
           </div>
+          {forAi.length > 0 && <button type="button" className="button ai-button" onClick={() => { setAiFilled(0); setAiOpen(true); window.scrollTo(0, 0) }}>🧠 Completar com IA ({forAi.length})</button>}
+          {aiFilled > 0 && <p className="ok-text" role="status">✓ {aiFilled === 1 ? '1 card preenchido' : `${aiFilled} cards preenchidos`} pela IA. Salve o rascunho ou confirme.</p>}
           <p className="muted">⚠️ Antes de sair, toque em 💾 Salvar rascunho: o que não foi salvo se perde.</p>
         </div>
         <div className="card">
@@ -552,17 +599,8 @@ function SpanPanel({ id, v, span, dict, missing, ready, saved, onSave, onChange 
   // A reset starts the skeleton again, its own memory included (which meaning it shows).
   const [resets, setResets] = useState(0)
   const f = spanFacts(v, span, dict)
-  /** The card's skeleton with what the quick fields hold (its "point zero"); the verse stays the first sentence. */
-  function freshSkeleton(): Skeleton {
-    const meaning = f.meanings[span.meaning]
-    const base = withMeaning(newSkeleton(f.lemma, v.verse.en, f.meanings, accent, span.translation), meaning)
-    return {
-      ...base,
-      sentences: [{ text: v.verse.en, pt: v.verse.pt ?? '', fixed: gapOf(v.verse.en, v.tokens, span.from, span.to) }],
-      ...(meaning ? {} : { definition: span.definition, meaningPt: span.meaningPt, pos: span.to > span.from ? 'expression' as const : base.pos }),
-    }
-  }
-  const touched = !!span.skeleton && JSON.stringify(span.skeleton) !== JSON.stringify(freshSkeleton())
+  const fresh = () => freshSkeleton(v, span, dict, accent)
+  const touched = !!span.skeleton && JSON.stringify(span.skeleton) !== JSON.stringify(fresh())
   const city = f.route && getPhaseOfSense(f.route.id)?.city
   const pack = f.route || !f.known ? undefined : getPackOfSense(f.known.id)
   const meaning = f.meanings[span.meaning]
@@ -593,7 +631,7 @@ function SpanPanel({ id, v, span, dict, missing, ready, saved, onSave, onChange 
           </div>
           {touched && (
             <TwoStepButton label="↻ Resetar original" question={`Voltar o card de "${f.lemma}" ao começo? O que você preencheu nele se perde.`} yes="↻ Sim, resetar"
-              onConfirm={() => { onChange({ ...span, skeleton: freshSkeleton(), folded: false }); setResets((n) => n + 1) }} />
+              onConfirm={() => { onChange({ ...span, skeleton: fresh(), folded: false }); setResets((n) => n + 1) }} />
           )}
         </>
       )}
@@ -632,7 +670,7 @@ function SpanPanel({ id, v, span, dict, missing, ready, saved, onSave, onChange 
             <a href={wiktionaryUrl(f.lemma)} target="_blank" rel="noreferrer">🔎 Wiktionary ↗</a>
             <a href={translateUrl(f.text)} target="_blank" rel="noreferrer">🌐 Google Tradutor ↗</a>
           </p>
-          <button type="button" className="link-button small-note" onClick={() => onChange({ ...span, skeleton: freshSkeleton(), folded: false })}>✏️ Montar o card completo (mais frases, IPA, verbo, sinônimo…)</button>
+          <button type="button" className="link-button small-note" onClick={() => onChange({ ...span, skeleton: fresh(), folded: false })}>✏️ Montar o card completo (mais frases, IPA, verbo, sinônimo…)</button>
         </>
       )}
     </div>

@@ -9,7 +9,7 @@ import { gapOf, MAX_SENTENCES, withPos, type Skeleton, type SkeletonSentence } f
 // answer. Pure rules, no React and no database. The answer comes from outside, so everything in it
 // is checked, and nothing is saved before the learner sees it.
 
-/** Most words in one request: a full deck. More than this, the AI may stop halfway. */
+/** Most words in one request: a full deck. All the AIs in AI_TESTED finished a request of this size. */
 export const AI_WORDS_MAX = 30
 /** Far above the answer for 30 words; anything bigger is not one. */
 export const AI_ANSWER_MAX = 400_000
@@ -92,12 +92,12 @@ REGRAS
 11. "pos": use só noun, verb, adjective, adverb, pronoun, preposition, conjunction, interjection ou expression. Expressão com verbo é verb.
 12. "synonym" e "antonym": uma palavra comum com o mesmo sentido da definição. Se não houver uma boa, deixe de fora. Não invente.
 13. Traduções naturais em português do Brasil. Em animais, plantas e objetos, use o nome exato, não o de um parecido.
-14. Use aspas retas (") e não escreva comentários dentro do JSON.
+14. Use aspas retas (") e não escreva comentários dentro do JSON. Confira os colchetes: feche "sentences", "meanings" e o card antes de começar o próximo.
 
 FORMATO
 {"app":"wordtrip","kind":"ai-cards","version":1,"cards":[
 {"id":1,"word":"palavra da lista","meanings":[{"pos":"noun","ipa":"","translation":"tradução da palavra","definition":"significado em inglês","definitionPt":"tradução do significado","sentencePt":"tradução da frase da lista","sentences":[{"text":"frase completa em inglês","answer":"palavra como está na frase","pt":"tradução da frase"},{"text":"","answer":"","pt":""}],"synonym":"","synonymPt":"","antonym":"","antonymPt":""}]},
-{"id":2, ...}
+{"id":2,"word":"palavra sem frase","meanings":[{"pos":"noun","ipa":"","translation":"","definition":"","definitionPt":"","sentences":[{"text":"","answer":"","pt":""},{"text":"","answer":"","pt":""}]},{"pos":"verb","ipa":"","translation":"","definition":"","definitionPt":"","sentences":[{"text":"","answer":"","pt":""},{"text":"","answer":"","pt":""}]}]}
 ]}
 
 LISTA
@@ -132,27 +132,34 @@ function objectAt(content: string, start: number): string | undefined {
   return undefined
 }
 
+const parsed = (json: string | undefined): Fields | undefined => {
+  if (!json) return undefined
+  try {
+    const value: unknown = JSON.parse(json)
+    return isObject(value) ? value : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** The meanings of a card whose own brackets are broken: each one that is whole still counts. */
+function looseMeanings(card: string): Fields[] {
+  return [...card.matchAll(/\{\s*"pos"\s*:/g)].map((m) => parsed(objectAt(card, m.index))).filter((m) => m !== undefined)
+}
+
 /**
  * Every card found in the answer, one by one: text around them, several blocks, an answer cut
- * halfway or one broken card don't lose the others.
+ * halfway or one broken card don't lose the others. Gemini often forgets to close a card before
+ * the next one (or drops a quote in "id"), so each card is read only up to where the next starts.
+ * It also writes the 1st sentence inside "sentencePt", without opening the list: that is put back.
  */
 function rawCards(content: string): Fields[] {
-  const cards: Fields[] = []
-  const start = /\{\s*"(?:id|word)"\s*:/g
-  for (let m = start.exec(content); m; m = start.exec(content)) {
-    const found = objectAt(content, m.index)
-    if (!found) continue
-    try {
-      const card: unknown = JSON.parse(found)
-      if (isObject(card)) {
-        cards.push(card)
-        start.lastIndex = m.index + found.length
-      }
-    } catch {
-      // This card is broken; the next ones may be fine.
-    }
-  }
-  return cards
+  const starts = [...content.matchAll(/\{\s*(?:"id"?\s*:\s*"?\d+"?\s*,\s*)?"word"\s*:\s*"([^"]+)"/g)]
+  return starts.map((m, i) => {
+    const card = content.slice(m.index, starts[i + 1]?.index)
+      .replace(/"sentencePt"\s*:\s*("(?:[^"\\]|\\.)*")\s*,\s*"answer"/g, '"sentences":[{"text":$1,"answer"')
+    return parsed(objectAt(card, 0)) ?? { word: m[1], meanings: looseMeanings(card) }
+  })
 }
 
 /** Whether `form`, as written in a sentence, is the word or one of its forms. */
@@ -212,10 +219,11 @@ export function readAiAnswer(content: string, words: AiWord[]): AiAnswer {
   // Some phones and AIs turn the quotes into curly ones, which are not JSON.
   let raw = rawCards(answer)
   if (!raw.length) raw = rawCards(answer.replace(/[“”]/g, '"'))
-  const byWord = new Map<string, Fields>()
+  // The same word twice is one card: some AIs write one card per meaning.
+  const byWord = new Map<string, unknown[]>()
   for (const card of raw) {
     const word = key(text(card.word, 80))
-    if (!byWord.has(word)) byWord.set(word, card)
+    byWord.set(word, [...(byWord.get(word) ?? []), ...listOf(card.meanings)])
   }
   if (!words.some((w) => byWord.has(key(w.word)))) {
     if (answer.includes('\nLISTA\n')) throw new Error('Isso é o pedido, não a resposta. Cole o pedido na sua IA, espere ela terminar e copie o que ela escreveu.')
@@ -224,12 +232,12 @@ export function readAiAnswer(content: string, words: AiWord[]): AiAnswer {
   }
   const result: AiAnswer = { cards: [], problems: [] }
   for (const { word } of words) {
-    const card = byWord.get(key(word))
-    if (!card) {
+    const found = byWord.get(key(word))
+    if (!found) {
       result.problems.push({ word, reason: 'não veio na resposta' })
       continue
     }
-    const read = listOf(card.meanings).slice(0, 2).map((m) => readMeaning(m, word))
+    const read = found.slice(0, 2).map((m) => readMeaning(m, word))
     const meanings = read.filter((m): m is AiMeaning => !('reason' in m))
     const reason = read.find((m): m is { reason: string } => 'reason' in m)?.reason
     if (meanings.length) result.cards.push({ word, meanings })

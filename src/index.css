@@ -1395,6 +1395,7 @@ a.deck-row.with-art .deck-art-thumb { grid-row: 1 / span 3; width: 56px; height:
 .deck-art-sign { position: absolute; top: 84%; height: 10%; display: flex; align-items: center; font-size: 6.6cqw; line-height: 1.1; }
 .deck-art-name { width: 100%; text-align: center; white-space: nowrap; font-weight: 800; color: #4a2f17; }
 .deck-art-name.wrapped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; line-height: 1; }
+.share-deck-picture { display: block; width: min(55%, 200px); margin: 8px auto; border-radius: 10px; border: 1px solid var(--border); }
 .deck-art-title { margin: 6px 0 0; }
 .deck-art-title button { display: block; width: min(100%, 270px); min-height: 0; margin: 0 auto; padding: 0; border: 0; border-radius: 14px; background: none; font: inherit; cursor: zoom-in; }
 .deck-art-title + .muted { text-align: center; }

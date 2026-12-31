@@ -90,6 +90,9 @@ export default function Journal() {
 
       <FoldPanel icon="📥" tone="sky" title="Completar palavras" line="Dê significado às anotadas." count={inbox?.length}
         info="Você monta o card da palavra no mesmo jeito do estudo: tradução, até 3 frases e significado. O que o app já sabe vem preenchido. A palavra completa fica pronta para entrar num baralho.">
+        {/* On top, so a long list doesn't hide it. */}
+        {isEnglish && forAi > 0 && <Link className="button ai-button" to="/diario/ia">🧠 Completar com IA ({forAi})</Link>}
+        {isEnglish && forAi > 0 && forAi < (inbox?.length ?? 0) && <p className="muted small-note">As outras já estão na rota ou têm rascunho: complete aqui mesmo.</p>}
         {inbox?.length ? (
           <ul className="entry-list">
             {inbox.map((e) => (
@@ -106,8 +109,6 @@ export default function Journal() {
             ))}
           </ul>
         ) : <p className="muted">Nenhuma palavra esperando. As que você anotar aparecem aqui.</p>}
-        {isEnglish && forAi > 0 && <Link className="button ai-button" to="/diario/ia">🧠 Completar com IA ({forAi})</Link>}
-        {isEnglish && forAi > 0 && forAi < (inbox?.length ?? 0) && <p className="muted small-note">As outras já estão na rota ou têm rascunho: complete aqui mesmo.</p>}
       </FoldPanel>
 
       <h2 className="fold-group">Montar baralhos</h2>

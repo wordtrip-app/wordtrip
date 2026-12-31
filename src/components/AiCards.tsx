@@ -17,10 +17,12 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /**
  * 🧠 Completar com IA: copy the request, paste the answer, check the cards. Used by 📥 Completar
- * palavras and by the 🛣️ Passeio; nothing is saved before "Guardar".
+ * palavras, by the 🛣️ Passeio and by the 📻 Rádio; nothing is saved before "Guardar".
  */
-export default function AiCards({ words: all, baseOf, onCopy, onSave, onBack }: {
+export default function AiCards({ words: all, song = false, baseOf, onCopy, onSave, onBack }: {
   words: AiWord[]
+  /** The words of a 📻 Rádio song: they go without the verse, which stays the card's 1st sentence. */
+  song?: boolean
   /** The card the app proposes for a word, which the AI fills. */
   baseOf: (word: string) => Skeleton
   /** Called when the learner takes the request away: time to keep what is on the screen. */
@@ -123,8 +125,9 @@ export default function AiCards({ words: all, baseOf, onCopy, onSave, onBack }: 
 
   const help = (
     <InfoIcon label="Sobre: Completar com IA">
-      O app escreve um pedido com as suas palavras. Você cola na IA que já usa, copia a resposta e traz de volta. Vão só as palavras e a frase
-      onde cada uma apareceu.<br />
+      O app escreve um pedido com as suas palavras. Você cola na IA que já usa, copia a resposta e traz de volta. {song
+        ? 'Vão só as palavras que você escolheu: a letra da música nunca sai do seu aparelho.'
+        : 'Vão só as palavras e a frase onde cada uma apareceu.'}<br />
       Testamos com {AI_TESTED}, mas não garantimos o resultado: as IAs mudam e erram. Confira cada card antes de guardar.
     </InfoIcon>
   )
@@ -186,7 +189,7 @@ export default function AiCards({ words: all, baseOf, onCopy, onSave, onBack }: 
     <section className="screen">
       <p><button type="button" className="link" onClick={() => setStep('ask')}>‹ Voltar</button></p>
       <h1>Confira os cards {help}</h1>
-      <p className="muted">A IA pode errar. Leia as traduções, desmarque o que não quiser e corrija no ✏️.</p>
+      <p className="muted">A IA pode errar. Leia as traduções, desmarque o que não quiser e corrija no ✏️.{song && ' Quando houver dois significados, escolha o que combina com o verso.'}</p>
       {answer.problems.length > 0 && (
         <div className="card ai-problems">
           <strong>⚠️ {plural(answer.problems.length, 'palavra ficou', 'palavras ficaram')} de fora</strong>
@@ -209,6 +212,7 @@ export default function AiCards({ words: all, baseOf, onCopy, onSave, onBack }: 
                   </label>
                   <button type="button" className="button small" aria-expanded={open === word} aria-label={`Editar ${word}`} onClick={() => setOpen(open === word ? null : word)}>✏️</button>
                 </div>
+                {song && <p className="small-note">🎵 {sk.sentences[0]?.text}{sk.sentences[0]?.pt && <><br /><span className="muted">{sk.sentences[0].pt}</span></>}</p>}
                 {meanings.length > 1 && (
                   <div className="ai-meanings" role="radiogroup" aria-label={`Significado de ${word}`}>
                     {meanings.map((m, i) => (
@@ -222,14 +226,14 @@ export default function AiCards({ words: all, baseOf, onCopy, onSave, onBack }: 
                 )}
                 {open !== word && (
                   <div className="ai-sentences small-note">
-                    {sk.sentences.map((s, i) => <p key={i}>{s.text}{s.pt && <><br /><span className="muted">{s.pt}</span></>}</p>)}
+                    {sk.sentences.slice(song ? 1 : 0).map((s, i) => <p key={i}>{s.text}{s.pt && <><br /><span className="muted">{s.pt}</span></>}</p>)}
                     {sk.synonym && <p className="muted">Sinônimo: {sk.synonym}{sk.synonymPt && ` (${sk.synonymPt})`}</p>}
                     {sk.antonym && <p className="muted">Antônimo: {sk.antonym}{sk.antonymPt && ` (${sk.antonymPt})`}</p>}
                   </div>
                 )}
                 {open === word && (
                   <>
-                    <CardSkeleton key={`${word}-${meaningAt[word] ?? 0}`} value={sk} meanings={[]} onChange={(next) => setEdited((prev) => ({ ...prev, [word]: next }))} />
+                    <CardSkeleton key={`${word}-${meaningAt[word] ?? 0}`} value={sk} meanings={[]} lockFirst={song} onChange={(next) => setEdited((prev) => ({ ...prev, [word]: next }))} />
                     <button type="button" className="button" onClick={() => setOpen(null)}>▴ Recolher</button>
                   </>
                 )}

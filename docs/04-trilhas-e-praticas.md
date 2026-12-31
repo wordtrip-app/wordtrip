@@ -461,7 +461,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   trecho mais adiantado do aluno (`LEVEL_RULES`: tamanho das frases, tempos verbais e vocabulário de A1 a B2) e no sotaque dele.
   O aluno copia, cola na IA que já usa, copia a resposta e toca em **Colar resposta** (se o aparelho não deixar, abre um
   campo; arquivo .txt é a segunda opção). `readAiAnswer` lê card por card, com texto em volta, resposta cortada ou card
-  quebrado, e deixa de fora, com o motivo, a palavra que não veio, sem tradução ou significado, sem lacuna que funcione
+  quebrado (o Gemini esquece colchetes, põe a 1ª frase dentro de `sentencePt` ou manda um card por significado), e deixa de fora, com o motivo, a palavra que não veio, sem tradução ou significado, sem lacuna que funcione
   (o app acha a forma na frase, `blankIn`) ou com o significado que entrega a resposta. **Confira os cards**: lista com
   tudo marcado, ✏️ abre o esqueleto do card, e **Pedir de novo só estas N** copia um pedido com as que falharam, sem perder
   as boas. Sem frase, a IA manda até 2 significados e o aluno escolhe. A frase do aluno continua a 1ª; as da IA são a 2ª e
@@ -469,7 +469,9 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   `custom.ai` e mostra "🧠 feito com IA" em Mais sobre a palavra (vai junto no baralho compartilhado). Entradas: em 📥
   Completar palavras (`/diario/ia`, que usa o dicionário offline para achar a forma básica; as da rota e as com rascunho ficam para
   completar à mão) e no 🛣️ Passeio (as marcadas que o aluno ainda não editou; copiar o pedido já salva o rascunho, para nada
-  se perder se o celular fechar o app). O ⓘ diz em quais IAs foi testado, sem garantia.
+  se perder se o celular fechar o app) e no 📻 Rádio (as palavras próprias da música que o aluno ainda não preencheu; vão **só
+  as palavras, nunca um verso**; na conferência o verso aparece em cima dos significados, para escolher o que combina, e segue
+  a 1ª frase do card; guardar preenche o card na tela da música, e copiar o pedido salva o rascunho). O ⓘ diz em quais IAs foi testado, sem garantia.
 - **🎴 Montar baralho** (`/diario/baralho/novo`, `DeckBuilder`; regras em `src/deck/`): de 10 a 30
   palavras prontas fora de baralho (`looseEntries`), com atalhos Todas/nenhuma, 10 mais antigas e
   10 mais recentes, ✏️ para editar a palavra (volta à tela), nome até 40 letras (em branco =
@@ -506,7 +508,9 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   que vai e o que não vai, mostra as frases e pergunta se assina com o nome; o app cria
   `wordtrip-baralho-<nome>.txt` (uma linha em português + JSON; `.txt` porque o Chrome não
   compartilha `.json`) e abre o compartilhar do celular, ou baixa o arquivo. São dois passos: **1. 💬
-  Enviar a mensagem** (convite com o link do app e como carregar, `deckInvite`) e **2. 📤 Enviar o
+  Enviar a mensagem com a imagem** (convite com o link do app e como carregar, `deckInvite`, e a imagem do baralho, `deckCard`:
+  a capa com o nome na placa, quantas palavras e as 5 primeiras; sem o visual novo, o cartão simples; onde não dá para
+  compartilhar imagem, ela é baixada e a mensagem vai pelo WhatsApp) e **2. 📤 Enviar o
   arquivo**, porque o WhatsApp joga fora o texto que vai junto com um arquivo. Palavra própria vai
   inteira; palavra 📍 vai só como id do sentido. Não vão: progresso, medalha, âncoras, imagens,
   gravações, mudanças da Funilaria, origem das palavras, texto e 📋 Sobras do Passeio. Músicas do
