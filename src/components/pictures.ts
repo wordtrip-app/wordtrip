@@ -21,17 +21,18 @@ const STOP_PICTURES = isEnglish ? byTrip(NEW_PICTURES, `${NEW_PICTURES}uk/`) : T
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
 /**
- * London stops of the 🎡 British trip that changed places after their pictures were on the phones: the file has a new name
- * (the old one may be cached with another city), or null while the new city or boss isn't drawn.
+ * London stops of the 🎡 British trip that changed places after their pictures were on the phones: the file has a name of
+ * its own, because the old one may be cached with another city.
  */
-const MOVED: { cidades: Record<number, string | null>; chefoes: Record<number, string | null> } = isBritish
-  ? { cidades: { 75: null, 76: null, 77: null, 78: null, 79: '79-city' }, chefoes: { 75: null, 76: null, 77: '77-zed', 78: '78-valentina', 79: '79-alistair' } }
+const MOVED: Record<'cidades' | 'chefoes', Record<number, string>> = isBritish
+  ? {
+      cidades: { 75: '75-buckingham', 76: '76-piccadilly', 77: '77-london-eye', 78: '78-st-paul', 79: '79-city' },
+      chefoes: { 75: '75-reginald', 76: '76-monty', 77: '77-zed', 78: '78-valentina', 79: '79-alistair' },
+    }
   : { cidades: {}, chefoes: {} }
 
-const stopPicture = (folder: keyof typeof MOVED, n: number, drawn: readonly number[]): string | null => {
-  const file = n in MOVED[folder] ? MOVED[folder][n] : pad2(n)
-  return drawn.includes(n) && file ? `${STOP_PICTURES}${folder}/${file}.webp` : null
-}
+const stopPicture = (folder: keyof typeof MOVED, n: number, drawn: readonly number[]): string | null =>
+  drawn.includes(n) ? `${STOP_PICTURES}${folder}/${MOVED[folder][n] ?? pad2(n)}.webp` : null
 
 /** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
 export const cityPicture = (n: number): string | null => stopPicture('cidades', n, CITY_PICTURES)
@@ -93,17 +94,17 @@ export const SIGN = { left: 0.1, right: 0.9, top: 0.777, bottom: 0.954 }
 export const dictationPicture = (slug: string): string | null => (DICTATION_PICTURES.includes(slug) ? `${NEW_PICTURES}ditados/${slug}.webp` : null)
 
 const packFile = (packId: string) => packId.replace(/^[a-z]+:pack:/, '')
-/** Packs about another subject in each course (its own schools, holidays and politics): one drawing per course (pacotes/en/…). */
-const packPath = (packId: string) => `${NEW_PICTURES}pacotes/${COURSE_PACKS.includes(packFile(packId)) ? `${packId.split(':')[0]}/` : ''}${packFile(packId)}`
-/** The drawings of those packs show the USA, so the 🎡 British trip keeps the emoji until it has its own. */
-const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId)) && !(isBritish && COURSE_PACKS.includes(packFile(packId)))
+/** Packs about another subject in each course (its own schools, holidays and politics): one drawing per course (pacotes/en/…), and another for the 🎡 British trip (pacotes/uk/). */
+const packPath = (packId: string) => `${NEW_PICTURES}pacotes/${COURSE_PACKS.includes(packFile(packId)) ? `${isBritish ? 'uk' : packId.split(':')[0]}/` : ''}${packFile(packId)}`
+const hasPackPicture = (packId: string) => PACK_PICTURES.includes(packFile(packId))
 /** The scene of a shop pack (square, shown round on the shelf), in public/mapa/v2/pacotes/, or null while it isn't drawn. */
 export const packPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${packPath(packId)}.webp` : null)
 /** The portrait of a shop pack's mini-boss, or null while it isn't drawn. */
 export const packBossPicture = (packId: string): string | null => (hasPackPicture(packId) ? `${packPath(packId)}-chefao.webp` : null)
 
-/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares has a drawing per course, and none yet on the British trip. */
-export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) && !(isBritish && deckId === 'places') ? `${NEW_PICTURES}baralhos/${deckId === 'places' && !isEnglish ? `${LANGUAGE}/` : ''}${deckId}.webp` : null)
+const PLACES_FOLDER = isEnglish ? byTrip('', 'uk/') : `${LANGUAGE}/`
+/** The picture of a 🕵️ deck (same circle as the packs), or null while it isn't drawn: the one of Lugares has a drawing per course, and another for the British trip. */
+export const deckPicture = (deckId: string): string | null => (DECK_PICTURES.includes(deckId) ? `${NEW_PICTURES}baralhos/${deckId === 'places' ? PLACES_FOLDER : ''}${deckId}.webp` : null)
 
 /** The cover of a deck of the learner's own (its sign is blank: the app writes the name), or its mini-boss. */
 export const deckArtPicture = (family: DeckFamily, cards: number, boss = false): string => `${NEW_PICTURES}porta-luvas/${deckArtFile(family, cards, boss)}`
@@ -117,11 +118,11 @@ export const familyPhoto = (cover = false): string => `${OWN_PICTURES}familia${c
 /** The scene where the traveler stands by the course's vehicle: sunset by day, moonlight from 18h to 6h. */
 export function scenePicture(hour: number): { src: string; night: boolean } {
   const night = hour >= 18 || hour < 6
-  return { src: `${NEW_PICTURES}cenarios/${LANGUAGE}-${night ? 'noite' : 'dia'}.webp`, night }
+  return { src: `${NEW_PICTURES}cenarios/${isBritish ? 'uk' : LANGUAGE}-${night ? 'noite' : 'dia'}.webp`, night }
 }
 
 /** The scene of a photo of 📸 Álbum da viagem (ALBUM id). */
-export const albumPicture = (id: string): string => `${NEW_PICTURES}album/${id}.webp`
+export const albumPicture = (id: string): string => `${NEW_PICTURES}${byTrip('', 'uk/')}album/${id}.webp`
 
 /** Light tones behind the round faces of the characters: each traveler and pet keeps its own. */
 const FACE_TINTS = ['#ffe3c2', '#d5f2e3', '#d6ebfa', '#e8ddf7', '#fbf0c0', '#fbdde4', '#cdeff0', '#efe3d0']

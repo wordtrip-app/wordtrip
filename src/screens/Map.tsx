@@ -1,7 +1,7 @@
 import { fmtPct, PASS_FROM } from '../game/score.ts'
 import type { LanguageCode } from '../content/types.ts'
 import { openedByVisa, withoutReleases } from '../game/released.ts'
-import { byLanguage, byTrip, COURSE, isBritish, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
+import { byLanguage, byTrip, COURSE, isEnglish, LANGUAGE, TROPHY } from '../language.ts'
 import type { RoteiroTarget } from '../components/roteiroTarget.ts'
 import { postcardCardOf, stampCardOf, useShareTraveler, withArt } from '../components/shareArt.ts'
 import StackedBar from '../components/StackedBar.tsx'
@@ -200,7 +200,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
               date: beatenAt.get(c.phaseId)!, share: postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler) }))} />
           </details>
         )}
-        {dev && isEnglish && !isBritish && <AlbumSection />}
+        {dev && isEnglish && <AlbumSection />}
         {magnets.length > 0 && dev && (
           <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>

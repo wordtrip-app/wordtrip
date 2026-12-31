@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.292 | 31/12 | #383 | Melhoria | Modo desenvolvedor: imagens próprias do 🎡 roteiro britânico nas novas paradas de Londres, em Escola 2, Feriados 2, Política 1, no baralho 🏰 Lugares e no cenário de dia e de noite, e 📸 Álbum da viagem com 9 fotos, de Granada à Tower Bridge |
 | 1.291 | 31/12 | #382 | Conteúdo | Modo desenvolvedor: novas paradas de Londres no 🎡 roteiro britânico: Palácio de Buckingham (Sargento Reginald), Piccadilly Circus (Monty, guarda do metrô), London Eye (Zed) e Catedral de St Paul (Valentina), no lugar de Hyde Park, Shoreditch e West End |
 | 1.290 | 31/12 | #381 | Melhoria | Modo desenvolvedor: ícone 3D do motorhome britânico no 🎡 roteiro britânico |
 | 1.289 | 31/12 | #380 | Correção | Modo desenvolvedor: o 🛂 visto só vale com o trecho vencido de verdade no outro roteiro (o do simulador é recolhido quando ele volta) e capa de Londres no roteiro britânico. Tocar na capa do Início amplia a imagem; 📝 Provas mostra a cidade com o número ("🏆 12. Foz do Iguaçu") |

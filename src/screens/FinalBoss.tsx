@@ -1,4 +1,4 @@
-import { byLanguage, byTrip, COURSE, isBritish, isEnglish, TROPHY } from '../language.ts'
+import { byLanguage, byTrip, COURSE, isEnglish, TROPHY } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,6 +7,7 @@ import Flag from '../components/Flag.tsx'
 import SaveNudge from '../components/SaveNudge.tsx'
 import { AchievementCard } from '../components/Achievement.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
+import { FINAL_PHOTO } from '../game/album.ts'
 import { phases } from '../content/index.ts'
 import { FINAL_BOSS } from '../content/stories.ts'
 import type { Cefr, Sense } from '../content/types.ts'
@@ -293,8 +294,8 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
   )
 }
 
-/** The bonus photo of the album, in Times Square (English trip, developer mode, with the illustrated map). */
+/** The bonus photo of the album, where the trip ends (English trip, developer mode, with the illustrated map). */
 function FinalAlbumPhoto() {
   const dev = useDevMode()
-  return dev && isEnglish && !isBritish ? <NewAlbumPhoto photoId="bonus-times-square" /> : null
+  return dev && isEnglish ? <NewAlbumPhoto photoId={FINAL_PHOTO.id} /> : null
 }

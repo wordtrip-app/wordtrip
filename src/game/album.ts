@@ -1,9 +1,10 @@
 // 📸 Álbum da viagem (developer mode until the illustrated map is released): nine photos of the
 // travel team (driver, co-pilot, Pet 1 and Pet 2) in landmark places of the trip. Each photo is
-// taken when the boss of its city is beaten; the last one, in Times Square, after the Final Boss.
-// The scenes (public/mapa/v2/album/<id>.webp, 3:4, no people) leave an empty ground on one side,
+// taken when the boss of its city is beaten; the last one, where the trip ends, after the Final Boss.
+// Each trip of English has its own album. The scenes (public/mapa/v2/album/<id>.webp, or uk/album/, 3:4, no people) leave an empty ground on one side,
 // and the app stands the team there. Ids are stable.
 
+import { byTrip } from '../language.ts'
 import { legOfCity } from './illustratedMap.ts'
 
 export interface AlbumPhoto {
@@ -22,7 +23,7 @@ export interface AlbumPhoto {
   shadow: number
 }
 
-export const ALBUM: AlbumPhoto[] = [
+const AMERICAN: AlbumPhoto[] = [
   { id: 'a1-praia', place: 'Rio de Janeiro', city: 3, night: false, side: 'left', pose: 0, shadow: -0.6 },
   { id: 'a1-cataratas', place: 'Foz do Iguaçu', city: 12, night: false, side: 'right', pose: 1, shadow: -0.4 },
   { id: 'a2-andes', place: 'Santiago', city: 16, night: false, side: 'right', pose: 0, shadow: 0.7 },
@@ -33,6 +34,23 @@ export const ALBUM: AlbumPhoto[] = [
   { id: 'b2-nova-york', place: 'Brooklyn', city: 74, night: true, side: 'right', pose: 0, shadow: -0.2 },
   { id: 'bonus-times-square', place: 'Times Square', night: true, side: 'left', pose: 1, shadow: 0 },
 ]
+
+const BRITISH: AlbumPhoto[] = [
+  { id: 'uk-a1-granada', place: 'St. George’s · Granada', city: 4, night: false, side: 'left', pose: 0, shadow: 0.5 },
+  { id: 'uk-a1-ocho-rios', place: 'Ocho Rios', city: 10, night: false, side: 'right', pose: 1, shadow: 0.4 },
+  { id: 'uk-a2-tekapo', place: 'Lago Tekapo', city: 18, night: true, side: 'left', pose: 1, shadow: 0.2 },
+  { id: 'uk-a2-sydney', place: 'Sydney', city: 21, night: false, side: 'left', pose: 0, shadow: 0.6 },
+  { id: 'uk-b1-hong-kong', place: 'Hong Kong', city: 27, night: true, side: 'right', pose: 0, shadow: -0.2 },
+  { id: 'uk-b1-sossusvlei', place: 'Sossusvlei', city: 37, night: false, side: 'left', pose: 1, shadow: 0.6 },
+  { id: 'uk-b2-calcada-dos-gigantes', place: 'Calçada dos Gigantes', city: 55, night: false, side: 'right', pose: 1, shadow: 0.4 },
+  { id: 'uk-b2-westminster', place: 'Westminster', city: 74, night: true, side: 'right', pose: 0, shadow: 0.2 },
+  { id: 'uk-bonus-tower-bridge', place: 'Tower Bridge', night: true, side: 'left', pose: 1, shadow: 0 },
+]
+
+/** The album of the trip being studied. */
+export const ALBUM: AlbumPhoto[] = byTrip(AMERICAN, BRITISH)
+/** The bonus photo, taken after the Final Boss. */
+export const FINAL_PHOTO: AlbumPhoto = ALBUM.find((p) => p.city === undefined)!
 
 /** When each photo was taken: the day its city's boss (or the Final Boss) was first beaten. */
 export function albumDates(route: { number: number; phaseId: string }[], beatenAt: Map<string, Date>, finalAt?: Date): Map<string, Date> {

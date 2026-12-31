@@ -202,7 +202,7 @@ describe('shop pack pictures', () => {
   it('lists exactly the packs drawn in public/mapa/v2/pacotes, each with its mini-boss portrait', () => {
     const files = Object.keys(import.meta.glob('../../public/mapa/v2/pacotes/**/*.webp')).map((path) => path.split('/pacotes/')[1])
     const drawn = files.filter((f) => !f.endsWith('-chefao.webp')).map((f) => f.replace('.webp', '')).sort()
-    const listed = PACK_PICTURES.flatMap((p) => (COURSE_PACKS.includes(p) ? ['en', 'es', 'fr', 'it'].map((l) => `${l}/${p}`) : [p]))
+    const listed = PACK_PICTURES.flatMap((p) => (COURSE_PACKS.includes(p) ? ['en', 'uk', 'es', 'fr', 'it'].map((l) => `${l}/${p}`) : [p]))
     expect(listed.sort()).toEqual(drawn)
     for (const p of drawn) expect(files).toContain(`${p}-chefao.webp`)
     // Every listed picture belongs to a published pack.

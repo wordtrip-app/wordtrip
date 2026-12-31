@@ -196,7 +196,7 @@ cenários em `public/mapa/v2/album/<id>.webp`, 3:4, sem pessoas): 9 fotos da equ
 copiloto, Pet 1 e Pet 2, os que estiverem escolhidos) em lugares marcantes. Cada foto é tirada ao
 vencer o chefão da cidade dela: Rio de Janeiro (3), Foz do Iguaçu (12), Santiago (16), Machu Picchu
 (19), Santa Fe · Rota 66 (39), Las Vegas (42), Banff (55) e Brooklyn (74); a última, em Times Square,
-ao vencer o Chefão Final. Grade de polaroides (3 por linha): tiradas em cor com o lugar e a data;
+ao vencer o Chefão Final. O 🎡 roteiro britânico tem o seu próprio álbum (docs/15). Grade de polaroides (3 por linha): tiradas em cor com o lugar e a data;
 as do trecho em que o aluno está (ou de um trecho já alcançado) em cinza, já com a equipe na cena,
 o lugar e a cidade; as dos trechos seguintes só com 🔒 no lugar da imagem (`photoLook`, pela primeira
 cidade com chefão ainda não vencido). Tocar abre a foto grande (nomes da equipe, lugar,
