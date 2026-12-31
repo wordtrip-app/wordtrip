@@ -200,12 +200,12 @@ export interface Road {
   stretches: string[]
 }
 
-/** The road of a map: through every city's road point, ending at the customs or at the next map's spot. */
+/** The road of a map: through every city's road point, ending at the customs, at the next map's circle or where it leaves the picture. */
 export function roadOf(view: LegView, s: Size): Road {
   const nums = citiesOf(view)
   const map = MAPS[view]
   const points = nums.map((n) => roadPx(view, n, s))
-  const end = map.customs ?? (map.next?.spot ? map.next.at : null)
+  const end = map.customs ?? map.spot?.at ?? map.exit
   if (end) points.push(toPx(end, s))
   const marks = nums.map((n) => landmarkPx(view, n, s))
   const stretches: string[] = []
@@ -244,6 +244,20 @@ export function drivenStretches(view: LegView, trip: TripOnMap): number {
 /** The leg maps in travel order, for "going forward" or "going back" between them. */
 export const MAP_ORDER: readonly LegView[] = Object.keys(LANDMARKS)
 
+/** The maps before and after this one, for ‹ anterior and próximo ›. */
+export function neighbourMaps(view: LegView): { prev?: LegView; next?: LegView } {
+  const i = MAP_ORDER.indexOf(view)
+  return i < 0 ? {} : { prev: MAP_ORDER[i - 1], next: MAP_ORDER[i + 1] }
+}
+
+/** The part of the picture on screen (px from its top): the map's own part, stretched to fill the screen's height when it can. */
+export function shownPart(view: LegView | 'panorama', s: Size, screenHeight: number): { top: number; height: number } {
+  const [from, to] = MAPS[view].shown ?? [0, 100]
+  const height = Math.min(s.height, Math.max((to - from) * s.height / 100, screenHeight))
+  const middle = (from + to) * s.height / 200
+  return { top: Math.min(Math.max(middle - height / 2, 0), s.height - height), height }
+}
+
 /** A map is in colour once its first city is reached or open for study; before that, grey. */
 export function mapInColor(view: LegView, trip: TripOnMap): boolean {
   const first = citiesOf(view)[0]
@@ -265,6 +279,12 @@ export function openingSpot(view: LegView, from: LegView | 'panorama', trip: Tri
 /** The map that shows a city (most legs come in parts). */
 export function mapOfCity(n: number): LegView {
   return MAP_ORDER.find((v) => LANDMARKS[v][n]) ?? MAP_ORDER[0]
+}
+
+/** The map a tap on a leg opens: the one with the motorhome when it is on that leg, otherwise the leg's first. */
+export function mapOfLeg(leg: PanoramaLeg, trip: TripOnMap): LegView {
+  const here = reachedCity(trip)
+  return here >= leg.first && here <= leg.last ? mapOfCity(here) : leg.map
 }
 
 /**

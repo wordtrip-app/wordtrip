@@ -7,7 +7,7 @@ vi.hoisted(() => {
 })
 
 import { cityPicture, customsPicture, finalBossPicture } from '../../components/pictures.ts'
-import { MAP_ORDER, citiesOf, customsVanPx, drivenStretches, mapOfCity, openingSpot, roadOf, tripOnMap } from '../../game/illustratedMap.ts'
+import { MAP_ORDER, citiesOf, customsVanPx, drivenStretches, mapOfCity, neighbourMaps, openingSpot, roadOf, tripOnMap } from '../../game/illustratedMap.ts'
 import type { CityStatus } from '../../game/progress.ts'
 import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, HAS_MAP, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SHARE_MAPS, SIDE } from '../illustratedMap.ts'
 
@@ -39,8 +39,7 @@ describe('illustrated map of the Spanish trip', () => {
 
   it('goes from map to map and back, and ends each leg at its customs', () => {
     MAP_ORDER.forEach((v, i) => {
-      expect(MAPS[v].prev?.to, v).toBe(MAP_ORDER[i - 1])
-      expect(MAPS[v].next?.to, v).toBe(MAP_ORDER[i + 1])
+      expect(neighbourMaps(v)).toEqual({ prev: MAP_ORDER[i - 1], next: MAP_ORDER[i + 1] })
       expect(roadOf(v, SIZE).points.length, v).toBe(citiesOf(v).length + 1)
     })
     for (const leg of PANORAMA_LEGS) {

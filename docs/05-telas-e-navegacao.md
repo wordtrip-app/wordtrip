@@ -350,12 +350,16 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
   fixo, atual = vermelho pulsando, futuro = branco, com fronteiras em linhas paralelas), pílula
   com o nome de cada trecho e o 🏆 Chefão Final (Tio Sam) num alfinete dourado na divisa do
   Canadá com os EUA. Alfinetes do Tio Sam e das aduanas: vermelhos até vencer, verdes depois; o da
-  aduana leva o nível (A1, A2, B1, B2) dentro. Tocar num trecho abre o mapa dele.
+  aduana leva o nível (A1, A2, B1, B2) dentro. Tocar no trecho atual abre direto a
+  parte onde o motorhome está; nos outros, a primeira parte (`mapOfLeg`).
 - **Mapas dos trechos:** A1, A2, B1 em duas partes (25–38 e 39–50), B2 em duas partes (51–60 e
-  61–73) e Nova York (74–80, aberto pelo círculo tracejado 🗽 NY do B2 parte 2; o botão do topo
-  volta para lá). Cada mapa tem botões discretos de ida e volta (⬅ A2, A1 ➡, ⬆ B1, A2 ⬇…) ou um
-  círculo tracejado para a parte seguinte. Mapas deitados abrem preenchendo a altura da tela.
-  Onde o mapa abre: no motorhome (cidade ou aduana) quando ele está nesse mapa; senão na primeira
+  61–73) e Nova York (74–80). Todo mapa tem as pílulas transparentes **‹ anterior** e **próximo ›**, fixas
+  nos cantos de cima, na ordem da viagem (o primeiro só tem próximo; o último, só anterior); 🔍 Geral
+  volta ao panorama. O círculo tracejado no mapa fica só na entrada do B2 parte 2 e na de Nova York
+  (ou Londres), junto com o próximo ›. Mapas deitados abrem preenchendo a altura da tela.
+- **Sem rolar quando dá:** cada mapa mostra só o pedaço que interessa (`shown`, em % da altura da
+  imagem). Numa tela mais alta aparece mais mapa, sem aumentar o zoom; quando as cidades ocupam a imagem toda, ainda se rola.
+- **Onde o mapa abre:** no motorhome (cidade ou aduana) quando ele está nesse mapa; senão na primeira
   cidade indo para a frente (ou vindo do panorama) e na última voltando. O panorama abre no topo.
 - **Mapa cinza** até a primeira cidade dele ser alcançada ou abrir para estudo, com uma linha
   discreta embaixo do mapa ("ganha cor quando a cidade N abrir para estudo"); continua navegável.

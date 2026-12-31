@@ -5,7 +5,7 @@ import { SHOP_DECKS } from '../content/en/whoami/shop.ts'
 import { DECKS } from '../content/en/whoami/index.ts'
 import { BOSS_PICTURES, CITY_PICTURES, HAND_ROUTE, PACK_PICTURES, COURSE_PACKS, DECK_PICTURES, LANDMARKS, MAPS, PANORAMA_LEGS, ROUTE, SIDE, type LegView } from '../content/illustratedMap.ts'
 import type { CityStatus } from './progress.ts'
-import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
+import { citiesOf, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, mapRevealNotice, newlyRevealed, drivenStretches, legOnMap, mapOfCity, neighbourMaps, shownPart, pictureLook, roadOf, roadPath, sidePx, roadPx, tripOnMap, frontier } from './illustratedMap.ts'
 
 /** A trip with the first `beaten` bosses beaten and the motorhome at the next city. */
 function tripAfter(beaten: number) {
@@ -38,10 +38,21 @@ describe('illustrated map data', () => {
     }
   })
 
-  it('links every map to maps that exist, and back', () => {
-    for (const v of VIEWS) for (const link of [MAPS[v].prev, MAPS[v].next]) if (link) expect(MAPS[link.to]).toBeDefined()
-    expect(MAPS.a2.prev?.to).toBe('a1')
-    expect(MAPS.b2b.prev?.to).toBe('b2a')
+  it('links every map to its neighbours, in travel order', () => {
+    expect(neighbourMaps('a1')).toEqual({ prev: undefined, next: 'a2' })
+    expect(neighbourMaps('ny')).toEqual({ prev: 'b2b', next: undefined })
+    expect(neighbourMaps('panorama')).toEqual({})
+  })
+
+  it('keeps every city inside the part of the picture on screen, and fills a taller screen with more map', () => {
+    for (const v of VIEWS) {
+      const [from, to] = MAPS[v].shown ?? [0, 100]
+      for (const [, y] of Object.values(LANDMARKS[v])) { expect(y, v).toBeGreaterThan(from); expect(y, v).toBeLessThan(to) }
+    }
+    const [from, to] = MAPS.a1.shown!
+    expect(shownPart('a1', SIZE, 100)).toEqual({ top: from * 7, height: (to - from) * 7 })
+    expect(shownPart('a1', SIZE, 690).height).toBe(690)
+    expect(shownPart('a1', SIZE, 900)).toEqual({ top: 0, height: 700 })
   })
 
   it('lists pictures only for real cities', () => {
@@ -147,7 +158,7 @@ describe('road', () => {
     for (const v of VIEWS) {
       const road = roadOf(v, SIZE)
       const cities = citiesOf(v).length
-      const hasEnd = Boolean(MAPS[v].customs || MAPS[v].next?.spot)
+      const hasEnd = Boolean(MAPS[v].customs || MAPS[v].spot || MAPS[v].exit)
       expect(road.points.length, v).toBe(cities + (hasEnd ? 1 : 0))
       expect(road.stretches.length, v).toBe(road.points.length - 1)
       expect(roadPath(road, 0, road.stretches.length).startsWith('M'), v).toBe(true)

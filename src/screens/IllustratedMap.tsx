@@ -22,7 +22,7 @@ import {
   type LegView, type MapView, type Point,
 } from '../content/illustratedMap.ts'
 import {
-  LAST_CITY, citiesOf, cityOnMap, customsVanPx, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
+  LAST_CITY, mapOfLeg, neighbourMaps, shownPart, citiesOf, cityOnMap, customsVanPx, cityRevealed, mapInColor, openingSpot, customsLook, finalLook, drivenStretches, landmarkPx, legOfCity, legOnMap, pictureLook, roadOf, roadPath,
   roadPx, sidePx, tripOnMap, type Look, type TripOnMap,
 } from '../game/illustratedMap.ts'
 import { bossPicture, cityPicture, customsPicture, finalBossPicture, mapBanner, TRIP_PICTURES, vehiclePin } from '../components/pictures.ts'
@@ -88,6 +88,8 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
   const minZoom = box.width ? Math.max(1, box.height / (box.width * map.ratio)) : 1
   const z = Math.max(zoom, minZoom)
   const size = { width: box.width * z, height: box.width * z * map.ratio }
+  // The picture's part without cities stays out of the screen when the rest already fills it.
+  const shown = shownPart(view, size, box.height * z / minZoom)
 
   // Zooming keeps the point under the fingers (or the mouse) in place.
   const anchor = useRef<{ x: number; y: number; cx: number; cy: number } | null>(null)
@@ -95,15 +97,17 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
     const el = vp.current
     if (!el) return
     const clamped = Math.max(minZoom, Math.min(MAX_ZOOM * minZoom, next))
-    anchor.current = { x: (el.scrollLeft + cx) / z, y: (el.scrollTop + cy) / z, cx, cy }
+    anchor.current = { x: (el.scrollLeft + cx) / z, y: (el.scrollTop + cy + shown.top) / z, cx, cy }
     setZoom(clamped)
   }
   useLayoutEffect(() => {
     const el = vp.current, a = anchor.current
     if (!el || !a) return
     el.scrollLeft = a.x * z - a.cx
-    el.scrollTop = a.y * z - a.cy
+    el.scrollTop = a.y * z - a.cy - shown.top
     anchor.current = null
+    // Only when the zoom changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [z])
 
   // Opening a map centres it on the motorhome, or on the first (forward) or last (back) city.
@@ -116,7 +120,7 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
       const c = map.customs
       const p = spot === 'customs' && c ? [c[0] * size.width / 100, c[1] * size.height / 100] : landmarkPx(view, spot === 'customs' ? citiesOf(view)[0] : spot, size)
       el.scrollLeft = p[0] - box.width / 2
-      el.scrollTop = p[1] - box.height / 2
+      el.scrollTop = p[1] - shown.top - box.height / 2
     } else {
       el.scrollLeft = 0
       el.scrollTop = 0
@@ -128,6 +132,7 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
   usePinchAndDrag(vp, z, zoomTo)
 
   const go = (next: MapView) => { setFrom(view); setView(next); setZoom(1) }
+  const { prev, next } = neighbourMaps(view)
   const grey = view !== 'panorama' && !mapInColor(view, trip)
 
   return (
@@ -136,7 +141,7 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
         <MapTabs />
         <div className="imap-top">
           {view !== 'panorama' && (
-            <button className="imap-back" onClick={() => go(map.parent ?? 'panorama')}>{map.parent ? '🔍 B2' : '🔍 Geral'}</button>
+            <button className="imap-back" onClick={() => go('panorama')}>🔍 Geral</button>
           )}
           <h1>{map.title}</h1>
           <button className={`imap-sim-toggle ${showSim ? 'on' : ''}`} onClick={() => setShowSim(!showSim)} aria-label={showSim ? 'Esconder o simulador' : 'Mostrar o simulador'} title="Simulador (desenvolvedor)">🧪</button>
@@ -156,14 +161,19 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
       <div className="imap-frame">
       <div className="imap-viewport" ref={vp}>
         {box.width > 0 && (
-          <div key={view} className="imap-stage" style={{ width: size.width, height: size.height }}>
-            <img className={`imap-picture ${grey ? 'grey' : ''}`} src={TRIP_PICTURES + map.file} alt="" draggable={false} />
-            {view === 'panorama'
-              ? <Panorama size={size} trip={trip} onLeg={(v) => go(v)} onFinal={() => setSheet({ kind: 'final' })} />
-              : <LegMap view={view} size={size} trip={trip} route={route} showCities={showCities} showTacks={showTacks} go={go} open={setSheet} />}
+          <div key={view} className="imap-window" style={{ width: size.width, height: shown.height }}>
+            <div className="imap-stage" style={{ width: size.width, height: size.height, top: -shown.top }}>
+              <img className={`imap-picture ${grey ? 'grey' : ''}`} src={TRIP_PICTURES + map.file} alt="" draggable={false} />
+              {view === 'panorama'
+                ? <Panorama size={size} trip={trip} onLeg={(v) => go(v)} onFinal={() => setSheet({ kind: 'final' })} />
+                : <LegMap view={view} size={size} trip={trip} route={route} showCities={showCities} showTacks={showTacks} go={go} open={setSheet} />}
+            </div>
           </div>
         )}
       </div>
+      {/* Always in the same corners, over the map, so that every map is left the same way. */}
+      {prev && <button className="imap-link prev" onClick={() => go(prev)}>‹ anterior</button>}
+      {next && <button className="imap-link next" onClick={() => go(next)}>próximo ›</button>}
       </div>
       {grey && <p className="imap-grey-note">🔒 Este mapa ganha cor quando a cidade {citiesOf(view as LegView)[0]} abrir para estudo.</p>}
       {albumOpen && <AlbumWindow onClose={() => setAlbumOpen(false)} />}
@@ -306,7 +316,7 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
       <svg className="imap-layer" viewBox={`0 0 ${size.width} ${size.height}`}>
         <g transform={`translate(0,${size.height * PANORAMA_PAD}) scale(${size.width / 100},${size.height * (1 - PANORAMA_PAD) / 100})`}>
           {PANORAMA_LEGS.map((leg) => (
-            <path key={leg.cefr} d={REGION_PATHS[leg.cefr]} className={`imap-region ${legOnMap(leg, trip)}`} vectorEffect="non-scaling-stroke" onClick={() => onLeg(leg.map)} />
+            <path key={leg.cefr} d={REGION_PATHS[leg.cefr]} className={`imap-region ${legOnMap(leg, trip)}`} vectorEffect="non-scaling-stroke" onClick={() => onLeg(mapOfLeg(leg, trip))} />
           ))}
         </g>
       </svg>
@@ -314,7 +324,7 @@ function Panorama({ size, trip, onLeg, onFinal }: { size: { width: number; heigh
       {PANORAMA_LEGS.map((leg) => {
         const state = legOnMap(leg, trip)
         return (
-          <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(leg.map)}>
+          <button key={leg.cefr} className="imap-chip" style={atPct([leg.chip[0], panY(leg.chip[1])])} onClick={() => onLeg(mapOfLeg(leg, trip))}>
             {state === 'done' ? '✅ ' : state === 'now' ? <><MotorhomeIcon /> </> : ''}{leg.label}
           </button>
         )
@@ -334,6 +344,7 @@ interface LegMapProps {
 
 function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: LegMapProps) {
   const map = MAPS[view]
+  const { next } = neighbourMaps(view)
   const nums = citiesOf(view)
   const road = useMemo(() => roadOf(view, size), [view, size.width, size.height]) // eslint-disable-line react-hooks/exhaustive-deps
   const driven = drivenStretches(view, trip)
@@ -354,9 +365,7 @@ function LegMap({ view, size, trip, route, showCities, showTacks, go, open }: Le
         </button>
       )}
       {customsPx && trip.atCustoms === lastLeg.cefr && <Van at={customsVanPx(view, size)} />}
-      {[map.prev, map.next].map((link) => link && (
-        <button key={link.to} className={link.spot ? 'imap-spot' : 'imap-link'} style={atPct(link.at)} onClick={() => go(link.to)}>{link.label}</button>
-      ))}
+      {map.spot && next && <button className="imap-spot" style={atPct(map.spot.at)} onClick={() => go(next)}>{map.spot.label}</button>}
       {/* Every city's dot on the road stays visible, under the pins. */}
       {nums.map((n) => <span key={`dot${n}`} className="imap-dot" style={at(roadPx(view, n, size))} />)}
       {nums.map((n) => {
