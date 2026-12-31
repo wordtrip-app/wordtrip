@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.288 | 30/12 | #379 | Melhoria | Modo desenvolvedor: imagens das 80 cidades, dos 80 chefões, das Aduanas e do Chefão Final do roteiro britânico; das conquistas (o presente recebe a recompensa na placa), das 5 chaves do Chefão Final e dos 3 ditados temáticos da lojinha |
 | 1.287 | 30/12 | #378 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico com Escola 2, Feriados 2 e Política 1 próprios, palavras de lá e libras nos outros pacotes, baralho 🏰 Lugares do mundo britânico e 🧭 Direções com lift, car park e motorway |
 | 1.286 | 30/12 | #377 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico completo, com o trecho B2 (cidades 51 a 80, da Irlanda a Londres), a Aduana da Torre de Londres e o Chefão Final com Sherlock Holmes e Dr. Watson |
 | 1.285 | 30/12 | #376 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico com o trecho B1 inteiro, cidades 25 a 50 (das Filipinas a Gibraltar), conversas contadas de novo em cada lugar e a Aduana de Gibraltar |

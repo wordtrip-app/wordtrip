@@ -10,7 +10,7 @@ import { idleNotice, milestoneDates, onTimeNotices, stalledNotice, type Notice, 
 import { eitherTripAttempts } from './trips.ts'
 import { newsNotices } from './news.ts'
 import { LAST_CITY, mapRevealNotice } from './illustratedMap.ts'
-import { CITY_PICTURES } from '../content/illustratedMap.ts'
+import { CITY_PICTURES, HAS_MAP } from '../content/illustratedMap.ts'
 import { cities } from '../content/index.ts'
 import { isDevMode } from '../dev.ts'
 import { SHELVES, shelfOnTime } from './shop.ts'
@@ -28,7 +28,7 @@ import { loadRivalChallenge } from '../workshop/rivalStore.ts'
 import { RIVAL, RIVAL_FUEL } from '../workshop/rival.ts'
 
 /** The notice of new pictures waits until every city of the trip has its own (Spanish is still being drawn). */
-const MAP_DRAWN = CITY_PICTURES.length === LAST_CITY
+const MAP_DRAWN = HAS_MAP && CITY_PICTURES.length === LAST_CITY
 
 const topicInfo = (t: string) => [...TOPICS, ...RULE_TOPICS].find((x) => x.id === t)
 
