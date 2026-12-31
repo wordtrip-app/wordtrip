@@ -95,7 +95,7 @@ Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (30) e `PET_BREEDS` (10, 
 em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copilot`, `pet` +
 `petBreed`, `pet2`, `copilotName` e `pet2Name`. Perfil antigo, só com 🧔 ou 👩:
 o primeiro viajante ou a primeira viajante da turma. No Início, a capa é a do idioma (`v2/<idioma>/capa.webp`: a mesma
-paisagem, com o veículo e o destino de cada um), o ℹ️ vira um botão redondo no
+paisagem, com o veículo e o destino de cada um; no roteiro britânico, `en/capa-londres.webp`), tocar nela **amplia** a imagem inteira, o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
 com a frase do motorhome ao lado numa linha só, com o destino do idioma em estudo e a bandeira ("O
 Motorhome segue rumo aos EUA 🇺🇸", `COURSE.finalCountry.toIt`). Tocar na foto (do viajante ou do pet, cada um no seu círculo) abre a foto própria
@@ -250,7 +250,8 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 - 📝 Provas → ⚔️ Chefões das cidades (`cityTestsByLeg`): no topo, "⏳ Próximo: cidade" (ou a Aduana) com
   tentativas e melhor nota quando o chefão atual já foi tentado; depois um retrátil por nível
   ("A1 · Brasil", "🏆 12 de 12" à direita), que só aparece quando o 1º chefão do nível é vencido.
-  A Aduana do nível aparece no mesmo retrátil (🛂 quando vencida), sem entrar na contagem.
+  A Aduana do nível aparece no mesmo retrátil (🛂 quando vencida), sem entrar na contagem. A cidade aparece com o número ("🏆 12. Foz do Iguaçu"), o mesmo da cidade
+  equivalente no outro roteiro do inglês.
 - 📝 Provas → 🏆 Chefão Final: um retrátil com os 2 rounds (medalha da melhor nota de cada).
 - 📝 Provas → ordem dos retráteis: ⚔️ Chefões das cidades, 🏆 Chefão Final, 📋 Autoescola e
   nivelamento, as trilhas (Gramática, IPA, Ditado, Números, Direções, Palavras-coringa) e, por

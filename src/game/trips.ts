@@ -1,6 +1,6 @@
 import type { Cefr, City } from '../content/types.ts'
 import type { BossAttempt } from '../db/db.ts'
-import { isEnglish, TRIP, type Trip } from '../language.ts'
+import { isCityId, isEnglish, TRIP, type Trip } from '../language.ts'
 import { travelerLeg } from './km.ts'
 import { roadOf } from './road.ts'
 
@@ -73,15 +73,39 @@ export function furthestLeg(route: City[], attempts: BossAttempt[], at?: Date): 
 /** Legs of each trip whose cities are ready: a visa is only offered for them. */
 export const READY_LEGS: Record<Trip, Cefr[]> = { us: ['A1', 'A2', 'B1', 'B2'], uk: ['A1', 'A2', 'B1', 'B2'] }
 
+/** The legs really left behind on `trip`: the customs passed (not by a visa) and the road open past it. */
+function legsFinished(attempts: BossAttempt[], route: City[], trip: Trip): Set<Cefr> {
+  const own = attempts.filter((a) => tripOf(a.phaseId) === trip)
+  const customs = new Set(own.filter((a) => a.passed && !a.visa).map((a) => a.phaseId))
+  const { stop, last } = roadOf(route, own.map((a) => ({ ...a, phaseId: idOnTrip(a.phaseId, TRIP) })))
+  const legs = READY_LEGS.us
+  const behind = stop.kind === 'end' ? legs : legs.slice(0, legs.indexOf(route[last].cefr))
+  return new Set(behind.filter((cefr) => customs.has(idOnTrip(`customs:${cefr}`, trip))))
+}
+
 /**
- * The next visa the traveler can ask for on `trip`: the first leg still closed there whose customs
- * was passed on the other trip (by the bosses or by a placement test). Null when there is none.
+ * The next visa the traveler can ask for on `trip`: the first leg still closed there that was
+ * finished on the other trip (by the bosses or by a placement test). Null when there is none.
  */
-export function visaOffer(attempts: BossAttempt[], trip: Trip = TRIP): Cefr | null {
+export function visaOffer(attempts: BossAttempt[], route: City[], trip: Trip = TRIP): Cefr | null {
   if (!isEnglish) return null
   const passed = (id: string) => attempts.some((a) => a.passed && a.phaseId === id)
   const next = READY_LEGS.us.find((cefr) => !passed(idOnTrip(`customs:${cefr}`, trip)))
-  return next && READY_LEGS[trip].includes(next) && passed(idOnTrip(`customs:${next}`, otherTrip(trip))) ? next : null
+  return next && READY_LEGS[trip].includes(next) && legsFinished(attempts, route, otherTrip(trip)).has(next) ? next : null
+}
+
+/**
+ * Visas whose leg is not finished on the other trip any more. It happens in the developer mode: the
+ * map simulator goes past a customs, the visa is granted, and the simulator comes back.
+ */
+export function unearnedVisas(attempts: BossAttempt[], route: City[]): BossAttempt[] {
+  const visas = attempts.filter((a) => a.visa)
+  if (!visas.length) return []
+  const finished = { us: legsFinished(attempts, route, 'us'), uk: legsFinished(attempts, route, 'uk') }
+  return visas.filter((a) => {
+    const trip = tripOf(a.phaseId)
+    return trip !== null && !finished[otherTrip(trip)].has((isCityId(a.phaseId) ? a.phaseId.split(':')[1].toUpperCase() : a.phaseId.slice(-2)) as Cefr)
+  })
 }
 
 /**

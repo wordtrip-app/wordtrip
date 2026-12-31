@@ -1,6 +1,7 @@
 import { releasedByOldRule } from '../game/released.ts'
 import { COURSE, GUESS_GAME } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useState } from 'react'
 import { SchoolIcon } from '../components/MotorhomeIcon.tsx'
 import { HomeAvatar } from '../components/Traveler.tsx'
 import { Link } from 'react-router-dom'
@@ -45,6 +46,7 @@ import { dayPlan } from '../study/session.ts'
 import { useToday } from './useToday.ts'
 import cover from '../assets/cover.webp'
 import { homeCover } from '../components/pictures.ts'
+import ImagePopup from '../components/ImagePopup.tsx'
 
 /** Why the plan brings fewer new words than the goal allows: the current city is running out of them. */
 function newWordsLeft(left: number, city = 'a cidade atual'): string {
@@ -62,6 +64,8 @@ function nextCityText(opening: StudyOpening | null | undefined): string {
 export default function Home() {
   const dev = useDevMode()
   const allOpen = useAllPartsOpen()
+  const coverSrc = dev ? homeCover : cover
+  const [bigCover, setBigCover] = useState(false)
   // A new day starts a new plan, even with the app left open past midnight.
   const day = useToday()
   // Re-computed whenever cards, days or settings change.
@@ -98,7 +102,7 @@ export default function Home() {
     const customsTryAt = stop.kind === 'customs' && !stop.blockedBy && !road.medals.has(customsId(stop.cefr)) ? nextTryAt(customsId(stop.cefr), bosses, now) : null
     const later = settings.visasLater ?? []
     const visas = (dev ? [TRIP, otherTrip()] : []).flatMap((to) => {
-      const cefr = visaOffer(bosses, to)
+      const cefr = visaOffer(bosses, route, to)
       return cefr && !later.includes(visaKey(cefr, to)) ? [{ cefr, to }] : []
     })
     return { km, customs, cefr: route[road.last].cefr, leg: furthestLeg(route, bosses), visas, half: stop.kind === 'half', roadNotices: roadNotices(route, road, bosses), frontier, nextOpening, customsNow: customsTryAt !== null && customsTryAt <= now, goalMinutes: settings.dailyGoalMinutes, blockOrders: settings.blockOrders, fuel: fuelLeft(days, purchases, fuelBonus(days, purchases, bosses, lessons, now)), level: levelOf(km).level, current, profile, bossNow: tryAt !== null && tryAt <= now,
@@ -114,7 +118,7 @@ export default function Home() {
     <section className="screen home">
       <header className="hero">
         <div className={`home-cover${dev ? ' drawn' : ''}`}>
-          <img src={dev ? homeCover : cover} alt="" width={1200} height={dev ? 675 : 655} />
+          <button type="button" className="home-cover-open" aria-label="Ampliar a capa" onClick={() => setBigCover(true)}><img src={coverSrc} alt="" width={1200} height={dev ? 675 : 655} /></button>
           <div className="home-cover-title">
             <p className="eyebrow">
               {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : trip?.half ? `🚧 Metade do trecho ${trip.cefr}` : 'Fronteira à vista'}
@@ -126,6 +130,7 @@ export default function Home() {
             <Link to="/sobre" aria-label="Sobre">{dev ? 'ℹ️' : 'ℹ️ Sobre'}</Link>
           </div>
         </div>
+        {bigCover && <ImagePopup onClose={() => setBigCover(false)}><img className="family-photo" src={coverSrc} alt="" /></ImagePopup>}
         {dev && trip?.profile ? (
           <div className="home-profile">
             <HomeAvatar profile={trip.profile} />

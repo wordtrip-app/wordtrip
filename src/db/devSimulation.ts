@@ -3,6 +3,7 @@ import { forgetSimulation, savedProgress, saveProgress, setSimulatedStop } from 
 import { isDevMode } from '../dev.ts'
 import { isMapAttempt, simStops, simulatedAttempts, simulatedNotices } from '../game/mapSim.ts'
 import { routeCities } from '../game/route.ts'
+import { dropUnearnedVisas } from '../game/tripStore.ts'
 
 // Puts the 🧪 simulated trip in the developer mode's test profile (never in the real trip): the map's
 // boss attempts give way to made-up ones, and come back when the simulator is turned off.
@@ -27,12 +28,13 @@ export function simulateTrip(count: number, db: WordTripDB = appDb): Promise<voi
       const settings = await db.settings.get('app')
       let saved = savedProgress()
       if (!saved) {
-        saved = { attempts: (await db.bossAttempts.toArray()).filter((a) => isMapAttempt(a, route)), notices: settings?.notices }
+        saved = { attempts: (await db.bossAttempts.toArray()).filter((a) => a.visa || isMapAttempt(a, route)), notices: settings?.notices }
         saveProgress(saved)
       }
       const now = new Date()
       const stops = simStops(route)
       await replaceMapAttempts(db, simulatedAttempts(stops, count, now))
+      await dropUnearnedVisas(db)
       if (settings) await db.settings.put({ ...settings, notices: simulatedNotices(saved.notices ?? {}, stops, count, now) })
     })
     setSimulatedStop(count)
@@ -46,6 +48,7 @@ export function endSimulation(db: WordTripDB = appDb): Promise<void> {
     if (saved) {
       await db.transaction('rw', db.bossAttempts, db.settings, db.profile, async () => {
         await replaceMapAttempts(db, saved.attempts)
+        await dropUnearnedVisas(db)
         const settings = await db.settings.get('app')
         if (settings) await db.settings.put({ ...settings, notices: saved.notices })
       })

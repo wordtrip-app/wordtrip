@@ -1,9 +1,9 @@
-import { db, getSettings } from '../db/db.ts'
+import { db, getSettings, type WordTripDB } from '../db/db.ts'
 import type { Cefr } from '../content/types.ts'
 import { cities } from '../content/index.ts'
 import { isDevMode } from '../dev.ts'
 import { isEnglish, rememberTrip, TRIP, type Trip } from '../language.ts'
-import { visaRows } from './trips.ts'
+import { unearnedVisas, visaRows } from './trips.ts'
 
 // Changing between the two English trips and asking for a 🛂 visa. The rules are in trips.ts.
 
@@ -24,8 +24,17 @@ export async function switchTrip(to: Trip): Promise<void> {
 /** After a backup or a new test profile: the app opens on the trip the saved settings are on. */
 export async function followSavedTrip(): Promise<void> {
   if (!isEnglish || !isDevMode() || !(await db.profile.get('me'))) return
+  await dropUnearnedVisas()
   const saved = (await getSettings()).trip ?? 'us'
   if (saved !== TRIP && rememberTrip(saved)) window.location.reload()
+}
+
+/** Takes back the visas of legs that are not finished on the other trip (a simulated one that came back). */
+export async function dropUnearnedVisas(from: WordTripDB = db): Promise<void> {
+  if (!isEnglish) return
+  await from.transaction('rw', from.bossAttempts, async () => {
+    await from.bossAttempts.bulkDelete(unearnedVisas(await from.bossAttempts.toArray(), cities).map((a) => a.id!))
+  })
 }
 
 /** Opens the leg on that trip: its cities wait for their 🏆 and the motorhome goes to the next leg. */
