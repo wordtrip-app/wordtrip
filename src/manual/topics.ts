@@ -818,7 +818,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               'Cada prova mostra as notas até passar, as refeitas, as datas e a média geral. A prova que você deixou no meio (🚪) conta como tentativa, mas fica fora da média.',
               'Só a melhor nota ganha cor: verde se passou, vermelha se ainda não. A data da melhor nota só aparece quando é diferente da data da vitória (ou da última prova).',
               'Nas trilhas aparecem a melhor nota e a data em que você venceu.',
-              'Os chefões das cidades ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele (ou passa na Aduana pelo nivelamento), e o chefão que você está tentando fica no topo.',
+              'Os chefões das cidades aparecem com o número da cidade e ficam separados por nível (A1 · Brasil etc.); cada nível aparece quando você vence o primeiro chefão dele (ou passa na Aduana pelo nivelamento), e o chefão que você está tentando fica no topo.',
               'Os mini chefões dos pacotes ficam no retrátil próprio 🏪 Lojinha, abaixo das trilhas.',
             ],
           },

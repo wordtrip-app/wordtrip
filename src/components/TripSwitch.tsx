@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
+import { cities } from '../content/index.ts'
 import type { Cefr } from '../content/types.ts'
 import { db, getSettings } from '../db/db.ts'
 import { useDevMode } from '../dev.ts'
@@ -21,9 +22,9 @@ export function TripSwitch() {
     <div className="settings-group">
       <h3>🧭 Roteiro</h3>
       <Segmented label="Roteiro" value={TRIP} options={(['us', 'uk'] as const).map((t) => ({ value: t, label: tripName(t) }))} onChange={(to) => void switchTrip(to)} />
-      <MoreText>As duas viagens do inglês usam o mesmo progresso: palavras, revisões, km, ⛽, sequência, Diário e Autoescola. Cidades, chefões, Aduanas e cartões-postais são de cada uma, e cada uma fica onde você parou. O roteiro britânico está em construção: os trechos A1 e A2 estão prontos.</MoreText>
+      <MoreText>As duas viagens do inglês usam o mesmo progresso: palavras, revisões, km, ⛽, sequência, Diário e Autoescola. Cidades, chefões, Aduanas e cartões-postais são de cada uma, e cada uma fica onde você parou.</MoreText>
       {attempts && (['us', 'uk'] as const).map((trip) => {
-        const cefr = visaOffer(attempts, trip)
+        const cefr = visaOffer(attempts, cities, trip)
         return cefr && <VisaCard key={trip} cefr={cefr} trip={trip} />
       })}
     </div>
@@ -35,7 +36,7 @@ export function VisaOffer({ trip = otherTrip() }: { trip?: Trip }) {
   const dev = useDevMode()
   const data = useLiveQuery(async () => ({ attempts: await db.bossAttempts.toArray(), later: (await getSettings()).visasLater ?? [] }))
   if (!dev || !data) return null
-  const cefr = visaOffer(data.attempts, trip)
+  const cefr = visaOffer(data.attempts, cities, trip)
   return cefr && !data.later.includes(visaKey(cefr, trip)) ? <VisaCard cefr={cefr} trip={trip} canPostpone /> : null
 }
 

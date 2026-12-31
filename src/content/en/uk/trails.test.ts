@@ -7,7 +7,7 @@ vi.hoisted(() => {
   vi.stubGlobal('localStorage', { getItem: (k: string) => saved[k] ?? null, setItem: () => {}, removeItem: () => {} })
 })
 
-import { deckPicture, packPicture } from '../../../components/pictures.ts'
+import { deckPicture, homeCover, packPicture } from '../../../components/pictures.ts'
 import { CHALLENGES } from '../../../directions/trail.ts'
 import { packs } from '../../index.ts'
 import { packs as americanPacks } from '../packs/index.ts'
@@ -40,6 +40,8 @@ describe('shop of the British trip', () => {
     for (const id of own) expect(packPicture(id)).toBeNull()
     expect(deckPicture('places')).toBeNull()
     expect(deckPicture('food')).not.toBeNull()
+    expect(homeCover).toContain('londres')
+    expect(Object.keys(import.meta.glob('../../../../public/mapa/v2/en/*.webp')).some((f) => homeCover.endsWith(f.split('/').at(-1)!))).toBe(true)
   })
 })
 

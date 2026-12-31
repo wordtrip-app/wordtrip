@@ -41,6 +41,8 @@ cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final, a lojinha, 
 - O visto abre as cidades do trecho e a Aduana, e o motorhome segue para o trecho seguinte. **Não dá 🏆, km nem ⛽**: cada
   chefão espera e, vencido, vale o 🏆, o cartão-postal e o ⛽ normal.
 - Um por vez, na ordem dos trechos, e só para trecho com as cidades prontas (`READY_LEGS`). Meio trecho não dá visto.
+- O trecho precisa estar vencido de verdade no outro roteiro: Aduana e todas as cidades. Se o 🧪 simulador do mapa volta para
+  antes da Aduana, o visto que ela deu é recolhido (`unearnedVisas`); ao desligar o simulador, volta o que já existia.
 
 ## Onde se escolhe
 
@@ -92,6 +94,6 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Imagens: mapa, cidades, chefões, cartões-postais, os três pacotes próprios da lojinha, o baralho de lugares e a capa do Início (hoje a do Início é a de Nova York). As cidades aparecem
+- Imagens: mapa, cidades, chefões, cartões-postais, os três pacotes próprios da lojinha, o baralho de lugares e a capa do Início (hoje a do Início é um recorte da cidade 74, Westminster). As cidades aparecem
   com o ícone, e a aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.

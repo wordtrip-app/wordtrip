@@ -4,7 +4,7 @@ import type { BossAttempt } from '../db/db.ts'
 import { customsPassed } from './customs.ts'
 import { openedByVisa, releasedCities, withoutReleases } from './released.ts'
 import { roadOf } from './road.ts'
-import { asOtherTrip, crossedOnEitherTrip, furthestLeg, idOnTrip, otherTripAttempts, tripOf, visaOffer, visaRows } from './trips.ts'
+import { asOtherTrip, crossedOnEitherTrip, furthestLeg, idOnTrip, otherTripAttempts, tripOf, unearnedVisas, visaOffer, visaRows } from './trips.ts'
 
 const at = new Date('2026-12-30T12:00:00')
 const won = (phaseId: string): BossAttempt => ({ phaseId, at, correct: 9, total: 10, passed: true })
@@ -33,23 +33,23 @@ describe('the two English trips', () => {
 
 describe('visa', () => {
   it('is offered only for a whole leg finished on the other trip and still closed here', () => {
-    expect(visaOffer([], 'uk')).toBeNull()
-    expect(visaOffer(legOn('A1', 'us').slice(0, 6), 'uk')).toBeNull()
-    expect(visaOffer(legOn('A1', 'us'), 'uk')).toBe('A1')
-    expect(visaOffer(legOn('A1', 'us'), 'us')).toBeNull()
-    expect(visaOffer([...legOn('A1', 'us'), ...legOn('A1', 'uk')], 'uk')).toBeNull()
+    expect(visaOffer([], cities, 'uk')).toBeNull()
+    expect(visaOffer(legOn('A1', 'us').slice(0, 6), cities, 'uk')).toBeNull()
+    expect(visaOffer(legOn('A1', 'us'), cities, 'uk')).toBe('A1')
+    expect(visaOffer(legOn('A1', 'us'), cities, 'us')).toBeNull()
+    expect(visaOffer([...legOn('A1', 'us'), ...legOn('A1', 'uk')], cities, 'uk')).toBeNull()
   })
 
   it('goes leg by leg, up to the last one', () => {
     const us = [...legOn('A1', 'us'), ...legOn('A2', 'us'), ...legOn('B1', 'us'), ...legOn('B2', 'us')]
-    expect(visaOffer(us, 'uk')).toBe('A1')
+    expect(visaOffer(us, cities, 'uk')).toBe('A1')
     const first = [...us, ...visaRows('A1', cities, us, at, 'uk')]
-    expect(visaOffer(first, 'uk')).toBe('A2')
+    expect(visaOffer(first, cities, 'uk')).toBe('A2')
     const second = [...first, ...visaRows('A2', cities, first, at, 'uk')]
-    expect(visaOffer(second, 'uk')).toBe('B1')
+    expect(visaOffer(second, cities, 'uk')).toBe('B1')
     const third = [...second, ...visaRows('B1', cities, second, at, 'uk')]
-    expect(visaOffer(third, 'uk')).toBe('B2')
-    expect(visaOffer([...third, ...visaRows('B2', cities, third, at, 'uk')], 'uk')).toBeNull()
+    expect(visaOffer(third, cities, 'uk')).toBe('B2')
+    expect(visaOffer([...third, ...visaRows('B2', cities, third, at, 'uk')], cities, 'uk')).toBeNull()
   })
 
   it('opens the leg without a trophy, and keeps what was really won', () => {
@@ -64,5 +64,23 @@ describe('visa', () => {
     expect(openedByVisa(all).has('en:a1:01')).toBe(true)
     expect(withoutReleases(all).map((a) => a.phaseId)).not.toContain('en:a1:01')
     expect(cities[roadOf(cities, all).last].phaseId).toBe('en:a2:01')
+  })
+
+  it('asks for the customs and every 🏆 of the leg on the other trip', () => {
+    const leg = legOn('A1', 'us')
+    expect(visaOffer(leg.filter((a) => a.phaseId !== 'customs:A1'), cities, 'uk')).toBeNull()
+    expect(visaOffer(leg.filter((a) => a.phaseId !== 'en:a1:05'), cities, 'uk')).toBeNull()
+  })
+
+  it('is taken back when the leg is not finished on the other trip any more', () => {
+    const us = [...legOn('A1', 'us'), ...legOn('A2', 'us')]
+    const visas = visaRows('A1', cities, us, at, 'uk')
+    const both = [...visas, ...visaRows('A2', cities, us, at, 'uk')]
+    expect(unearnedVisas([...us, ...both], cities)).toEqual([])
+    // The simulator came back to the A2 cities, and then to the customs of A1.
+    expect(unearnedVisas([...legOn('A1', 'us'), ...both], cities)).toEqual(both.slice(13))
+    expect(unearnedVisas([...us.slice(0, 12), ...both], cities)).toEqual(both)
+    // A visa never earns the visa back.
+    expect(unearnedVisas([...visas, ...visaRows('A1', cities, [], at, 'us')], cities)).toHaveLength(26)
   })
 })

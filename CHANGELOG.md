@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.288 | 31/12 | #379 | Correção | Modo desenvolvedor: o 🛂 visto só vale com o trecho vencido de verdade no outro roteiro (o do simulador é recolhido quando ele volta) e capa de Londres no roteiro britânico. Tocar na capa do Início amplia a imagem; 📝 Provas mostra a cidade com o número ("🏆 12. Foz do Iguaçu") |
 | 1.287 | 30/12 | #378 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico com Escola 2, Feriados 2 e Política 1 próprios, palavras de lá e libras nos outros pacotes, baralho 🏰 Lugares do mundo britânico e 🧭 Direções com lift, car park e motorway |
 | 1.286 | 30/12 | #377 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico completo, com o trecho B2 (cidades 51 a 80, da Irlanda a Londres), a Aduana da Torre de Londres e o Chefão Final com Sherlock Holmes e Dr. Watson |
 | 1.285 | 30/12 | #376 | Conteúdo | Modo desenvolvedor: 🎡 roteiro britânico com o trecho B1 inteiro, cidades 25 a 50 (das Filipinas a Gibraltar), conversas contadas de novo em cada lugar e a Aduana de Gibraltar |

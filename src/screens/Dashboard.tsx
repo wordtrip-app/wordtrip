@@ -154,7 +154,7 @@ export default function Dashboard() {
             {data.misses.length === 0 ? (
               <p className="muted">Quando você errar a forma de uma palavra (como o -s da 3ª pessoa ou o passado), nas provas ou no estudo, aparece aqui com o atalho para treinar.</p>
             ) : (
-              <ErrorCompare misses={data.misses} now={now} testName={(id) => testName(id, route)} boosted={new Map(data.boosts.map((b) => [b.kind, b.count]))} />
+              <ErrorCompare misses={data.misses} now={now} testName={(id) => testName(id, [...route, ...otherRoute])} boosted={new Map(data.boosts.map((b) => [b.kind, b.count]))} />
             )}
           </Fold>
 
@@ -228,15 +228,15 @@ export default function Dashboard() {
 /** The pack of a pack mini-boss id ("pack:pets" → "Animais 1 · Pets"). */
 const packName = (id: string) => packs.find((p) => p.id === id.slice('pack:'.length))?.name ?? 'pacote'
 
-/** Name of a test from its id: city bosses, customs, pack mini-bosses, the CNH and placement tests. */
+/** Name of a test from its id: city bosses ("12. Nassau", the number that matches the two English trips), customs, pack mini-bosses, the CNH and placement tests. */
 function testName(id: string, route: City[]): string {
   if (id === 'school:cnh') return '🪪 Prova da CNH'
   if (id.startsWith('placement:')) return `📝 Nivelamento ${id.slice('placement:'.length)}`
   if (id.startsWith('pack:')) return `🏪 ${packBossWords(id).boss} · ${packName(id)}`
-  if (isCustomsId(id)) return `🛂 Aduana · fim do trecho ${cefrOfCustoms(id)}`
+  if (isCustomsId(id)) return `Aduana · fim do trecho ${cefrOfCustoms(id)}`
   if (isFinalId(id)) return `🏆 Chefão Final · Round ${id.slice(-1)}`
   const city = route.find((c) => c.phaseId === id)
-  return city ? `⚔️ Chefão de ${city.name}` : id
+  return city ? `${city.number}. ${city.name}` : id
 }
 
 /**
@@ -361,7 +361,7 @@ function CityTests({ tests, route, legNames }: { tests: TestStats[]; route: City
     <details className="month-group">
       <summary>⚔️ Chefões das cidades <span className="muted">({tests.length})</span></summary>
       {next && (
-        <p className="next-boss">⏳ <strong>Próximo: {isCustomsId(next.id) ? `🛂 Aduana do ${cefrOfCustoms(next.id)}` : route.find((c) => c.phaseId === next.id)?.name}</strong><br />
+        <p className="next-boss">⏳ <strong>Próximo: {isCustomsId(next.id) ? `🛂 Aduana do ${cefrOfCustoms(next.id)}` : testName(next.id, route)}</strong><br />
           <span className="muted">{next.tries.length} {next.tries.length === 1 ? 'tentativa' : 'tentativas'} · melhor {fmtPct(next.best)} (passa com {Math.round(BOSS_PASS_SHARE * 100)}%)</span></p>
       )}
       {legs.map((leg) => (
