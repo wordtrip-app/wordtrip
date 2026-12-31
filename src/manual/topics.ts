@@ -701,6 +701,16 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
         ],
       },
+      ...(isEnglish ? [{
+        id: 'completar-com-ia',
+        title: '🧠 Completar com IA',
+        bullets: [
+          'Muitas palavras para completar? Em 📥 Completar palavras e no 🛣️ Passeio, **🧠 Completar com IA** deixa a IA que você já usa preencher até 30 cards por vez: tradução, significado e duas frases, no seu nível de inglês.',
+          '**Copiar pedido**, colar na sua IA, copiar a resposta inteira e **Colar resposta** no app. Vão só as palavras e a frase onde cada uma apareceu.',
+          'O app confere e mostra os cards antes de guardar. **A IA pode errar:** leia as traduções, desmarque o que não quiser e corrija no ✏️. Se alguma palavra ficar de fora, **Pedir de novo** copia um pedido só com as que faltaram.',
+          'Só entram palavras que o app não ensina e que você ainda não preencheu à mão. A sua frase continua a primeira do card, e ele mostra **🧠 feito com IA** em Mais sobre a palavra.',
+        ],
+      }] : []),
       {
         id: 'baralhos',
         title: '🎴 Montar baralhos',

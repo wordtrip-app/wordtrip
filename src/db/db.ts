@@ -205,6 +205,8 @@ export interface ExplorerWord {
   antonym?: string
   /** The learner's Portuguese for the synonym and the antonym. */
   relatedPt?: Record<string, string>
+  /** Made with the learner's AI (🧠 Completar com IA): the card says so. */
+  ai?: boolean
 }
 
 export interface ExplorerEntry {

@@ -518,6 +518,7 @@ function CardView({ item, accent, beginnerMode, auto, soundEffects, onDone }: {
                 {origin.detail && <span className="badge">{origin.detail}</span>}
               </OneLine>
             )}
+            {diaryEntry?.entry.custom?.ai && <p className="muted small-note">🧠 feito com IA</p>}
             <OtherPronunciation sense={sense} accent={other} />
             {sense.note && <p className="muted">💬 {sense.note}</p>}
             {check === 'correct' && example.accepted?.length ? <p className="muted">Também valem: {[example.answer, ...example.accepted].filter((a) => a !== typed.trim()).join(', ')}.</p> : null}

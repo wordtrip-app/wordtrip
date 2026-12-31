@@ -31,7 +31,7 @@ export interface SharedDeck {
 /** The word as it travels: only the card's own fields. */
 const ownWord = (w: ExplorerWord): ExplorerWord => ({
   lemma: w.lemma, pos: w.pos, definition: w.definition, gap: w.gap, moreGaps: w.moreGaps, translationPt: w.translationPt,
-  meaningPt: w.meaningPt, synonyms: w.synonyms, ipa: w.ipa, forms: w.forms, gender: w.gender, antonym: w.antonym, relatedPt: w.relatedPt,
+  meaningPt: w.meaningPt, synonyms: w.synonyms, ipa: w.ipa, forms: w.forms, gender: w.gender, antonym: w.antonym, relatedPt: w.relatedPt, ai: w.ai,
 })
 
 /** The words of a deck that can be shared. */
@@ -94,6 +94,7 @@ function readWord(v: unknown): ExplorerWord | undefined {
     gender: pos === 'noun' && (v.gender === 'm' || v.gender === 'f') ? v.gender : undefined,
     antonym: text(v.antonym, 80),
     relatedPt: Object.keys(relatedPt).length ? relatedPt : undefined,
+    ...(v.ai === true && { ai: true }),
   }
 }
 

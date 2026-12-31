@@ -53,6 +53,8 @@ export interface Skeleton {
   synonymPt: string
   antonym: string
   antonymPt: string
+  /** Filled by the learner's AI (🧠 Completar com IA). */
+  ai?: boolean
 }
 
 /** The words of a sentence, with where each one starts (for tapping the blank). */
@@ -165,6 +167,7 @@ export function wordOfSkeleton(s: Skeleton): ExplorerWord {
     gender: s.pos === 'noun' ? s.gender : undefined,
     antonym: antonym || undefined,
     relatedPt: Object.keys(relatedPt).length ? relatedPt : undefined,
+    ...(s.ai && { ai: true }),
   }
 }
 
@@ -187,6 +190,7 @@ export function skeletonOfWord(w: ExplorerWord): Skeleton {
     synonymPt: w.relatedPt?.[synonym] ?? '',
     antonym: w.antonym ?? '',
     antonymPt: (w.antonym && w.relatedPt?.[w.antonym]) ?? '',
+    ...(w.ai && { ai: true }),
   }
 }
 

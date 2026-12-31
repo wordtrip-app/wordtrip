@@ -456,6 +456,20 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   tem id `ex:<id>`. A palavra completa fica **pronta**; ela só é estudada dentro de um baralho
   (abaixo). Dá km e estatística, mas não libera chefões.
   O título da tela tem ⓘ com o resumo.
+- **🧠 Completar com IA** (só no curso de inglês; regras em `src/aicards/`, telas em `components/AiCards.tsx`): o
+  app escreve um pedido (`aiRequest`) com até 30 palavras (`AI_WORDS_MAX`), cada uma com a frase onde apareceu, no nível do
+  trecho mais adiantado do aluno (`LEVEL_RULES`: tamanho das frases, tempos verbais e vocabulário de A1 a B2) e no sotaque dele.
+  O aluno copia, cola na IA que já usa, copia a resposta e toca em **Colar resposta** (se o aparelho não deixar, abre um
+  campo; arquivo .txt é a segunda opção). `readAiAnswer` lê card por card, com texto em volta, resposta cortada ou card
+  quebrado, e deixa de fora, com o motivo, a palavra que não veio, sem tradução ou significado, sem lacuna que funcione
+  (o app acha a forma na frase, `blankIn`) ou com o significado que entrega a resposta. **Confira os cards**: lista com
+  tudo marcado, ✏️ abre o esqueleto do card, e **Pedir de novo só estas N** copia um pedido com as que falharam, sem perder
+  as boas. Sem frase, a IA manda até 2 significados e o aluno escolhe. A frase do aluno continua a 1ª; as da IA são a 2ª e
+  a 3ª; a IPA do app e as formas dos verbos vencem as da IA. Nada é salvo antes de **✔ Guardar**. O card fica com
+  `custom.ai` e mostra "🧠 feito com IA" em Mais sobre a palavra (vai junto no baralho compartilhado). Entradas: em 📥
+  Completar palavras (`/diario/ia`, que usa o dicionário offline para achar a forma básica; as da rota e as com rascunho ficam para
+  completar à mão) e no 🛣️ Passeio (as marcadas que o aluno ainda não editou; copiar o pedido já salva o rascunho, para nada
+  se perder se o celular fechar o app). O ⓘ diz em quais IAs foi testado, sem garantia.
 - **🎴 Montar baralho** (`/diario/baralho/novo`, `DeckBuilder`; regras em `src/deck/`): de 10 a 30
   palavras prontas fora de baralho (`looseEntries`), com atalhos Todas/nenhuma, 10 mais antigas e
   10 mais recentes, ✏️ para editar a palavra (volta à tela), nome até 40 letras (em branco =

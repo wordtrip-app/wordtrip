@@ -21,7 +21,7 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/revisitar/:phaseId` | Revisit | página da cidade: 🏙️ Visitar (atual ou aberta para estudo) ou 🗺️ Revisitar (vencida); foto da cidade e nº no topo, treinar as palavras já estudadas, chefão com retrato (cinza até vencer), metas, enfrentar ou refazer |
 | `/personagens` | Characters | (modo desenvolvedor) 👥 Conhecer: grade dos viajantes e pets, janela com curiosidade |
 | `/personagens/escolher` | CharactersPick | (modo desenvolvedor) 🎮 Escolher motorista, copiloto e pets: barra fixa + carrossel |
-| `/diario`, `/diario/completar/:id`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
+| `/diario`, `/diario/completar/:id`, `/diario/ia`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, JournalAi, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
 | `/loja`, `/loja/:slug`, `/bagageiro` | Shop, PackScreen, Luggage | peça `shop` |

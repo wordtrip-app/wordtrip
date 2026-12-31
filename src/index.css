@@ -1427,6 +1427,17 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .trip-lacking.warning { color: var(--red); }
 .trip-word-line .button.small { flex: none; }
 .trip-word-hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ai-button { width: 100%; margin-top: 10px; border-color: var(--primary); font-weight: 600; }
+.ai-steps { list-style: none; counter-reset: ai; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ai-steps > li { counter-increment: ai; }
+.ai-steps > li > strong::before { content: counter(ai) ". "; color: var(--primary); }
+.ai-steps button { width: 100%; }
+.ai-steps textarea { width: 100%; }
+.ai-files summary { cursor: pointer; min-height: 36px; }
+.ai-problems { border-color: var(--yellow); }
+.ai-problems ul { margin: 6px 0; padding-left: 18px; }
+.ai-meanings, .ai-sentences { margin-left: 26px; text-align: left; }
+.ai-sentences p { margin: 6px 0 0; }
 .trip-text summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .trip-group { margin: 8px 0 14px; }
 .trip-group .row { margin-top: 6px; }
