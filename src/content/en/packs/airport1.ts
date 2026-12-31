@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const airport1Pack: PackSource = {
   id: 'en:pack:airport-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '🛄',
   theme: 'Aeroporto 1',
   title: 'Embarque',

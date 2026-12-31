@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const police2Pack: PackSource = {
   id: 'en:pack:police-2',
   shelf: 'premium',
-  devOnly: true,
   icon: '🪶',
   theme: 'Polícia 2',
   title: 'Tribunal',

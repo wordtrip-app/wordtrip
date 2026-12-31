@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const mind2Pack: PackSource = {
   id: 'en:pack:mind-2',
   shelf: 'special',
-  devOnly: true,
   icon: '🫂',
   theme: 'Mente 2',
   title: 'Saúde mental',

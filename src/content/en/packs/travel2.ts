@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const travel2Pack: PackSource = {
   id: 'en:pack:travel-2',
   shelf: 'daily',
-  devOnly: true,
   icon: '🛌',
   theme: 'Viagem 2',
   title: 'Hospedagem',

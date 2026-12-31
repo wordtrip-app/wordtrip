@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const history1Pack: PackSource = {
   id: 'en:pack:history-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🏰',
   theme: 'História 1',
   title: 'Reinos e impérios',

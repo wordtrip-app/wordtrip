@@ -8,7 +8,6 @@ import { passage } from './helpers.ts'
 export const bible5Pack: PackSource = {
   id: 'en:pack:bible-5',
   shelf: 'premium',
-  devOnly: true,
   icon: '✒️',
   theme: 'Bíblia 5',
   title: 'Instruções e o futuro',

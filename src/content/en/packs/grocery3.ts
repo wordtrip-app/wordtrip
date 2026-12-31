@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const grocery3Pack: PackSource = {
   id: 'en:pack:grocery-3',
   shelf: 'special',
-  devOnly: true,
   icon: '🧾',
   theme: 'Mercado 3',
   title: 'Caixa',

@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const street1Pack: PackSource = {
   id: 'en:pack:street-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🛹',
   theme: 'Gírias 1',
   title: 'Fala rápida',

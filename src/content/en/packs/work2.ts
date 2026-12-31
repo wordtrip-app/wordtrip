@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const work2Pack: PackSource = {
   id: 'en:pack:work-2',
   shelf: 'special',
-  devOnly: true,
   icon: '👔',
   theme: 'Trabalho 2',
   title: 'Carreira',

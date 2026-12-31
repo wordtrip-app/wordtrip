@@ -25,7 +25,7 @@ atual e precisa andar junto com ele.
 | [docs/11-espanhol.md](docs/11-espanhol.md) | Curso de espanhol: regras aprovadas, troca de idioma, conteúdo, resposta com acento, o que falta |
 | [docs/12-frances.md](docs/12-frances.md) | Curso de francês: regras aprovadas, roteiro, conteúdo, resposta digitada, o que falta |
 | [docs/13-italiano.md](docs/13-italiano.md) | Curso de italiano: regras aprovadas, roteiro, conteúdo, resposta digitada, o que falta |
-| [docs/15-roteiro-britanico.md](docs/15-roteiro-britanico.md) | Segundo roteiro do inglês (até Londres): progresso compartilhado, visto, grafia, conteúdo, o que falta |
+| [docs/15-roteiro-britanico.md](docs/15-roteiro-britanico.md) | Segundo roteiro do inglês (até Londres): progresso compartilhado, visto, grafia, conteúdo |
 | [docs/14-estilo-das-imagens.md](docs/14-estilo-das-imagens.md) | Estilo dos desenhos (todos os idiomas), blocos dos prompts e nomes dos arquivos |
 | [docs/10-proximos-passos.md](docs/10-proximos-passos.md) | O que ainda não foi feito: aprovados aguardando ordem, ideias, pendências e limitações |
 

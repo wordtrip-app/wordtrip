@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const home2Pack: PackSource = {
   id: 'en:pack:home-2',
   shelf: 'special',
-  devOnly: true,
   icon: '🔨',
   theme: 'Casa 2',
   title: 'Ferramentas',

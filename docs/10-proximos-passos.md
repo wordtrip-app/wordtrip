@@ -8,15 +8,12 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 
 ## Rota principal (mapa)
 
-- ⏸️ **🗺️ Mapa ilustrado: sair do modo desenvolvedor** depois dos últimos retoques (todas as
-  imagens já estão prontas). Ao liberar: trocar
-  `RELEASED` para `true` em `src/release.ts` (só o inglês, nos dois roteiros; espanhol, francês e italiano seguem no modo
-  desenvolvedor, com o simulador), pôr a novidade em `game/news.ts` e tirar destes docs os "modo desenvolvedor até o mapa sair". Junto com o mapa saem do modo
-  desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
-  cartões-postais com imagem, capas das páginas da Autoescola, do Painel, do Diário, do Dicionário, do Dashboard e dos Ajustes), os pacotes e baralhos
-  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2, todos já com imagem e explicados no manual do app), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
-
-- ✅ **🎡 Roteiro britânico, etapa 6:** a liberação para todos. O que falta está no fim de [15-roteiro-britanico.md](15-roteiro-britanico.md).
+- ⏸️ **Liberar o espanhol, o francês e o italiano:** só com ordem, quando as imagens de cada um estiverem prontas. É preciso
+  tirar a trava em `src/language.ts`, mostrar a troca de idioma em Ajustes para todos, tirar o `devOnly` dos pacotes do idioma
+  e pôr a novidade em `game/news.ts`.
+- 💭 **💬 Explicação nas versões britânicas de Escola 2, Feriados 2 e Política 1:** 71 palavras próprias desses pacotes ainda não têm.
+- 💭 **Limpar o visual antigo do código:** com a liberação do inglês confirmada no uso, tirar `release.ts` e o que só servia ao
+  visual de antes (mapa só em lista, ímãs, emojis no lugar das imagens).
 
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
   marco de km (ex.: 10.000) = carta rara do "Who am I?" com um lugar da cidade de partida.
@@ -33,7 +30,7 @@ Plano aprovado em 13/12. Regras: 30 palavras por frequência; tema grande em at�
 nível uma prateleira acima do anterior; nenhuma palavra repete a rota ou outro pacote (teste);
 nível "Expressões" (idiomáticas do tema) fica uma prateleira acima do vocabulário do tema.
 Lotes de 2 a 4 pacotes por PR. Feitos: os 7 Básicos originais, Saúde 1 a 4, Esportes 2 a 4, Música 2 e 3, Família 2, Namoro 2, Animais selvagens, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2. Com eles a lojinha está completa.
-Desde 22/12 todo pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai junto com o mapa ilustrado, com as imagens prontas.
+Pacote novo nasce só no modo desenvolvedor (`devOnly`) e sai com as imagens prontas e a ordem de liberar.
 
 | Tema | 🧃 Básicos | 🥨 Do dia a dia | ☕ Especiais | 🎁 Premium |
 |---|---|---|---|---|

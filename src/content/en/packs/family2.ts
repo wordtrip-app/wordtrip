@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const family2Pack: PackSource = {
   id: 'en:pack:family-2',
   shelf: 'daily',
-  devOnly: true,
   icon: '👪',
   theme: 'Família 2',
   title: 'Parentes e fases da vida',

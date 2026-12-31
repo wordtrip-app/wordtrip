@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const environment1Pack: PackSource = {
   id: 'en:pack:environment-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🍃',
   theme: 'Ambiente 1',
   title: 'Meio ambiente',

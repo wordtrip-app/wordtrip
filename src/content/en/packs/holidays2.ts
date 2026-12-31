@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const holidays2Pack: PackSource = {
   id: 'en:pack:holidays-2',
   shelf: 'special',
-  devOnly: true,
   icon: '🦃',
   theme: 'Feriados 2',
   title: 'Feriados dos EUA',

@@ -86,6 +86,11 @@ for (const [id, explanation] of Object.entries(course.explanations ?? {})) {
   if (!s) throw new Error(`Explicação: ${id} is not a card`)
   s.explanation = explanation
 }
+// The words that only the other trip has keep theirs, when they come up in the reviews here.
+for (const [id, explanation] of Object.entries(course.otherTrip?.explanations ?? {})) {
+  const s = senseById.get(id)
+  if (s && !s.explanation) s.explanation = explanation
+}
 
 /** The Palavras-coringa challenge a sense belongs to, if any. */
 export function getWildcardOfSense(id: string): WildcardChallenge | undefined {

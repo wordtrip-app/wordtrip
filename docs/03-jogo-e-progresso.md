@@ -4,7 +4,7 @@ Código principal: `src/game/` (km, progress, boss, bossBonus, attempts, examGua
 placement, shop, vacation, stats, reports, testStats, cheers, trailBosses), `src/shop/store.ts`.
 As funções de `src/game/` são puras (sem banco) e testadas.
 
-> O inglês tem dois roteiros com o mesmo progresso (só no modo desenvolvedor): o que muda está em
+> O inglês tem dois roteiros com o mesmo progresso: o que muda está em
 > [15-roteiro-britanico.md](15-roteiro-britanico.md).
 
 ## Km, combustível e nível
@@ -106,7 +106,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
     com uma casa decimal e a nota final com a medalha. Tentativas antigas (só a conversa) mantêm a nota.
 - **A conversa:** com o personagem, sorteada entre 2 ou mais
   (`bossTalks`), com 8+ falas do viajante (no B2, 10+ e com opinião e argumento). Falas de escolher e lacunas para digitar; lacuna cuja
-  palavra ainda não tem card vira de escolher (`choiceForUnstudied`). No modo desenvolvedor, os balões
+  palavra ainda não tem card vira de escolher (`choiceForUnstudied`). Os balões
   mostram o rosto do viajante e o retrato do chefão no lugar dos emojis, sempre coloridos na conversa
   (fora dela, o retrato fica cinza até ser vencido). O resultado de toda prova de chefão traz o retrato ao
   lado do título (`ResultTitle`): colorido na vitória, cinza na derrota. Vencendo, o botão 📮 Ver nos meus
@@ -152,7 +152,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 - **50 perguntas escritas** (`CUSTOMS_QUESTIONS`), sorteadas entre as palavras já estudadas de
   todas as cidades do trecho, sem tradução e sem dica, nos quatro níveis (no B1 e no B2 o chefão
   da última cidade continua sendo a conversa; a Aduana é escrita). Personagem: o fiscal do trecho
-  (`CUSTOMS_OFFICERS` em `stories.ts`), com 🛂 ou, no modo desenvolvedor, o retrato (cinza até passar).
+  (`CUSTOMS_OFFICERS` em `stories.ts`), com o retrato (cinza até passar).
 - Mesmas regras do chefão: 70%, revanche na hora e espera de 24 h depois de 2 derrotas seguidas,
   começou valeu, erros voltam para revisão, refazer depois de vencer sem prêmio.
 - **Passando:** +200 ⛽, o upgrade do motorhome do trecho e a 1ª cidade do próximo trecho abre (com 🏆 em todas as
@@ -165,7 +165,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
 
 - Caixa própria no mapa, fora dos retráteis dos trechos, logo abaixo do Trecho 4 (`FinalStop`):
   🔒 até passar na 🛂 Aduana do B2; depois, a bandeira dos EUA (SVG, `Flag` "US"). Personagem: o
-  Tio Sam (`FINAL_BOSS` em `stories.ts`), também com a bandeira (na tela da prova, no modo desenvolvedor, o retrato dele). O troféu continua 🏆. Rota
+  Tio Sam (`FINAL_BOSS` em `stories.ts`), também com a bandeira (na tela da prova, o retrato dele). O troféu continua 🏆. Rota
   `/chefao-final`.
 - **2 rounds** de 100 perguntas escritas, sem tradução e sem dica: Round 1 = 50 palavras do A1 +
   50 do A2; Round 2 = 50 do B1 + 50 do B2, misturadas na ordem. Ids `final:1` e `final:2`.
@@ -322,11 +322,8 @@ dentro do grupo, a ordem em que os motivos são montados.
   nenhum nível desce de prateleira. Tema grande vira **níveis** (até 4, do mais frequente ao menos
   frequente), cada nível uma prateleira acima do anterior (ex.: Saúde 1 nos Básicos, Saúde 2 no
   Dia a dia). Palavra de pacote nunca repete uma palavra da rota nem de outro pacote.
-- **Pacote em preparo (`devOnly`):** pacote novo nasce só no **modo desenvolvedor** e é liberado
-  junto com o mapa ilustrado, quando as imagens dele estiverem na pasta. Hoje: Música 2 e 3,
-  Família 2, Namoro 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2,
-  Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Gírias 1 e 2, Viagem 1 a 3, Chat 1,
-  Cinema 1, Política 1, Ciência 1, Comida 1, Noite 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1, os 4 baralhos de Países, os 2 de Capitais e o Literatura 2. Fora do modo desenvolvedor ele não aparece na
+- **Pacote em preparo (`devOnly`):** pacote novo nasce só no **modo desenvolvedor**, até ter
+  as imagens e a ordem de liberar. No inglês não há nenhum hoje; os do espanhol, do francês e do italiano saem com o idioma. Fora do modo desenvolvedor ele não aparece na
   prateleira, não conta na 💎 Platina, no 💯 nem nas contagens de conteúdo (`releasedPacks`,
   `releasedShopDecks`); quem já comprou continua com ele no Bagageiro.
 - **Bíblia 1 a 5** (`packs/bible1.ts` a `bible5.ts`, ids `en:pack:bible-1` a `-5`): 30 cards de
@@ -366,11 +363,10 @@ dentro do grupo, a ordem em que os motivos são montados.
   fala em "amarelas ou verdes" sem repetir os emojis do semáforo e, na tela do chefão, diz o que
   falta (`missingGoals`).
 - Pacote comprado: palavras entram na repetição espaçada com selo 🏪 (km de "demais"); mini chefão
-  dá um **ímã de geladeira** (souvenir) colado no motorhome. No modo desenvolvedor (sai junto com o
-  mapa ilustrado), cada pacote tem imagem (`public/mapa/v2/pacotes/<id>.webp` e `<id>-chefao.webp`; Escola 2, Feriados 2 e Política 1 têm uma por idioma, `COURSE_PACKS`,
+  dá um **✉️ selo** colado no motorhome. Cada pacote tem imagem (`public/mapa/v2/pacotes/<id>.webp` e `<id>-chefao.webp`; Escola 2, Feriados 2 e Política 1 têm uma por idioma, `COURSE_PACKS`,
   `PackPicture.tsx`): círculo cinza na prateleira, colorido no Bagageiro e com borda verde depois do
   mini chefão; a tela do pacote mostra o círculo ao lado do nome e o retrato do mini chefão (cinza até
-  vencer; tocar amplia); o prêmio vira o **✉️ selo** do pacote, com carimbo azul e a data da vitória; a tela de vitória mostra o
+  vencer; tocar amplia); o selo tem carimbo azul e a data da vitória; a tela de vitória mostra o
   selo e o botão que abre os ✉️ Selos no Roteiro. Os baralhos do Who am I? vendidos na
   lojinha (Países 1 a 4, Capitais 1 e 2, Literatura 2) também têm círculo (`public/mapa/v2/baralhos/`, lista `DECK_PICTURES`), com borda verde quando têm medalha; a página do Who am I? mostra o mesmo círculo no lugar do emoji, nos 6 baralhos do jogo e nos da lojinha (cinza enquanto fechado). Pacote ainda sem desenho (fora de
   `PACK_PICTURES`, que um teste confere com a pasta) fica só com o emoji: sem círculo, retrato = emoji
@@ -415,7 +411,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 As duas últimas coroas da viagem, em retráteis próprios do Dashboard. Ambas leem só as provas
 salvas (`crownTests`): 80 chefões das cidades, 4 Aduanas, os 2 rounds do Chefão Final, a CNH, os
 chefões das trilhas (`TRAIL_BOSSES`, sem os desafios "em breve"; inclui os das 🃏 Palavras-coringa), os baralhos do 🕵️ Who am I? que já têm cartas (placar = soma
-das melhores marcas, sobre 300; os baralhos de Países da lojinha também, quando saírem do modo desenvolvedor) e os mini chefões dos pacotes da lojinha (só os liberados, sem `devOnly`; no modo desenvolvedor contam todos os pacotes e baralhos). Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
+das melhores marcas, sobre 300; os baralhos da lojinha também) e os mini chefões dos pacotes da lojinha (só os liberados, sem `devOnly`; no modo desenvolvedor contam todos os pacotes e baralhos). Nivelamento, Oficina e Zé Ferrugem ficam fora das duas.
 
 - **💎 Platina:** ouro (70% ou mais) em todas as provas, contadas por tipo
   (`platinumGroups`): chefões das cidades, Aduanas, Chefão Final (os 2 rounds valem 1, o 🏆),

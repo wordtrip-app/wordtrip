@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const travel3Pack: PackSource = {
   id: 'en:pack:travel-3',
   shelf: 'special',
-  devOnly: true,
   icon: '🎟️',
   theme: 'Viagem 3',
   title: 'Passeios',

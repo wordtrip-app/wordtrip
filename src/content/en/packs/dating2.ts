@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const dating2Pack: PackSource = {
   id: 'en:pack:dating-2',
   shelf: 'daily',
-  devOnly: true,
   icon: '💑',
   theme: 'Namoro 2',
   title: 'Expressões do amor',

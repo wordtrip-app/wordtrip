@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
+import { useDevMode } from '../dev.ts'
 import { useNewLook } from '../release.ts'
 import { COURSE, GUESS_GAME, isBritish, isEnglish } from '../language.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
@@ -17,7 +18,7 @@ const placeOf = (leg: string) => (/^D([ao]s?|e) /.test(leg) ? leg.charAt(0).toLo
 
 export default function About({ onStart }: { onStart?: () => void }) {
   const newLook = useNewLook()
-  const s = contentStats(newLook)
+  const s = contentStats(useDevMode())
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)

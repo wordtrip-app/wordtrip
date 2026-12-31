@@ -15,12 +15,12 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | Rota | Tela | Observação |
 |---|---|---|
 | `/estudar?tipo=…` | Study | sessões (ver docs/02); params `cidade`, `pacote`, `desvio` |
-| `/chefao/:phaseId` | Boss | chefão da cidade (no modo desenvolvedor, retrato redondo, cinza até vencer, tocar mostra inteiro) |
+| `/chefao/:phaseId` | Boss | chefão da cidade (retrato redondo, cinza até vencer, tocar mostra inteiro) |
 | `/aduana/:cefr` | Customs | 🛂 Aduana, a prova do trecho (`/aduana/A1` etc.) |
 | `/chefao-final` | FinalBoss | 🏆 Chefão Final: os 2 rounds, a pausa na metade e o resultado do round |
 | `/revisitar/:phaseId` | Revisit | página da cidade: 🏙️ Visitar (atual ou aberta para estudo) ou 🗺️ Revisitar (vencida); foto da cidade e nº no topo, treinar as palavras já estudadas, chefão com retrato (cinza até vencer), metas, enfrentar ou refazer |
-| `/personagens` | Characters | (modo desenvolvedor) 👥 Conhecer: grade dos viajantes e pets, janela com curiosidade |
-| `/personagens/escolher` | CharactersPick | (modo desenvolvedor) 🎮 Escolher motorista, copiloto e pets: barra fixa + carrossel |
+| `/personagens` | Characters | 👥 Conhecer: grade dos viajantes e pets, janela com curiosidade |
+| `/personagens/escolher` | CharactersPick | 🎮 Escolher motorista, copiloto e pets: barra fixa + carrossel |
 | `/diario`, `/diario/completar/:id`, `/diario/ia`, `/diario/passeio/novo`, `/diario/passeio/:id`, `/diario/desvio/:id` | Journal, ExplorerForm, JournalAi, TripNew, DetourView | `passeio/:id` = próximo baralho das 📋 Sobras ou rascunho; `desvio/novo` redireciona para `passeio/novo`; `desvio/:id` só para desvios antigos |
 | `/painel` | Dashboard | |
 | `/garagem` | Garage | peças do painel |
@@ -28,8 +28,8 @@ para voltar, recarregar ou 🧹 Atualizar o app) e a barra continua funcionando 
 | `/caravana`, `/duelo`, `/duelo/novo` | Caravan, Duel | |
 | `/dicionario`, `/dicionario/:word` | Dictionary | palavra com IPA (sotaque de Ajustes) e 🔊 + 2ª velocidade na mesma linha; sentidos da rota/lojinha com semáforo, ☆, 🚨, tradução da definição e estatística (docs/04); sentidos do WordNet; ⓘ no título. Aberta também pelas 🧗 Palavras mais difíceis |
 | `/numeros`, `/direcoes`, `/coringas`, `/ipa`, `/gramatica`, `/gramatica/livre`, `/ditado`, `/ditado/livre` | trilhas | |
-| `/who-am-i` | WhoAmI | 🕵️ Who am I?: baralhos e rodada (`?baralho=places`; no modo desenvolvedor abre a página do baralho e a rodada vem com `&jogar=1`) |
-| `/baralho/:id` | ShopDeckRound | rodada de um baralho do Who am I? comprado na lojinha (Países), sem a trava da peça (no modo desenvolvedor, a página do baralho; rodada em `?jogar=1`) |
+| `/who-am-i` | WhoAmI | 🕵️ Who am I?: baralhos e rodada (`?baralho=places`; abre a página do baralho e a rodada vem com `&jogar=1`) |
+| `/baralho/:id` | ShopDeckRound | rodada de um baralho do Who am I? comprado na lojinha (Países), sem a trava da peça (a página do baralho; rodada em `?jogar=1`) |
 | `/oficina`, `/oficina/rival`, `/oficina/ancoras` | Workshop, Rival, Anchors | peça `workshop` |
 | `/favoritos`, `/card/:id` | Favorites, CardView | card só para consulta |
 | `/funilaria`, `/funilaria/:id` | Bodyshop, BodyshopEdit | 🖌️ Funilaria (docs/04): busca, 📌 Para personalizar e ✅ Personalizadas; edição do card (aberta pela lista, pela busca ou pelo 🖌️ do card) |
@@ -55,7 +55,7 @@ O nome do viajante e o do pet são opcionais: em branco, valem os nomes padrão 
 desenhado tem o seu; no cadastro só com emojis, o cachorro é Caramelo e o gato, Mia; `game/traveler.ts`), e
 Ajustes também volta ao padrão se o campo ficar vazio.
 
-**Viajantes desenhados** (modo desenvolvedor até o mapa sair): no cadastro, o passo "Quem vai na
+**Viajantes desenhados:** no cadastro, o passo "Quem vai na
 viagem?" usa o mesmo seletor do 🎮 Escolher (`TeamPicker` em `screens/Characters.tsx`: barra
 Motorista | Copiloto | Pet 1 | Pet 2 e carrossel; cabe na tela do celular sem rolar; a equipe só é
 salva no fim do cadastro), seguido dos nomes opcionais do copiloto, do Pet 1 e do Pet 2 (só os
@@ -108,11 +108,9 @@ dois circulinhos no lugar dos emojis.
 
 ## Início (`Home`), de cima para baixo
 
-1. Cabeçalho com **capa**: a imagem da viagem (`src/assets/cover.webp`, 1200×655, ~80 KB) de
+1. Cabeçalho com **capa**: a imagem da viagem, a do idioma e do roteiro (`v2/<idioma>/capa.webp`) de
    ponta a ponta, 150 px de altura, cantos de baixo arredondados. Sobre o céu, em pílulas quase
-   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação (com 🚐;
-   no modo desenvolvedor, só o nome); no canto de baixo, as pílulas "🗺️ Ver no mapa" (só com cidade
-   atual, fora do modo desenvolvedor) e "ℹ️ Sobre". Embaixo, a
+   transparentes, "Fase N · Cidade" (na fila da Aduana: "🛂 Aduana do trecho A1") e a saudação, só com o nome; no canto, o botão ℹ️ Sobre. Embaixo, a
    frase do motorhome e os números da viagem em **4 blocos de mesma largura, sempre numa linha**
    (ícone ao lado do número, unidade embaixo; tocar abre o ⓘ): 🎓 trecho (ou CNH), 🛣️ km (com
    ponto do milhar), ⛽ e 📈 nível. Número longo encolhe a letra até caber (`OneLine`). O Início
@@ -146,7 +144,7 @@ dois circulinhos no lugar dos emojis.
    aluno. A linha "Segure um botão para mudar a ordem" some depois da primeira mudança; o ⓘ do bloco continua
    explicando. A janela
    dos blocos no mapa ilustrado segue a mesma ordem.
-   No modo desenvolvedor, o Painel (aqui e na janela do mapa) tem também 📋 Roteiro (`ROTEIRO`), um
+   O Painel (aqui e na janela do mapa) tem também 📋 Roteiro (`ROTEIRO`), um
    atalho depois dos botões abertos; as setas ‹ › não passam por ele.
    O Painel termina com a linha "N de M peças instaladas · Próxima: … · Ver a 🎛️ Garagem ›". A
    peça aberta por 🎫 voucher conta como instalada e sai da "Próxima"; na Aduana e no 📢 Quadro ela
@@ -161,14 +159,13 @@ dois circulinhos no lugar dos emojis.
   fechada" e cidades com cadeado.
 - Os 4 trechos são **retráteis**; o trecho atual começa aberto. Cada cidade também é retrátil
   (nome, estado com bandeira, ponto turístico); a **atual vem aberta e a tela rola até ela**.
-- Cidade: no modo desenvolvedor (até o mapa ilustrado ser liberado; fora dele, o ícone da cidade e
-  🔒), a bolinha mostra o cartão-postal da cidade com a regra do mapa ilustrado (colorido quando
+- Cidade: a bolinha mostra o cartão-postal da cidade com a regra do mapa ilustrado (colorido quando
   alcançada ou aberta para estudo, cinza com 🔒 nas próximas, só 🔒 nas distantes; tocar abre só a
   imagem no meio da tela, em cinza quando a bolinha está cinza), km estimados, contagem 🔴🟡🟢, % para o
   chefão, nome do chefão, ⓘ com a curiosidade (PT/EN; some nas cidades 🔒, a mesma regra do mapa
   ilustrado), prévia de temas e palavras e texto de chegada (2 linhas + "… mais"), campo
   "🎁 Definir uma recompensa" (cidade atual), "🏙️ Visitar a cidade" (atual e abertas para
-  estudo; só no modo desenvolvedor por enquanto), 🏆 com a melhor nota e "🗺️ Revisitar a cidade" (vencidas). Cidades sem conteúdo aparecem "em preparação".
+  estudo), 🏆 com a melhor nota e "🗺️ Revisitar a cidade" (vencidas). Cidades sem conteúdo aparecem "em preparação".
 - Cidades abertas para estudo à frente do motorhome (`early`, docs/03) vêm abertas, com
   "📖 Aberta para estudo…" e o semáforo (sem botão de chefão); a 1ª trancada depois delas diz o que
   a abre ("🔒 Abre para estudo quando…").
@@ -183,15 +180,14 @@ dois circulinhos no lugar dos emojis.
   e nota e o botão 🏆 Enfrentar o Chefão Final; com o 🏆, "🗝️ Chave das Américas no Mural" e
   🔁 Refazer os rounds. Round pausado mostra "⏸️ pausado em 50 de 100" e o botão vira ▶️ Continuar o Round N (também no
   modo desenvolvedor, onde todos os rounds ficam abertos).
-- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; no modo desenvolvedor, cada um com a
-  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com ‹ anterior / próximo › e 📤 Compartilhar) e 🧲 ímãs de
-  geladeira (no modo desenvolvedor, **✉️ Selos**: a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com ‹ anterior / próximo ›, 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão
-  da lojinha e 🏆 Mural de conquistas (retrátil, por mês). No modo desenvolvedor, o Mural mostra as conquistas como selos, 3 por linha:
+- Fim: card do motorhome (nome, upgrades), 📮 cartões-postais (retráteis por mês; cada um com a
+  imagem da cidade de um lado e o verso com o carimbo WORDTRIP e a data da 1ª vitória; tocar amplia, com ‹ anterior / próximo › e 📤 Compartilhar) e **✉️ Selos** (a imagem do pacote com borda serrilhada, carimbo azul com a data e o nome embaixo; tocar amplia, com ‹ anterior / próximo ›, 📤 Compartilhar e um botão para a página do pacote), os dois retráteis fechados com a contagem no título (abertos quando a tela de vitória manda para lá, `RoteiroTarget`), botão
+  da lojinha e 🏆 Mural de conquistas (retrátil, por mês). O Mural mostra as conquistas como selos, 3 por linha:
   imagem, carimbo vinho com a origem (trilha ou cidade) e a data, e o nome embaixo; tocar amplia, com ‹ anterior / próximo › e 📤. A recompensa pessoal é um presente: o
-  app escreve o texto na placa (só na imagem grande e na de compartilhar) e o carimbo sobe para não cobrir a placa. Fora dele, é uma lista de texto. No modo desenvolvedor, entre os postais e os selos,
+  app escreve o texto na placa (só na imagem grande e na de compartilhar) e o carimbo sobe para não cobrir a placa. Entre os postais e os selos,
   o retrátil **📸 Álbum da viagem (N de 9)**, descrito abaixo.
 
-**📸 Álbum da viagem** (modo desenvolvedor até o mapa sair; `game/album.ts`, `components/Album.tsx`,
+**📸 Álbum da viagem** (`game/album.ts`, `components/Album.tsx`,
 cenários em `public/mapa/v2/album/<id>.webp`, 3:4, sem pessoas): 9 fotos da equipe (motorista,
 copiloto, Pet 1 e Pet 2, os que estiverem escolhidos) em lugares marcantes. Cada foto é tirada ao
 vencer o chefão da cidade dela: Rio de Janeiro (3), Foz do Iguaçu (12), Santiago (16), Machu Picchu
@@ -320,7 +316,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 
 ## Ajustes (blocos retráteis)
 
-🚐 Viajante e motorhome · 🧭 Roteiro da viagem (só no inglês e no visual novo: 🗽 Américas | 🎡 Mundo britânico, com o cartão do 🛂 visto quando houver) · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
+🚐 Viajante e motorhome · 🧭 Roteiro da viagem (só no inglês: 🗽 Américas | 🎡 Mundo britânico, com o cartão do 🛂 visto quando houver) · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (no italiano, sem a escolha de sotaque: "Aparência, voz e sons"; tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro da viagem (ficha da viagem; Google Drive, com "Progressos juntados" ou "Achei outra viagem no seu Drive" quando for o caso; Cópias da viagem; arquivo de seguro; lembretes;
@@ -332,12 +328,12 @@ graça. No cartão dele ficam 🗣️ Idioma da viagem (Inglês | Espanhol | Fra
 outro idioma, que na primeira vez abre o cadastro). No mesmo cartão, **👁️ Ver como todos vão ver**
 mantém o visual novo e o perfil de teste, mas devolve as travas, os preços e as provas normais (some com os botões 🛠️). No inglês, o cadastro pergunta **Para onde você vai?** ([15-roteiro-britanico.md](15-roteiro-britanico.md)).
 
-## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
+## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`)
 
-Faz parte do **visual novo** (`src/release.ts`): enquanto ele não é liberado, só aparece no modo desenvolvedor, e fora dele a rota volta para Ajustes (`components/NewLookOnly.tsx`). O mesmo vale para tudo o que este manual marca como "modo desenvolvedor até o mapa sair".
-No modo desenvolvedor, o botão 🗺️ Mapa da barra de baixo abre esta página (o mapa ilustrado vira a
+Faz parte do **visual novo** (`src/release.ts`), liberado para todos com o inglês em 31/12/2026.
+O botão 🗺️ Mapa da barra de baixo abre esta página (o mapa ilustrado vira a
 página principal do mapa; o botão fica aceso também no Roteiro), e o topo desta página e da página
-🗺️ Mapa da jornada ganha duas abas (`components/MapTabs.tsx`, nomes provisórios): 🗺️ Mapa (o
+🗺️ Mapa da jornada ganha duas abas (`components/MapTabs.tsx`): 🗺️ Mapa (o
 ilustrado) e 📋 Roteiro (a lista atual), que passa a ser aberta por aqui.
 No Roteiro as abas ficam presas no topo ao rolar.
 Mapa da viagem em estilo de parque de diversões. A tela e as regras (`game/illustratedMap.ts`) são as mesmas em
@@ -369,7 +365,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
   (`BlockWindow`) com a capa do bloco no topo e todos os botões do bloco em círculos com o
   recorte da capa de cada página (os mesmos do Início; 🔒 em cinza, abre a espiada; nomes longos, como Habilitação e Porta-luvas, em letra menor para caber numa linha) e um botão
   para trocar de bloco.
-- **Capas das páginas** (modo desenvolvedor até o mapa sair): cada página da Autoescola e do Painel
+- **Capas das páginas:** cada página da Autoescola e do Painel
   ganha no topo uma capa ilustrada larga (3:1) e, logo abaixo, uma linha só com o bloco em letra
   menor e cinza e o nome curto da página ("🚗 Autoescola · 📝 Gramática ⓘ"). O título próprio da
   página (marcado `page-title`) some e o ⓘ dele vai para o fim dessa linha. Capa e linha ficam presas
@@ -389,7 +385,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
   **Ajustes** têm capa no mesmo padrão, com uma linha só com o nome da página, sem bloco nem ‹ › (`TAB_COVERS`). Arquivos: `components/PageCover.tsx`, imagens em
   `public/mapa/v2/capas/<nome>.webp` (iguais em todos os idiomas, sem veículo) e o recorte redondo `<nome>-c.webp`, lista em
   `components/pictures.ts` (capa recortada de novo ganha nome novo, `-v2`, e mantém o recorte
-  redondo original). No modo desenvolvedor, o 🚗 da Autoescola vira uma placa amarela 3D de
+  redondo original). O 🚗 da Autoescola é uma placa amarela 3D de
   bifurcação (`SchoolIcon`, `src/assets/school-sign-3d.webp`), no Início, no mapa e nas capas.
 - **Rota ondulada** entre as cidades (curvas que fogem dos monumentos; algumas desenhadas à mão),
   cheia no que já foi percorrido e pontilhada no resto, com a bolinha de cada cidade sempre
@@ -405,7 +401,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
   Depois disso, 🔒. Fiscal da aduana: cinza ao entrar no trecho, colorido ao chegar na aduana. Tio
   Sam: cinza a partir da 1ª cidade do B1, colorido depois da última aduana. A cada chefão vencido
   que tira imagens do cadeado, o 📢 Quadro de avisos mostra um 🎉 "Imagem nova no mapa" com as
-  cidades e chefões (só no modo desenvolvedor por enquanto; o aviso seguinte substitui o anterior).
+  cidades e chefões (o aviso seguinte substitui o anterior).
 - **Janela da cidade:** abre no topo (imagem inteira), com o cartão-postal, região e monumento,
   situação, 💡 Curiosidade (depois de chegar ou de abrir para estudo, como no roteiro), botões ‹ ›
   ao lado do nome para a cidade anterior e a seguinte, e o link 📋 Ver esta cidade no roteiro (abre o
@@ -416,7 +412,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
 - **Zoom** só com dois dedos, Ctrl + roda do mouse ou o gesto de pinça do touchpad (o mouse também
   arrasta). A roda sozinha rola como em qualquer página (o mapa e depois a página). Os alfinetes mantêm o
   tamanho e se afastam.
-- **🧪 Simular:** régua com as 85 provas do mapa, na ordem (80 cidades, 4 aduanas e o Chefão Final),
+- **🧪 Simular** (só no modo desenvolvedor, porque grava vitórias inventadas): régua com as 85 provas do mapa, na ordem (80 cidades, 4 aduanas e o Chefão Final),
   e um campo para digitar o número exato de chefões de cidade (no fim de um trecho, o botão 🛂 diz se a Aduana também foi vencida),
   para ver o app em qualquer ponto da viagem. Vale no app todo, até o ↺, mesmo trocando de tela ou
   recarregando: cadeados da Autoescola, do Painel e da Garagem, roteiro, álbum e 📢 Quadro de avisos
@@ -468,7 +464,7 @@ espanhol está em [11-espanhol.md](11-espanhol.md) e, no roteiro britânico, em 
   (`ShelfSummary`). Assim as prateleiras já aparecem ao abrir a página.
 - **Prateleiras da lojinha:** o ⓘ do título "🏪 Lojinha do posto" guarda o resumo da página, "📦 Cada
   pacote tem 30 palavras", a regra dos níveis e "📖 Ver no manual →" (tópico Lojinha). Cada pacote
-  ou baralho: círculo de 64 px com a imagem (modo desenvolvedor; fora dele, o emoji no lugar) e, ao
+  ou baralho: círculo de 64 px com a imagem e, ao
   lado, 3 linhas: tema e nível (menor, cinza), título (negrito) e subtítulo; embaixo, a descrição
   alinhada à esquerda com 2 linhas + mais/menos e os botões. Sem contagem de palavras ou cartas.
 - **Textos de apresentação e explicação** (topo das telas e dos blocos, 💡 Recomendado) usam

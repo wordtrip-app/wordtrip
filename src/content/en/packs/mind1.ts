@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const mind1Pack: PackSource = {
   id: 'en:pack:mind-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '😌',
   theme: 'Mente 1',
   title: 'Sentimentos e humor',

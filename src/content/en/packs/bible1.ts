@@ -8,7 +8,6 @@ import { passage } from './helpers.ts'
 export const bible1Pack: PackSource = {
   id: 'en:pack:bible-1',
   shelf: 'basic',
-  devOnly: true,
   icon: '🐟',
   theme: 'Bíblia 1',
   title: 'Jesus e o início da Igreja',

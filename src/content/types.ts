@@ -304,7 +304,7 @@ export interface PackSource {
   boss: { icon: string; name: string; about: string }
   senses: Sense[]
   /**
-   * Still being prepared (pictures, release with the illustrated map): only developer mode sees it on
+   * Still being prepared (waiting for its pictures, or for the release of its language): only developer mode sees it on
    * the shelf, and it stays out of the 💎/💯 totals and the content counts. Whoever bought it keeps it.
    */
   devOnly?: boolean

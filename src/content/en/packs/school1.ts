@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const school1Pack: PackSource = {
   id: 'en:pack:school-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '🖍️',
   theme: 'Escola 1',
   title: 'Sala de aula',
