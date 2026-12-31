@@ -20,10 +20,23 @@ const OWN_PICTURES = `${NEW_PICTURES}${LANGUAGE}/`
 const STOP_PICTURES = isEnglish ? byTrip(NEW_PICTURES, `${NEW_PICTURES}uk/`) : TRIP_PICTURES
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
+/**
+ * London stops of the 🎡 British trip that changed places after their pictures were on the phones: the file has a new name
+ * (the old one may be cached with another city), or null while the new city or boss isn't drawn.
+ */
+const MOVED: { cidades: Record<number, string | null>; chefoes: Record<number, string | null> } = isBritish
+  ? { cidades: { 75: null, 76: null, 77: null, 78: null, 79: '79-city' }, chefoes: { 75: null, 76: null, 77: '77-zed', 78: '78-valentina', 79: '79-alistair' } }
+  : { cidades: {}, chefoes: {} }
+
+const stopPicture = (folder: keyof typeof MOVED, n: number, drawn: readonly number[]): string | null => {
+  const file = n in MOVED[folder] ? MOVED[folder][n] : pad2(n)
+  return drawn.includes(n) && file ? `${STOP_PICTURES}${folder}/${file}.webp` : null
+}
+
 /** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
-export const cityPicture = (n: number): string | null => (CITY_PICTURES.includes(n) ? `${STOP_PICTURES}cidades/${pad2(n)}.webp` : null)
+export const cityPicture = (n: number): string | null => stopPicture('cidades', n, CITY_PICTURES)
 /** The boss's portrait of city n, or null while it isn't drawn. */
-export const bossPicture = (n: number): string | null => (BOSS_PICTURES.includes(n) ? `${STOP_PICTURES}chefoes/${pad2(n)}.webp` : null)
+export const bossPicture = (n: number): string | null => stopPicture('chefoes', n, BOSS_PICTURES)
 
 /** The portrait of a leg's customs officer, or null while it isn't drawn. */
 export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.includes(cefr) ? `${STOP_PICTURES}chefoes/aduana-${cefr.toLowerCase()}.webp` : null)

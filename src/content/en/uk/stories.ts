@@ -541,22 +541,22 @@ export const STORIES: Record<string, CityStory> = {
   'uk:b2:25': {
     boss: { name: 'Zed, o grafiteiro mascarado', icon: '🎨', about: 'Misterioso, nunca mostra o rosto. O mural atrás dele, por algum motivo, tem a sua cara.' },
     curiosity: {
-      pt: 'Shoreditch já era lugar de artistas em 1576: ali foi aberto um dos primeiros teatros de Londres, chamado simplesmente The Theatre.',
-      en: 'Shoreditch was already a place for artists in 1576: one of the first theatres in London opened there. It was simply called The Theatre.',
+      pt: 'A London Eye tem 32 cabines, uma para cada distrito de Londres. Mas a última tem o número 33: não existe cabine 13, por superstição.',
+      en: 'The London Eye has 32 capsules, one for each London borough. But the last one is number 33: there is no number 13, because people think it is unlucky.',
     },
   },
   'uk:b2:26': {
-    boss: { name: 'Senhor Bertie, do caixote dos discursos', icon: '📦', about: 'Orador incansável. Discute aqui desde 1961 e discorda do seu café da manhã.' },
+    boss: { name: 'Sargento Reginald, o guarda aposentado', icon: '💂', about: 'Nostálgico e meio doidinho. Aposentou-se da guarda há trinta anos, mas ninguém teve coragem de contar para o chapelão.' },
     curiosity: {
-      pt: "No canto dos oradores do Hyde Park, o Speakers' Corner, qualquer pessoa pode falar em público desde 1872. Karl Marx e George Orwell passaram por lá.",
-      en: 'At Speakers’ Corner in Hyde Park, anyone has been able to speak in public since 1872. Karl Marx and George Orwell both went there.',
+      pt: 'O lago em frente ao Palácio de Buckingham tem pelicanos desde 1664. Os primeiros foram um presente do embaixador da Rússia ao rei Carlos II.',
+      en: 'The lake in front of Buckingham Palace has had pelicans since 1664. The first ones were a present from the Russian ambassador to King Charles II.',
     },
   },
   'uk:b2:27': {
     boss: { name: 'Valentina Voss, a diva do musical', icon: '🎭', about: 'Dramática. Você chegou quatro segundos atrasado, e ela percebeu.' },
     curiosity: {
-      pt: 'A peça "A ratoeira", de Agatha Christie, está em cartaz em Londres desde 1952. No fim, os atores pedem ao público que não conte quem é o assassino.',
-      en: '"The Mousetrap", a play by Agatha Christie, has been on in London since 1952. At the end, the actors ask the audience not to tell anyone who the killer is.',
+      pt: 'Na cúpula da Catedral de St Paul fica a Galeria dos Sussurros: quem cochicha encostado na parede é ouvido do outro lado, a mais de trinta metros.',
+      en: 'Inside the dome of St Paul’s Cathedral is the Whispering Gallery: if you whisper against the wall, people can hear you on the other side, more than thirty metres away.',
     },
   },
   'uk:b2:28': {
@@ -567,7 +567,7 @@ export const STORIES: Record<string, CityStory> = {
     },
   },
   'uk:b2:29': {
-    boss: { name: 'Roxy, a apresentadora dos telões', icon: '🎤', about: 'Hiperativa e vaidosa. Você está ao vivo em três, dois, um.' },
+    boss: { name: 'Monty, o guarda do metrô', icon: '🦺', about: 'Rigoroso e orgulhoso da estação. Fala tudo como se fosse um aviso de alto-falante, e já viu que você está do lado errado da escada rolante.' },
     curiosity: {
       pt: 'O "circus" de Piccadilly Circus não tem nada a ver com palhaços: vem do latim e quer dizer círculo. O primeiro anúncio luminoso foi ligado ali em 1904 e vendia comida para bebês.',
       en: 'The "circus" in Piccadilly Circus has nothing to do with clowns: it comes from Latin and means circle. The first electric advert was switched on there in 1904, for a baby food.',

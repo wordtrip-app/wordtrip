@@ -37,6 +37,18 @@ describe('British trip', () => {
     expect(phases.map((p) => p.id)).toEqual(cities.filter((c) => c.available).map((c) => c.phaseId))
   })
 
+  it('keeps the ids of the London stops that changed places, with their words', () => {
+    expect(phases.slice(73).map((p) => [p.number, p.city, p.id, p.senses[0].id])).toEqual([
+      [74, 'Westminster', 'uk:b2:24', phases[73].senses[0].id],
+      [75, 'Palácio de Buckingham', 'uk:b2:26', 'en:meander:v:1'],
+      [76, 'Piccadilly Circus', 'uk:b2:29', 'en:flash:v:1'],
+      [77, 'London Eye', 'uk:b2:25', 'en:curate:v:1'],
+      [78, 'Catedral de St Paul', 'uk:b2:27', 'en:ad-lib:v:1'],
+      [79, 'City de Londres', 'uk:b2:28', phases[78].senses[0].id],
+      [80, 'Tower Bridge', 'uk:b2:30', phases[79].senses[0].id],
+    ])
+  })
+
   it('has 50 words in each city, none twice', () => {
     for (const p of phases) expect(p.senses, p.id).toHaveLength(50)
     expect(new Set(route.map((s) => s.id)).size).toBe(route.length)
