@@ -21,7 +21,7 @@ export default function Dictionary() {
   if (!dict)
     return (
       <section className="screen">
-        <h1>Dicionário <InfoIcon>
+        <h1 className="page-title">Dicionário <InfoIcon>
         Digite uma palavra para ver todos os sentidos dela. Durante o estudo, toque em qualquer palavra do card para abrir aqui.<br />
         Quando a palavra está nos seus cards: toque na ☆ para guardar um sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.
       </InfoIcon></h1>
@@ -39,7 +39,7 @@ export default function Dictionary() {
 
   return (
     <section className="screen">
-      <h1>Dicionário <InfoIcon>
+      <h1 className="page-title">Dicionário <InfoIcon>
         Digite uma palavra para ver todos os sentidos dela. Durante o estudo, toque em qualquer palavra do card para abrir aqui.<br />
         Quando a palavra está nos seus cards: toque na ☆ para guardar um sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.
       </InfoIcon></h1>

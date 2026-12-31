@@ -44,13 +44,14 @@ export const customsPicture = (cefr: Cefr): string | null => (CUSTOMS_PICTURES.i
 /** The portrait of the Final Boss, or null while it isn't drawn. */
 export const finalBossPicture = (): string | null => (FINAL_BOSS_PICTURE ? `${STOP_PICTURES}chefoes/${FINAL_BOSS_PICTURE}` : null)
 
-/** The cover picture of each Autoescola and Painel page (and of the two blocks), in public/mapa/v2/capas/: the same in every course, with no vehicle. */
+/** The cover picture of each Autoescola and Painel page (and of the two blocks) and of four pages of the tab bar, in public/mapa/v2/capas/: the same in every course, with no vehicle. */
 const COVERS: Record<string, string> = {
   school: 'autoescola', panel: 'painel-do-motorhome',
   license: 'habilitacao', grammar: 'gramatica', wildcards: 'coringas', numbers: 'numeros', directions: 'direcoes',
   dictation: 'ditado', ipa: 'ipa', whoami: 'who-am-i',
   reviews: 'revisoes', workshop: 'oficina', favorites: 'favoritos', bodyshop: 'funilaria', shop: 'lojinha',
   glovebox: 'porta-luvas', hotel: 'hotel', caravan: 'caravana', radio: 'radio', roteiro: 'roteiro',
+  journal: 'diario', dictionary: 'dicionario', dashboard: 'dashboard', settings: 'ajustes',
 }
 export const COVER_IDS = Object.keys(COVERS)
 const coverFile = (id: string) => `${NEW_PICTURES}capas/${COVERS[id]}`
