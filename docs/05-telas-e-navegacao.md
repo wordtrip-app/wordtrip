@@ -95,7 +95,7 @@ Pet 2 vão para as fotos da viagem. Dados: `TRAVELERS` (30) e `PET_BREEDS` (10, 
 em `game/traveler.ts`, com nome padrão e `about`; no perfil, `traveler`, `copilot`, `pet` +
 `petBreed`, `pet2`, `copilotName` e `pet2Name`. Perfil antigo, só com 🧔 ou 👩:
 o primeiro viajante ou a primeira viajante da turma. No Início, a capa é a do idioma (`v2/<idioma>/capa.webp`: a mesma
-paisagem, com o veículo e o destino de cada um; no roteiro britânico, `en/capa-londres.webp`, um recorte provisório da cidade 74), tocar nela **amplia** a imagem inteira, o ℹ️ vira um botão redondo no
+paisagem, com o veículo e o destino de cada um; no roteiro britânico, `en/capa-londres.webp`), tocar nela **amplia** a imagem inteira, o ℹ️ vira um botão redondo no
 canto e a **foto de perfil** (o viajante, com o pet num círculo pequeno) fica sobre a borda da capa,
 com a frase do motorhome ao lado numa linha só, com o destino do idioma em estudo e a bandeira ("O
 Motorhome segue rumo aos EUA 🇺🇸", `COURSE.finalCountry.toIt`). Tocar na foto (do viajante ou do pet, cada um no seu círculo) abre a foto própria

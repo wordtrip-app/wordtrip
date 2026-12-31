@@ -97,6 +97,6 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Imagens: mapa, os três pacotes próprios da lojinha, o baralho de lugares, o álbum e a capa do Início (hoje a do Início é um recorte da cidade 74, Westminster).
+- Imagens: mapa, os três pacotes próprios da lojinha, o baralho de lugares e o álbum.
   A aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.

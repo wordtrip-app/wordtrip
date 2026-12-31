@@ -25,7 +25,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
   const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {places(leg)}</span>)
   return (
     <section className="screen about">
-      <img className="about-cover" src={dev ? homeCover : cover} alt={isBritish ? 'O Big Ben e o Parlamento ao entardecer, com o motorhome na ponte de Westminster' : 'Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a uma cidade grande ao nascer do sol'} width={1200} height={dev ? 675 : 655} />
+      <img className="about-cover" src={dev ? homeCover : cover} alt={`Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a ${isBritish ? 'Londres' : 'uma cidade grande'} ao nascer do sol`} width={1200} height={dev ? 675 : 655} />
       <div>
         <p className="eyebrow">Bem-vindo ao WordTrip</p>
         <h1>Do Brasil a {COURSE.destination}, palavra por palavra <MotorhomeIcon /></h1>

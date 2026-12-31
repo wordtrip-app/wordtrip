@@ -45,7 +45,7 @@ export const coverPicture = (id: string): string | null => (COVERS[id] ? `${cove
 /** The round cut of the same cover, for its button. */
 export const coverCircle = (id: string): string | null => (COVERS[id] ? `${coverFile(id)}-c.webp` : null)
 
-/** The cover of the Home and of ℹ️ Sobre: from Brazil to the course's last city, with its vehicle. The 🎡 British trip shows Westminster (cut from its city 74) until it has a cover of its own. */
+/** The cover of the Home and of ℹ️ Sobre: from Brazil to the course's last city, with its vehicle. The 🎡 British trip has its own, up to London. */
 export const homeCover = `${OWN_PICTURES}${isBritish ? 'capa-londres' : 'capa'}.webp`
 /** The WordTrip banner on top of the whole map, with the course's vehicle. */
 export const mapBanner = `${OWN_PICTURES}faixa.webp`
