@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const nightlife1Pack: PackSource = {
   id: 'en:pack:nightlife-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🍸',
   theme: 'Noite 1',
   title: 'Bares e baladas',

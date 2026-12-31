@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const kitchen1Pack: PackSource = {
   id: 'en:pack:kitchen-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '🍳',
   theme: 'Cozinha 1',
   title: 'Cozinha',

@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const music3Pack: PackSource = {
   id: 'en:pack:music-3',
   shelf: 'special',
-  devOnly: true,
   icon: '🎼',
   theme: 'Música 3',
   title: 'Expressões da música',

@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const home1Pack: PackSource = {
   id: 'en:pack:home-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '🪴',
   theme: 'Casa 1',
   title: 'Cômodos',

@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const tech2Pack: PackSource = {
   id: 'en:pack:tech-2',
   shelf: 'premium',
-  devOnly: true,
   icon: '🔐',
   theme: 'Tecnologia 2',
   title: 'Programação',

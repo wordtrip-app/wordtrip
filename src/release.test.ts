@@ -10,6 +10,10 @@ const { isNewLook } = await import('./release.ts')
 describe('new look and developer tools', () => {
   afterEach(() => store.clear())
 
+  it('everyone has the new look, without the tools', () => {
+    expect([isNewLook(), hasDevTools()]).toEqual([true, false])
+  })
+
   it('developer mode has both', () => {
     setDevMode(true)
     expect([isNewLook(), hasDevTools()]).toEqual([true, true])

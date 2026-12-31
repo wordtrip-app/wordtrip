@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const life1Pack: PackSource = {
   id: 'en:pack:life-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '🐣',
   theme: 'Vida 1',
   title: 'Momentos da vida',

@@ -1,8 +1,8 @@
-# 15 · Roteiro britânico do inglês (em construção)
+# 15 · Roteiro britânico do inglês
 
 O curso de inglês tem **dois roteiros com o mesmo progresso**: 🗽 **Américas** (até Nova York) e 🎡 **Mundo britânico** (até
-Londres). Não é um idioma novo: o banco, os cards e as revisões são os mesmos. Hoje existem a **troca de roteiro, o visto e as
-cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final, a lojinha, o Who am I? e as Direções**, só no modo desenvolvedor.
+Londres). Não é um idioma novo: o banco, os cards e as revisões são os mesmos. Estão prontos e liberados para todos (31/12/2026) a **troca de roteiro, o visto e as
+cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final, a lojinha, o Who am I? e as Direções**.
 
 ## Regras aprovadas
 
@@ -61,7 +61,7 @@ cada roteiro continua de onde parou. O seguro guarda o roteiro aberto; o do modo
 | `src/content/en/uk/` | conteúdo do roteiro (abaixo) |
 
 As imagens das 80 cidades (`cidades/01` a `80`), dos 80 chefões, das 4 Aduanas (`chefoes/aduana-a1` …) e do Chefão Final
-(`chefoes/sherlock-e-watson`) ficam em `public/mapa/v2/uk/`, em `.webp` de 480×480, só no modo desenvolvedor.
+(`chefoes/sherlock-e-watson`) ficam em `public/mapa/v2/uk/`, em `.webp` de 480×480.
 Nas paradas de Londres que mudaram de lugar, o nome do arquivo está em `MOVED` (`src/components/pictures.ts`), com número e
 apelido (`cidades/79-city`, `chefoes/77-zed`), porque o celular guarda a imagem antiga pelo nome. Imagem trocada
 ali ganha nome novo, nunca só o número.
@@ -123,4 +123,4 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Ao liberar para todos: trocar `RELEASED` em `src/release.ts` (docs/07). O manual do app já explica o roteiro e só mostra isso com o visual novo.
+Nada: o roteiro está completo e liberado.

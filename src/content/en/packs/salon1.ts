@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const salon1Pack: PackSource = {
   id: 'en:pack:salon-1',
   shelf: 'daily',
-  devOnly: true,
   icon: '💈',
   theme: 'Salão 1',
   title: 'Cabelo e barba',

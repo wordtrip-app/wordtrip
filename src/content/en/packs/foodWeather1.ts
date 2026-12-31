@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const foodWeather1Pack: PackSource = {
   id: 'en:pack:food-weather-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🌦️',
   theme: 'Comida 1',
   title: 'Comida e clima',

@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const religion3Pack: PackSource = {
   id: 'en:pack:religion-3',
   shelf: 'special',
-  devOnly: true,
   icon: '📜',
   theme: 'Religião 3',
   title: 'Teologia',

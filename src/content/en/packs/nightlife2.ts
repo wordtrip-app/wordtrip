@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const nightlife2Pack: PackSource = {
   id: 'en:pack:nightlife-2',
   shelf: 'premium',
-  devOnly: true,
   icon: '🥂',
   theme: 'Noite 2',
   title: 'Expressões da noite',

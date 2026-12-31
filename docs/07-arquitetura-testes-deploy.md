@@ -87,9 +87,9 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
 - Manifesto em português, `start_url` e `scope` iguais ao `base` (`/wordtrip/`, ou a variável
   `BASE_PATH`). Ícones em `public/icons/` (alfinete de mapa com o motorhome, gerados de uma imagem 2048 px) e `public/favicon.png`.
 - **Visual novo × ferramentas de teste:** três perguntas separadas. `useNewLook` (`src/release.ts`): mostra o mapa ilustrado, as
-  imagens, os viajantes desenhados, os pacotes `devOnly` e o roteiro britânico; hoje só no modo desenvolvedor, e a liberação é
-  trocar `RELEASED` para `true`. `useDevTools` (`src/dev.ts`): travas abertas, compra grátis e respostas à vista; some com "Ver
-  como todos vão ver". `useDevMode`: perfil de teste, simulador e os idiomas em construção, que continuam presos a ele.
+  imagens, os viajantes desenhados e o roteiro britânico; liberado para todos (`RELEASED`; voltar para `false` esconde tudo de novo,
+  menos os pacotes). `useDevTools` (`src/dev.ts`): travas abertas, compra grátis e respostas à vista; some com "Ver
+  como todos vão ver". `useDevMode`: perfil de teste, simulador, pacotes em preparo (`devOnly`) e os idiomas em construção, que continuam presos a ele.
 - Imagens do 🗺️ Mapa ilustrado em `public/mapa/` (webp: os mapas; em `public/mapa/uk/`, os do roteiro britânico; em `public/mapa/es/`, os mapas, as cidades e os chefões do espanhol). O estilo novo (docs/14) fica em
   `public/mapa/v2/`: a rota US (`cidades/NN.webp`, `chefoes/NN.webp`, `chefoes/aduana-a1.webp`…, `chefoes/tio-sam.webp`, 480×480),
   pacotes da lojinha (com pastas por idioma para `COURSE_PACKS`), personagens, capas, baralhos,

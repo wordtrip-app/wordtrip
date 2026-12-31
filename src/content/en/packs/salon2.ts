@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const salon2Pack: PackSource = {
   id: 'en:pack:salon-2',
   shelf: 'special',
-  devOnly: true,
   icon: '💄',
   theme: 'Salão 2',
   title: 'Maquiagem',

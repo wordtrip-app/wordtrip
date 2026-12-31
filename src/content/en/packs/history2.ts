@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const history2Pack: PackSource = {
   id: 'en:pack:history-2',
   shelf: 'premium',
-  devOnly: true,
   icon: '🪖',
   theme: 'História 2',
   title: 'Guerras e revoluções',

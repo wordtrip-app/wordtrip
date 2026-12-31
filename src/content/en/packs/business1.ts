@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const business1Pack: PackSource = {
   id: 'en:pack:business-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🐷',
   theme: 'Negócios 1',
   title: 'Banco',

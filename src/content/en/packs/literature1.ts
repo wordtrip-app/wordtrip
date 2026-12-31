@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const literature1Pack: PackSource = {
   id: 'en:pack:literature-1',
   shelf: 'special',
-  devOnly: true,
   icon: '📕',
   theme: 'Literatura 1',
   title: 'Livros e leitura',

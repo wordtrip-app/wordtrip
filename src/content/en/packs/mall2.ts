@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const mall2Pack: PackSource = {
   id: 'en:pack:mall-2',
   shelf: 'special',
-  devOnly: true,
   icon: '🕹️',
   theme: 'Shopping 2',
   title: 'Diversão',

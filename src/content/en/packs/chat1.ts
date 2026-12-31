@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const chat1Pack: PackSource = {
   id: 'en:pack:chat-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🤳',
   theme: 'Chat 1',
   title: 'Redes sociais',

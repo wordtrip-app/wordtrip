@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const tech1Pack: PackSource = {
   id: 'en:pack:tech-1',
   shelf: 'special',
-  devOnly: true,
   icon: '🖱️',
   theme: 'Tecnologia 1',
   title: 'Computador e celular',

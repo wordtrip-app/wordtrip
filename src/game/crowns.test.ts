@@ -74,7 +74,7 @@ describe('crowns (💎 Platina and 💯 Zerar o app)', () => {
     const deck = tests.find((t) => t.id === 'whoami-deck:places')!
     expect(deck).toMatchObject({ block: 'school', size: 30, best: 0.7, gold: true })
     const groups = platinumGroups(tests, [])
-    expect(groups.find((g) => g.id === 'whoami')).toMatchObject({ gold: 1, total: DECKS.filter((d) => d.cards.length).length })
+    expect(groups.find((g) => g.id === 'whoami')).toMatchObject({ gold: 1, total: DECKS.filter((d) => d.cards.length).length + releasedShopDecks.length })
     expect(groups.find((g) => g.id === 'school')!.total).toBe(tests.filter((t) => t.block === 'school' && !t.id.startsWith('whoami-deck:')).length) // the CNH and the trails, without the decks
   })
 

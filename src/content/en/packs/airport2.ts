@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const airport2Pack: PackSource = {
   id: 'en:pack:airport-2',
   shelf: 'special',
-  devOnly: true,
   icon: '🛬',
   theme: 'Aeroporto 2',
   title: 'A bordo',

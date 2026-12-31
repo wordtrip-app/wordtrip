@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const politics1Pack: PackSource = {
   id: 'en:pack:politics-1',
   shelf: 'premium',
-  devOnly: true,
   icon: '🗳️',
   theme: 'Política 1',
   title: 'Eleições',

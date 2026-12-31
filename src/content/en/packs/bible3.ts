@@ -8,7 +8,6 @@ import { passage } from './helpers.ts'
 export const bible3Pack: PackSource = {
   id: 'en:pack:bible-3',
   shelf: 'special',
-  devOnly: true,
   icon: '🌈',
   theme: 'Bíblia 3',
   title: 'Fundação e história',

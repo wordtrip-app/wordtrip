@@ -35,7 +35,7 @@ desafios do tema e em todos os cursos. A prova não depende dele: ele é só o r
 - **Desafio Final** é a prova que fecha a trilha (Números, IPA e a CNH); **Desafio Bônus**, os níveis avançados depois dela.
 - Quem completa a trilha ganha a **conquista** dela (docs/03, Mural): um cartão no resultado e, depois, no topo da página da trilha.
 - As imagens (as mesmas em todos os cursos) ficam em `public/mapa/v2/autoescola/`, na lista `TRAIL_BOSS_PICTURES` de
-  `components/pictures.ts`, só no modo desenvolvedor. Sem imagem, o emoji aparece sobre as cores do tema.
+  `components/pictures.ts`. Sem imagem, o emoji aparece sobre as cores do tema.
 
 **Espanhol:** as mesmas trilhas, com conteúdo próprio em subpastas `es/`; o que muda está em
 [11-espanhol.md](11-espanhol.md), seções Autoescola e Painel do motorhome.
@@ -141,7 +141,7 @@ Autoescola, Painel do motorhome e Qui suis-je ?).
   carta virada tem 🔊 🐢 e a IPA da resposta (`content/en/whoami/ipa.ts`, gerado por
   `scripts/build-whoami-ipa.mjs`). No fim da página, sem ficar preso, **Pular esta carta** manda a carta
   para o fim da rodada com as pistas e os erros que já tinha; na última carta, encerra a rodada.
-- **Página do baralho** (modo desenvolvedor, sai com o mapa): cada baralho aberto, do mapa ou da
+- **Página do baralho**: cada baralho aberto, do mapa ou da
   lojinha, ganha uma página como a do pacote da lojinha (`DeckPage`): a imagem quadrada do
   baralho (`public/mapa/v2/baralhos/`) com o nome, presa no topo no lugar da capa do jogo, o texto do baralho (`about`), 🕵️ Seu placar
   (medalha, pontos, cartas jogadas, quanto falta para a próxima medalha), 🕵️ Jogar o baralho
@@ -497,7 +497,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   ⚔️ mini chefão igual ao da música (até 20 perguntas, abre com 100% vistas, 80% amarelas ou
   verdes e 30% verdes; 🥇 70%, 🥈 50%, 🥉 30%; tentativas em `deck.bossTries`, fora de ⛽, Provas, 💎
   e 💯), "Ver as N palavras" e ✏️ Editar o baralho no Diário.
-- **Capa e mini chefão dos baralhos** (modo desenvolvedor até o mapa sair; `src/deck/deckArt.ts`,
+- **Capa e mini chefão dos baralhos** (`src/deck/deckArt.ts`,
   `components/DeckArt.tsx`, imagens em `public/mapa/v2/porta-luvas/`): Achados, Passeios e Rádio têm 3
   capas e 3 mini chefões cada, pelo tamanho do baralho: até 12 cards, 13 a 24, 25 ou mais. O app
   **não explica** essa regra. O nome do baralho é escrito na placa vazia da capa (encolhe, e só depois
@@ -590,7 +590,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 - **Compartilhar:** imagens desenhadas em canvas (`src/share/`) para WhatsApp/Instagram com o
   link do app: cartão-postal, ✉️ selo de pacote, resumo da semana, conquistas, duelo e placar. Toda mensagem compartilhada
   leva o link (`withAppLink` em `share/cards.ts` põe quando falta).
-  No modo desenvolvedor (até sair com o mapa), as imagens são **ilustradas** (`drawArt.ts`, 1080×1350,
+  As imagens são **ilustradas** (`drawArt.ts`, 1080×1350,
   fundo creme, faixa verde com o link): postal = imagem da cidade + carimbo do correio (cidade, data,
   nº) + retrato do chefão com 🏆; selo = imagem do pacote em papel picotado com carimbo azul + retrato do
   mini chefão; conquista = a imagem em papel de selo com carimbo vinho (na recompensa pessoal, o texto vai na placa do presente); CNH = carteira com o rosto do viajante; trecho = mapa do trecho com

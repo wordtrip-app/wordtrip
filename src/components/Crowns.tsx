@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { packs, releasedPacks } from '../content/index.ts'
 import { releasedShopDecks, SHOP_DECKS } from '../content/en/whoami/shop.ts'
-import { useNewLook } from '../release.ts'
+import { useDevMode } from '../dev.ts'
 import { db, getSettings } from '../db/db.ts'
 import { completion, completionPct, crownTests, platinumGroups, platinumScore, type BlockCompletion, type CrownTest } from '../game/crowns.ts'
 import { otherTripRoute, routeCities } from '../game/route.ts'
@@ -19,11 +19,11 @@ import Fold from './Fold.tsx'
 
 export default function Crowns() {
   // Developer mode counts everything it shows, the packs and decks still being prepared included.
-  const newLook = useNewLook()
+  const dev = useDevMode()
   const data = useLiveQuery(async () => {
     const [attempts, lessons, profile, settings] = await Promise.all([db.bossAttempts.toArray(), db.schoolLessons.toArray(), db.profile.get('me'), getSettings()])
     const testsOf = (route: City[], tripAttempts: BossAttempt[]) =>
-      crownTests({ route, attempts: tripAttempts, lessons, packs: newLook ? packs : releasedPacks, shopDecks: newLook ? SHOP_DECKS : releasedShopDecks })
+      crownTests({ route, attempts: tripAttempts, lessons, packs: dev ? packs : releasedPacks, shopDecks: dev ? SHOP_DECKS : releasedShopDecks })
     // One complete trip is enough: with two (English), the one with more golds counts.
     const golds = (tests: CrownTest[]) => tests.filter((t) => t.block === 'trip' && t.gold).length
     const here = testsOf(routeCities(profile?.homeCity), attempts)
@@ -33,7 +33,7 @@ export default function Crowns() {
     const tests = useOther ? other : here
     const groups = platinumGroups(tests, useOther ? there! : attempts)
     return { groups, platinum: platinumScore(groups), done: completion(tests), settings }
-  }, [newLook])
+  }, [dev])
   const platinumNow = !!data?.platinum.won && !data.settings.platinumAt
   const legendNow = !!data && data.done.share >= 1 && !data.settings.legendAt
   useEffect(() => {

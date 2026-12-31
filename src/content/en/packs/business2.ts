@@ -8,7 +8,6 @@ import { word } from './helpers.ts'
 export const business2Pack: PackSource = {
   id: 'en:pack:business-2',
   shelf: 'premium',
-  devOnly: true,
   icon: '🤑',
   theme: 'Negócios 2',
   title: 'Expressões do dinheiro',

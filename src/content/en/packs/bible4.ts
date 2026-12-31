@@ -8,7 +8,6 @@ import { passage } from './helpers.ts'
 export const bible4Pack: PackSource = {
   id: 'en:pack:bible-4',
   shelf: 'premium',
-  devOnly: true,
   icon: '🦅',
   theme: 'Bíblia 4',
   title: 'Mensagens e promessas',

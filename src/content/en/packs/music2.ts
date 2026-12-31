@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const music2Pack: PackSource = {
   id: 'en:pack:music-2',
   shelf: 'daily',
-  devOnly: true,
   icon: '🎚️',
   theme: 'Música 2',
   title: 'Orquestra e estúdio',

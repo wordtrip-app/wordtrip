@@ -8,7 +8,6 @@ import { passage } from './helpers.ts'
 export const bible2Pack: PackSource = {
   id: 'en:pack:bible-2',
   shelf: 'daily',
-  devOnly: true,
   icon: '🌿',
   theme: 'Bíblia 2',
   title: 'Sabedoria e poesia',

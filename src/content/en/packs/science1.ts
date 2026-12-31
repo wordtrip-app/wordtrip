@@ -7,7 +7,6 @@ import { word } from './helpers.ts'
 export const science1Pack: PackSource = {
   id: 'en:pack:science-1',
   shelf: 'premium',
-  devOnly: true,
   icon: '🪐',
   theme: 'Ciência 1',
   title: 'Corpo, química e espaço',
