@@ -9,12 +9,12 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 ## Rota principal (mapa)
 
 - ⏸️ **🗺️ Mapa ilustrado: sair do modo desenvolvedor** depois dos últimos retoques (todas as
-  imagens já estão prontas). Ao liberar: tirar o
-  `DevOnly`, mostrar as abas 🗺️ Mapa | 📋 Roteiro para todos (com os nomes definitivos), o aviso
-  de imagens novas para todos, e tirar a régua 🧪 Simular (`devSim.ts`, `devSimulation.ts`, `mapSim.ts`, `SimulationBar`). Junto com o mapa saem do modo
+  imagens já estão prontas). Ao liberar: trocar
+  `RELEASED` para `true` em `src/release.ts` (só o inglês, nos dois roteiros; espanhol, francês e italiano seguem no modo
+  desenvolvedor, com o simulador), pôr a novidade em `game/news.ts` e tirar destes docs os "modo desenvolvedor até o mapa sair". Junto com o mapa saem do modo
   desenvolvedor: as imagens do roteiro (bolinhas, 🏙️ Visitar a cidade, retratos dos chefões,
   cartões-postais com imagem, capas das páginas da Autoescola, do Painel, do Diário, do Dicionário, do Dashboard e dos Ajustes), os pacotes e baralhos
-  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países e Capitais na prateleira e o card de passagem da Bíblia com o mini chefão dele), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
+  em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2, todos já com imagem e explicados no manual do app), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
 - ✅ **🎡 Roteiro britânico, etapa 6:** a liberação para todos. O que falta está no fim de [15-roteiro-britanico.md](15-roteiro-britanico.md).
 
@@ -116,7 +116,6 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 
 ## Limitações conhecidas
 
-- **ℹ️ Sobre:** o texto diz 3 aduanas, nos dois idiomas, mas a viagem tem 4 (`contentStats` não conta a do B2).
 - **Passeios:** o app propõe o sentido mais comum de cada palavra; em textos com gírias ou
   expressões ("drive me up the wall") ele erra. Dá para conferir no ✏️ antes de criar o baralho.
 - **Dicionário offline (WordNet):** não traz tradução em português nem expressões idiomáticas; a

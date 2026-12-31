@@ -71,7 +71,7 @@ export default function Postcard({ icon, picture, share, onOpen, ...info }: Omit
   icon: string; picture: string | null; share?: ShareCard; onOpen?: () => void
 }) {
   const [big, setBig] = useState(false)
-  // Without a picture (outside developer mode, until the illustrated map is released): the classic card.
+  // Without a picture (outside part of the new look, release.ts): the classic card.
   if (!picture) return (
     <div className="postcard">
       <span className="postcard-icon" aria-hidden="true">{icon}</span>

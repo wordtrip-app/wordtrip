@@ -40,7 +40,8 @@ import { characterIcon, petIcon } from '../game/traveler.ts'
 import { routeCities } from '../game/route.ts'
 import { EXAM_ID, hasLicense } from '../school/quiz.ts'
 import { NEEDS_LICENSE } from '../school/levels.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { LEGS } from '../content/legs.ts'
 import { countryOf } from '../content/countries.ts'
 import Flag from '../components/Flag.tsx'
@@ -115,7 +116,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const beatenAt = new Map(withoutReleases(bosses).filter((b) => b.passed).reverse().map((b) => [b.phaseId, b.at]))
   const postcards = route.filter((c) => beatenAt.has(c.phaseId))
   // The roteiro shows the city pictures with the same no-spoiler rule as the illustrated map.
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const traveler = useShareTraveler()
   const road = roadOf(route, bosses)
   const mapTrip = tripOnMap(progress.map((p) => p.status), customsCrossed(route, bosses), finalTrophy(bosses), road.stop)
@@ -130,7 +131,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
   const showAsLocked = (p: CityProgress) => (locked ? { ...p, status: 'ahead' as const, bossReady: false } : p)
   const mural = muralItems({ lessons, attempts: bosses, rewards, cityName: (id) => route.find((c) => c.phaseId === id)?.name })
   // The traveler beside "está aqui": the drawings in developer mode, the emojis otherwise.
-  const travelerMark = !profile ? '' : dev ? <TravelerBadge profile={profile} /> : `${characterIcon(profile.character)}${petIcon(profile.pet)}`
+  const travelerMark = !profile ? '' : newLook ? <TravelerBadge profile={profile} /> : `${characterIcon(profile.character)}${petIcon(profile.pet)}`
 
   return (
     <section className="screen">
@@ -196,18 +197,18 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
         ) : (
           <details className="collection" open={!!postcard}>
             <summary><h3>📮 Cartões-postais ({postcards.length})</h3></summary>
-            <PostcardList items={postcards.map((c) => ({ icon: c.icon, phaseId: c.phaseId, picture: dev ? cityPicture(c.number) : null, number: c.number, name: c.name, landmark: c.landmark,
+            <PostcardList items={postcards.map((c) => ({ icon: c.icon, phaseId: c.phaseId, picture: newLook ? cityPicture(c.number) : null, number: c.number, name: c.name, landmark: c.landmark,
               date: beatenAt.get(c.phaseId)!, share: postcardCardOf(c, route[route.indexOf(c) + 1]?.name, beatenAt.get(c.phaseId)!, traveler) }))} />
           </details>
         )}
-        {dev && isEnglish && <AlbumSection />}
-        {magnets.length > 0 && dev && (
+        {newLook && isEnglish && <AlbumSection />}
+        {magnets.length > 0 && newLook && (
           <details className="collection" open={!!stamp}>
             <summary><h3>✉️ Selos ({magnets.length})</h3></summary>
             <StampList items={magnets.map((p) => ({ packId: p.id, name: p.name, icon: p.icon, to: `/loja/${packSlug(p)}`, date: wonAt(p), share: stampCardOf(p, wonAt(p), traveler) }))} />
           </details>
         )}
-        {magnets.length > 0 && !dev && (
+        {magnets.length > 0 && !newLook && (
           <details className="collection" open={!!stamp}>
             <summary><h3>🧲 Ímãs de geladeira ({magnets.length})</h3></summary>
             <div className="magnets">
@@ -226,7 +227,7 @@ function MapBody({ data }: { data: NonNullable<ReturnType<typeof useMapData>> })
       {mural.length > 0 && (
         <details className="card settings-block" id="mural">
           <summary><h2>🏆 Mural de conquistas ({mural.length})</h2></summary>
-          {dev ? <MuralGrid items={mural} /> : (
+          {newLook ? <MuralGrid items={mural} /> : (
             <MonthGroups items={mural} dateOf={(m) => m.at}
               render={(m) => <p key={m.key} className="achievement">{ACHIEVEMENTS[m.id].icon} <strong>{m.name}</strong> <span className="muted">· {m.about} · {m.at.toLocaleDateString('pt-BR')}</span></p>} />
           )}
@@ -276,9 +277,9 @@ function StampList({ items }: { items: StampInfo[] }) {
  */
 function CityDot({ city, look, ahead, medal }: { city: City; look: Look; ahead: boolean; medal?: BossMedal }) {
   const [big, setBig] = useState(false)
-  const dev = useDevMode()
-  // The pictures stay in developer mode until the illustrated map is released.
-  const picture = dev ? cityPicture(city.number) : null
+  const newLook = useNewLook()
+  // The pictures stay in part of the new look, release.ts.
+  const picture = newLook ? cityPicture(city.number) : null
   if (look === 'locked' || (!picture && ahead)) return <span className="trail-icon" aria-hidden="true">🔒</span>
   const mark = medal && <span className="trail-medal" aria-hidden="true">{medal}</span>
   if (!picture) return <span className="trail-icon" aria-hidden="true">{city.icon}{mark}</span>
@@ -308,7 +309,8 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
   const arrival = phase?.arrival
   const best = status === 'done' || pending ? bestPct(city.phaseId, bosses) : undefined
   const preview = phase && cityPreview(phase)
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const story = STORIES[city.phaseId]
   const [showStory, setShowStory] = useState(false)
   // Each city folds to its name and landmark; only the current one starts open.
@@ -398,7 +400,7 @@ function CityStop({ p, look, bosses, now, reward, before, opening, traveler, mot
             {city.available && <Link className="button" to={`/revisitar/${city.phaseId}`}>🗺️ Revisitar a cidade</Link>}
           </>
         )}
-        {dev && (status === 'current' || status === 'early' || status === 'open') && city.available && (
+        {newLook && (status === 'current' || status === 'early' || status === 'open') && city.available && (
           <>
             <Link className="button trail-visit" to={`/revisitar/${city.phaseId}`}>🏙️ Visitar a cidade</Link>
           </>

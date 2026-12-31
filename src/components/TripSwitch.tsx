@@ -3,14 +3,14 @@ import { useState } from 'react'
 import { cities } from '../content/index.ts'
 import type { Cefr } from '../content/types.ts'
 import { db, getSettings } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { otherTrip, TRIPS, visaOffer } from '../game/trips.ts'
 import { grantVisa, postponeVisa, switchTrip, visaKey } from '../game/tripStore.ts'
 import { isEnglish, TRIP, type Trip } from '../language.ts'
 import MoreText from './MoreText.tsx'
 import Segmented from './Segmented.tsx'
 
-// The two trips of the English course (developer mode): the switch in Ajustes and the 🛂 visa offer.
+// The two trips of the English course (🧭 Roteiro da viagem): the switch in Ajustes and the 🛂 visa offer.
 
 const tripName = (trip: Trip) => `${TRIPS[trip].icon} ${TRIPS[trip].name}`
 
@@ -20,7 +20,6 @@ export function TripSwitch() {
   if (!isEnglish) return null
   return (
     <div className="settings-group">
-      <h3>🧭 Roteiro</h3>
       <Segmented label="Roteiro" value={TRIP} options={(['us', 'uk'] as const).map((t) => ({ value: t, label: tripName(t) }))} onChange={(to) => void switchTrip(to)} />
       <MoreText>As duas viagens do inglês usam o mesmo progresso: palavras, revisões, km, ⛽, sequência, Diário e Autoescola. Cidades, chefões, Aduanas e cartões-postais são de cada uma, e cada uma fica onde você parou.</MoreText>
       {attempts && (['us', 'uk'] as const).map((trip) => {
@@ -33,9 +32,9 @@ export function TripSwitch() {
 
 /** The visa of a leg, right after its customs is passed: "yes", or "not now" (then only Ajustes offers it). */
 export function VisaOffer({ trip = otherTrip() }: { trip?: Trip }) {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const data = useLiveQuery(async () => ({ attempts: await db.bossAttempts.toArray(), later: (await getSettings()).visasLater ?? [] }))
-  if (!dev || !data) return null
+  if (!newLook || !data) return null
   const cefr = visaOffer(data.attempts, cities, trip)
   return cefr && !data.later.includes(visaKey(cefr, trip)) ? <VisaCard cefr={cefr} trip={trip} canPostpone /> : null
 }

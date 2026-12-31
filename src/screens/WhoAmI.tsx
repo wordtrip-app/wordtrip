@@ -10,7 +10,8 @@ import MoreText from '../components/MoreText.tsx'
 import { deckPicture } from '../components/pictures.ts'
 import { PackCircle, type PackLook } from '../components/PackPicture.tsx'
 import { db, getSettings } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { useAllPartsOpen } from '../devSim.ts'
 import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone } from '../study/practice.ts'
@@ -46,14 +47,15 @@ export default function WhoAmI() {
     const [lessons, attempts, settings, purchases] = await Promise.all([db.schoolLessons.toArray(), db.bossAttempts.toArray(), getSettings(), db.purchases.toArray()])
     return { records: cardRecords(lessons), beaten: crossedOnEitherTrip(routeCities(), attempts), picked: settings.whoAmIDecks ?? [], vouchers: deckVouchers(purchases), bought: purchases.map((p) => p.itemId) }
   })
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const allOpen = useAllPartsOpen()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const access = deckAccess(data.beaten, data.picked, allOpen, DECKS, data.vouchers, data.records)
   if (deck && deck.cards.length && access.open.has(deck.id)) {
     const page = `/who-am-i?baralho=${deck.id}`
-    if (dev && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} play={`${page}&jogar=1`} back="/who-am-i" backLabel="Voltar aos baralhos" />
-    return <Round key={deck.id} deck={deck} records={data.records} back={dev ? page : '/who-am-i'} backLabel={dev ? 'Voltar ao baralho' : 'Voltar aos baralhos'} />
+    if (newLook && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} play={`${page}&jogar=1`} back="/who-am-i" backLabel="Voltar aos baralhos" />
+    return <Round key={deck.id} deck={deck} records={data.records} back={newLook ? page : '/who-am-i'} backLabel={newLook ? 'Voltar ao baralho' : 'Voltar aos baralhos'} />
   }
   return <Decks records={data.records} access={access} shopDecks={ownedShopDecks(data.bought, dev)} />
 }
@@ -63,7 +65,8 @@ export function ShopDeckRound() {
   useActiveTime(true)
   const { id } = useParams()
   const [params] = useSearchParams()
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const deck = SHOP_DECKS.find((d) => d.id === id)
   const data = useLiveQuery(async () => {
     const [lessons, purchases] = await Promise.all([db.schoolLessons.toArray(), db.purchases.toArray()])
@@ -80,8 +83,8 @@ export function ShopDeckRound() {
     )
   }
   const page = `/baralho/${deck.id}`
-  if (dev && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} eyebrow={`🏪 Lojinha do posto · ${shelfLabel(deck)}`} play={`${page}?jogar=1`} back="/bagageiro" backLabel="Voltar ao 🧳 Bagageiro" />
-  return <Round key={deck.id} deck={deck} records={data.records} back={dev ? page : '/bagageiro'} backLabel={dev ? 'Voltar ao baralho' : 'Voltar ao bagageiro'} />
+  if (newLook && params.get('jogar') !== '1') return <DeckPage deck={deck} records={data.records} eyebrow={`🏪 Lojinha do posto · ${shelfLabel(deck)}`} play={`${page}?jogar=1`} back="/bagageiro" backLabel="Voltar ao 🧳 Bagageiro" />
+  return <Round key={deck.id} deck={deck} records={data.records} back={newLook ? page : '/bagageiro'} backLabel={newLook ? 'Voltar ao baralho' : 'Voltar ao bagageiro'} />
 }
 
 /** "🧃 Básicos" for the shelf of a shop deck. */
@@ -183,7 +186,7 @@ function Round({ deck, records, back, backLabel }: { deck: WhoAmIDeck; records: 
   const [translated, setTranslated] = useState(false)
   useEffect(() => { void getSettings().then((s) => { setSoundEffects(s.soundEffects); setBeginner(s.beginnerMode) }) }, [])
 
-  const hasCover = useDevMode() && !!deckPicture(deck.id)
+  const hasCover = useNewLook() && !!deckPicture(deck.id)
   const card = round.cards[index]
   if (ended || !card) return <RoundEnd deck={deck} km={roundKm} training={round.training} back={back} backLabel={backLabel} />
 
@@ -422,7 +425,7 @@ function DeckCover({ deck }: { deck: WhoAmIDeck }) {
  * shop packs: grey while closed, a green ring with a medal. A tap on the picture shows it bigger.
  */
 function DeckIcon({ id, name, icon, look }: { id: string; name: string; icon: string; look: PackLook }) {
-  const dev = useDevMode()
-  if (!dev || !deckPicture(id)) return <span className="whoami-deck-icon" aria-hidden="true">{icon}</span>
+  const newLook = useNewLook()
+  if (!newLook || !deckPicture(id)) return <span className="whoami-deck-icon" aria-hidden="true">{icon}</span>
   return <PackCircle packId={id} name={name} look={look} deck />
 }

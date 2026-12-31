@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type CSSProperties } from 'react'
 import { db } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { ACHIEVEMENTS, trailAchievements, type AchievementId, type MuralItem, type TrailAchievement } from '../game/achievements.ts'
 import { conquestCard } from '../share/cards.ts'
 import CollectionPopup from './CollectionPopup.tsx'
@@ -13,13 +13,13 @@ import { StampMark } from './Postcard.tsx'
 import ShareButton from './ShareButton.tsx'
 
 // The conquests on the screen: the stamps of the 🏆 Mural and the card on a trail's page. The
-// pictures are in developer mode until the illustrated map is released; a conquest not drawn yet
+// pictures are in part of the new look, release.ts; a conquest not drawn yet
 // shows its emoji on the same paper. Rules in game/achievements.ts.
 
 const date = (d: Date) => d.toLocaleDateString('pt-BR')
 /** The two crowns live in the Dashboard, not on the Mural. */
 const DASHBOARD_ONLY: AchievementId[] = ['platinum', 'legend']
-const usePicture = (id: AchievementId) => (useDevMode() ? achievementPicture(id) : null)
+const usePicture = (id: AchievementId) => (useNewLook() ? achievementPicture(id) : null)
 
 /** The writing on the present's sign: smaller for a long reward. */
 const signSize = (text: string) => (text.length <= 24 ? '' : text.length <= 50 ? ' long' : ' longest')

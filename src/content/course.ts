@@ -1,4 +1,4 @@
-import { isDevMode } from '../dev.ts'
+import { isNewLook } from '../release.ts'
 import { byLanguage, isBritish } from '../language.ts'
 import type { City, Explanation, GapSentence, Pack, Phase, WildcardChallenge } from './types.ts'
 
@@ -6,7 +6,7 @@ import type { City, Explanation, GapSentence, Pack, Phase, WildcardChallenge } f
 // reads only the one in use. All of them are still kept on the phone, to change language offline.
 
 export interface CourseContent {
-  /** English in developer mode: the other trip (language.ts), whose words also come back in the reviews. */
+  /** English: the other trip (language.ts), whose words also come back in the reviews. */
   otherTrip?: Pick<CourseContent, 'phases' | 'cities' | 'packs' | 'extraExamples'>
   phases: Phase[]
   cities: City[]
@@ -26,11 +26,11 @@ export function courseInUse(): CourseContent {
 
 /**
  * The British trip is built on top of the American one (en/uk/), so it needs both files; the
- * American trip only reads the British one in developer mode, for the words studied over there.
+ * American trip also reads the British one, for the words studied over there.
  */
 async function loadEnglish(): Promise<{ course: CourseContent }> {
   const us = await import('./en/course.ts')
-  if (!isBritish && !isDevMode()) return us
+  if (!isBritish && !isNewLook()) return us
   const uk = await import('./en/uk/course.ts')
   return { course: isBritish ? { ...uk.course, otherTrip: us.course } : { ...us.course, otherTrip: uk.course } }
 }

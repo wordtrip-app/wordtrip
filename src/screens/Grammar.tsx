@@ -9,7 +9,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import GrammarQuestion from '../components/GrammarQuestion.tsx'
 import Recommend from '../components/Recommend.tsx'
 import { db, getSettings, type Accent } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import { useExamGuard } from '../game/examGuard.ts'
 import { grammarTopicOpens, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
@@ -60,7 +60,7 @@ function Trail() {
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
   const practice = useLiveQuery(() => db.practiceLog.where('source').equals('grammar').toArray())
   const tripInfo = useTripState()
-  const dev = useDevMode()
+  const dev = useDevTools()
   if (!lessons || !practice || !tripInfo) return <section className="screen"><p className="muted">Carregando a trilha…</p></section>
   const trained = trainedByTopic(practice)
   const early = (t: Topic) => !dev && !reached(grammarTopicOpens(t), tripInfo.trip)

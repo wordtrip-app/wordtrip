@@ -14,7 +14,8 @@ import type { Cefr, Sense } from '../content/types.ts'
 import { db, getSettings, rememberOpenedBosses, type BossAttempt } from '../db/db.ts'
 import { finalBossPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { finishAttempt, minutesFor } from '../game/attempts.ts'
 import type { BossQuestion } from '../game/boss.ts'
 import { fmtPct, hasPassed, scorePct } from '../game/score.ts'
@@ -53,7 +54,8 @@ const roundName = (r: FinalRound) => `Round ${r.n} · ${r.levels.join(' + ')}`
 
 export default function FinalBoss() {
   useActiveTime(true)
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const profile = useLiveQuery(() => db.profile.get('me'))
   const cefrOf = useMemo(() => new Map<string, Cefr>(routeCities(profile?.homeCity).map((c) => [c.phaseId, c.cefr])), [profile?.homeCity])
   const senseById = useMemo(() => new Map<string, Sense>(phases.flatMap((p) => p.senses).map((s) => [s.id, s])), [])
@@ -182,7 +184,7 @@ export default function FinalBoss() {
     <section className="screen">
       <p className="eyebrow">Fim da viagem · {COURSE.finalCountry.name}</p>
       <h1>🏆 Chefão Final</h1>
-      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={COURSE.finalCountry.flag} big />} picture={dev ? finalBossPicture() : null} beaten={finalTrophy(attempts)} />
+      <BossCharacter story={{ boss: FINAL_BOSS }} icon={<Flag country={COURSE.finalCountry.flag} big />} picture={newLook ? finalBossPicture() : null} beaten={finalTrophy(attempts)} />
       <div className="card boss-intro">
         <p>A prova da viagem inteira, em 2 rounds. Cada round tem {FINAL_PER_LEVEL * 2} perguntas escritas, misturadas, sem tradução e sem dica.</p>
         <div className="final-rounds">
@@ -250,7 +252,7 @@ function FinalKey({ attempts }: { attempts: BossAttempt[] }) {
 }
 
 function FinalResult({ result, attempts, senseById, onAgain }: { result: Result; attempts: BossAttempt[]; senseById: Map<string, Sense>; onAgain: () => void }) {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const pct = scorePct(result.correct, result.total)
   const medal = medalFor(pct)
   const [seenAt] = useState(() => new Date())
@@ -262,7 +264,7 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
   const goldBoth = thisBest >= 70 && (otherBest ?? 0) >= 70
   return (
     <section className="screen">
-      <ResultTitle picture={dev ? finalBossPicture() : null} name={FINAL_BOSS.name} beaten={result.trophyNow || goldBoth}>{title}</ResultTitle>
+      <ResultTitle picture={newLook ? finalBossPicture() : null} name={FINAL_BOSS.name} beaten={result.trophyNow || goldBoth}>{title}</ResultTitle>
       <div className="card">
         <p><strong>{result.correct}</strong> de {result.total} acertos ({fmtPct(pct)}).</p>
         <p className="magnet magnet-big"><span className="magnet-icon" aria-hidden="true">{medal}</span><span>{roundName(result.round)}{pct >= 70 ? ' no ouro' : pct >= FINAL_FREE_FROM ? ' na prata' : ' no bronze'}</span></p>
@@ -296,6 +298,6 @@ function FinalResult({ result, attempts, senseById, onAgain }: { result: Result;
 
 /** The bonus photo of the album, where the trip ends (English trip, developer mode, with the illustrated map). */
 function FinalAlbumPhoto() {
-  const dev = useDevMode()
-  return dev && isEnglish ? <NewAlbumPhoto photoId={FINAL_PHOTO.id} /> : null
+  const newLook = useNewLook()
+  return newLook && isEnglish ? <NewAlbumPhoto photoId={FINAL_PHOTO.id} /> : null
 }

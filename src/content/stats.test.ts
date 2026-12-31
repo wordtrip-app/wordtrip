@@ -10,7 +10,7 @@ describe('contentStats', () => {
     expect(stats.route.legs.reduce((sum, l) => sum + l.cities, 0)).toBe(phases.length)
     expect(stats.route.legs.reduce((sum, l) => sum + l.cards, 0)).toBe(stats.route.cards)
     expect(stats.route.legs.reduce((sum, l) => sum + l.sentences, 0)).toBe(stats.route.sentences)
-    expect(stats.route.customs).toBe(stats.route.legs.length - 1)
+    expect(stats.route.customs).toBe(stats.route.legs.length)
   })
 
   it('counts every pack out for everyone (not the developer-only ones), shelf by shelf', () => {

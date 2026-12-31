@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { dictationPackSlug, type DictationPack } from '../dictation/packs.ts'
 import type { ShareCard } from '../share/cards.ts'
 import ImagePopup from './ImagePopup.tsx'
@@ -8,7 +8,7 @@ import { StampMark } from './Postcard.tsx'
 import ShareButton from './ShareButton.tsx'
 import { deckPicture, dictationPicture, packBossPicture, packPicture } from './pictures.ts'
 
-// The pictures of the shop packs (developer mode until the illustrated map is released): the
+// The pictures of the shop packs (part of the new look, release.ts): the
 // pack's scene in a circle, grey until the pack is bought and with a green ring once its
 // mini-boss is beaten, and the mini-boss portrait. A tap shows the picture bigger.
 
@@ -32,7 +32,7 @@ export function PackCircle({ packId, name, look, big = false, deck = false }: { 
 /** A themed dictation of the shop: its picture in the same circle (developer mode), or its emoji while it isn't drawn. */
 export function DictationIcon({ pack, look }: { pack: DictationPack; look: PackLook }) {
   const [open, setOpen] = useState(false)
-  const src = useDevMode() ? dictationPicture(dictationPackSlug(pack)) : null
+  const src = useNewLook() ? dictationPicture(dictationPackSlug(pack)) : null
   if (!src) return <span className="pack-icon" aria-hidden="true">{pack.icon}</span>
   return (
     <>

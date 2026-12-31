@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { DeckArtThumb } from '../components/DeckArt.tsx'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import StackedBar from '../components/StackedBar.tsx'
 import { db, getSettings, type Detour, type ExplorerEntry, type StudyCard } from '../db/db.ts'
@@ -77,7 +77,7 @@ export default function Glovebox() {
 }
 
 function DeckRow({ deck, entries, bySense }: { deck: Detour; entries: ExplorerEntry[]; bySense: Map<string, StudyCard> }) {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const words = entries.filter((e) => e.detourId === deck.id)
   const counts: Record<Light, number> = { discovering: 0, learning: 0, learned: 0 }
   const deckCards: StudyCard[] = []
@@ -91,8 +91,8 @@ function DeckRow({ deck, entries, bySense }: { deck: Detour; entries: ExplorerEn
   const medal = songMedal(deck.deck?.bossTries)
   const seen = deckCards.length
   return (
-    <Link className={`pack deck-row${dev ? ' with-art' : ''}`} to={`/porta-luvas/${deck.id}`}>
-      {dev && deck.deck && <DeckArtThumb family={deck.deck.shelf} cards={words.length} />}
+    <Link className={`pack deck-row${newLook ? ' with-art' : ''}`} to={`/porta-luvas/${deck.id}`}>
+      {newLook && deck.deck && <DeckArtThumb family={deck.deck.shelf} cards={words.length} />}
       <span className="row-between"><strong>{deck.name}</strong><span>{medal ?? ''}</span></span>
       <StackedBar counts={counts} total={words.length} firm={firmCounts(deckCards)} />
       <span className="muted small-note">

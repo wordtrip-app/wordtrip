@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { HAS_MAP } from '../content/illustratedMap.ts'
 import type { BlockId } from '../game/practice.ts'
 import BlockWindow from './BlockWindow.tsx'
@@ -9,12 +9,12 @@ import MotorhomeIcon, { SchoolIcon } from './MotorhomeIcon.tsx'
 /**
  * The tab bar of the 🗺️ Mapa tab: the illustrated map and the route list (roteiro), then, after a
  * line, the Autoescola and the Painel, which open their window over the page (they are not pages).
- * Developer mode only while the illustrated map is being built; names are provisional.
+ * Part of the new look (release.ts).
  */
 export default function MapTabs({ sticky = false }: { sticky?: boolean }) {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const [block, setBlock] = useState<BlockId | null>(null)
-  if (!dev) return null
+  if (!newLook) return null
   return (
     <>
       <nav className={`map-tabs${sticky ? ' map-tabs-sticky' : ''}`} aria-label="Mapa">

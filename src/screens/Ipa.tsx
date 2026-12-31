@@ -22,7 +22,7 @@ import { InfoIcon } from '../components/Info.tsx'
 import { lightOf } from '../study/scheduler.ts'
 import { canSpeak, speak, secondIcon, secondLabel } from '../study/speech.ts'
 import { byLanguage, COURSE, ONE_ACCENT } from '../language.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import { ipaStageMilestone, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { trailBossSummary } from '../game/testStats.ts'
@@ -62,7 +62,7 @@ export default function Ipa() {
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
   const reviews = useLiveQuery(() => db.ipaReviews.toArray())
   const tripInfo = useTripState()
-  const dev = useDevMode()
+  const dev = useDevTools()
 
   useEffect(() => {
     void getSettings().then((s) => {

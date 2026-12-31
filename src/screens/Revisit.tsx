@@ -15,7 +15,7 @@ import { nextTryAt } from '../game/boss.ts'
 import { bestPct } from '../game/testStats.ts'
 import { timeUntil } from '../study/when.ts'
 import { REVISIT_SESSION } from '../study/session.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 
 /**
  * A city's own page: "🏙️ Visitar a cidade" while it is open for study (the current one, or ahead of
@@ -30,8 +30,8 @@ export default function Revisit() {
     return { bosses, progress: routeProgress(route, phases, cards, bosses, profile?.level, settings.openedBosses), now: new Date() }
   })
   const [big, setBig] = useState<{ src: string; grey: boolean } | null>(null)
-  // The pictures stay in developer mode until the illustrated map is released.
-  const dev = useDevMode()
+  // The pictures stay in part of the new look, release.ts.
+  const newLook = useNewLook()
   if (!data) return <section className="screen"><p className="muted">Carregando…</p></section>
   const p = data.progress.find((x) => x.city.phaseId === phaseId)
   if (!p || p.status === 'ahead') return <section className="screen"><p className="muted">Cidade não encontrada.</p><Link className="button" to="/mapa">Voltar ao roteiro</Link></section>
@@ -42,8 +42,8 @@ export default function Revisit() {
   const studied = p.discovering + p.learning + p.learned
   const reached = (status === 'current' && !p.blockedBy) || status === 'pending' || status === 'open' || status === 'released'
   const tryAt = reached && p.bossReady ? nextTryAt(city.phaseId, data.bosses, data.now) : null
-  const photo = dev ? cityPicture(city.number) : null
-  const face = dev ? bossPicture(city.number) : null
+  const photo = newLook ? cityPicture(city.number) : null
+  const face = newLook ? bossPicture(city.number) : null
   return (
     <section className="screen">
       <p className="eyebrow">{done ? '🗺️ Revisitar a cidade' : '🏙️ Visitar a cidade'}</p>

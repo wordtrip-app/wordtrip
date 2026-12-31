@@ -1,7 +1,7 @@
 import { GUESS_GAME } from '../language.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import Fold from './Fold.tsx'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { db } from '../db/db.ts'
 import { contentSenseIds, contentStats, fmtCount } from '../content/stats.ts'
 import { ownVocabulary } from '../game/vocabulary.ts'
@@ -17,7 +17,7 @@ export default function VocabularySize() {
     const ids = contentSenseIds()
     return { own: ownVocabulary(detours, entries), studied: cards.filter((c) => ids.has(c.senseId)).length }
   })
-  const s = contentStats(useDevMode())
+  const s = contentStats(useNewLook())
   const own = data?.own
   return (
     <Fold title="📚 Tamanho do vocabulário" info="Quantas palavras, cards e frases o WordTrip traz, contados do próprio app: crescem sozinhos a cada cidade ou pacote novo. Cada card é um significado de uma palavra. Embaixo, os cards que você mesmo montou no Porta-luvas e no Rádio.">

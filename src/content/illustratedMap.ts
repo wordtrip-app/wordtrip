@@ -4,7 +4,7 @@ import * as uk from './en/uk/illustratedMap.ts'
 import * as es from './es/illustratedMap.ts'
 import type { Cefr } from './types.ts'
 
-// The illustrated map (🗺️ in developer mode while it is being built) of the language being studied:
+// The illustrated map (🗺️ in part of the new look, release.ts) of the language being studied:
 // each course, and each trip of the English one, has its own pictures and positions, in the same shape. French and Italian have no map yet.
 
 export type Point = [number, number]

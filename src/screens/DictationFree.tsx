@@ -12,7 +12,7 @@ import { clampSize, FREE_CAP, FREE_MIN } from '../components/roundSize.ts'
 import { LEGS } from '../content/legs.ts'
 import { TOPICS, type Cefr, type Topic } from '../content/types.ts'
 import { db } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import type { DictationCheck, DictationItem } from '../dictation/dictation.ts'
 import { freeUnlocks, matchesFree, pickFree, SENTENCE_TYPES, type FreeFilters, type FreeSentence } from '../dictation/freeRound.ts'
 import { loadFreeDictation } from '../dictation/store.ts'
@@ -37,7 +37,7 @@ const stageNumber = (id: string) => STAGES.findIndex((s) => s.id === id) + 1
 
 export default function DictationFree() {
   useActiveTime(true)
-  const dev = useDevMode()
+  const dev = useDevTools()
   const [params] = useSearchParams()
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
   const [data, setData] = useState<{ sentences: FreeSentence[]; recent: Set<string> } | null>(null)

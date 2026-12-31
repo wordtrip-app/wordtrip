@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import DictationRound, { NotEnough } from '../components/DictationRound.tsx'
 import { db } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import { DICTATION_ROUND, type DictationCheck, type DictationItem } from '../dictation/dictation.ts'
 import { dictationOpen, packBest, saveStageBoss, stageTrained, studiedPool } from '../dictation/store.ts'
 import { dictationPacks, dictationPackSlug, masteredCount, packRound } from '../dictation/packs.ts'
@@ -55,7 +55,7 @@ export default function Dictation() {
 
 /** The trail page: the button to the free practice, then the eight stages. */
 function Trail() {
-  const dev = useDevMode()
+  const dev = useDevTools()
   const tripInfo = useTripState()
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
   const [trained, setTrained] = useState<Map<string, number>>(new Map())
@@ -169,7 +169,7 @@ function StageRun({ stage, boss }: { stage: DictationStage; boss: boolean }) {
 
 /** A themed dictation pack bought at the shop. */
 function PackDictation({ slug }: { slug: string }) {
-  const dev = useDevMode()
+  const dev = useDevTools()
   const pack = dictationPacks.find((p) => dictationPackSlug(p) === slug)!
   const [mastered, setMastered] = useState<number | null>(null)
   const [items, setItems] = useState<DictationItem[] | null>(null)

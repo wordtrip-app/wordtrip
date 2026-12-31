@@ -12,7 +12,7 @@ import { useOneTeamOnly } from '../devTeam.ts'
 import { openTeams, PET_BREEDS, pickPatch, TEAM_TRIPS, teamKeys, TRAVELERS, type PetBreed, type TeamDraft, type TeamSlot, type TeamTrip, type Traveler } from '../game/traveler.ts'
 import './IllustratedMap.css'
 
-// 👥 Personagens (developer mode until the illustrated map is released), opened from Ajustes →
+// 👥 Personagens (part of the new look, release.ts), opened from Ajustes →
 // Viajante e motorhome. /personagens: every traveler and pet in a grid, grouped (men, women, dogs,
 // cats); a tap opens a window with the picture and a short story. /personagens/escolher: the bar
 // Motorista | Copiloto | Pet 1 | Pet 2 on top and a carousel below, like choosing a player in a game.

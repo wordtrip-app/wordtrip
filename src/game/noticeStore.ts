@@ -12,7 +12,7 @@ import { newsNotices } from './news.ts'
 import { LAST_CITY, mapRevealNotice } from './illustratedMap.ts'
 import { CITY_PICTURES, HAS_MAP } from '../content/illustratedMap.ts'
 import { cities } from '../content/index.ts'
-import { isDevMode } from '../dev.ts'
+import { isNewLook } from '../release.ts'
 import { SHELVES, shelfOnTime } from './shop.ts'
 import type { Cefr } from '../content/types.ts'
 import { EXAM_ID } from '../school/quiz.ts'
@@ -173,8 +173,8 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
   }
 
   out.push(...newsNotices(ctx.newsFrom))
-  // 🗺️ Pictures of the illustrated map that left the padlock (developer mode while the map is being built).
-  if (isDevMode() && MAP_DRAWN) {
+  // 🗺️ Pictures of the illustrated map that left the padlock.
+  if (isNewLook() && MAP_DRAWN) {
     const here = cities.findIndex((c) => !trip.beaten.has(c.phaseId)) + 1
     const notice = here > 0 ? mapRevealNotice(here, (n) => (n === 1 ? ctx.homeCity?.trim() || cities[0].name : cities[n - 1].name)) : null
     if (notice) out.push(notice)

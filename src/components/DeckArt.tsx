@@ -4,7 +4,7 @@ import ImagePopup from './ImagePopup.tsx'
 import { OneLine } from './OneLine.tsx'
 import { deckArtPicture } from './pictures.ts'
 
-// The pictures of the learner's own decks (developer mode until the illustrated map is released):
+// The pictures of the learner's own decks (part of the new look, release.ts):
 // the cover with the deck's name written on its sign, a small one for the lists and the mini-boss.
 
 function Sign({ family, cards, name }: { family: DeckFamily; cards: number; name: string }) {

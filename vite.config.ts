@@ -73,11 +73,11 @@ export default defineConfig({
         // Every content chunk is precached so the course works offline. A level chunk can pass
         // Workbox's 2 MB default, so the limit per file is raised.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        // The illustrated map's pictures (several MB) are not precached: each one is kept after its first view.
+        // The illustrated map's pictures (several MB) are not precached: each one is kept after its first view (English has about 700).
         runtimeCaching: [{
           urlPattern: ({ url }) => url.pathname.includes('/mapa/'),
           handler: 'CacheFirst',
-          options: { cacheName: 'wordtrip-mapa', expiration: { maxEntries: 400 } },
+          options: { cacheName: 'wordtrip-mapa', expiration: { maxEntries: 1500 } },
         }],
       },
     }),

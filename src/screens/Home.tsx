@@ -16,7 +16,7 @@ import MoreText from '../components/MoreText.tsx'
 import { OneLine } from '../components/OneLine.tsx'
 import ButtonBlock from '../components/ButtonBlock.tsx'
 import Fold from '../components/Fold.tsx'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { ROTEIRO } from '../game/practice.ts'
 import type { Cefr } from '../content/types.ts'
 import { byLanguage, byTrip, TRIP, type Trip } from '../language.ts'
@@ -62,9 +62,9 @@ function nextCityText(opening: StudyOpening | null | undefined): string {
 }
 
 export default function Home() {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const allOpen = useAllPartsOpen()
-  const coverSrc = dev ? homeCover : cover
+  const coverSrc = newLook ? homeCover : cover
   const [bigCover, setBigCover] = useState(false)
   // A new day starts a new plan, even with the app left open past midnight.
   const day = useToday()
@@ -101,7 +101,7 @@ export default function Home() {
     // Announced only while it has no medal: after that, the board tells what is still missing.
     const customsTryAt = stop.kind === 'customs' && !stop.blockedBy && !road.medals.has(customsId(stop.cefr)) ? nextTryAt(customsId(stop.cefr), bosses, now) : null
     const later = settings.visasLater ?? []
-    const visas = (dev ? [TRIP, otherTrip()] : []).flatMap((to) => {
+    const visas = (newLook ? [TRIP, otherTrip()] : []).flatMap((to) => {
       const cefr = visaOffer(bosses, route, to)
       return cefr && !later.includes(visaKey(cefr, to)) ? [{ cefr, to }] : []
     })
@@ -117,21 +117,21 @@ export default function Home() {
   return (
     <section className="screen home">
       <header className="hero">
-        <div className={`home-cover${dev ? ' drawn' : ''}`}>
-          <button type="button" className="home-cover-open" aria-label="Ampliar a capa" onClick={() => setBigCover(true)}><img src={coverSrc} alt="" width={1200} height={dev ? 675 : 655} /></button>
+        <div className={`home-cover${newLook ? ' drawn' : ''}`}>
+          <button type="button" className="home-cover-open" aria-label="Ampliar a capa" onClick={() => setBigCover(true)}><img src={coverSrc} alt="" width={1200} height={newLook ? 675 : 655} /></button>
           <div className="home-cover-title">
             <p className="eyebrow">
               {trip?.current ? `Fase ${trip.current.city.number} · ${trip.current.city.name}` : trip?.customs ? `🛂 Aduana do trecho ${trip.customs}` : trip?.half ? `🚧 Metade do trecho ${trip.cefr}` : 'Fronteira à vista'}
             </p>
-            <h1>{trip?.profile ? `Olá, ${trip.profile.name}!${dev ? '' : ' 🚐'}` : `Bem-vindo ao WordTrip${dev ? '' : ' 🚐'}`}</h1>
+            <h1>{trip?.profile ? `Olá, ${trip.profile.name}!${newLook ? '' : ' 🚐'}` : `Bem-vindo ao WordTrip${newLook ? '' : ' 🚐'}`}</h1>
           </div>
           <div className="home-cover-links">
-            {!dev && trip?.current && <Link to="/mapa">🗺️ Ver no mapa</Link>}
-            <Link to="/sobre" aria-label="Sobre">{dev ? 'ℹ️' : 'ℹ️ Sobre'}</Link>
+            {!newLook && trip?.current && <Link to="/mapa">🗺️ Ver no mapa</Link>}
+            <Link to="/sobre" aria-label="Sobre">{newLook ? 'ℹ️' : 'ℹ️ Sobre'}</Link>
           </div>
         </div>
         {bigCover && <ImagePopup onClose={() => setBigCover(false)}><img className="family-photo" src={coverSrc} alt="" /></ImagePopup>}
-        {dev && trip?.profile ? (
+        {newLook && trip?.profile ? (
           <div className="home-profile">
             <HomeAvatar profile={trip.profile} />
             <OneLine className="home-profile-text">O {trip.profile.motorhomeName} segue rumo {COURSE.finalCountry.toIt} <Flag country={COURSE.finalCountry.flag} /></OneLine>
@@ -232,7 +232,7 @@ export default function Home() {
       {trip && (
         <div className="card">
           <h2>🎛️ Painel do motorhome <InfoIcon>As ferramentas da viagem: 🔁 Revisões, 🔧 Oficina, ⭐ Favoritos, 🏪 Lojinha, 🖌️ Funilaria, 🧤 Porta-luvas, 🏨 Hotel, 🚌 Caravana e 📻 Rádio. Algumas peças abrem com os chefões; os botões com 🔒 mostram quando e, tocando, você dá uma espiada. A 🎛️ Garagem, no fim, lista todas as peças. Segure um botão apertado para mudar a ordem deles.</InfoIcon></h2>
-          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} extra={dev ? [ROTEIRO] : undefined} />
+          <ButtonBlock block="panel" text="As ferramentas da viagem: os seus cards, a lojinha, o descanso e os amigos. Novas peças chegam com os chefões." trip={trip.panel} orders={trip.blockOrders} homeCity={trip.profile?.homeCity} dev={allOpen} extra={newLook ? [ROTEIRO] : undefined} />
           <GarageLine panel={trip.panel} homeCity={trip.profile?.homeCity} />
         </div>
       )}

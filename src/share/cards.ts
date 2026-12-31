@@ -27,7 +27,7 @@ export interface ShareCard {
   text: string
   /** File name without extension. */
   file: string
-  /** The illustrated picture (developer mode until the illustrated map is released); without it, the plain card. */
+  /** The illustrated picture (part of the new look, release.ts); without it, the plain card. */
   art?: ShareArt
 }
 

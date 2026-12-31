@@ -5,7 +5,7 @@ import GrammarQuestion from '../components/GrammarQuestion.tsx'
 import RoundSize from '../components/RoundSize.tsx'
 import { clampSize, FREE_CAP, FREE_MIN } from '../components/roundSize.ts'
 import { db, getSettings, type Accent } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import { grammarTopicOpens, milestoneText, reached } from '../game/features.ts'
 import { useTripState } from '../game/useTrip.ts'
 import { makeSession, TOPICS, type GrammarMode, type GrammarQuestion as Question } from '../grammar/exercises.ts'
@@ -23,7 +23,7 @@ export default function GrammarFree() {
   useActiveTime(true)
   const lessons = useLiveQuery(() => db.schoolLessons.toArray())
   const tripInfo = useTripState()
-  const dev = useDevMode()
+  const dev = useDevTools()
   // A link from the test error patterns ("?tema=past-simple") opens with that topic chosen.
   const [params] = useSearchParams()
   const linked = ALL_TOPICS.find((t) => t.id === params.get('tema'))?.id

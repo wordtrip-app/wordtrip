@@ -5,5 +5,5 @@ import it from '../assets/vehicle-it.webp'
 import uk from '../assets/vehicle-uk.webp'
 import { byLanguage, byTrip } from '../language.ts'
 
-/** The 3D icon of the course's vehicle (the 🎡 British trip has its own), the size of the 🚐 emoji (developer mode until the illustrated map is released). */
+/** The 3D icon of the course's vehicle (the 🎡 British trip has its own), the size of the 🚐 emoji (part of the new look, release.ts). */
 export const VEHICLE_ICON = byLanguage({ en: byTrip(en, uk), es, fr, it })

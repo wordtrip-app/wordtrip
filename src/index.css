@@ -1495,7 +1495,7 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .bodyshop-tag { font-size: 0.72rem; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .bodyshop-send { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 
-/* 🗺️ Mapa | 📋 Roteiro (developer mode while the illustrated map is being built). */
+/* 🗺️ Mapa | 📋 Roteiro (part of the new look, release.ts). */
 .map-tabs { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--border); }
 /* The 3D motorhome where the 🚐 emoji used to be: same size as the text around it. */
 .motorhome-icon { height: 1.2em; width: auto; vertical-align: -0.25em; }
@@ -1550,7 +1550,7 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .image-popup-box .postcard-real .postcard-back strong { font-size: 17px; }
 .image-popup-box .postcard-mark { width: 92px; }
 
-/* The illustrated cover of an Autoescola or Painel page (developer mode until the map is released):
+/* The illustrated cover of an Autoescola or Painel page (part of the new look, release.ts):
    frozen at the top with the page's name; the pages' own sticky bars go below it (--cover-h). */
 .page-cover { position: sticky; top: 0; z-index: 7; margin: -16px -16px 12px; background: var(--bg); box-shadow: 0 6px 10px -10px rgb(0 0 0 / 0.18); }
 .page-cover > img { display: block; width: 100%; aspect-ratio: 3; object-fit: cover; border-radius: 0 0 18px 18px; }
@@ -1567,7 +1567,7 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .has-page-cover h1.page-title .info-icon { font-size: 1.1rem; line-height: 1; }
 .has-page-cover h1.page-title .info-bubble { position: fixed; left: 16px; right: 16px; top: calc(var(--cover-info-y) + 16px); width: auto; max-width: 480px; font-size: 0.88rem; line-height: 1.35; }
 
-/* The illustrated traveler (developer mode until the map is released): pickers, Home profile
+/* The illustrated traveler (part of the new look, release.ts): pickers, Home profile
    picture over the cover, the scene by the motorhome and the Home photos. */
 .home-cover.drawn img { object-position: 50% 90%; }
 .home-cover.drawn .home-cover-links a { border-radius: 50%; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }

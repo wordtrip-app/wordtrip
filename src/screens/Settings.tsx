@@ -1,5 +1,4 @@
 import { COURSE, GUESS_GAME, isEnglish, LANGUAGE, ONE_ACCENT, switchLanguage } from '../language.ts'
-import { HAS_MAP } from '../content/illustratedMap.ts'
 import type { Country } from '../content/countries.ts'
 import { DEFAULT_VOICES, RATE, SECOND_RATE, secondIcon, secondLabel, setSecondRate, setVoiceGenders, speak, voiceInUse, type VoiceGender } from '../study/speech.ts'
 import { TripSwitch } from '../components/TripSwitch.tsx'
@@ -20,7 +19,8 @@ import TripInsurance from '../components/TripInsurance.tsx'
 import { copyThisTrip, deleteCopies } from '../db/copies.ts'
 import { download } from '../download.ts'
 import CalendarReminders from '../components/CalendarReminders.tsx'
-import { useDevMode } from '../dev.ts'
+import { setSeenAsEveryone, useDevMode, useSeenAsEveryone } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { setOneTeamOnly, useOneTeamOnly } from '../devTeam.ts'
 import { forgetSimulation, useAllPartsOpen } from '../devSim.ts'
 import { enterDevMode, leaveDevMode, resetDevProfile } from '../db/devProfile.ts'
@@ -47,6 +47,7 @@ const VOICE_FLAG: Partial<Record<Country, string>> = { US: '🇺🇸', UK: '🇬
 
 export default function Settings() {
   const settings = useLiveQuery(getSettings)
+  const newLook = useNewLook()
   const [theme, setThemeState] = useState<ThemeChoice>(getTheme)
 
   const update = (patch: Partial<AppSettings>) => {
@@ -63,6 +64,12 @@ export default function Settings() {
       <Block title="🚐 Viajante e motorhome">
         <TravelerCard />
       </Block>
+
+      {newLook && isEnglish && (
+        <Block title="🧭 Roteiro da viagem">
+          <TripSwitch />
+        </Block>
+      )}
 
       {settings && (
         <Block title="📚 Estudo">
@@ -233,8 +240,6 @@ export default function Settings() {
         <ResetCard />
       </Block>
 
-      <IllustratedMapButton />
-
       <VersionLine />
     </section>
   )
@@ -287,7 +292,7 @@ function HomeCityField({ saved, onSave }: { saved: string; onSave: (name: string
 /** The traveler set up on first launch: name, character, pet and the motorhome's name. */
 function TravelerCard() {
   const profile = useLiveQuery(() => db.profile.get('me'))
-  const dev = useDevMode()
+  const newLook = useNewLook()
   if (!profile) return null
   const update = (patch: Partial<Profile>) => void db.profile.put({ ...profile, ...patch })
   return (
@@ -302,7 +307,7 @@ function TravelerCard() {
         Nome do motorhome
         <input value={profile.motorhomeName} onChange={(e) => update({ motorhomeName: e.target.value })} />
       </label>
-      {dev ? (
+      {newLook ? (
         <>
           <p className="field-label">Personagens</p>
           <TravelTeam profile={profile} />
@@ -327,7 +332,7 @@ function TravelerCard() {
           />
         </>
       )}
-      {dev && copilotOf(profile) && (
+      {newLook && copilotOf(profile) && (
         <label className="field">
           Nome do copiloto
           <input value={profile.copilotName ?? ''} onChange={(e) => update({ copilotName: e.target.value })} placeholder={copilotOf(profile)?.name} />
@@ -335,12 +340,12 @@ function TravelerCard() {
       )}
       {profile.pet !== 'none' && (
         <label className="field">
-          {dev ? 'Nome do Pet 1' : 'Nome do pet'}
+          {newLook ? 'Nome do Pet 1' : 'Nome do pet'}
           <input value={profile.petName ?? ''} onChange={(e) => update({ petName: e.target.value })}
             onBlur={() => { if (!profile.petName?.trim()) update({ petName: mainPetOf(profile)?.name }) }} />
         </label>
       )}
-      {dev && secondPetOf(profile) && (
+      {newLook && secondPetOf(profile) && (
         <label className="field">
           Nome do Pet 2
           <input value={profile.pet2Name ?? ''} onChange={(e) => update({ pet2Name: e.target.value })} placeholder={secondPetOf(profile)?.name} />
@@ -540,13 +545,6 @@ function ExportCard() {
   )
 }
 
-/** 🗺️ The illustrated map, still being built: only in developer mode, below "Zerar tudo". */
-function IllustratedMapButton() {
-  const dev = useDevMode()
-  if (!dev || !HAS_MAP) return null
-  return <Link className="button" to="/mapa-ilustrado">🗺️ Mapa ilustrado (em construção)</Link>
-}
-
 /** Starts the test profile again: a fresh copy of the real trip, or from zero (setup screen). Asks once more first. */
 function DevProfileReset() {
   const [asking, setAsking] = useState<'copy' | 'zero' | null>(null)
@@ -603,13 +601,26 @@ function VersionLine() {
           <MoreText>Todas as cidades ganham botões para estudar 10 palavras novas e enfrentar o chefão a qualquer hora, sem as travas. No chefão, a resposta aparece em amarelo.</MoreText>
           <MoreText>🧪 Você está num <strong>perfil de teste</strong>, com progresso próprio: nada do que fizer aqui vai para a sua viagem de verdade, e a sincronização com o Drive fica desligada. Ao desligar, a sua viagem volta exatamente como estava.</MoreText>
           <LanguageSwitch />
-          <TripSwitch />
           <OneTeamSwitch />
+          <AsEveryoneSwitch />
           <DevProfileReset />
           <button className="button" onClick={leaveDevMode}>Desligar</button>
         </div>
       )}
       <p className="version muted" onClick={tap}>WordTrip · versão piloto {APP_VERSION}</p>
+    </>
+  )
+}
+
+/** Developer mode without its cheats, to test the app as everyone will get it. */
+function AsEveryoneSwitch() {
+  const on = useSeenAsEveryone()
+  return (
+    <>
+      <label className="check-line">
+        <input type="checkbox" checked={on} onChange={(e) => setSeenAsEveryone(e.target.checked)} /> 👁️ Ver como todos vão ver
+      </label>
+      <MoreText>Ligado, o app mostra as novidades com as travas, os preços e as provas de verdade, sem os botões 🛠️ e sem as respostas. Você continua no perfil de teste, e a sua viagem não muda.</MoreText>
     </>
   )
 }

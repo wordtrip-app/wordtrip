@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import cover from '../assets/cover.webp'
 import { contentStats, fmtCount, roughly } from '../content/stats.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { COURSE, GUESS_GAME, isBritish, isEnglish } from '../language.ts'
 import MotorhomeIcon from '../components/MotorhomeIcon.tsx'
 import { homeCover } from '../components/pictures.ts'
@@ -16,8 +16,8 @@ const N = ({ children }: { children: number }) => <strong className="about-numbe
 const placeOf = (leg: string) => (/^D([ao]s?|e) /.test(leg) ? leg.charAt(0).toLowerCase() + leg.slice(1) : `em ${leg}`)
 
 export default function About({ onStart }: { onStart?: () => void }) {
-  const dev = useDevMode()
-  const s = contentStats(dev)
+  const newLook = useNewLook()
+  const s = contentStats(newLook)
   const [first, ...others] = s.route.legs
   const last = others[others.length - 1]
   const middle = others.slice(0, -1)
@@ -25,7 +25,7 @@ export default function About({ onStart }: { onStart?: () => void }) {
   const legList: ReactNode[] = middle.map((leg, i) => <span key={leg.cefr}>{i === 0 ? 'para ' : ', depois '}<N>{leg.cities}</N> {leg.cities === 1 ? 'cidade' : 'cidades'} {places(leg)}</span>)
   return (
     <section className="screen about">
-      <img className="about-cover" src={dev ? homeCover : cover} alt={`Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a ${isBritish ? 'Londres' : 'uma cidade grande'} ao nascer do sol`} width={1200} height={dev ? 675 : 655} />
+      <img className="about-cover" src={newLook ? homeCover : cover} alt={`Um motorhome numa estrada que sai das praias do Brasil, passa por desertos e montanhas nevadas e chega a ${isBritish ? 'Londres' : 'uma cidade grande'} ao nascer do sol`} width={1200} height={newLook ? 675 : 655} />
       <div>
         <p className="eyebrow">Bem-vindo ao WordTrip</p>
         <h1>Do Brasil a {COURSE.destination}, palavra por palavra <MotorhomeIcon /></h1>

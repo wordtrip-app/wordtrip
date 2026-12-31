@@ -4,7 +4,7 @@ import { COURSE } from '../language.ts'
 import { faceTint, homeCover as cover, SIGN } from '../components/pictures.ts'
 import { VEHICLE_ICON } from '../components/vehicleIcon.ts'
 
-// The illustrated share pictures (developer mode until the illustrated map is released): the same
+// The illustrated share pictures (part of the new look, release.ts): the same
 // 1080×1350 size as the plain cards, built from the app's own pictures (postcards, bosses, maps,
 // covers and the traveler), on the cream of the app with a green footer.
 

@@ -18,7 +18,8 @@ import { db, getSettings, type StudyCard } from '../db/db.ts'
 import { packDailyLimit, REVISIT_SESSION } from '../study/session.ts'
 import { InfoIcon } from '../components/Info.tsx'
 import { markExamMisses } from '../study/examMiss.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { fmtPct, hasPassed, passMark, scorePct } from '../game/score.ts'
 import { makeBossQuestions, nextTryAt, type BossQuestion } from '../game/boss.ts'
 import { fmt, fuelBonus, fuelLeft, isMasterPack, ownsPack, PACK_BOSS_QUESTIONS, packBossId, packBossWords, packPrice, packProgress, packSlug, shelfInfo } from '../game/shop.ts'
@@ -44,7 +45,8 @@ const ORDER: Light[] = ['discovering', 'learning', 'learned']
 export default function PackScreen() {
   const { slug } = useParams()
   const pack = packs.find((p) => packSlug(p) === slug)
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const accent = useAccent()
   const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
   const [attemptId, setAttemptId] = useState<number | null>(null)
@@ -64,7 +66,7 @@ export default function PackScreen() {
   const words = packBossWords(pack.id)
   const title = `${words.boss} · ${pack.name}`
   // The prize: a fridge magnet, or (developer mode, with the illustrated map) the pack's ✉️ stamp.
-  const prize = dev ? <>✉️ selo {pack.name}</> : <>{pack.souvenir.icon} {pack.souvenir.name}</>
+  const prize = newLook ? <>✉️ selo {pack.name}</> : <>{pack.souvenir.icon} {pack.souvenir.name}</>
 
   if (result) {
     const retryAt = nextTryAt(bossId, data.attempts, data.now)
@@ -127,7 +129,7 @@ export default function PackScreen() {
   return (
     <section className="screen">
       <p className="eyebrow">🏪 Lojinha do posto · {shelf.icon} {shelf.name}</p>
-      {dev ? (
+      {newLook ? (
         <div className="pack-head">
           <PackCircle packId={pack.id} name={pack.name} look={!owned ? 'shelf' : beaten ? 'beaten' : 'owned'} big />
           <h1>{pack.icon} {pack.name}</h1>
@@ -138,7 +140,7 @@ export default function PackScreen() {
       {!owned ? (
         <div className="card">
           <h2>🛒 Este pacote ainda não é seu</h2>
-          <MoreText className="">São {pack.senses.length} palavras de nível A2, com frase de exemplo, pronúncia e tradução. Elas entram na sua repetição espaçada com a etiqueta 🏪 e têm {isMasterPack(pack.id) ? 'a prova de um mestre' : 'um mini-chefão'} que dá {dev ? 'um selo' : 'um ímã de geladeira'} para o motorhome.</MoreText>
+          <MoreText className="">São {pack.senses.length} palavras de nível A2, com frase de exemplo, pronúncia e tradução. Elas entram na sua repetição espaçada com a etiqueta 🏪 e têm {isMasterPack(pack.id) ? 'a prova de um mestre' : 'um mini-chefão'} que dá {newLook ? 'um selo' : 'um ímã de geladeira'} para o motorhome.</MoreText>
           {message && <p className="shop-message" role="status">{message}</p>}
           <BuyButton label={`Comprar · ${fmt(packPrice(pack))} ⛽`} price={packPrice(pack)} fuel={fuel} free={dev}
             onBuy={async () => {
@@ -177,7 +179,7 @@ export default function PackScreen() {
           <div className="card">
             <h2>{words.icon} {title}</h2>
             <div className="boss-character">
-              {dev ? <PackBossPortrait packId={pack.id} name={pack.boss.name} icon={pack.boss.icon} beaten={!!beaten} /> : <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>}
+              {newLook ? <PackBossPortrait packId={pack.id} name={pack.boss.name} icon={pack.boss.icon} beaten={!!beaten} /> : <span className="boss-character-icon" aria-hidden="true">{pack.boss.icon}</span>}
               <div>
                 <p className="muted">{words.role}</p>
                 <strong>{pack.boss.name}</strong>
@@ -228,11 +230,11 @@ export default function PackScreen() {
 function PackBossResult({ pack, answers, passed, correct, retake, previousBest, retryNow, onRetry, onBack }: {
   pack: Pack; answers: Answer[]; passed: boolean; correct: number; retake: boolean; previousBest?: number; retryNow: boolean; onRetry: () => void; onBack: () => void
 }) {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const traveler = useShareTraveler()
   // The day on the stamp's postmark: the moment the result first shows.
   const [today] = useState(() => new Date())
-  const portrait = dev ? packBossPicture(pack.id) : null
+  const portrait = newLook ? packBossPicture(pack.id) : null
   const words = packBossWords(pack.id)
   const missed = answers.filter((a) => a.check === 'wrong')
   if (retake) {
@@ -264,7 +266,7 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
         <SaveNudge />
         {passed ? (
           <>
-            {dev ? (
+            {newLook ? (
               <div className="stamp-prize">
                 <PackStamp packId={pack.id} name={pack.name} icon={pack.icon} date={today} share={stampCardOf(pack, today, traveler)} />
                 <span>Você ganhou o <strong>selo {pack.name}</strong>! Ele já está colado no motorhome, ao lado dos cartões-postais.</span>
@@ -286,7 +288,7 @@ function PackBossResult({ pack, answers, passed, correct, retake, previousBest, 
         )}
         {retryNow && <button className="button primary" onClick={onRetry}>{words.again}</button>}
         <button className={retryNow ? '' : 'primary'} onClick={onBack}>Voltar ao pacote</button>
-        {passed && <Link className="button" to="/mapa" state={{ stamp: pack.id } satisfies RoteiroTarget}>{dev ? '✉️ Ver nos meus selos' : '🧲 Ver nos meus ímãs'}</Link>}
+        {passed && <Link className="button" to="/mapa" state={{ stamp: pack.id } satisfies RoteiroTarget}>{newLook ? '✉️ Ver nos meus selos' : '🧲 Ver nos meus ímãs'}</Link>}
       </div>
     </section>
   )

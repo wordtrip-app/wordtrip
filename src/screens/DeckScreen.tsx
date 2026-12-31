@@ -14,7 +14,8 @@ import StackedBar from '../components/StackedBar.tsx'
 import { getSense } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { db, type ExplorerEntry } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { explorerSenseId, senseOfEntry } from '../explorer/explorer.ts'
 import { minutesFor } from '../game/attempts.ts'
 import { makeBossQuestions, type BossQuestion } from '../game/boss.ts'
@@ -33,7 +34,8 @@ import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
 /** A deck of the 🧤 Porta-luvas: its traffic light, study, the mini-boss and its words (like a shop pack). */
 export default function DeckScreen() {
   const id = Number(useParams().id)
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const row = useLiveQuery(() => db.detours.get(id), [id])
   const words = useLiveQuery(() => db.explorer.where('detourId').equals(id).toArray(), [id])
   const cards = useLiveQuery(() => db.cards.toArray())
@@ -81,7 +83,7 @@ export default function DeckScreen() {
     const missed = answers.filter((a) => a.check === 'wrong')
     return (
       <section className="screen">
-        <ResultTitle picture={dev ? deckArtPicture(row.deck.shelf, words.length, true) : null} name={deckBoss(row.deck.shelf, words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
+        <ResultTitle picture={newLook ? deckArtPicture(row.deck.shelf, words.length, true) : null} name={deckBoss(row.deck.shelf, words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
           <p><strong>{result.correct}</strong> de {answers.length} acertos ({fmtPct(scorePct(result.correct, answers.length))}). Precisava de {passMark(answers.length)} (70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />
@@ -120,7 +122,7 @@ export default function DeckScreen() {
     return (
       <BossQuestionCard
         key={answers.length}
-        title={`${dev ? deckBoss(row.deck.shelf, words.length).name : 'Mini chefão'} · ${row.name}`}
+        title={`${newLook ? deckBoss(row.deck.shelf, words.length).name : 'Mini chefão'} · ${row.name}`}
         icon="🧤"
         question={questions[answers.length]}
         number={answers.length + 1}
@@ -138,8 +140,8 @@ export default function DeckScreen() {
   return (
     <section className="screen">
       <p className="eyebrow">🧤 Porta-luvas · {shelf.icon} {shelf.name}</p>
-      {dev ? <DeckArtCover family={row.deck.shelf} cards={words.length} name={row.name} /> : <h1>{row.name}{medal && ` ${medal}`}</h1>}
-      <p className="muted">{dev && medal && `${medal} `}{words.length} palavras{row.deck.from && ` · enviado por ${row.deck.from}`}</p>
+      {newLook ? <DeckArtCover family={row.deck.shelf} cards={words.length} name={row.name} /> : <h1>{row.name}{medal && ` ${medal}`}</h1>}
+      <p className="muted">{newLook && medal && `${medal} `}{words.length} palavras{row.deck.from && ` · enviado por ${row.deck.from}`}</p>
       <div className="card">
         <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
         <p className="muted">{seen} de {words.length} vistas · as novas usam a cota extra do dia; as revisões também entram na Sessão do dia.</p>
@@ -148,7 +150,7 @@ export default function DeckScreen() {
 
       <div className="card">
         <h2>⚔️ Mini chefão{medal && ` · ${medal}`}{best !== undefined && ` ${fmtPct(roundScore(best * 100))}`}</h2>
-        {dev && <DeckArtBoss family={row.deck.shelf} cards={words.length} beaten={beaten} />}
+        {newLook && <DeckArtBoss family={row.deck.shelf} cards={words.length} beaten={beaten} />}
         {beaten ? (
           <p>🥇 Você venceu o mini chefão deste baralho.</p>
         ) : (

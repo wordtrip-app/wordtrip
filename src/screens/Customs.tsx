@@ -14,7 +14,8 @@ import type { Cefr } from '../content/types.ts'
 import { db } from '../db/db.ts'
 import { customsPicture } from '../components/pictures.ts'
 import ResultTitle from '../components/ResultTitle.tsx'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { finishAttempt, leftLastTry, minutesFor, startAttempt } from '../game/attempts.ts'
 import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, makeBossQuestions, MOTORHOME_UPGRADES, nextTryAt, type BossQuestion } from '../game/boss.ts'
 import { bossFuelFor, PERFECT_FIRST_TRY_FUEL } from '../game/bossBonus.ts'
@@ -56,7 +57,8 @@ export default function Customs() {
   const [attemptId, setAttemptId] = useState<number | null>(null)
   const [retake, setRetake] = useState(false)
   useExamGuard(attemptId !== null && result === null)
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const traveler = useShareTraveler()
   const data = useLiveQuery(async () => ({ cards: await db.cards.toArray(), attempts: await db.bossAttempts.toArray(), now: new Date() }))
 
@@ -89,7 +91,7 @@ export default function Customs() {
     const tryAgain = () => { setQuestions(null); setAnswers([]); setResult(null); setAttemptId(null); setRetake(false) }
     return (
       <section className="screen">
-        <ResultTitle picture={dev ? customsPicture(level) : null} name={officer.name} beaten={result.passed || retake}>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : won ? (newRoad ? '🥈 Metade da estrada abriu!' : '🥈 Chegou à prata!') : '💥 Não foi dessa vez'}</ResultTitle>
+        <ResultTitle picture={newLook ? customsPicture(level) : null} name={officer.name} beaten={result.passed || retake}>{retake ? '🔁 Prova refeita' : result.passed ? '🛂 Passaporte carimbado!' : won ? (newRoad ? '🥈 Metade da estrada abriu!' : '🥈 Chegou à prata!') : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
           {!retake && <p className="muted">🛂 {result.passed ? `${officer.name} liberou a passagem!` : `${officer.name} ${won && newRoad ? 'deixou você seguir até a metade do próximo trecho' : 'pediu para você revisar e voltar'}.`}</p>}
           <p><strong>{result.correct}</strong> de {result.total} acertos ({fmtPct(scorePct(result.correct, result.total))}). {won ? 'O 🏆 pede' : 'Precisava de'} {passMark(result.total)} (70%).</p>
@@ -182,7 +184,7 @@ export default function Customs() {
           <Link to="/manual?topico=viagem-aduana">📘 Regra completa no manual ›</Link>
         </span>
       </InfoIcon></h1>
-      <BossCharacter story={{ boss: { icon: '🛂', ...officer } }} picture={dev ? customsPicture(level) : null} beaten={status === 'done'} />
+      <BossCharacter story={{ boss: { icon: '🛂', ...officer } }} picture={newLook ? customsPicture(level) : null} beaten={status === 'done'} />
       <div className="card boss-intro">
         <p>{CUSTOMS_QUESTIONS} perguntas escritas com as palavras das {cities.length} cidades do trecho, sem tradução e sem dica.</p>
         <ul className="medal-goals">

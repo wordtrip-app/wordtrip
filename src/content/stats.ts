@@ -67,7 +67,7 @@ export function contentStats(dev = false): ContentStats {
   const readyDecks = DECKS.filter((d) => d.cards.length > 0)
   const stats: ContentStats = {
     total: count([...routeSenses, ...shopSenses, ...wildSenses], wildExtra),
-    route: { ...count(routeSenses), cities: phases.length, bosses: phases.length, customs: Math.max(0, legs.length - 1), legs },
+    route: { ...count(routeSenses), cities: phases.length, bosses: phases.length, customs: legs.length, legs },
     shop: { ...count(shopSenses), packs: packs.length, decks: SHOP_DECKS.filter((d) => dev || !d.devOnly).length, shelves },
     school: {
       trails: BLOCKS.school.length, wildcardCards: wild.cards, wildcardSentences: wild.sentences,
