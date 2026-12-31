@@ -15,6 +15,11 @@ describe('pictures of the app', () => {
     expect(missing([vehiclePin, ...['', 'es/', 'fr/', 'it/'].map((l) => deckPicture('places')!.replace('places', `${l}places`))])).toEqual([])
   })
 
+  it('has the file of every city and boss of the British trip', () => {
+    const us = [...CITY_PICTURES.map(cityPicture), ...BOSS_PICTURES.map(bossPicture), ...CUSTOMS_PICTURES.map(customsPicture)]
+    expect(missing([...us.map((url) => url!.replace('/v2/', '/v2/uk/')), 'mapa/v2/uk/chefoes/sherlock-e-watson.webp'])).toEqual([])
+  })
+
   it('has the portrait of every Autoescola boss already drawn', () => {
     expect(missing((Object.keys(BOSS_CAST) as BossTheme[]).map(trailBossPicture).filter((url) => url !== null))).toEqual([])
   })

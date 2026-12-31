@@ -58,6 +58,9 @@ cada roteiro continua de onde parou. O seguro guarda o roteiro aberto; o do modo
 | `src/content/en/britishSpelling.ts` | tabela das duas grafias (textos e respostas digitadas) |
 | `src/content/en/uk/` | conteúdo do roteiro (abaixo) |
 
+As imagens das 80 cidades (`cidades/01` a `80`), dos 80 chefões, das 4 Aduanas (`chefoes/aduana-a1` …) e do Chefão Final
+(`chefoes/sherlock-e-watson`) ficam em `public/mapa/v2/uk/`, em `.webp` de 480×480, só no modo desenvolvedor.
+
 As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `trip`, `tripAccents` e `visasLater` (docs/06).
 
 ## Conteúdo (`src/content/en/uk/`)
@@ -92,6 +95,6 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Imagens: mapa, cidades, chefões, cartões-postais, os três pacotes próprios da lojinha, o baralho de lugares e a capa do Início (hoje a do Início é a de Nova York). As cidades aparecem
-  com o ícone, e a aba 🗺️ Mapa ilustrado some neste roteiro.
+- Imagens: mapa, os três pacotes próprios da lojinha, o baralho de lugares, o álbum e a capa do Início (hoje a do Início é a de Nova York).
+  A aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.

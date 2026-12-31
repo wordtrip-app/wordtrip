@@ -16,8 +16,8 @@ export const TRIP_PICTURES = `${MAP_PICTURES}${MAP_FOLDER}`
 const NEW_PICTURES = `${MAP_PICTURES}v2/`
 /** The new pictures that show the course's own vehicle: Home cover, map banner, round map pin, scenes. */
 const OWN_PICTURES = `${NEW_PICTURES}${LANGUAGE}/`
-/** The cities and bosses of the route: the US one lives among the new drawings, the others in their trip's folder. */
-const STOP_PICTURES = isEnglish ? NEW_PICTURES : TRIP_PICTURES
+/** The cities and bosses of the route: the US one lives among the new drawings, the British one in uk/, the others in their trip's folder. */
+const STOP_PICTURES = isEnglish ? byTrip(NEW_PICTURES, `${NEW_PICTURES}uk/`) : TRIP_PICTURES
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
 /** The city's postcard (n = city number on the route, 1 … 80), or null while it isn't drawn. */
@@ -74,7 +74,7 @@ export function achievementPicture(id: AchievementId): string | null {
   return ACHIEVEMENT_PICTURES.includes(file) ? `${NEW_PICTURES}conquistas/${file}.webp` : null
 }
 /** Where the present's blank sign is, as shares of the picture (docs/14): the app writes the reward there. */
-export const SIGN = { left: 0.08, right: 0.92, top: 0.72, bottom: 0.94 }
+export const SIGN = { left: 0.1, right: 0.9, top: 0.777, bottom: 0.954 }
 
 /** The picture of a themed dictation of the shop, or null while it isn't drawn. */
 export const dictationPicture = (slug: string): string | null => (DICTATION_PICTURES.includes(slug) ? `${NEW_PICTURES}ditados/${slug}.webp` : null)

@@ -16,7 +16,7 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
   cartões-postais com imagem, capas das páginas da Autoescola e do Painel), os pacotes e baralhos
   em preparo (`devOnly`: Música 2 e 3, Família 2, Namoro 2, Países 1 a 4, Capitais 1 e 2, Trabalho 1 a 3, Casa 1 e 2, Escola 1 e 2, Feriados 1 e 2, Mercado 1 a 4, Aeroporto 1 e 2, Salão 1 e 2, Negócios 1 e 2, Tecnologia 1 e 2, Polícia 1 e 2, Ruas 1 e 2, Viagem 1 a 3, Chat 1, Cinema 1, Política 1, Ciência 1, Comida e Clima, Vida noturna 1 e 2, Shopping 1 e 2, Religião 1 a 4, Bíblia 1 a 5, Mente 1 e 2, Vida 1, Ambiente 1, Cozinha 1, História 1 e 2, Literatura 1 e 2, quando tiverem imagem; ao liberar, contar no manual do app os baralhos de Países e Capitais na prateleira e o card de passagem da Bíblia com o mini chefão dele), os viajantes desenhados (cadastro, Ajustes, foto de perfil e cenário no Início) a placa 3D no lugar do 🚗 da Autoescola, as imagens de compartilhar ilustradas, as imagens dos pacotes da lojinha (círculos, retrato do mini chefão, ✉️ Selos no lugar dos ímãs) e o ícone 3D no lugar do 🚐 (com a capa sem emoji e sem "Ver no mapa").
 
-- ✅ **🎡 Roteiro britânico, etapa 6:** mapa ilustrado e imagens (em thread própria, com detalhes a definir) e, por fim,
+- ✅ **🎡 Roteiro britânico, etapa 6:** mapa ilustrado e as imagens que faltam (em thread própria, com detalhes a definir) e, por fim,
   a liberação para todos. O que falta está no fim de [15-roteiro-britanico.md](15-roteiro-britanico.md).
 
 - 💭 Recompensas grátis por constância: ⛽ e estepe grátis em marcos de sequência (7, 30, 100 dias);
@@ -98,7 +98,6 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
 - ⏸️ **Links externos por assunto de gramática** (vídeos e sites grátis dentro do 🩺 Reforço sob
   medida): adiado em 08/12. Precisam de internet, quebram com o tempo e pedem curadoria; o gerador
   de frases da Gramática já cobre o reforço. Se voltar, só fontes estáveis (British Council, BBC).
-- ⏸️ **Imagens das conquistas e dos ditados temáticos:** 19 desenhos esperando o dono do projeto gerar (nomes em docs/08); até lá aparece o emoji.
 - ✅ **Refazer as imagens no estilo detalhado** ([14-estilo-das-imagens.md](14-estilo-das-imagens.md)), aprovado em
   27/12 para todos os idiomas. Cada idioma só começa quando o dono pedir.
 
