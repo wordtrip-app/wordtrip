@@ -6,7 +6,7 @@ import { deleteDeck } from '../deck/store.ts'
 import { leftoverCount, looseEntries, tripLooseEntries } from '../deck/deck.ts'
 import { buildQueue } from '../study/session.ts'
 import { createTripDeck, deleteTrip, discardTripDraft, saveTripDraft } from './store.ts'
-import { countWords, cutWords, rankWords, tripDeckName, tripTitle } from './trip.ts'
+import { countWords, cutWords, rankWords, tripCount, tripDeckName, tripTitle, wordsOfKinds } from './trip.ts'
 
 const now = new Date('2026-12-17T10:00:00')
 
@@ -44,9 +44,23 @@ describe('trip rules', () => {
   it('names the Passeio and its decks', () => {
     expect(tripTitle(' ', ['Passeio 1', 'Sono'])).toBe('Passeio 2')
     expect(tripTitle('Sono e saúde', [])).toBe('Sono e saúde')
-    expect(tripDeckName('Sono e saúde', [])).toBe('Sono e saúde 1')
-    expect(tripDeckName('Sono e saúde', ['Sono e saúde 1'])).toBe('Sono e saúde 2')
-    expect(tripDeckName('Mr. (X)', ['Mr. (X) 1'])).toBe('Mr. (X) 2')
+    expect(tripDeckName('Sono e saúde', [])).toBe('Sono e saúde · baralho 1')
+    expect(tripDeckName('Sono e saúde', ['Sono e saúde · baralho 1'])).toBe('Sono e saúde · baralho 2')
+    // Decks with the old kind of name keep the count going.
+    expect(tripDeckName('Mr. (X)', ['Mr. (X) 1', 'Mr. (X) 2', 'Outro'])).toBe('Mr. (X) · baralho 3')
+  })
+
+  it('filters the new words and the ones of the route', () => {
+    const words = [{ lemma: 'nap', count: 1, sentence: '' }, { lemma: 'bed', count: 1, sentence: '', routeSenseId: 'en:bed:n:1' }]
+    const shown = (fresh: boolean, route: boolean) => wordsOfKinds(words, { fresh, route }).map((w) => w.lemma)
+    expect([shown(true, true), shown(true, false), shown(false, true), shown(false, false)]).toEqual([['nap', 'bed'], ['nap'], ['bed'], []])
+  })
+
+  it('counts what the deck still lacks', () => {
+    expect(tripCount(15, 2)).toEqual({ ready: 13, lacking: 2, tooMany: 0 })
+    expect(tripCount(6, 1)).toEqual({ ready: 5, lacking: 5, tooMany: 0 })
+    expect(tripCount(12, 0)).toEqual({ ready: 12, lacking: 0, tooMany: 0 })
+    expect(tripCount(33, 0)).toEqual({ ready: 33, lacking: 0, tooMany: 3 })
   })
 })
 
@@ -62,7 +76,7 @@ describe('trip store', () => {
       ],
     })
     const deck = await db.detours.get(deckId)
-    expect(deck?.name).toBe('Sono 1')
+    expect(deck?.name).toBe('Sono · baralho 1')
     const tripId = deck!.deck!.tripId!
     const trip = await db.detours.get(tripId)
     expect(trip?.name).toBe('Sono')
@@ -90,7 +104,7 @@ describe('trip store', () => {
       entryIds: after.map((e) => e.id!),
       picks: [{ lemma: 'apnea', sentence: 'Sleep apnea is common.', custom: own('apnea') }],
     })
-    expect((await db.detours.get(second))?.name).toBe('Sono 1')
+    expect((await db.detours.get(second))?.name).toBe('Sono · baralho 1')
     expect(await db.explorer.where('detourId').equals(second).count()).toBe(3)
     expect((await db.detours.get(tripId))?.name).toBe('Sono')
 

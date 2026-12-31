@@ -654,7 +654,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'completar',
         title: '📥 Completar o card',
         bullets: [
-          'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
+          'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela; **↻ Frase do app** troca por uma frase dos cards do app), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
           '**Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
           'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
         ],
@@ -682,7 +682,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'passeio',
         title: '🛣️ Fazer um passeio',
         bullets: [
-          'Em **🛣️ Fazer um passeio**, cole um texto ou PDF em inglês (até 1.500 palavras) e dê um título (em branco, fica Passeio 1, Passeio 2…). O app tira as palavras que você já sabe ou estuda e mostra as novas: primeiro as que mais aparecem no texto, depois as que ele já traduz, depois as mais comuns. Escolha de 10 a 30; ✏️ abre o esqueleto do card para conferir. Elas viram o baralho "<título> 1" na prateleira 🛣️ Passeios do Porta-luvas.',
+          'Em **🛣️ Fazer um passeio**, cole um texto ou PDF em inglês (até 1.500 palavras) e dê um título (em branco, fica Passeio 1, Passeio 2…). O app tira as palavras que você já sabe ou estuda e mostra as novas: primeiro as que mais aparecem no texto, depois as que ele já traduz, depois as mais comuns. Escolha de 10 a 30: a quantidade se combina com **✨ Novas** e **📍 Da rota**. ✏️ abre o esqueleto do card para conferir, com 💾 Salvar, ▴ Recolher e ↻ Resetar. Elas viram o "<título> · baralho 1" na prateleira 🛣️ Passeios do Porta-luvas.',
           'As palavras do texto que você não escolher ficam nas **📋 Sobras** dele, para o próximo baralho do mesmo texto (nunca vão para os Achados). Palavra tirada de um baralho do Passeio também volta para as Sobras.',
         ],
       },

@@ -6,6 +6,7 @@ import { LEAVE_UNSAVED_WARNING, useExamGuard } from '../game/examGuard.ts'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { db, type Detour, type ExplorerEntry, type StudyCard } from '../db/db.ts'
 import { DECK_MAX, DECK_MIN, DECK_NAME_MAX, DECK_SHELVES, deckProblem, decksOf, defaultDeckName, looseEntries, pickShortcut, tripLooseEntries } from '../deck/deck.ts'
+import { TRIP_DECK_NAME_MAX, tripDeckName } from '../trip/trip.ts'
 import { deleteDeck, saveDeck, saveDeckDraft } from '../deck/store.ts'
 import { explorerSenseId, senseOfEntry } from '../explorer/explorer.ts'
 
@@ -39,7 +40,7 @@ function Builder({ detours, entries, cards, source, editing }: {
   // A deck being edited shows its words and the loose ones (a Passeio's: the words of its 📋 Sobras already set up); a new deck, the loose ones.
   const spare = tripId !== undefined ? tripLooseEntries(entries, tripId) : looseEntries(entries)
   const pool = [...(editing && source?.id !== undefined ? inDeck(source.id) : []), ...spare]
-  const base = trip ? trip.name : DECK_SHELVES[shelf].base
+  const nameMax = trip ? TRIP_DECK_NAME_MAX : DECK_NAME_MAX
   const [name, setName] = useState(source?.name ?? '')
   const [target, setTarget] = useState<number | 'new'>(editing && source?.id !== undefined ? source.id : 'new')
   const [chosen, setChosen] = useState<Set<number>>(() => new Set(
@@ -57,7 +58,7 @@ function Builder({ detours, entries, cards, source, editing }: {
   const total = chosen.size + already
   const problem = deckProblem(total)
   const names = decks.filter((d) => d.id !== source?.id).map((d) => d.name)
-  const placeholder = defaultDeckName(names, base)
+  const placeholder = trip ? tripDeckName(trip.name, names) : defaultDeckName(names, DECK_SHELVES[shelf].base)
   const roomy = decks.filter((d) => d.id !== source?.id && inDeck(d.id!).length < DECK_MAX)
   const cardOf = (e: ExplorerEntry) => cards.find((c) => c.senseId === (e.senseId ?? explorerSenseId(e.id ?? -1)))
   const back = `/diario/baralho/${editing ? source?.id : 'novo'}`
@@ -78,10 +79,10 @@ function Builder({ detours, entries, cards, source, editing }: {
     const id = await saveDeck({
       deckId: targetDeck?.id ?? (editing ? source?.id : undefined),
       draftId: !editing ? source?.id : undefined,
-      name: targetDeck && !editing ? targetDeck.name : name,
+      name: targetDeck && !editing ? targetDeck.name : name.trim() || placeholder,
       entryIds: ids,
       shelf,
-      base,
+      nameMax,
     })
     navigate(`/porta-luvas/${id}`)
   }
@@ -106,8 +107,8 @@ function Builder({ detours, entries, cards, source, editing }: {
         {target === 'new' || editing ? (
           <>
             <label htmlFor="deck-name"><strong>Nome do baralho</strong></label>
-            <input id="deck-name" value={name} maxLength={DECK_NAME_MAX} onChange={(e) => setName(e.target.value)} placeholder={placeholder} />
-            <p className="muted small-note">Até {DECK_NAME_MAX} letras. Em branco, fica “{placeholder}”.</p>
+            <input id="deck-name" value={name} maxLength={nameMax} onChange={(e) => setName(e.target.value)} placeholder={placeholder} />
+            <p className="muted small-note">Até {nameMax} letras. Em branco, fica “{placeholder}”.</p>
           </>
         ) : <p>Completar <strong>{targetDeck?.name}</strong>: já tem {already}, cabem mais {DECK_MAX - already}.</p>}
         {!editing && roomy.length > 0 && (

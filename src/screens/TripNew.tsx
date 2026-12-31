@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import CardSkeleton from '../components/CardSkeleton.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { InfoIcon } from '../components/Info.tsx'
+import TwoStepButton from '../components/TwoStepButton.tsx'
 import { ToneBadge } from '../components/LightBadge.tsx'
 import { getPhaseOfSense, getRouteSensesByLemma, getSense } from '../content/index.ts'
 import { synonymPt } from '../content/wordPt.ts'
@@ -19,7 +20,7 @@ import { mayLeave, useExamGuard } from '../game/examGuard.ts'
 import { COURSE } from '../language.ts'
 import { lightOf, type Light } from '../study/scheduler.ts'
 import { createTripDeck, discardTripDraft, saveTripDraft, type TripPick } from '../trip/store.ts'
-import { countWords, cutWords, rankWords, TRIP_LIST_STEP, TRIP_PRESETS, TRIP_TITLE_MAX, TRIP_WORD_LIMIT, tripDeckName, tripTitle } from '../trip/trip.ts'
+import { countWords, cutWords, rankWords, TRIP_LIST_STEP, TRIP_PRESETS, TRIP_TITLE_MAX, TRIP_WORD_LIMIT, tripCount, tripDeckName, tripTitle, wordsOfKinds, type TripKinds } from '../trip/trip.ts'
 
 const LEAVE_WARNING = 'Se você sair agora, as escolhas deste passeio se perdem (use 💾 Salvar rascunho para continuar depois). Deseja sair mesmo assim?'
 const RANK: Record<Light, number> = { discovering: 1, learning: 2, learned: 3 }
@@ -36,6 +37,8 @@ interface DraftState {
   chosen: string[]
   entryIds: number[]
   skeletons: Record<string, Skeleton>
+  /** Missing in drafts made before the filter: both kinds. */
+  kinds?: TripKinds
 }
 
 /** "🛣️ Fazer um passeio" (/diario/passeio/novo) and the next deck of a Passeio from its 📋 Sobras (/diario/passeio/:id). */
@@ -101,6 +104,9 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   const [entryIds, setEntryIds] = useState<Set<number>>(() => new Set((saved?.entryIds ?? []).filter((e) => configured.some((c) => c.id === e))))
   const [skeletons, setSkeletons] = useState<Record<string, Skeleton>>(saved?.skeletons ?? {})
   const [open, setOpen] = useState<string | null>(null)
+  // A reset starts the skeleton again, its own memory included (which meaning it shows).
+  const [resets, setResets] = useState(0)
+  const [kinds, setKinds] = useState<TripKinds>(saved?.kinds ?? { fresh: true, route: true })
   const [shown, setShown] = useState(TRIP_LIST_STEP)
   const [preset, setPreset] = useState<number | null>(null)
   const [busy, setBusy] = useState(false)
@@ -108,9 +114,10 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   const [helpOpen, setHelpOpen] = useState(false)
   // The draft of a new Passeio becomes a row on the first save, and the next saves go to it.
   const [draftId, setDraftId] = useState(trip?.id)
-  const [lastSaved, setLastSaved] = useState<{ text: string; at: string } | null>(null)
-  const state: DraftState = { title, text, stats, words: words ?? [], chosen: [...chosen], entryIds: [...entryIds], skeletons }
+  const state: DraftState = { title, text, stats, words: words ?? [], chosen: [...chosen], entryIds: [...entryIds], skeletons, kinds }
   const draftText = JSON.stringify(state)
+  // The last draft saved, to know what is still unsaved (a draft just opened is all saved).
+  const [lastSaved, setLastSaved] = useState<{ text: string; skeletons: Record<string, Skeleton>; at?: string } | null>(saved ? { text: draftText, skeletons } : null)
   const draftSaved = lastSaved?.text === draftText
   useExamGuard(words !== null && !busy && !draftSaved, false, LEAVE_WARNING)
 
@@ -126,6 +133,8 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   const missing = chosenWords.filter(isMissing)
   const total = chosen.size + entryIds.size
   const problem = deckProblem(total)
+  const count = tripCount(total, missing.length)
+  const visible = wordsOfKinds(words ?? [], kinds)
 
   async function readFile(file: File) {
     setBusy(true)
@@ -171,6 +180,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
     const ranked = rank(result.candidates)
     setStats({ totalWords: result.totalWords, distinct: result.distinct, known: result.known.length, studying: result.studying.length, fresh: ranked.length })
     setWords(ranked)
+    setKinds({ fresh: true, route: true })
     setChosen(new Set(ranked.slice(0, 15).map((w) => w.lemma)))
     setPreset(15)
     window.scrollTo(0, 0)
@@ -191,24 +201,41 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
     else next.add(entryId)
     return next
   })
+  /** Marks the first words of the kinds shown, up to n cards in the deck. */
+  const markFirst = (n: number, of: TripKinds) => setChosen(new Set(wordsOfKinds(words ?? [], of).slice(0, Math.max(0, n - entryIds.size)).map((w) => w.lemma)))
+  /** Shows or hides a kind: the hidden words leave the deck, and a chosen quantity is filled again. */
+  function toggleKind(kind: keyof TripKinds) {
+    const next = { ...kinds, [kind]: !kinds[kind] }
+    setKinds(next)
+    if (preset !== null) return markFirst(preset, next)
+    const shownNow = new Set(wordsOfKinds(words ?? [], next).map((w) => w.lemma))
+    setChosen((prev) => new Set([...prev].filter((l) => shownNow.has(l))))
+  }
   function applyPreset(n: number) {
     if (!words) return
     setPreset(n)
-    setChosen(new Set(words.slice(0, Math.max(0, n - entryIds.size)).map((w) => w.lemma)))
+    markFirst(n, kinds)
     setShown((s) => Math.max(s, n))
   }
   function allOrNone() {
     if (!words) return
     setPreset(null)
-    setChosen(chosen.size ? new Set() : new Set(words.slice(0, Math.max(0, DECK_MAX - entryIds.size)).map((w) => w.lemma)))
+    if (chosen.size) setChosen(new Set())
+    else markFirst(DECK_MAX, kinds)
   }
+
+  /** Brings a word's line to the top of the screen, under the sticky line. */
+  const toWord = (w: TripWord) => setTimeout(() => document.getElementById(`trip-${w.lemma}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+  const touched = (w: TripWord) => !!skeletons[w.lemma] && JSON.stringify(skeletons[w.lemma]) !== JSON.stringify(proposedSkeleton(dict, w, accent))
+  /** Whether this word's card is in the saved draft as it is now. */
+  const skeletonSaved = (w: TripWord) => !!lastSaved && JSON.stringify(lastSaved.skeletons[w.lemma]) === JSON.stringify(skeletons[w.lemma])
 
   function goToMissing() {
     const first = missing[0]
     if (!first || !words) return
-    setShown((s) => Math.max(s, words.indexOf(first) + 1))
+    setShown((s) => Math.max(s, visible.indexOf(first) + 1))
     setOpen(first.lemma)
-    setTimeout(() => document.getElementById(`trip-${first.lemma}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
+    toWord(first)
   }
 
   async function create() {
@@ -233,7 +260,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   /** Keeps everything as it is, and the learner on the page. */
   async function draft() {
     setDraftId(await saveTripDraft(draftId, title, stats?.totalWords ?? 0, state))
-    setLastSaved({ text: draftText, at: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) })
+    setLastSaved({ text: draftText, skeletons, at: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) })
   }
 
   if (!words) {
@@ -273,40 +300,63 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   const leftAfter = words.length - chosen.size + configured.length - entryIds.size
   return (
     <section className="screen radio-choose">
-      <div className="radio-legend">
-        <span><strong>{nextDeck}: {total} cards</strong> · <span className={tried && missing.length ? 'radio-missing-count' : undefined}>faltam {missing.length}</span></span>
+      <div className="radio-legend trip-legend">
+        <div>
+          <h1>🛣️ {nextDeck}</h1>
+          <p>
+            <strong>{total}</strong> {total === 1 ? 'marcada' : 'marcadas'} · <strong>{count.ready}</strong> {count.ready === 1 ? 'pronta' : 'prontas'} ·{' '}
+            <span className={tried && (count.lacking || count.tooMany) ? 'radio-missing-count' : undefined}>{count.tooMany ? <>tire <strong>{count.tooMany}</strong></> : <>faltam <strong>{count.lacking}</strong></>}</span>
+          </p>
+        </div>
         <button className="link" onClick={() => setHelpOpen((o) => !o)} aria-expanded={helpOpen}>❓ Ajuda</button>
       </div>
       {!titleFixed && text && <button className="link radio-back" onClick={() => { if (mayLeave()) setWords(null) }}>‹ Voltar ao texto</button>}
       {titleFixed && <p><Link to="/diario">‹ Diário</Link></p>}
-      <h1>🛣️ {deckTitle}</h1>
       {titleFixed && <p className="muted">Próximo baralho com as 📋 Sobras do texto.</p>}
-      <details className="card radio-help" open={helpOpen} onToggle={(e) => setHelpOpen(e.currentTarget.open)}>
-        <summary><strong>❓ Como usar</strong></summary>
+      {helpOpen && <div className="card radio-help">
+        <strong>❓ Como usar</strong>
         <ul>
           <li>Escolha de {DECK_MIN} a {DECK_MAX} palavras: elas viram o baralho “{nextDeck}” no 🧤 Porta-luvas.</li>
           <li>Ordem: as que mais aparecem no texto, depois as que o app já traduz, depois as mais comuns em {COURSE.name}. Nomes próprios ficam de fora.</li>
           <li>O app propõe o card de cada palavra (o primeiro sentido do dicionário e a frase do texto). ✏️ abre o esqueleto do card para conferir ou mudar.</li>
+          <li>Quais entram? Desligue 📍 Da rota para ficar só com as palavras novas, ou ✨ Novas para ficar só com as da rota. A quantidade se completa com as que sobram.</li>
+          <li>No card aberto, 💾 Salvar guarda, ▴ Recolher fecha sem perder nada e ↻ Resetar volta ao começo só aquele card. ↻ Frase do app troca a frase do texto por uma dos cards do app.</li>
           <li>📍 = a palavra já está numa cidade: você estuda o card da rota, adiantado.</li>
           <li>Palavra que o dicionário não tem fica em vermelho: abra ✏️ e escreva o significado em {COURSE.name}.</li>
           <li>As que você não escolher ficam nas 📋 Sobras deste texto, para o próximo baralho. Elas não vão para os 🔖 Achados.</li>
         </ul>
-      </details>
-      {stats && (
-        <div className="card">
-          <h2>O que tinha no texto</h2>
-          <p>
-            {stats.totalWords.toLocaleString('pt-BR')} palavras · {stats.distinct.toLocaleString('pt-BR')} diferentes · <strong>{stats.known}</strong> você já sabe ·{' '}
-            {stats.studying} estudando · <strong>{stats.fresh} novas</strong>
-          </p>
+      </div>}
+      <div className="card">
+        <h2>Quantas palavras?</h2>
+        <div className="chips radio-presets">
+          {TRIP_PRESETS.map((n) => (
+            <button type="button" key={n} className="chip" aria-pressed={preset === n} onClick={() => applyPreset(n)}>{n}</button>
+          ))}
+          <button type="button" className="chip" onClick={allOrNone}>Todas / nenhuma</button>
         </div>
-      )}
-      {!titleFixed && (
-        <div className="card capture">
-          <label htmlFor="trip-title2"><strong>Título</strong></label>
-          <input id="trip-title2" value={title} maxLength={TRIP_TITLE_MAX} onChange={(e) => setTitle(e.target.value)} placeholder={placeholder} />
-          <p className="muted small-note">Até {TRIP_TITLE_MAX} letras. Em branco, fica “{placeholder}”. O baralho se chama “{nextDeck}”.</p>
+        <h2>Quais entram?</h2>
+        <div className="chips radio-presets">
+          <button type="button" className="chip" aria-pressed={kinds.fresh} onClick={() => toggleKind('fresh')}>✨ Novas ({wordsOfKinds(words, { fresh: true, route: false }).length})</button>
+          <button type="button" className="chip" aria-pressed={kinds.route} onClick={() => toggleKind('route')}>📍 Da rota ({wordsOfKinds(words, { fresh: false, route: true }).length})</button>
         </div>
+      </div>
+      {(stats || !titleFixed) && (
+        <details className="card trip-text">
+          <summary>📄 {titleFixed ? 'O que tinha no texto' : 'Título e resumo do texto'}</summary>
+          {!titleFixed && (
+            <div className="capture">
+              <label htmlFor="trip-title2"><strong>Título</strong></label>
+              <input id="trip-title2" value={title} maxLength={TRIP_TITLE_MAX} onChange={(e) => setTitle(e.target.value)} placeholder={placeholder} />
+              <p className="muted small-note">Até {TRIP_TITLE_MAX} letras. Em branco, fica “{placeholder}”. O baralho se chama “{nextDeck}”.</p>
+            </div>
+          )}
+          {stats && (
+            <p>
+              {stats.totalWords.toLocaleString('pt-BR')} palavras · {stats.distinct.toLocaleString('pt-BR')} diferentes · <strong>{stats.known}</strong> você já sabe ·{' '}
+              {stats.studying} estudando · <strong>{stats.fresh}</strong> para escolher
+            </p>
+          )}
+        </details>
       )}
 
       {configured.length > 0 && (
@@ -332,16 +382,11 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
       )}
 
       <div className="card">
-        <h2>Escolha das palavras ({words.length})</h2>
-        <div className="chips radio-presets">
-          <button type="button" className="chip" onClick={allOrNone}>Todas / nenhuma</button>
-          {TRIP_PRESETS.map((n) => (
-            <button type="button" key={n} className="chip" aria-pressed={preset === n} onClick={() => applyPreset(n)}>{n}</button>
-          ))}
-        </div>
+        <h2>Palavras do texto ({visible.length})</h2>
+        {words.length > 0 && visible.length === 0 && <p className="muted">Ligue ✨ Novas ou 📍 Da rota para ver as palavras.</p>}
         {words.length === 0 && <p className="muted">Nenhuma palavra nova sobrou neste texto.</p>}
         <ul className="entry-list trip-list">
-          {words.slice(0, shown).map((w) => {
+          {visible.slice(0, shown).map((w) => {
             const route = w.routeSenseId ? getSense(w.routeSenseId) : undefined
             const sk = skeletonOf(w)
             const red = isMissing(w)
@@ -358,10 +403,13 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
                       ) : red ? (
                         <span className={`small-note ${tried && chosen.has(w.lemma) ? 'warning' : 'muted'}`}>sem sentido no dicionário: abra ✏️ e escreva o significado</span>
                       ) : (
-                        <span className="muted small-note">{sk.translationPt && `${sk.translationPt} · `}{sk.definition}</span>
+                        <span className="muted small-note trip-word-hint">{sk.translationPt || sk.definition}</span>
                       )}
                     </span>
                   </label>
+                  {!route && (red
+                    ? <span className={`trip-lacking${tried && chosen.has(w.lemma) ? ' warning' : ''}`}>⚠️ falta</span>
+                    : <span className="radio-ready">✔ pronta</span>)}
                   {!route && (
                     <button type="button" className="button small" aria-expanded={open === w.lemma} aria-label={`Editar ${w.lemma}`}
                       onClick={() => setOpen(open === w.lemma ? null : w.lemma)}>✏️</button>
@@ -369,17 +417,25 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
                 </div>
                 {open === w.lemma && !route && (
                   <>
-                    <CardSkeleton value={sk} meanings={meaningsOf(dict, w)}
+                    <CardSkeleton key={resets} value={sk} meanings={meaningsOf(dict, w)}
                       onChange={(next) => setSkeletons((all) => ({ ...all, [w.lemma]: next }))} />
                     {skeletonProblems(sk).length > 0 && <p className="muted small-note">Falta: {skeletonProblems(sk).join(' ')}</p>}
+                    <div className="skeleton-actions">
+                      <button type="button" className="button" disabled={skeletonSaved(w)} onClick={() => void draft()}>{skeletonSaved(w) ? '✓ Salvo' : '💾 Salvar'}</button>
+                      <button type="button" className="button" onClick={() => { setOpen(null); toWord(w) }}>▴ Recolher</button>
+                    </div>
+                    {touched(w) && (
+                      <TwoStepButton label="↻ Resetar original" question={`Voltar o card de "${w.lemma}" ao começo? O que você preencheu nele se perde.`} yes="↻ Sim, resetar"
+                        onConfirm={() => { setSkeletons((all) => Object.fromEntries(Object.entries(all).filter(([lemma]) => lemma !== w.lemma))); setResets((n) => n + 1) }} />
+                    )}
                   </>
                 )}
               </li>
             )
           })}
         </ul>
-        {words.length > shown && (
-          <p className="muted">Mostrando {shown} de {words.length} · <button className="link" onClick={() => setShown(shown + TRIP_LIST_STEP)}>Ver mais</button></p>
+        {visible.length > shown && (
+          <p className="muted">Mostrando {shown} de {visible.length} · <button className="link" onClick={() => setShown(shown + TRIP_LIST_STEP)}>Ver mais</button></p>
         )}
       </div>
 
@@ -392,7 +448,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
       {tried && !problem && missing.length > 0 && (
         <p className="warning">{missing.length} {missing.length === 1 ? 'palavra sem significado' : 'palavras sem significado'} · <button className="link" onClick={goToMissing}>Ir até ela ›</button></p>
       )}
-      {draftSaved && <p className="muted small-note" role="status">📝 Rascunho salvo às {lastSaved!.at}. Continue aqui ou retome em 🗂️ Meus baralhos, no Diário.</p>}
+      {draftSaved && lastSaved?.at && <p className="muted small-note" role="status">📝 Rascunho salvo às {lastSaved.at}. Continue aqui ou retome em 🗂️ Meus baralhos, no Diário.</p>}
       <div className="radio-actions">
         <button className="button" disabled={busy || draftSaved} onClick={() => void draft()}>{draftSaved ? '✓ Rascunho salvo' : '💾 Salvar rascunho'}</button>
         <button className="primary" disabled={busy} onClick={() => void create()}>✔ Criar baralho ({total})</button>
