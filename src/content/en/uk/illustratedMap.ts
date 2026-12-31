@@ -12,10 +12,10 @@ export const MAP_FOLDER = 'uk/'
 
 export const MAPS: Record<'panorama' | View, MapPicture> = {
   panorama: { title: '🗺️ Mapa ilustrado', file: 'panorama.webp', ratio: 1.9563 },
-  a1a: { title: '🇧🇷 A1 · parte 1 · Brasil e sul do Caribe', file: 'a1a.webp', ratio: 16 / 9, exit: [100, 24], shown: [0, 72.8] },
+  a1a: { title: '🇧🇷 A1 · parte 1 · Brasil e sul do Caribe', file: 'a1a-v2.webp', ratio: 16 / 9, exit: [100, 24], shown: [0, 72.8] },
   a1b: { title: '🏝️ A1 · parte 2 · Ilhas do Caribe', file: 'a1b.webp', ratio: 16 / 9, customs: [61.2, 15.9], customsVan: [69.7, 16.1], shown: [5, 96] },
   a2a: { title: '🤿 A2 · parte 1 · Belize e Bermudas', file: 'a2a.webp', ratio: 16 / 9, exit: [100, 58], shown: [12, 86] },
-  a2b: { title: '🦘 A2 · parte 2 · Fiji, Nova Zelândia e Austrália', file: 'a2b-v2.webp', ratio: 16 / 9, customs: [34.2, 18.2], customsVan: [43.5, 18], shown: [7, 96.5] },
+  a2b: { title: '🦘 A2 · parte 2 · Fiji, Nova Zelândia e Austrália', file: 'a2b-v3.webp', ratio: 16 / 9, customs: [34.2, 18.2], customsVan: [43.5, 18], shown: [7, 96.5] },
   b1a: { title: '🏮 B1 · parte 1 · Filipinas, Hong Kong e Singapura', file: 'b1a.webp', ratio: 16 / 9, exit: [22, 100], shown: [7, 80] },
   b1b: { title: '🛕 B1 · parte 2 · Índia', file: 'b1b.webp', ratio: 16 / 9, shown: [13, 85] },
   b1c: { title: '🦒 B1 · parte 3 · Quênia, Namíbia e África do Sul', file: 'b1c-v2.webp', ratio: 2050 / 1080, shown: [2.5, 92] },
@@ -45,7 +45,7 @@ export const SHARE_MAPS: Record<Cefr, View> = { A1: 'a1b', A2: 'a2b', B1: 'b1d',
 
 /** The centre of each city's landmark on its map. */
 export const LANDMARKS: Record<View, Positions> = {
-  a1a: { 1: [63.3, 67.0], 2: [31.8, 42.6], 3: [42.8, 34.8], 4: [16.2, 19.6], 5: [35.5, 13.0], 6: [41.2, 20.0], 7: [57.9, 9.3] },
+  a1a: { 1: [63.3, 67.0], 2: [32.4, 43.5], 3: [42.8, 34.8], 4: [16.2, 19.6], 5: [35.5, 13.0], 6: [41.2, 20.0], 7: [57.9, 9.3] },
   a1b: { 8: [84.5, 84.0], 9: [86.8, 60.7], 10: [44.1, 72.9], 11: [28.3, 61.4], 12: [46.7, 24.4] },
   a2a: { 13: [19.3, 65.5], 14: [53.9, 69.9], 15: [67.1, 27.0] },
   a2b: { 16: [82.2, 20.4], 17: [82.9, 72.9], 18: [58.6, 77.4], 19: [56.6, 87.0], 20: [42.1, 84.8], 21: [61.8, 56.6], 22: [42.8, 57.0], 23: [20.4, 48.1], 24: [10.8, 27] },
@@ -59,7 +59,7 @@ export const LANDMARKS: Record<View, Positions> = {
 }
 /** Where the city pin, and later the 📌, sits on the road. */
 export const ROUTE: Record<View, Positions> = {
-  a1a: { 1: [54.6, 69.2], 2: [28.3, 43.7], 3: [39.2, 33.7], 4: [22.4, 21.1], 5: [44.1, 14.4], 6: [48.4, 21.1], 7: [64.7, 8.0] },
+  a1a: { 1: [54.6, 69.2], 2: [42, 45.6], 3: [39.2, 33.7], 4: [22.4, 21.1], 5: [44.1, 14.4], 6: [48.4, 21.1], 7: [64.7, 8.0] },
   a1b: { 8: [78.9, 87.3], 9: [82.2, 65.9], 10: [52.0, 77.0], 11: [23.0, 63.7], 12: [52.4, 28.1] },
   a2a: { 13: [28.3, 71.4], 14: [46.1, 72.9], 15: [74.3, 29.2] },
   a2b: { 16: [77.0, 22.6], 17: [77.9, 74.9], 18: [64.2, 78.8], 19: [52.0, 90.5], 20: [36.6, 87.7], 21: [58.2, 61.1], 22: [42.8, 61.4], 23: [32.6, 50.0], 24: [18.9, 27.1] },
@@ -73,7 +73,7 @@ export const ROUTE: Record<View, Positions> = {
 }
 /** The motorhome's place at the city of the moment; once the boss is beaten, the city pin takes exactly this place. */
 export const SIDE: Record<View, Positions> = {
-  a1a: { 1: [72.1, 69.2], 2: [34.9, 46.3], 3: [52.6, 37.4], 4: [12.7, 16.6], 5: [37.0, 10.4], 6: [31.1, 25.1], 7: [50.0, 11.1] },
+  a1a: { 1: [72.1, 69.2], 2: [31.5, 41.2], 3: [52.6, 37.4], 4: [12.7, 16.6], 5: [37.0, 10.4], 6: [31.1, 25.1], 7: [50.0, 11.1] },
   a1b: { 8: [89.3, 80.7], 9: [76.0, 59.8], 10: [46.4, 70.7], 11: [37.1, 60.6], 12: [40.7, 24.7] },
   a2a: { 13: [23.3, 62.4], 14: [60.6, 67.7], 15: [63.7, 25.2] },
   a2b: { 16: [89.4, 20.5], 17: [83.1, 69.8], 18: [57.8, 75.4], 19: [63.2, 88.1], 20: [42.2, 81.7], 21: [60.9, 53.2], 22: [48.1, 56.1], 23: [25.2, 46.0], 24: [10.5, 25.3] },
