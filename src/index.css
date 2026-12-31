@@ -1808,5 +1808,8 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .boss-facts > div { display: flex; justify-content: space-between; gap: 12px; }
 .boss-facts dt { flex: none; }
 .boss-facts dd { margin: 0; font-weight: 700; text-align: right; }
-.button.read-talk { width: 100%; }
+.talk-audio { display: flex; gap: 8px; width: 100%; }
+.talk-audio .button, .study .dialogue-foot .talk-audio .button { flex: 1 1 0; min-width: 0; width: auto; margin: 0; padding-left: 8px; padding-right: 8px; }
+.study .dialogue-foot .talk-audio { flex: 1 0 100%; }
+.talk-top { scroll-margin-top: calc(var(--cover-h, 0px) + 8px); }
 .study:has(> .dialogue-foot) .reveal { scroll-margin-bottom: 200px; }

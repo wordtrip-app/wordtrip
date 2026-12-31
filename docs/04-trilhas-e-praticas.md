@@ -512,7 +512,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 - **🛣️ Fazer um passeio** (`/diario/passeio/novo`, `TripNew`; regras em `src/trip/`): título até
   40 letras (em branco = "Passeio N", `tripTitle`) e um texto ou PDF (`pdfjs-dist`) de até 1.500
   palavras (`TRIP_WORD_LIMIT`; o resto é cortado, com aviso). O app tira palavras gramaticais,
-  nomes próprios e as que o aluno já sabe ou estuda (`analyzeText`) e mostra o resumo (palavras,
+  nomes próprios, marcas de nota da Wikipédia (`[507]`, que emendavam as frases) e as que o aluno já sabe ou estuda (`analyzeText`) e mostra o resumo (palavras,
   diferentes, já sabe, estudando, novas). Escolha: ordem por vezes no texto → o app já traduz →
   mais comum em inglês (mais sentidos no WordNet) → alfabética (`rankWords`); 15 marcadas, atalhos
   Todas/nenhuma, 10, 15, 20 e 30; lista de 30 em 30 (Ver mais). Cada palavra mostra a tradução e o
@@ -520,7 +520,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   frase do texto); ✏️ abre o **esqueleto do card** ali mesmo. Palavra 📍 da rota estuda o card da
   rota adiantado; palavra sem sentido no dicionário fica em vermelho até ganhar significado
   (✔ Criar baralho leva até ela). Barra fixa "<título> N: X cards · faltam M" + ❓ Ajuda;
-  💾 Salvar rascunho (`trip.draft`) e ✔ Criar baralho (10 a 30), que cria o baralho
+  💾 Salvar rascunho (`trip.draft`, sem sair da página) e ✔ Criar baralho (10 a 30), que cria o baralho
   "<título> N" (`tripDeckName`) na prateleira 🛣️ Passeios e abre a página dele. O Passeio é uma
   linha de `detours` com `trip`; o baralho aponta para ele por `deck.tripId` e as palavras por
   `tripId`. As não escolhidas ficam nas **📋 Sobras** do texto (`trip.leftovers`, mais as já

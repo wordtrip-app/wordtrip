@@ -106,9 +106,15 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   const [busy, setBusy] = useState(false)
   const [tried, setTried] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
-  useExamGuard(words !== null && !busy, false, LEAVE_WARNING)
+  // The draft of a new Passeio becomes a row on the first save, and the next saves go to it.
+  const [draftId, setDraftId] = useState(trip?.id)
+  const [lastSaved, setLastSaved] = useState<{ text: string; at: string } | null>(null)
+  const state: DraftState = { title, text, stats, words: words ?? [], chosen: [...chosen], entryIds: [...entryIds], skeletons }
+  const draftText = JSON.stringify(state)
+  const draftSaved = lastSaved?.text === draftText
+  useExamGuard(words !== null && !busy && !draftSaved, false, LEAVE_WARNING)
 
-  const titles = tripsOf(detours).filter((d) => d.id !== trip?.id).map((d) => d.name)
+  const titles = tripsOf(detours).filter((d) => d.id !== draftId).map((d) => d.name)
   const placeholder = tripTitle('', titles)
   const deckTitle = titleFixed ? trip!.name : tripTitle(title, titles)
   const nextDeck = tripDeckName(deckTitle, trip ? tripDecks(detours, trip.id!).map((d) => d.name) : [])
@@ -214,7 +220,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
       ? { lemma: w.lemma, sentence: w.sentence, routeSenseId: w.routeSenseId }
       : { lemma: w.lemma, sentence: w.sentence, custom: wordOfSkeleton(skeletonOf(w)) }))
     const deckId = await createTripDeck({
-      tripId: trip?.id,
+      tripId: draftId,
       title,
       textWords: stats?.totalWords ?? trip?.textWords ?? 0,
       picks,
@@ -224,12 +230,10 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
     navigate(`/porta-luvas/${deckId}`, { replace: true })
   }
 
+  /** Keeps everything as it is, and the learner on the page. */
   async function draft() {
-    if (!words) return
-    setBusy(true)
-    const state: DraftState = { title, text, stats, words, chosen: [...chosen], entryIds: [...entryIds], skeletons }
-    await saveTripDraft(trip?.id, title, stats?.totalWords ?? 0, state)
-    navigate('/diario', { replace: true })
+    setDraftId(await saveTripDraft(draftId, title, stats?.totalWords ?? 0, state))
+    setLastSaved({ text: draftText, at: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) })
   }
 
   if (!words) {
@@ -388,8 +392,9 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
       {tried && !problem && missing.length > 0 && (
         <p className="warning">{missing.length} {missing.length === 1 ? 'palavra sem significado' : 'palavras sem significado'} · <button className="link" onClick={goToMissing}>Ir até ela ›</button></p>
       )}
+      {draftSaved && <p className="muted small-note" role="status">📝 Rascunho salvo às {lastSaved!.at}. Continue aqui ou retome em 🗂️ Meus baralhos, no Diário.</p>}
       <div className="radio-actions">
-        <button className="button" disabled={busy} onClick={() => void draft()}>💾 Salvar rascunho</button>
+        <button className="button" disabled={busy || draftSaved} onClick={() => void draft()}>{draftSaved ? '✓ Rascunho salvo' : '💾 Salvar rascunho'}</button>
         <button className="primary" disabled={busy} onClick={() => void create()}>✔ Criar baralho ({total})</button>
       </div>
       {saved && trip && <button type="button" className="button" onClick={() => void discardTripDraft(trip.id!).then(() => navigate('/diario'))}>🗑️ Descartar rascunho</button>}

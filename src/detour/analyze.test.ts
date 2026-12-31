@@ -21,6 +21,10 @@ describe('splitSentences', () => {
   it('splits on sentence punctuation', () => {
     expect(splitSentences('Prices rise. Investors worry! Is it bad?')).toEqual(['Prices rise.', 'Investors worry!', 'Is it bad?'])
   })
+  it('drops the note marks of a pasted Wikipedia page, so each sentence is found', () => {
+    expect(splitSentences('It is home to many customs.[507][508] The country values work,[509] and more.[ab][517] The U.S. has soft power.[521]'))
+      .toEqual(['It is home to many customs.', 'The country values work, and more.', 'The U.S. has soft power.'])
+  })
 })
 
 describe('analyzeText', () => {

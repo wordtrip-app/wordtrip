@@ -100,7 +100,7 @@ As funções de `src/game/` são puras (sem banco) e testadas.
     anteriores (`senseIds` da tentativa, com as palavras dos dois rounds): em 3 tentativas quase toda a cidade cai.
   - **Round 2 · Conversa:** a conversa descrita abaixo. Não repete até passar por todas as da cidade
     (`talk` da tentativa, `pickBossTalk`), nem começa a volta seguinte pela última feita.
-    **Ler conversa inteira 🔊** aparece no fim da conversa (preso no rodapé) e no resultado.
+    **▶️ Ouvir tudo** (com ⏸️ Pausar e ⏹️ Parar, docs/02) aparece no fim da conversa (preso no rodapé) e no resultado.
   - **Nota final:** a média das notas dos dois rounds (`rounds` da tentativa, `roundsPct`), sem mínimo por round.
     Entre os rounds há uma parada sem placar; sair dali também conta como derrota. O resultado mostra cada round
     com uma casa decimal e a nota final com a medalha. Tentativas antigas (só a conversa) mantêm a nota.
