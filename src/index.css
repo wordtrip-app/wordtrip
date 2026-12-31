@@ -1626,8 +1626,8 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .pack-stamp-paper.with-sign .pack-stamp-img { position: relative; }
 .gift-sign { display: none; }
 .pack-stamp-big .pack-stamp-paper.with-sign .pack-stamp-img { container-type: inline-size; }
-.pack-stamp-big .gift-sign { position: absolute; left: calc(14px + (100% - 28px) * 0.1); right: calc(14px + (100% - 28px) * 0.1); top: calc(14px + (100% - 28px) * 0.73); height: calc((100% - 28px) * 0.2); display: grid; place-items: center; text-align: center; overflow: hidden; overflow-wrap: anywhere; font-size: 7cqw; font-weight: 800; line-height: 1.08; color: #4a2f17; }
-.pack-stamp-big .gift-sign.long { font-size: 5.2cqw; }
+.pack-stamp-big .gift-sign { position: absolute; left: calc(14px + (100% - 28px) * 0.12); right: calc(14px + (100% - 28px) * 0.12); top: calc(14px + (100% - 28px) * 0.783); height: calc((100% - 28px) * 0.165); display: grid; place-items: center; text-align: center; overflow: hidden; overflow-wrap: anywhere; font-size: 7cqw; font-weight: 800; line-height: 1.08; color: #4a2f17; }
+.pack-stamp-big .gift-sign.long { font-size: 4.9cqw; }
 .pack-stamp-big .gift-sign.longest { font-size: 4.4cqw; }
 .boss-heading { display: flex; align-items: center; gap: 12px; }
 .pack-stamp-name { margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

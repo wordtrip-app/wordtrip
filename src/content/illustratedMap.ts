@@ -57,14 +57,16 @@ interface CourseMap {
   REGION_PATHS: Record<Cefr, string>
 }
 
-// French, Italian and the 🎡 British trip: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
+// French and Italian: nothing is drawn yet. The rules of the roteiro still need the legs, which are the same size.
 const noPictures: CourseMap = { ...en, CITY_PICTURES: [], BOSS_PICTURES: [], CUSTOMS_PICTURES: [], FINAL_BOSS_PICTURE: null }
+// The 🎡 British trip has its cities and bosses drawn (public/mapa/v2/uk/), but not its map.
+const british: CourseMap = { ...en, FINAL_BOSS_PICTURE: 'sherlock-e-watson.webp' }
 /** Whether the trip being studied has its illustrated map. */
 export const HAS_MAP = byLanguage({ en: byTrip(true, false), es: true, fr: false, it: false })
 export const {
   MAP_FOLDER, MAPS, PANORAMA_LEGS, PANORAMA_PAD, FINAL_BOSS_PIN, CITY_PICTURES, BOSS_PICTURES, CUSTOMS_PICTURES, FINAL_BOSS_PICTURE,
   SHARE_MAPS, LANDMARKS, ROUTE, SIDE, HAND_ROUTE, REGION_PATHS,
-} = byLanguage<CourseMap>({ en: byTrip<CourseMap>(en, noPictures), es, fr: noPictures, it: noPictures })
+} = byLanguage<CourseMap>({ en: byTrip<CourseMap>(en, british), es, fr: noPictures, it: noPictures })
 
 /** Shop packs that already have a scene and a mini-boss portrait (public/mapa/v2/pacotes/<pack>.webp, <pack>-chefao.webp). */
 export const PACK_PICTURES: readonly string[] = [
@@ -81,6 +83,6 @@ export const COURSE_PACKS: readonly string[] = ['school-2', 'holidays-2', 'polit
 /** Who am I? decks (the game's own and the shop's) that already have a picture (public/mapa/v2/baralhos/<deck>.webp). */
 export const DECK_PICTURES: readonly string[] = ['places', 'jobs', 'food', 'home', 'screen', 'business', 'countries-1', 'countries-2', 'countries-3', 'countries-4', 'capitals-1', 'capitals-2', 'literature-2']
 /** Conquests of the Mural that already have a picture (public/mapa/v2/conquistas/<name>.webp; the names are in components/pictures.ts). */
-export const ACHIEVEMENT_PICTURES: readonly string[] = []
+export const ACHIEVEMENT_PICTURES: readonly string[] = ['cnh', 'gramatica', 'coringas', 'selo-dos-numeros', 'direcoes', 'ditado', 'ouvido-afiado', 'baralhos', 'recompensa', 'platina', 'lenda-da-estrada', 'chave-us', 'chave-uk', 'chave-es', 'chave-fr', 'chave-it']
 /** Themed dictations of the shop that already have a picture (public/mapa/v2/ditados/<name>.webp): airport, restaurant and hotel. */
-export const DICTATION_PICTURES: readonly string[] = []
+export const DICTATION_PICTURES: readonly string[] = ['airport', 'restaurant', 'hotel']
