@@ -4,14 +4,15 @@ import type { Cefr, City } from '../../types.ts'
 // as the American one (phases.ts says which city each block of words comes from).
 // Cities marked `available: false` are on the map but their words ship in a later version.
 
-type Stop = [name: string, region: string, landmark: string, icon: string]
+/** `id` is the number inside the city's id, when it isn't its place in the leg: progress is saved by id, so a city that moves keeps the one it had. */
+type Stop = [name: string, region: string, landmark: string, icon: string, id?: number]
 
 /** Legs whose words are ready (the visas read the same list: READY_LEGS in game/trips.ts). */
 const READY: Cefr[] = ['A1', 'A2', 'B1', 'B2']
 
 const leg = (cefr: Cefr, stops: Stop[]): City[] =>
-  stops.map(([name, region, landmark, icon], i) => ({
-    phaseId: `uk:${cefr.toLowerCase()}:${String(i + 1).padStart(2, '0')}`,
+  stops.map(([name, region, landmark, icon, id], i) => ({
+    phaseId: `uk:${cefr.toLowerCase()}:${String(id ?? i + 1).padStart(2, '0')}`,
     number: 0, // set below, counted along the whole trip
     cefr, name, region, landmark, icon, available: READY.includes(cefr),
   }))
@@ -100,11 +101,12 @@ const citiesB2 = leg('B2', [
   ['Oxford', 'Inglaterra', 'A universidade', '🎓'],
   ['Runnymede', 'Inglaterra', 'Magna Carta', '📜'],
   ['Westminster', 'Londres', 'O Parlamento e o Big Ben', '🏛️'],
-  ['Shoreditch', 'Londres', 'Bairro criativo', '🎨'],
-  ['Hyde Park', 'Londres', 'O parque da cidade', '🦢'],
-  ['West End', 'Londres', 'Musicais', '🎭'],
-  ['City de Londres', 'Londres', 'Bolsa e bancos', '📈'],
-  ['Piccadilly Circus', 'Londres', 'Os telões', '🌃'],
+  // These five changed places: the id follows the block of words and its bosses.
+  ['Palácio de Buckingham', 'Londres', 'A guarda e o parque', '🦢', 26],
+  ['Piccadilly Circus', 'Londres', 'Os telões e o metrô', '🌃', 29],
+  ['London Eye', 'Londres', 'Roda-gigante e grafite', '🎨', 25],
+  ['Catedral de St Paul', 'Londres', 'A cúpula do eco', '🎭', 27],
+  ['City de Londres', 'Londres', 'Bolsa e bancos', '📈', 28],
   ['Tower Bridge', 'Londres', 'Chegada a Londres!', '🏆'],
 ])
 

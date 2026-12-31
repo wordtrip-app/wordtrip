@@ -62,12 +62,19 @@ cada roteiro continua de onde parou. O seguro guarda o roteiro aberto; o do modo
 
 As imagens das 80 cidades (`cidades/01` a `80`), dos 80 chefões, das 4 Aduanas (`chefoes/aduana-a1` …) e do Chefão Final
 (`chefoes/sherlock-e-watson`) ficam em `public/mapa/v2/uk/`, em `.webp` de 480×480, só no modo desenvolvedor.
+Nas paradas de Londres que mudaram de lugar, o nome do arquivo está em `MOVED` (`src/components/pictures.ts`), com número e
+apelido (`cidades/79-city`, `chefoes/77-zed`), porque o celular guarda a imagem antiga pelo nome. **Ainda sem desenho:** as
+cidades 75 a 78 e os chefões 75 (Sargento Reginald) e 76 (Monty), que mostram o emoji. Ao chegar a imagem, use um nome novo
+(`75-buckingham`), nunca só o número, e troque o `null` por ele.
 
 As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `trip`, `tripAccents` e `visasLater` (docs/06).
 
 ## Conteúdo (`src/content/en/uk/`)
 
-- `journey.ts`: as 80 cidades. `stories.ts`: chefões, curiosidades e fiscais. `arrivals.ts`: textos de chegada.
+- `journey.ts`: as 80 cidades. Em Londres, a ordem é Westminster, Palácio de Buckingham, Piccadilly Circus, London Eye, Catedral
+  de St Paul, City e Tower Bridge. As cinco do meio mudaram de lugar, e o id acompanhou o bloco de palavras (Buckingham é
+  `uk:b2:26`, London Eye é `uk:b2:25`): quem já venceu aquele chefão continua com o 🏆. Por isso ali o id não segue a ordem.
+  `stories.ts`: chefões, curiosidades e fiscais. `arrivals.ts`: textos de chegada.
 - `phases.ts`: junta cada cidade com as 50 palavras de uma cidade das Américas do mesmo trecho (o A1 na mesma ordem; os outros
   em outra, pelo tema).
 - `sentencesA1.ts` e `sentencesA2.ts`: as frases trocadas, por card e posição.
@@ -97,6 +104,6 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Imagens: mapa, os três pacotes próprios da lojinha, o baralho de lugares e o álbum.
+- Imagens: as novas paradas de Londres (acima), mapa, os três pacotes próprios da lojinha, o baralho de lugares e o álbum.
   A aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.

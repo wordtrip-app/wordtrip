@@ -48,11 +48,11 @@ import { newmarket } from './b2-newmarket.ts'
 import { oxford } from './b2-oxford.ts'
 import { runnymede } from './b2-runnymede.ts'
 import { westminster } from './b2-westminster.ts'
-import { shoreditch } from './b2-shoreditch.ts'
-import { hydePark } from './b2-hyde-park.ts'
-import { westEnd } from './b2-west-end.ts'
-import { cityDeLondres } from './b2-city-de-londres.ts'
+import { buckingham } from './b2-buckingham.ts'
 import { piccadillyCircus } from './b2-piccadilly-circus.ts'
+import { londonEye } from './b2-london-eye.ts'
+import { stPaul } from './b2-st-paul.ts'
+import { cityDeLondres } from './b2-city-de-londres.ts'
 import { towerBridge } from './b2-tower-bridge.ts'
 import type { Stop } from '../stop.ts'
 
@@ -108,10 +108,10 @@ export const STOPS: Stop[] = [
   oxford,
   runnymede,
   westminster,
-  shoreditch,
-  hydePark,
-  westEnd,
-  cityDeLondres,
+  buckingham,
   piccadillyCircus,
+  londonEye,
+  stPaul,
+  cityDeLondres,
   towerBridge,
 ]

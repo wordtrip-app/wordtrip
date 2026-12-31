@@ -4,13 +4,13 @@ import { x } from '../../examples/helpers.ts'
 import { explained } from '../explained.ts'
 import type { Stop } from '../stop.ts'
 
-// Shoreditch (B2): the words of Brooklyn, told here.
+// London Eye (B2): the words of Brooklyn, told along the South Bank.
 
 const card = senseAt('B2')
 
-export const shoreditch: Stop = {
+export const londonEye: Stop = {
   from: phase74,
-  arrival: 'Muros pintados até o telhado, café caro e vinil usado. Em Shoreditch, no leste de Londres, o vocabulário de hoje é de arte de rua, aluguel que sobe e coisas velhas que voltaram à moda.',
+  arrival: 'Uma roda-gigante na beira do Tâmisa, um túnel inteiro pintado com spray e uma pista de skate embaixo da sala de concertos. Na London Eye, em Londres, o vocabulário de hoje é de arte de rua, aluguel que sobe e coisas velhas que voltaram à moda.',
   words: {
     'en:thrift-store:n:1': explained(card('charity shop', 'noun', 'ˈtʃærəti ʃɑp', 'ˈtʃærəti ʃɒp', {
       definition: 'a shop that sells used things to raise money for people who need help',
@@ -79,7 +79,7 @@ export const shoreditch: Stop = {
     }), 'Britânica: vem de **to pull someone’s leg** (fazer uma pegadinha). "A outra" é a outra perna.'),
   },
   definitions: {
-    'borough:n:1': ['one of the parts that a very big city is divided into, such as Hackney in London', 'cada uma das partes em que uma cidade muito grande é dividida, como Hackney, em Londres'],
+    'borough:n:1': ['one of the parts that a very big city is divided into, such as Lambeth in London', 'cada uma das partes em que uma cidade muito grande é dividida, como Lambeth, em Londres'],
   },
   sentences: {
     'curate:v:1': { 1: ['The shop ____ old clothes from the 1970s.', 'curates', 'A loja faz uma seleção de roupas antigas dos anos 1970.'] },
@@ -87,17 +87,17 @@ export const shoreditch: Stop = {
     'rezone:v:1': { 0: ['The city ____ the old docks for tall buildings.', 'rezoned', 'A cidade mudou o zoneamento das docas antigas para prédios altos.'] },
     'jaywalk:v:1': { 0: ['Londoners ____ all the time, and it isn’t illegal.', 'jaywalk', 'Os londrinos atravessam fora da faixa o tempo todo, e não é ilegal.'] },
     'scout:v:1': { 2: ['Fashion brands ____ East London for new trends.', 'scout', 'As marcas de moda procuram tendências novas no leste de Londres.'] },
-    'skateboard:v:1': { 0: ['Kids ____ under the railway every afternoon.', 'skateboard', 'As crianças andam de skate embaixo da ferrovia toda tarde.'] },
+    'skateboard:v:1': { 0: ['Kids ____ under the concert hall every afternoon.', 'skateboard', 'As crianças andam de skate embaixo da sala de concertos toda tarde.'] },
     'loiter:v:1': { 0: ['Teenagers were ____ outside the corner shop.', 'loitering', 'Uns adolescentes estavam à toa na frente da vendinha.'] },
-    'loft:n:1': { 0: ['Artists live in ____ by the canal.', 'lofts', 'Os artistas moram em lofts perto do canal.'] },
-    'borough:n:1': { 0: ['London has thirty-two ____.', 'boroughs', 'Londres tem trinta e dois distritos.'], 1: ['Shoreditch is in the ____ of Hackney.', 'borough', 'Shoreditch fica no distrito de Hackney.'], 2: ['We visited every ____ in one month.', 'borough', 'Visitamos todos os distritos em um mês.'] },
+    'loft:n:1': { 0: ['Artists live in ____ by the river.', 'lofts', 'Os artistas moram em lofts perto do rio.'] },
+    'borough:n:1': { 0: ['London has thirty-two ____.', 'boroughs', 'Londres tem trinta e dois distritos.'], 1: ['The London Eye is in the ____ of Lambeth.', 'borough', 'A London Eye fica no distrito de Lambeth.'], 2: ['We visited every ____ in one month.', 'borough', 'Visitamos todos os distritos em um mês.'] },
     'deli:n:1': { 1: ['The ____ makes the best salt beef in town.', 'deli', 'A delicatéssen faz a melhor carne curada da cidade.'] },
     'barbershop:n:1': { 2: ['Old men talk about football at the ____.', 'barbershop', 'Os senhores conversam sobre futebol na barbearia.'] },
-    'skate-park:n:1': { 0: ['The ____ under the railway is always full.', 'skate park', 'A pista de skate embaixo da ferrovia está sempre cheia.'] },
-    'hip:adj:1': { 0: ['Shoreditch is very ____ these days.', 'hip', 'Shoreditch está muito na moda hoje em dia.'] },
+    'skate-park:n:1': { 0: ['The ____ under the concert hall is always full.', 'skate park', 'A pista de skate embaixo da sala de concertos está sempre cheia.'] },
+    'hip:adj:1': { 0: ['The South Bank is very ____ these days.', 'hip', 'A margem sul está muito na moda hoje em dia.'] },
     'up-and-coming:adj:1': { 0: ['Peckham is an ____ neighbourhood.', 'up-and-coming', 'Peckham é um bairro em ascensão.'] },
     'edgy:adj:1': { 2: ['The neighbourhood used to be ____; now it’s full of pushchairs.', 'edgy', 'O bairro era alternativo; agora é cheio de carrinhos de bebê.'] },
-    'walkable:adj:1': { 0: ['East London is very ____.', 'walkable', 'O leste de Londres é ótimo para andar a pé.'] },
+    'walkable:adj:1': { 0: ['The South Bank is very ____.', 'walkable', 'A margem sul é ótima para andar a pé.'] },
     'affordably:adv:1': { 0: ['It’s hard to live ____ in London.', 'affordably', 'É difícil viver gastando pouco em Londres.'], 1: ['We ate ____ at the food vans.', 'affordably', 'Comemos barato nos trailers de comida.'] },
   },
   phrases: {
@@ -105,27 +105,28 @@ export const shoreditch: Stop = {
   },
   talks: {
     'brooklyn-street-art-walk': {
-      with: 'Tasha, uma artista de rua em Shoreditch',
-      scene: ['A street artist shows you the murals of Shoreditch, an old factory area in East London, and her favourite places around it.', 'Uma artista de rua mostra os murais de Shoreditch, uma antiga área de fábricas no leste de Londres, e os lugares preferidos dela por ali.'],
-      title: ['A street art walk in Shoreditch', 'Com uma artista de rua em Shoreditch: estêncil nos muros, lofts e gentrificação, um fanzine, brechó e feira, um toca-discos, kombucha e a pista de skate embaixo da ferrovia'],
-      0: ['Hey! Welcome to Shoreditch. Thirty years ago, no tourist came here.', 'Oi! Bem-vindo a Shoreditch. Trinta anos atrás, nenhum turista vinha aqui.'],
-      1: ['And now it’s famous. I read that Shoreditch is very ____ these days.', 'E agora é famoso. Li que Shoreditch está muito na moda hoje em dia.', 'hip', ['run-down', 'walkable', 'grassroots']],
-      2: ['Ha, too hip! Look at these walls.', 'Ha, na moda até demais! Olhe estes muros.'],
-      4: ['That was Zed. Nobody knows his face. Spray paint and a piece of cardboard. Do you know what these old factories are now?', 'Foi o Zed. Ninguém conhece o rosto dele. Tinta spray e um pedaço de papelão. Você sabe o que são essas fábricas antigas agora?'],
-      5: ['Flats? I heard artists live in ____ by the canal.', 'Apartamentos? Ouvi dizer que os artistas moram em lofts perto do canal.'],
-      11: ['Starving! A bagel, please. This street is famous for them, and I read that every ____ has a cat and a good story.', 'Morrendo de fome! Um bagel, por favor. Esta rua é famosa por eles, e li que toda vendinha tem um gato e uma boa história.', 'corner shop', ['turntable', 'collective', 'mixtape']],
+      with: 'Tasha, uma artista de rua da margem sul',
+      scene: ['A street artist shows you a tunnel full of graffiti near the London Eye and her favourite places along the South Bank, an old factory area by the river.', 'Uma artista de rua mostra um túnel cheio de grafite perto da London Eye e os lugares preferidos dela na margem sul, uma antiga área de fábricas na beira do rio.'],
+      title: ['A street art walk near the London Eye', 'Com uma artista de rua na margem sul do Tâmisa: um túnel de grafite, lofts e gentrificação, um fanzine, brechó e feira, um toca-discos, kombucha e a pista de skate embaixo da sala de concertos'],
+      0: ['Hey! Welcome to the South Bank. Forty years ago, no tourist came here.', 'Oi! Bem-vindo à margem sul. Quarenta anos atrás, nenhum turista vinha aqui.'],
+      1: ['And now it’s famous. I read that the South Bank is very ____ these days.', 'E agora é famosa. Li que a margem sul está muito na moda hoje em dia.', 'hip', ['run-down', 'walkable', 'grassroots']],
+      2: ['Ha, too hip! Look at this tunnel. Anyone can paint here.', 'Ha, na moda até demais! Olhe este túnel. Qualquer um pode pintar aqui.'],
+      4: ['That was Zed. Nobody knows his face. Spray paint and a piece of cardboard. And the old factories by the river? Do you know what they are now?', 'Foi o Zed. Ninguém conhece o rosto dele. Tinta spray e um pedaço de papelão. E as fábricas antigas da beira do rio? Você sabe o que elas são agora?'],
+      5: ['Flats? I heard artists live in ____ by the river.', 'Apartamentos? Ouvi dizer que os artistas moram em lofts perto do rio.'],
+      11: ['Starving! A bagel, please. And I read that every ____ has a cat and a good story.', 'Morrendo de fome! Um bagel, por favor. E li que toda vendinha tem um gato e uma boa história.', 'corner shop', ['turntable', 'collective', 'mixtape']],
       12: ['Almost every one. But first, come into this shop. Everything is used and cheap.', 'Quase toda. Mas primeiro entre nesta loja. Tudo é usado e barato.'],
       13: ['I love these places! I found this jacket at a ____ for five pounds.', 'Adoro estes lugares! Achei esta jaqueta num brechó beneficente por cinco libras.', 'charity shop', ['brewpub', 'barbershop', 'loft']],
+      14: ['Nice! And on Sundays, there’s a flea market under the bridge.', 'Boa! E aos domingos, tem uma feira de usados embaixo da ponte.'],
       17: ['I have one! I bought an old ____ at the flea market in Birmingham.', 'Eu tenho um! Comprei um toca-discos antigo na feira de usados em Birmingham.'],
       18: ['Ha! Now, before the bagel, a drink. Do you like fermented tea?', 'Ha! Agora, antes do bagel, uma bebida. Você gosta de chá fermentado?'],
-      22: ['Of course. And from here, we can walk to the railway.', 'Claro. E daqui a gente pode ir a pé até a ferrovia.'],
-      23: ['On foot? East London is very ____.', 'A pé? O leste de Londres é ótimo para andar a pé.'],
-      24: ['Very! And under the railway, there’s a skate park.', 'Muito! E embaixo da ferrovia tem uma pista de skate.'],
-      25: ['I saw it. Kids ____ under the railway every afternoon, right?', 'Eu vi. As crianças andam de skate embaixo da ferrovia toda tarde, né?'],
+      22: ['Of course. And from here, we can walk along the river.', 'Claro. E daqui a gente pode ir a pé pela beira do rio.'],
+      23: ['On foot? The South Bank is very ____.', 'A pé? A margem sul é ótima para andar a pé.'],
+      24: ['Very! And under the concert hall, there’s a skate park.', 'Muito! E embaixo da sala de concertos tem uma pista de skate.'],
+      25: ['I saw it. Kids ____ under the concert hall every afternoon, right?', 'Eu vi. As crianças andam de skate embaixo da sala de concertos toda tarde, né?'],
     },
     boss0: {
-      scene: ['Zed has painted these walls for years, and nobody has ever seen his face. He’s painting a new mural about the high rents and the neighbours who had to leave. He wants to debate gentrification with you. Why does the face on the wall look like yours?', 'O Zed pinta estes muros há anos, e ninguém nunca viu o rosto dele. Ele está fazendo um mural novo sobre os aluguéis altos e os vizinhos que tiveram que ir embora. Ele quer debater a gentrificação com você. Por que o rosto no muro parece o seu?'],
-      0: ['Don’t turn round yet. Look at this street. Eight-pound coffee. I used to know every shadow here.', 'Não se vire ainda. Olhe esta rua. Café a oito libras. Eu conhecia cada sombra daqui.'],
+      scene: ['Zed has painted this tunnel near the London Eye for years, and nobody has ever seen his face. He’s painting a new mural about the high rents and the neighbours who had to leave. He wants to debate gentrification with you. Why does the face on the wall look like yours?', 'O Zed pinta este túnel perto da London Eye há anos, e ninguém nunca viu o rosto dele. Ele está fazendo um mural novo sobre os aluguéis altos e os vizinhos que tiveram que ir embora. Ele quer debater a gentrificação com você. Por que o rosto no muro parece o seu?'],
+      0: ['Don’t turn round yet. Listen to the tunnel. Outside, there’s eight-pound coffee now. I used to know every shadow here.', 'Não se vire ainda. Escute o túnel. Lá fora, agora tem café a oito libras. Eu conhecia cada sombra daqui.'],
       2: ['The baker, the tailor, all gone. Only their colours are left. And the landlord raised the rent of the last one again.', 'O padeiro, o alfaiate, todos se foram. Só sobraram as cores deles. E o senhorio aumentou de novo o aluguel do último.'],
       4: ['And the new people take photos of my wall. They never look at it.', 'E os novos tiram foto do meu muro. Nunca olham para ele.'],
       5: ['But they say the building was ____ when you moved in, right?', 'Mas dizem que o prédio estava caindo aos pedaços quando você se mudou, né?'],
@@ -138,12 +139,12 @@ export const shoreditch: Stop = {
       15: ['And many new people say, “I prefer ____ shops to big chains.” They could help, too.', 'E muitos dos novos dizem: “Prefiro lojas de família a grandes redes”. Eles também poderiam ajudar.'],
       16: ['Hmm. Maybe the wall needs words: “This shop is still here.”', 'Hum. Talvez o muro precise de palavras: “Esta loja ainda está aqui”.'],
       17: ['Yes! Your art is the real ____. People will listen.', 'É! A sua arte é autêntica. As pessoas vão ouvir.'],
-      18: ['And one bird for every family that left.', 'E um pássaro para cada família que foi embora.'],
+      18: ['And one bird for every family that left. All flying round the wheel.', 'E um pássaro para cada família que foi embora. Todos voando em volta da roda-gigante.'],
       19: ['Good idea. Don’t copy another wall. Make it from ____, every bird.', 'Boa ideia. Não copie outro muro. Faça do zero, cada pássaro.'],
       20: ['Before the sun comes up. All right. Now you can turn round.', 'Antes de o sol nascer. Está bem. Agora você pode se virar.'],
     },
     boss1: {
-      scene: ['On Sundays, a man in a mask sells old records and record players at the flea market. It’s Zed. You want his old turntable, but his price is very high. Time to haggle.', 'Aos domingos, um homem de máscara vende discos e toca-discos antigos na feira de usados. É o Zed. Você quer o toca-discos antigo dele, mas o preço é bem alto. Hora de pechinchar.'],
+      scene: ['On Sundays, a man in a mask sells old records and record players at the flea market under the bridge, near the London Eye. It’s Zed. You want his old turntable, but his price is very high. Time to haggle.', 'Aos domingos, um homem de máscara vende discos e toca-discos antigos na feira de usados embaixo da ponte, perto da London Eye. É o Zed. Você quer o toca-discos antigo dele, mas o preço é bem alto. Hora de pechinchar.'],
       0: ['I knew you’d come. The wall told me. Looking for something?', 'Eu sabia que você viria. O muro me contou. Procurando alguma coisa?'],
       2: ['Then listen to this one. A 1975 turntable. Two hundred pounds.', 'Então escute este aqui. Um toca-discos de 1975. Duzentas libras.'],
       3: ['Two hundred? My grandpa’s ____ still works, and he paid twenty for it.', 'Duzentas? O toca-discos do meu avô ainda funciona, e ele pagou vinte.'],
