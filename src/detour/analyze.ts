@@ -66,8 +66,12 @@ const SENTENCE_END = byLanguage({
   it: /(?<=[.!?…](?:\s?»)?)\s+(?=["“«—A-ZÀÈÉÌÒÙ0-9])/,
 })
 
+/** Note marks of a page like Wikipedia ("customs.[507][ab]"): they glue one sentence to the next. */
+const NOTE_MARK = /\[(?:\d{1,4}|[a-z]{1,2}|nota? \d+|note \d+|citation needed)\]/gi
+
 export function splitSentences(text: string): string[] {
   return text
+    .replace(NOTE_MARK, '')
     .replace(/\s+/g, ' ')
     .split(SENTENCE_END)
     .map((s) => s.trim())
