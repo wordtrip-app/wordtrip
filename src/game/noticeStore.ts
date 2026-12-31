@@ -145,7 +145,7 @@ export async function trailAndExtraNotices(ctx: NoticeContext): Promise<Notice[]
   const step = inboxNoticeStep(waiting)
   if (step > 0) {
     out.push({ id: `deck:inbox:${step}`, group: 'opened', icon: '🎴', title: 'Dá para montar um baralho novo',
-      text: `Você já guardou ${waiting} palavras que esperam em 📥 Para completar, no Diário. Complete ${DECK_MIN} ou mais e junte tudo num baralho.`,
+      text: `Você já guardou ${waiting} palavras que esperam em 📥 Completar palavras, no Diário. Complete ${DECK_MIN} ou mais e junte tudo num baralho.`,
       action: { label: 'Completar palavras ›', to: '/diario' } })
   }
 

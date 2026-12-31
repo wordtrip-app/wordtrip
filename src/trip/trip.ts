@@ -1,5 +1,5 @@
 import type { TripWord } from '../db/db.ts'
-import { defaultDeckName, DECK_NAME_MAX } from '../deck/deck.ts'
+import { defaultDeckName, DECK_MAX, DECK_MIN, DECK_NAME_MAX } from '../deck/deck.ts'
 
 // 🛣️ Passeio: the learner imports a text (or PDF), the app leaves out the words they know, and the
 // rest become decks of the 🧤 Porta-luvas named after the text. Words not chosen wait in the text's
@@ -8,6 +8,8 @@ import { defaultDeckName, DECK_NAME_MAX } from '../deck/deck.ts'
 /** Longest text a Passeio takes, in words (a longer one is cut). */
 export const TRIP_WORD_LIMIT = 1500
 export const TRIP_TITLE_MAX = DECK_NAME_MAX
+/** A Passeio's deck name has the title and its number ("… · baralho 12"). */
+export const TRIP_DECK_NAME_MAX = TRIP_TITLE_MAX + 14
 /** Default title of a Passeio left without one ("Passeio N"). */
 export const TRIP_BASE = 'Passeio'
 /** Quick choices of the choice screen. */
@@ -52,5 +54,21 @@ export function tripTitle(typed: string, titles: string[]): string {
   return typed.trim().slice(0, TRIP_TITLE_MAX).trim() || defaultDeckName(titles, TRIP_BASE)
 }
 
-/** The name of the Passeio's next deck: "<title> N", one after the biggest N used ("Sono e saúde 2"). */
-export const tripDeckName = (title: string, deckNames: string[]) => defaultDeckName(deckNames, title)
+/**
+ * The name of the Passeio's next deck: "<title> · baralho N", one after the biggest N used
+ * (decks made before 1.295 are called "<title> N" and count too).
+ */
+export function tripDeckName(title: string, deckNames: string[]): string {
+  const base = `${title} · baralho`
+  return defaultDeckName(deckNames.map((n) => (n.startsWith(`${title} `) && /^\d+$/.test(n.slice(title.length + 1)) ? `${base} ${n.slice(title.length + 1)}` : n)), base)
+}
+
+/** Which words of the text the choice screen shows: the new ones, the ones of the route (📍), or both. */
+export interface TripKinds { fresh: boolean; route: boolean }
+export const wordsOfKinds = <T extends TripWord>(words: T[], kinds: TripKinds): T[] => words.filter((w) => (w.routeSenseId ? kinds.route : kinds.fresh))
+
+/** The top line of the choice screen: how many are ready, and how many cards the deck still lacks (as in the Rádio). */
+export function tripCount(chosen: number, incomplete: number): { ready: number; lacking: number; tooMany: number } {
+  const ready = chosen - incomplete
+  return { ready, lacking: Math.max(DECK_MIN, Math.min(chosen, DECK_MAX)) - Math.min(ready, DECK_MAX), tooMany: Math.max(0, chosen - DECK_MAX) }
+}

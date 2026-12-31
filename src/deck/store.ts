@@ -14,10 +14,10 @@ async function shelfNames(shelf: Shelf, except?: number): Promise<string[]> {
  * Creates (or, with `deckId`, changes) a deck with exactly these words. Words taken out go back
  * to the loose list with their history; a draft becomes the deck. Returns the deck's id.
  */
-export async function saveDeck(input: { deckId?: number; draftId?: number; name: string; entryIds: number[]; shelf: Shelf; base?: string }): Promise<number> {
+export async function saveDeck(input: { deckId?: number; draftId?: number; name: string; entryIds: number[]; shelf: Shelf; nameMax?: number }): Promise<number> {
   return db.transaction('rw', db.detours, db.explorer, async () => {
     const existing = input.deckId !== undefined ? await db.detours.get(input.deckId) : undefined
-    const name = deckName(input.name, await shelfNames(input.shelf, input.deckId), input.base ?? DECK_SHELVES[input.shelf].base)
+    const name = deckName(input.name, await shelfNames(input.shelf, input.deckId), DECK_SHELVES[input.shelf].base, input.nameMax)
     let id: number
     if (existing?.deck) {
       id = input.deckId!

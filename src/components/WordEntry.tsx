@@ -122,7 +122,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
             </div>
           ) : journal.entry.status === 'inbox' ? (
             <p className="journal-saved">
-              <span className="ok-text">✓ Em Para completar, no Diário</span>
+              <span className="ok-text">✓ Em Completar palavras, no Diário</span>
               {!compact && journal.entry.id !== undefined && <> · <Link to={`/diario/completar/${journal.entry.id}`}>Completar agora →</Link></>}
             </p>
           ) : !journal.card ? <p className="muted">📓 No Diário, na fila das novas</p> : null}
@@ -131,7 +131,7 @@ export default function WordEntry({ dict, lemma, compact = false, onWord, contex
       {canSave && (
         <div className="journal-save">
           <button className="primary" onClick={() => void addToJournal()}>📓 Guardar no Diário</button>
-          <p className="muted">{context?.sentence ? 'Vai para Para completar, no Diário, com a frase do card. Depois é só completar o card.' : 'Vai para Para completar, no Diário. Depois é só completar o card.'}</p>
+          <p className="muted">{context?.sentence ? 'Vai para Completar palavras, no Diário, com a frase do card. Depois é só completar o card.' : 'Vai para Completar palavras, no Diário. Depois é só completar o card.'}</p>
         </div>
       )}
 

@@ -1237,6 +1237,11 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .install-key { display: inline-block; border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; background: var(--bg); }
 .radio-legend { position: sticky; top: var(--cover-h, 0px); z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 -4px 8px; padding: 6px 10px; font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 6px rgb(0 0 0 / 0.08); }
 .radio-legend .link { white-space: nowrap; font-weight: 600; }
+.trip-legend { padding: 8px 12px; }
+.trip-legend > div { min-width: 0; }
+.trip-legend h1 { margin: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trip-legend p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.trip-legend p strong { color: var(--text); }
 .radio-help ul { padding-left: 18px; margin: 8px 0 0; }
 .radio-help li { margin: 4px 0; font-size: 0.9rem; }
 .radio-presets { margin: 8px 0; gap: 6px; }
@@ -1266,7 +1271,7 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .radio-field .radio-translation { margin-top: 2px; font-weight: normal; }
 .radio-links { display: flex; gap: 14px; margin: 6px 0 0; font-size: 0.85rem; }
 .radio-actions .button { flex: 1; }
-.radio-actions > * { margin: 0; }
+.radio-actions > button { margin: 0; }
 
 /* The record message at the end of a retake: green border for a new record, yellow when below it. */
 .record-note { border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
@@ -1351,8 +1356,11 @@ a.whoami-deck-text::after, button.whoami-deck-text::after { content: ''; positio
 .card-skeleton { gap: 12px; }
 .card-skeleton .word-hero { gap: 6px; }
 .card-skeleton .skeleton-slot { border-style: dashed; border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); }
-.card-skeleton .skeleton-lemma { font-size: 1.3rem; font-weight: 700; flex: 1; min-width: 0; }
-.card-skeleton .word-hero-line { display: flex; align-items: center; gap: 6px; }
+.card-skeleton .skeleton-top { display: flex; align-items: center; gap: 8px; }
+.card-skeleton .skeleton-top .inline-audio { margin-left: 0; }
+.card-skeleton .word-hero .radio-field { width: 100%; margin-top: 2px; color: var(--muted); }
+.card-skeleton .word-hero .radio-field input { margin-top: 2px; font-size: 1rem; font-weight: normal; }
+.card-skeleton .word-hero .radio-field input.skeleton-lemma { font-size: 1.15rem; font-weight: 700; }
 .skeleton-sentence { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 .skeleton-sentence + .skeleton-sentence { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
 .skeleton-preview { margin: 0; }
@@ -1409,6 +1417,15 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .entry-list li.trip-word { display: block; }
 .trip-word-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .trip-word .card-skeleton { margin-top: 8px; }
+.entry-list li.trip-word { text-align: left; }
+.trip-word-line .sense-option { flex: 1; min-width: 0; }
+.trip-word { scroll-margin-top: calc(var(--cover-h, 0px) + 72px); }
+.trip-word-line .radio-ready, .trip-word-line .trip-lacking { flex: none; align-self: center; white-space: nowrap; font-size: 0.82rem; }
+.trip-lacking { color: var(--yellow); font-weight: 600; }
+.trip-lacking.warning { color: var(--red); }
+.trip-word-line .button.small { flex: none; }
+.trip-word-hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.trip-text summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .trip-group { margin: 8px 0 14px; }
 .trip-group .row { margin-top: 6px; }
 
@@ -1813,3 +1830,20 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .study .dialogue-foot .talk-audio { flex: 1 0 100%; }
 .talk-top { scroll-margin-top: calc(var(--cover-h, 0px) + 8px); }
 .study:has(> .dialogue-foot) .reveal { scroll-margin-bottom: 200px; }
+
+/* 📓 Diário: closed panels in three groups, each with a colour of its own behind the icon. */
+.screen.diary { gap: 8px; }
+.screen.diary > p { margin: -4px 0 0; }
+.fold-group { margin: 8px 2px -2px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.fold-panel { padding: 0; }
+.fold-panel > summary { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 9px 12px; cursor: pointer; list-style: none; }
+.fold-panel > summary::-webkit-details-marker { display: none; }
+.fold-panel > summary::after { content: '▸'; color: var(--muted); }
+.fold-panel[open] > summary::after { content: '▾'; }
+.fold-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem; background: color-mix(in srgb, var(--tone) 28%, var(--surface)); }
+.tone-sand { --tone: #f59e0b; } .tone-sky { --tone: #3b82f6; } .tone-rose { --tone: #ec4899; } .tone-mint { --tone: #22c55e; } .tone-lilac { --tone: #8b5cf6; }
+.fold-text { flex: 1; min-width: 0; line-height: 1.25; }
+.fold-text strong, .fold-text .muted { display: block; }
+.fold-text .muted { font-size: 0.85rem; }
+.fold-count { flex: none; min-width: 26px; padding: 1px 8px; border-radius: 999px; background: var(--primary); color: var(--primary-text); font-size: 0.82rem; font-weight: 700; text-align: center; }
+.fold-body { padding: 2px 14px 14px; }

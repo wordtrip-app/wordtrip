@@ -220,6 +220,8 @@ export interface ExplorerEntry {
   senseId?: string
   /** Set for words that are not in the app's content. */
   custom?: ExplorerWord
+  /** The card half filled in, kept by "Salvar rascunho" (a `Skeleton`; only while in the inbox). */
+  draft?: unknown
   /** The deck, song or text the word is studied in (`detours` row); without it, a word of the learner's waits. */
   detourId?: number
   /** Set for words of a 🛣️ Passeio (imported text): they stay with that text, in its decks or its 📋 Sobras. */

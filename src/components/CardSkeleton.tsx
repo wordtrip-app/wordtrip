@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { PartOfSpeech, VerbForms } from '../content/types.ts'
 import { ipaOf } from '../content/pronounce.ts'
 import { translateUrl, wiktionaryUrl, type DictSense } from '../dictionary/dictionary.ts'
+import { appSentences } from '../explorer/appSentences.ts'
 import { gapOf, guessVerbForms, MAX_SENTENCES, sentenceWords, withMeaning, withPos, withSentence, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { byLanguage, COURSE, isEnglish } from '../language.ts'
@@ -61,6 +62,16 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
     onChange(withMeaning(value, meanings[next]))
   }
 
+  // "↻ Frase do app": goes through the app's sentences with the word and then back to the one that was here.
+  const fromApp = useMemo(() => appSentences(lemma), [lemma])
+  const [first] = useState(value.sentences)
+  function swapSentence(i: number) {
+    const own = first[i]?.text.trim() && !fromApp.some((s) => s.text === first[i].text) ? [first[i]] : []
+    const options: SkeletonSentence[] = [...own, ...fromApp]
+    const at = options.findIndex((s) => s.text === value.sentences[i]?.text)
+    setSentence(i, { tapped: undefined, fixed: undefined, ...options[(at + 1) % options.length] })
+  }
+
   function setPos(pos: PartOfSpeech) {
     onChange(withPos(value, pos))
   }
@@ -73,7 +84,7 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
     const needsTap = !locked && !!sentence.text.trim() && !!lemma && !gap
     return (
       <div className="skeleton-sentence" key={i}>
-        {!locked && <textarea className="skeleton-slot" rows={2} value={sentence.text} aria-label={`Frase ${i + 1}`}
+        {!locked && <textarea className="skeleton-slot" rows={sentence.text.length > 70 ? 4 : 2} value={sentence.text} aria-label={`Frase ${i + 1}`}
           placeholder={i === 0 ? 'Uma frase com a palavra' : 'Outra frase (pode ser outro tempo verbal ou o plural)'}
           onChange={(e) => setSentence(i, { text: e.target.value, tapped: undefined, fixed: undefined })} />}
         {gap && (
@@ -95,6 +106,12 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
         {gap && !locked && sentence.tapped === undefined && (
           <button type="button" className="link-button small-note" onClick={() => setSentence(i, { tapped: words.findIndex((w) => w.word === gap.answer) })}>↻ outra palavra na lacuna</button>
         )}
+        {!locked && (fromApp.length > 0 || !!sentence.text) && (
+          <p className="skeleton-links">
+            {fromApp.length > 0 && <button type="button" className="link-button" onClick={() => swapSentence(i)}>↻ Frase do app</button>}
+            {!!sentence.text && <button type="button" className="link-button" onClick={() => setSentence(i, { text: '', pt: '', tapped: undefined, fixed: undefined })}>✕ Limpar a frase</button>}
+          </p>
+        )}
         <input className="skeleton-slot" value={sentence.pt} onChange={(e) => setSentence(i, { pt: e.target.value })}
           placeholder="Tradução da frase (opcional)" aria-label={`Tradução da frase ${i + 1}`} />
       </div>
@@ -107,18 +124,24 @@ export default function CardSkeleton({ value, onChange, meanings, lockFirst }: {
   return (
     <div className="card study card-skeleton capture">
       <div className="word-hero">
-        <div className="word-hero-line">
-          <input className="skeleton-slot skeleton-lemma" value={value.lemma} onChange={(e) => set({ lemma: e.target.value })}
-            aria-label="Palavra" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-          {knownIpa && ipa === knownIpa && <span className="ipa">/{ipa}/</span>}
+        <div className="skeleton-top">
           {audio(lemma, 'a palavra')}
+          {/* Outside English the app works out the IPA by itself: there is nothing to write. */}
+          {!isEnglish && ipa && <span className="ipa">/{ipa}/</span>}
         </div>
-        {!(knownIpa && ipa === knownIpa) && (
-          <input className="skeleton-slot" value={value.ipa} onChange={(e) => set({ ipa: e.target.value })}
-            placeholder="IPA (opcional), ex.: liːv" aria-label="IPA" autoCapitalize="off" spellCheck={false} />
+        <label className="radio-field">Palavra
+          <input className="skeleton-slot skeleton-lemma" value={value.lemma} onChange={(e) => set({ lemma: e.target.value })}
+            autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+        </label>
+        {isEnglish && (
+          <label className="radio-field">IPA <span className="muted">(opcional)</span>
+            <input className="skeleton-slot" value={value.ipa} onChange={(e) => set({ ipa: e.target.value })}
+              placeholder="ex.: liːv" autoCapitalize="off" spellCheck={false} />
+          </label>
         )}
-        <input className="skeleton-slot" value={value.translationPt} onChange={(e) => set({ translationPt: e.target.value })}
-          placeholder="Tradução da palavra" aria-label="Tradução da palavra" />
+        <label className="radio-field">Tradução da palavra
+          <input className="skeleton-slot" value={value.translationPt} onChange={(e) => set({ translationPt: e.target.value })} />
+        </label>
       </div>
 
       <div className="study-block">

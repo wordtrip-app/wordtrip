@@ -43,9 +43,9 @@ export function defaultDeckName(names: string[], base: string): string {
   return `${base} ${Math.max(0, ...used) + 1}`
 }
 
-/** The deck's name as typed, trimmed and cut at DECK_NAME_MAX, or the default one. */
-export function deckName(typed: string, names: string[], base: string): string {
-  const name = typed.trim().slice(0, DECK_NAME_MAX).trim()
+/** The deck's name as typed, trimmed and cut at `max`, or the default one. */
+export function deckName(typed: string, names: string[], base: string, max = DECK_NAME_MAX): string {
+  const name = typed.trim().slice(0, max).trim()
   return name || defaultDeckName(names, base)
 }
 
@@ -76,5 +76,5 @@ export function shelfGroups<T extends { name: string }>(decks: T[]): { letter?: 
   return [...groups].map(([letter, list]) => ({ letter, decks: list }))
 }
 
-/** The 📢 Quadro notice step: one notice per full ten of saved words waiting in 📥 Para completar (10, 20…), or 0 below ten. */
+/** The 📢 Quadro notice step: one notice per full ten of saved words waiting in 📥 Completar palavras (10, 20…), or 0 below ten. */
 export const inboxNoticeStep = (waiting: number) => Math.floor(waiting / DECK_MIN)

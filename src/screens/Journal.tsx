@@ -1,12 +1,12 @@
-import MoreText from '../components/MoreText.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import FoldPanel from '../components/FoldPanel.tsx'
 import EntryRow from '../components/EntryRow.tsx'
 import LoadDeckButton from '../components/LoadDeckButton.tsx'
 import { InfoIcon } from '../components/Info.tsx'
 import { db, type Detour, type ExplorerEntry } from '../db/db.ts'
-import { DECK_MIN, DECK_SHELVES, decksOf, draftsOf, leftoverCount, shelfGroups, tripsOf, type Shelf } from '../deck/deck.ts'
+import { DECK_MAX, DECK_MIN, DECK_SHELVES, decksOf, draftsOf, leftoverCount, shelfGroups, tripsOf, type Shelf } from '../deck/deck.ts'
 import { deleteTrip } from '../trip/store.ts'
 import { useFeature } from '../game/useTrip.ts'
 import { captureWord, deleteEntry, explorerSenseId, groupByLetter, senseOfEntry } from '../explorer/explorer.ts'
@@ -35,6 +35,8 @@ export default function Journal() {
 
   const [word, setWord] = useState('')
   const [sentence, setSentence] = useState('')
+  /** The word just kept for later. */
+  const [kept, setKept] = useState('')
   const radio = useFeature('radio')
 
   async function save(chooseNow: boolean) {
@@ -42,7 +44,8 @@ export default function Journal() {
     const id = await captureWord(word, sentence)
     setWord('')
     setSentence('')
-    if (chooseNow) navigate(`/diario/completar/${id}`)
+    if (!chooseNow) setKept(word.trim())
+    else navigate(`/diario/completar/${id}`)
   }
 
   const senseIdOf = (entry: ExplorerEntry) => entry.senseId ?? (entry.id !== undefined ? explorerSenseId(entry.id) : '')
@@ -59,54 +62,53 @@ export default function Journal() {
   }
 
   return (
-    <section className="screen">
+    <section className="screen diary">
       <h1>Diário de bordo 📓 <InfoIcon>
-        Anote palavras que encontrar por aí, ou toque numa palavra de um card e use 📓 Guardar no Diário.<br />
-        Em Para completar, toque em Completar: você monta o card no mesmo jeito do estudo (o esqueleto do card), com até 3
-        frases, o significado e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
-        A palavra completa fica pronta. Junte de 10 a 30 prontas em 🎴 Montar baralho: o baralho vai para o 🧤 Porta-luvas, no Painel,
-        onde você estuda (as novas usam a cota extra do dia). Fora de um baralho, a palavra espera e não entra no estudo.<br />
-        Em 🛣️ Fazer um passeio, cole um texto ou PDF (até 1.500 palavras): as palavras novas dele viram baralhos com o nome do texto, e
-        as que sobram ficam nas 📋 Sobras do texto, para o próximo. Para letras de música, use o 📻 Rádio.<br />
-        Em 🗂️ Meus baralhos, edite, renomeie ou exclua um baralho; a palavra tirada volta para as prontas (ou para as Sobras do texto) com o histórico. Em 📂 Carregar baralho recebido, abra o arquivo de um baralho que um amigo compartilhou.
+        Aqui ficam as palavras que você encontra por aí. Primeiro junte palavras, depois monte baralhos com elas. Os baralhos vão para o
+        🧤 Porta-luvas, no 🎛️ Painel, onde você estuda. Fora de um baralho, a palavra espera e não entra no estudo.
       </InfoIcon></h1>
+      <p className="muted">Suas palavras, do seu jeito.</p>
 
-      <form className="card capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
-        <h2>✍️ Encontrou uma palavra nova?</h2>
-        <MoreText>Num podcast, série ou leitura. Anote agora e complete depois, se estiver com pressa.</MoreText>
-        <input value={word} onChange={(e) => setWord(e.target.value)} placeholder={`Palavra em ${COURSE.name}`} aria-label={`Palavra em ${COURSE.name}`} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-        <textarea value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Frase onde você viu (opcional)" aria-label="Frase onde você viu" rows={2} />
-        <p className="muted small-note">Se a frase tiver a palavra, ela vira a lacuna do card.</p>
-        <div className="row">
-          <button type="button" className="button" onClick={() => void save(false)} disabled={!word.trim()}>Guardar para depois</button>
-          <button type="submit" className="primary inline" disabled={!word.trim()}>Completar agora ›</button>
-        </div>
-      </form>
+      <h2 className="fold-group">Juntar palavras</h2>
+      <FoldPanel icon="✍️" tone="sand" title="Anotar uma palavra nova" line="Achou por aí? Guarde aqui."
+        info="Num podcast, numa série ou numa leitura. Se estiver com pressa, só guarde: ela espera em 📥 Completar palavras. Tocando numa palavra de um card, 📓 Guardar no Diário faz o mesmo.">
+        <form className="capture" onSubmit={(e) => { e.preventDefault(); void save(true) }}>
+          <input value={word} onChange={(e) => { setWord(e.target.value); setKept('') }} placeholder={`Palavra em ${COURSE.name}`} aria-label={`Palavra em ${COURSE.name}`} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+          <textarea value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Frase onde você viu (opcional)" aria-label="Frase onde você viu" rows={2} />
+          <p className="muted small-note">Se a frase tiver a palavra, ela vira a lacuna do card.</p>
+          <div className="row">
+            <button type="button" className="button" onClick={() => void save(false)} disabled={!word.trim()}>Guardar</button>
+            <button type="submit" className="primary inline" disabled={!word.trim()}>Completar ›</button>
+          </div>
+          {kept && <p className="ok-text" role="status">✓ “{kept}” está em 📥 Completar palavras.</p>}
+        </form>
+      </FoldPanel>
 
-      {inbox && inbox.length > 0 && (
-        <details className="card shelf">
-          <summary><h2>📥 Para completar <span className="muted topic-summary">{inbox.length} {inbox.length === 1 ? 'palavra' : 'palavras'}</span></h2></summary>
+      <FoldPanel icon="📥" tone="sky" title="Completar palavras" line="Dê significado às anotadas." count={inbox?.length}
+        info="Você monta o card da palavra no mesmo jeito do estudo: tradução, até 3 frases e significado. O que o app já sabe vem preenchido. A palavra completa fica pronta para entrar num baralho.">
+        {inbox?.length ? (
           <ul className="entry-list">
             {inbox.map((e) => (
               <li key={e.id}>
                 <div>
-                  <strong>{e.word}</strong>
+                  <strong>{e.word}</strong>{!!e.draft && <span className="muted"> · 📝 rascunho</span>}
                   {e.sentence && <p className="muted">"{e.sentence}"</p>}
                 </div>
                 <div className="entry-actions">
-                  <Link className="button small" to={`/diario/completar/${e.id}`}>Completar</Link>
+                  <Link className="button small" to={`/diario/completar/${e.id}`}>{e.draft ? 'Continuar' : 'Completar'}</Link>
                   <button className="icon" onClick={() => void deleteEntry(e)} aria-label={`Apagar ${e.word}`}>🗑️</button>
                 </div>
               </li>
             ))}
           </ul>
-        </details>
-      )}
+        ) : <p className="muted">Nenhuma palavra esperando. As que você anotar aparecem aqui.</p>}
+      </FoldPanel>
 
-      <div className="card">
-        <h2>🎴 Montar baralho</h2>
+      <h2 className="fold-group">Montar baralhos</h2>
+      <FoldPanel icon="🎴" tone="rose" title="Montar um baralho" line={`De ${DECK_MIN} a ${DECK_MAX} palavras prontas.`} count={ready?.length}
+        info="O baralho vai para o 🧤 Porta-luvas, no 🎛️ Painel. É lá que você estuda (as novas usam a cota extra do dia) e faz o mini chefão.">
         <p><strong>{ready?.length ?? 0}</strong> {ready?.length === 1 ? 'palavra pronta' : 'palavras prontas'} fora de baralho.{(ready?.length ?? 0) < DECK_MIN && ` Um baralho precisa de pelo menos ${DECK_MIN}.`}</p>
-        <Link className="button primary" to="/diario/baralho/novo">Montar um baralho ›</Link>
+        <Link className="button primary" to="/diario/baralho/novo">Escolher as palavras ›</Link>
         {letters.length > 0 && <p className="muted small-note">As prontas, por letra:</p>}
         {letters.map(({ letter, items }) => (
           <details key={letter} className="letter-group">
@@ -116,12 +118,11 @@ export default function Journal() {
             </ul>
           </details>
         ))}
-      </div>
+      </FoldPanel>
 
-      <div className="card">
-        <h2>🛣️ Fazer um passeio</h2>
-        <MoreText>Cole um texto ou PDF em {COURSE.name} (até 1.500 palavras) de um assunto que você gosta e transforme as palavras novas dele em baralhos sobre o assunto.</MoreText>
-        <Link className="button" to="/diario/passeio/novo">Importar um texto ›</Link>
+      <FoldPanel icon="🛣️" tone="mint" title="Fazer um passeio" line="Estude as palavras de um texto."
+        info={`Um texto ou PDF em ${COURSE.name} (até 1.500 palavras) do assunto que você gosta. O app separa as palavras novas, você escolhe as que viram baralho e as outras ficam nas 📋 Sobras do texto, para o próximo.`}>
+        <Link className="button primary" to="/diario/passeio/novo">Colar um texto ou PDF ›</Link>
         {radio === 'open' && <p className="muted small-note">🎵 Música? Use o <Link to="/radio">📻 Rádio</Link>, feito para letras.</p>}
         {detours && detours.length > 0 && (
           <>
@@ -148,10 +149,11 @@ export default function Journal() {
             </ul>
           </>
         )}
-      </div>
+      </FoldPanel>
 
-      <div className="card">
-        <h2>🗂️ Meus baralhos</h2>
+      <h2 className="fold-group">Meus baralhos</h2>
+      <FoldPanel icon="🗂️" tone="lilac" title="Editar baralhos" line="Mudar, continuar ou carregar." count={decks.length}
+        info="Renomeie, troque palavras ou exclua um baralho. A palavra tirada volta para as prontas (ou para as Sobras do texto), com o histórico. Em 📂 Carregar baralho recebido, abra o arquivo que um amigo compartilhou.">
         {decks.length === 0 && drafts.length === 0 && <p className="muted">Nenhum baralho ainda. Os que você montar ficam aqui para editar e no 🧤 Porta-luvas para estudar.</p>}
         {(Object.keys(DECK_SHELVES) as Shelf[]).map((shelf) => {
           const list = decks.filter((d) => d.deck?.shelf === shelf)
@@ -191,7 +193,7 @@ export default function Journal() {
           </details>
         )}
         <LoadDeckButton />
-      </div>
+      </FoldPanel>
     </section>
   )
 }

@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.295 | 31/12 | #386 | Melhoria | 📓 Diário com cinco painéis fechados em três grupos e Rascunho/Salvar presos no rodapé; 🛣️ Passeio: topo em duas linhas com marcadas, prontas e faltando, filtros ✨ Novas e 📍 Da rota junto com a quantidade, card com 💾 Salvar, ▴ Recolher e ↻ Resetar, baralhos "<título> · baralho N"; montar card: campos na largura toda, ↻ Frase do app e ✕ Limpar a frase |
 | 1.294 | 31/12 | #385 | Novidade | Modo desenvolvedor: 🗺️ Mapa ilustrado do 🎡 roteiro britânico, com panorama e 11 mapas, do Brasil a Londres, e o motorhome britânico na faixa e no alfinete |
 | 1.293 | 31/12 | #384 | Melhoria | 🎭 Conversa inteira com ▶️ Ouvir / ⏸️ Pausar e ⏹️ Parar, tela no começo da conversa e silêncio ao sair; 🛣️ Passeio: 💾 Salvar rascunho fica na página e a frase do card é só a frase da palavra, mesmo em texto colado da Wikipédia |
 | 1.292 | 31/12 | #383 | Melhoria | Modo desenvolvedor: imagens próprias do 🎡 roteiro britânico nas novas paradas de Londres, em Escola 2, Feriados 2, Política 1, no baralho 🏰 Lugares e no cenário de dia e de noite, e 📸 Álbum da viagem com 9 fotos, de Granada à Tower Bridge |

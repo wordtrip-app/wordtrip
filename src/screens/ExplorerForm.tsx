@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import CardPictureField from '../components/CardPictureField.tsx'
 import CardSkeleton from '../components/CardSkeleton.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
@@ -40,17 +40,20 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
   const accent = useAccent()
   // Base forms of the captured word that exist in the dictionary ("went" → go).
   const bases = dict ? dict.resolve(entry.word) : []
-  const [lemma, setLemma] = useState<string | null>(entry.custom?.lemma ?? null)
+  const saved = entry.draft as Skeleton | undefined
+  const [lemma, setLemma] = useState<string | null>(entry.custom?.lemma ?? saved?.lemma ?? null)
   const current = lemma ?? bases[0] ?? (normalizeWord(entry.word) || entry.word.trim())
   const [routeChoice, setRouteChoice] = useState<string | null>(entry.senseId ?? null)
   const [skeleton, setSkeleton] = useState<Skeleton>(() =>
-    entry.custom ? skeletonOfWord(entry.custom) : newSkeleton(current, entry.sentence ?? '', dict?.lookup(current) ?? [], accent))
+    entry.custom ? skeletonOfWord(entry.custom) : saved ?? newSkeleton(current, entry.sentence ?? '', dict?.lookup(current) ?? [], accent))
 
   // Leaving with something filled in and not saved asks first (tab bar, Voltar and the phone's Back).
-  const [start] = useState(() => JSON.stringify([routeChoice, skeleton]))
+  const [start, setStart] = useState(() => JSON.stringify([routeChoice, skeleton]))
   const [touched, setTouched] = useState(false)
   const [saving, setSaving] = useState(false)
-  const unsaved = touched && !saving && JSON.stringify([routeChoice, skeleton]) !== start
+  const [draftKept, setDraftKept] = useState(!!saved)
+  const now = JSON.stringify([routeChoice, skeleton])
+  const unsaved = touched && !saving && now !== start
   useExamGuard(unsaved, false, LEAVE_UNSAVED_WARNING)
 
   const routeSenses = getRouteSensesByLemma(current)
@@ -68,7 +71,7 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
   async function save() {
     if (!canSave || entry.id === undefined) return
     setSaving(true)
-    const base = { ...entry, status: 'ready' as const }
+    const base = { ...entry, status: 'ready' as const, draft: undefined }
     if (routeChoice) {
       await db.explorer.put({ ...base, senseId: routeChoice, custom: undefined })
       await deletePicture(explorerSenseId(entry.id))
@@ -77,8 +80,17 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
     onDone()
   }
 
+  /** Keeps the card half filled in, and the learner on the page. */
+  async function saveDraft() {
+    if (entry.id === undefined) return
+    await db.explorer.update(entry.id, { draft: skeleton })
+    setStart(now)
+    setDraftKept(true)
+  }
+
   return (
     <section className="screen" onInput={() => setTouched(true)} onClick={() => setTouched(true)}>
+      {entry.status === 'inbox' && <p><Link to="/diario" onClick={(e) => { if (!mayLeave()) e.preventDefault() }}>‹ Diário</Link></p>}
       <h1>Completar a palavra <InfoIcon>
         Monte o seu card como ele aparece no estudo: a palavra e a tradução, a frase (a palavra vira a lacuna), o significado
         em {COURSE.name} e, se quiser, Mais sobre a palavra. O que o app já sabe vem preenchido.<br />
@@ -128,8 +140,12 @@ function Form({ entry, dictionary, lockFirst, onDone }: { entry: ExplorerEntry; 
       {routeChoice === null && entry.id !== undefined && <div className="card study"><CardPictureField senseId={explorerSenseId(entry.id)} /></div>}
 
       {routeChoice === null && problems.length > 0 && <p className="muted small-note">Falta: {problems.join(' ')}</p>}
-      <button className="primary" onClick={() => void save()} disabled={!canSave}>✔ Salvar palavra</button>
-      <button onClick={() => { if (mayLeave()) onDone() }} className="button">Voltar</button>
+      <div className="radio-actions">
+        {entry.status === 'inbox'
+          ? <button className="button" disabled={routeChoice !== null || (draftKept && now === start)} onClick={() => void saveDraft()}>{draftKept && now === start ? '✓ Rascunho salvo' : '💾 Salvar rascunho'}</button>
+          : <button className="button" onClick={() => { if (mayLeave()) onDone() }}>Voltar</button>}
+        <button className="primary" onClick={() => void save()} disabled={!canSave}>✔ Salvar palavra</button>
+      </div>
     </section>
   )
 }
