@@ -94,7 +94,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           `Ele abre quando você já viu **todas** as palavras da cidade pelo menos uma vez, ${ready} delas estão 🟡 ou 🟢 e pelo menos ${green} estão 🟢. Assim você chega à prova depois de algumas revisões, e não só da primeira rodada.`,
           'Abaixo do semáforo da cidade, uma linha mostra as três metas, por exemplo: ver as 50 palavras, 40 amarelas ou verdes e 15 verdes. Na tela do chefão aparece também o que ainda falta. Depois de aberto, o chefão não fecha mais, mesmo se alguma palavra voltar para o 🔴.',
           `São ${CITY_BOSS_QUESTIONS} perguntas escritas, sem tradução e sem dica. Acertando ${pass}, você vence.`,
-          `Do B1 em diante, a prova tem **2 rounds** seguidos, e cada um vale metade da nota. No Round 1, ${ROUND_ONE_QUESTIONS} perguntas escritas; no Round 2, uma **conversa** com o personagem. Não há mínimo por round: um compensa o outro. No fim, **Ler conversa inteira 🔊** toca a cena toda.`,
+          `Do B1 em diante, a prova tem **2 rounds** seguidos, e cada um vale metade da nota. No Round 1, ${ROUND_ONE_QUESTIONS} perguntas escritas; no Round 2, uma **conversa** com o personagem. Não há mínimo por round: um compensa o outro. No fim, **▶️ Ouvir tudo** toca a cena toda, com pausa e **⏹️ Parar**.`,
           'O Round 1 prefere palavras que não estão na conversa e que ainda não caíram para você. A conversa também muda a cada tentativa, até passar por todas.',
           'Na conversa, parte das falas é de escolher e parte é de digitar a palavra que falta. No B2, as conversas pedem opinião e argumento: reclamar de uma conta, negociar um aluguel, debater.',
           `**Vencendo:** cartão-postal, a sua recompensa (se definiu), +${BOSS_FUEL.city} ⛽ e o motorhome segue para a próxima cidade. Gabarito na 1ª tentativa: mais ${PERFECT_FIRST_TRY_FUEL} ⛽.`,
@@ -309,7 +309,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           '**🎧 Ditado:** a partir de Medellín, a sessão traz um ditado a cada 6 cards (até 3). Ouça a frase e escreva inteira.',
           '**💬 Frases do dia a dia:** do fim do A2 em diante, expressões prontas como I’m running late ou No worries. No B1, cerca de 10 por cidade; no B2, cerca de 15 expressões idiomáticas, como Drive a hard bargain.',
-          '**🎭 Mini-diálogos:** do B1 em diante, três cenas curtas por cidade (no B2, uma cena mais longa). Você é o viajante e completa as suas falas. Cada cena é um card só. No fim, **Ler conversa inteira 🔊** toca a cena toda, se você quiser.',
+          '**🎭 Mini-diálogos:** do B1 em diante, três cenas curtas por cidade (no B2, uma cena mais longa). Você é o viajante e completa as suas falas. Cada cena é um card só. No fim, **▶️ Ouvir tudo** toca a cena toda, se você quiser, com pausa e **⏹️ Parar**.',
           '**🏪 Pacotes:** as revisões das palavras dos pacotes da lojinha entram na mesma sessão, com a etiqueta 🏪. As palavras novas dos pacotes ficam no botão Estudar o pacote.',
         ],
       },

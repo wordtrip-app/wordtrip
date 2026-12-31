@@ -36,9 +36,10 @@ import { buildQueue, detourSenses, distractors, packPlan, packWords, rememberLas
 import { commitAnswer, savePendingAnswer, usePendingAnswer, type PendingAnswer } from '../study/pendingAnswer.ts'
 import { getPackOfSense, getWildcardOfSense, packs } from '../content/index.ts'
 import { POS_PT } from '../study/partsOfSpeech.ts'
-import { canSpeak, speak, speakAll } from '../study/speech.ts'
-import { filled, rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
+import { canSpeak, speak } from '../study/speech.ts'
+import { rightCount, yourTurns, type TurnResult } from '../study/dialogue.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
+import TalkAudio from '../components/TalkAudio.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankFields } from '../components/PassageText.tsx'
 import { allRight, blankNumbers, blankOptions, blankOrder, checkBlank, nextEmptyBlank, sentenceOf, textWithPauses, worstGrade } from '../study/passage.ts'
@@ -649,8 +650,9 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
   const [startedAt] = useState(() => Date.now())
   const [answeredAt, setAnsweredAt] = useState<Date | null>(null)
 
+  const scene = useRef<HTMLDivElement>(null)
   const reveal = useRef<HTMLDivElement>(null)
-  // The result comes below a long conversation: bring it (and "Ler conversa inteira") into view.
+  // The result comes below a long conversation: bring it (and "Ouvir tudo") into view.
   useEffect(() => {
     if (results) reveal.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
   }, [results])
@@ -693,13 +695,15 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
         <span className="study-meta-light"><ToneBadge fsrs={(updated ?? card).fsrs} /></span>
       </OneLine>
       <p className="definition"><strong>{sense.lemma}</strong> · {dialogue.partner.icon} {dialogue.partner.name}</p>
-      <DialoguePlayer dialogue={dialogue} typing={card.mode === 'typing'} helpers accent={accent} soundEffects={soundEffects}
-        onHelp={(h) => (h === 'hint' ? setUsedHint(true) : setUsedTranslation(true))}
-        onFinish={(all) => {
-          setResults(all)
-          setAnsweredAt(new Date())
-          if (rightCount(all) < total) setSelfScore(2)
-        }} />
+      <div ref={scene} className="talk-top">
+        <DialoguePlayer dialogue={dialogue} typing={card.mode === 'typing'} helpers accent={accent} soundEffects={soundEffects}
+          onHelp={(h) => (h === 'hint' ? setUsedHint(true) : setUsedTranslation(true))}
+          onFinish={(all) => {
+            setResults(all)
+            setAnsweredAt(new Date())
+            if (rightCount(all) < total) setSelfScore(2)
+          }} />
+      </div>
       {results && (
         <div className="reveal" ref={reveal}>
           <p className={`verdict ${correct ? 'ok' : 'wrong'}`}>
@@ -711,7 +715,7 @@ function DialogueCard({ item, accent, auto, soundEffects, onDone }: {
       )}
       {results && (
         <div className="sticky-action dialogue-foot">
-          {canSpeak() && <button className="button" onClick={() => speakAll(dialogue.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>}
+          <TalkAudio talk={dialogue} accent={accent} top={scene} />
           {updated && answeredAt && <LightChange after={updated} at={answeredAt} />}
           <button className="primary" onClick={next}>Continuar</button>
         </div>

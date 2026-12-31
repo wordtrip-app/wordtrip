@@ -13,7 +13,7 @@ import { Link, useParams } from 'react-router-dom'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import Flag from '../components/Flag.tsx'
 import AudioPair from '../components/AudioPair.tsx'
-import { canSpeak, speak, speakAll } from '../study/speech.ts'
+import { canSpeak, speak } from '../study/speech.ts'
 import SaveNudge from '../components/SaveNudge.tsx'
 import Postcard from '../components/Postcard.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -33,6 +33,7 @@ import ErrorPatterns from '../components/ErrorPatterns.tsx'
 import type { City, Dialogue } from '../content/types.ts'
 import { BOSS_RETRY_HOURS, BOSS_TRIES_IN_A_ROW, bossPool, CITY_BOSS_QUESTIONS, makeBossQuestions, nextTryAt, ROUND_ONE_QUESTIONS, roundOneWords, sensesForMissedLines, senseOfLine, choiceForUnstudied, pickBossTalk, talkSenseIds, type BossQuestion } from '../game/boss.ts'
 import DialoguePlayer from '../components/DialoguePlayer.tsx'
+import TalkAudio from '../components/TalkAudio.tsx'
 import PassageWindow, { PassageReference } from '../components/PassageWindow.tsx'
 import PassageText, { BlankFields } from '../components/PassageText.tsx'
 import { openAtTop } from '../components/scrollToReveal.ts'
@@ -96,6 +97,7 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
   // B1 on: Round 2 is a conversation (null until it starts, then its answered lines).
   const [talk, setTalk] = useState<TurnResult[] | 'playing' | null>(null)
   const [chosenTalk, setChosenTalk] = useState<Dialogue | null>(null)
+  const scene = useRef<HTMLDivElement>(null)
   const [accent, setAccent] = useState<'US' | 'UK'>('US')
   const [soundEffects, setSoundEffects] = useState(true)
   // The try saved when the test started (leaving in the middle keeps it as a loss).
@@ -183,13 +185,15 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
         <p className="eyebrow">⚔️ {title}</p>
         <p className="muted">Round 2 de 2 · Conversa · {lines} falas suas, sem tradução e sem dica</p>
         <div className="card study">
-          <DialoguePlayer dialogue={bossTalk} typing helpers={false} partnerFace={bossFace} accent={accent} soundEffects={soundEffects} dev={dev} onFinish={setTalk} />
+          <div ref={scene} className="talk-top">
+            <DialoguePlayer dialogue={bossTalk} typing helpers={false} partnerFace={bossFace} accent={accent} soundEffects={soundEffects} dev={dev} onFinish={setTalk} />
+          </div>
           {talk !== 'playing' && (
             <>
               <p className="verdict ok">✔ Fim da conversa</p>
               {/* Straight in the card, so it stays on screen however long the conversation is. */}
               <div className="sticky-action dialogue-foot">
-                <ReadTalkButton talk={bossTalk} accent={accent} />
+                <TalkAudio talk={bossTalk} accent={accent} top={scene} />
                 <button className="primary" onClick={() => void finishTalk(talk)}>Ver resultado</button>
               </div>
             </>
@@ -321,12 +325,6 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
 /** One line of a boss's (or customs') page: what each medal is worth. */
 export function MedalGoal({ medal, score, children }: { medal: string; score: string; children: ReactNode }) {
   return <li><span aria-hidden="true">{medal}</span><span><strong>{score}:</strong> {children}</span></li>
-}
-
-/** Reads the whole conversation aloud, with the right answers in the blanks. */
-function ReadTalkButton({ talk, accent }: { talk: Dialogue; accent: Accent }) {
-  if (!canSpeak()) return null
-  return <button type="button" className="button read-talk" onClick={() => speakAll(talk.turns.map(filled), accent)}>Ler conversa inteira 🔊</button>
 }
 
 /** Stand-in cards so the boss pool includes every word of the city. */
@@ -559,7 +557,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
       <section className="screen">
         <h1 ref={openAtTop}>🔁 Prova refeita</h1>
         <div className="card">
-          {rounds ? <><RoundScores rounds={rounds} pct={pct} passed={passed} />{talk && <ReadTalkButton talk={talk} accent={accent} />}</> : <p><strong>{correct}</strong> de {total} acertos ({fmtPct(pct)}).</p>}
+          {rounds ? <><RoundScores rounds={rounds} pct={pct} passed={passed} />{talk && <TalkAudio talk={talk} accent={accent} />}</> : <p><strong>{correct}</strong> de {total} acertos ({fmtPct(pct)}).</p>}
           <RecordNote previousBest={previousBest} pct={pct} />
           {missed.length > 0 && (
             <>
@@ -595,7 +593,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
         {rounds ? (
           <>
             <RoundScores rounds={rounds} pct={pct} passed={passed} />
-            {talk && <ReadTalkButton talk={talk} accent={accent} />}
+            {talk && <TalkAudio talk={talk} accent={accent} />}
             {passed ? <p className="muted">O 🏆 pede {PASS_FROM}%.</p> : <p>{won === '🥉' && <>{pointsTo(SILVER_FROM, pct)} para o 🥈 ({SILVER_FROM}%). </>}<strong>{pointsTo(PASS_FROM, pct)}</strong> para o 🏆, que pede {PASS_FROM}%.</p>}
           </>
         ) : <p><strong>{correct}</strong> de {total} acertos ({fmtPct(pct)}). {won ? <>{won === '🥉' && <>O 🥈 pede {marksFor(SILVER_FROM, total)} ({SILVER_FROM}%). </>}O 🏆 pede {passMark(total)} (70%).</> : <>Precisava de {passMark(total)} (70%).</>}</p>}

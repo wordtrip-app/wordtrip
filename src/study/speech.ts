@@ -118,6 +118,9 @@ interface Script {
   lang: string
   voice?: SpeechSynthesisVoice
   rate: number
+  /** Called as each line starts and when the last one ends (a conversation, which can pause). */
+  onLine?: (line: number) => void
+  onEnd?: () => void
 }
 
 /** How long to wait for the browser to list its voices, and for the first sound of a line. */
@@ -166,6 +169,10 @@ function read(script: Script, id: number, retry: boolean) {
     if (script.voice) utterance.voice = script.voice
     return utterance
   })
+  reading.forEach((utterance, i) => {
+    utterance.onstart = () => { if (id === request) script.onLine?.(i) }
+  })
+  reading[reading.length - 1].onend = () => { if (id === request) script.onEnd?.() }
   if (retry) {
     const again = () => {
       window.clearTimeout(silence)
@@ -175,7 +182,10 @@ function read(script: Script, id: number, retry: boolean) {
       read({ ...script, voice: otherVoice(synth.getVoices(), script.lang, script.voice) ?? script.voice }, id, false)
     }
     const silence = window.setTimeout(again, START_WAIT)
-    reading[0].onstart = () => window.clearTimeout(silence)
+    reading[0].onstart = () => {
+      window.clearTimeout(silence)
+      if (id === request) script.onLine?.(0)
+    }
     reading[0].onerror = (e) => {
       if (e.error === 'interrupted' || e.error === 'canceled') window.clearTimeout(silence)
       else if (retry) again()
@@ -185,11 +195,13 @@ function read(script: Script, id: number, retry: boolean) {
 }
 
 /** Everything the app says goes through here. */
-function say(lines: string[], slow: boolean, pick: () => { lang: string; voice?: SpeechSynthesisVoice }) {
+function say(lines: string[], slow: boolean, pick: () => { lang: string; voice?: SpeechSynthesisVoice }, follow?: Pick<Script, 'onLine' | 'onEnd'>) {
   if (!canSpeak() || lines.length === 0) return
+  // Any other sound takes the place of the conversation being read.
+  if (!follow) setTalk(null)
   const id = ++request
   whenVoicesReady(() => {
-    if (id === request) read({ lines: lines.map(speakable), ...pick(), rate: slow ? secondRate : RATE.normal }, id, true)
+    if (id === request) read({ lines: lines.map(speakable), ...pick(), rate: slow ? secondRate : RATE.normal, ...follow }, id, true)
   })
 }
 
@@ -208,9 +220,55 @@ export function speakEnglish(text: string, slow = false): void {
   say([text], slow, () => ({ lang: 'en-US', voice: pickVoice(window.speechSynthesis.getVoices(), 'en-US', genders.US) }))
 }
 
-/** Reads several lines one after the other (a whole conversation). */
-export function speakAll(lines: string[], accent: Accent = 'US'): void {
-  say(lines, false, inAccent(accent))
+/** The conversation being read aloud: `at` is the line it is on, where a pause picks up again. */
+interface Talk { lines: string[]; accent: Accent; at: number; paused: boolean }
+let talk: Talk | null = null
+const talkListeners = new Set<() => void>()
+
+function setTalk(next: Talk | null) {
+  if (talk === next) return
+  talk = next
+  talkListeners.forEach((l) => l())
+}
+
+export function subscribeTalk(listener: () => void) {
+  talkListeners.add(listener)
+  return () => { talkListeners.delete(listener) }
+}
+export const talkState = (): 'playing' | 'paused' | 'stopped' => (!talk ? 'stopped' : talk.paused ? 'paused' : 'playing')
+
+/** Silences the voice at once (and any request still waiting for it). */
+function hush() {
+  request++
+  if (canSpeak()) window.speechSynthesis.cancel()
+}
+
+/** Reads several lines one after the other (a whole conversation), from the line `from`. */
+export function playTalk(lines: string[], accent: Accent = 'US', from = 0): void {
+  if (!canSpeak() || lines.length === 0) return
+  setTalk({ lines, accent, at: from, paused: false })
+  say(lines.slice(from), false, inAccent(accent), {
+    onLine: (i) => { if (talk) talk.at = from + i },
+    onEnd: () => setTalk(null),
+  })
+}
+
+/** Pauses by stopping: the browsers' own pause doesn't work on Android. The line cut short is read again. */
+export function pauseTalk(): void {
+  if (!talk || talk.paused) return
+  hush()
+  setTalk({ ...talk, paused: true })
+}
+
+export function resumeTalk(): void {
+  if (talk?.paused) playTalk(talk.lines, talk.accent, talk.at)
+}
+
+/** Stops the conversation; other sounds go on. */
+export function stopTalk(): void {
+  if (!talk) return
+  hush()
+  setTalk(null)
 }
 
 /**

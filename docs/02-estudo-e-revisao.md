@@ -273,8 +273,10 @@ primeira palavra estudada, o botão **🏋️ Treinar as palavras** abre o trein
   nas falas do viajante 🧳 ou se escolhe a palavra da lacuna, ou a fala mais natural entre 3 com
   erros típicos de brasileiro. Começa de escolher; depois de alguns acertos, as lacunas passam a
   ser digitadas (aceitando todas as respostas cadastradas), exceto as marcadas `choiceOnly`.
-  Conta como certa só com todas as falas certas (typo vale). No fim, a tela desce até o resultado, e o botão opcional **Ler
-  conversa inteira 🔊** (nunca começa sozinho) fica preso no rodapé, acima do Continuar.
+  Conta como certa só com todas as falas certas (typo vale). No fim, a tela desce até o resultado, e dois botões
+  opcionais ficam presos no rodapé, acima do Continuar (`TalkAudio`): **▶️ Ouvir tudo** (nunca começa sozinho;
+  leva a tela ao começo da conversa e vira ⏸️ Pausar / ▶️ Retomar, que volta do começo da fala interrompida) e
+  **⏹️ Parar**. Sair da tela ou tocar outro som interrompe a conversa.
   No B1, 2 a 3 por cidade, estudados depois das frases; no B2, um diálogo mais longo por cidade.
 - **Passagem da Bíblia** (`kind: 'passage'`, só nos pacotes Bíblia 1 a 5 da lojinha): o card é uma
   passagem de 1 a 3 versículos. No lugar do significado vem a referência (🔊 🐢 📖 John 3:16 · João 3:16, `PassageReference`; 🔊 lê o
