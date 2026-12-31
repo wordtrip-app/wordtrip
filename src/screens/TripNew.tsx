@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import AiCards from '../components/AiCards.tsx'
 import CardSkeleton from '../components/CardSkeleton.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -17,7 +18,7 @@ import { explorerSenseId, POS_FROM_DICT, senseOfEntry } from '../explorer/explor
 import { gapOf, newSkeleton, sentenceWords, skeletonProblems, wordOfSkeleton, type Skeleton } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { mayLeave, useExamGuard } from '../game/examGuard.ts'
-import { COURSE } from '../language.ts'
+import { COURSE, isEnglish } from '../language.ts'
 import { lightOf, type Light } from '../study/scheduler.ts'
 import { createTripDeck, discardTripDraft, saveTripDraft, type TripPick } from '../trip/store.ts'
 import { countWords, cutWords, rankWords, TRIP_LIST_STEP, TRIP_PRESETS, TRIP_TITLE_MAX, TRIP_WORD_LIMIT, tripCount, tripDeckName, tripTitle, wordsOfKinds, type TripKinds } from '../trip/trip.ts'
@@ -112,6 +113,9 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   const [busy, setBusy] = useState(false)
   const [tried, setTried] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
+  /** How many cards the AI just filled, to say so. */
+  const [aiFilled, setAiFilled] = useState(0)
   // The draft of a new Passeio becomes a row on the first save, and the next saves go to it.
   const [draftId, setDraftId] = useState(trip?.id)
   const state: DraftState = { title, text, stats, words: words ?? [], chosen: [...chosen], entryIds: [...entryIds], skeletons, kinds }
@@ -258,9 +262,9 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
   }
 
   /** Keeps everything as it is, and the learner on the page. */
-  async function draft() {
-    setDraftId(await saveTripDraft(draftId, title, stats?.totalWords ?? 0, state))
-    setLastSaved({ text: draftText, skeletons, at: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) })
+  async function draft(now = state) {
+    setDraftId(await saveTripDraft(draftId, title, stats?.totalWords ?? 0, now))
+    setLastSaved({ text: JSON.stringify(now), skeletons: now.skeletons, at: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) })
   }
 
   if (!words) {
@@ -297,6 +301,29 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
     )
   }
 
+  // The AI fills the chosen words the learner hasn't touched: the app's first guess is only a guess.
+  const forAi = isEnglish ? chosenWords.filter((w) => !w.routeSenseId && !touched(w)) : []
+  if (aiOpen) {
+    const wordOf = (lemma: string) => words.find((w) => w.lemma === lemma)!
+    return (
+      <AiCards
+        words={forAi.map((w) => ({ word: w.lemma, sentence: w.sentence }))}
+        baseOf={(lemma) => proposedSkeleton(dict, wordOf(lemma), accent)}
+        // The phone may close the app while the learner is at the AI: the draft brings the list back.
+        onCopy={() => void draft()}
+        onSave={async (done) => {
+          const next = { ...skeletons, ...Object.fromEntries(done.map((c) => [c.word, c.skeleton])) }
+          setSkeletons(next)
+          await draft({ ...state, skeletons: next })
+          setAiFilled(done.length)
+          setAiOpen(false)
+          window.scrollTo(0, 0)
+        }}
+        onBack={() => setAiOpen(false)}
+      />
+    )
+  }
+
   const cardOf = (e: ExplorerEntry) => cards.find((c) => c.senseId === (e.senseId ?? explorerSenseId(e.id ?? -1)))
   const back = `/diario/passeio/${trip?.id}`
   const leftAfter = words.length - chosen.size + configured.length - entryIds.size
@@ -321,6 +348,7 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
           <li>Escolha de {DECK_MIN} a {DECK_MAX} palavras: elas viram o baralho “{nextDeck}” no 🧤 Porta-luvas.</li>
           <li>Ordem: as que mais aparecem no texto, depois as que o app já traduz, depois as mais comuns em {COURSE.name}. Nomes próprios ficam de fora.</li>
           <li>O app propõe o card de cada palavra (o primeiro sentido do dicionário e a frase do texto). ✏️ abre o esqueleto do card para conferir ou mudar.</li>
+          {isEnglish && <li>🧠 Completar com IA leva as marcadas que você ainda não editou para a IA que você usa: ela escreve a tradução, o significado e mais duas frases, e você confere antes de guardar.</li>}
           <li>Quais entram? Desligue 📍 Da rota para ficar só com as palavras novas, ou ✨ Novas para ficar só com as da rota. A quantidade se completa com as que sobram.</li>
           <li>No card aberto, 💾 Salvar guarda, ▴ Recolher fecha sem perder nada e ↻ Resetar volta ao começo só aquele card. ↻ Frase do app troca a frase do texto por uma dos cards do app.</li>
           <li>📍 = a palavra já está numa cidade: você estuda o card da rota, adiantado.</li>
@@ -341,6 +369,8 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
           <button type="button" className="chip" aria-pressed={kinds.fresh} onClick={() => toggleKind('fresh')}>✨ Novas ({wordsOfKinds(words, { fresh: true, route: false }).length})</button>
           <button type="button" className="chip" aria-pressed={kinds.route} onClick={() => toggleKind('route')}>📍 Da rota ({wordsOfKinds(words, { fresh: false, route: true }).length})</button>
         </div>
+        {forAi.length > 0 && <button type="button" className="button ai-button" onClick={() => { setAiFilled(0); setAiOpen(true); window.scrollTo(0, 0) }}>🧠 Completar com IA ({forAi.length})</button>}
+        {aiFilled > 0 && <p className="ok-text" role="status">✓ {aiFilled === 1 ? '1 card guardado' : `${aiFilled} cards guardados`} neste passeio.</p>}
       </div>
       {(stats || !titleFixed) && (
         <details className="card trip-text">

@@ -31,6 +31,7 @@ import Dictionary from './screens/Dictionary.tsx'
 import DetourView from './screens/DetourView.tsx'
 import TripNew from './screens/TripNew.tsx'
 import ExplorerForm from './screens/ExplorerForm.tsx'
+import JournalAi from './screens/JournalAi.tsx'
 import Home from './screens/Home.tsx'
 import Ipa from './screens/Ipa.tsx'
 import GrammarFree from './screens/GrammarFree.tsx'
@@ -146,6 +147,7 @@ export default function App() {
             <Route path="/chefao-final" element={<FinalBoss />} />
             <Route path="/revisitar/:phaseId" element={<Revisit />} />
             <Route path="/diario" element={<Journal />} />
+            <Route path="/diario/ia" element={<OnlyIn courses={['en']} title="📓 Diário"><JournalAi /></OnlyIn>} />
             <Route path="/diario/completar/:id" element={<ExplorerForm />} />
             <Route path="/diario/baralho/novo" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckBuilder /></OnlyIn>} />
             <Route path="/diario/baralho/recebido" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckReceived /></OnlyIn>} />

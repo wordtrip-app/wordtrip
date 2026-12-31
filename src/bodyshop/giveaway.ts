@@ -20,7 +20,7 @@ type Meaning = Pick<Sense, 'definition' | 'definitionPt'>
  * The word that gives the card away in the learner's meaning, if any. What the app's own meaning
  * already says is fine: there it is another word that only looks like a form of the card's.
  */
-export function meaningGiveaway(original: Sense, meaning: Meaning, answers: string[] = []): string | undefined {
+export function meaningGiveaway(original: Meaning & { lemma: string; examples: { answer: string }[] }, meaning: Meaning, answers: string[] = []): string | undefined {
   const all = [original.lemma, ...original.examples.map((e) => e.answer), ...answers]
   let text = meaning.definition === original.definition ? '' : meaning.definition
   for (let found = answerIn(text, original.lemma, all); found; found = answerIn(text, original.lemma, all)) {

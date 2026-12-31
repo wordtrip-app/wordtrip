@@ -13,7 +13,7 @@ export default function ConversionGuide({ id, open = false }: { id: GuideId; ope
         <thead><tr>{g.head.filter(Boolean).map((h) => <th key={h}>{h}</th>)}</tr></thead>
         <tbody>{g.rows.map((r) => <tr key={r[0]}>{r.filter((c) => c !== undefined).map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
       </table>
-      {g.trick && <p className="muted">🧠 {g.trick}</p>}
+      {g.trick && <p className="muted">🪝 {g.trick}</p>}
     </details>
   )
 }
