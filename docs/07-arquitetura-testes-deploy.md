@@ -92,7 +92,7 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
   porta-luvas, álbum e cenários, mais uma pasta por idioma (`en/`, `es/`, `fr/`, `it/`) com capa do Início, faixa do mapa, foto
   de família e veículo no alfinete. O teste ao lado de
   `components/pictures.ts` confere se cada arquivo existe. O ícone 3D do veículo de cada idioma é
-  `src/assets/vehicle-<idioma>.webp`. As imagens ilustradas ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` na
+  `src/assets/vehicle-<idioma>.webp` (`vehicle-uk.webp` no roteiro britânico). As imagens ilustradas ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` na
   primeira vez que aparecem (`runtimeCaching`, CacheFirst). Por isso **imagem alterada ganha nome
   novo** (ex.: `b1b-v2.webp`): com o mesmo nome, o celular continua mostrando a antiga do cache.
 - Links compartilhados usam a própria origem do app (`APP_URL` em `share/cards.ts`), então seguem o
