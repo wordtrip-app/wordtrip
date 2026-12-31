@@ -17,7 +17,7 @@ import { CHARACTERS, PETS, PET_NAMES, defaultPetName, copilotOf, defaultTraveler
 import { byLanguage, COURSE, isEnglish, LANGUAGE, ONE_ACCENT, rememberTrip, TRIP, type Trip } from '../language.ts'
 import { TRIPS } from '../game/trips.ts'
 import Flag from '../components/Flag.tsx'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { TeamPicker } from './Characters.tsx'
 import { LEVELS, STARTS_AS_BEGINNER } from '../school/levels.ts'
 import { dailySplit } from '../study/session.ts'
@@ -42,7 +42,7 @@ export default function Onboarding() {
   // The illustrated travel team (developer mode), picked like in 🎮 Escolher and saved at the end; the
   // driver's emoji character goes along for the rest of the app. Nobody drives until the learner picks.
   const [team, setTeam] = useState<Omit<TeamDraft, 'name' | 'character' | 'pet' | 'petName'>>({})
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const [pet, setPet] = useState<PetChoice>('dog')
   const [petName, setPetName] = useState('')
   // Who sits in each seat, for the name fields.
@@ -90,9 +90,9 @@ export default function Onboarding() {
 
   async function finish() {
     const profile: Profile = {
-      id: 'me', name: defaultTravelerName(name, travelerOf(dev ? { ...team, character } : { character })), homeCity: homeCity.trim() || undefined, level, character, pet,
-      petName: dev && pet !== 'none' ? petName.trim() || mainPetOf({ pet, petBreed: team.petBreed })?.name : defaultPetName(petName, pet),
-      ...(dev ? { ...team, copilotName: team.copilotName?.trim() || undefined, pet2Name: team.pet2Name?.trim() || undefined } : {}),
+      id: 'me', name: defaultTravelerName(name, travelerOf(newLook ? { ...team, character } : { character })), homeCity: homeCity.trim() || undefined, level, character, pet,
+      petName: newLook && pet !== 'none' ? petName.trim() || mainPetOf({ pet, petBreed: team.petBreed })?.name : defaultPetName(petName, pet),
+      ...(newLook ? { ...team, copilotName: team.copilotName?.trim() || undefined, pet2Name: team.pet2Name?.trim() || undefined } : {}),
       motorhomeName: motorhomeName.trim() || 'Motorhome', language: LANGUAGE, createdAt: new Date(),
     }
     const settings = await getSettings()
@@ -184,7 +184,7 @@ export default function Onboarding() {
           </label>
           <HomeCityWarning name={homeCity} />
           <p className="muted">É a primeira parada da viagem. Depois a rota segue por {byLanguage({ en: trip === 'uk' ? 'Boa Vista, Georgetown' : 'São Paulo, Rio de Janeiro', es: 'Jericoacoara, Olinda', fr: 'Florianópolis, Curitiba', it: 'Santa Teresa, Venda Nova do Imigrante' })} e outras cidades até {isEnglish ? TRIPS[trip].to : COURSE.destination}.</p>
-          {dev && isEnglish && (
+          {newLook && isEnglish && (
             <div className="field">
               Para onde você vai?
               <div className="level-list">
@@ -197,7 +197,7 @@ export default function Onboarding() {
               </div>
             </div>
           )}
-          {dev && isEnglish && <p className="muted">Dá para trocar depois em Ajustes: as palavras e o progresso são os mesmos.</p>}
+          {newLook && isEnglish && <p className="muted">Dá para trocar depois em Ajustes: as palavras e o progresso são os mesmos.</p>}
           <button className="button primary" disabled={!!routeDestination(homeCity)} onClick={() => setStep(2)}>Continuar</button>
         </div>
       )}
@@ -234,8 +234,8 @@ export default function Onboarding() {
       )}
       {step === 3 && (
         <div className="card">
-          <h2>{dev ? 'Quem vai na viagem?' : 'Quem vai dirigir?'}</h2>
-          {dev ? (
+          <h2>{newLook ? 'Quem vai na viagem?' : 'Quem vai dirigir?'}</h2>
+          {newLook ? (
             <>
               <MoreText>Escolha quem dirige (é a sua foto no app), o copiloto e até dois pets. O motorista é obrigatório; o resto é opcional.</MoreText>
               <TeamPicker team={{ ...team, name, character, pet, petName }} noDriver={!team.traveler} onChange={(patch) => {
@@ -282,17 +282,17 @@ export default function Onboarding() {
               ))}
             </div>
           </>)}
-          {!dev && pet !== 'none' && (
+          {!newLook && pet !== 'none' && (
             <label className="field">
               Nome do {pet === 'dog' ? 'cachorro' : 'gato'}
               <input value={petName} onChange={(e) => setPetName(e.target.value)} placeholder={PET_NAMES[pet]} />
             </label>
           )}
-          {dev && !team.traveler && <p className="muted">🔒 Escolha quem dirige para continuar.</p>}
-          {dev && <p className="muted">📷 Quer usar uma foto sua ou do seu pet? Depois, toque na sua foto no Início.</p>}
+          {newLook && !team.traveler && <p className="muted">🔒 Escolha quem dirige para continuar.</p>}
+          {newLook && <p className="muted">📷 Quer usar uma foto sua ou do seu pet? Depois, toque na sua foto no Início.</p>}
           <div className="row">
             <button className="button" onClick={() => setStep(2)}>Voltar</button>
-            <button className="button primary" disabled={dev && !team.traveler} onClick={() => setStep(4)}>Continuar</button>
+            <button className="button primary" disabled={newLook && !team.traveler} onClick={() => setStep(4)}>Continuar</button>
           </div>
         </div>
       )}

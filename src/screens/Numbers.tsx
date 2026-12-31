@@ -19,7 +19,7 @@ import { useActiveTime } from '../study/activeTime.ts'
 import { markExerciseDone, recordPractice } from '../study/practice.ts'
 import { playCorrect, playWrong } from '../audio/effects.ts'
 import { db, getSettings, type Accent, type NumberCard, type SchoolLesson } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import { CATEGORIES, LEVELS, makeSession, maskTime, type Category, type Exercise, type Level } from '../numbers/exercises.ts'
 import { numberAutoRating, numberGradeInput } from '../numbers/grading.ts'
 import { AUTO_LABEL } from '../study/autoGrade.ts'
@@ -82,7 +82,7 @@ export default function Numbers() {
 
 /** The trail page: ten stages, the final boss and the way to the free practice. */
 function Trail() {
-  const dev = useDevMode()
+  const dev = useDevTools()
   const data = useLiveQuery(async () => {
     const [lessons, cards, bosses, days] = await Promise.all([db.schoolLessons.toArray(), db.numberCards.toArray(), db.bossAttempts.toArray(), db.days.toArray()])
     const beaten = new Set(bosses.filter((b) => b.passed).map((b) => b.phaseId))

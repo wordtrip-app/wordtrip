@@ -14,7 +14,7 @@ import { useScrollToNextChallenge } from '../components/useScrollToNextChallenge
 import { wildcards } from '../content/index.ts'
 import type { WildcardChallenge } from '../content/types.ts'
 import { db, getSettings } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
 import { useAccent } from '../favorites/useAccent.ts'
 import { passMark, reaches, scorePct } from '../game/score.ts'
 import { makeBossQuestions, type BossQuestion } from '../game/boss.ts'
@@ -104,7 +104,7 @@ function Trail() {
 }
 
 function BossRun({ challenge }: { challenge: WildcardChallenge }) {
-  const dev = useDevMode()
+  const dev = useDevTools()
   const [questions, setQuestions] = useState<BossQuestion[] | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
   const [won, setWon] = useState<boolean | null>(null)

@@ -13,7 +13,7 @@ import FinalBoss from './screens/FinalBoss.tsx'
 import JourneyMap from './screens/Map.tsx'
 import IllustratedMap from './screens/IllustratedMap.tsx'
 import Characters, { CharactersPick } from './screens/Characters.tsx'
-import DevOnly from './components/DevOnly.tsx'
+import NewLookOnly from './components/NewLookOnly.tsx'
 import Manual from './screens/Manual.tsx'
 import Tips from './screens/Tips.tsx'
 import Install from './screens/Install.tsx'
@@ -78,7 +78,7 @@ import { HAS_MAP } from './content/illustratedMap.ts'
 import type { LanguageCode } from './content/types.ts'
 import PageCover from './components/PageCover.tsx'
 import SimulationBar from './components/SimulationBar.tsx'
-import { useDevMode } from './dev.ts'
+import { useNewLook } from './release.ts'
 import { useKeepBadges } from './game/useKeepBadges.ts'
 
 const tabs = [
@@ -98,7 +98,7 @@ export default function App() {
   const { pathname } = useLocation()
   // Developer mode: the 🗺️ Mapa tab opens the illustrated map, the roteiro is a tab inside it.
   // A trip without its illustrated map yet (French, Italian) shows only the roteiro.
-  const illustrated = useDevMode() && HAS_MAP
+  const illustrated = useNewLook() && HAS_MAP
   useLongText()
   useEffect(() => { void getSettings().then((s) => { setVoiceGenders(s.voices); setSecondRate(s.secondRate) }) }, [])
   // Wrapped in an object so "still loading" (undefined) differs from "no profile yet".
@@ -138,9 +138,9 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/estudar" element={<Study />} />
             <Route path="/mapa" element={<JourneyMap />} />
-            <Route path="/mapa-ilustrado" element={HAS_MAP ? <DevOnly><IllustratedMap /></DevOnly> : <Navigate to="/mapa" replace />} />
-            <Route path="/personagens" element={<DevOnly><Characters /></DevOnly>} />
-            <Route path="/personagens/escolher" element={<DevOnly><CharactersPick /></DevOnly>} />
+            <Route path="/mapa-ilustrado" element={HAS_MAP ? <NewLookOnly><IllustratedMap /></NewLookOnly> : <Navigate to="/mapa" replace />} />
+            <Route path="/personagens" element={<NewLookOnly><Characters /></NewLookOnly>} />
+            <Route path="/personagens/escolher" element={<NewLookOnly><CharactersPick /></NewLookOnly>} />
             <Route path="/chefao/:phaseId" element={<Boss />} />
             <Route path="/aduana/:cefr" element={<Customs />} />
             <Route path="/chefao-final" element={<FinalBoss />} />

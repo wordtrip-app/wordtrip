@@ -19,6 +19,8 @@ import { INTRO } from '../content/intro.ts'
 import { PENALTY, WRONG_ANSWER_CAP } from '../study/scoring.ts'
 import { dailySplit, REVIEW_SHARE } from '../study/session.ts'
 import { byLanguage, GUESS_GAME, isEnglish } from '../language.ts'
+import { isNewLook } from '../release.ts'
+import { HAS_MAP } from '../content/illustratedMap.ts'
 import { plain, type ManualEntry } from './search.ts'
 import { inFrench } from './french.ts'
 import { inItalian } from './italian.ts'
@@ -56,6 +58,9 @@ const pass = pct(BOSS_PASS_SHARE)
 const ready = pct(BOSS_READY_SHARE)
 const green = pct(BOSS_GREEN_SHARE)
 
+/** What came with the new look (release.ts) is only explained to who already sees it. */
+const newLook = isNewLook()
+
 const ENGLISH_MANUAL: ManualGroup[] = [
   {
     id: 'viagem',
@@ -69,6 +74,30 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [],
         outro: 'Cada trecho abre e fecha ao tocar no título (a setinha ▾ mostra isso), e o trecho atual já começa aberto. Cada cidade tem a bandeira do país e um ícone próprio, que aparece no lugar do cadeado quando você chega nela.',
       },
+      ...(newLook && isEnglish ? [{
+        id: 'roteiros',
+        title: '🧭 Dois roteiros: Américas e Mundo britânico',
+        bullets: [
+          'O inglês tem duas viagens de 80 cidades: 🗽 **Américas**, até Nova York, e 🎡 **Mundo britânico**, até Londres. Você escolhe no cadastro e troca quando quiser em Ajustes → **🧭 Roteiro da viagem**.',
+          '**O progresso é um só:** palavras, revisões, km, ⛽, sequência, Diário, lojinha e Autoescola valem nas duas. O que abriu numa fica aberto na outra.',
+          '**De cada roteiro:** a cidade atual, os chefões, as Aduanas, os cartões-postais, as recompensas, o álbum e o Chefão Final. Trocar não apaga nada: cada um continua de onde parou.',
+          'Na Sessão do dia, as revisões vêm dos dois; as palavras novas, só do roteiro aberto.',
+          'No Mundo britânico, os textos usam a grafia de lá (colour, theatre) e palavras de lá (*lift* no lugar de *elevator*). Ao digitar, as duas grafias valem nos dois roteiros. Cada roteiro guarda o seu sotaque.',
+          '**🛂 Visto:** terminou um trecho num roteiro? No outro, o visto abre as cidades dele e leva o motorhome para o trecho seguinte. O visto não dá 🏆, km nem ⛽: os chefões ficam esperando e ainda valem tudo isso.',
+        ],
+      }] : []),
+      ...(newLook && HAS_MAP ? [{
+        id: 'mapa-ilustrado',
+        title: '🗺️ Mapa ilustrado',
+        bullets: [
+          'O botão 🗺️ Mapa abre o desenho da viagem. No topo, **🗺️ Mapa** mostra o desenho e **📋 Roteiro**, a lista das cidades com as palavras, os chefões e as recompensas.',
+          'No panorama, toque num trecho para entrar no mapa dele. **‹ anterior** e **próximo ›** passam de um mapa para o outro, e **🔍 Geral** volta ao panorama.',
+          'O motorhome mostra onde você está. Toque numa cidade para ver o cartão-postal, a curiosidade e o chefão.',
+          '**As cores acompanham a viagem:** a cidade ganha cor quando você chega nela, e o chefão, quando é vencido. As próximas aparecem em cinza, e as distantes ficam com 🔒.',
+          'Os botões 📍 Cidades e 📌 Alfinetes escondem ou mostram os desenhos. Para aproximar, use dois dedos (no computador, Ctrl + a roda do mouse).',
+          'As imagens ficam guardadas no celular depois da primeira vez que aparecem. Sem internet, as que você ainda não viu podem não aparecer.',
+        ],
+      }] : []),
       {
         id: 'nivel',
         title: '🌱 Seu nível e a prova de nivelamento',
@@ -170,6 +199,16 @@ const ENGLISH_MANUAL: ManualGroup[] = [
           'Vencendo, a recompensa é liberada e vai para o Mural de conquistas, no fim do mapa.',
         ],
       },
+      ...(newLook ? [{
+        id: 'postais-e-selos',
+        title: isEnglish ? '📮 Postais, selos e álbum' : '📮 Postais e selos',
+        bullets: [
+          'Ficam no fim do 📋 Roteiro. Toque numa imagem para ampliar, passar para a próxima e compartilhar.',
+          '**📮 Cartão-postal:** um por chefão vencido, com a cidade e o chefão.',
+          '**✉️ Selo:** um por mini chefão de pacote vencido na lojinha, com a data no carimbo.',
+          ...(isEnglish ? ['**📸 Álbum da viagem:** 9 fotos da sua equipe em lugares famosos da rota, 8 ao vencer o chefão da cidade e a última no Chefão Final. Cada roteiro tem o seu álbum.'] : []),
+        ],
+      }] : []),
       {
         id: 'mural',
         title: '🏆 Mural de conquistas',
@@ -527,7 +566,8 @@ const ENGLISH_MANUAL: ManualGroup[] = [
               '**🔎 Busca:** no topo da lojinha, digite uma palavra (em inglês ou português) ou um tema e veja qual pacote ensina.',
               'As 10 primeiras palavras de um pacote são uma degustação, a qualquer hora. As revisões do pacote entram também na Sessão do dia, com 🏪.',
               '**📖 Pacotes da Bíblia:** o card é uma passagem com 1 ou 2 lacunas, respondidas uma por vez. O 🔊 lê o texto e a referência. Puxe a alça embaixo do texto para mudar a altura da janela. A prova é com um mestre: complete as lacunas e escolha a referência.',
-              `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha um ímã de geladeira, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
+              ...(newLook && isEnglish ? [`**🕵️ Baralhos para adivinhar:** Países 1 a 4, Capitais 1 e 2 e Literatura 2 são jogados como o ${GUESS_GAME}, com o botão **Traduzir** em cada pista. Funcionam mesmo antes de o ${GUESS_GAME} abrir na Autoescola.`] : []),
+              `O mini chefão (20 perguntas) segue as metas do chefão da cidade: todas as palavras vistas, ${ready} em 🟡 ou 🟢 e ${green} em 🟢. Depois de enfrentado uma vez, ele não fecha mais. Vencendo, você ganha ${newLook ? 'um selo' : 'um ímã de geladeira'}, e a tela do pacote mostra a data da vitória e a melhor nota (que aparece também no Bagageiro, ao lado da 🥇). Depois de vencer, dá para refazer a prova quantas vezes quiser para melhorar a nota, sem prêmio e sem espera.`,
             ],
           },
           {
@@ -879,6 +919,11 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         bullets: [
           'Seu nome, a cidade de partida, o nome do motorhome, o personagem e o pet. Nome do viajante ou do pet em branco volta para o nome padrão.',
           'A cidade de partida não pode ser um destino da rota: se for, o app pede um bairro dela ou outra cidade.',
+          ...(newLook ? [
+            '**A equipe da viagem:** motorista, copiloto e até dois pets. Só o motorista é obrigatório. Toque em **🎮 Escolher** para trocar e em **👥 Conhecer** para ver a história de cada um.',
+            'O copiloto e os pets podem ter o nome que você quiser. No Início, toque na foto para usar uma foto sua e uma do seu pet.',
+            'Trocar a equipe não muda nada no seu progresso.',
+          ] : []),
         ],
       },
       {

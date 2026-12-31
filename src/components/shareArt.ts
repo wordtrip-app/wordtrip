@@ -3,19 +3,19 @@ import type { Cefr, City, Pack } from '../content/types.ts'
 import { STORIES } from '../content/stories.ts'
 import { HAS_MAP, MAPS, SHARE_MAPS } from '../content/illustratedMap.ts'
 import { db } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { isMasterPack } from '../game/shop.ts'
 import { mainPetOf, travelerOf } from '../game/traveler.ts'
 import { postcardCard, stampCard, type ShareCard, type ShareTraveler } from '../share/cards.ts'
 import { bossPicture, cityPicture, packBossPicture, packPicture, petPicture, travelerPicture, TRIP_PICTURES } from './pictures.ts'
 
-// The illustrated share pictures stay in developer mode until the illustrated map is released
+// The illustrated share pictures stay in part of the new look, release.ts
 // (docs/10): this hook gives the traveler they show, or null outside developer mode.
 
 export function useShareTraveler(): ShareTraveler | null {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const profile = useLiveQuery(() => db.profile.get('me'))
-  if (!dev || !profile) return null
+  if (!newLook || !profile) return null
   const id = travelerOf(profile)
   const pet = mainPetOf(profile)
   return {

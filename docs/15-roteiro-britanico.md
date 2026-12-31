@@ -46,7 +46,7 @@ cidades completas (1 a 80), com as quatro Aduanas e o Chefão Final, a lojinha, 
 
 ## Onde se escolhe
 
-No cadastro (**Para onde você vai?**) e em Ajustes, no cartão do modo desenvolvedor (**🧭 Roteiro**). A troca recarrega o app e
+No cadastro (**Para onde você vai?**) e em Ajustes, no bloco **🧭 Roteiro da viagem**. A troca recarrega o app e
 cada roteiro continua de onde parou. O seguro guarda o roteiro aberto; o do modo desenvolvedor simula cada roteiro à parte.
 
 ## No código
@@ -123,4 +123,4 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.
+- Ao liberar para todos: trocar `RELEASED` em `src/release.ts` (docs/07). O manual do app já explica o roteiro e só mostra isso com o visual novo.

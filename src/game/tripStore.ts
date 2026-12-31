@@ -1,7 +1,7 @@
 import { db, getSettings, type WordTripDB } from '../db/db.ts'
 import type { Cefr } from '../content/types.ts'
 import { cities } from '../content/index.ts'
-import { isDevMode } from '../dev.ts'
+import { isNewLook } from '../release.ts'
 import { isEnglish, rememberTrip, TRIP, type Trip } from '../language.ts'
 import { unearnedVisas, visaRows } from './trips.ts'
 
@@ -23,7 +23,7 @@ export async function switchTrip(to: Trip): Promise<void> {
 
 /** After a backup or a new test profile: the app opens on the trip the saved settings are on. */
 export async function followSavedTrip(): Promise<void> {
-  if (!isEnglish || !isDevMode() || !(await db.profile.get('me'))) return
+  if (!isEnglish || !isNewLook() || !(await db.profile.get('me'))) return
   await dropUnearnedVisas()
   const saved = (await getSettings()).trip ?? 'us'
   if (saved !== TRIP && rememberTrip(saved)) window.location.reload()

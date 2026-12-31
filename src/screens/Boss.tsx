@@ -49,7 +49,8 @@ import RecordNote from '../components/RecordNote.tsx'
 import BossGoals from '../components/BossGoals.tsx'
 import { checkAnswer, checkBest, type AnswerCheck } from '../study/answer.ts'
 import { timeUntil } from '../study/when.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import ExamGate from '../components/ExamGate.tsx'
 import { useExamGuard } from '../game/examGuard.ts'
 import { featuresOpenedBy } from '../game/features.ts'
@@ -105,7 +106,8 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
   useExamGuard(attemptId !== null && result === null)
   // A try taken after the boss was beaten, only to improve the score (no new rewards, no wait).
   const [retake, setRetake] = useState(false)
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
 
   const data = useLiveQuery(async () => {
     const [cards, attempts, reward, settings, me] = await Promise.all([db.cards.toArray(), db.bossAttempts.toArray(), phaseId ? db.rewards.get(phaseId) : undefined, getSettings(), db.profile.get('me')])
@@ -156,7 +158,7 @@ function CityBoss({ phaseId }: { phaseId?: string }) {
   // The boss's portrait (developer mode, with the illustrated map): grey on the page until the boss
   // is beaten, but in colour in the conversation.
   const beaten = withoutReleases(data.attempts).some((b) => b.phaseId === city.phaseId && b.passed)
-  const portrait = dev ? bossPicture(city.number) : null
+  const portrait = newLook ? bossPicture(city.number) : null
   const bossFace = portrait ? { src: portrait } : undefined
 
   /** What the written questions caught. */
@@ -544,12 +546,12 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
   const pct = attemptPct({ correct, total, rounds })
   // The day on the postcard's postmark: the moment the result first shows.
   const [today] = useState(() => new Date())
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const traveler = useShareTraveler()
   const city = cities[cityIndex]
   const next = cities[cityIndex + 1]
   const boss = STORIES[city.phaseId]?.boss
-  const portrait = dev ? bossPicture(city.number) : null
+  const portrait = newLook ? bossPicture(city.number) : null
   const share = postcardCardOf(city, next?.name, today, traveler)
   const nextPhase = next && phases.find((p) => p.id === next.phaseId)
   if (retake) {
@@ -610,7 +612,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
         <SaveNudge />
         {passed ? (
           <>
-            <Postcard icon={city.icon} picture={dev ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} share={share} />
+            <Postcard icon={city.icon} picture={newLook ? cityPicture(city.number) : null} number={city.number} name={city.name} landmark={city.landmark} date={today} share={share} />
             {!paid && <p className="magnet"><span className="magnet-icon" aria-hidden="true">⛽</span><span><strong>+{fmt(bossFuelFor(city.phaseId))} ⛽</strong>{perfectFirst && <>, mais <strong>{PERFECT_FIRST_TRY_FUEL} ⛽</strong> por gabaritar na primeira tentativa</>}!</span></p>}
             {reward && <p>🎁 Recompensa liberada: <strong>{reward}</strong>. Aproveite, você merece!</p>}
             {!paid && !before && <NewParts milestone={city.phaseId} />}
@@ -619,7 +621,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
               <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>
             <Link className="button" to="/mapa" state={{ postcard: city.phaseId } satisfies RoteiroTarget}>📮 Ver nos meus cartões-postais</Link>
-            {dev && isEnglish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
+            {newLook && isEnglish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
             {paid ? null : special ? <RoadAhead road={road} route={cities} /> : legEnd ? (
               <>
                 <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>

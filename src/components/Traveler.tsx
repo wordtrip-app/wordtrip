@@ -5,7 +5,7 @@ import { faceTint, petPicture, scenePicture, travelerPicture } from './pictures.
 import ImagePopup from './ImagePopup.tsx'
 import { photoToDataUrl } from './photo.ts'
 
-// The illustrated traveler and pet (developer mode until the illustrated map is released): the
+// The illustrated traveler and pet (part of the new look, release.ts): the
 // Home profile picture, the scene it opens and the sheet where the traveler puts their own photos (shown on the Home and in the roteiro).
 
 /** The traveler and the pet (or the learner's own photos) in two tiny circles, for a line of text (the roteiro's "está aqui"). */

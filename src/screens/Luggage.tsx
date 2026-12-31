@@ -1,7 +1,7 @@
 import { fmtPct } from '../game/score.ts'
 import MoreText from '../components/MoreText.tsx'
 import { DictationIcon, PackCircle } from '../components/PackPicture.tsx'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import StackedBar from '../components/StackedBar.tsx'
@@ -17,7 +17,7 @@ import { cardRecords, deckCeiling, deckMedal, deckScore } from '../whoami/game.t
 // grouped by the same shelves (all folded on entry, with a count beside each title).
 
 export default function Luggage() {
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const data = useLiveQuery(async () => {
     const [purchases, cards, attempts, lessons] = await Promise.all([db.purchases.toArray(), db.cards.toArray(), db.bossAttempts.toArray(), db.schoolLessons.toArray()])
     return { purchases, cards, attempts, records: cardRecords(lessons) }
@@ -52,7 +52,7 @@ export default function Luggage() {
               const best = attempts.some((a) => a.phaseId === bossId && a.passed) ? bestPct(bossId, attempts) : undefined
               return (
                 <li key={pack.id} className="pack">
-                  <p className="pack-title">{dev && <PackCircle packId={pack.id} name={pack.name} look={best !== undefined ? 'beaten' : 'owned'} />}<span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong></p>
+                  <p className="pack-title">{newLook && <PackCircle packId={pack.id} name={pack.name} look={best !== undefined ? 'beaten' : 'owned'} />}<span className="pack-icon" aria-hidden="true">{pack.icon}</span> <strong>{pack.name}</strong></p>
                   {best !== undefined && <p className="pack-medal muted">🥇 melhor nota {fmtPct(best)}</p>}
                   <StackedBar counts={progress.counts} total={progress.total} firm={progress.firm} />
                   <Link className="button primary owned" to={`/loja/${packSlug(pack)}`}>🏪 Abrir o pacote <span className="on-primary-muted">· {progress.studied} de {progress.total}</span></Link>
@@ -65,9 +65,9 @@ export default function Luggage() {
               const played = deck.cards.filter((c) => records.has(c.id)).length
               return (
                 <li key={deck.id} className="pack">
-                  <p className="pack-title">{dev && <PackCircle packId={deck.id} name={deck.name} look={medal ? 'beaten' : 'owned'} deck />}<span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong></p>
+                  <p className="pack-title">{newLook && <PackCircle packId={deck.id} name={deck.name} look={medal ? 'beaten' : 'owned'} deck />}<span className="pack-icon" aria-hidden="true">{deck.icon}</span> <strong>{deck.name}</strong></p>
                   <p className="pack-medal muted">{medal ? `${medal} ` : ''}{score} de {deckCeiling(deck)} pontos</p>
-                  <Link className="button primary owned" to={`/baralho/${deck.id}`}>🕵️ {dev ? 'Abrir' : 'Jogar'} o baralho <span className="on-primary-muted">· {played} de {deck.cards.length}</span></Link>
+                  <Link className="button primary owned" to={`/baralho/${deck.id}`}>🕵️ {newLook ? 'Abrir' : 'Jogar'} o baralho <span className="on-primary-muted">· {played} de {deck.cards.length}</span></Link>
                 </li>
               )
             })}

@@ -1,6 +1,7 @@
 import type { Country } from './content/countries.ts'
 import type { LanguageCode } from './content/types.ts'
 import { isDevMode } from './dev.ts'
+import { isNewLook } from './release.ts'
 
 // The language being studied. Each language is a course of its own: its content, its route and its
 // progress (another database, see db/db.ts), like two profiles that never mix. It is read once when
@@ -30,14 +31,14 @@ export const ONE_ACCENT = isItalian
  * The two trips of the English course, both from "Sua cidade": 🗽 the Americas up to New York and
  * 🎡 the British world up to London. Unlike a language, they share the same database: the cards,
  * km, ⛽ and streak are one, and each trip keeps its own cities, customs and trophies
- * (game/trips.ts). Like the language, it is read once when the app opens; only developer mode has the second one.
+ * (game/trips.ts). Like the language, it is read once when the app opens; the second one comes with the release (release.ts).
  */
 export type Trip = 'us' | 'uk'
 const TRIP_KEY = 'wordtrip.trip'
 
 function savedTrip(): Trip {
   try {
-    return LANGUAGE === 'en' && isDevMode() && localStorage.getItem(TRIP_KEY) === 'uk' ? 'uk' : 'us'
+    return LANGUAGE === 'en' && isNewLook() && localStorage.getItem(TRIP_KEY) === 'uk' ? 'uk' : 'us'
   } catch {
     return 'us'
   }

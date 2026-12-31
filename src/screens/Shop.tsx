@@ -10,7 +10,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { packs } from '../content/index.ts'
 import { LEGS } from '../content/legs.ts'
 import { db, getSettings, type Purchase } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { totalKm } from '../game/progress.ts'
 import { crossedOnEitherTrip, furthestLeg } from '../game/trips.ts'
 import { bonusKm } from '../game/bossBonus.ts'
@@ -32,7 +33,8 @@ import { dictationOpen } from '../dictation/store.ts'
 
 export default function Shop() {
   const navigate = useNavigate()
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const [message, setMessage] = useState<string | null>(null)
   const [tireOpen, setTireOpen] = useState(false)
   const tripState = useTripState()
@@ -64,7 +66,7 @@ export default function Shop() {
         </span>
       </InfoIcon></h1>
 
-      <ShopSearch dev={dev} purchases={purchases} />
+      <ShopSearch newLook={newLook} purchases={purchases} />
 
       <div className="shop-status">
         <div><span className="status-icon" aria-hidden="true">⛽</span><span><strong>{fmt(fuel)}</strong><small>para gastar</small></span></div>
@@ -97,9 +99,9 @@ export default function Shop() {
       {SHELVES.map((shelf) => {
         const early = !dev && !shelfOnTime(shelf.shelf, leg, km)
         // Packs still being prepared (devOnly) only show in developer mode.
-        const all = packs.filter((p) => p.shelf === shelf.shelf && (dev || !p.devOnly))
+        const all = packs.filter((p) => p.shelf === shelf.shelf && (newLook || !p.devOnly))
         // Bought packs leave the shelf and go to the Bagageiro.
-        const allDecks = SHOP_DECKS.filter((d) => d.shelf === shelf.shelf && (dev || !d.devOnly))
+        const allDecks = SHOP_DECKS.filter((d) => d.shelf === shelf.shelf && (newLook || !d.devOnly))
         // Packs and Who am I? decks together, by theme and level (Animais 1, Animais 2, Esportes 1…).
         const items = shelfOrder([
           ...all.filter((p) => !ownsPack(p.id, purchases)).map((pack) => ({ kind: 'pack' as const, theme: pack.theme, pack })),
@@ -114,7 +116,7 @@ export default function Shop() {
               <ul className="packs">
                 {items.map((item) => item.kind === 'pack' ? (
                   <li key={item.pack.id} id={shelfItemId(item.pack.id)} className="pack">
-                    <ShelfItemHead id={item.pack.id} icon={item.pack.icon} item={item.pack} dev={dev} />
+                    <ShelfItemHead id={item.pack.id} icon={item.pack.icon} item={item.pack} newLook={newLook} />
                     <MoreText className="pack-about">{item.pack.about}</MoreText>
                     <div className="pack-actions">
                       <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
@@ -128,7 +130,7 @@ export default function Shop() {
                   </li>
                 ) : (
                   <li key={item.deck.id} id={shelfItemId(item.deck.id)} className="pack">
-                    <ShelfItemHead id={item.deck.id} icon={item.deck.icon} item={item.deck} dev={dev} deck />
+                    <ShelfItemHead id={item.deck.id} icon={item.deck.icon} item={item.deck} newLook={newLook} deck />
                     <MoreText className="pack-about">{item.deck.about}</MoreText>
                     <div className="pack-actions">
                       <BuyButton label={`Comprar · ${fmt(shelf.price)} ⛽`} price={shelf.price} fuel={fuel} free={dev}
@@ -199,13 +201,13 @@ function showOnShelf(id: string) {
 }
 
 /** Type a word to learn, or a theme, in either language: the packs that have it show up on every letter. */
-function ShopSearch({ dev, purchases }: { dev: boolean; purchases: Purchase[] }) {
+function ShopSearch({ newLook, purchases }: { newLook: boolean; purchases: Purchase[] }) {
   const [query, setQuery] = useState('')
   const entries = useMemo((): ShopEntry[] => [
-    ...packs.filter((p) => dev || !p.devOnly).map(packEntry),
-    ...SHOP_DECKS.filter((d) => dev || !d.devOnly).map((d) => ({ kind: 'deck' as const, id: d.id, icon: d.icon, name: d.name, titles: [d.theme, d.title, d.subtitle], words: [] })),
+    ...packs.filter((p) => newLook || !p.devOnly).map(packEntry),
+    ...SHOP_DECKS.filter((d) => newLook || !d.devOnly).map((d) => ({ kind: 'deck' as const, id: d.id, icon: d.icon, name: d.name, titles: [d.theme, d.title, d.subtitle], words: [] })),
     ...dictationPacks.map((p) => ({ kind: 'dictation' as const, id: p.id, icon: p.icon, name: `Ditado · ${p.name}`, titles: [p.name], words: [] })),
-  ], [dev])
+  ], [newLook])
   const found = searchShop(query, entries)
   const owned = (e: ShopEntry) => ownsPack(e.kind === 'deck' ? shopDeckItemId(e.id) : e.id, purchases)
   return (
@@ -236,8 +238,8 @@ function ShopSearch({ dev, purchases }: { dev: boolean; purchases: Purchase[] })
  * The top of a pack or deck on the shelf: its picture (developer mode, while the pictures come with
  * the illustrated map) or its emoji, beside three lines: theme and level, title and subtitle.
  */
-function ShelfItemHead({ id, icon, item, dev, deck = false }: { id: string; icon: string; item: { name: string; theme: string; title: string; subtitle: string }; dev: boolean; deck?: boolean }) {
-  const picture = dev && (deck ? deckPicture(id) : packPicture(id))
+function ShelfItemHead({ id, icon, item, newLook, deck = false }: { id: string; icon: string; item: { name: string; theme: string; title: string; subtitle: string }; newLook: boolean; deck?: boolean }) {
+  const picture = newLook && (deck ? deckPicture(id) : packPicture(id))
   return (
     <div className="pack-head">
       {picture ? <PackCircle packId={id} name={item.name} look="shelf" deck={deck} /> : <span className="pack-icon" aria-hidden="true">{icon}</span>}

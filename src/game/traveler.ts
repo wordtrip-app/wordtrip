@@ -26,7 +26,7 @@ export const TEAM_TRIPS: readonly TeamTrip[] = ['en', 'uk', 'es', 'fr', 'it']
 export const openTeams = (started: LanguageCode[]): TeamTrip[] => TEAM_TRIPS.filter((trip) => started.includes(trip === 'uk' ? 'en' : trip))
 
 /**
- * The illustrated travelers (developer mode until the map is released). Each has a default name,
+ * The illustrated travelers (part of the new look, release.ts). Each has a default name,
  * used when the traveler leaves the name blank, the emoji character it stands for elsewhere and a
  * short story for the 👥 Personagens page. Ids are stable: the profile saves them (21 and 23 were
  * used by characters that left the app).

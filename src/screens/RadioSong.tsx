@@ -14,7 +14,8 @@ import { getSense } from '../content/index.ts'
 import type { Sense } from '../content/types.ts'
 import { db, type ExplorerEntry } from '../db/db.ts'
 import { DETOUR_NEW_PER_SESSION, deleteDetour } from '../detour/detour.ts'
-import { useDevMode } from '../dev.ts'
+import { useDevTools } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { explorerSenseId, senseOfEntry } from '../explorer/explorer.ts'
 import { minutesFor } from '../game/attempts.ts'
 import { makeBossQuestions, type BossQuestion } from '../game/boss.ts'
@@ -34,7 +35,8 @@ import { BossQuestionCard, TestPatterns, type Answer } from './Boss.tsx'
 export default function RadioSong() {
   const id = Number(useParams().id)
   const navigate = useNavigate()
-  const dev = useDevMode()
+  const dev = useDevTools()
+  const newLook = useNewLook()
   const song = useLiveQuery(() => db.detours.get(id), [id])
   const words = useLiveQuery(() => db.explorer.where('detourId').equals(id).toArray(), [id])
   const cards = useLiveQuery(() => db.cards.toArray())
@@ -82,7 +84,7 @@ export default function RadioSong() {
     const missed = answers.filter((a) => a.check === 'wrong')
     return (
       <section className="screen">
-        <ResultTitle picture={dev ? deckArtPicture('radio', words.length, true) : null} name={deckBoss('radio', words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
+        <ResultTitle picture={newLook ? deckArtPicture('radio', words.length, true) : null} name={deckBoss('radio', words.length).name} beaten={result.passed}>{result.passed ? '🥇 Mini chefão vencido!' : '💥 Não foi dessa vez'}</ResultTitle>
         <div className="card">
           <p><strong>{result.correct}</strong> de {answers.length} acertos ({fmtPct(scorePct(result.correct, answers.length))}). Precisava de {passMark(answers.length)} (70%).</p>
           <TestPatterns mistakes={missed.map(mistakeOf)} />
@@ -121,7 +123,7 @@ export default function RadioSong() {
     return (
       <BossQuestionCard
         key={answers.length}
-        title={`${dev ? deckBoss('radio', words.length).name : 'Mini chefão'} · ${song.name}`}
+        title={`${newLook ? deckBoss('radio', words.length).name : 'Mini chefão'} · ${song.name}`}
         icon="🎤"
         question={questions[answers.length]}
         number={answers.length + 1}
@@ -139,7 +141,7 @@ export default function RadioSong() {
   return (
     <section className="screen">
       <p className="eyebrow">📻 {genre.icon} {genre.name}{song.song.artist && ` · ${song.song.artist}`}</p>
-      {dev ? <DeckArtCover family="radio" cards={words.length} name={song.name} /> : <h1>{song.name}</h1>}
+      {newLook ? <DeckArtCover family="radio" cards={words.length} name={song.name} /> : <h1>{song.name}</h1>}
       <p className="muted">{song.song.titlePt && `${song.song.titlePt} · `}{words.length} cards · {song.song.verses.length} versos</p>
       <div className="card">
         <StackedBar counts={counts} total={words.length} firm={firmCounts(words.flatMap((w) => cardOf(w) ?? []))} />
@@ -151,7 +153,7 @@ export default function RadioSong() {
 
       <div className="card">
         <h2>🎤 Mini chefão{medal && ` · ${medal}`}{best !== undefined && ` ${fmtPct(roundScore(best * 100))}`}</h2>
-        {dev && <DeckArtBoss family="radio" cards={words.length} beaten={beaten} />}
+        {newLook && <DeckArtBoss family="radio" cards={words.length} beaten={beaten} />}
         {beaten ? (
           <p>🥇 Você venceu o mini chefão desta música.</p>
         ) : (

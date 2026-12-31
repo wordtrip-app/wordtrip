@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { db } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { isTrailAchievement } from '../game/achievements.ts'
 import { fmtPct } from '../game/score.ts'
 import { trailBossSummary } from '../game/testStats.ts'
@@ -29,7 +29,7 @@ export interface BossChallenge {
 const challengeName = (c: BossChallenge) => `${c.label} · ${c.title}`
 
 /** The boss's picture while it is only in developer mode (docs/14), or null. */
-const usePicture = (theme: BossTheme) => (useDevMode() ? trailBossPicture(theme) : null)
+const usePicture = (theme: BossTheme) => (useNewLook() ? trailBossPicture(theme) : null)
 
 /** The round portrait; without a drawing yet, the emoji on the theme's colours. */
 export function BossFace({ theme }: { theme: BossTheme }) {

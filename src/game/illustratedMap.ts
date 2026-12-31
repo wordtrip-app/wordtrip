@@ -1,4 +1,4 @@
-// Rules of the illustrated map (🗺️, developer mode while it is being built): what each picture shows,
+// Rules of the illustrated map (🗺️, part of the new look, release.ts): what each picture shows,
 // where each pin stands and how the road curves between the cities. Pure: no React, no database.
 
 import type { Cefr } from '../content/types.ts'

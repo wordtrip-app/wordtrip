@@ -19,7 +19,7 @@
 | `sync/` | Google Drive: API (`drive.ts`), decisão (`plan.ts`), juntar dois aparelhos (`merge.ts`, `renumber.ts`), fluxo (`sync.ts`) |
 | `screens/` | uma tela por rota |
 | `components/` | peças reutilizáveis (Fold, Info, FeatureGate, Recommend, LightBadge, TrafficLight, DialoguePlayer, DictationCard, StreakCalendar…) |
-| `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, versão |
+| `index.css`, `theme.ts`, `longText.ts`, `dev.ts`, `release.ts`, `version.ts` | estilos, tema, justificação de texto longo, modo desenvolvedor, visual novo, versão |
 | `language.ts` | idioma da viagem: lido na abertura, troca recarrega o app ([11-espanhol.md](11-espanhol.md)); `byLanguage` escolhe o que muda por curso |
 
 `scripts/`: `build-dictionary.mjs` (gera o WordNet e abre os dicionários do espanhol, do francês e do italiano, roda no `predev`/`prebuild`),
@@ -86,13 +86,17 @@ rodar à mão quando entrarem verbos ou sinônimos novos) e `build-whoami-ipa.mj
   `index.html` mostra sozinho "🛠️ O WordTrip não abriu" com o mesmo botão, em JavaScript puro.
 - Manifesto em português, `start_url` e `scope` iguais ao `base` (`/wordtrip/`, ou a variável
   `BASE_PATH`). Ícones em `public/icons/` (alfinete de mapa com o motorhome, gerados de uma imagem 2048 px) e `public/favicon.png`.
+- **Visual novo × ferramentas de teste:** três perguntas separadas. `useNewLook` (`src/release.ts`): mostra o mapa ilustrado, as
+  imagens, os viajantes desenhados, os pacotes `devOnly` e o roteiro britânico; hoje só no modo desenvolvedor, e a liberação é
+  trocar `RELEASED` para `true`. `useDevTools` (`src/dev.ts`): travas abertas, compra grátis e respostas à vista; some com "Ver
+  como todos vão ver". `useDevMode`: perfil de teste, simulador e os idiomas em construção, que continuam presos a ele.
 - Imagens do 🗺️ Mapa ilustrado em `public/mapa/` (webp: os mapas; em `public/mapa/uk/`, os do roteiro britânico; em `public/mapa/es/`, os mapas, as cidades e os chefões do espanhol). O estilo novo (docs/14) fica em
   `public/mapa/v2/`: a rota US (`cidades/NN.webp`, `chefoes/NN.webp`, `chefoes/aduana-a1.webp`…, `chefoes/tio-sam.webp`, 480×480),
   pacotes da lojinha (com pastas por idioma para `COURSE_PACKS`), personagens, capas, baralhos,
   porta-luvas, álbum e cenários, mais uma pasta por idioma (`en/`, `es/`, `fr/`, `it/`) com capa do Início, faixa do mapa, foto
   de família e veículo no alfinete. O teste ao lado de
   `components/pictures.ts` confere se cada arquivo existe. O ícone 3D do veículo de cada idioma é
-  `src/assets/vehicle-<idioma>.webp` (`vehicle-uk.webp` no roteiro britânico). As imagens ilustradas ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` na
+  `src/assets/vehicle-<idioma>.webp` (`vehicle-uk.webp` no roteiro britânico). As imagens ilustradas ficam fora do precache (`globIgnores`) e são guardadas no cache `wordtrip-mapa` (até 1.500; uma viagem do inglês tem uns 700) na
   primeira vez que aparecem (`runtimeCaching`, CacheFirst). Por isso **imagem alterada ganha nome
   novo** (ex.: `b1b-v2.webp`): com o mesmo nome, o celular continua mostrando a antiga do cache.
 - Links compartilhados usam a própria origem do app (`APP_URL` em `share/cards.ts`), então seguem o

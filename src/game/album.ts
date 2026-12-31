@@ -1,4 +1,4 @@
-// 📸 Álbum da viagem (developer mode until the illustrated map is released): nine photos of the
+// 📸 Álbum da viagem (part of the new look, release.ts): nine photos of the
 // travel team (driver, co-pilot, Pet 1 and Pet 2) in landmark places of the trip. Each photo is
 // taken when the boss of its city is beaten; the last one, where the trip ends, after the Final Boss.
 // Each trip of English has its own album. The scenes (public/mapa/v2/album/<id>.webp, or uk/album/, 3:4, no people) leave an empty ground on one side,

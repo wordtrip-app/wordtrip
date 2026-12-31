@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation } from 'react-router-dom'
 import { getSettings } from '../db/db.ts'
-import { useDevMode } from '../dev.ts'
+import { useNewLook } from '../release.ts'
 import { useAllPartsOpen } from '../devSim.ts'
 import { BLOCKS, pageNeighbours, pageSequence, type BlockId } from '../game/practice.ts'
 import { useTripState } from '../game/useTrip.ts'
@@ -18,7 +18,7 @@ import { SchoolIcon } from './MotorhomeIcon.tsx'
  * The page's own title (marked `page-title`) is hidden and its ⓘ moves to the end of this line.
  * Cover and line stay frozen at the top while the page scrolls; the page's own sticky bars sit
  * under them (--cover-h). The ‹ › only show on a page's main screen (the one with a `page-title`), never
- * inside an exercise or a boss (index.css). Developer mode only until the illustrated map is released.
+ * inside an exercise or a boss (index.css). Part of the new look (release.ts).
  */
 /**
  * A page outside the Autoescola and Painel buttons that has a cover too, drawn by the page itself
@@ -42,7 +42,7 @@ const TAB_COVERS: Record<string, CoverPage> = {
 
 export default function PageCover({ page }: { page?: CoverPage }) {
   const { pathname, search } = useLocation()
-  const dev = useDevMode()
+  const newLook = useNewLook()
   const ref = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLSpanElement>(null)
   const found = (Object.keys(BLOCKS) as BlockId[]).find((b) => BLOCKS[b].some((x) => x.to === pathname))
@@ -53,7 +53,7 @@ export default function PageCover({ page }: { page?: CoverPage }) {
   const tab = TAB_COVERS[pathname.startsWith('/dicionario/') ? '/dicionario' : pathname]
   const button: CoverPage | undefined = page ?? (own && found ? { ...own, block: found } : tab)
   const block = button?.block
-  const src = dev && button && !deckOpen ? page?.picture ?? coverPicture(button.id) : null
+  const src = newLook && button && !deckOpen ? page?.picture ?? coverPicture(button.id) : null
   // ‹ › walk the Autoescola and Painel pages in the order of their windows.
   const state = useTripState()
   const allOpen = useAllPartsOpen()

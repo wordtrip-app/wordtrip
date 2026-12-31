@@ -5,7 +5,7 @@ import ShareButton from './ShareButton.tsx'
 import { Steps } from './Steps.tsx'
 import { stepTo, useSwipe } from './swipe.ts'
 
-// 📸 Álbum da viagem (developer mode until the illustrated map is released): the team's photos in
+// 📸 Álbum da viagem (part of the new look, release.ts): the team's photos in
 // the trip's landmark places, as instant photos. Rules and spots in game/album.ts.
 
 const day = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })

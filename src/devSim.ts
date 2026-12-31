@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { isDevMode, useDevMode } from './dev.ts'
+import { isDevMode, useDevTools } from './dev.ts'
 import { byTrip, LANGUAGE } from './language.ts'
 import type { BossAttempt } from './db/db.ts'
 import type { NoticeMemory } from './game/notices.ts'
@@ -58,10 +58,10 @@ export function useSimulatedStop(): number | null {
 
 /**
  * Whether the panel parts are all open for testing: in developer mode, except while simulating a
- * point of the trip, when the locks show as the traveler will see them there.
+ * point of the trip or seeing the app as everyone will, when the locks show as the traveler will see them there.
  */
 export function useAllPartsOpen(): boolean {
-  const dev = useDevMode()
+  const tools = useDevTools()
   const stop = useSimulatedStop()
-  return dev && stop === null
+  return tools && stop === null
 }

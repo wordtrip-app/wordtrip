@@ -320,7 +320,7 @@ contam só os dias com estudo, para uma parada longa não puxar a média para ba
 
 ## Ajustes (blocos retráteis)
 
-🚐 Viajante e motorhome · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
+🚐 Viajante e motorhome · 🧭 Roteiro da viagem (só no inglês e no visual novo: 🗽 Américas | 🎡 Mundo britânico, com o cartão do 🛂 visto quando houver) · 📚 Estudo (meta em minutos, cards por dia, modo iniciante, 🧪 avaliação automática, pomodoro) ·
 ⏲️ Lembretes na agenda (horários da manhã e da noite; links do Google Agenda e arquivo .ics) ·
 🎨 Aparência, sotaque e sons (no italiano, sem a escolha de sotaque: "Aparência, voz e sons"; tema claro/escuro/automático, sotaque principal, vozes, velocidade da
 fala, efeitos sonoros) · 🛡️ Seguro da viagem (ficha da viagem; Google Drive, com "Progressos juntados" ou "Achei outra viagem no seu Drive" quando for o caso; Cópias da viagem; arquivo de seguro; lembretes;
@@ -328,13 +328,13 @@ lembrete em dias; lembrete ao fim de lição) · 📤 Exportar dados (🔒 até 
 📘 Ajuda (manual, dicas, ℹ️ Sobre o WordTrip, 📲 Instalar o app) · 💡 Sugestões (formulário externo) · 🧨 Zerar tudo (digitar ZERAR). No
 fim, a versão do app: tocar 5 vezes liga o **modo desenvolvedor** (`src/dev.ts`, só neste
 navegador): abre todas as cidades, peças e trilhas, mostra botões de teste por cidade e compra de
-graça. Só no modo desenvolvedor aparece, abaixo do 🧨 Zerar tudo, o botão 🗺️ Mapa ilustrado (em
-construção), e, no cartão dele, 🗣️ Idioma da viagem (Inglês | Espanhol | Francês | Italiano, em duas linhas; recarrega o app no banco do
-outro idioma, que na primeira vez abre o cadastro). No inglês, logo abaixo, 🧭 Roteiro (🗽 Américas | 🎡 Mundo britânico) e, quando houver, o cartão do 🛂 visto; o cadastro pergunta **Para onde você vai?** ([15-roteiro-britanico.md](15-roteiro-britanico.md)).
+graça. No cartão dele ficam 🗣️ Idioma da viagem (Inglês | Espanhol | Francês | Italiano, em duas linhas; recarrega o app no banco do
+outro idioma, que na primeira vez abre o cadastro). No mesmo cartão, **👁️ Ver como todos vão ver**
+mantém o visual novo e o perfil de teste, mas devolve as travas, os preços e as provas normais (some com os botões 🛠️). No inglês, o cadastro pergunta **Para onde você vai?** ([15-roteiro-britanico.md](15-roteiro-britanico.md)).
 
 ## 🗺️ Mapa ilustrado (`IllustratedMap`, `/mapa-ilustrado`, só no modo desenvolvedor)
 
-Em construção: fora do modo desenvolvedor a rota volta para Ajustes (`components/DevOnly.tsx`).
+Faz parte do **visual novo** (`src/release.ts`): enquanto ele não é liberado, só aparece no modo desenvolvedor, e fora dele a rota volta para Ajustes (`components/NewLookOnly.tsx`). O mesmo vale para tudo o que este manual marca como "modo desenvolvedor até o mapa sair".
 No modo desenvolvedor, o botão 🗺️ Mapa da barra de baixo abre esta página (o mapa ilustrado vira a
 página principal do mapa; o botão fica aceso também no Roteiro), e o topo desta página e da página
 🗺️ Mapa da jornada ganha duas abas (`components/MapTabs.tsx`, nomes provisórios): 🗺️ Mapa (o

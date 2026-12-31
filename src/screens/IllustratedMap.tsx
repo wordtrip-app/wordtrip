@@ -1,3 +1,4 @@
+import { useDevMode } from '../dev.ts'
 import { withoutReleases } from '../game/released.ts'
 import { Album } from '../components/Album.tsx'
 import { useAlbum } from '../components/albumData.ts'
@@ -29,7 +30,7 @@ import { bossPicture, cityPicture, customsPicture, finalBossPicture, mapBanner, 
 import { COURSE, isEnglish } from '../language.ts'
 import './IllustratedMap.css'
 
-// 🗺️ The illustrated map (developer mode only while it is being built): a theme-park map of the
+// 🗺️ The illustrated map (part of the new look, release.ts): a theme-park map of the
 // trip being studied. The panorama shows the four legs; a tap zooms into a leg's map, with its cities as pins
 // on a wavy road, 📌 on the cities whose boss was beaten and a postcard for each city.
 // Rules live in game/illustratedMap.ts and each course's positions in content/<language>/illustratedMap.ts.
@@ -67,7 +68,8 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
   const [showTacks, setShowTacks] = useState(true)
   const [albumOpen, setAlbumOpen] = useState(false)
   const [sheet, setSheet] = useState<Sheet | null>(null)
-  // 🧪 The simulator is a developer tool: hide it to see the page as the traveler will.
+  // 🧪 The simulator stays in developer mode (it writes made-up wins, never on a real trip): hide it to see the page as the traveler will.
+  const dev = useDevMode()
   const [showSim, setShowSim] = useState(true)
   const vp = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState({ width: 0, height: 0 })
@@ -144,9 +146,9 @@ function MapBody({ route, trip, beatenOn, stops, beatenStops }: { route: City[];
             <button className="imap-back" onClick={() => go('panorama')}>🔍 Geral</button>
           )}
           <h1>{map.title}</h1>
-          <button className={`imap-sim-toggle ${showSim ? 'on' : ''}`} onClick={() => setShowSim(!showSim)} aria-label={showSim ? 'Esconder o simulador' : 'Mostrar o simulador'} title="Simulador (desenvolvedor)">🧪</button>
+          {dev && <button className={`imap-sim-toggle ${showSim ? 'on' : ''}`} onClick={() => setShowSim(!showSim)} aria-label={showSim ? 'Esconder o simulador' : 'Mostrar o simulador'} title="Simulador (desenvolvedor)">🧪</button>}
         </div>
-        {showSim && <Simulator stops={stops} beaten={beatenStops} />}
+        {dev && showSim && <Simulator stops={stops} beaten={beatenStops} />}
         <div className="imap-tools">
           {view !== 'panorama' && (
             <>
