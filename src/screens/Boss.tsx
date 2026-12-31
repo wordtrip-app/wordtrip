@@ -1,5 +1,5 @@
 import { FOCUS_ANSWER } from '../components/answerFocus.ts'
-import { COURSE, GUESS_GAME, isBritish, isEnglish } from '../language.ts'
+import { COURSE, GUESS_GAME, isEnglish } from '../language.ts'
 import { CHOICE_MILESTONES } from '../whoami/game.ts'
 import ShareButton from '../components/ShareButton.tsx'
 import { NewAlbumPhoto } from '../components/Album.tsx'
@@ -621,7 +621,7 @@ function BossResult({ road, before, cities, cityIndex, legEnd, total, rounds, mi
               <ShareButton card={share} label="📤 Compartilhar o postal" />
             </div>
             <Link className="button" to="/mapa" state={{ postcard: city.phaseId } satisfies RoteiroTarget}>📮 Ver nos meus cartões-postais</Link>
-            {dev && isEnglish && !isBritish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
+            {dev && isEnglish && photoOfCity(city.number) && <NewAlbumPhoto photoId={photoOfCity(city.number)!.id} />}
             {paid ? null : special ? <RoadAhead road={road} route={cities} /> : legEnd ? (
               <>
                 <p>🛂 A Aduana do trecho {city.cefr} abriu: vença a prova do trecho todo para seguir viagem.</p>

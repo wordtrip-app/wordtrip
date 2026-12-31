@@ -37,8 +37,8 @@ describe('shop of the British trip', () => {
     expect(packText.filter((t) => /\b(dollars?|sidewalk|apartments?|elevator|diaper|faucet|gas station|parking lot|colors?|favorite)\b/i.test(t))).toEqual([])
   })
   it('shows no American drawing on what is British', () => {
-    for (const id of own) expect(packPicture(id)).toBeNull()
-    expect(deckPicture('places')).toBeNull()
+    for (const id of own) expect(packPicture(id)).toContain('/uk/')
+    expect(deckPicture('places')).toContain('/uk/')
     expect(deckPicture('food')).not.toBeNull()
     expect(homeCover).toContain('londres')
     expect(Object.keys(import.meta.glob('../../../../public/mapa/v2/en/*.webp')).some((f) => homeCover.endsWith(f.split('/').at(-1)!))).toBe(true)

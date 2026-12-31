@@ -63,9 +63,14 @@ cada roteiro continua de onde parou. O seguro guarda o roteiro aberto; o do modo
 As imagens das 80 cidades (`cidades/01` a `80`), dos 80 chefões, das 4 Aduanas (`chefoes/aduana-a1` …) e do Chefão Final
 (`chefoes/sherlock-e-watson`) ficam em `public/mapa/v2/uk/`, em `.webp` de 480×480, só no modo desenvolvedor.
 Nas paradas de Londres que mudaram de lugar, o nome do arquivo está em `MOVED` (`src/components/pictures.ts`), com número e
-apelido (`cidades/79-city`, `chefoes/77-zed`), porque o celular guarda a imagem antiga pelo nome. **Ainda sem desenho:** as
-cidades 75 a 78 e os chefões 75 (Sargento Reginald) e 76 (Monty), que mostram o emoji. Ao chegar a imagem, use um nome novo
-(`75-buckingham`), nunca só o número, e troque o `null` por ele.
+apelido (`cidades/79-city`, `chefoes/77-zed`), porque o celular guarda a imagem antiga pelo nome. Imagem trocada
+ali ganha nome novo, nunca só o número.
+
+Também são próprios deste roteiro: os três pacotes de assunto britânico (`v2/pacotes/uk/`), o baralho de lugares
+(`v2/baralhos/uk/places`), o cenário de dia e de noite (`v2/cenarios/uk-dia` e `uk-noite`) e o **📸 Álbum da viagem**
+(`v2/uk/album/`; lista em `src/game/album.ts`): St. George's em Granada (4), Ocho Rios (10), Lago Tekapo (18), Sydney (21), Hong Kong
+(27), Sossusvlei (37), Calçada dos Gigantes (55), Westminster (74) e, depois do Chefão Final, Tower Bridge. As regras são as do
+álbum das Américas (docs/05), e cada roteiro tem o seu.
 
 As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `trip`, `tripAccents` e `visasLater` (docs/06).
 
@@ -104,6 +109,5 @@ americana no roteiro, IPA e tradução dos sinônimos. `trails.test.ts` confere 
 
 ## O que falta
 
-- Imagens: as novas paradas de Londres (acima), mapa, os três pacotes próprios da lojinha, o baralho de lugares e o álbum.
-  A aba 🗺️ Mapa ilustrado some neste roteiro.
+- Imagens: o mapa ilustrado. A aba 🗺️ Mapa ilustrado some neste roteiro.
 - Ao liberar para todos: tirar a trava do modo desenvolvedor em `src/language.ts` e contar no manual do app.
