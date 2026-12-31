@@ -289,7 +289,9 @@ function Trip({ dict, trip, detours, entries, cards }: { dict: Dictionary; trip?
           {fileNote && <p className="muted">{fileNote}</p>}
           <p className="muted small-note">O texto é lido no seu aparelho e não é enviado para lugar nenhum. 🎵 Para letras de música, use o 📻 Rádio.</p>
         </div>
-        <button className="primary" disabled={busy || text.trim().length < 20} onClick={analyze}>{busy ? 'Lendo…' : 'Ler o texto ›'}</button>
+        <div className="radio-actions">
+          <button className="primary" disabled={busy || text.trim().length < 20} onClick={analyze}>{busy ? 'Lendo…' : 'Ler o texto ›'}</button>
+        </div>
         {saved && trip && <button type="button" className="button" onClick={() => void discardTripDraft(trip.id!).then(() => navigate('/diario'))}>🗑️ Descartar rascunho</button>}
       </section>
     )

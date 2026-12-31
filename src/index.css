@@ -1830,3 +1830,20 @@ a.deck-row.with-art .row-between { flex-wrap: nowrap; }
 .study .dialogue-foot .talk-audio { flex: 1 0 100%; }
 .talk-top { scroll-margin-top: calc(var(--cover-h, 0px) + 8px); }
 .study:has(> .dialogue-foot) .reveal { scroll-margin-bottom: 200px; }
+
+/* 📓 Diário: closed panels in three groups, each with a colour of its own behind the icon. */
+.screen.diary { gap: 8px; }
+.screen.diary > p { margin: -4px 0 0; }
+.fold-group { margin: 8px 2px -2px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.fold-panel { padding: 0; }
+.fold-panel > summary { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 9px 12px; cursor: pointer; list-style: none; }
+.fold-panel > summary::-webkit-details-marker { display: none; }
+.fold-panel > summary::after { content: '▸'; color: var(--muted); }
+.fold-panel[open] > summary::after { content: '▾'; }
+.fold-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem; background: color-mix(in srgb, var(--tone) 28%, var(--surface)); }
+.tone-sand { --tone: #f59e0b; } .tone-sky { --tone: #3b82f6; } .tone-rose { --tone: #ec4899; } .tone-mint { --tone: #22c55e; } .tone-lilac { --tone: #8b5cf6; }
+.fold-text { flex: 1; min-width: 0; line-height: 1.25; }
+.fold-text strong, .fold-text .muted { display: block; }
+.fold-text .muted { font-size: 0.85rem; }
+.fold-count { flex: none; min-width: 26px; padding: 1px 8px; border-radius: 999px; background: var(--primary); color: var(--primary-text); font-size: 0.82rem; font-weight: 700; text-align: center; }
+.fold-body { padding: 2px 14px 14px; }

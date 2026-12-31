@@ -645,6 +645,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'diario',
         title: '📓 Diário de bordo',
         bullets: [
+          'A página tem cinco painéis em três grupos, na ordem de uso: **Juntar palavras** (✍️ anotar e 📥 completar), **Montar baralhos** (🎴 com as suas palavras prontas ou 🛣️ com um texto) e **Meus baralhos** (🗂️ editar). Toque para abrir; o ⓘ explica cada um e o número mostra o que está esperando.',
           'Achou uma palavra em inglês por aí? Anote no Diário.',
           'Se ela já está na rota, é estudada antes. Se não está, você cria o card.',
           'Para letras de música, use o 📻 Rádio. Lá, **✏️ Montar o card completo** abre o mesmo esqueleto do card, com o verso como primeira frase. Embaixo dele: 💾 Salvar, ▴ Recolher (nada se perde) e ↻ Resetar original (volta ao começo).',
@@ -655,6 +656,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '📥 Completar o card',
         bullets: [
           'Ao completar, você monta o card no **esqueleto do card**, igual ao do estudo: a palavra (com a IPA quando o app conhece), a tradução, **Na frase** (até 3 frases; a palavra vira a lacuna e, se o app não achar, você toca nela; **↻ Frase do app** troca por uma frase dos cards do app), o **Significado** em inglês (obrigatório) e a tradução dele. O que o app já sabe vem preenchido; ↻ troca o sentido e os links 🔎 Wiktionary e 🌐 Google Tradutor ajudam a achar o resto.',
+          'Sem tempo? **💾 Salvar rascunho** guarda o card pela metade e você continua depois em 📥 Completar palavras.',
           '**Mais sobre a palavra** é opcional: a classe (substantivo, verbo…), as formas do verbo (o app sugere, regular ou irregular), um sinônimo e um antônimo, com a tradução.',
           'Apagar uma palavra apaga o card dela, mas o que você ganhou fica (km, ⛽, meta do dia, histórico). Se cadastrar de novo, ela começa do zero como palavra nova.',
         ],
@@ -663,7 +665,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         id: 'baralhos',
         title: '🎴 Montar baralhos',
         bullets: [
-          'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando 10 palavras guardadas esperam em 📥 Para completar.',
+          'A palavra completa fica pronta, mas só entra no estudo dentro de um baralho. Em **🎴 Montar baralho**, escolha de 10 a 30 prontas e dê um nome (em branco, o app chama de Baralho 1, Baralho 2…), ou complete um baralho que ainda tem vaga. Dá para salvar um rascunho. O 📢 Quadro avisa quando 10 palavras guardadas esperam em 📥 Completar palavras.',
           'No card 🎴 Montar baralho, as prontas fora de baralho ficam por letra, em ordem alfabética, com o semáforo e o tom (frágil ou firme). Ao lado da letra: quantas palavras e o % de acertos.',
           'Os baralhos vão para o **🧤 Porta-luvas**, no 🎛️ Painel, na prateleira 🔖 Achados, onde você estuda e faz o mini chefão.',
           'Em **🗂️ Meus baralhos**, no Diário, você renomeia, tira ou põe palavras e exclui um baralho. A palavra tirada volta para as prontas com todo o histórico e pode ir para outro baralho. Cada palavra sua fica em um baralho só.',
@@ -691,7 +693,7 @@ const ENGLISH_MANUAL: ManualGroup[] = [
         title: '📖 Dicionário',
         bullets: [
           'Cada sentido que você já estuda mostra o semáforo com o tom e quando volta, a tradução da definição, quantos erros e acertos você teve e a cidade da palavra. Toque na ☆ para guardar o sentido nos ⭐ Favoritos, ou na 🚨 para mandá-lo para a 🔧 Oficina.',
-          'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Para completar** com a frase do card.',
+          'Tocou numa palavra de um card e ela não está na rota nem na lojinha? No dicionário, use **📓 Guardar no Diário**: ela vai para **📥 Completar palavras** com a frase do card.',
         ],
       },
     ],

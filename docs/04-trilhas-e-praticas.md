@@ -433,8 +433,13 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 
 ## 📓 Diário de bordo, Passeios e Dicionário
 
+- **Página do Diário** (`Journal`): cinco painéis fechados (`FoldPanel`: ícone com cor própria, título, uma frase curta,
+  contagem quando há algo esperando e ⓘ com o resto) em três grupos, na ordem de uso: **Juntar palavras** (✍️ Anotar
+  uma palavra nova, 📥 Completar palavras), **Montar baralhos** (🎴 Montar um baralho, 🛣️ Fazer um passeio) e **Meus
+  baralhos** (🗂️ Editar baralhos). Nas telas do Diário, Rascunho e Salvar ficam presos no rodapé
+  (`radio-actions`) e 💾 Salvar rascunho não sai da página.
 - **Explorador:** o aluno anota uma palavra achada por aí (campo da palavra + "Frase onde você viu",
-  opcional; vai para **📥 Para completar**, retrátil fechado com "N palavras" ao lado). Se já existe na rota, o sentido é estudado antes
+  opcional; vai para **📥 Completar palavras**, onde o card pela metade pode ficar como rascunho, `explorer.draft`). Se já existe na rota, o sentido é estudado antes
   ("encontrada na estrada"). Se não, ele monta o card no **esqueleto do card** (`CardSkeleton`,
   regras em `src/explorer/skeleton.ts`), no mesmo layout do estudo: 🔊🐢 no canto e, na largura toda, palavra, IPA (já preenchida quando o app
   conhece; nos outros idiomas o app calcula, sem campo) e tradução da **palavra** (`translationPt`, sugerida por
@@ -459,7 +464,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   (prateleira `finds` = 🔖 Achados, `trips` = 🛣️ Passeios); as palavras apontam para ele por
   `detourId`, então cada palavra do aluno fica em **um baralho só** (palavras 📍 da rota podem
   estar também na rota e numa música: é o mesmo card). O 📢 Quadro avisa (🎉) quando há 10 ou mais
-  palavras em 📥 Para completar, e de novo a cada dezena (`inboxNoticeStep`). Sair do card da palavra, da
+  palavras em 📥 Completar palavras, e de novo a cada dezena (`inboxNoticeStep`). Sair do card da palavra, da
   🖌️ Funilaria ou da montagem do baralho com mudança não salva pergunta antes (`LEAVE_UNSAVED_WARNING`).
 - **🗂️ Meus baralhos:** por prateleira (retráteis fechados), com Editar (`/diario/baralho/:id`:
   renomear, marcar e desmarcar palavras, 🗑️ Excluir baralho) e 📝 Rascunhos (Continuar; os de
@@ -505,9 +510,9 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
 - **Apagar:** some a entrada e o card do sentido próprio (`deleteEntry`); km, ⛽, totais do dia e
   respostas em `reviews` ficam. Recadastrar cria id novo: card do zero, conta de novo como nova.
 - **Guardar no Diário pelo dicionário:** palavra fora da rota e da lojinha que existe no WordNet
-  ganha o botão **📓 Guardar no Diário** (popup e aba do Dicionário). Vai para Para completar
+  ganha o botão **📓 Guardar no Diário** (popup e aba do Dicionário). Vai para Completar palavras
   com a frase do card onde foi tocada (`sentenceWith`: a frase, ou a definição se a palavra
-  estava nela) e a origem "Card de <palavra>". Depois o dicionário mostra "✓ Em Para completar, no Diário"
+  estava nela) e a origem "Card de <palavra>". Depois o dicionário mostra "✓ Em Completar palavras, no Diário"
   (na aba, com "Completar agora →"; no popup, sem link, para não sair da sessão) ou, já completa, o
   semáforo dela com "📓 Diário" (`journalEntryOf`). Palavra da rota mantém o link discreto
   "+ Diário de bordo (outro sentido)".

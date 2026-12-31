@@ -285,7 +285,7 @@ dentro do grupo, a ordem em que os motivos são montados.
 | Grupo | Avisos |
 |---|---|
 | ❗ Atenção | 🆙 versão nova pronta (botão "Atualizar agora" recarrega o app; ver docs/07) · chefão da cidade apareceu (com as peças que ele abre) · Aduana abriu · seguro vencido · Google Drive pede um toque (login expirado ou outra viagem no Drive; leva a Ajustes) · convite para guardar no Google Drive (desligado e já com algum dia de estudo) · 📲 instalar o app (some quando instalado; quem fechou o card antigo não vê) |
-| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? · 10 ou mais palavras esperando em 📥 Para completar (volta a cada dezena, `inboxNoticeStep`) |
+| 🎉 Abriu | cidade à frente aberta para estudo · peça nova (as que abrem com marco, não as do começo) · desafio de IPA, Ditado ou Gramática que abriu antes do marco recomendado e ainda não foi começado, quando a viagem chega ao marco · prateleira da lojinha que chegou ao trecho recomendado · baralho novo do 🕵️ Who am I? · 10 ou mais palavras esperando em 📥 Completar palavras (volta a cada dezena, `inboxNoticeStep`) |
 | ⏰ Lembrete | IPA ou Números (agenda própria): **5 dias** sem treino e **5+ revisões vencidas** · desafio de Gramática, Ditado ou Direções treinado e sem chefão vencido, **7 dias** parado · Oficina · Zé Ferrugem |
 | 📰 Novidade | linhas de `NEWS` (`news.ts`) com versão maior que `settings.newsFrom` |
 

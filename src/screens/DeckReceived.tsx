@@ -82,9 +82,9 @@ function Received({ shared, entries, rows }: { shared: SharedDeck; entries: Expl
       {shared.unknown > 0 && <p className="warning">{shared.unknown === 1 ? '1 palavra ficou' : `${shared.unknown} palavras ficaram`} de fora: {shared.unknown === 1 ? 'é' : 'são'} de uma versão mais nova do app. Atualize o WordTrip e carregue de novo para receber todas.</p>}
       {count > 0 && !asDeck && <p className="warning">Um baralho precisa de pelo menos {DECK_MIN} palavras. As marcadas vão para as suas palavras prontas, fora de baralho.</p>}
       <p className="tip">As palavras novas começam do zero, sem cor. Nada do que você já tem muda.</p>
-      <div className="row">
+      <div className="radio-actions">
         <Link className="button" to="/diario">Cancelar</Link>
-        <button type="button" className="primary inline" disabled={busy || count === 0} onClick={() => void save()}>{asDeck || count === 0 ? '✔ Guardar baralho' : `✔ Guardar ${count} nas prontas`}</button>
+        <button type="button" className="primary" disabled={busy || count === 0} onClick={() => void save()}>{asDeck || count === 0 ? '✔ Guardar baralho' : `✔ Guardar ${count} nas prontas`}</button>
       </div>
     </section>
   )
