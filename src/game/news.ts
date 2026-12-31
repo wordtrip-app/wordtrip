@@ -49,6 +49,7 @@ export const NEWS: NewsItem[] = [
     action: { label: 'Ir para o seguro', to: '/ajustes' } },
   { id: 'boss-rounds', version: '1.273', icon: '⚔️', title: 'Chefões do B1 e B2 em 2 rounds', text: 'Agora são 14 palavras escritas e depois a conversa, cada parte valendo metade da nota. As suas medalhas e notas antigas continuam iguais.', action: { label: 'Ver no roteiro ›', to: '/mapa' } },
   ...(isEnglish ? [{ id: 'ai-cards', version: '1.300', icon: '🧠', title: 'Complete seus cards com IA', text: 'O app escreve o pedido, a IA que você já usa preenche até 30 cards e você confere antes de guardar. Está em 📥 Completar palavras e no 🛣️ Passeio.', action: { label: 'Abrir o Diário', to: '/diario' } }] : []),
+  ...(isEnglish ? [{ id: 'ai-song', version: '1.301', icon: '🧠', title: 'IA também nas suas músicas', text: 'No 📻 Rádio, a IA que você usa preenche as palavras que você escolheu. Vão só as palavras, nunca a letra.', action: { label: 'Abrir o Rádio', to: '/radio' } }] : []),
 ]
 
 /** The version a traveler starts reading news from: someone already traveling before the board sees its news. */

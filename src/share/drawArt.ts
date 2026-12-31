@@ -36,7 +36,7 @@ function picturesOf(art: ShareArt): string[] {
     case 'leg': return [art.map]
     case 'trailBoss': case 'conquest': return [art.picture]
     case 'week': case 'invite': return [art.scene, ...own]
-    case 'caravan': return [art.cover, ...own]
+    case 'caravan': case 'deck': return [art.cover, ...own]
     case 'album': return [art.scene, ...art.figures.map((f) => f.src)]
     default: return [cover, ...own]
   }
@@ -264,10 +264,10 @@ function postageStamp(ctx: Ctx, img: HTMLImageElement, x: number, y: number, siz
   ctx.restore()
 }
 
-/** The reward on the blank sign of the present, centered and as big as it fits (the sign's place is SIGN in pictures.ts). */
-function signText(ctx: Ctx, value: string, x: number, y: number, size: number, tilt: number) {
-  const w = size * (SIGN.right - SIGN.left - 0.06)
-  const h = size * (SIGN.bottom - SIGN.top - 0.03)
+/** A text on the blank sign of a picture, centered and as big as it fits (the present's sign is SIGN in pictures.ts). */
+function signText(ctx: Ctx, value: string, x: number, y: number, size: number, tilt: number, sign = SIGN) {
+  const w = size * (sign.right - sign.left - 0.06)
+  const h = size * (sign.bottom - sign.top - 0.03)
   let font = 58
   let lines: string[] = []
   for (; font >= 18; font -= 2) {
@@ -281,7 +281,7 @@ function signText(ctx: Ctx, value: string, x: number, y: number, size: number, t
   ctx.fillStyle = '#4a2f17'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  const middle = size * ((SIGN.top + SIGN.bottom) / 2 - 0.5)
+  const middle = size * ((sign.top + sign.bottom) / 2 - 0.5)
   lines.forEach((line, i) => ctx.fillText(line, 0, middle + (i - (lines.length - 1) / 2) * font * 1.08, w))
   ctx.restore()
 }
@@ -427,6 +427,20 @@ function draw(ctx: Ctx, card: ShareCard, art: ShareArt, p: Pictures) {
     }
     case 'album': {
       albumPhoto(ctx, p, art, 225, 115, 630, -0.03)
+      break
+    }
+    case 'deck': {
+      const [x, y0, size] = [150, 115, 780]
+      shadow(ctx, true)
+      ctx.fillStyle = '#fff'
+      ctx.beginPath(); ctx.roundRect(x, y0, size, size, 34); ctx.fill()
+      shadow(ctx, false)
+      fill(ctx, p[art.cover], x, y0, size, size, 34)
+      // The same place as .deck-art-sign, in index.css.
+      signText(ctx, art.name, x, y0, size, 0, { left: art.signSide / 100, right: 1 - art.signSide / 100, top: 0.835, bottom: 0.945 })
+      let y = text(ctx, card.title, W / 2, 985, 62, { weight: 800, width: 940 })
+      y = text(ctx, card.lines[0], W / 2, y + 6, 42, { weight: 700, color: GREEN })
+      text(ctx, card.lines[1], W / 2, y + 8, 34, { color: MUTED, width: 900 })
       break
     }
     case 'caravan': {

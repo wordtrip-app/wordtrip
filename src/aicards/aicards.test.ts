@@ -45,7 +45,17 @@ describe('the answer', () => {
 
   it('keeps the good cards of an answer cut halfway', () => {
     const cut = answer(card(1, 'ledge'), card(2, 'crane')).slice(0, -60)
-    expect(readAiAnswer(cut, words)).toMatchObject({ cards: [{ word: 'ledge' }], problems: [{ word: 'crane', reason: 'não veio na resposta' }] })
+    expect(readAiAnswer(cut, words)).toMatchObject({ cards: [{ word: 'ledge' }], problems: [{ word: 'crane', reason: 'o card veio incompleto' }] })
+  })
+
+  it('reads the cards Gemini leaves unclosed, with a broken id, a sentence out of its list or one card per meaning', () => {
+    const m = (pos: string, rest: string) => `{"pos":"${pos}","translation":"t","definition":"a thing","definitionPt":"",${rest}`
+    const list = '"sentences":[{"text":"The ledge is wet.","answer":"ledge","pt":"p"}]}'
+    const loose = '"sentencePt":"A crane flew \\"away\\".","answer":"crane","pt":"p"},{"text":"The crane is tall.","answer":"crane","pt":"p"}]}'
+    const messy = `{"app":"wordtrip","cards":[{"id":1,"word":"ledge","meanings":[${m('noun', list)},{"id:2,"word":"crane","meanings":[${m('noun', loose)}]},{"id":2,"word":"crane","meanings":[${m('verb', loose)}]}]}`
+    const read = readAiAnswer(messy, words)
+    expect(read.problems).toEqual([])
+    expect(read.cards.map((c) => [c.word, c.meanings.map((x) => [x.pos, x.sentences.length])])).toEqual([['ledge', [['noun', 1]]], ['crane', [['noun', 2], ['verb', 2]]]])
   })
 
   it('leaves out a card without translation, without a blank or whose meaning has the answer', () => {

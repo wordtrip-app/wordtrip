@@ -56,6 +56,8 @@ export type ShareArt =
   | { kind: 'duel'; traveler: ShareTraveler }
   | { kind: 'result'; traveler: ShareTraveler; mine: number; theirs: number; them: string }
   | { kind: 'invite'; scene: string; traveler: ShareTraveler }
+  /** A deck of the learner's own: its cover, with the name on the blank sign. */
+  | { kind: 'deck'; cover: string; signSide: number; name: string }
   | { kind: 'caravan'; cover: string; traveler: ShareTraveler }
   /** A photo of the travel album: the scene, the team placed on it (game/album.ts) and its shadows. */
   | { kind: 'album'; scene: string; figures: { src: string; x: number; bottom: number; height: number; flip: boolean }[]; night: boolean; shadow: { squash: number; slant: number; blur: number; alpha: number }; caption: string; sub: string }
@@ -201,3 +203,21 @@ export function duelResultCard(me: string, mine: number, them: string, theirs: n
 /** The message that goes before a shared deck's file, so a friend knows what it is and how to use it. */
 export const deckInvite = (name: string, words: number): string =>
   `Oi! 👋 Montei o baralho “${name}” no WordTrip, o app que uso para aprender ${COURSE.name} viajando de motorhome, e quero dividir com você: ${words === 1 ? '1 palavra' : `${words} palavras`} com frases, significados e traduções.\n\n1. Abra o app (é grátis): ${APP_URL}\n2. Salve o arquivo do baralho que mando junto.\n3. No app, vá em 📓 Diário → 📂 Carregar baralho recebido.`
+
+const DECK_CARD_WORDS = 5
+/** The picture that goes with the invite: the deck's cover (`art`, in the new look), how many words and some of them. */
+export function deckCard(name: string, words: string[], art?: ShareArt): ShareCard {
+  const more = words.length - DECK_CARD_WORDS
+  return {
+    emoji: '🎴',
+    eyebrow: 'Baralho do WordTrip',
+    title: name,
+    lines: [
+      `${words.length === 1 ? '1 palavra' : `${words.length} palavras`} de ${COURSE.name}`,
+      `${words.slice(0, DECK_CARD_WORDS).join(' · ')}${more > 0 ? ` e mais ${more}` : ''}`,
+    ],
+    text: deckInvite(name, words.length),
+    file: `wordtrip-baralho-${slug(name) || 'novo'}`,
+    art,
+  }
+}

@@ -110,9 +110,7 @@ e Emoções saíram como vocabulário: a rota já cobre 68% a 93% das palavras d
   cidades, com as Aduanas e o Chefão Final, os 73 pacotes da lojinha, a Autoescola, o Painel, o jogo e o dicionário offline). O resto só com ordem. Regras aprovadas e lista do que falta em [12-frances.md](12-frances.md).
 - ✅ **Italiano:** começou em 26/12, só no modo desenvolvedor (base do código, as 80 cidades completas, com o Chefão Final, os 73 pacotes da lojinha, a Autoescola, o Painel, o jogo e o dicionário offline). O resto só com ordem. Regras aprovadas e
   lista do que falta em [13-italiano.md](13-italiano.md).
-- ✅ **🧠 Completar com IA na 📻 Rádio:** as mesmas telas do Diário (docs/04), só com a lista de palavras no pedido (nunca um
-  verso) e o verso em cima dos até 2 significados, para o aluno escolher. Só começa depois que o dono testar o Diário. O tamanho
-  do pedido (30) e as regras por nível ainda podem mudar com os testes nas IAs. Nos outros idiomas, falta testar o pedido.
+- ✅ **🧠 Completar com IA em espanhol, francês e italiano:** o dono está testando o pedido nas IAs. Só entra no app depois do teste.
 - 💭 Domínio próprio (opcional): outra migração do mesmo tipo (salvar o progresso antes e cadastrar
   a nova origem no cliente OAuth, docs/06).
 - 💭 Verificar a marca no Google (login com nome e logo): pede provar a posse do domínio (docs/06).

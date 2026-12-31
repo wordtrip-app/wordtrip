@@ -18,7 +18,7 @@ export interface SongPick {
   translationPt?: string
   meaningPt?: string
   /** What the learner filled in the card's skeleton beyond the basics (more sentences, IPA, forms, antonym…). */
-  extra?: Pick<ExplorerWord, 'moreGaps' | 'ipa' | 'forms' | 'antonym' | 'relatedPt'>
+  extra?: Pick<ExplorerWord, 'moreGaps' | 'ipa' | 'forms' | 'antonym' | 'relatedPt' | 'ai'>
 }
 
 export interface NewSong {

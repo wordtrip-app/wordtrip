@@ -176,7 +176,7 @@ export default function DeckScreen() {
         </ul>
       </details>
       <Link className="button" to={`/diario/baralho/${id}`}>✏️ Editar o baralho no Diário</Link>
-      <ShareDeckButton name={row.name} words={words} />
+      <ShareDeckButton name={row.name} family={row.deck.shelf} words={words} />
     </section>
   )
 }

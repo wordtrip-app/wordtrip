@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.301 | 31/12 | #392 | Novidade | 🧠 Completar com IA na 📻 Rádio (inglês): vão só as palavras, nunca a letra, e o verso continua a 1ª frase do card. Botão da IA no topo de 📥 Completar palavras, leitura das respostas que o Gemini manda com colchetes faltando e imagem do baralho junto da mensagem em 📤 Compartilhar o baralho |
 | 1.300 | 31/12 | #391 | Novidade | 🧠 Completar com IA no Diário (inglês), em 📥 Completar palavras e no 🛣️ Passeio: o app escreve o pedido, a IA do aluno preenche até 30 cards, o app confere a resposta e o aluno revisa antes de guardar |
 | 1.299 | 31/12 | #390 | Melhoria | Preparação para liberar o inglês, sem liberar nada: o visual novo ficou separado das ferramentas de teste (`release.ts`). Modo desenvolvedor: "Ver como todos vão ver" devolve as travas e os preços, a troca de roteiro ganhou bloco próprio em Ajustes e a Ajuda explica mapa, roteiros, equipe e selos. O celular guarda até 1.500 imagens, e o Sobre conta as 4 aduanas |
 | 1.298 | 31/12 | #389 | Melhoria | Os campos de tradução da frase e do significado crescem com o texto e podem ser esticados pelo canto, como os outros campos do card (Diário, Rádio e Funilaria). Modo desenvolvedor: capa ilustrada no Diário, Dicionário, Dashboard e Ajustes |
