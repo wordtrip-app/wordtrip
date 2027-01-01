@@ -17,6 +17,7 @@ import { synonymPt } from '../../wordPt.ts'
 import { americanSpelling, britishSpelling } from '../britishSpelling.ts'
 import { VERB_FORMS } from '../verbForms.ts'
 import { BRITISH_ANCHORS } from './anchors.ts'
+import { PACK_EXPLANATIONS } from './packs/explanations.ts'
 import { BRITISH_CARDS } from './senses.ts'
 
 const route = phases.flatMap((p) => p.senses)
@@ -75,6 +76,16 @@ describe('British trip', () => {
       expect(ids.has(american), american).toBe(false)
       expect(ids.has(card.id), card.id).toBe(true)
       expect(card.explanation, card.id).toBeTruthy()
+    }
+  })
+
+  it('explains every card, the ones of the British packs included', () => {
+    expect(allSenses().filter((s) => s.kind !== 'dialogue' && !s.explanation).map((s) => s.id)).toEqual([])
+    const ids = new Set(allSenses().map((s) => s.id))
+    for (const [id, { lead }] of Object.entries(PACK_EXPLANATIONS)) {
+      expect(ids.has(id), id).toBe(true)
+      expect(lead.length, id).toBeLessThanOrEqual(170)
+      expect(lead.split('**').length % 2, id).toBe(1)
     }
   })
 

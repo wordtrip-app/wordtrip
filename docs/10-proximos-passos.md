@@ -11,7 +11,6 @@ Legenda: ✅ **aprovado**, aguarda a ordem · 💭 **ideia**, ainda não decidid
 - ⏸️ **Liberar o espanhol, o francês e o italiano:** só com ordem, quando as imagens de cada um estiverem prontas. É preciso
   tirar a trava em `src/language.ts`, mostrar a troca de idioma em Ajustes para todos, tirar o `devOnly` dos pacotes do idioma
   e pôr a novidade em `game/news.ts`.
-- 💭 **💬 Explicação nas versões britânicas de Escola 2, Feriados 2 e Política 1:** 71 palavras próprias desses pacotes ainda não têm.
 - 💭 **Limpar o visual antigo do código:** com a liberação do inglês confirmada no uso, tirar `release.ts` e o que só servia ao
   visual de antes (mapa só em lista, ímãs, emojis no lugar das imagens).
 

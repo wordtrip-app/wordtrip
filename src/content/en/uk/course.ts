@@ -6,6 +6,7 @@ import { EXPLANATIONS } from '../explanations/index.ts'
 import { wildcards } from '../wildcards/index.ts'
 import { explainInBritish, inBritish } from './inBritish.ts'
 import { allCities } from './journey.ts'
+import { PACK_EXPLANATIONS } from './packs/explanations.ts'
 import { britishPacks } from './packs/index.ts'
 import { phases } from './phases.ts'
 import { inBritishEnglish } from './vocabulary.ts'
@@ -43,5 +44,5 @@ export const course: CourseContent = {
     fromRoute: w.fromRoute.map((r) => ({ ...r, examples: r.examples.map(trailSentence) })),
   })),
   extraExamples: {}, // already with each card (phases.ts)
-  explanations: { ...Object.fromEntries(Object.entries(EXPLANATIONS).map(([id, e]) => [id, explainInBritish(e)])), ...SPELLING_NOTES },
+  explanations: { ...Object.fromEntries(Object.entries(EXPLANATIONS).map(([id, e]) => [id, explainInBritish(e)])), ...SPELLING_NOTES, ...PACK_EXPLANATIONS },
 }
