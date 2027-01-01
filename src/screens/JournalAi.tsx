@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate } from 'react-router-dom'
-import { completeInbox } from '../aicards/store.ts'
+import { draftCards, type AiDraft } from '../aicards/aicards.ts'
+import { completeInbox, saveInboxDraft } from '../aicards/store.ts'
 import AiCards from '../components/AiCards.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { getRouteSensesByLemma } from '../content/index.ts'
@@ -17,7 +18,8 @@ import { useAccent } from '../favorites/useAccent.ts'
 export default function JournalAi() {
   const dictionary = useDictionary()
   const inbox = useLiveQuery(() => db.explorer.where('status').equals('inbox').sortBy('createdAt'))
-  if (!inbox || dictionary.status === 'checking') return <section className="screen"><p className="muted">Carregando…</p></section>
+  const draft = useLiveQuery(async () => ({ saved: (await db.settings.get('app'))?.aiDraft as AiDraft | undefined }))
+  if (!inbox || !draft || dictionary.status === 'checking') return <section className="screen"><p className="muted">Carregando…</p></section>
   if (!dictionary.dict || dictionary.status !== 'ready') {
     return (
       <section className="screen">
@@ -30,7 +32,7 @@ export default function JournalAi() {
       </section>
     )
   }
-  return <Waiting inbox={inbox} dict={dictionary.dict} />
+  return <Waiting inbox={inbox} dict={dictionary.dict} draft={draft.saved} />
 }
 
 /** The word to study: "wandered" → wander. */
@@ -40,7 +42,7 @@ function lemmaOf(entry: ExplorerEntry, dict: Dictionary): string {
   return pickLemma(word.toLowerCase(), dict.resolve(word.toLowerCase())) ?? (normalizeWord(word) || word)
 }
 
-function Waiting({ inbox, dict }: { inbox: ExplorerEntry[]; dict: Dictionary }) {
+function Waiting({ inbox, dict, draft }: { inbox: ExplorerEntry[]; dict: Dictionary; draft?: AiDraft }) {
   const navigate = useNavigate()
   const accent = useAccent()
   // Worked out once: saving empties the inbox, and the list must not change under the learner's finger.
@@ -53,6 +55,10 @@ function Waiting({ inbox, dict }: { inbox: ExplorerEntry[]; dict: Dictionary }) 
     }
     return map
   })
+  const [words] = useState(() => [...byWord].map(([word, e]) => ({ word, sentence: e.sentence })))
+  // Every word of the draft was completed by hand or deleted: there is nothing left to continue.
+  const over = !!draft && !draftCards(draft, words)
+  useEffect(() => { if (over) void saveInboxDraft(undefined) }, [over])
   if (byWord.size === 0) {
     return (
       <section className="screen">
@@ -64,10 +70,13 @@ function Waiting({ inbox, dict }: { inbox: ExplorerEntry[]; dict: Dictionary }) 
   }
   return (
     <AiCards
-      words={[...byWord].map(([word, e]) => ({ word, sentence: e.sentence }))}
+      words={words}
+      draft={draft}
+      onDraft={saveInboxDraft}
       baseOf={(word) => newSkeleton(word, byWord.get(word)?.sentence ?? '', [], accent)}
       onSave={async (cards) => {
         await completeInbox(cards.map(({ word, skeleton }) => ({ entry: byWord.get(word)!, skeleton })))
+        await saveInboxDraft(undefined)
         navigate('/diario', { replace: true })
       }}
       onBack={() => navigate('/diario')}

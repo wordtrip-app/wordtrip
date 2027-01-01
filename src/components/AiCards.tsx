@@ -1,15 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { AI_TESTED, AI_WORDS_MAX, aiRequest, fillWithAi, readAiAnswer, type AiAnswer, type AiWord } from '../aicards/aicards.ts'
+import { AI_TESTED, AI_WORDS_MAX, aiRequest, fillWithAi, readAiAnswer, resumeDraft, type AiAnswer, type AiDraft, type AiWord } from '../aicards/aicards.ts'
 import { db } from '../db/db.ts'
 import { download } from '../download.ts'
 import { skeletonProblems, type Skeleton } from '../explorer/skeleton.ts'
 import { useAccent } from '../favorites/useAccent.ts'
-import { LEAVE_UNSAVED_WARNING, useExamGuard } from '../game/examGuard.ts'
+import { LEAVE_UNSAVED_WARNING, mayLeave, useExamGuard } from '../game/examGuard.ts'
 import { routeCities } from '../game/route.ts'
 import { furthestLeg } from '../game/trips.ts'
+import { COURSE } from '../language.ts'
 import CardSkeleton from './CardSkeleton.tsx'
 import { InfoIcon } from './Info.tsx'
+import TwoStepButton from './TwoStepButton.tsx'
 
 export interface AiDone { word: string; skeleton: Skeleton }
 
@@ -17,16 +19,20 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /**
  * 🧠 Completar com IA: copy the request, paste the answer, check the cards. Used by 📥 Completar
- * palavras, by the 🛣️ Passeio and by the 📻 Rádio; nothing is saved before "Guardar".
+ * palavras, by the 🛣️ Passeio and by the 📻 Rádio; no card is made before "Guardar".
  */
-export default function AiCards({ words: all, song = false, baseOf, onCopy, onSave, onBack }: {
+export default function AiCards({ words: all, song = false, draft, baseOf, onCopy, onDraft, onSave, onBack }: {
   words: AiWord[]
   /** The words of a 📻 Rádio song: they go without the verse, which stays the card's 1st sentence. */
   song?: boolean
+  /** The check screen saved before, to continue from it. */
+  draft?: AiDraft
   /** The card the app proposes for a word, which the AI fills. */
   baseOf: (word: string) => Skeleton
   /** Called when the learner takes the request away: time to keep what is on the screen. */
   onCopy?: () => void
+  /** Keeps the check screen as it is; undefined throws the draft away. */
+  onDraft: (draft: AiDraft | undefined) => Promise<void>
   onSave: (cards: AiDone[]) => Promise<void>
   onBack: () => void
 }) {
@@ -36,22 +42,27 @@ export default function AiCards({ words: all, song = false, baseOf, onCopy, onSa
     return furthestLeg(routeCities(profile?.homeCity), bosses)
   })
   // The list stays the one of the first request, even if the Diário changes under it.
-  const [words] = useState(() => all.slice(0, AI_WORDS_MAX))
+  const [resumed] = useState(() => resumeDraft(draft, all))
+  const [words] = useState(() => resumed?.words ?? all.slice(0, AI_WORDS_MAX))
   const [asking, setAsking] = useState(words)
-  const [step, setStep] = useState<'ask' | 'check'>('ask')
+  const [step, setStep] = useState<'ask' | 'check'>(resumed ? 'check' : 'ask')
   const [copied, setCopied] = useState(false)
   /** Shown when the phone refuses to copy or paste by itself. */
   const [showRequest, setShowRequest] = useState(false)
   const [showPaste, setShowPaste] = useState(false)
   const [pasted, setPasted] = useState('')
   const [error, setError] = useState('')
-  const [answer, setAnswer] = useState<AiAnswer>({ cards: [], problems: [] })
-  const [meaningAt, setMeaningAt] = useState<Record<string, number>>({})
-  const [edited, setEdited] = useState<Record<string, Skeleton>>({})
-  const [off, setOff] = useState<Set<string>>(new Set())
+  const [answer, setAnswer] = useState<AiAnswer>(resumed?.draft.answer ?? { cards: [], problems: [] })
+  const [meaningAt, setMeaningAt] = useState<Record<string, number>>(resumed?.draft.meaningAt ?? {})
+  const [edited, setEdited] = useState<Record<string, Skeleton>>(resumed?.draft.edited ?? {})
+  const [off, setOff] = useState<Set<string>>(() => new Set(resumed?.draft.off))
   const [open, setOpen] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  useExamGuard(answer.cards.length > 0 && !busy, false, LEAVE_UNSAVED_WARNING)
+  const now: AiDraft = { answer, meaningAt, edited, off: [...off] }
+  // The last draft saved, to know what is still unsaved (one just opened is all saved).
+  const [lastSaved, setLastSaved] = useState(() => (resumed ? { text: JSON.stringify(now), at: '' } : undefined))
+  const draftSaved = lastSaved?.text === JSON.stringify(now)
+  useExamGuard(answer.cards.length > 0 && !busy && !draftSaved, false, LEAVE_UNSAVED_WARNING)
   if (!level) return <section className="screen"><p className="muted">Carregando…</p></section>
 
   const request = aiRequest(asking, level, accent)
@@ -59,8 +70,16 @@ export default function AiCards({ words: all, song = false, baseOf, onCopy, onSa
   const skeletonOf = (word: string): Skeleton =>
     edited[word] ?? fillWithAi(baseOf(word), answer.cards.find((c) => c.word === word)!.meanings[meaningAt[word] ?? 0])
 
+  async function saveDraft() {
+    await onDraft(now)
+    setLastSaved({ text: JSON.stringify(now), at: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) })
+  }
+
+  /** The phone may close the app while the learner is at the AI: what is already here is kept. */
+  const keep = () => { if (answer.cards.length) void saveDraft(); else onCopy?.() }
+
   async function copy() {
-    onCopy?.()
+    keep()
     try {
       await navigator.clipboard.writeText(request)
       setCopied(true)
@@ -142,7 +161,7 @@ export default function AiCards({ words: all, song = false, baseOf, onCopy, onSa
         <ol className="ai-steps">
           <li className="card">
             <strong>Copie o pedido</strong>
-            <p className="muted small-note">Ele já explica tudo para a IA, no seu nível de inglês ({level}).</p>
+            <p className="muted small-note">Ele já explica tudo para a IA, no seu nível de {COURSE.name} ({level}).</p>
             <button type="button" className={copied ? 'button' : 'primary'} onClick={() => void copy()}>
               {copied ? '✓ Copiado · copiar de novo' : `Copiar pedido (${plural(asking.length, 'palavra', 'palavras')})`}
             </button>
@@ -174,7 +193,7 @@ export default function AiCards({ words: all, song = false, baseOf, onCopy, onSa
         <details className="muted small-note ai-files">
           <summary>Prefere usar arquivos?</summary>
           <div className="row">
-            <button type="button" className="button small" onClick={() => { onCopy?.(); download(request, 'wordtrip-pedido-ia.txt', 'text/plain'); setCopied(true) }}>Baixar o pedido</button>
+            <button type="button" className="button small" onClick={() => { keep(); download(request, 'wordtrip-pedido-ia.txt', 'text/plain'); setCopied(true) }}>Baixar o pedido</button>
             <label className="button small">
               Carregar a resposta
               <input type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={(e) => void readFile(e.target)} />
@@ -187,7 +206,7 @@ export default function AiCards({ words: all, song = false, baseOf, onCopy, onSa
 
   return (
     <section className="screen">
-      <p><button type="button" className="link" onClick={() => setStep('ask')}>‹ Voltar</button></p>
+      <p><button type="button" className="link" onClick={() => { if (draftSaved || mayLeave()) onBack() }}>‹ Voltar</button></p>
       <h1>Confira os cards {help}</h1>
       <p className="muted">A IA pode errar. Leia as traduções, desmarque o que não quiser e corrija no ✏️.{song && ' Quando houver dois significados, escolha o que combina com o verso.'}</p>
       {answer.problems.length > 0 && (
@@ -243,9 +262,15 @@ export default function AiCards({ words: all, song = false, baseOf, onCopy, onSa
           })}
         </ul>
       </div>
+      {draftSaved && lastSaved?.at && <p className="muted small-note" role="status">📝 Rascunho salvo às {lastSaved.at}. Continue aqui ou volte outra hora pelo mesmo botão 🧠.</p>}
       <div className="radio-actions">
+        <button type="button" className="button" disabled={busy || draftSaved} onClick={() => void saveDraft()}>{draftSaved ? '✓ Rascunho salvo' : '💾 Salvar rascunho'}</button>
         <button type="button" className="primary" disabled={busy || ticked.length === 0} onClick={() => void save()}>✔ Guardar {plural(ticked.length, 'card', 'cards')}</button>
       </div>
+      {lastSaved && (
+        <TwoStepButton label="🗑️ Descartar rascunho" question="Jogar fora a resposta da IA? As palavras continuam esperando, e você pode pedir de novo." yes="🗑️ Sim, descartar"
+          onConfirm={() => void onDraft(undefined).then(onBack)} />
+      )}
     </section>
   )
 }

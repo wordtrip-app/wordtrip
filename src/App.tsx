@@ -147,7 +147,7 @@ export default function App() {
             <Route path="/chefao-final" element={<FinalBoss />} />
             <Route path="/revisitar/:phaseId" element={<Revisit />} />
             <Route path="/diario" element={<Journal />} />
-            <Route path="/diario/ia" element={<OnlyIn courses={['en']} title="📓 Diário"><JournalAi /></OnlyIn>} />
+            <Route path="/diario/ia" element={<JournalAi />} />
             <Route path="/diario/completar/:id" element={<ExplorerForm />} />
             <Route path="/diario/baralho/novo" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckBuilder /></OnlyIn>} />
             <Route path="/diario/baralho/recebido" element={<OnlyIn courses={WITH_DECKS} title="📓 Diário"><DeckReceived /></OnlyIn>} />

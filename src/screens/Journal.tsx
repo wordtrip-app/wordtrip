@@ -10,7 +10,7 @@ import { DECK_MAX, DECK_MIN, DECK_SHELVES, decksOf, draftsOf, leftoverCount, she
 import { deleteTrip } from '../trip/store.ts'
 import { useFeature } from '../game/useTrip.ts'
 import { captureWord, deleteEntry, explorerSenseId, groupByLetter, senseOfEntry } from '../explorer/explorer.ts'
-import { COURSE, isEnglish } from '../language.ts'
+import { COURSE } from '../language.ts'
 import { getRouteSensesByLemma } from '../content/index.ts'
 import { lightOf } from '../study/scheduler.ts'
 
@@ -35,6 +35,7 @@ export default function Journal() {
   const reviews = useLiveQuery(() => db.reviews.where('senseId').anyOf(readyIds ? readyIds.split(',') : []).toArray(), [readyIds])
 
   // Waiting words with no card yet, neither on the route nor started by hand: the AI can fill them.
+  const aiDraft = useLiveQuery(async () => !!(await db.settings.get('app'))?.aiDraft)
   const forAi = inbox?.filter((e) => !e.draft && !getRouteSensesByLemma(e.word.trim().toLowerCase()).length).length ?? 0
 
   const [word, setWord] = useState('')
@@ -91,8 +92,8 @@ export default function Journal() {
       <FoldPanel icon="📥" tone="sky" title="Completar palavras" line="Dê significado às anotadas." count={inbox?.length}
         info="Você monta o card da palavra no mesmo jeito do estudo: tradução, até 3 frases e significado. O que o app já sabe vem preenchido. A palavra completa fica pronta para entrar num baralho.">
         {/* On top, so a long list doesn't hide it. */}
-        {isEnglish && forAi > 0 && <Link className="button ai-button" to="/diario/ia">🧠 Completar com IA ({forAi})</Link>}
-        {isEnglish && forAi > 0 && forAi < (inbox?.length ?? 0) && <p className="muted small-note">As outras já estão na rota ou têm rascunho: complete aqui mesmo.</p>}
+        {forAi > 0 && <Link className="button ai-button" to="/diario/ia">🧠 {aiDraft ? 'Continuar a conferência da IA' : `Completar com IA (${forAi})`}</Link>}
+        {forAi > 0 && forAi < (inbox?.length ?? 0) && <p className="muted small-note">As outras já estão na rota ou têm rascunho: complete aqui mesmo.</p>}
         {inbox?.length ? (
           <ul className="entry-list">
             {inbox.map((e) => (

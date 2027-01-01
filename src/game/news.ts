@@ -2,7 +2,6 @@
 // brings something the traveler should know about: new packs or challenges, and technical changes
 // they will notice. Newest last; ids never change.
 
-import { isEnglish } from '../language.ts'
 import type { Notice } from './notices.ts'
 
 export interface NewsItem {
@@ -48,8 +47,8 @@ export const NEWS: NewsItem[] = [
     text: 'Estudou no celular e no computador? O app soma os dois, sem você escolher um lado, e dá para desfazer. O Drive agora abre desde o começo da viagem.',
     action: { label: 'Ir para o seguro', to: '/ajustes' } },
   { id: 'boss-rounds', version: '1.273', icon: '⚔️', title: 'Chefões do B1 e B2 em 2 rounds', text: 'Agora são 14 palavras escritas e depois a conversa, cada parte valendo metade da nota. As suas medalhas e notas antigas continuam iguais.', action: { label: 'Ver no roteiro ›', to: '/mapa' } },
-  ...(isEnglish ? [{ id: 'ai-cards', version: '1.300', icon: '🧠', title: 'Complete seus cards com IA', text: 'O app escreve o pedido, a IA que você já usa preenche até 30 cards e você confere antes de guardar. Está em 📥 Completar palavras e no 🛣️ Passeio.', action: { label: 'Abrir o Diário', to: '/diario' } }] : []),
-  ...(isEnglish ? [{ id: 'ai-song', version: '1.301', icon: '🧠', title: 'IA também nas suas músicas', text: 'No 📻 Rádio, a IA que você usa preenche as palavras que você escolheu. Vão só as palavras, nunca a letra.', action: { label: 'Abrir o Rádio', to: '/radio' } }] : []),
+  { id: 'ai-cards', version: '1.300', icon: '🧠', title: 'Complete seus cards com IA', text: 'O app escreve o pedido, a IA que você já usa preenche até 30 cards e você confere antes de guardar. Está em 📥 Completar palavras e no 🛣️ Passeio.', action: { label: 'Abrir o Diário', to: '/diario' } },
+  { id: 'ai-song', version: '1.301', icon: '🧠', title: 'IA também nas suas músicas', text: 'No 📻 Rádio, a IA que você usa preenche as palavras que você escolheu. Vão só as palavras, nunca a letra.', action: { label: 'Abrir o Rádio', to: '/radio' } },
   { id: 'illustrated-map', version: '1.302', icon: '🗺️', title: 'A viagem ganhou um mapa ilustrado', text: 'Toque em Mapa e veja o motorhome, as cidades e os chefões desenhados. Escolha também quem vai na viagem: motorista, copiloto e até dois pets, em Ajustes. O seu progresso continua igual.', action: { label: 'Abrir o mapa ›', to: '/mapa-ilustrado' } },
   { id: 'shop-65', version: '1.302', icon: '🏪', title: '65 novidades na lojinha', text: 'São 58 pacotes de palavras, como Casa, Viagem, Trabalho e Bíblia, e 7 baralhos para adivinhar países, capitais e livros.', action: { label: 'Ver a lojinha ›', to: '/loja' } },
   { id: 'british-trip', version: '1.302', icon: '🎡', title: 'Novo roteiro: Mundo britânico', text: 'Outras 80 cidades, até Londres, com o mesmo progresso: palavras, km, ⛽ e sequência. A viagem até Nova York fica guardada onde você parou. Troque em Ajustes → 🧭 Roteiro da viagem.', action: { label: 'Ver em Ajustes ›', to: '/ajustes' } },

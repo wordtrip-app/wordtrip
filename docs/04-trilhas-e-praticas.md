@@ -456,7 +456,7 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   tem id `ex:<id>`. A palavra completa fica **pronta**; ela só é estudada dentro de um baralho
   (abaixo). Dá km e estatística, mas não libera chefões.
   O título da tela tem ⓘ com o resumo.
-- **🧠 Completar com IA** (só no curso de inglês; regras em `src/aicards/`, telas em `components/AiCards.tsx`): o
+- **🧠 Completar com IA** (nos quatro cursos; regras em `src/aicards/`, telas em `components/AiCards.tsx`): o
   app escreve um pedido (`aiRequest`) com até 30 palavras (`AI_WORDS_MAX`), cada uma com a frase onde apareceu, no nível do
   trecho mais adiantado do aluno (`LEVEL_RULES`: tamanho das frases, tempos verbais e vocabulário de A1 a B2) e no sotaque dele.
   O aluno copia, cola na IA que já usa, copia a resposta e toca em **Colar resposta** (se o aparelho não deixar, abre um
@@ -465,7 +465,13 @@ palavras próprias do Diário ficam de fora: estas se editam no Diário).
   (o app acha a forma na frase, `blankIn`) ou com o significado que entrega a resposta. **Confira os cards**: lista com
   tudo marcado, ✏️ abre o esqueleto do card, e **Pedir de novo só estas N** copia um pedido com as que falharam, sem perder
   as boas. Sem frase, a IA manda até 2 significados e o aluno escolhe. A frase do aluno continua a 1ª; as da IA são a 2ª e
-  a 3ª; a IPA do app e as formas dos verbos vencem as da IA. Nada é salvo antes de **✔ Guardar**. O card fica com
+  a 3ª; a IPA do app e as formas dos verbos vencem as da IA. Nenhum card é criado antes de **✔ Guardar**. Nos outros cursos
+  o pedido troca a IPA (o app lê sozinho) pelo gênero dos substantivos, os exemplos e os tempos verbais são do idioma
+  (`ASKS`), e a lacuna sai das formas do curso; verbo que o dicionário não tem usa a resposta que a IA marcou (`blankSaidByAi`).
+  **💾 Salvar rascunho** na conferência guarda a resposta, os significados escolhidos, as edições e as desmarcadas (`AiDraft`):
+  no Passeio e no Rádio dentro do rascunho deles, no Diário em `settings.aiDraft`. O botão vira **🧠 Continuar a conferência da IA**;
+  palavra já completada à mão sai da lista, e a escolhida depois aparece como “ainda não foi pedida” (`resumeDraft`). Guardar
+  ou 🗑️ Descartar rascunho apaga o rascunho. O card fica com
   `custom.ai` e mostra "🧠 feito com IA" em Mais sobre a palavra (vai junto no baralho compartilhado). Entradas: em 📥
   Completar palavras (`/diario/ia`, que usa o dicionário offline para achar a forma básica; as da rota e as com rascunho ficam para
   completar à mão) e no 🛣️ Passeio (as marcadas que o aluno ainda não editou; copiar o pedido já salva o rascunho, para nada
