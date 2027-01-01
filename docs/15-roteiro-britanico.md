@@ -102,7 +102,7 @@ As linhas do visto ficam em `bossAttempts` com `visa: true`; `Settings` ganhou `
   grafia britânica. Quem conversa no chefão é sempre o chefão britânico.
 - `vocabulary.ts`: palavras que mudam dentro das outras frases (*truck* → *lorry*). `inBritish.ts`: a grafia do card inteiro.
 - `senses.ts`: os cards que só existem aqui. `anchors.ts`: as âncoras sugeridas deles.
-- `packs/`: `school2.ts`, `holidays2.ts` e `politics1.ts` (pacotes próprios), `cards.ts` (cards que trocam a palavra americana),
+- `packs/`: `school2.ts`, `holidays2.ts` e `politics1.ts` (pacotes próprios; a 💬 Explicação das palavras deles em `explanations.ts`), `cards.ts` (cards que trocam a palavra americana),
   `sentences.ts` (frases, definições e traduções recontadas) e `index.ts`, que monta a lojinha.
 - `whoami/`: `places.ts` (o baralho de lugares) e `clues.ts` (pistas e respostas que mudam nos outros baralhos).
 - `course.ts`: o que o app carrega, com lojinha, Coringas e Explicações na grafia britânica.

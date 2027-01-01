@@ -11,6 +11,7 @@ regra, visual, texto, organização, documentação) · **Correção** (conserta
 
 | Versão | Data | PR | Tipo | O que mudou |
 |---|---|---|---|---|
+| 1.303 | 01/01 | #394 | Conteúdo | 💬 Explicação nas 71 palavras próprias das versões britânicas de Escola 2, Feriados 2 e Política 1: agora todo card do inglês tem a sua, nos dois roteiros |
 | 1.302 | 31/12 | #393 | Novidade | Inglês liberado para todos, nos dois roteiros (Américas e Mundo britânico): mapa ilustrado, imagens, equipe da viagem, álbum, selos e capas, mais 58 pacotes e 7 baralhos na lojinha. Espanhol, francês e italiano continuam no modo desenvolvedor |
 | 1.301 | 31/12 | #392 | Novidade | 🧠 Completar com IA na 📻 Rádio (inglês): vão só as palavras, nunca a letra, e o verso continua a 1ª frase do card. Botão da IA no topo de 📥 Completar palavras, leitura das respostas que o Gemini manda com colchetes faltando e imagem do baralho junto da mensagem em 📤 Compartilhar o baralho |
 | 1.300 | 31/12 | #391 | Novidade | 🧠 Completar com IA no Diário (inglês), em 📥 Completar palavras e no 🛣️ Passeio: o app escreve o pedido, a IA do aluno preenche até 30 cards, o app confere a resposta e o aluno revisa antes de guardar |

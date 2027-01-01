@@ -1,15 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { allSenses, getPackOfSense, getSense, packs } from '../../index.ts'
+import { allSenses, getSense } from '../../index.ts'
 import { EXPLANATIONS } from './index.ts'
 
 describe('💬 Explicação of the English cards', () => {
   it('covers every card of the course (map, shop and wildcards) but the dialogues', () => {
-    // The British versions of three packs still have words without one (docs/10).
-    const waiting = ['en:pack:school-2', 'en:pack:holidays-2', 'en:pack:politics-1']
-    const missing = allSenses().filter((s) => s.kind !== 'dialogue' && !s.explanation)
-    expect(missing.filter((s) => EXPLANATIONS[s.id] || !waiting.includes(getPackOfSense(s.id)?.id ?? '')).map((s) => s.id)).toEqual([])
-    const ofThisTrip = new Set(packs.flatMap((p) => p.senses.map((s) => s.id)))
-    expect(missing.filter((s) => ofThisTrip.has(s.id)).map((s) => s.id)).toEqual([])
+    // The words of the British trip, which come up in the reviews here, included.
+    expect(allSenses().filter((s) => s.kind !== 'dialogue' && !s.explanation).map((s) => s.id)).toEqual([])
   })
 
   it('takes the place of the note', () => {
