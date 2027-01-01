@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { draftCards, type AiDraft } from '../aicards/aicards.ts'
 import AiCards from '../components/AiCards.tsx'
 import DictionaryDownload from '../components/DictionaryDownload.tsx'
 import { InfoIcon } from '../components/Info.tsx'
@@ -20,7 +21,7 @@ import {
 } from '../radio/radio.ts'
 import { createSong, deleteSongDraft, saveSongDraft, type SongPick } from '../radio/store.ts'
 import { db, type Accent } from '../db/db.ts'
-import { byLanguage, COURSE, isEnglish } from '../language.ts'
+import { byLanguage, COURSE } from '../language.ts'
 
 /** Suggested site to find lyrics with their translation (opens outside the app). */
 const LYRICS_SITE = 'https://www.letras.mus.br/'
@@ -109,6 +110,8 @@ interface DraftState {
   verses: VerseState[] | null
   /** The lyrics the verses came from (see `sourceOf`); drafts from before this field came from their own lyrics. */
   source?: string
+  /** The AI's cards being checked. */
+  ai?: AiDraft
   /** Saved on the first screen. */
   onLyrics?: boolean
 }
@@ -151,6 +154,7 @@ export default function RadioNew() {
   const [busy, setBusy] = useState(false)
   const accent = useAccent()
   const [aiOpen, setAiOpen] = useState(false)
+  const [aiDraft, setAiDraft] = useState<AiDraft>()
   /** How many cards the AI just filled, to say so. */
   const [aiFilled, setAiFilled] = useState(0)
   // After a Confirmar too early: the alert (until closed) and the verses outlined in red (until touched).
@@ -160,7 +164,7 @@ export default function RadioNew() {
   // The draft being continued ("?rascunho=<id>"), if any.
   const draftParam = useSearchParams()[0].get('rascunho')
   const [draftId, setDraftId] = useState<number | undefined>(draftParam ? Number(draftParam) : undefined)
-  const draft: DraftState = { artist, genre, title, titlePt, interleaved, lyrics, translation, suggested, verses, source, onLyrics }
+  const draft: DraftState = { artist, genre, title, titlePt, interleaved, lyrics, translation, suggested, verses, source, onLyrics, ai: aiDraft }
   const draftText = useMemo(
     () => JSON.stringify([artist, genre, title, titlePt, interleaved, lyrics, translation, verses]),
     [artist, genre, title, titlePt, interleaved, lyrics, translation, verses],
@@ -175,7 +179,7 @@ export default function RadioNew() {
       if (!saved) return
       setArtist(saved.artist); setGenre(saved.genre); setTitle(saved.title); setTitlePt(saved.titlePt)
       setInterleaved(saved.interleaved); setLyrics(saved.lyrics); setTranslation(saved.translation)
-      setSuggested(saved.suggested); setPreset(null); setVerses(saved.verses)
+      setSuggested(saved.suggested); setPreset(null); setVerses(saved.verses); setAiDraft(saved.ai)
       setSource(saved.source ?? sourceOf(saved.lyrics, saved.translation, saved.interleaved)); setOnLyrics(!saved.verses || !!saved.onLyrics)
       setLastSaved({
         text: JSON.stringify([saved.artist, saved.genre, saved.title, saved.titlePt, saved.interleaved, saved.lyrics, saved.translation, saved.verses]),
@@ -317,8 +321,8 @@ export default function RadioNew() {
   }
 
   /** Keeps everything as it is, and the learner on the page. */
-  async function saveDraft() {
-    setDraftId(await saveSongDraft(draftId, title, { artist: artist.trim(), genre: genre || 'other', titlePt: titlePt.trim() || undefined, verses: [], draft }))
+  async function saveDraft(now = draft) {
+    setDraftId(await saveSongDraft(draftId, title, { artist: artist.trim(), genre: genre || 'other', titlePt: titlePt.trim() || undefined, verses: [], draft: now }))
     setLastSaved({ text: draftText, verses, at: timeNow() })
   }
   const savedNote = lastSaved?.at && !unsaved ? `📝 Rascunho salvo às ${lastSaved.at}.` : ''
@@ -392,12 +396,16 @@ export default function RadioNew() {
     )
 
   // 🧠 The learner's own words of the song they haven't filled; only the words go, never a verse.
-  const forAi = isEnglish ? cards.filter((c) => c.own && isUntouched(c.v, c.s, dict)) : []
+  const forAi = cards.filter((c) => c.own && isUntouched(c.v, c.s, dict))
+  const aiWords = forAi.map((c) => ({ word: c.f.lemma }))
+  const aiWaiting = draftCards(aiDraft, aiWords)
   if (verses && !onLyrics && aiOpen) {
     return (
       <AiCards
         song
-        words={forAi.map((c) => ({ word: c.f.lemma }))}
+        words={aiWords}
+        draft={aiDraft}
+        onDraft={async (ai) => { setAiDraft(ai); await saveDraft({ ...draft, ai }) }}
         baseOf={(lemma) => { const c = forAi.find((x) => x.f.lemma === lemma)!; return freshSkeleton(c.v, c.s, dict, accent) }}
         // The phone may close the app while the learner is at the AI: the draft brings the song back.
         onCopy={() => void saveDraft()}
@@ -405,6 +413,7 @@ export default function RadioNew() {
           const byLemma = new Map(done.map((d) => [d.word, d.skeleton]))
           const filled = new Map(forAi.flatMap((c) => { const sk = byLemma.get(c.f.lemma); return sk ? [[c.s, sk] as const] : [] }))
           setVerses(verses.map((v) => ({ ...v, spans: v.spans.map((s) => { const sk = filled.get(s); return sk ? { ...s, skeleton: sk, folded: true } : s }) })))
+          setAiDraft(undefined)
           setAiFilled(done.length)
           setAiOpen(false)
           window.scrollTo(0, 0)
@@ -451,7 +460,7 @@ export default function RadioNew() {
             <li>Quando o app conhece a palavra, a tradução já vem escrita. Palavra ou expressão que o dicionário não tem pede o significado em {COURSE.name} (obrigatório), a tradução da palavra e, se quiser, a tradução do significado.</li>
             <li>Para ajudar, cada palavra tem os links 🔎 Wiktionary (significados em {COURSE.name}) e 🌐 Google Tradutor. São sites de terceiros, que precisam de internet, só para facilitar: o app não responde pelo conteúdo deles.</li>
             <li>💾 Salvar rascunho guarda tudo como está e você continua aqui; para retomar outro dia, abra em 📝 Rascunhos, na página do Rádio.</li>
-            {isEnglish && <li>🧠 Completar com IA leva as palavras escolhidas que você ainda não preencheu para a IA que você usa. Vão só as palavras, nunca a letra. Você confere tudo antes de guardar.</li>}
+            <li>🧠 Completar com IA leva as palavras escolhidas que você ainda não preencheu para a IA que você usa. Vão só as palavras, nunca a letra. Você confere tudo antes de guardar.</li>
             <li>✏️ Montar o card completo abre todos os campos de uma palavra. 💾 Salvar guarda, ▴ Recolher fecha sem perder nada e ↻ Resetar volta ao começo só aquele card.</li>
             <li> ✔ Confirmar mostra quantos cards estão prontos e cria o baralho. Se faltar algo, o app diz o que é e leva até o verso.</li>
             <li>Os atalhos marcam as 10, 15 ou 20 melhores sugestões (primeiro as que o app sabe traduzir), ou só palavras 📍 da rota, para revisar sem digitar.</li>
@@ -470,7 +479,7 @@ export default function RadioNew() {
             ))}
             <button type="button" className="chip" aria-pressed={preset === 'route'} onClick={() => applyPreset('route')}>Só 📍 da rota</button>
           </div>
-          {forAi.length > 0 && <button type="button" className="button ai-button" onClick={() => { setAiFilled(0); setAiOpen(true); window.scrollTo(0, 0) }}>🧠 Completar com IA ({forAi.length})</button>}
+          {forAi.length > 0 && <button type="button" className="button ai-button" onClick={() => { setAiFilled(0); setAiOpen(true); window.scrollTo(0, 0) }}>🧠 {aiWaiting ? `Continuar a conferência da IA (${aiWaiting})` : `Completar com IA (${forAi.length})`}</button>}
           {aiFilled > 0 && <p className="ok-text" role="status">✓ {aiFilled === 1 ? '1 card preenchido' : `${aiFilled} cards preenchidos`} pela IA. Salve o rascunho ou confirme.</p>}
           <p className="muted">⚠️ Antes de sair, toque em 💾 Salvar rascunho: o que não foi salvo se perde.</p>
         </div>

@@ -48,14 +48,19 @@ export function makeGap(sentence: string, lemma: string): GapSentence | null {
   return null
 }
 
+const plainApostrophe = (word: string) => word.toLowerCase().replace(/[’‘]/g, "'")
+
 /** The same in the other courses, where a word has many more forms: the surest one wins ("para" is the preposition before it is parar). */
 function makeCourseGap(sentence: string, lemma: string, formScore: (word: string, lemma: string) => number): GapSentence | null {
   const words = [...sentence.matchAll(wordPattern())]
-  const [first, ...rest] = lemma.split(' ')
+  // Split as the sentence is: "courant d'air" has three words there. The pronoun of a French verb changes and may be away from it ("se tromper": je me suis trompé).
+  const parts = [...lemma.matchAll(wordPattern())].map((m) => plainApostrophe(m[0]))
+  const [first, ...rest] = isFrench && parts.length > 1 && /^s[e']$/.test(parts[0]) ? parts.slice(1) : parts
+  if (!first) return null
   let best: { score: number; start: number; end: number } | null = null
   words.forEach((m, i) => {
     // "echar de menos": only the first word changes ("echo de menos").
-    if (rest.some((r, k) => words[i + 1 + k]?.[0].toLowerCase() !== r)) return
+    if (rest.some((r, k) => plainApostrophe(words[i + 1 + k]?.[0] ?? '') !== r)) return
     const score = formScore(m[0], first)
     const last = words[i + rest.length]
     if (score > (best?.score ?? 0)) best = { score, start: m.index, end: last.index + last[0].length }

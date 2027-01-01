@@ -104,6 +104,8 @@ export interface Settings {
   notices?: Record<string, { seen?: string; okAt?: string; times?: number }>
   /** 📢 The app version the traveler reads 📰 news from (news of later versions show on the board). */
   newsFrom?: string
+  /** 🧠 The AI's cards of 📥 Completar palavras being checked ("Salvar rascunho"; aicards.ts `AiDraft`). */
+  aiDraft?: unknown
   /** Modo iniciante: the definition's translation comes open on every card, with no penalty. */
   beginnerMode: boolean
   /** 🧪 Automatic grading (test): the app grades each answer from what the learner did, without the

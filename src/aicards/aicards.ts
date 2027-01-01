@@ -2,7 +2,9 @@ import { meaningGiveaway } from '../bodyshop/giveaway.ts'
 import type { Cefr, GapSentence, PartOfSpeech } from '../content/types.ts'
 import type { Accent } from '../db/db.ts'
 import { lemmaCandidates, wordPattern } from '../dictionary/lemmatize.ts'
+import { makeGap } from '../explorer/explorer.ts'
 import { gapOf, MAX_SENTENCES, withPos, type Skeleton, type SkeletonSentence } from '../explorer/skeleton.ts'
+import { byLanguage, COURSE, isEnglish } from '../language.ts'
 
 // 🧠 Cards com IA: the app writes a request with the learner's words, they take it to the AI they
 // already use, and paste its answer back. Here: the text of the request and the reading of the
@@ -14,7 +16,7 @@ export const AI_WORDS_MAX = 30
 /** Far above the answer for 30 words; anything bigger is not one. */
 export const AI_ANSWER_MAX = 400_000
 /** Where the request was tested, for the ⓘ (tested, not guaranteed). */
-export const AI_TESTED = 'ChatGPT, Gemini, Claude, Grok, Perplexity e modo IA do Google'
+export const AI_TESTED = 'ChatGPT, Gemini, Claude, Grok, Perplexity, Copilot e modo IA do Google'
 
 /** A word to ask for; with the sentence where it was found, the AI knows which meaning it has. */
 export interface AiWord {
@@ -25,6 +27,9 @@ export interface AiWord {
 /** One meaning the AI gave for a word, already checked. */
 export interface AiMeaning {
   pos: PartOfSpeech
+  /** Only for the nouns of the other courses. */
+  gender?: 'm' | 'f'
+  /** Only in English: the other courses read every word by themselves. */
   ipa: string
   translation: string
   definition: string
@@ -49,15 +54,39 @@ export interface AiAnswer {
   problems: { word: string; reason: string }[]
 }
 
+/** What the request says about the language itself. */
+const ASKS = byLanguage({
+  en: {
+    form: '"went" para "go"', expression: '"ran out of", e não só "ran"', variety: '',
+    a1: 'presente, "is/are + -ing", passado simples, "can"', a1Avoid: '"which", "although", voz passiva ou "have + particípio"',
+    a2: 'presente, passado simples e futuro ("will", "going to")', links: '"and", "but" ou "because"',
+  },
+  es: {
+    form: '"fueron" para "ir"', expression: '"quedamos sin", e não só "quedamos"', variety: 'Use espanhol latino-americano neutro, com "tú" e "ustedes".',
+    a1: 'presente, "estar + gerundio", "ir a + infinitivo", "poder"', a1Avoid: '"aunque", voz passiva ou subjuntivo',
+    a2: 'presente, pretérito indefinido, imperfecto e "ir a + infinitivo"', links: '"y", "pero" ou "porque"',
+  },
+  fr: {
+    form: '"allés" para "aller"', expression: '"tombée en panne", e não só "tombée"', variety: 'Use francês da França, atual e do dia a dia.',
+    a1: 'presente, "aller + infinitif", "pouvoir"', a1Avoid: '"bien que", "dont", voz passiva ou subjuntivo',
+    a2: 'presente, passé composé, imparfait e "aller + infinitif"', links: '"et", "mais" ou "parce que"',
+  },
+  it: {
+    form: '"andati" para "andare"', expression: '"rimasti senza", e não só "rimasti"', variety: 'Use italiano padrão, atual e do dia a dia.',
+    a1: 'presente, "stare + gerundio", "potere"', a1Avoid: '"sebbene", "cui", voz passiva ou subjuntivo',
+    a2: 'presente, passato prossimo, imperfetto e futuro simples', links: '"e", "ma" ou "perché"',
+  },
+})
+
 /** How hard the definitions and sentences may be, by the leg the traveler is on. */
 const LEVEL_RULES: Record<Cefr, { name: string; definition: number; sentence: string; style: string }> = {
   A1: {
     name: 'A1 (iniciante)', definition: 10, sentence: 'de 4 a 8 palavras',
-    style: 'Nas frases, use só tempos simples (presente, "is/are + -ing", passado simples, "can"), uma ideia por frase, sem "which", "although", voz passiva ou "have + particípio". Fora a palavra do card, use só vocabulário de iniciante.',
+    style: `Nas frases, use só tempos simples (${ASKS.a1}), uma ideia por frase, sem ${ASKS.a1Avoid}. Fora a palavra do card, use só vocabulário de iniciante.`,
   },
   A2: {
     name: 'A2 (básico)', definition: 12, sentence: 'de 5 a 10 palavras',
-    style: 'Nas frases, use presente, passado simples e futuro ("will", "going to") e no máximo duas ideias ligadas por "and", "but" ou "because". Fora a palavra do card, use só vocabulário básico.',
+    style: `Nas frases, use ${ASKS.a2} e no máximo duas ideias ligadas por ${ASKS.links}. Fora a palavra do card, use só vocabulário básico.`,
   },
   B1: {
     name: 'B1 (intermediário)', definition: 15, sentence: 'de 6 a 14 palavras',
@@ -76,7 +105,10 @@ export function aiRequest(words: AiWord[], level: Cefr, accent: Accent): string 
   const n = words.length
   const rules = LEVEL_RULES[level]
   const list = words.map((w, i) => `${i + 1}. ${oneLine(w.word)}${w.sentence?.trim() ? ` | frase: ${oneLine(w.sentence)}` : ''}`)
-  return `Você vai criar cards de vocabulário de inglês para um brasileiro de nível ${rules.name}. Crie ${n === 1 ? 'o card da palavra' : `os cards das ${n} palavras`} da LISTA, seguindo as regras.
+  const lang = COURSE.name
+  // English asks for the sounds; the other courses read by themselves and ask for the gender of the nouns.
+  const own = isEnglish ? '"ipa":""' : '"gender":"f"'
+  return `Você vai criar cards de vocabulário de ${lang} para um brasileiro de nível ${rules.name}. Crie ${n === 1 ? 'o card da palavra' : `os cards das ${n} palavras`} da LISTA, seguindo as regras.
 
 REGRAS
 1. Responda só com um bloco de código JSON, sem nenhum texto antes ou depois. Faça todas as palavras, na ordem, sem pular, resumir ou parar no meio.
@@ -84,20 +116,20 @@ REGRAS
 3. Palavra com "frase": use o sentido que ela tem nessa frase, devolva 1 significado e traduza a frase em "sentencePt".
 4. Palavra sem frase: devolva os 2 significados mais comuns, do mais usado para o menos usado, sem "sentencePt". Se só houver 1 comum, devolva 1.
 5. "word": copie a palavra igual à da lista.
-6. "definition": em inglês simples, até ${rules.definition} palavras, sem usar a própria palavra nem outra da mesma família.
-7. "sentences": exatamente 2 frases novas em inglês, naturais, ${rules.sentence}, as duas com o mesmo sentido da definição. Não repita a frase da lista.
+6. "definition": em ${lang} simples, até ${rules.definition} palavras, sem usar a própria palavra nem outra da mesma família.
+7. "sentences": exatamente 2 frases novas em ${lang}, naturais, ${rules.sentence}, as duas com o mesmo sentido da definição. Não repita a frase da lista.
 8. ${rules.style}
-9. "answer": a palavra exatamente como aparece na frase (por exemplo, "went" para "go"). Se for uma expressão, ponha a expressão inteira ("ran out of", e não só "ran"). Ela aparece uma única vez na frase.
-10. "ipa": pronúncia ${accent === 'UK' ? 'britânica' : 'americana'}, sem barras.
+9. "answer": a palavra exatamente como aparece na frase (por exemplo, ${ASKS.form}). Se for uma expressão, ponha a expressão inteira (${ASKS.expression}). Ela aparece uma única vez na frase.
+10. ${isEnglish ? `"ipa": pronúncia ${accent === 'UK' ? 'britânica' : 'americana'}, sem barras.` : '"gender": só em substantivo, "m" ou "f". Nos outros, deixe de fora.'}
 11. "pos": use só noun, verb, adjective, adverb, pronoun, preposition, conjunction, interjection ou expression. Expressão com verbo é verb.
 12. "synonym" e "antonym": uma palavra comum com o mesmo sentido da definição. Se não houver uma boa, deixe de fora. Não invente.
-13. Traduções naturais em português do Brasil. Em animais, plantas e objetos, use o nome exato, não o de um parecido.
+13. Traduções naturais em português do Brasil. Em animais, plantas e objetos, use o nome exato, não o de um parecido.${ASKS.variety && ` ${ASKS.variety}`}
 14. Use aspas retas (") e não escreva comentários dentro do JSON. Confira os colchetes: feche "sentences", "meanings" e o card antes de começar o próximo.
 
 FORMATO
 {"app":"wordtrip","kind":"ai-cards","version":1,"cards":[
-{"id":1,"word":"palavra da lista","meanings":[{"pos":"noun","ipa":"","translation":"tradução da palavra","definition":"significado em inglês","definitionPt":"tradução do significado","sentencePt":"tradução da frase da lista","sentences":[{"text":"frase completa em inglês","answer":"palavra como está na frase","pt":"tradução da frase"},{"text":"","answer":"","pt":""}],"synonym":"","synonymPt":"","antonym":"","antonymPt":""}]},
-{"id":2,"word":"palavra sem frase","meanings":[{"pos":"noun","ipa":"","translation":"","definition":"","definitionPt":"","sentences":[{"text":"","answer":"","pt":""},{"text":"","answer":"","pt":""}]},{"pos":"verb","ipa":"","translation":"","definition":"","definitionPt":"","sentences":[{"text":"","answer":"","pt":""},{"text":"","answer":"","pt":""}]}]}
+{"id":1,"word":"palavra da lista","meanings":[{"pos":"noun",${own},"translation":"tradução da palavra","definition":"significado em ${lang}","definitionPt":"tradução do significado","sentencePt":"tradução da frase da lista","sentences":[{"text":"frase completa em ${lang}","answer":"palavra como está na frase","pt":"tradução da frase"},{"text":"","answer":"","pt":""}],"synonym":"","synonymPt":"","antonym":"","antonymPt":""}]},
+{"id":2,"word":"palavra sem frase","meanings":[{"pos":"noun",${own},"translation":"","definition":"","definitionPt":"","sentences":[{"text":"","answer":"","pt":""},{"text":"","answer":"","pt":""}]},{"pos":"verb"${isEnglish ? ',"ipa":""' : ''},"translation":"","definition":"","definitionPt":"","sentences":[{"text":"","answer":"","pt":""},{"text":"","answer":"","pt":""}]}]}
 ]}
 
 LISTA
@@ -171,6 +203,10 @@ function isFormOf(form: string, word: string): boolean {
 
 /** The blank of a sentence: the word or expression, in the form it has there; null when it isn't there exactly once. */
 export function blankIn(sentence: string, word: string): GapSentence | null {
+  if (!isEnglish) {
+    const gap = makeGap(sentence, key(word))
+    return gap && !makeGap(gap.text.replace('____', ' · '), key(word)) ? gap : null
+  }
   const size = key(word).split(' ').length
   const words = [...sentence.matchAll(wordPattern())]
   const found = words.flatMap((m, i) => {
@@ -185,6 +221,22 @@ export function blankIn(sentence: string, word: string): GapSentence | null {
   return { text: `${sentence.slice(0, start)}____${sentence.slice(end)}`, answer: form }
 }
 
+const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+
+/**
+ * In the other courses a verb missing from the dictionary has forms the app can't tell ("sbiadita",
+ * of sbiadire): there the AI's own answer shows the blank, when it starts like the word and is in
+ * the sentence once. Its pronoun or auxiliary ("si è ristretta") stays in the sentence.
+ */
+function blankSaidByAi(sentence: string, word: string, answer: string): GapSentence | null {
+  const said = [...answer.matchAll(wordPattern())].at(-1)?.[0]
+  if (isEnglish || !said || word.includes(' ') || plain(said).slice(0, 4) !== plain(word).slice(0, 4)) return null
+  const found = [...sentence.matchAll(wordPattern())].filter((m) => m[0].toLowerCase() === said.toLowerCase())
+  if (found.length !== 1) return null
+  const [{ index, 0: form }] = found
+  return { text: `${sentence.slice(0, index)}____${sentence.slice(index + form.length)}`, answer: form }
+}
+
 function readMeaning(v: unknown, word: string): AiMeaning | { reason: string } {
   if (!isObject(v)) return { reason: 'o card veio incompleto' }
   const translation = text(v.translation, 80)
@@ -192,7 +244,7 @@ function readMeaning(v: unknown, word: string): AiMeaning | { reason: string } {
   if (!translation || !definition) return { reason: 'faltou a tradução ou o significado' }
   const sentences = listOf(v.sentences).flatMap((s): GapSentence[] => {
     if (!isObject(s)) return []
-    const gap = blankIn(text(s.text), word)
+    const gap = blankIn(text(s.text), word) ?? blankSaidByAi(text(s.text), word, text(s.answer))
     return gap ? [{ ...gap, pt: text(s.pt) || undefined }] : []
   }).slice(0, MAX_SENTENCES)
   if (!sentences.length) return { reason: 'a lacuna não funciona nas frases' }
@@ -203,7 +255,8 @@ function readMeaning(v: unknown, word: string): AiMeaning | { reason: string } {
   const antonym = different(text(v.antonym, 80))
   return {
     pos: POS.find((p) => p === v.pos) ?? (word.includes(' ') ? 'expression' : 'noun'),
-    ipa: text(v.ipa, 80).replace(/^[/[]|[/\]]$/g, ''),
+    gender: !isEnglish && v.pos === 'noun' && (v.gender === 'm' || v.gender === 'f') ? v.gender : undefined,
+    ipa: isEnglish ? text(v.ipa, 80).replace(/^[/[]|[/\]]$/g, '') : '',
     translation, definition, definitionPt,
     sentencePt: text(v.sentencePt),
     sentences,
@@ -258,6 +311,8 @@ export function fillWithAi(base: Skeleton, meaning: AiMeaning): Skeleton {
   return withPos({
     ...base,
     ipa: base.ipa || meaning.ipa,
+    // The app only guesses the gender of an expression by its ending ("corriente de aire").
+    gender: meaning.gender ?? base.gender,
     translationPt: meaning.translation,
     sentences: [...own, ...fromAi].slice(0, MAX_SENTENCES),
     definition: meaning.definition,
@@ -267,4 +322,43 @@ export function fillWithAi(base: Skeleton, meaning: AiMeaning): Skeleton {
     synonym, synonymPt, antonym, antonymPt,
     ai: true,
   }, meaning.pos)
+}
+
+/** The check screen as it was, kept by "Salvar rascunho" to finish later. */
+export interface AiDraft {
+  answer: AiAnswer
+  /** Which meaning was chosen, when it isn't the first. */
+  meaningAt: Record<string, number>
+  edited: Record<string, Skeleton>
+  /** The cards without the tick. */
+  off: string[]
+}
+
+/** How many cards of a draft are still wanted: a word may have been filled by hand or taken out meanwhile. */
+export function draftCards(draft: AiDraft | undefined, words: AiWord[]): number {
+  const wanted = new Set(words.map((w) => w.word))
+  return draft?.answer.cards.filter((c) => wanted.has(c.word)).length ?? 0
+}
+
+/**
+ * A draft opened again with the words that still need a card; undefined when none of its cards does.
+ * The words chosen after it was saved show up as left out, ready to ask for.
+ */
+export function resumeDraft(draft: AiDraft | undefined, words: AiWord[]): { words: AiWord[]; draft: AiDraft } | undefined {
+  if (!draft || !draftCards(draft, words)) return undefined
+  const has = new Set(draft.answer.cards.map((c) => c.word))
+  const reasons = new Map(draft.answer.problems.map((p) => [p.word, p.reason]))
+  // Its own cards first, so the limit never leaves one of them out.
+  const ordered = [...words.filter((w) => has.has(w.word)), ...words.filter((w) => !has.has(w.word))].slice(0, AI_WORDS_MAX)
+  const wanted = new Set(ordered.map((w) => w.word))
+  return {
+    words: ordered,
+    draft: {
+      ...draft,
+      answer: {
+        cards: draft.answer.cards.filter((c) => wanted.has(c.word)),
+        problems: ordered.filter((w) => !has.has(w.word)).map((w) => ({ word: w.word, reason: reasons.get(w.word) ?? 'ainda não foi pedida' })),
+      },
+    },
+  }
 }

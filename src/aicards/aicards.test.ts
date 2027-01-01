@@ -2,8 +2,8 @@ import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
 import { db } from '../db/db.ts'
 import { gapOf, newSkeleton, skeletonOfWord, skeletonProblems, wordOfSkeleton } from '../explorer/skeleton.ts'
-import { aiRequest, blankIn, fillWithAi, readAiAnswer } from './aicards.ts'
-import { completeInbox } from './store.ts'
+import { aiRequest, blankIn, draftCards, fillWithAi, readAiAnswer, resumeDraft, type AiDraft } from './aicards.ts'
+import { completeInbox, saveInboxDraft } from './store.ts'
 
 const meaning = (word: string, extra: object = {}) => ({
   pos: 'noun', ipa: '/x/', translation: `${word} pt`, definition: 'a thing for testing', definitionPt: 'algo para testar',
@@ -71,6 +71,31 @@ describe('the answer', () => {
     expect(() => readAiAnswer('Desculpe, não consigo.', words)).toThrow(/Não achei/)
     expect(() => readAiAnswer(aiRequest(words, 'B1', 'US'), words)).toThrow(/é o pedido/)
     expect(() => readAiAnswer(answer(card(1, 'toll')), words)).toThrow(/outra lista/)
+  })
+})
+
+describe('the draft of the check screen', () => {
+  const draft: AiDraft = { answer: readAiAnswer(answer(card(1, 'ledge'), card(2, 'crane')), [{ word: 'ledge' }, { word: 'crane' }, { word: 'toll' }]), meaningAt: {}, edited: {}, off: ['crane'] }
+
+  it('comes back with the words that still need a card, and the new ones to ask for', () => {
+    const back = resumeDraft(draft, [{ word: 'drift' }, { word: 'toll' }, { word: 'crane' }])!
+    expect(back.words.map((w) => w.word)).toEqual(['crane', 'drift', 'toll'])
+    expect(back.draft.answer.cards.map((c) => c.word)).toEqual(['crane'])
+    expect(back.draft.answer.problems).toEqual([{ word: 'drift', reason: 'ainda não foi pedida' }, { word: 'toll', reason: 'não veio na resposta' }])
+    expect(back.draft.off).toEqual(['crane'])
+  })
+
+  it('is over when none of its words needs a card', () => {
+    expect(draftCards(draft, [{ word: 'drift' }])).toBe(0)
+    expect(resumeDraft(draft, [{ word: 'drift' }])).toBeUndefined()
+    expect(resumeDraft(undefined, [{ word: 'drift' }])).toBeUndefined()
+  })
+
+  it('of the Diário is kept in the settings until it is used or thrown away', async () => {
+    await saveInboxDraft(draft)
+    expect((await db.settings.get('app'))?.aiDraft).toEqual(draft)
+    await saveInboxDraft(undefined)
+    expect((await db.settings.get('app'))?.aiDraft).toBeUndefined()
   })
 })
 
